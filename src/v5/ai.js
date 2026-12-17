@@ -1,0 +1,543 @@
+// KAMIDAI v5.1 · 自训练炉石式对局 AI
+// · evalState 使用 scripts/v5-train.mjs 自对弈训练得到的权重（ai-weights.js）
+// · chooseAction：快速贪心（fast）/ 多步束搜索 + 斩杀搜索（normal，界面与排位使用）
+// · analyzeDeck：任意数量（1~40+ 张）自定义卡组的胜率、曲线、联动 combo 分析
+// · deckStrengthOf / buildAdaptiveDeck：评估玩家卡组强度并生成略弱的对手卡组
+import { V5_CARDS, CLASSES, NEUTRAL_IDS, poolFor, HEROES, KW_NAME } from './cards.js';
+import { createBattle, enumerateActions, applyAction, cloneState, other, spellPowerOf } from './engine.js';
+import { AI_WEIGHTS } from './ai-weights.js';
+
+export { AI_WEIGHTS };
+
+function rngFrom(seed) {
+  let s = (seed >>> 0) || 1;
+  return () => {
+    s = (s + 0x6D2B79F5) | 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const W = () => AI_WEIGHTS;
+const stSum = (s, k) => (s && s[k] ? s[k] : 0);
+
+export function unitValue(u) {
+  if (!u) return 0;
+  const w = W();
+  let v = u.atk * w.atk + u.hp * w.hp;
+  const k = u.kw || {};
+  if (k.taunt) v += w.taunt;
+  if (k.divineShield) v += w.divineShield;
+  if (k.windfury) v += u.atk * w.windfury;
+  if (k.lifesteal) v += w.lifesteal;
+  if (k.poisonous) v += w.poisonous;
+  if (k.stealth) v += w.stealth;
+  if (k.rush) v += w.rush;
+  if (k.charge) v += w.charge;
+  if (k.spellDamage) v += (u.spellPower || 1) * w.spellDamage;
+  if (k.reborn) v += w.reborn;
+  if (u.frozen) v -= w.frozen;
+  v += u.atk * stSum(u.status, 'str') * 0.35;
+  return Math.max(0.1, v);
+}
+
+export function heroValue(p, w) {
+  const hp = Math.max(0, p.hp) + p.armor;
+  let v = hp * w.hpSelf;
+  // 低血量惩罚（非线性）：更容易被斩杀
+  if (p.hp + p.armor < 14) v -= (14 - p.hp - p.armor) * w.lowHp;
+  const st = p.status || {};
+  v += stSum(st, 'str') * w.statusStr + stSum(st, 'dex') * w.statusDex + stSum(st, 'thorns') * w.statusThorns + stSum(st, 'ritual') * w.statusRitual;
+  v += stSum(st, 'regen') * w.statusRegen + stSum(st, 'plating') * w.statusPlating + stSum(st, 'poison') * w.statusPoison;
+  v += (p.heroAtk || 0) * (w.atk || 3) * 0.4;
+  v -= stSum(st, 'weak') * 0.5 + stSum(st, 'vuln') * w.statusVuln + stSum(st, 'frail') * 0.4;
+  return v;
+}
+
+export function evalState(state, side) {
+  if (state.winner === side) return 100000;
+  if (state.winner === 'draw') return 0;
+  if (state.winner) return -100000;
+  const w = W();
+  const me = state.players[side], foe = state.players[other(side)];
+  let s = 0;
+  for (const u of me.board) s += unitValue(u);
+  for (const u of foe.board) s -= unitValue(u) * w.foeBoard;
+  s += heroValue(me, w) - heroValue(foe, w);
+  s += me.hand.length * w.hand - foe.hand.length * w.hand * 0.85;
+  s += Math.min(me.deck.length, 12) * w.deck * 0.2 - Math.min(foe.deck.length, 12) * w.deck * 0.2 * 0.85;
+  if (me.weapon) s += me.weapon.atk * me.weapon.dur * w.weapon;
+  if (foe.weapon) s -= foe.weapon.atk * foe.weapon.dur * w.weapon * w.foeBoard;
+  s += me.mana * w.manaLeft;
+  s -= (me.overload || 0) * w.overload;
+  if (me.heroPowerUsed) s += 0.15 * w.hand;
+  return s;
+}
+
+// ---------------------------------------------------------------- 单牌评分（用于卡组强度 / 对手构筑 / 分析）
+const OP_VALUE = {
+  damage: 1.05, heal: 0.45, draw: 1.7, buff: 1.35, summon: 2.0, destroy: 2.6, freeze: 1.15, armor: 0.55,
+  mana: 1.4, equip: 1.8, addKw: 1.5, buffWeapon: 1.4, status: 1.05,
+};
+function effectValue(e, card) {
+  let v = (OP_VALUE[e.op] || 0) * (e.v || 1);
+  if (e.op === 'buff') v = ((e.x?.atk || 0) * 1.25 + (e.x?.hp || 0) * 0.95) * (e.t === 'friendlyMinion' ? 1 : e.t === 'allFriendlyMinions' || e.t === 'otherFriendlyMinions' ? 1.7 : 0.9);
+  if (e.op === 'damage') { if (e.t === 'allEnemyMinions') v *= 2.2; if (e.t === 'anyCharacter' || e.t === 'enemyCharacter') v *= 1.15; if (e.t === 'allCharacters' || e.t === 'allMinions') v *= 1.9; if (e.t === 'randomEnemyMinion') v *= 0.8; }
+  if (e.op === 'heal') { if (e.t === 'friendlyHero' || e.t === 'anyCharacter') v *= 1; else v *= 0.8; }
+  if (e.op === 'summon') v = (effectValueRawCard(e.cardId) || 3) * (e.v || 1) * 0.9;
+  if (e.op === 'status') { const sw = { str: 1.7, dex: 1.4, regen: 1.1, thorns: 1.2, plating: 1.0, ritual: 1.8, weak: 1.2, vuln: 1.1, poison: 1.2 }; v = (e.v || 1) * (sw[e.status] || 1) * (e.t === 'friendlyHero' || e.t === 'anyCharacter' ? 1 : 1.1); }
+  if (e.op === 'addKw') { const kw = { taunt: 0.6, divineShield: 1.4, poisonous: 1.8, lifesteal: 0.9, windfury: 1.5, stealth: 0.7, reborn: 1.6 }[e.kw] || 0.6; v = kw; }
+  return v;
+}
+function effectValueRawCard(id) {
+  const c = V5_CARDS[id]; if (!c) return 0;
+  return (c.atk || 0) + (c.hp || 0);
+}
+
+export function cardRating(cardOrId, upgraded = false) {
+  const id = typeof cardOrId === 'string' ? cardOrId : cardOrId.cardId;
+  const base = V5_CARDS[id]; if (!base) return 0;
+  const c = upgraded ? (V5_CARDS[id + '+'] || base) : base;
+  let v = 1.2 + (c.atk || 0) * 1.05 + (c.hp || c.dur || 0) * 0.92;
+  for (const k of c.kw || []) {
+    v += { taunt: 0.55, charge: 1.35, rush: 0.7, windfury: 1.45, divineShield: 1.25, lifesteal: 0.95, poisonous: 1.55, stealth: 0.65, spellDamage: 1.9, reborn: 1.65 }[k] || 0.5;
+  }
+  v += (c.spellPower || 0) * 1.1;
+  for (const e of c.effects || []) {
+    let ev = effectValue(e, c);
+    if (e.trigger === 'deathrattle') ev *= 0.85;
+    if (e.trigger === 'spell') ev *= 1.12;
+    if (c.type === 'minion' && e.trigger === 'battlecry') ev *= 0.95;
+    v += ev;
+  }
+  for (const e of c.combo || []) v += effectValue(e, c) * 0.55;
+  if (c.overload) v -= c.overload * 0.9;
+  // 费用效率：高费牌需要更强的效果才值得
+  v = v - (c.cost || 0) * 0.55;
+  if (c.cost === 0) v += 0.4;
+  return Math.max(0.5, v);
+}
+
+export function deckStrengthOf(heroId, deck) {
+  const cards = (deck || []).map((c) => (typeof c === 'string' ? { cardId: c, upgraded: false } : c)).filter((c) => V5_CARDS[c.cardId]);
+  if (!cards.length) return 0;
+  let sum = 0, synergy = 0;
+  const tags = new Map();
+  for (const c of cards) {
+    sum += cardRating(c.cardId, c.upgraded);
+    for (const t of cardTags(c.cardId)) tags.set(t, (tags.get(t) || 0) + 1);
+  }
+  for (const [a, b, s] of SYNERGY) if ((tags.get(a) || 0) > 0 && (tags.get(b) || 0) > 0) synergy += s * Math.min(3, Math.min(tags.get(a), tags.get(b))) * 0.45;
+  const avg = sum / cards.length;
+  return (avg * 18 + Math.min(18, synergy));
+}
+
+export function buildAdaptiveDeck(heroId, seed = 1, targetPower = 80, size = 24) {
+  const rng = rngFrom(seed * 7919 + 17);
+  const pool = poolFor(heroId).filter((id) => V5_CARDS[id] && !V5_CARDS[id].token && ['common', 'rare', 'epic', 'legendary'].includes(V5_CARDS[id].rarity));
+  if (!pool.length) return Array.from({ length: size }, () => 'n_foxcub');
+  const targetAvg = Math.max(2.2, targetPower / 18);
+  const scored = pool.map((id) => ({ id, score: cardRating(id), cost: V5_CARDS[id].cost }));
+  const scoreOf = new Map(scored.map((s) => [s.id, s.score]));
+  // 加入少量随机扰动，让同一种子强度附近也能生成不同构筑
+  for (const s of scored) s.jitter = s.score + (rng() - 0.5) * 1.6;
+  const sorted = scored.slice().sort((a, b) => a.jitter - b.jitter);
+  const pickFrom = (cands, want) => {
+    let best = cands[0], bestD = Infinity;
+    const tries = Math.min(cands.length, 7);
+    for (let i = 0; i < tries; i++) {
+      const c = cands[Math.floor(rng() * cands.length)];
+      if (!c) continue;
+      const d = Math.abs(c.score - want) + rng() * 1.2;
+      if (d < bestD) { bestD = d; best = c; }
+    }
+    return best;
+  };
+  const curve = size <= 22 ? { 1: 3, 2: 4, 3: 4, 4: 4, 5: 2, 6: 1, 7: 1, 8: 1 } : size <= 24 ? { 1: 3, 2: 5, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1, 8: 1 } : { 1: 4, 2: 6, 3: 6, 4: 5, 5: 3, 6: 2, 7: 1, 8: 1 };
+  const count = {}, deck = [];
+  let sum = 0;
+  for (const cost of Object.keys(curve).map(Number)) {
+    let need = curve[cost] || 0;
+    let cands = sorted.filter((s) => s.cost === cost);
+    // 低目标时先排除明显超模的单卡，避免低保曲线被高费炸弹拉高
+    const capped = cands.filter((s) => s.score <= targetAvg + 3.2 + (cost <= 3 ? 0.6 : 0));
+    if (capped.length >= 2) cands = capped;
+    let guard = 0;
+    while (need > 0 && guard++ < 80 && deck.length < size) {
+      const avail = cands.filter((s) => (count[s.id] || 0) < 2);
+      if (!avail.length) break;
+      const pickC = pickFrom(avail, targetAvg + (deck.length / Math.max(1, size) - 0.5) * 1.2);
+      count[pickC.id] = (count[pickC.id] || 0) + 1; deck.push(pickC.id); sum += pickC.score; need -= 1;
+    }
+  }
+  // 补满：把平均分往目标靠拢
+  let guard = 0;
+  while (deck.length < size && guard++ < 300) {
+    const currentAvg = sum / Math.max(1, deck.length);
+    const avail = sorted.filter((s) => (count[s.id] || 0) < 2);
+    if (!avail.length) break;
+    let cands = avail.filter((s) => s.score <= Math.max(targetAvg + 1.2, currentAvg + 0.8));
+    if (!cands.length) cands = avail.slice(0, Math.min(6, avail.length));
+    const pickC = pickFrom(cands, targetAvg - 0.3);
+    count[pickC.id] = (count[pickC.id] || 0) + 1; deck.push(pickC.id); sum += pickC.score;
+  }
+  // 强制校准：超目标就把最高分牌换成最低分的可用牌；不足则反向补强（每张最多 2 张）
+  const byScoreAsc = scored.slice().sort((a, b) => a.score - b.score);
+  let fix = 0;
+  while (deck.length && sum / deck.length > targetAvg + 0.22 && fix++ < 120) {
+    let hi = -1, hiScore = -1;
+    for (let i = 0; i < deck.length; i++) { const s = scoreOf.get(deck[i]) ?? 0; if (s > hiScore) { hiScore = s; hi = i; } }
+    if (hi < 0) break;
+    const oldId = deck[hi];
+    // 选满足数量上限的最低分牌（带少量随机）
+    const lows = byScoreAsc.filter((s) => s.score < hiScore - 0.15 && (count[s.id] || 0) < 2);
+    if (!lows.length) break;
+    const rep = lows[Math.floor(rng() * Math.min(4, lows.length))];
+    count[oldId] -= 1; count[rep.id] = (count[rep.id] || 0) + 1;
+    deck[hi] = rep.id; sum += rep.score - hiScore;
+  }
+  fix = 0;
+  while (deck.length && sum / deck.length < targetAvg - 0.5 && fix++ < 60) {
+    let lo = -1, loScore = 1e9;
+    for (let i = 0; i < deck.length; i++) { const s = scoreOf.get(deck[i]) ?? 0; if (s < loScore) { loScore = s; lo = i; } }
+    if (lo < 0) break;
+    const oldId = deck[lo];
+    const highs = byScoreAsc.slice().reverse().filter((s) => s.score > loScore + 0.4 && (count[s.id] || 0) < 2);
+    if (!highs.length) break;
+    const rep = highs[Math.floor(rng() * Math.min(4, highs.length))];
+    count[oldId] -= 1; count[rep.id] = (count[rep.id] || 0) + 1;
+    deck[lo] = rep.id; sum += rep.score - loScore;
+  }
+  return deck.slice(0, size);
+}
+
+// ---------------------------------------------------------------- 联动分析
+const SYNERGY = [
+  ['spellDamage', 'cheapSpell', 1.9, '法术伤害随从 + 低费法术：每张低费法术都能多打伤害'],
+  ['divineShield', 'buff', 1.5, '圣盾随从 + 增益：护盾保住场面，增益滚大雪球'],
+  ['taunt', 'heal', 1.3, '嘲讽随从 + 治疗：护住英雄，拖到后期'],
+  ['deathrattle', 'summon', 1.4, '亡语随从 + 召唤：铺场链源源不断'],
+  ['weapon', 'str', 1.5, '武器 + 力量/攻击加成：英雄每回合稳定输出'],
+  ['rush', 'buff', 1.3, '突袭随从 + 增益：当回合解场抢节奏'],
+  ['poisonous', 'stealth', 1.7, '潜行 + 剧毒：无法被选中的必杀威胁'],
+  ['freeze', 'aoe', 1.5, '冻结 + 群体伤害：控住场面再清场'],
+  ['combo', 'comboFodder', 1.6, '连击牌 + 低费启动牌：先打低费牌即可触发连击额外效果'],
+  ['overload', 'aoe', 1.1, '过载高爆发 + 群解：爆发回合后清理场面'],
+  ['reborn', 'buff', 1.4, '复生随从 + 增益：死一次还能再站场'],
+  ['battlecry', 'draw', 1.2, '战吼 + 过牌：资源不断，持续施压'],
+  ['armor', 'thorns', 1.3, '护甲/荆棘 + 防御：让快攻无从下手'],
+];
+
+export function cardTags(cardOrId) {
+  const id = typeof cardOrId === 'string' ? cardOrId : cardOrId.cardId;
+  const c = V5_CARDS[id]; if (!c) return [];
+  const t = new Set();
+  for (const k of c.kw || []) t.add(k);
+  if (c.cost <= 2) t.add('cheapSpell');
+  if (c.cost <= 2 && !(c.combo?.length)) t.add('comboFodder');
+  if (c.type === 'weapon') t.add('weapon');
+  if (c.overload) t.add('overload');
+  if (c.combo?.length) t.add('combo');
+  if (c.spellPower) t.add('spellDamage');
+  if (c.type === 'spell' && c.cost <= 3) t.add('cheapSpell');
+  for (const e of [...(c.effects || []), ...(c.combo || [])]) {
+    if (e.trigger === 'battlecry') t.add('battlecry');
+    if (e.trigger === 'deathrattle') t.add('deathrattle');
+    if (e.op === 'buff') t.add('buff');
+    if (e.op === 'heal') t.add('heal');
+    if (e.op === 'draw') t.add('draw');
+    if (e.op === 'damage') { t.add('damage'); if (/allEnemy|allMinions|allCharacters/.test(e.t || '')) t.add('aoe'); }
+    if (e.op === 'freeze') t.add('freeze');
+    if (e.op === 'armor') t.add('armor');
+    if (e.op === 'summon') t.add('summon');
+    if (e.op === 'status' && e.status === 'str') t.add('str');
+    if (e.op === 'status' && e.status === 'thorns') t.add('thorns');
+    if (e.op === 'status' && e.status === 'regen') t.add('heal');
+  }
+  if (c.type === 'spell') t.add('spell');
+  return [...t];
+}
+
+function cardName(id, upgraded) { const c = upgraded ? V5_CARDS[id + '+'] : V5_CARDS[id]; return c?.name || id; }
+
+export function analyzeCombos(deck) {
+  const cards = (deck || []).map((c) => (typeof c === 'string' ? { cardId: c, upgraded: false } : c)).filter((c) => V5_CARDS[c.cardId]);
+  const uniq = new Map();
+  for (const c of cards) { const k = c.cardId + (c.upgraded ? '+' : ''); if (!uniq.has(k)) uniq.set(k, { cardId: c.cardId, upgraded: c.upgraded, count: 0, tags: new Set(cardTags(c.cardId)) }); uniq.get(k).count += 1; }
+  const list = [...uniq.values()];
+  const out = [];
+  for (let i = 0; i < list.length; i++) for (let j = i; j < list.length; j++) {
+    if (i === j && list[i].count < 2) continue;
+    let best = null;
+    for (const [a, b, score, why] of SYNERGY) {
+      const hasA = list[i].tags.has(a) && list[j].tags.has(b);
+      const hasB = list[i].tags.has(b) && list[j].tags.has(a);
+      if (hasA || hasB) {
+        const mult = Math.min(3, list[i].count, list[j].count) * (i === j ? 0.7 : 1);
+        if (!best || score > best.score) best = { a: cardName(list[i].cardId, list[i].upgraded), b: cardName(list[j].cardId, list[j].upgraded), score: +(score * mult).toFixed(1), why };
+      }
+    }
+    if (best) out.push(best);
+  }
+  out.sort((x, y) => y.score - x.score);
+  // 去重名称组合
+  const seen = new Set(); const res = [];
+  for (const c of out) { const k = [c.a, c.b].sort().join('|') + c.why; if (!seen.has(k)) { seen.add(k); res.push(c); } if (res.length >= 6) break; }
+  return res;
+}
+
+export function analyzeDeck(heroId, deckList, opts = {}) {
+  const cards = (deckList || []).map((c) => (typeof c === 'string' ? { cardId: c, upgraded: false } : { cardId: c.cardId, upgraded: !!c.upgraded })).filter((c) => V5_CARDS[c.cardId]);
+  const curve = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  const types = { minion: 0, spell: 0, weapon: 0 };
+  const kw = {}; const tagCount = {};
+  let costSum = 0, ratingSum = 0;
+  for (const c of cards) {
+    const card = c.upgraded ? (V5_CARDS[c.cardId + '+'] || V5_CARDS[c.cardId]) : V5_CARDS[c.cardId];
+    curve[Math.min(10, card.cost || 0)] += 1; types[card.type] = (types[card.type] || 0) + 1;
+    costSum += card.cost || 0; ratingSum += cardRating(c.cardId, c.upgraded);
+    for (const k of card.kw || []) kw[k] = (kw[k] || 0) + 1;
+    for (const t of new Set(cardTags(c.cardId))) tagCount[t] = (tagCount[t] || 0) + 1;
+  }
+  const avgCost = cards.length ? costSum / cards.length : 0;
+  const avgRating = cards.length ? ratingSum / cards.length : 0;
+  const combos = analyzeCombos(cards);
+  const archetype = (() => {
+    if (!cards.length) return '空牌组';
+    if ((tagCount.spell || 0) >= cards.length * 0.55) return '法术流';
+    if ((tagCount.taunt || 0) + (tagCount.heal || 0) >= cards.length * 0.35) return '控制 / 防守';
+    if ((tagCount.rush || 0) + (tagCount.charge || 0) + (tagCount.weapon || 0) >= cards.length * 0.25) return '节奏进攻';
+    if ((tagCount.deathrattle || 0) + (tagCount.summon || 0) >= cards.length * 0.25) return '铺场亡语';
+    if ((tagCount.combo || 0) + (tagCount.stealth || 0) + (tagCount.poisonous || 0) >= cards.length * 0.2) return '连击刺客';
+    return '中速均衡';
+  })();
+
+  // 对局模拟：任意数量卡组都可以直接参战；传入 envDecks 时与炉石标准/狂野环境卡组逐一对局
+  const games = opts.games ?? 12;
+  let wins = 0, draws = 0, played = 0, totalTurns = 0;
+  const envRecord = { games: 0, wins: 0, draws: 0, byFormat: {}, byDeck: [] };
+  if (cards.length && games > 0) {
+    const playDeck = cards.map((c) => ({ cardId: c.cardId, upgraded: c.upgraded }));
+    const envDecks = (opts.envDecks || []).filter((d) => d && V5_CARDS[d.heroId] === undefined && Array.isArray(d.deck) && d.deck.length && d.heroId);
+    if (envDecks.length) {
+      // 公平基准：环境卡组固定 30 张；任意张数（含 18 张起始牌组）的自定义卡组不足 30 张时循环补齐到 30 张再参战
+      if (playDeck.length < 30) { const base = playDeck.slice(); for (let i = playDeck.length; i < 30; i++) playDeck.push({ ...base[i % base.length] }); }
+      // 均匀抽取最多 `games` 套环境卡组（若环境卡组更少则每套打多局）
+      const picks = [];
+      if (envDecks.length <= games) { for (let i = 0; i < games; i++) picks.push(envDecks[i % envDecks.length]); }
+      else { for (let i = 0; i < games; i++) picks.push(envDecks[Math.floor((i + 0.5) * envDecks.length / games)]); }
+      for (let i = 0; i < picks.length; i++) {
+        const opp = picks[i]; const fmt = opp.format || 'standard';
+        const state = createBattle({
+          heroId: heroId || 'blade', enemyHeroId: opp.heroId, seed: (opts.seed || 1) * 977 + i * 53 + 11,
+          playerDeck: playDeck, enemyDeck: opp.deck.map((id) => (typeof id === 'string' ? { cardId: id, upgraded: false } : id)),
+        });
+        autoPlayBattle(state, { maxTurns: 100, maxSteps: 2600, fast: true });
+        const won = state.winner === 'player', drew = state.winner === 'draw';
+        if (won) wins += 1; else if (drew) draws += 1;
+        played += 1; totalTurns += state.turn;
+        envRecord.games += 1; if (won) envRecord.wins += 1; else if (drew) envRecord.draws += 1;
+        const bf = envRecord.byFormat[fmt] || (envRecord.byFormat[fmt] = { games: 0, wins: 0, draws: 0 });
+        bf.games += 1; if (won) bf.wins += 1; else if (drew) bf.draws += 1;
+        envRecord.byDeck.push({ id: opp.id, name: opp.name, format: fmt, era: opp.era, arch: opp.archetype, result: won ? '胜' : drew ? '平' : '负', turns: state.turn });
+      }
+    } else {
+      for (let i = 0; i < games; i++) {
+        const enemyHero = CLASSES[(i + (opts.seed || 1)) % CLASSES.length];
+        const enemyDeck = buildDeck(enemyHero, (opts.seed || 1) * 131 + i * 7 + 3);
+        const state = createBattle({
+          heroId: heroId || 'blade', enemyHeroId: enemyHero, seed: (opts.seed || 1) * 977 + i * 53 + 11,
+          playerDeck: playDeck, enemyDeck,
+        });
+        autoPlayBattle(state, { maxTurns: 100, maxSteps: 2600, fast: true });
+        if (state.winner === 'player') wins += 1; else if (state.winner === 'draw') draws += 1;
+        played += 1; totalTurns += state.turn;
+      }
+    }
+  }
+  const winrate = played ? (wins + draws * 0.5) / played : 0;
+  const score = Math.round(avgRating * 10 + combos.reduce((s, c) => s + c.score, 0) * 2 + (curve[1] + curve[2]) * 0.4);
+  const fmtRate = (f) => { const o = envRecord.byFormat[f]; return o && o.games ? +((o.wins + o.draws * 0.5) / o.games).toFixed(3) : null; };
+  return {
+    heroId, size: cards.length, avgCost: +avgCost.toFixed(1), avgRating: +avgRating.toFixed(1), curve, types, keywords: kw,
+    combos, archetype, games: played, wins, draws, winrate: +winrate.toFixed(3),
+    avgTurns: played ? +(totalTurns / played).toFixed(1) : 0, score,
+    envRecord: envRecord.games ? {
+      games: envRecord.games, wins: envRecord.wins, draws: envRecord.draws,
+      winrate: +((envRecord.wins + envRecord.draws * 0.5) / envRecord.games).toFixed(3),
+      standardWinrate: fmtRate('standard'), wildWinrate: fmtRate('wild'), byDeck: envRecord.byDeck,
+    } : null,
+    verdict: winrate >= 0.66 ? '强势牌组：可冲击更高天梯 / 更高幕数' : winrate >= 0.45 ? '均衡牌组：运营得当就有较高通关率' : '偏弱牌组：建议补充低费随从与联动 combo',
+    suggestions: suggest(cards, curve, combos),
+  };
+}
+
+/** 独立对局模拟：A 用 heroA/deckA 对阵 B 用 heroB/deckB（双方均由自训练 AI 驾驶），返回 A 的胜率 */
+export function simulateMatchup(heroA, deckA, heroB, deckB, opts = {}) {
+  const games = opts.games ?? 4; const seed = opts.seed ?? 1;
+  const A = (deckA || []).map((c) => (typeof c === 'string' ? { cardId: c, upgraded: false } : c));
+  const B = (deckB || []).map((c) => (typeof c === 'string' ? { cardId: c, upgraded: false } : c));
+  let wins = 0, draws = 0, turns = 0;
+  for (let i = 0; i < games; i++) {
+    const swap = opts.swap && i % 2 === 1;
+    const state = createBattle({
+      heroId: swap ? heroB : heroA, enemyHeroId: swap ? heroA : heroB, seed: (seed * 977 + i * 131 + 7) >>> 0,
+      playerDeck: swap ? B : A, enemyDeck: swap ? A : B,
+    });
+    autoPlayBattle(state, { maxTurns: opts.maxTurns || 100, maxSteps: opts.maxSteps || 2800, fast: true });
+    turns += state.turn;
+    const winnerIsA = swap ? state.winner === 'enemy' : state.winner === 'player';
+    if (winnerIsA) wins += 1; else if (state.winner === 'draw') draws += 1;
+  }
+  return { games, wins, draws, losses: games - wins - draws, winrate: games ? +((wins + draws * 0.5) / games).toFixed(3) : 0, avgTurns: games ? +(turns / games).toFixed(1) : 0 };
+}
+function suggest(cards, curve, combos) {
+  const out = [];
+  if (!cards.length) return ['牌组为空：先在收藏 / 构筑里加入卡牌'];
+  if (curve[1] + curve[2] < Math.max(2, cards.length * 0.25)) out.push('低费牌偏少：容易被快攻压制，建议增加 1–2 费随从');
+  if (curve[6] + curve[7] + curve[8] + curve[9] + curve[10] > cards.length * 0.25) out.push('高费牌偏多：容易卡手，可减少 6 费以上卡牌');
+  if (!combos.length) out.push('缺少明显联动：尝试加入「法术伤害 + 低费法术」或「圣盾 + 增益」等组合');
+  if ((curve[1] || 0) === 0) out.push('没有 1 费牌：起手可能空过，加入 1 费随从或低费法术');
+  return out;
+}
+
+// ---------------------------------------------------------------- 决策
+export function chooseAction(state, side = state.active, opts = {}) {
+  if (state.winner || side !== state.active) return { type: 'end' };
+  const level = opts.level || (opts.fast ? 'fast' : 'normal');
+  const wantSeqOut = !!opts.sequence;
+  const wrap = (x) => (x && x.type === 'seq' && !wantSeqOut ? x.actions[0] : x);
+  const t0 = Date.now();
+  const budget = opts.budget ?? (level === 'fast' ? 12 : 10);
+  const base = evalState(state, side);
+  const acts = enumerateActions(state, side, { positions: false });
+  let best = { type: 'end' };
+  let bestVal = base + 0.02;
+
+  // 1) 单步：斩杀 / 最优单动作
+  const scored = [];
+  for (const a of acts) {
+    if (a.type === 'end') continue;
+    const sim = cloneState(state);
+    applyAction(sim, side, a, null);
+    let val = evalState(sim, side);
+    if (sim.winner === side) return a;
+    if (a.type === 'attack') val += 0.25;
+    scored.push({ a, sim, val });
+    if (val > bestVal) { bestVal = val; best = a; }
+    if (Date.now() - t0 > budget && level === 'fast') break;
+  }
+
+  // 2) 多步束搜索：把本回合能打出的连招（多张牌 / 攻击 / 英雄技能）一次排好
+  const wantSeq = level !== 'fast' || wantSeqOut;
+  if (wantSeq) {
+    const beamWidth = opts.beam || 4;
+    const maxDepth = opts.depth ?? 2;
+    let beam = [{ state, seq: [], val: base }];
+    for (let d = 0; d < maxDepth; d++) {
+      const next = [];
+      for (const node of beam) {
+        if (Date.now() - t0 > budget * 2) break;
+        const s = node.state;
+        if (s.winner === side) { if (node.seq.length && 100000 > bestVal) return wrap(seqResult(node.seq)); continue; }
+        if (s.winner) continue;
+        const as = enumerateActions(s, side, { positions: false });
+        for (const a of as) {
+          if (a.type === 'end') continue;
+          const sim = cloneState(s);
+          applyAction(sim, side, a, null);
+          const v = evalState(sim, side) + (a.type === 'attack' ? 0.12 : 0);
+          if (sim.winner === side) return wrap(seqResult([...node.seq, a]));
+          if (v > bestVal) { bestVal = v; best = seqResult([...node.seq, a]); }
+          next.push({ state: sim, seq: [...node.seq, a], val: v });
+        }
+      }
+      if (!next.length) break;
+      next.sort((x, y) => y.val - x.val);
+      beam = next.slice(0, beamWidth);
+    }
+  }
+  // 3) 僵局破解：随从攻击次数不用就作废——即使交换略亏，也要换掉对方随从打破僵持
+  if (best.type === 'end' && scored.length) {
+    let atk = scored.filter((x) => x.a.type === 'attack').sort((x, y) => y.val - x.val)[0];
+    if (atk && atk.val > base - 1.0) best = atk.a;
+  }
+  return wrap(best);
+}
+function seqResult(seq) { return seq.length === 1 ? seq[0] : { type: 'seq', actions: seq }; }
+
+export function autoPlayBattle(state, opts = {}) {
+  const maxTurns = opts.maxTurns || 160;
+  let steps = 0;
+  const limit = opts.maxSteps || 4000;
+  const spectator = opts.spectator || null;
+  while (!state.winner && state.turn <= maxTurns && steps < limit) {
+    const sideNow = state.active;
+    const before = state.turn;
+    let inner = 0, ended = false;
+    // 同一个回合内持续选择最优动作，直到 AI 选择结束回合（或回合/胜负变化）
+    while (!state.winner && state.active === sideNow && state.turn === before && inner++ < 80 && steps < limit) {
+      const a = chooseAction(state, sideNow, { level: 'fast', fast: true, ...(opts.aiOpts || {}) });
+      const list = a.type === 'seq' ? a.actions : [a];
+      for (const one of list) {
+        if (state.winner || state.active !== sideNow) break;
+        const ev = [];
+        applyAction(state, sideNow, one, ev);
+        steps += 1;
+        if (spectator) spectator(ev, state);
+        if (one.type === 'end') { ended = true; break; }
+      }
+      if (ended) break;
+      // 防止非法 / 无效动作导致死循环
+      if (a.type === 'end') break;
+    }
+    if (!state.winner && state.active === sideNow && state.turn === before) applyAction(state, sideNow, { type: 'end' }, []);
+  }
+  if (!state.winner) state.winner = state.players.player.hp >= state.players.enemy.hp ? 'player' : 'enemy';
+  return state;
+}
+
+// 构筑一套 30 张的 AI / 测试牌组：按费用曲线 + 稀有度随机抽取，保证每张最多 2 张
+export function buildDeck(heroId, seed = 1, size = 30) {
+  const rng = rngFrom(seed * 7919 + 13);
+  const pool = poolFor(heroId).filter((id) => V5_CARDS[id] && !V5_CARDS[id].token).slice();
+  const deck = [];
+  const count = {};
+  const curveTarget = { 1: 6, 2: 8, 3: 7, 4: 5, 5: 2, 6: 1, 7: 1 };
+  const byCost = (c) => pool.filter((id) => V5_CARDS[id].cost === c);
+  for (const cost of Object.keys(curveTarget).map(Number)) {
+    let need = curveTarget[cost];
+    if (size < 30) need = Math.ceil(need * size / 30);
+    let guard = 0;
+    while (need > 0 && guard++ < 80 && deck.length < size) {
+      const cands = byCost(cost).filter((id) => (count[id] || 0) < 2);
+      if (!cands.length) break;
+      const id = cands[Math.floor(rng() * cands.length)];
+      count[id] = (count[id] || 0) + 1;
+      deck.push(id); need -= 1;
+    }
+  }
+  let guard = 0;
+  while (deck.length < size && guard++ < 300) {
+    const cands = pool.filter((id) => (count[id] || 0) < 2);
+    if (!cands.length) break;
+    const id = cands[Math.floor(rng() * cands.length)];
+    count[id] = (count[id] || 0) + 1; deck.push(id);
+  }
+  return deck.slice(0, size);
+}
+
+export function quickBattle(heroId, enemyHeroId, seed = 1, opts = {}) {
+  const state = createBattle({
+    heroId, enemyHeroId, seed,
+    playerDeck: opts.playerDeck || buildDeck(heroId, seed + 1),
+    enemyDeck: opts.enemyDeck || buildDeck(enemyHeroId, seed + 2),
+    playerHp: opts.playerHp, playerMaxHp: opts.playerMaxHp,
+    enemyHp: opts.enemyHp, enemyMaxHp: opts.enemyMaxHp,
+  });
+  return autoPlayBattle(state, opts);
+}
+
+export { CLASSES, NEUTRAL_IDS };

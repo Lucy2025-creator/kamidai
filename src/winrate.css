@@ -1,0 +1,109 @@
+/* ============================================================
+   KAMIDAI — KamiNet win-rate UI (new file)
+   - battle HUD indicator (.wr-hud)
+   - replay win-rate timeline + step review (.rd-wr-*, .wr-tl-*, .rd-stepbar, .rd-act-*)
+   - AI Lab direct challenge card (.ailab-challenge, .aic-*)
+   Imported by Battle.tsx / Replays.tsx / AILab.tsx.
+   ============================================================ */
+
+/* ---------- battle HUD: KamiNet 胜率 ---------- */
+.wr-hud { box-sizing: border-box; width: 276px; pointer-events: auto; padding: 8px 11px 9px; border-radius: 12px; background: rgba(15, 18, 26, .82); border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(8px); display: flex; flex-direction: column; gap: 6px; cursor: help; }
+.wr-hud-head { display: flex; align-items: baseline; gap: 6px; line-height: 1; white-space: nowrap; }
+.wr-hud-kami { font-size: 9.5px; letter-spacing: .8px; font-weight: 700; color: #8fb4e8; text-transform: uppercase; }
+.wr-hud-label { font-size: 12px; color: #c8d0dc; }
+.wr-hud-pct { margin-left: auto; font-size: 19px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: #f3ede2; transition: color .25s ease; }
+.wr-hud.good .wr-hud-pct { color: #7de0c5; }
+.wr-hud.even .wr-hud-pct { color: #ffd27a; }
+.wr-hud.bad .wr-hud-pct { color: #ff8f7a; }
+.wr-hud.na .wr-hud-pct { color: #8f99aa; }
+.wr-hud-bar { position: relative; height: 8px; border-radius: 5px; background: #0d1118; border: 1px solid rgba(255, 255, 255, .08); overflow: hidden; }
+.wr-hud-bar i { display: block; height: 100%; border-radius: 4px; background: #5b6474; transition: width .35s ease, background .35s ease; }
+.wr-hud.good .wr-hud-bar i { background: linear-gradient(90deg, #3d9a83, #65d6bd); }
+.wr-hud.even .wr-hud-bar i { background: linear-gradient(90deg, #b98a44, #ecc688); }
+.wr-hud.bad .wr-hud-bar i { background: linear-gradient(90deg, #b54850, #e16b70); }
+.wr-hud-bar u { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .4); text-decoration: none; }
+
+/* ---------- replay: win-rate timeline & step review ---------- */
+.rd-wr-panel { background: #1a202c; border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; padding: 10px 12px 8px; margin-bottom: 10px; }
+.rd-wr-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.rd-wr-title { display: flex; align-items: baseline; gap: 3px 7px; flex-wrap: wrap; min-width: 0; }
+.rd-wr-kami { font-size: 9.5px; font-weight: 700; letter-spacing: .8px; color: #8fb4e8; text-transform: uppercase; }
+.rd-wr-title b { font-size: 14px; color: #f0e7d8; }
+.rd-wr-title em { font-style: normal; font-size: 10.5px; color: #8f99aa; }
+.rd-wr-now { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+.rd-wr-now-label { font-size: 10.5px; color: #8f99aa; }
+.rd-wr-value { font-size: 23px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: #f3ede2; }
+.rd-wr-value.good { color: #7de0c5; }
+.rd-wr-value.even { color: #ffd27a; }
+.rd-wr-value.bad { color: #ff8f7a; }
+.rd-wr-value.na { color: #8f99aa; }
+.rd-wr-delta { font-style: normal; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 6px; }
+.rd-wr-delta.up { color: #8fe0cd; background: rgba(104, 216, 194, .12); }
+.rd-wr-delta.down { color: #ffb1a6; background: rgba(222, 90, 98, .14); }
+.wr-tl-svg { display: block; width: 100%; height: auto; background: rgba(0, 0, 0, .18); border: 1px solid rgba(255, 255, 255, .05); border-radius: 9px; }
+.wr-tl-svg text { font-family: var(--sans, 'Noto Sans SC', sans-serif); }
+.wr-tl-grid { stroke: rgba(255, 255, 255, .06); stroke-width: 1; }
+.wr-tl-mid { stroke: rgba(255, 255, 255, .22); stroke-width: 1; stroke-dasharray: 4 4; }
+.wr-tl-axis { fill: #8f99aa; font-size: 10px; font-variant-numeric: tabular-nums; }
+.wr-tl-band { fill: rgba(236, 198, 136, .08); stroke: rgba(236, 198, 136, .22); stroke-width: 1; }
+.wr-tl-line { fill: none; stroke: #8fd8ff; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; opacity: .82; }
+.wr-tl-pt.clickable { cursor: pointer; }
+.wr-tl-dot { stroke: #10141c; stroke-width: 1.2; }
+.wr-tl-dot.action.player { fill: #7de0c5; }
+.wr-tl-dot.action.enemy { fill: #ff8f7a; }
+.wr-tl-dot.turn { fill: #ffd27a; }
+.wr-tl-dot.start { fill: #8fd8ff; }
+.wr-tl-ring { fill: none; stroke: #fff2d8; stroke-width: 1.6; }
+.wr-tl-pt:hover .wr-tl-dot { filter: brightness(1.3); }
+.rd-wr-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; }
+.rd-wr-legend { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: #9aa5b5; white-space: nowrap; }
+.rd-wr-legend .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.rd-wr-legend .dot.start { background: #8fd8ff; }
+.rd-wr-legend .dot.player { background: #7de0c5; }
+.rd-wr-legend .dot.enemy { background: #ff8f7a; }
+.rd-wr-legend .dot.turn { background: #ffd27a; }
+.rd-wr-hint { font-size: 10px; color: #7f8999; line-height: 1.5; margin-left: auto; }
+.rd-wr-empty { font-size: 11.5px; color: #8f99aa; background: rgba(255, 255, 255, .03); border: 1px dashed rgba(255, 255, 255, .12); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; line-height: 1.6; }
+.rd-stepbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; padding: 7px 9px; border-radius: 10px; background: #1a202c; border: 1px solid rgba(255, 255, 255, .07); }
+.rd-step-info { flex: 1; min-width: 170px; display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; font-size: 11px; color: #9aa5b5; }
+.rd-step-info b { color: #ffd889; }
+.rd-step-name { font-style: normal; color: #e3e8f0; font-size: 12px; }
+.rd-turn-wr { font-style: normal; font-size: 9.5px; margin-left: 5px; opacity: .72; font-variant-numeric: tabular-nums; }
+.rd-board-note { font-size: 10.5px; color: #9aa5b5; padding: 0 2px 4px; line-height: 1.55; }
+.rd-hint { font-style: normal; font-size: 10px; font-weight: 400; color: #7f8999; margin-left: 6px; }
+
+/* action list rows become step buttons (li keeps its .player/.enemy side tag styling) */
+.rd-actions-list li.rd-act-item { display: block; padding: 0; }
+.rd-actions-list li.rd-act-enditem { margin-top: 2px; padding-top: 4px; border-top: 1px dashed rgba(255, 255, 255, .09); }
+.rd-act-btn { display: flex; align-items: baseline; gap: 6px; width: 100%; min-width: 0; padding: 4px 6px; border-radius: 7px; background: transparent; border: 1px solid transparent; color: inherit; text-align: left; cursor: pointer; font: inherit; line-height: 1.4; transition: background .15s, border-color .15s; }
+.rd-act-btn:hover { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .08); }
+.rd-act-item.on .rd-act-btn { background: rgba(236, 198, 136, .1); border-color: rgba(236, 198, 136, .42); }
+.rd-act-idx { flex: none; width: 15px; font-style: normal; font-size: 10px; color: #7f8999; text-align: right; font-variant-numeric: tabular-nums; }
+.rd-act-btn b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-act-btn em { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-act-wr { flex: none; margin-left: auto; padding-left: 8px; font-style: normal; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: #7de0c5; }
+.rd-act-item.enemy .rd-act-wr { color: #ffb1a6; }
+.rd-act-enditem .rd-act-wr { color: #ffd27a; }
+
+/* ---------- AI Lab: direct challenge card ---------- */
+.ailab-challenge { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 14px 22px; align-items: center; margin-bottom: 16px; padding: 16px 20px; border-radius: 16px; background: linear-gradient(115deg, rgba(38, 29, 18, .84), rgba(16, 14, 28, .8) 55%, rgba(17, 22, 40, .82)); border: 1px solid rgba(236, 198, 136, .32); overflow: hidden; }
+.ailab-challenge::before { content: ''; position: absolute; right: -60px; top: -80px; width: 300px; height: 260px; background: radial-gradient(ellipse, rgba(236, 198, 136, .16), transparent 70%); pointer-events: none; }
+.ailab-challenge .aic-info, .ailab-challenge .aic-pick { position: relative; z-index: 1; min-width: 0; }
+.aic-info h2 { font-family: var(--kai, serif); font-size: 27px; color: #ffe8c5; letter-spacing: 1.5px; margin: 2px 0 6px; font-weight: 600; line-height: 1.25; }
+.aic-lv { display: inline-block; vertical-align: middle; margin-left: 8px; font-family: var(--sans, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 0; padding: 2px 8px; border-radius: 6px; color: #1b150e; background: linear-gradient(135deg, #ffe2ab, #c5904b); }
+.aic-info p { font-size: 12px; line-height: 1.75; color: #b8b3c8; max-width: 660px; }
+.aic-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.aic-tag { font-size: 10.5px; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .08); color: #b9c3d1; white-space: nowrap; }
+.aic-tag.gold { color: #ffd889; border-color: rgba(236, 198, 136, .35); background: rgba(236, 198, 136, .1); }
+.aic-pick { display: flex; flex-direction: column; gap: 8px; }
+.aic-field { display: flex; flex-direction: column; gap: 4px; }
+.aic-field > span { font-size: 10.5px; letter-spacing: 1px; color: #9aa5b5; }
+.aic-field select { width: 100%; height: 34px; padding: 0 10px; border-radius: 9px; background: rgba(11, 14, 22, .88); border: 1px solid rgba(255, 255, 255, .14); color: #e3e8f0; font-size: 12px; font-family: var(--sans, sans-serif); outline: none; cursor: pointer; }
+.aic-field select:hover { border-color: rgba(236, 198, 136, .45); }
+.aic-field select:focus-visible { border-color: rgba(236, 198, 136, .75); box-shadow: 0 0 0 2px rgba(236, 198, 136, .18); }
+.aic-btn { width: 100%; justify-content: center; margin-top: 2px; }
+.aic-sub { font-size: 10px; line-height: 1.55; color: #8f99aa; text-align: center; }
+@media (max-width: 900px) {
+  .ailab-challenge { grid-template-columns: 1fr; }
+  .rd-wr-hint { margin-left: 0; }
+}

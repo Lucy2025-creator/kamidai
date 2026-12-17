@@ -1,0 +1,53 @@
+/* ============================================================
+   KAMIDAI — 3-row board labels + unit role badges
+   Imported by Battle.tsx (and Replays.tsx for role chips).
+   ============================================================ */
+
+/* ---------- unit role chip on tokens ---------- */
+.ut-role {
+  display: inline-block; font-family: var(--sans);
+  font-size: 8.5px; line-height: 1; padding: 2px 4px; border-radius: 4px;
+  font-weight: 700; background: rgba(17, 11, 25, .92);
+  border: 1px solid rgba(255, 255, 255, .2); color: #ffe3b0;
+  text-shadow: 0 1px 1px #000; white-space: nowrap;
+}
+.ut-role.role-guard { color: #cfe8ff; border-color: rgba(140, 200, 255, .6); background: rgba(18, 34, 54, .92); }
+.ut-role.role-swordsman { color: #ffd0a0; border-color: rgba(255, 170, 110, .55); background: rgba(48, 26, 18, .92); }
+.ut-role.role-assassin { color: #d6c2ff; border-color: rgba(180, 140, 255, .6); background: rgba(34, 22, 58, .92); }
+.ut-role.role-archer { color: #a8f0d4; border-color: rgba(125, 224, 197, .6); background: rgba(14, 40, 36, .92); }
+.ut-role.role-caster { color: #a8e8ff; border-color: rgba(130, 210, 255, .6); background: rgba(14, 30, 52, .92); }
+
+/* ---------- three-row lane tags ---------- */
+.lane-tag.mid { opacity: .95; color: #ffe9bf; border-color: rgba(255, 215, 130, .4); background: rgba(28, 22, 12, .66); }
+
+/* ---------- placement / move slot boxes ---------- */
+.place-slot.mid { border-color: rgba(255, 215, 130, .9); }
+.place-slot.mid b { color: #ffe9bf; }
+.place-slot.front b { color: #ffd3be; }
+.place-slot.back b { color: #c5e1ff; }
+
+/* ---------- hover panel role line ---------- */
+.uhp-role {
+  display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px;
+  padding: 5px 8px; border-radius: 8px; background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+.uhp-role b { flex: none; font-size: 12px; color: #ffe3b0; letter-spacing: .5px; }
+.uhp-role span { font-size: 10.5px; line-height: 1.5; color: #aeb8c7; }
+
+/* ---------- replay role chip ---------- */
+.replay-slot .rs-role {
+  display: inline-block; margin-right: 3px; padding: 1px 4px; border-radius: 4px;
+  font-size: 9px; line-height: 1.2; background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .12); color: #ffe3b0;
+}
+.replay-slot .rs-role.role-guard { color: #cfe8ff; }
+.replay-slot .rs-role.role-assassin { color: #d6c2ff; }
+.replay-slot .rs-role.role-archer { color: #a8f0d4; }
+.replay-slot .rs-role.role-caster { color: #a8e8ff; }
+
+/* ---------- mobile tightening ---------- */
+@media (max-width: 720px) {
+  .ut-role { font-size: 6.5px; padding: 1px 2px; border-radius: 3px; }
+  .lane-tag.mid { font-size: 8px; padding: 1px 4px; }
+}

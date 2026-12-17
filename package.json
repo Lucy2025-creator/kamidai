@@ -1,0 +1,28 @@
+{
+  "name": "kamidai",
+  "private": true,
+  "version": "5.5.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5178",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5178",
+    "cards": "node scripts/generate-cards.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "ai:sync": "node scripts/sync-ai-stats.mjs",
+    "ai:eval": "node training/evaluate.mjs --games 160 --tag v3"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.178.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.178.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0"
+  }
+}

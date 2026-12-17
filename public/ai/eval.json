@@ -1,0 +1,144 @@
+{
+  "model": {
+    "version": "4",
+    "label": "KamiNet v4 · 三排战术",
+    "trained_at": "2026-12-15 23:27:11",
+    "params": 234129
+  },
+  "generated_at": "2026-12-15T15:29:49.260Z",
+  "games_per_matchup": 100,
+  "seconds": 145.3,
+  "tactics": true,
+  "configs": {
+    "greedy": {
+      "name": "贪心浪人",
+      "desc": "单步贪心 + 启发式估值"
+    },
+    "heuristic": {
+      "name": "军师搜索",
+      "desc": "两步束搜索 + 启发式"
+    },
+    "hand_deep": {
+      "name": "手算宗师",
+      "desc": "三步宽束搜索 + 纯启发式（无神经网络）"
+    },
+    "kami_l3": {
+      "name": "KamiNet·影舞",
+      "desc": "KamiNet 估值 + 两步搜索"
+    },
+    "kami_l4": {
+      "name": "KamiNet·深谋",
+      "desc": "KamiNet 估值 + 更宽的两步束搜索"
+    },
+    "kami_l5": {
+      "name": "KamiNet·神域",
+      "desc": "KamiNet 估值 + 三步宽束搜索"
+    }
+  },
+  "matchups": [
+    {
+      "a": "kami_l5",
+      "b": "greedy",
+      "aName": "KamiNet·神域",
+      "bName": "贪心浪人",
+      "games": 100,
+      "aWins": 85,
+      "bWins": 14,
+      "draws": 1,
+      "aWinRate": 0.859,
+      "bWinRate": 0.141
+    },
+    {
+      "a": "kami_l5",
+      "b": "heuristic",
+      "aName": "KamiNet·神域",
+      "bName": "军师搜索",
+      "games": 100,
+      "aWins": 54,
+      "bWins": 46,
+      "draws": 0,
+      "aWinRate": 0.54,
+      "bWinRate": 0.46
+    },
+    {
+      "a": "kami_l5",
+      "b": "hand_deep",
+      "aName": "KamiNet·神域",
+      "bName": "手算宗师",
+      "games": 100,
+      "aWins": 49,
+      "bWins": 51,
+      "draws": 0,
+      "aWinRate": 0.49,
+      "bWinRate": 0.51
+    },
+    {
+      "a": "kami_l5",
+      "b": "kami_l4",
+      "aName": "KamiNet·神域",
+      "bName": "KamiNet·深谋",
+      "games": 100,
+      "aWins": 58,
+      "bWins": 42,
+      "draws": 0,
+      "aWinRate": 0.58,
+      "bWinRate": 0.42
+    },
+    {
+      "a": "kami_l4",
+      "b": "heuristic",
+      "aName": "KamiNet·深谋",
+      "bName": "军师搜索",
+      "games": 100,
+      "aWins": 46,
+      "bWins": 54,
+      "draws": 0,
+      "aWinRate": 0.46,
+      "bWinRate": 0.54
+    },
+    {
+      "a": "kami_l3",
+      "b": "greedy",
+      "aName": "KamiNet·影舞",
+      "bName": "贪心浪人",
+      "games": 100,
+      "aWins": 73,
+      "bWins": 26,
+      "draws": 1,
+      "aWinRate": 0.737,
+      "bWinRate": 0.263
+    },
+    {
+      "a": "hand_deep",
+      "b": "heuristic",
+      "aName": "手算宗师",
+      "bName": "军师搜索",
+      "games": 100,
+      "aWins": 53,
+      "bWins": 47,
+      "draws": 0,
+      "aWinRate": 0.53,
+      "bWinRate": 0.47
+    },
+    {
+      "a": "heuristic",
+      "b": "greedy",
+      "aName": "军师搜索",
+      "bName": "贪心浪人",
+      "games": 100,
+      "aWins": 79,
+      "bWins": 20,
+      "draws": 1,
+      "aWinRate": 0.798,
+      "bWinRate": 0.202
+    }
+  ],
+  "ratings": {
+    "greedy": 1000,
+    "heuristic": 1258,
+    "hand_deep": 1288,
+    "kami_l3": 1179,
+    "kami_l4": 1232,
+    "kami_l5": 1289
+  }
+}

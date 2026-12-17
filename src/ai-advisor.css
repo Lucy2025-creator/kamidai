@@ -1,0 +1,62 @@
+/* AI advisor strip for planning decisions */
+.ai-advisor {
+  margin: 10px 0 12px; padding: 10px 12px 9px; border-radius: 13px;
+  background: linear-gradient(160deg, rgba(28, 23, 41, .94), rgba(15, 18, 27, .94));
+  border: 1px solid rgba(143, 180, 232, .28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .22);
+  color: #dfe6f1; font-family: var(--sans, 'Microsoft YaHei', sans-serif);
+}
+.ai-advisor-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ai-advisor-kicker { font-size: 9px; letter-spacing: 1.2px; font-weight: 700; color: #8fb4e8; }
+.ai-advisor-head b { font-size: 13px; color: #f1e8d8; font-weight: 700; }
+.ai-advisor-head em { font-style: normal; font-size: 10.5px; color: #98a2b3; }
+.ai-advisor-list { display: flex; flex-direction: column; gap: 4px; }
+.ai-advisor-row {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 10px;
+  padding: 5px 8px 6px; border-radius: 9px; background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .06); overflow: hidden;
+}
+.ai-advisor-row.top { border-color: rgba(143, 180, 232, .5); background: rgba(110, 150, 220, .12); }
+.ai-advisor-row.off { opacity: .45; }
+.ai-advisor-name { font-size: 12px; color: #e9edf4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 1; }
+.ai-advisor-row.top .ai-advisor-name { color: #fff2d6; font-weight: 600; }
+.ai-advisor-wr { font-size: 10.5px; font-variant-numeric: tabular-nums; white-space: nowrap; z-index: 1; }
+.ai-advisor-wr.up { color: #7de0c5; }
+.ai-advisor-wr.down { color: #ff9d8c; }
+.ai-advisor-wr.flat { color: #aeb8c8; }
+.ai-advisor-extra { font-size: 10px; color: #98a2b3; white-space: nowrap; z-index: 1; }
+.ai-advisor-rate { font-size: 12px; font-weight: 700; color: #cfe2ff; font-variant-numeric: tabular-nums; white-space: nowrap; z-index: 1; }
+.ai-advisor-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; pointer-events: none; }
+.ai-advisor-bar i { display: block; height: 100%; background: linear-gradient(90deg, rgba(110, 150, 220, .26), rgba(143, 180, 232, .06)); transition: width .3s ease; }
+.ai-advisor-foot { margin-top: 6px; font-size: 9.5px; line-height: 1.5; color: #8591a5; }
+.ai-advisor.compact { margin: 6px 0 8px; padding: 7px 9px 7px; }
+.ai-advisor.compact .ai-advisor-list { flex-direction: row; flex-wrap: wrap; gap: 5px; }
+.ai-advisor.compact .ai-advisor-row { flex: 1 1 150px; grid-template-columns: minmax(0, 1fr) auto; padding: 4px 7px 5px; }
+.ai-advisor.compact .ai-advisor-foot { display: none; }
+.ai-advisor.compact .ai-advisor-wr { grid-column: 1; grid-row: 2; font-size: 9.5px; line-height: 1.35; }
+.ai-advisor.compact .ai-advisor-rate { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 11px; }
+
+@media (max-width: 1024px) {
+  .ai-advisor { margin: 6px 0 8px; padding: 7px 9px; border-radius: 10px; }
+  .ai-advisor-head b { font-size: 12px; }
+  .ai-advisor-head em { font-size: 9.5px; }
+  .ai-advisor-name { font-size: 10.5px; }
+  .ai-advisor-wr { font-size: 9px; }
+  .ai-advisor-rate { font-size: 10.5px; }
+  .ai-advisor-foot { font-size: 8.5px; }
+  .ai-advisor.row, .ai-advisor-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+}
+
+/* Collection detail: AI balance report badge */
+.kui-ai-rating {
+  margin: 10px 0 0; padding: 8px 10px; border-radius: 10px;
+  background: linear-gradient(160deg, rgba(33, 42, 62, .9), rgba(19, 23, 34, .9));
+  border: 1px solid rgba(143, 180, 232, .28); color: #dfe6f1;
+}
+.kui-ai-rating-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.kui-ai-rating-head b { font-size: 12px; color: #f1e8d8; }
+.kui-ai-rating-head span { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kui-ai-rating-head span.up { color: #7de0c5; }
+.kui-ai-rating-head span.down { color: #ff9d8c; }
+.kui-ai-rating-head span.flat { color: #aeb8c8; }
+.kui-ai-rating-note { margin-top: 3px; font-size: 10px; line-height: 1.5; color: #8591a5; }

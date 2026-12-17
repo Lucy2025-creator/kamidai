@@ -1,0 +1,110 @@
+/* ============================================================
+   KAMIDAI v2 — 2D anime art layer
+   ============================================================ */
+.card-art-img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 45%; }
+.card-art { background: #14101f; }
+.card-mini-art .card-art-img, .deck-tile-art .card-art-img, .po-mini-art .card-art-img { width: 100%; height: 100%; object-fit: cover; }
+.card-art-shade { background: linear-gradient(180deg, rgba(6,5,12,.62) 0%, rgba(6,5,12,.08) 28%, transparent 58%, rgba(6,5,12,.68) 100%) !important; }
+.card-art-top .card-type-pill { background: rgba(13, 10, 22, .68) !important; border-color: rgba(255,255,255,.28) !important; color: #fff4e1 !important; backdrop-filter: blur(4px); font-weight: 700; }
+.card-title { background: linear-gradient(180deg, rgba(64, 35, 50, .98) 0%, rgba(23, 12, 27, .98) 100%) !important; box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.35); }
+.card-title-text { text-shadow: 0 .2cqw .5cqw rgba(0,0,0,.6); }
+.card.is-up .card-title-text { color: #ffe9b8 !important; text-shadow: 0 0 1.2cqw rgba(255,196,92,.75); }
+.card.is-up .up-plus { color: #ffd27a; font-style: normal; }
+.card.r2 .card-sheen { background: linear-gradient(115deg, transparent 20%, rgba(255,225,255,.18) 34%, rgba(160,220,255,.16) 46%, transparent 58%); animation: cardHolo 4.8s linear infinite; }
+.card.r3 .card-sheen { background: linear-gradient(115deg, transparent 14%, rgba(255,238,180,.35) 32%, rgba(255,170,210,.24) 44%, rgba(160,220,255,.2) 50%, transparent 64%); animation: cardHolo 3.4s linear infinite; }
+.card.is-selected .card-sheen { opacity: 1; }
+@keyframes cardHolo { 0% { background-position: -180% 0; } 100% { background-position: 220% 0; } }
+.card.r3 .card-frame { animation: legendGlow 3.6s ease-in-out infinite; }
+@keyframes legendGlow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255,190,90,0)); } 50% { filter: drop-shadow(0 0 6px rgba(255,190,90,.35)); } }
+
+/* hero portrait now uses the 2D anime key visual when available */
+.hero-portrait.anime { overflow: hidden; border-radius: 16px; background: #1a1728; }
+.hero-portrait .hp-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; z-index: 1; }
+.hero-portrait .hp-name { z-index: 3; }
+.hero-portrait .hp-bg { z-index: 0; }
+.hero-portrait .hp-rings, .hero-portrait .hp-glyph { z-index: 2; }
+.hero-portrait.anime::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 -46px 40px rgba(6,5,12,.55); pointer-events: none; z-index: 2; }
+.setup-hero .hero-portrait .hp-name, .run-hero-card .hero-portrait .hp-name, .leader-panel .hero-portrait .hp-name { display: none; }
+.setup-hero .hero-portrait, .run-hero-card .hero-portrait { border-radius: 12px; }
+
+/* home: 2D anime leader key visual replaces the 3D hero diorama */
+.home-screen.home2 { background: radial-gradient(ellipse at 56% 42%, #3a2448 0%, #191628 40%, #0a0c14 100%); }
+.home2-art { position: absolute; left: 53%; bottom: 0; height: 94vh; transform: translateX(-50%); z-index: 1; pointer-events: none; display: flex; align-items: flex-end; justify-content: center; }
+.home2-art::before { content: ''; position: absolute; width: 74vh; height: 74vh; left: 50%; top: 14%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 162, 198, .28), rgba(190, 110, 255, .08) 50%, transparent 70%); filter: blur(10px); }
+.home2-art-glow { position: absolute; width: 72vh; height: 72vh; left: 50%; top: 12%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, var(--hero-color, #ffa2c6), transparent 68%); opacity: .18; filter: blur(30px); }
+.home2-art img { position: relative; height: 100%; width: auto; max-width: 48vw; object-fit: cover; object-position: 50% 10%; display: block; filter: saturate(1.08) contrast(1.03) brightness(.94); -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0,0,0,.7) 86%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0,0,0,.7) 86%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%); mask-composite: intersect; }
+.home2-art-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,15,.22) 0%, transparent 26%, transparent 74%, rgba(8,9,15,.82) 100%); }
+.home2-float { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.home2-float i { position: absolute; width: 9px; height: 9px; background: #ffb7d0; border-radius: 70% 0 70% 0; opacity: .55; filter: blur(.2px); animation: homePetal 14s linear infinite; }
+@keyframes homePetal { 0% { transform: translate3d(0, -10vh, 0) rotate(0deg); } 100% { transform: translate3d(-12vw, 110vh, 0) rotate(420deg); } }
+
+/* leader panels use 2D anime portraits */
+.lp-portrait.anime { width: 58px !important; height: 58px !important; padding: 0 !important; background: none !important; border-radius: 15px !important; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 8px 20px rgba(0,0,0,.35) !important; }
+.lp-portrait.anime .hero-portrait { width: 100% !important; height: 100% !important; border-radius: 14px !important; }
+.lp-portrait.anime .hero-portrait .hp-name { display: none !important; }
+.lp-portrait.anime::after { display: none !important; }
+
+/* tactical unit orders */
+.ut-order { position: absolute; left: 50%; bottom: 80px; transform: translateX(-50%); font-family: var(--sans); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.ut-order.order-focus { background: #a4333f; color: #ffe4e1; border: 1px solid rgba(255,190,180,.5); }
+.ut-order.order-hold { background: #265d72; color: #d9f5ff; border: 1px solid rgba(160,220,255,.5); }
+.ut-order.order-charge { background: #8a4a13; color: #ffe6b4; border: 1px solid rgba(255,200,130,.55); }
+.unit-command-panel { position: fixed; left: 50%; top: 142px; transform: translateX(-50%); z-index: 140; width: min(780px, 78vw); background: rgba(13, 16, 24, .95); border: 1px solid rgba(236, 198, 136, .42); border-radius: 16px; padding: 12px 15px; box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04) inset; backdrop-filter: blur(14px); }
+.ucp-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 8px; padding-right: 26px; position: relative; }
+.ucp-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; color: #f2d39f; background: rgba(236, 198, 136, .13); border: 1px solid rgba(236, 198, 136, .25); padding: 2px 8px; border-radius: 6px; }
+.ucp-head b { font-size: 16px; color: #fff4e3; letter-spacing: .5px; }
+.ucp-head em { font-style: normal; font-size: 11px; color: #9ba5b6; }
+.ucp-active { margin-left: auto; font-style: normal; font-size: 11px; color: #ffd58f; }
+.ucp-x { position: absolute; right: -2px; top: -4px; width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.06); color: #d3d9e4; font-size: 17px; line-height: 1; }
+.ucp-x:hover { background: rgba(255,255,255,.13); }
+.ucp-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.ucp-btn { text-align: left; padding: 9px 10px; border-radius: 11px; background: #1a202c; border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 2px; transition: .14s; }
+.ucp-btn:hover:not(:disabled) { background: #222b3b; border-color: rgba(236, 198, 136, .55); transform: translateY(-1px); }
+.ucp-btn b { font-size: 13px; color: #f3e6cd; }
+.ucp-btn span { font-size: 10.5px; line-height: 1.45; color: #98a2b3; }
+.ucp-btn:disabled { opacity: .34; }
+.ucp-btn:disabled:hover { transform: none; }
+.ucp-foot { margin-top: 8px; font-size: 11px; color: #8e98a8; line-height: 1.5; }
+.ucp-targeting { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.ucp-targeting b { font-size: 14px; color: #ffe2b0; }
+.ucp-targeting span { flex: 1; min-width: 180px; font-size: 12px; color: #aeb8c7; line-height: 1.5; }
+.place-slot.occupied { border-style: solid; border-color: rgba(143, 202, 255, .9); background: rgba(24, 32, 48, .92); }
+.place-slot.occupied b { color: #c5e1ff; }
+.place-slot.occupied span { color: #a9c8e8; }
+.unit-token.player .ut-top { transition: border-color .15s, box-shadow .15s; }
+.unit-token.player:hover .ut-top { border-color: rgba(255, 214, 150, .8) !important; box-shadow: 0 0 16px rgba(255, 200, 120, .25); }
+
+/* anime VS cut-in after the mulligan closes */
+.battle-cutin { position: fixed; inset: 0; z-index: 520; pointer-events: none; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, rgba(40, 20, 42, .72), rgba(6, 7, 13, .9)); animation: cutinFade 1.95s ease both; }
+.battle-cutin::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 7, 16, .88) 0%, transparent 34%, transparent 66%, rgba(8, 7, 16, .88) 100%); }
+.bc-side { position: absolute; top: 50%; width: 39vw; height: 76vh; overflow: hidden; border-radius: 22px; animation: bcSlideL .5s cubic-bezier(.2, .8, .2, 1) both; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+.bc-side.player { left: 4.5vw; border: 1px solid rgba(255, 216, 160, .55); transform: translateY(-50%); }
+.bc-side.enemy { right: 4.5vw; border: 1px solid rgba(255, 126, 138, .55); transform: translateY(-50%); animation-name: bcSlideR; }
+.bc-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; transform: scale(1.05); filter: saturate(1.06) contrast(1.03); }
+.bc-side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 6, 14, 0) 36%, rgba(8, 6, 14, .9) 100%); }
+.bc-name { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 18px 22px; display: flex; flex-direction: column; gap: 3px; }
+.bc-side.player .bc-name { align-items: flex-start; text-align: left; }
+.bc-side.enemy .bc-name { align-items: flex-end; text-align: right; }
+.bc-name b { font-size: clamp(24px, 2.4vw, 36px); color: #fff7ea; letter-spacing: 2px; text-shadow: 0 4px 16px rgba(0,0,0,.85); }
+.bc-name span { font-size: 13px; color: #ffdca8; letter-spacing: 1px; text-shadow: 0 2px 8px #000; }
+.bc-vs { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-6deg); z-index: 3; font-family: var(--sans); font-size: clamp(70px, 9.5vw, 142px); font-weight: 900; line-height: 1; letter-spacing: 2px; color: #ffe3aa; text-shadow: 0 0 30px rgba(255, 180, 90, .75), 0 6px 0 #59271c, 0 10px 26px rgba(0,0,0,.9); animation: vsPop .55s .1s cubic-bezier(.2, 1.4, .4, 1) both; }
+.bc-vs::after { content: '神代对决'; display: block; margin-top: 2px; text-align: center; font-size: 12px; letter-spacing: 7px; font-weight: 700; color: #f4d4a2; text-shadow: 0 2px 6px #000; }
+@keyframes bcSlideL { from { opacity: 0; transform: translate(-70px, -50%) skewX(-3deg); } to { opacity: 1; transform: translate(0, -50%) skewX(0); } }
+@keyframes bcSlideR { from { opacity: 0; transform: translate(70px, -50%) skewX(3deg); } to { opacity: 1; transform: translate(0, -50%) skewX(0); } }
+@keyframes vsPop { from { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(.35); } to { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(1); } }
+@keyframes cutinFade { 0% { opacity: 0; } 7% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* hero select left card: larger portrait key visual */
+.hs-portrait-wrap { padding: 4px 0 14px; }
+.hs-portrait-wrap .hero-portrait { width: 100% !important; height: 300px !important; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+.hs-portrait-wrap .hero-portrait .hp-art { object-position: 50% 12%; }
+.hs-portrait-wrap .hero-portrait .hp-name { font-size: 15px; }
+
+@media (max-width: 1280px) {
+  .home2-art { height: 88vh; left: 55%; opacity: .9; }
+  .hs-portrait-wrap .hero-portrait { height: 260px !important; }
+}
+@media (max-width: 1040px) {
+  .home2-art { left: 50%; height: 70vh; opacity: .55; }
+  .hs-portrait-wrap .hero-portrait { height: 300px !important; }
+}

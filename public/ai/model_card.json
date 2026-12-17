@@ -1,0 +1,40 @@
+{
+  "version": "4",
+  "label": "KamiNet v4 · 三排战术",
+  "metrics": {
+    "val_loss": 1.1971,
+    "val_policy_acc": 0.5887,
+    "val_value_acc": 0.8236,
+    "val_brier": 0.1228,
+    "best_epoch": 26,
+    "samples": 606477,
+    "train_samples": 550907,
+    "val_samples": 55570,
+    "actions": 357569,
+    "tactical_actions": 77903
+  },
+  "training": {
+    "version": "4",
+    "label": "KamiNet v4 · 三排战术",
+    "trained_at": "2026-12-15 23:27:11",
+    "data_sources": [
+      "v4"
+    ],
+    "epochs": 26,
+    "hidden": [
+      320,
+      224
+    ],
+    "batch": 512,
+    "lr": 0.0012,
+    "seed": 20261215,
+    "value_weight": 1,
+    "params": 234129,
+    "seconds": 230.5,
+    "teacher": "search bot + self-play (3-row board + tactical orders)",
+    "method": "self-play imitation + outcome value regression",
+    "input": 404,
+    "policy": 144,
+    "tactics": true
+  }
+}

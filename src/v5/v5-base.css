@@ -1,0 +1,259 @@
+/* ==========================================================================
+   KAMIDAI v5 · 美术重制基础层 —— 炉石传说式卡框 / 水晶 / 金边 / 羊皮纸
+   （纯 CSS + SVG，不依赖 WebGL；应用内浏览器无 WebGL2 也可完整显示）
+   ========================================================================== */
+
+:root {
+  --v5-ink: #1b100a;
+  --v5-wood: #2c1b10;
+  --v5-wood-hi: #4a2f1a;
+  --v5-gold: #e8c273;
+  --v5-gold-hi: #fff0c2;
+  --v5-gold-deep: #8a6526;
+  --v5-parch: #f4e4c2;
+  --v5-parch-2: #dcc08e;
+  --v5-ink-text: #2a1a0c;
+  --v5-mana: #3b8ff0;
+  --v5-hp: #d6303a;
+  --v5-atk: #e0a51f;
+  --v5-serif: 'Georgia', 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif;
+  --v5-sans: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+.v5-root {
+  position: fixed; inset: 0; overflow: hidden;
+  font-family: var(--v5-sans); color: #f4ead6;
+  background: #120b07;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ---------- 背景层：酒馆木墙 + 暖光 ---------- */
+.v5-bg {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 18%, rgba(255, 170, 90, .22), transparent 70%),
+    radial-gradient(ellipse 70% 70% at 50% 110%, rgba(120, 50, 20, .5), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2px, transparent 2px 92px),
+    linear-gradient(180deg, #2a180d 0%, #1d110a 45%, #140c08 100%);
+}
+.v5-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, .62) 100%);
+}
+
+.v5-screen { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; }
+
+/* ---------- 通用按钮 ---------- */
+.v5-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  padding: .62em 1.4em; border-radius: .6em; cursor: pointer;
+  font-family: var(--v5-serif); font-weight: 700; font-size: 16px; letter-spacing: .06em;
+  color: #2a1a08; text-shadow: 0 1px 0 rgba(255, 245, 210, .55);
+  background: linear-gradient(180deg, #f6dfa4 0%, #e0b765 45%, #b98632 100%);
+  border: 2px solid #6d4a16;
+  box-shadow: 0 3px 0 #4c3210, 0 6px 14px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 250, 225, .75);
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+  white-space: nowrap;
+}
+.v5-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.v5-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #4c3210, 0 3px 8px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 250, 225, .6); }
+.v5-btn.ghost {
+  color: #f0dfbd; text-shadow: 0 1px 2px #000;
+  background: linear-gradient(180deg, rgba(90, 60, 34, .92), rgba(48, 30, 16, .92));
+  border-color: #7a5a2c; box-shadow: 0 3px 0 #2a1a0a, 0 6px 14px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 220, 160, .25);
+}
+.v5-btn.red {
+  color: #fff1e0; text-shadow: 0 1px 2px #3a0a0a;
+  background: linear-gradient(180deg, #e2574c 0%, #a5262b 55%, #6d1219 100%);
+  border-color: #4c0d12; box-shadow: 0 3px 0 #38090d, 0 6px 14px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 190, 170, .45);
+}
+.v5-btn.sm { font-size: 13px; padding: .45em 1em; }
+.v5-btn.big { font-size: 20px; padding: .75em 2.1em; }
+.v5-btn[disabled], .v5-btn.disabled { filter: grayscale(.8) brightness(.7); cursor: not-allowed; pointer-events: none; }
+
+/* ==========================================================================
+   卡牌
+   ========================================================================== */
+.v5card {
+  --cw: 150px;
+  position: relative; flex: 0 0 auto;
+  width: var(--cw); height: calc(var(--cw) * 1.4);
+  font-size: calc(var(--cw) * 0.078);
+  font-family: var(--v5-sans);
+  transition: transform .16s cubic-bezier(.2, .9, .3, 1.2), filter .16s ease;
+  will-change: transform;
+}
+.v5card.sz-hand { --cw: clamp(100px, 17.6vh, 142px); font-size: calc(var(--cw) * .088); }
+.v5card.sz-board { --cw: clamp(66px, 11.2vh, 104px); }
+.v5card.sz-board-big { --cw: clamp(74px, 12.2vh, 112px); }
+.v5card.sz-reward { --cw: clamp(150px, 30vh, 236px); }
+.v5card.sz-shop { --cw: clamp(104px, 18vh, 148px); }
+.v5card.sz-pick { --cw: clamp(84px, 15vh, 120px); }
+.v5card.sz-mini { --cw: 78px; }
+
+.v5card-inner {
+  position: relative; z-index: 0; width: 100%; height: 100%;
+  border-radius: 1.05em;
+  background:
+    linear-gradient(180deg, var(--mid) 0%, var(--deep) 78%),
+    var(--deep);
+  border: .22em solid var(--v5-gold);
+  box-shadow:
+    0 0 0 .12em #3a2410,
+    0 .25em 0 #1f1208,
+    0 .5em 1.1em rgba(0, 0, 0, .55),
+    inset 0 0 .6em rgba(0, 0, 0, .65);
+  padding: .42em;
+}
+.v5card.rz-rare .v5card-inner { border-color: #a8c8ff; }
+.v5card.rz-epic .v5card-inner { border-color: #d3a5ff; }
+.v5card.rz-legendary .v5card-inner {
+  border-color: #ffd27a;
+  box-shadow: 0 0 0 .12em #5a3a10, 0 .25em 0 #1f1208, 0 0 1.4em rgba(255, 190, 80, .45), inset 0 0 .6em rgba(0, 0, 0, .65);
+}
+
+/* 插画窗 */
+.v5card-art {
+  position: relative; height: 47%; margin: .1em .1em 0; border-radius: .78em .78em .35em .35em; overflow: hidden;
+  background: linear-gradient(180deg, var(--mid), var(--deep));
+  border: .14em solid #1c1006; box-shadow: inset 0 0 .7em rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 235, 190, .22);
+  isolation: isolate;
+}
+.v5card-art-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(1.06) contrast(1.03) hue-rotate(calc(var(--hue) * .85));
+  pointer-events: none;
+}
+.v5card-art .v5-crest {
+  position: absolute; left: .3em; bottom: .28em; width: 1.55em; height: 1.55em;
+  color: #fff6dc; opacity: .92; z-index: 2;
+  filter: drop-shadow(0 0 .12em rgba(0, 0, 0, .95)) drop-shadow(0 0 .2em rgba(0, 0, 0, .7));
+  padding: .16em; border-radius: 50%; background: radial-gradient(circle at 40% 30%, rgba(30, 18, 8, .78), rgba(12, 7, 3, .88));
+  border: 1px solid rgba(255, 220, 150, .55);
+}
+.v5card-art-shade { position: absolute; inset: 0; box-shadow: inset 0 0 .8em rgba(0, 0, 0, .55), inset 0 -.7em .8em rgba(0, 0, 0, .45); pointer-events: none; z-index: 1; }
+.v5card.type-weapon .v5card-art { height: 49%; }
+.v5card.type-spell .v5card-art { height: 50%; border-radius: .78em; }
+.v5card.type-spell .v5card-art .v5-crest { left: 50%; bottom: auto; top: 50%; width: 1.9em; height: 1.9em; transform: translate(-50%, -50%); background: none; border: none; opacity: .28; }
+
+/* 名牌缎带 */
+.v5card-ribbon {
+  position: absolute; left: -2%; right: -2%; top: 44.5%; height: 10.5%;
+  background: linear-gradient(180deg, #f2d597 0%, #c99a48 45%, #8a5c1c 100%);
+  border: .12em solid #3d2508;
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+  box-shadow: 0 .15em .3em rgba(0, 0, 0, .6);
+}
+.v5card-name {
+  position: absolute; left: 8%; right: 8%; top: 44.5%; height: 10.5%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--v5-serif); font-size: 1.02em; font-weight: 800; letter-spacing: .02em;
+  color: #2a1606; text-shadow: 0 1px 0 rgba(255, 240, 200, .7);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  z-index: 2;
+}
+.v5card-type {
+  position: absolute; left: 0; right: 0; top: 56.2%;
+  text-align: center; font-size: .66em; letter-spacing: .12em; color: rgba(255, 228, 180, .62);
+}
+.v5card-text {
+  position: absolute; left: 7%; right: 7%; top: 62.5%; bottom: 11%;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: .35em .45em;
+  font-size: .8em; line-height: 1.28; font-weight: 700; color: var(--v5-ink-text);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .5), transparent 70%),
+    linear-gradient(180deg, #f7e8c6 0%, #e5cd9c 55%, #cfae76 100%);
+  border-radius: .55em; border: .1em solid #7a5625;
+  box-shadow: inset 0 .1em .5em rgba(120, 80, 30, .45), 0 1px 0 rgba(255, 240, 210, .18);
+  overflow: hidden;
+}
+.v5card-text span { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.v5card.type-spell .v5card-text { top: 63%; bottom: 7.5%; -webkit-line-clamp: 6; }
+.v5card.type-weapon .v5card-text { top: 66%; bottom: 11%; }
+
+/* 法力水晶 / 攻击 / 生命 / 耐久 */
+.v5card-gem {
+  position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center;
+  width: 2.5em; height: 2.5em; border-radius: 50%;
+  font-family: Georgia, 'Times New Roman', serif; font-weight: 900; font-size: 1em;
+  color: #fff; text-shadow: 0 .07em .08em rgba(0, 0, 0, .85), 0 0 .25em rgba(0, 0, 0, .5);
+}
+.v5card-cost {
+  left: -.62em; top: -.62em;
+  width: 2.75em; height: 2.75em; font-size: 1.08em;
+  background: radial-gradient(circle at 34% 28%, #d6f1ff 0%, #67b6ff 32%, #2a78e0 62%, #123f9a 100%);
+  border: .14em solid #f3e0ae;
+  box-shadow: 0 .18em .35em rgba(0, 0, 0, .65), inset 0 -.15em .3em rgba(0, 20, 80, .6), 0 0 .7em rgba(80, 160, 255, .45);
+  clip-path: polygon(50% 0, 100% 26%, 100% 74%, 50% 100%, 0 74%, 0 26%);
+  border-radius: 18%;
+}
+.v5card-atk {
+  left: -.6em; bottom: -.55em;
+  background: radial-gradient(circle at 34% 28%, #fff4b0 0%, #ffd04a 34%, #d99413 66%, #7a4c05 100%);
+  border: .14em solid #3d2406;
+  box-shadow: 0 .18em .35em rgba(0, 0, 0, .65), inset 0 -.12em .25em rgba(90, 50, 0, .55);
+}
+.v5card-hp {
+  right: -.6em; bottom: -.55em;
+  background: radial-gradient(circle at 34% 28%, #ffb0aa 0%, #f0514f 34%, #c1252d 66%, #6c0b14 100%);
+  border: .14em solid #3d0a0c;
+  box-shadow: 0 .18em .35em rgba(0, 0, 0, .65), inset 0 -.12em .25em rgba(90, 0, 10, .55);
+}
+.v5card-hp.is-dur {
+  background: radial-gradient(circle at 34% 28%, #e7dcff 0%, #b49cff 34%, #6a4fd6 66%, #2d1b78 100%);
+  border-color: #1c1040;
+}
+.v5card-rarity {
+  position: absolute; left: 50%; bottom: 1.6%; transform: translateX(-50%);
+  width: 1.5em; height: 1.5em; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--rar) 55%, #20140a 130%);
+  border: .1em solid #3a2410; box-shadow: 0 .1em .25em rgba(0, 0, 0, .6);
+  z-index: 2;
+}
+.v5card-rarity i { width: .55em; height: .55em; background: rgba(255, 255, 255, .8); transform: rotate(45deg); border-radius: .08em; }
+
+/* 升级 / 选中 / 不可用 / 嘲讽盾 / 目标 */
+.v5card.is-up .v5card-name { color: #2f1c00; background: linear-gradient(90deg, transparent, rgba(255, 235, 150, .85), transparent); text-shadow: 0 0 .35em #ffe07a; }
+.v5card.is-up .v5card-inner { box-shadow: 0 0 0 .12em #3a2410, 0 .25em 0 #1f1208, 0 0 1em rgba(255, 210, 100, .55), inset 0 0 .6em rgba(0, 0, 0, .6); }
+.v5card-upglow { position: absolute; right: .1em; top: 1.6em; font-size: 1.1em; color: #ffe58a; text-shadow: 0 0 .5em #ffb62e; z-index: 4; animation: v5-twinkle 1.8s ease-in-out infinite; }
+@keyframes v5-twinkle { 0%, 100% { opacity: .55; transform: scale(.9) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+
+.v5card.has-taunt .v5card-taunt {
+  position: absolute; inset: -.42em -.46em -1em; z-index: -1;
+  background: linear-gradient(180deg, #f0cf86 0%, #b88a3e 40%, #6d4a1c 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 50% 100%, 0 76%);
+  filter: drop-shadow(0 .3em .35em rgba(0, 0, 0, .55));
+}
+.v5card.has-taunt .v5card-taunt::after {
+  content: ''; position: absolute; inset: .3em .3em .75em; background: linear-gradient(180deg, #4a3316, #2c1c0b);
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 50% 100%, 0 74%);
+}
+.v5card.is-dim { filter: brightness(.62) saturate(.75); }
+.v5card.is-targetable .v5card-inner { animation: v5-targetable 0.8s ease-in-out infinite alternate; }
+@keyframes v5-targetable { from { box-shadow: 0 0 0 .12em #3a2410, 0 0 0 0 rgba(255, 90, 70, 0); } to { box-shadow: 0 0 0 .12em #3a2410, 0 0 .9em .25em rgba(255, 90, 70, .95); filter: brightness(1.12); } }
+.v5card.is-selected { transform: translateY(-1.1em) scale(1.06); filter: drop-shadow(0 0 1.1em rgba(255, 220, 120, .95)); z-index: 30; }
+.v5card.sz-board.is-selected { transform: translateY(-.5em) scale(1.06); }
+
+/* 卡背 */
+.v5cardback {
+  --cw: 78px; position: relative; flex: 0 0 auto; width: var(--cw); height: calc(var(--cw) * 1.4);
+  font-size: calc(var(--cw) * .08);
+  border-radius: .9em; border: .2em solid var(--v5-gold);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 220, 150, .22) 0 18%, transparent 19%),
+    repeating-linear-gradient(45deg, rgba(255, 220, 150, .08) 0 .3em, transparent .3em .9em),
+    repeating-linear-gradient(-45deg, rgba(255, 220, 150, .08) 0 .3em, transparent .3em .9em),
+    linear-gradient(160deg, #7a1a22 0%, #3a0d18 55%, #1c0710 100%);
+  box-shadow: 0 0 0 .1em #2a1408, 0 .3em .7em rgba(0, 0, 0, .6), inset 0 0 .8em rgba(0, 0, 0, .7);
+  display: grid; place-items: center;
+}
+.v5cardback-pattern { font-family: var(--v5-serif); font-size: 2.2em; color: rgba(255, 220, 150, .85); text-shadow: 0 0 .6em rgba(255, 140, 60, .8); }
+.v5cardback.sz-hand { --cw: clamp(90px, 17vh, 132px); }
+.v5cardback.sz-mini { --cw: 52px; }
+.v5cardback.sz-enemyhand { --cw: clamp(46px, 8vh, 66px); }
+.v5cardback-count { position: absolute; right: -.5em; bottom: -.5em; min-width: 1.6em; height: 1.6em; border-radius: .8em; background: #1b100a; border: .12em solid var(--v5-gold); display: grid; place-items: center; font-family: Georgia, serif; font-weight: 800; font-size: .95em; color: #ffe9b8; padding: 0 .25em; }

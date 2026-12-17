@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#120b07" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="description" content="神代牌战 KAMIDAI v5.5 — 炉石传说式回合卡牌对局 × 杀戮尖塔式远征。全量炉石移动端风格 UI（顶部段位/资源栏、底部五项导航、大牌匾按钮、横竖屏自适应对局 HUD、远征地图与浮层），额外提供远征（肉鸽爬塔）模式：16 位主将（5 原创 + 11 位炉石英雄）、三幕分支路线、营火锻造、商店事件、235 张本作卡牌 + 炉石全卡图鉴 8342 张、实时天梯 42 套牌表与自动更新、AI 自对抗训练与任意自定义牌组环境分析。" />
+    <title>神代牌战 KAMIDAI · 炉石式卡牌对局 × 杀戮尖塔式远征</title>
+    <style>
+      .boot-screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at 50% 38%, #3a2414 0%, #1d110a 55%, #0d0805 100%); color: #ffe7c2; font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; z-index: 9999; }
+      .boot-screen .boot-seal { width: 74px; height: 74px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(145deg, #d52b3a, #7d1322); box-shadow: 0 0 40px rgba(255,120,90,.45); font-size: 42px; color: #fff2d4; }
+      .boot-screen .boot-title { font-size: 38px; letter-spacing: 8px; }
+      .boot-screen .boot-sub { font-family: 'Microsoft YaHei', sans-serif; font-size: 12px; letter-spacing: 4px; color: rgba(255,225,190,.55); }
+      .boot-screen .boot-bar { width: 200px; height: 3px; border-radius: 3px; background: rgba(255,220,170,.15); overflow: hidden; }
+      .boot-screen .boot-bar i { display: block; width: 40%; height: 100%; background: linear-gradient(90deg, #ffd27a, #e0434d); animation: boot-slide 1.1s ease-in-out infinite alternate; }
+      @keyframes boot-slide { from { transform: translateX(-40%); } to { transform: translateX(210%); } }
+    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23120e1c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23b91d2c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffe8b8' font-family='serif'%3E%E7%A5%9E%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root"><div class="boot-screen"><div class="boot-seal">神</div><div class="boot-title">神代牌战</div><div class="boot-sub">KAMIDAI · 正在展开远征地图</div><div class="boot-bar"><i></i></div></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

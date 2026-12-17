@@ -1,0 +1,17 @@
+/* Mobile shell: orientation guard for the battle scene and tiny global touch fixes. */
+html { -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior-y: contain; }
+button, .btn, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+.mobile-rotate-hint { display: none; }
+@media (max-width: 900px) and (orientation: portrait) {
+  .mobile-rotate-hint {
+    display: flex; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+    padding: 40px 28px; text-align: center; background: radial-gradient(ellipse at 50% 38%, #2a1c40 0%, #120e1c 60%, #08060e 100%); color: #ffe7c2;
+  }
+  .mobile-rotate-hint b { font-size: 26px; letter-spacing: 3px; }
+  .mobile-rotate-hint span { max-width: 280px; font-size: 13px; line-height: 1.7; color: #b9b2c9; }
+  .mobile-rotate-hint::before { content: '横'; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 16px; background: #c6404c; color: #fff3e0; font-size: 34px; font-weight: 700; box-shadow: 0 0 34px rgba(198, 64, 76, .45); }
+}
+@media (display-mode: standalone) {
+  body { overscroll-behavior: none; }
+}
