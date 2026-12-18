@@ -1111,9 +1111,10 @@ return (
               return (
                 <div key={c.uid} className={`hsb-hcard ${selected ? 'sel' : ''} ${playable ? 'playable' : 'dim'} ${isDragSrc ? 'dragsrc' : ''}`}
                   style={{ '--i': off, '--ov': `${ov}px`, zIndex: selected ? 90 : isDragSrc ? 95 : 30 + i, '--rot': `${off * Math.min(1.7, 9 / Math.max(1, n))}deg`, '--ty': `${-Math.abs(off) * Math.min(3, 10 / Math.max(1, n))}px` }}
+                  {...tip(<CardDetail card={shownCard} />, { w: 300 })}
                   onPointerDown={(e) => { if (!suppressClick.current) beginDrag(e, { kind: 'card', index: i }); }}
-                  onContextMenu={(ev) => { ev.preventDefault(); setSel(null); }}
-                  {...tip(<CardDetail card={shownCard} />, { w: 300 })}>
+                  onPointerUp={() => { hideTip(); }}
+                  onContextMenu={(ev) => { ev.preventDefault(); setSel(null); }}>
                   <CardVisual card={shownCard} />
                   {costNow !== c.cost && <span className="hsb-hcostmod">{costNow}</span>}
                 </div>
