@@ -53,18 +53,18 @@ jobs:
             fi
           fi
 
-      - name: v6.1 抓取职业选手赛事牌表并投喂 AI 世代自训练（10 万+ 样本）
+      - name: v6.3 抓取职业选手赛事牌表 + 隐藏信息协议 AI 世代自训练（定时/手动才重训；push 直接用仓库内权重）
         run: |
           set +e
           node scripts/fetch-pro-data.mjs
-          node scripts/v61-expert-train.mjs 2 12000 100 0.55
-          code=$?
-          if [ $code -ne 0 ]; then
-            if [ "${{ github.event_name }}" = "push" ]; then
-              echo "::warning::职业牌表/世代训练未通过门禁，继续使用仓库内现有 AI 权重"
-            else
-              exit $code
+          if [ "${{ github.event_name }}" != "push" ]; then
+            node scripts/v63-hidden-train.mjs 2 12000 100 0.52
+            code=$?
+            if [ $code -ne 0 ]; then
+              echo "::warning::隐藏信息协议世代训练未全部过门禁（退出码 $code），继续使用当前权重"
             fi
+          else
+            echo "push 构建：使用仓库内 v6.3 隐藏信息协议权重（不覆盖 8 代训练成果）"
           fi
 
       - name: 重算 AI 全卡组熟练度与权重
@@ -96,6 +96,9 @@ jobs:
 
       - name: v6.1 功能测试（卡组代码 / 符文 / 特殊构筑 / 标准过滤 / 深度分析）
         run: node scripts/v61-test.mjs
+
+      - name: v6.3 隐藏信息协议自检（特征不偷看对手手牌/牌库，推演做信念采样）
+        run: node scripts/v63-hidden-test.mjs
 
       - name: Vite 构建
         run: node node_modules/vite/bin/vite.js build

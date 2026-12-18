@@ -1227,7 +1227,7 @@ return (
             </div>
             <div className="hsb-ai-sheet-hint">{state.winner ? '对局结束' : opponentTurn ? '等待对手行动…' : autoPlay ? 'AI 正在代打…' : (aiHint || '正在分析最优打法…')}</div>
             <button type="button" className={`hsb-ai-auto ${autoPlay ? 'on' : ''}`} disabled={!!state.winner} onClick={toggleAuto}>{autoPlay ? '⏸ 停止代打' : '▶ 让 AI 代打'}</button>
-            <p className="hsb-ai-sheet-note">模型：{EXPERT_META?.generations ?? '—'} 代自对弈 · {EXPERT_META?.samples ?? 0} 个局面样本 · 16 维局面评估 + 多世界线推演。</p>
+            <p className="hsb-ai-sheet-note">模型：{EXPERT_META?.generations ?? '—'} 代隐藏信息自对弈 · {EXPERT_META?.samples ?? 0} 个局面样本 · 16 维公开信息评估 + 未知区域信念采样推演{EXPERT_META?.unknownOpponentEval ? ` · 未见牌组真实胜率 ${Math.round((EXPERT_META.unknownOpponentEval.trueSkillUnseenWinrate ?? 0) * 100)}%` : ''}。</p>
             {aiToast && <div className="hsb-ai-sheet-note">{aiToast}</div>}
           </div>
         </div>

@@ -3,7 +3,7 @@
 // Android App 内通过 window.KamidaiApp.downloadUpdate(url, tag) 走原生 DownloadManager 下载并拉起安装；
 // 纯网页端则跳转到对应 Release 页面。
 export const UPDATE_REPO = 'Lucy2025-creator/kamidai';
-export const APP_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '6.2.0';
+export const APP_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '6.3.0';
 export const BUILD_TS = typeof __BUILD_TS__ === 'number' ? __BUILD_TS__ : 0;
 export const RELEASES_PAGE = `https://github.com/${UPDATE_REPO}/releases`;
 

@@ -1,19 +1,24 @@
 {
   "meta": {
-    "trainedAt": "2026-12-18T13:43:38.137Z",
-    "version": "v6.1",
-    "tag": "v61-mxt1d08h",
-    "generations": 2,
-    "games": 13200,
-    "samples": 232220,
+    "trainedAt": "2026-12-18T14:41:35.196Z",
+    "version": "v6.3",
+    "tag": "v63-mxt1x3mm",
+    "hiddenInfo": true,
+    "generations": 8,
+    "games": 89700,
+    "samples": 1524672,
     "proDecks": 15,
-    "proGames": 7054,
-    "proSamples": 126916,
+    "proGames": 46547,
+    "proSamples": 809227,
     "envDecks": 41,
     "starters": 16,
     "featureDim": 16,
-    "minGenWinrate": 0.55,
-    "evalGames": 100,
+    "trainDecks": 60,
+    "unseenDecks": 36,
+    "holdoutDecks": 12,
+    "synthDecks": 24,
+    "minGenWinrate": 0.52,
+    "evalGames": 120,
     "generationResults": [
       {
         "gen": 1,
@@ -22,71 +27,399 @@
         "searchWidth": 4,
         "tier": "模型+连招搜索 depth2 width4",
         "prevTier": "基础启发式（无模型/无连招）",
-        "gateWinrate": 0.6,
-        "verifyWinrate": 0.7,
-        "samplesAtGen": 106578,
+        "gateWinrate": 0.725,
+        "verifyWinrate": 0.692,
+        "samplesAtGen": 104951,
         "gamesAtGen": 6000,
-        "logloss": 0.4864,
+        "logloss": 0.5191,
         "dominant": true,
         "record": {
-          "games": 100,
-          "candWins": 70,
-          "prevWins": 30,
+          "games": 120,
+          "candWins": 83,
+          "prevWins": 37,
           "draws": 0,
-          "winrate": 0.7
+          "winrate": 0.692
         }
       },
       {
         "gen": 2,
-        "iterations": 2,
+        "iterations": 1,
         "searchDepth": 2,
-        "searchWidth": 14,
-        "tier": "模型+连招搜索 depth2 width14",
+        "searchWidth": 8,
+        "tier": "模型+连招搜索 depth2 width8",
         "prevTier": "模型+连招搜索 depth2 width4",
-        "gateWinrate": 0.56,
-        "verifyWinrate": 0.58,
-        "samplesAtGen": 232220,
-        "gamesAtGen": 13200,
-        "logloss": 0.49,
+        "gateWinrate": 0.588,
+        "verifyWinrate": 0.6,
+        "samplesAtGen": 208334,
+        "gamesAtGen": 12000,
+        "logloss": 0.5117,
         "dominant": true,
         "record": {
-          "games": 100,
-          "candWins": 58,
-          "prevWins": 42,
+          "games": 120,
+          "candWins": 72,
+          "prevWins": 48,
           "draws": 0,
-          "winrate": 0.58
+          "winrate": 0.6
+        }
+      },
+      {
+        "gen": 3,
+        "iterations": 2,
+        "searchDepth": 2,
+        "searchWidth": 16,
+        "tier": "模型+连招搜索 depth2 width16",
+        "prevTier": "模型+连招搜索 depth2 width8",
+        "gateWinrate": 0.533,
+        "verifyWinrate": 0.542,
+        "samplesAtGen": 331032,
+        "gamesAtGen": 19200,
+        "logloss": 0.5061,
+        "dominant": true,
+        "record": {
+          "games": 120,
+          "candWins": 65,
+          "prevWins": 55,
+          "draws": 0,
+          "winrate": 0.542
+        }
+      },
+      {
+        "gen": 4,
+        "iterations": 7,
+        "searchDepth": 2,
+        "searchWidth": 36,
+        "tier": "模型+连招搜索 depth2 width36",
+        "prevTier": "模型+连招搜索 depth2 width16",
+        "gateWinrate": 0.483,
+        "verifyWinrate": 0.504,
+        "samplesAtGen": 569536,
+        "gamesAtGen": 33300,
+        "logloss": 0.5023,
+        "dominant": false,
+        "record": {
+          "games": 120,
+          "candWins": 60,
+          "prevWins": 59,
+          "draws": 1,
+          "winrate": 0.504
+        }
+      },
+      {
+        "gen": 5,
+        "iterations": 7,
+        "searchDepth": 2,
+        "searchWidth": 40,
+        "tier": "模型+连招搜索 depth2 width40",
+        "prevTier": "模型+连招搜索 depth2 width36",
+        "gateWinrate": 0.5,
+        "verifyWinrate": 0.5,
+        "samplesAtGen": 808640,
+        "gamesAtGen": 47400,
+        "logloss": 0.5036,
+        "dominant": false,
+        "record": {
+          "games": 120,
+          "candWins": 60,
+          "prevWins": 60,
+          "draws": 0,
+          "winrate": 0.5
+        }
+      },
+      {
+        "gen": 6,
+        "iterations": 7,
+        "searchDepth": 2,
+        "searchWidth": 40,
+        "tier": "模型+连招搜索 depth2 width40",
+        "prevTier": "模型+连招搜索 depth2 width40",
+        "gateWinrate": 0.5,
+        "verifyWinrate": 0.5,
+        "samplesAtGen": 1046661,
+        "gamesAtGen": 61500,
+        "logloss": 0.4978,
+        "dominant": false,
+        "record": {
+          "games": 120,
+          "candWins": 60,
+          "prevWins": 60,
+          "draws": 0,
+          "winrate": 0.5
+        }
+      },
+      {
+        "gen": 7,
+        "iterations": 7,
+        "searchDepth": 2,
+        "searchWidth": 40,
+        "tier": "模型+连招搜索 depth2 width40",
+        "prevTier": "模型+连招搜索 depth2 width40",
+        "gateWinrate": 0.5,
+        "verifyWinrate": 0.508,
+        "samplesAtGen": 1285908,
+        "gamesAtGen": 75600,
+        "logloss": 0.4989,
+        "dominant": false,
+        "record": {
+          "games": 120,
+          "candWins": 61,
+          "prevWins": 59,
+          "draws": 0,
+          "winrate": 0.508
+        }
+      },
+      {
+        "gen": 8,
+        "iterations": 7,
+        "searchDepth": 2,
+        "searchWidth": 40,
+        "tier": "模型+连招搜索 depth2 width40",
+        "prevTier": "模型+连招搜索 depth2 width40",
+        "gateWinrate": 0.5,
+        "verifyWinrate": 0.5,
+        "samplesAtGen": 1524672,
+        "gamesAtGen": 89700,
+        "logloss": 0.4983,
+        "dominant": false,
+        "record": {
+          "games": 120,
+          "candWins": 59,
+          "prevWins": 59,
+          "draws": 2,
+          "winrate": 0.5
         }
       }
     ],
-    "allGenerationsDominant": true,
-    "finalLogloss": 0.49,
+    "allGenerationsDominant": false,
+    "finalLogloss": 0.4983,
+    "unknownOpponentEval": {
+      "protocol": "hidden-info: 特征不含对手手牌/牌库/英雄牌/奥秘身份；rollout 用 determinizeHidden 按职业先验采样未知区域",
+      "unseenDecks": 36,
+      "holdoutDecks": 12,
+      "synthDecks": 24,
+      "trainDecks": 60,
+      "vsQuickSeen": {
+        "games": 360,
+        "wins": 268,
+        "losses": 92,
+        "draws": 0,
+        "winrate": 0.744
+      },
+      "vsQuickUnseen": {
+        "games": 360,
+        "wins": 273,
+        "losses": 87,
+        "draws": 0,
+        "winrate": 0.758
+      },
+      "vsQuickSynth": {
+        "games": 360,
+        "wins": 274,
+        "losses": 86,
+        "draws": 0,
+        "winrate": 0.761
+      },
+      "vsGen1Unseen": {
+        "games": 120,
+        "candWins": 67,
+        "prevWins": 53,
+        "draws": 0,
+        "winrate": 0.558
+      },
+      "generalizationGap": -0.014,
+      "trueSkillUnseenWinrate": 0.758,
+      "vsQuickHoldout": {
+        "games": 360,
+        "wins": 272,
+        "losses": 88,
+        "draws": 0,
+        "winrate": 0.756
+      },
+      "runtimeExpert": {
+        "games": 24,
+        "wins": 16,
+        "losses": 7,
+        "draws": 1,
+        "avgMsPerMove": 28
+      }
+    },
     "dataSources": [
       "public/v5/hs/env.json",
       "public/v5/hs/pro-decks.json",
-      "STARTER_DECKS"
-    ]
+      "STARTER_DECKS",
+      "synthetic-random-decks(24)"
+    ],
+    "selectedGeneration": 5,
+    "selectedBy": "unseen-deck winrate (holdout + synthetic, vs quick heuristic, depth2 width12)",
+    "selectionEval": [
+      {
+        "gen": 5,
+        "unseen": {
+          "games": 120,
+          "wins": 101,
+          "losses": 19,
+          "draws": 0,
+          "winrate": 0.842
+        },
+        "seen": {
+          "games": 60,
+          "wins": 46,
+          "losses": 14,
+          "draws": 0,
+          "winrate": 0.767
+        },
+        "combined": 0.8195
+      },
+      {
+        "gen": 2,
+        "unseen": {
+          "games": 120,
+          "wins": 97,
+          "losses": 23,
+          "draws": 0,
+          "winrate": 0.808
+        },
+        "seen": {
+          "games": 60,
+          "wins": 49,
+          "losses": 11,
+          "draws": 0,
+          "winrate": 0.817
+        },
+        "combined": 0.8107
+      },
+      {
+        "gen": 8,
+        "unseen": {
+          "games": 120,
+          "wins": 98,
+          "losses": 22,
+          "draws": 0,
+          "winrate": 0.817
+        },
+        "seen": {
+          "games": 60,
+          "wins": 47,
+          "losses": 13,
+          "draws": 0,
+          "winrate": 0.783
+        },
+        "combined": 0.8068
+      },
+      {
+        "gen": 4,
+        "unseen": {
+          "games": 120,
+          "wins": 100,
+          "losses": 20,
+          "draws": 0,
+          "winrate": 0.833
+        },
+        "seen": {
+          "games": 60,
+          "wins": 41,
+          "losses": 19,
+          "draws": 0,
+          "winrate": 0.683
+        },
+        "combined": 0.788
+      },
+      {
+        "gen": 1,
+        "unseen": {
+          "games": 120,
+          "wins": 95,
+          "losses": 25,
+          "draws": 0,
+          "winrate": 0.792
+        },
+        "seen": {
+          "games": 60,
+          "wins": 44,
+          "losses": 16,
+          "draws": 0,
+          "winrate": 0.733
+        },
+        "combined": 0.7743
+      },
+      {
+        "gen": 3,
+        "unseen": {
+          "games": 120,
+          "wins": 93,
+          "losses": 27,
+          "draws": 0,
+          "winrate": 0.775
+        },
+        "seen": {
+          "games": 60,
+          "wins": 44,
+          "losses": 16,
+          "draws": 0,
+          "winrate": 0.733
+        },
+        "combined": 0.7624
+      },
+      {
+        "gen": 6,
+        "unseen": {
+          "games": 120,
+          "wins": 91,
+          "losses": 29,
+          "draws": 0,
+          "winrate": 0.758
+        },
+        "seen": {
+          "games": 60,
+          "wins": 44,
+          "losses": 16,
+          "draws": 0,
+          "winrate": 0.733
+        },
+        "combined": 0.7505
+      },
+      {
+        "gen": 7,
+        "unseen": {
+          "games": 120,
+          "wins": 87,
+          "losses": 33,
+          "draws": 0,
+          "winrate": 0.725
+        },
+        "seen": {
+          "games": 60,
+          "wins": 43,
+          "losses": 17,
+          "draws": 0,
+          "winrate": 0.717
+        },
+        "combined": 0.7226
+      }
+    ],
+    "finalSearchDepth": 2,
+    "finalSearchWidth": 12
   },
   "model": {
-    "bias": -0.0663,
+    "bias": 0.1,
     "w": [
-      0.6308,
-      0.6589,
-      0.1397,
-      0.397,
-      0.2354,
-      -0.0201,
-      0.2192,
-      -0.0962,
-      0.2919,
-      0.4506,
-      -0.0046,
-      0,
-      0.7554,
-      0.325,
-      0.0656,
-      0.1533
+      0.6631,
+      0.6738,
+      0.0792,
+      0.4736,
+      0.2583,
+      0.1077,
+      0.1364,
+      0.1556,
+      0.2781,
+      0.3246,
+      0.0649,
+      0.0589,
+      0.457,
+      0.1435,
+      0.0793,
+      0.2089
     ],
-    "baseMix": 0.72,
+    "baseMix": 0.45,
     "hand": 0.62,
     "loc": 0.38,
     "quest": 0.34,
@@ -102,84 +435,542 @@
       "searchWidth": 4,
       "tier": "模型+连招搜索 depth2 width4",
       "prevTier": "基础启发式（无模型/无连招）",
-      "gateWinrate": 0.6,
-      "verifyWinrate": 0.7,
+      "gateWinrate": 0.725,
+      "verifyWinrate": 0.692,
       "verify": {
-        "games": 100,
-        "candWins": 70,
-        "prevWins": 30,
+        "games": 120,
+        "candWins": 83,
+        "prevWins": 37,
         "draws": 0,
-        "winrate": 0.7
+        "winrate": 0.692
       },
-      "samplesAtGen": 106578,
+      "samplesAtGen": 104951,
       "gamesAtGen": 6000,
-      "logloss": 0.4864,
+      "logloss": 0.5191,
       "dominant": true,
       "model": {
-        "bias": -0.0648,
+        "bias": -0.0347,
         "w": [
-          0.6378,
-          0.6669,
-          0.1299,
-          0.4029,
-          0.2369,
-          -0.0248,
-          0.2216,
-          -0.1029,
-          0.2908,
-          0.4595,
-          -0.0046,
-          0,
-          0.7475,
-          0.3148,
-          0.0642,
-          0.1548
+          0.5476,
+          0.4872,
+          0.1417,
+          0.4552,
+          0.1982,
+          0.193,
+          0.0695,
+          0.2852,
+          0.1968,
+          0.1307,
+          0.0649,
+          0.115,
+          0.1956,
+          0.1151,
+          0.0856,
+          0.1165
         ],
-        "baseMix": 0.72
+        "baseMix": 0.45
       }
     },
     {
       "gen": 2,
-      "iterations": 2,
+      "iterations": 1,
       "searchDepth": 2,
-      "searchWidth": 14,
-      "tier": "模型+连招搜索 depth2 width14",
+      "searchWidth": 8,
+      "tier": "模型+连招搜索 depth2 width8",
       "prevTier": "模型+连招搜索 depth2 width4",
-      "gateWinrate": 0.56,
-      "verifyWinrate": 0.58,
+      "gateWinrate": 0.588,
+      "verifyWinrate": 0.6,
       "verify": {
-        "games": 100,
-        "candWins": 58,
-        "prevWins": 42,
+        "games": 120,
+        "candWins": 72,
+        "prevWins": 48,
         "draws": 0,
-        "winrate": 0.58
+        "winrate": 0.6
       },
-      "samplesAtGen": 232220,
-      "gamesAtGen": 13200,
-      "logloss": 0.49,
+      "samplesAtGen": 208334,
+      "gamesAtGen": 12000,
+      "logloss": 0.5117,
       "dominant": true,
       "model": {
-        "bias": -0.0663,
+        "bias": -0.0032,
         "w": [
-          0.6308,
-          0.6589,
-          0.1397,
-          0.397,
-          0.2354,
-          -0.0201,
-          0.2192,
-          -0.0962,
-          0.2919,
-          0.4506,
-          -0.0046,
-          0,
-          0.7554,
-          0.325,
-          0.0656,
-          0.1533
+          0.6329,
+          0.5594,
+          0.1202,
+          0.4586,
+          0.2176,
+          0.1779,
+          0.0835,
+          0.2624,
+          0.2356,
+          0.176,
+          0.0703,
+          0.1057,
+          0.2436,
+          0.1239,
+          0.087,
+          0.1433
         ],
-        "baseMix": 0.72
+        "baseMix": 0.45
+      }
+    },
+    {
+      "gen": 3,
+      "iterations": 2,
+      "searchDepth": 2,
+      "searchWidth": 16,
+      "tier": "模型+连招搜索 depth2 width16",
+      "prevTier": "模型+连招搜索 depth2 width8",
+      "gateWinrate": 0.533,
+      "verifyWinrate": 0.542,
+      "verify": {
+        "games": 120,
+        "candWins": 65,
+        "prevWins": 55,
+        "draws": 0,
+        "winrate": 0.542
+      },
+      "samplesAtGen": 331032,
+      "gamesAtGen": 19200,
+      "logloss": 0.5061,
+      "dominant": true,
+      "model": {
+        "bias": 0.0408,
+        "w": [
+          0.6608,
+          0.6322,
+          0.0956,
+          0.4679,
+          0.2425,
+          0.1533,
+          0.1055,
+          0.2232,
+          0.2579,
+          0.2373,
+          0.0736,
+          0.0896,
+          0.3257,
+          0.1347,
+          0.0851,
+          0.1769
+        ],
+        "baseMix": 0.45
+      }
+    },
+    {
+      "gen": 4,
+      "iterations": 7,
+      "searchDepth": 2,
+      "searchWidth": 36,
+      "tier": "模型+连招搜索 depth2 width36",
+      "prevTier": "模型+连招搜索 depth2 width16",
+      "gateWinrate": 0.483,
+      "verifyWinrate": 0.504,
+      "verify": {
+        "games": 120,
+        "candWins": 60,
+        "prevWins": 59,
+        "draws": 1,
+        "winrate": 0.504
+      },
+      "samplesAtGen": 569536,
+      "gamesAtGen": 33300,
+      "logloss": 0.5023,
+      "dominant": false,
+      "model": {
+        "bias": 0.0763,
+        "w": [
+          0.6661,
+          0.6672,
+          0.0817,
+          0.4735,
+          0.255,
+          0.1262,
+          0.1257,
+          0.1846,
+          0.272,
+          0.2916,
+          0.0697,
+          0.0715,
+          0.408,
+          0.1425,
+          0.082,
+          0.2001
+        ],
+        "baseMix": 0.45
+      }
+    },
+    {
+      "gen": 5,
+      "iterations": 7,
+      "searchDepth": 2,
+      "searchWidth": 40,
+      "tier": "模型+连招搜索 depth2 width40",
+      "prevTier": "模型+连招搜索 depth2 width36",
+      "gateWinrate": 0.5,
+      "verifyWinrate": 0.5,
+      "verify": {
+        "games": 120,
+        "candWins": 60,
+        "prevWins": 60,
+        "draws": 0,
+        "winrate": 0.5
+      },
+      "samplesAtGen": 808640,
+      "gamesAtGen": 47400,
+      "logloss": 0.5036,
+      "dominant": false,
+      "model": {
+        "bias": 0.1,
+        "w": [
+          0.6631,
+          0.6738,
+          0.0792,
+          0.4736,
+          0.2583,
+          0.1077,
+          0.1364,
+          0.1556,
+          0.2781,
+          0.3246,
+          0.0649,
+          0.0589,
+          0.457,
+          0.1435,
+          0.0793,
+          0.2089
+        ],
+        "baseMix": 0.45
+      }
+    },
+    {
+      "gen": 6,
+      "iterations": 7,
+      "searchDepth": 2,
+      "searchWidth": 40,
+      "tier": "模型+连招搜索 depth2 width40",
+      "prevTier": "模型+连招搜索 depth2 width40",
+      "gateWinrate": 0.5,
+      "verifyWinrate": 0.5,
+      "verify": {
+        "games": 120,
+        "candWins": 60,
+        "prevWins": 60,
+        "draws": 0,
+        "winrate": 0.5
+      },
+      "samplesAtGen": 1046661,
+      "gamesAtGen": 61500,
+      "logloss": 0.4978,
+      "dominant": false,
+      "model": {
+        "bias": 0.1222,
+        "w": [
+          0.6625,
+          0.6749,
+          0.0754,
+          0.4676,
+          0.2603,
+          0.0923,
+          0.1441,
+          0.1342,
+          0.2829,
+          0.3494,
+          0.0605,
+          0.0485,
+          0.4877,
+          0.1474,
+          0.0769,
+          0.2125
+        ],
+        "baseMix": 0.45
+      }
+    },
+    {
+      "gen": 7,
+      "iterations": 7,
+      "searchDepth": 2,
+      "searchWidth": 40,
+      "tier": "模型+连招搜索 depth2 width40",
+      "prevTier": "模型+连招搜索 depth2 width40",
+      "gateWinrate": 0.5,
+      "verifyWinrate": 0.508,
+      "verify": {
+        "games": 120,
+        "candWins": 61,
+        "prevWins": 59,
+        "draws": 0,
+        "winrate": 0.508
+      },
+      "samplesAtGen": 1285908,
+      "gamesAtGen": 75600,
+      "logloss": 0.4989,
+      "dominant": false,
+      "model": {
+        "bias": 0.1391,
+        "w": [
+          0.6659,
+          0.6729,
+          0.0779,
+          0.4662,
+          0.2603,
+          0.0809,
+          0.1499,
+          0.116,
+          0.2875,
+          0.3684,
+          0.0552,
+          0.04,
+          0.5102,
+          0.1508,
+          0.0751,
+          0.2172
+        ],
+        "baseMix": 0.45
+      }
+    },
+    {
+      "gen": 8,
+      "iterations": 7,
+      "searchDepth": 2,
+      "searchWidth": 40,
+      "tier": "模型+连招搜索 depth2 width40",
+      "prevTier": "模型+连招搜索 depth2 width40",
+      "gateWinrate": 0.5,
+      "verifyWinrate": 0.5,
+      "verify": {
+        "games": 120,
+        "candWins": 59,
+        "prevWins": 59,
+        "draws": 2,
+        "winrate": 0.5
+      },
+      "samplesAtGen": 1524672,
+      "gamesAtGen": 89700,
+      "logloss": 0.4983,
+      "dominant": false,
+      "model": {
+        "bias": 0.1533,
+        "w": [
+          0.6652,
+          0.6675,
+          0.082,
+          0.4653,
+          0.2587,
+          0.0719,
+          0.1538,
+          0.1017,
+          0.2901,
+          0.3824,
+          0.05,
+          0.033,
+          0.5281,
+          0.1537,
+          0.0731,
+          0.2199
+        ],
+        "baseMix": 0.45
       }
     }
-  ]
+  ],
+  "unknownOpponentEval": {
+    "protocol": "hidden-info: 特征不含对手手牌/牌库/英雄牌/奥秘身份；rollout 用 determinizeHidden 按职业先验采样未知区域",
+    "unseenDecks": 36,
+    "holdoutDecks": 12,
+    "synthDecks": 24,
+    "trainDecks": 60,
+    "vsQuickSeen": {
+      "games": 360,
+      "wins": 268,
+      "losses": 92,
+      "draws": 0,
+      "winrate": 0.744
+    },
+    "vsQuickUnseen": {
+      "games": 360,
+      "wins": 273,
+      "losses": 87,
+      "draws": 0,
+      "winrate": 0.758
+    },
+    "vsQuickSynth": {
+      "games": 360,
+      "wins": 274,
+      "losses": 86,
+      "draws": 0,
+      "winrate": 0.761
+    },
+    "vsGen1Unseen": {
+      "games": 120,
+      "candWins": 67,
+      "prevWins": 53,
+      "draws": 0,
+      "winrate": 0.558
+    },
+    "generalizationGap": -0.014,
+    "trueSkillUnseenWinrate": 0.758,
+    "vsQuickHoldout": {
+      "games": 360,
+      "wins": 272,
+      "losses": 88,
+      "draws": 0,
+      "winrate": 0.756
+    },
+    "runtimeExpert": {
+      "games": 24,
+      "wins": 16,
+      "losses": 7,
+      "draws": 1,
+      "avgMsPerMove": 28
+    }
+  },
+  "selectedModel": {
+    "generation": 5,
+    "selection": [
+      {
+        "gen": 5,
+        "unseen": {
+          "games": 120,
+          "wins": 101,
+          "losses": 19,
+          "draws": 0,
+          "winrate": 0.842
+        },
+        "seen": {
+          "games": 60,
+          "wins": 46,
+          "losses": 14,
+          "draws": 0,
+          "winrate": 0.767
+        },
+        "combined": 0.8195
+      },
+      {
+        "gen": 2,
+        "unseen": {
+          "games": 120,
+          "wins": 97,
+          "losses": 23,
+          "draws": 0,
+          "winrate": 0.808
+        },
+        "seen": {
+          "games": 60,
+          "wins": 49,
+          "losses": 11,
+          "draws": 0,
+          "winrate": 0.817
+        },
+        "combined": 0.8107
+      },
+      {
+        "gen": 8,
+        "unseen": {
+          "games": 120,
+          "wins": 98,
+          "losses": 22,
+          "draws": 0,
+          "winrate": 0.817
+        },
+        "seen": {
+          "games": 60,
+          "wins": 47,
+          "losses": 13,
+          "draws": 0,
+          "winrate": 0.783
+        },
+        "combined": 0.8068
+      },
+      {
+        "gen": 4,
+        "unseen": {
+          "games": 120,
+          "wins": 100,
+          "losses": 20,
+          "draws": 0,
+          "winrate": 0.833
+        },
+        "seen": {
+          "games": 60,
+          "wins": 41,
+          "losses": 19,
+          "draws": 0,
+          "winrate": 0.683
+        },
+        "combined": 0.788
+      },
+      {
+        "gen": 1,
+        "unseen": {
+          "games": 120,
+          "wins": 95,
+          "losses": 25,
+          "draws": 0,
+          "winrate": 0.792
+        },
+        "seen": {
+          "games": 60,
+          "wins": 44,
+          "losses": 16,
+          "draws": 0,
+          "winrate": 0.733
+        },
+        "combined": 0.7743
+      },
+      {
+        "gen": 3,
+        "unseen": {
+          "games": 120,
+          "wins": 93,
+          "losses": 27,
+          "draws": 0,
+          "winrate": 0.775
+        },
+        "seen": {
+          "games": 60,
+          "wins": 44,
+          "losses": 16,
+          "draws": 0,
+          "winrate": 0.733
+        },
+        "combined": 0.7624
+      },
+      {
+        "gen": 6,
+        "unseen": {
+          "games": 120,
+          "wins": 91,
+          "losses": 29,
+          "draws": 0,
+          "winrate": 0.758
+        },
+        "seen": {
+          "games": 60,
+          "wins": 44,
+          "losses": 16,
+          "draws": 0,
+          "winrate": 0.733
+        },
+        "combined": 0.7505
+      },
+      {
+        "gen": 7,
+        "unseen": {
+          "games": 120,
+          "wins": 87,
+          "losses": 33,
+          "draws": 0,
+          "winrate": 0.725
+        },
+        "seen": {
+          "games": 60,
+          "wins": 43,
+          "losses": 17,
+          "draws": 0,
+          "winrate": 0.717
+        },
+        "combined": 0.7226
+      }
+    ]
+  }
 }

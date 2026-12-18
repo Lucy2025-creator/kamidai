@@ -1,12 +1,15 @@
-// KAMIDAI v6 · 专家级对局 AI
-// · evalState2：在 v5 评估函数基础上加入手牌质量 / 地标 / 奥秘 / 任务 / 宇宙牌 / 牌库质量 / 回合主动权
+// KAMIDAI v6.3 · 专家级对局 AI（隐藏信息 / 未知对手卡组版）
+// · evalState2：在 v5 评估函数基础上加入手牌质量 / 地标 / 奥秘 / 任务 / 牌库质量 / 回合主动权
+// · v6.3 核心：stateFeatures 只使用「公开信息 + 己方信息」——对手的手牌内容、牌库内容、英雄牌、奥秘身份一律不可见；
+//   对手未知部分只保留公开张数，并用职业牌池均值（先验）估计。推演前 determinizeHidden 会对隐藏区域做信念采样（determinization），
+//   所以 AI 的每一步决策、实时胜率都建立在「不知道对面卡组」的前提下。
 // · quickPolicyAction：极速贪心策略，用于随机性确定性（determinization）蒙特卡洛推演
 // · expertChooseAction：对候选动作做多随机种子推演求期望胜率，选最优动作（处理随机效果 / 发现 / 随机目标）
 // · estimateWinrate：实时胜率（蒙特卡洛推演 + 评估函数混合）
-// · EXPERT_MODEL：自对弈训练得到的逻辑回归权重（scripts/v6-expert-train.mjs 生成）
-import { V5_CARDS } from './cards.js';
-import { enumerateActions, applyAction, cloneState, other, describeAction, cardCost } from './engine.js';
-import { evalState, cardRating, AI_WEIGHTS } from './ai.js';
+// · EXPERT_MODEL：隐藏信息协议下自对弈训练得到的逻辑回归权重（scripts/v63-hidden-train.mjs 生成）
+import { V5_CARDS, V5_CARD_LIST, poolFor } from './cards.js';
+import { enumerateActions, applyAction, cloneState, other, describeAction, cardCost, makeCardInstance } from './engine.js';
+import { evalState, cardRating } from './ai.js';
 import { EXPERT_MODEL } from './expert-weights.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -25,26 +28,110 @@ function handQuality(p) {
   return s;
 }
 
-/** 对 side 视角的完整状态特征向量（12 维，用于训练逻辑回归与专家评估） */
+// ---------------------------------------------------------------- 隐藏信息（未知对手卡组）工具
+// 公开信息 = 场面 / 英雄血量护甲 / 手牌张数 / 法力 / 武器 / 牌库张数 / 奥秘张数 / 任务与地标 / 已打出的牌。
+// 隐藏信息 = 对手手牌内容、对手牌库内容与顺序、对手英雄牌、对手奥秘身份。AI 决策与评估一律不得读取。
+const _classPrior = new Map();
+/** 对手职业牌池的平均单卡评分（玩家仅知道对手职业，不知道对手卡组——这是合法先验） */
+export function classPriorRating(heroId) {
+  if (!heroId) return 3.2;
+  if (_classPrior.has(heroId)) return _classPrior.get(heroId);
+  let ids = [];
+  try { ids = poolFor(heroId) || []; } catch (e) { ids = []; }
+  let s = 0, n = 0;
+  for (const id of ids) {
+    const c = V5_CARDS[id]; if (!c) continue;
+    const r = Number(cardRating(id, false));
+    if (Number.isFinite(r) && r > 0) { s += r; n++; }
+  }
+  const v = n ? s / n : 3.2;
+  _classPrior.set(heroId, v);
+  return v;
+}
+
+const _beliefPool = new Map();
+/** 信念采样池：对手职业可用的非衍生物卡牌（职业牌 + 中立） */
+function beliefPoolFor(heroId) {
+  if (_beliefPool.has(heroId)) return _beliefPool.get(heroId);
+  let ids = [];
+  try { ids = poolFor(heroId) || []; } catch (e) { ids = []; }
+  let out = ids.filter((id) => { const c = V5_CARDS[id]; return c && !c.token; });
+  if (!out.length) out = ids.slice();
+  _beliefPool.set(heroId, out);
+  return out;
+}
+
+const _secretPool = new Map();
+function secretPoolFor(heroId) {
+  if (_secretPool.has(heroId)) return _secretPool.get(heroId);
+  const out = (V5_CARD_LIST || []).filter((c) => c && c.secret && !c.token && (c.cls === heroId || c.cls === 'neutral'));
+  _secretPool.set(heroId, out);
+  return out;
+}
+
+function inPlaceShuffle(arr, rng) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  return arr;
+}
+
+/**
+ * 信念采样（determinization）：把 state 里「side 看不到的隐藏信息」替换成从先验分布里抽出来的样本。
+ * · 己方牌库：牌表已知、抽牌顺序未知 → 洗乱剩余牌库（保留自己剩余牌的多重集）
+ * · 对手手牌：只知道张数 → 按对手职业牌池采样替换（幸运币是公开的，保留）
+ * · 对手牌库：只知道张数 → 按对手职业牌池采样替换
+ * · 对手奥秘：只知道数量 → 按对手职业奥秘池采样替换
+ * · 对手手牌里的英雄牌等隐藏字段 → 清空
+ * 原地修改传入的 state（调用方先 clone），返回 state。
+ */
+export function determinizeHidden(state, side, rng) {
+  const me = state.players[side], foe = state.players[other(side)];
+  if (me.deck && me.deck.length > 1) inPlaceShuffle(me.deck, rng);
+  const pool = beliefPoolFor(foe.heroId);
+  const drawCardId = () => pool[Math.floor(rng() * pool.length)];
+  if (pool.length && foe.hand) {
+    for (let i = 0; i < foe.hand.length; i++) {
+      const c = foe.hand[i];
+      if (!c || c.cardId === 'coin') continue; // 幸运币是否持有是公开信息
+      foe.hand[i] = makeCardInstance(state, drawCardId(), false);
+    }
+  }
+  if (pool.length && foe.deck) {
+    for (let i = 0; i < foe.deck.length; i++) foe.deck[i] = makeCardInstance(state, drawCardId(), false);
+  }
+  if (foe.secrets && foe.secrets.length) {
+    const sp = secretPoolFor(foe.heroId);
+    if (sp.length) {
+      for (let i = 0; i < foe.secrets.length; i++) {
+        const pick = sp[Math.floor(rng() * sp.length)];
+        foe.secrets[i] = { cardId: pick.id, name: pick.name, when: pick.effects?.[0]?.when || null, effects: (pick.effects || []).filter((x) => x.trigger === 'secret' || x.trigger === 'spell').map((x) => ({ ...x, trigger: undefined })) };
+      }
+    }
+  }
+  foe.heroCard = null;
+  return state;
+}
+
+/** 对 side 视角的完整状态特征向量（16 维，公开信息 + 己方信息；不含任何对手隐藏信息） */
 export function stateFeatures(state, side) {
   const me = state.players[side], foe = state.players[other(side)];
-  const w = AI_WEIGHTS;
   let mb = 0, fb = 0, matk = 0, fatk = 0;
   for (const u of me.board) { mb += (u.atk || 0) * 2 + (u.hp || 0) * 1.7 + (u.kw?.taunt ? 0.8 : 0) + (u.kw?.divineShield ? 1.2 : 0); matk += u.atk || 0; }
   for (const u of foe.board) { fb += (u.atk || 0) * 2 + (u.hp || 0) * 1.7 + (u.kw?.taunt ? 0.8 : 0) + (u.kw?.divineShield ? 1.2 : 0); fatk += u.atk || 0; }
   const mh = Math.max(0, me.hp) + (me.armor || 0), fh = Math.max(0, foe.hp) + (foe.armor || 0);
+  // 仅用对手手牌「张数」（公开）+ 己方手牌质量；对手手牌内容不可见
   const hq = handQuality(me) - (foe.hand || []).length * 3.2;
   const wv = (me.weapon ? me.weapon.atk * me.weapon.dur : 0) - (foe.weapon ? foe.weapon.atk * foe.weapon.dur : 0);
+  // 对手奥秘只计数量（公开），对手任务/地标是场上明牌（公开），对手手牌里的英雄牌不可见 → 不计
   const extras = 0
     + (me.location ? 1.4 + (me.location.dur || 0) * 0.8 : 0) - (foe.location ? 1.4 + (foe.location.dur || 0) * 0.8 : 0)
     + ((me.secrets || []).length - (foe.secrets || []).length) * 1.0
     + (me.quest ? 1.2 + Math.min(3, me.quest.progress || 0) * 0.3 : 0) - (foe.quest ? 1.2: 0)
-    + (me.heroCard ? 1.6 : 0) - (foe.heroCard ? 1.6 : 0);
+    + (me.heroCard ? 1.6 : 0);
   const deckScore = Math.min(1, (me.deck?.length || 0) / 20) - Math.min(1, (foe.deck?.length || 0) / 20);
   const lowHp = (me.hp <= 12 ? -(12 - me.hp) * 0.12 : 0) - (foe.hp <= 12 ? -(12 - foe.hp) * 0.12 : 0);
   const activeEdge = state.active === side ? 0.35 : -0.35;
   const manaEdge = (me.mana || 0) * 0.11;
-  // v6.1 新增 4 维：牌库质量差 / 手牌相对牌库质量 / 场面关键词质量差 / 可打出手牌数差（让 AI 真正“理解卡组”）
+  // 牌库质量：只算己方（自己知道自己的牌表）；对手用职业牌池均值作先验（公开信息）
   const avgDeckRating = (p) => {
     const d = p.deck || []; if (!d.length) return 3.2;
     let s = 0; for (let i = 0; i < d.length; i++) { const c = d[i]; s += Number(cardRating(c.cardId, !!c.upgraded)) || 3.2; }
@@ -65,10 +152,13 @@ export function stateFeatures(state, side) {
     }
     return q;
   };
-  const mdq = avgDeckRating(me), fdq = avgDeckRating(foe);
-  const handDelta = (me.hand && me.hand.length ? avgHandRating(me) - mdq : 0) - (foe.hand && foe.hand.length ? avgHandRating(foe) - fdq : 0);
+  const mdq = avgDeckRating(me);
+  const enemyDeckPrior = classPriorRating(foe.heroId); // 对手卡组未知 → 职业先验
+  const handDeltaOwn = (me.hand && me.hand.length ? avgHandRating(me) - mdq : 0);
   const kwEdge = kwQuality(me) - kwQuality(foe);
-  const playableDiff = (p) => { let n = 0; const mana = p.mana || 0; for (const c of p.hand || []) { if (!c) continue; const cost = c.cost != null ? c.cost : (V5_CARDS[c.cardId]?.cost || 0); if (cost <= mana) n++; } return n; };
+  const playableOf = (p) => { let n = 0; const mana = p.mana || 0; for (const c of p.hand || []) { if (!c) continue; const cost = c.cost != null ? c.cost : (V5_CARDS[c.cardId]?.cost || 0); if (cost <= mana) n++; } return n; };
+  // 对手可打出手牌数不可见 → 仅用公开信息（手牌数、当前法力）做保守估计
+  const foePlayableEst = Math.min((foe.hand || []).length, 1 + Math.floor((foe.mana || 0) / 3));
   return [
     clamp((mb - fb) / 12, -3, 3),
     clamp((mh - fh) / 15, -3, 3),
@@ -82,10 +172,10 @@ export function stateFeatures(state, side) {
     clamp(lowHp, -2, 2),
     clamp(activeEdge, -1, 1),
     clamp((me.overload || 0) * -0.25, -1, 1),
-    clamp((mdq - fdq) / 4, -2, 2),
-    clamp(handDelta / 4, -1.5, 1.5),
+    clamp((mdq - enemyDeckPrior) / 4, -2, 2),
+    clamp(handDeltaOwn / 4, -1.5, 1.5),
     clamp(kwEdge / 8, -2, 2),
-    clamp((playableDiff(me) - playableDiff(foe)) / 3, -1.5, 1.5),
+    clamp((playableOf(me) - foePlayableEst) / 3, -1.5, 1.5),
   ];
 }
 
@@ -159,11 +249,16 @@ function rngOf(seed) {
   return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
-/** 从给定状态打一整局极速推演；返回 side 的结果（1 胜 / 0.5 平 / 0 负）与终局评估 */
+/** 从给定状态打一整局极速推演；返回 side 的结果（1 胜 / 0.5 平 / 0 负）与终局评估
+ *  v6.3：推演前对隐藏区域做信念采样（determinizeHidden）——对手手牌/牌库/奥秘身份未知，己方牌序未知，
+ *  每次推演都是一次独立的「未知对手卡组」世界线（determinization），而不是偷看真实手牌。 */
 export function rolloutState(state, side, seed, opts = {}) {
   const st = cloneState(state);
   st.rng = ((seed >>> 0) || 1) >>> 0;
   const rng = rngOf((seed ^ 0x9E3779B9) >>> 0);
+  if (opts.determinize !== false) {
+    try { determinizeHidden(st, side, rngOf((seed ^ 0x5BF03635) >>> 0)); } catch (e) { /* 采样失败则退回原始状态，保证不中断 */ }
+  }
   const maxTurns = opts.maxTurns || 36;
   const maxSteps = opts.maxSteps || 460;
   let steps = 0;
@@ -184,7 +279,20 @@ export function rolloutState(state, side, seed, opts = {}) {
   if (st.winner === 'draw') return { win: 0.5, score: 0 };
   if (st.winner) return { win: 0, score: -100000 };
   const sc = evalState2(st, side);
-  return { win: sigmoid(sc / 9), score: sc };
+  return { win: staticWinProb(st, side), score: sc };
+}
+
+/** 训练好的模型给出的静态胜率（0~1，逻辑回归在真实对局结果上校准过；只使用公开信息 + 己方信息） */
+export function staticWinProb(state, side) {
+  if (state.winner === side) return 1;
+  if (state.winner === 'draw') return 0.5;
+  if (state.winner) return 0;
+  const m = W2();
+  const f = stateFeatures(state, side);
+  const wArr = m.w || [];
+  let z = Number(m.bias) || 0;
+  for (let i = 0; i < f.length; i++) z += (Number(wArr[i]) || 0) * f[i];
+  return sigmoid(z);
 }
 
 /** 按时间预算对当前局面做蒙特卡洛推演，估计 side 的实时胜率 */
@@ -202,50 +310,52 @@ export function estimateWinrate(state, side = state.active, opts = {}) {
     sum += r.win; n += 1;
     if (Date.now() - t0 >= budget) break;
   }
-  const st = evalState2(state, side);
-  const staticW = sigmoid(st / 9);
+  const staticW = staticWinProb(state, side);
   const winrate = n >= 1 ? (n >= 3 ? 0.72 * (sum / n) + 0.28 * staticW : (sum / n)) : staticW;
   return { winrate: +clamp(winrate, 0.01, 0.99).toFixed(3), samples: n, static: +(+staticW.toFixed(3)) };
 }
 
-/** 专家决策：候选动作静态筛选 → 多随机种子推演（期望最大化）→ 返回最优动作 */
+/** 专家决策：候选动作（含结束回合）→ 训练模型静态胜率 + 信念采样推演（共同随机数）→ 期望胜率最大
+ *  v6.3 修正：结束回合与出牌用同一把尺子比较；旧版拿未校准的 evalState2/9 当「结束回合」基线，
+ *  导致明明能出牌也频繁选择结束回合（实测 48% 的空过率）。 */
 export function expertChooseAction(state, side = state.active, opts = {}) {
   if (state.winner || side !== state.active) return { type: 'end' };
   const rollouts = opts.rollouts ?? 2;
   const maxCand = opts.candidates ?? 6;
   const budgetMs = opts.budgetMs ?? 500;
+  const alpha = opts.rolloutWeight ?? 0.5;
   const t0 = Date.now();
   const acts = enumerateActions(state, side, { positions: false });
   if (acts.length <= 1) return { type: 'end' };
-  const base = evalState2(state, side);
+  // 结束回合基线：静态胜率取自「我方回合的当前局面」，推演状态取真正结束回合后的局面
+  const endSim = cloneState(state);
+  try { applyAction(endSim, side, { type: 'end' }, null); } catch (e) { /* ignore */ }
+  const endNode = { a: { type: 'end' }, sim: endSim, stat: staticWinProb(state, side) };
   const scored = [];
   for (let i = 0; i < acts.length; i++) {
     const a = acts[i];
-    if (a.type === 'end') { scored.push({ a, win: 0, stat: base, end: true }); continue; }
+    if (a.type === 'end') continue;
     const sim = cloneState(state);
-    applyAction(sim, side, a, null);
+    try { applyAction(sim, side, a, null); } catch (e) { continue; }
     if (sim.winner === side) return a;
-    if (sim.winner && sim.winner !== 'draw') { scored.push({ a, win: 0, stat: -100000 }); continue; }
-    const stv = evalState2(sim, side);
-    scored.push({ a, win: null, stat: stv, sim });
+    scored.push({ a, sim, stat: staticWinProb(sim, side) });
   }
   scored.sort((x, y) => y.stat - x.stat);
-  const cands = scored.filter((x) => !x.end).slice(0, maxCand);
-  // 若连最优动作都不如直接结束回合，且不是必须动作，则考虑结束
-  let best = { type: 'end' }, bestVal = sigmoid(base / 9) * 100 + 0.001;
+  const pool = [endNode, ...scored.slice(0, maxCand)];
   const baseSeed = ((state.seed || 1) * 13 + state.turn * 7919 + (opts.salt || 0) * 104729 + (state.uid || 0) * 31) >>> 0;
-  for (let ci = 0; ci < cands.length; ci++) {
-    const node = cands[ci];
+  let best = { type: 'end' }, bestVal = -1;
+  for (let ci = 0; ci < pool.length; ci++) {
+    const node = pool[ci];
     let total = 0, used = 0;
     for (let r = 0; r < rollouts; r++) {
-      const res = rolloutState(node.sim, side, (baseSeed + ci * 6151 + r * 104729) >>> 0, opts);
+      // 共同随机数（common random numbers）：所有候选在同一个「对手未知手牌采样 + 随机种子」世界线下比较，降低评估方差
+      const res = rolloutState(node.sim, side, (baseSeed + r * 104729 + 17) >>> 0, opts);
       total += res.win; used += 1;
       if (Date.now() - t0 >= budgetMs) break;
     }
-    const rw = used ? total / used : sigmoid(node.stat / 9);
-    // 静态分与推演胜率结合：推演为主的期望值
-    const val = rw * 100 + clamp(node.stat / 12, -8, 8) * 0.35;
-    if (val > bestVal) { bestVal = val; best = node.a; }
+    const rw = used ? total / used : node.stat;
+    const val = alpha * rw + (1 - alpha) * node.stat;
+    if (val > bestVal + 1e-9) { bestVal = val; best = node.a; }
     if (Date.now() - t0 >= budgetMs) break;
   }
   return best;
