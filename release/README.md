@@ -1,25 +1,26 @@
-# 神代牌战 KAMIDAI · v5.5 双端发布物
+# 神代牌战 KAMIDAI · v6.0 双端发布物
 
-**v5.5（每次自动更新发布 GitHub Release + 应用内自动更新下载）** 的可直接分发版本。云端 Release 资产命名为 `KAMIDAI-android.apk` 与 `KAMIDAI-web.zip`，本地构建为带版本号的 `KAMIDAI-v5.5-*`，均匹配应用内更新检查后缀规则。
+**v6.0（全卡真实卡面 + 30 张牌组规则 + 专家 AI 实时胜率/推荐/代打 + 原生 Android 应用）** 的可直接分发版本。云端 Release 资产命名为 `KAMIDAI-android.apk` 与 `KAMIDAI-web.zip`（最新 Release：`v6.0.0-build.5`），本地构建为带版本号的 `KAMIDAI-v6.0-*`。
 
 | 文件 | 大小 | SHA256 | 用法 |
 | --- | --- | --- | --- |
-| `KAMIDAI-v5.5-android.apk` | 20,579,621 字节（约 19.63 MB） | `7FEA64F2303B16613C310344E92F4F8DACE7DDB923E0ED1CAE06551CD145F010` | Android 7.0+ 安装包（`versionCode 10` / `versionName 5.5-mobile`）；应用内主页检测到更新后由原生 DownloadManager 下载新 APK 并拉起安装。与旧版使用同一签名密钥，可直接覆盖安装。 |
-| `KAMIDAI-v5.5-web.zip` | 20,394,001 字节（约 19.45 MB） | `749188600C770B62144E7A0167E38005E318EC6014E5BDF246168393CCA1E95C` | 网页版静态站点（165 个文件），解压到任意静态服务器根路径即可。 |
+| `KAMIDAI-v6.0-android.apk` | 61.38 MB | `4B0AD543E56B667861EB78F39534D93C511097A6F0C69D057133BAE4A991ACC1` | Android 8.0+（minSdk 26）安装包，`versionCode 12` / `versionName 6.0-native`。**纯 Java Canvas 原生 UI + Rhino 引擎，不嵌入 WebView**；内嵌 8,346 张本地卡面与 5.4 MB 引擎包。与旧版同一签名密钥，可直接覆盖安装。 |
+| `KAMIDAI-v6.0-web.zip` | 59.17 MB | `28B6B6F2D5B45CB7AD052635CACB2A2672E6BC0A5C5ED3FDD21CF5160E2461E4` | 网页版静态站点（8,501 个文件，含本地卡面），解压到任意静态服务器根路径即可。 |
 
 - GitHub 仓库：<https://github.com/Lucy2025-creator/kamidai> · Releases：<https://github.com/Lucy2025-creator/kamidai/releases>
-- 每次自动更新（GitHub Actions 每日 20:00 UTC / 推送 main / 手动，或本地 `scripts/v5-auto-update.ps1`）都会构建双端并发布一个新的 Release。
+- 每次自动更新（GitHub Actions 每日 20:00 UTC / 推送 main / 手动）都会构建双端并发布一个新的 Release（含 Web 与原生 APK）。
 - 本地预览：<http://127.0.0.1:5178/>。
 
-## v5.5 相比 v5.4 的变化
+## v6.0 相比 v5.6 的变化
 
-- 新增 `src/v5/update.js`（检查最新 Release、比较发布时间/版本、封装原生下载或跳转 Release 页）与构建期注入 `__APP_VERSION__` / `__BUILD_TS__`。
-- `V5Home.tsx` 主页：页脚「↻ 检查更新」按钮 + 发现新版本时的更新胶囊（显示新版本 tag、APK 大小，一键下载并安装）。
-- `MainActivity.java`：`KamidaiApp.downloadUpdate(url, tag)` 原生下载 APK 并在下载完成后拉起安装，处理 Android 8+ 安装未知应用权限。
-- `.github/workflows/hs-ladder-auto.yml`：每次触发都创建新 Release（`v5.5.0-build.<run>`，资产 `KAMIDAI-android.apk` + `KAMIDAI-web.zip`），新增 Linux 构建脚本 `scripts/build-android-ci.sh` 与提交入库的签名密钥 `android/kamidai-release.keystore`。
-- 新增 `scripts/v5-publish-release.ps1` 并升级 `scripts/v5-auto-update.ps1`（爬取 → 训练 → 双端打包 → git 推送 → 发布 Release）。
-- 版本号：`package.json 5.5.0`、`sw.js` 缓存 `kamidai-web-v55-mobile-1`、构建默认输出 `KAMIDAI-v5.5-*`。
+- 全卡真实卡面：`public/v5/cardart/*.webp` 共 8,346 张（8,443 映射的 98.85%），Web `CardFace` 与原生 `faceBmp()` 直接加载本地卡面。
+- 牌组基础 30 张规则 + 特殊牌规则：雷纳索尔（40 张/40 血）、阿扎莉娜（20 张/40 血/开局复制敌方 20 张）、巴库（奇数强化技能）、吉恩（偶数技能 1 费）、拉法姆（40 张）；16 套起始牌组均 30 张并校验。
+- 专家 AI：`expert.js` + `expert-weights.js`（790 局自对弈、14,110 样本训练）；对局内实时胜率、推荐打法、AI 代打；评测 T2（专家 AI）vs T0（旧 baseline AI）72 局 71 胜 1 负 = 98.6%。
+- 界面：真实卡面 3D/扫光、木质金边棋盘、视差与粒子动效、受击/目标脉冲、水晶质感、7 种棋盘主题（4 实景 + 3 程序化）；对局界面与移动端适配。
+- 原生 Android：`MainActivity.java` 改写为纯 Java `View`/`Canvas` 应用（首页选将/故事、对局拖拽出牌与攻击、长按卡牌/单位详情、乱序牌组查看、AI 面板、敌方回合演出、结算再战）；`native-entry.js` 桥接 + `build-native-bundle.mjs` 生成 ES5 引擎包；`android/libs/rhino-d8.jar` 为剔除 MethodParameters 的 Rhino 1.9.3（避免 d8 8.2.2 崩溃）。
+- 回归：`v5-test.mjs` 112,716 passed / 0 failed；`v5-fulltest.mjs` 165 passed / 0 failed；Web 与 Android 双端构建、v2/v3 签名、GitHub Actions 发布全部通过。
 
+---
 ---
 
 # 神代牌战 KAMIDAI · v5.4 双端发布物（历史）
