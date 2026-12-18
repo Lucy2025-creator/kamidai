@@ -399,7 +399,9 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
       if (state.winner) { busyRef.current = false; finishIfOver(); return; }
       if (state.active !== 'enemy') { busyRef.current = false; bump(); return; }
       if (!queue.length) {
-        const a = chooseAction(state, 'enemy', { level: 'normal', budget: 40, depth: 2, beam: 5, sequence: true });
+        const a = (state as any).enemyAI === 'expert'
+          ? (() => { try { return expertChooseAction(state, 'enemy', { rollouts: 2, candidates: 6, budgetMs: 180, maxTurns: 28, maxSteps: 320 }); } catch (e) { return chooseAction(state, 'enemy', { level: 'normal', budget: 40, depth: 2, beam: 5, sequence: true }); } })()
+          : chooseAction(state, 'enemy', { level: 'normal', budget: 40, depth: 2, beam: 5, sequence: true });
         queue = a.type === 'seq' ? a.actions.slice() : [a];
       }
       const one = queue.shift() || { type: 'end' };

@@ -1,11 +1,13 @@
 // @ts-nocheck
 // KAMIDAI v5.1 · 炉石式模式中心：休闲/排位对战、竞技场、酒馆乱斗、收藏开包、牌组构筑与 AI 分析
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CLASSES, KAMIDAI_CLASSES, HS_HERO_IDS, HEROES, V5_CARDS, V5_CARD_LIST, STARTER_DECKS, poolFor, validateDeck, deckRuleInfo, deckMaxCopies, DECK_BASE_SIZE } from './cards.js';
+import { CLASSES, KAMIDAI_CLASSES, HS_HERO_IDS, HEROES, V5_CARDS, V5_CARD_LIST, STARTER_DECKS, poolFor, validateDeck, deckRuleInfo, deckMaxCopies, DECK_BASE_SIZE, DECK_RULE_IDS, ZILLIAX_MODULES, STANDARD_SETS, CARD_RUNES, runeCostOf, deckRuneTotals, isStandardCard, resolveSpecialDeckCards } from './cards.js';
+import { SET_NAMES } from './hs-card-index.js';
+import { encodeDeck, decodeDeck, extractDeckCode } from './deckcode.js';
 import { createBattle } from './engine.js';
-import { buildAdaptiveDeck, deckStrengthOf, analyzeDeck, buildDeck } from './ai.js';
+import { buildAdaptiveDeck, deckStrengthOf, analyzeDeck, buildDeck, buildBestMetaDeck } from './ai.js';
 import V5Battle from './V5Battle.tsx';
-import { V5Card, V5CardBack, Crest, CardDetail } from './ui/V5Card.tsx';
+import { V5Card, V5CardBack, Crest, CardDetail, RuneRow } from './ui/V5Card.tsx';
 import { CLS_META, RARITY_META, TYPE_NAME } from './ui/meta.js';
 import { tip } from './ui/Tips.tsx';
 import { saveProfile, openPack, buyPack, addDeck, removeDeck, rankOf, brawlOfWeek, startArena, arenaPick, collectiblePool } from './profile.js';
@@ -13,11 +15,11 @@ import { loadHsEnv, loadHsCatalog, loadHsStats, loadHsMastery, getHsEnv, registe
 import { HsTopBar, HsBottomNav } from './ui/HsChrome.tsx';
 
 const TABS = [
-  { id: 'battle', name: '对战模式', sub: '休闲 / 排位', icon: '⚔' },
+  { id: 'battle', name: '对战模式', sub: '休闲 / 排位 / 挑战最强 AI', icon: '⚔' },
   { id: 'arena', name: '竞技场', sub: '选牌 8 轮 · 冲击 3 胜', icon: '🏟' },
   { id: 'brawl', name: '酒馆乱斗', sub: '每周轮换规则', icon: '🍺' },
   { id: 'collection', name: '收藏与开包', sub: '金币 · 卡包 · 奥术之尘', icon: '🃏' },
-  { id: 'builder', name: '牌组构筑 · AI', sub: '任意张数 · 胜率 / Combo 分析', icon: '🧠' },
+  { id: 'builder', name: '牌组构筑 · AI', sub: '卡组代码 · 特殊构筑 · AI 分析', icon: '🧠' },
   { id: 'hs', name: '炉石实时天梯', sub: '自动爬取周报 · 全卡图鉴 · 熟练度', icon: '🌍' },
 ];
 
@@ -61,26 +63,50 @@ export default function V5Modes({ initialMode = 'battle', profile, setProfile, o
   const [battleKind, setBattleKind] = useState('casual');
   const [activeBattle, setActiveBattle] = useState(null);
   const [lastResult, setLastResult] = useState(null);
+  // v6.1：挑战最强 AI / AI 指定卡组或自组最强卡组
+  const [challengeEnvDecks, setChallengeEnvDecks] = useState(getHsEnv()?.decks || null);
+  const [challengeMastery, setChallengeMastery] = useState(null);
+  const [challengeDeckMode, setChallengeDeckMode] = useState('best'); // best | pick
+  const [challengeDeckId, setChallengeDeckId] = useState('');
+  useEffect(() => {
+    let alive = true;
+    if (!challengeEnvDecks) loadHsEnv().then((e) => { if (alive) setChallengeEnvDecks(e.decks || []); }).catch(() => {});
+    loadHsMastery().then((m) => { if (alive) setChallengeMastery(m); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const challengeBestDeck = useMemo(() => {
+    if (!challengeEnvDecks || !challengeEnvDecks.length) return null;
+    const mm = {}; for (const d of challengeMastery?.decks || []) mm[d.id] = d;
+    return buildBestMetaDeck(challengeEnvDecks, null, { mastery: mm });
+  }, [challengeEnvDecks, challengeMastery]);
+  const challengePickedDeck = useMemo(() => {
+    if (!challengeEnvDecks || !challengeEnvDecks.length) return null;
+    return challengeEnvDecks.find((d) => d.id === challengeDeckId) || challengeEnvDecks.find((d) => (d.format || 'standard') === 'standard') || challengeEnvDecks[0];
+  }, [challengeEnvDecks, challengeDeckId]);
   const decksOfHero = profile.decks.filter((d) => d.heroId === battleHero);
   const effectiveDeckId = battleDeckId && decksOfHero.some((d) => d.id === battleDeckId) ? battleDeckId : (decksOfHero[0]?.id || null);
   const chosenDeck = decksOfHero.find((d) => d.id === effectiveDeckId);
 
   const launchBattle = (cfg) => {
-    const { heroId, cards, mode, opts = {}, factor = 0.9, label = '对战', enemyHero = null } = cfg;
+    const { cards, mode, opts = {}, factor = 0.9, label = '对战', enemyHero = null, enemyDeck: foeDeckFixed = null, enemyAI = null } = cfg;
     if (!cards || !cards.length) { toast && toast('牌组为空，请先选择或构筑牌组'); return; }
     const seed = seedNow();
-    const deckNorm = cards.map((c) => (typeof c === 'string' ? { cardId: c, upgraded: false } : c));
+    const deckNorm = resolveSpecialDeckCards(cards, { zilliax: cfg.zilliax, beatrixPick: cfg.beatrixPick }).map((c) => (typeof c === 'string' ? { cardId: c, upgraded: false } : { cardId: c.cardId, upgraded: !!c.upgraded }));
+    const heroId = cfg.heroId;
     const foes = CLASSES.filter((x) => x !== heroId);
     const foeHero = enemyHero || foes[seed % foes.length];
     const myPower = deckStrengthOf(heroId, deckNorm);
-    const foeDeck = buildAdaptiveDeck(foeHero, seed, Math.max(8, myPower * factor), 30);
+    const foeDeck = foeDeckFixed && foeDeckFixed.length
+      ? resolveSpecialDeckCards(foeDeckFixed, {}).map((c) => ({ cardId: c.cardId, upgraded: !!c.upgraded }))
+      : buildAdaptiveDeck(foeHero, seed, Math.max(8, myPower * factor), 30);
     const state = createBattle({
       heroId, enemyHeroId: foeHero, seed, playerDeck: deckNorm, enemyDeck: foeDeck, boardTheme: seed, ...opts,
     });
+    if (enemyAI) state.enemyAI = enemyAI;
     applyPassive(state, heroId, foeHero);
-    state.runRef = { heroId, enemyHeroId: foeHero, enemyName: HEROES[foeHero].short || '对手', nodeType: mode };
+    state.runRef = { heroId, enemyHeroId: foeHero, enemyName: HEROES[foeHero]?.short || '对手', nodeType: mode };
     setLastResult(null);
-    setActiveBattle({ state, meta: { ...cfg, mode, seed, foeHero, label, cards: deckNorm } });
+    setActiveBattle({ state, meta: { ...cfg, heroId, mode, seed, foeHero, label, cards: deckNorm } });
   };
 
   const finishModeBattle = (state) => {
@@ -96,6 +122,10 @@ export default function V5Modes({ initialMode = 'battle', profile, setProfile, o
         next.mmr = Math.max(800, p.mmr + delta); next.coins = p.coins + (won ? 20 : 8);
         summary.lines.push(`天梯积分 ${delta > 0 ? '+' : ''}${delta} → ${next.mmr}（${rankOf(next.mmr).name}）`);
         summary.lines.push(`金币 +${won ? 20 : 8}`);
+      } else if (mode === 'challenge') {
+        next.coins = p.coins + (won ? 25 : 10);
+        summary.lines.push(`挑战最强 AI（${ab.meta.label}）：${won ? '击败了最强 AI！' : '惜败，调整牌组后再来'}`);
+        summary.lines.push(`金币 +${won ? 25 : 10}`);
       } else if (mode === 'casual') {
         next.coins = p.coins + (won ? 12 : 6);
         summary.lines.push(`金币 +${won ? 12 : 6}`);
@@ -131,7 +161,7 @@ export default function V5Modes({ initialMode = 'battle', profile, setProfile, o
   if (tab === 'battle') {
     panel = (
       <>
-        <div className="v5-modes-panel-head"><h3>对战模式</h3><p>选择主将、模式与牌组；对手牌组由 AI 按你的牌组强度动态生成。</p></div>
+        <div className="v5-modes-panel-head"><h3>对战模式</h3><p>选择主将、模式与你的自定义牌组。新增「挑战最强 AI」：可指定 AI 使用哪套环境卡组，或让 AI 按自己的理解组出当前版本最强卡组，并以专家 AI 驾驶应战。</p></div>
         <HeroPicker value={battleHero} onChange={(h) => { setBattleHero(h); setBattleDeckId(null); }} />
         <div className="v5-mode-row">
           <div className="v5-mode-col">
@@ -139,8 +169,9 @@ export default function V5Modes({ initialMode = 'battle', profile, setProfile, o
             <div className="v5-seg">
               <button className={battleKind === 'casual' ? 'on' : ''} onClick={() => setBattleKind('casual')}>休闲对战</button>
               <button className={battleKind === 'ranked' ? 'on' : ''} onClick={() => setBattleKind('ranked')}>排位天梯 <small>{rankOf(profile.mmr).name} {profile.mmr}</small></button>
+              <button className={battleKind === 'challenge' ? 'on' : ''} onClick={() => setBattleKind('challenge')}>挑战最强 AI</button>
             </div>
-            <p className="v5-mode-desc">{battleKind === 'ranked' ? '积分 ±20 上下，对手会拿出接近你牌组强度的构筑。' : '不计积分，对手牌组略弱，适合测试新构筑。'}</p>
+            <p className="v5-mode-desc">{battleKind === 'ranked' ? '积分 ±20 上下，对手会拿出接近你牌组强度的构筑。' : battleKind === 'challenge' ? '对手使用当前版本实时天梯环境牌表 + 专家 AI（束搜索/斩杀/蒙特卡洛推演），不按你的强度放水。' : '不计积分，对手牌组略弱，适合测试新构筑。'}</p>
           </div>
           <div className="v5-mode-col">
             <div className="v5-mode-label">出战牌组</div>
@@ -153,8 +184,52 @@ export default function V5Modes({ initialMode = 'battle', profile, setProfile, o
             </div>
           </div>
         </div>
+        {battleKind === 'challenge' && (
+          <div className="v5-challenge-box">
+            <div className="v5-mode-col">
+              <div className="v5-mode-label">AI 对手卡组</div>
+              <div className="v5-seg sm">
+                <button className={challengeDeckMode === 'best' ? 'on' : ''} onClick={() => setChallengeDeckMode('best')}>AI 自组当前最强卡组</button>
+                <button className={challengeDeckMode === 'pick' ? 'on' : ''} onClick={() => setChallengeDeckMode('pick')}>指定 AI 卡组</button>
+              </div>
+              {challengeDeckMode === 'best' ? (
+                challengeBestDeck ? (
+                  <div className="v5-challenge-deck">
+                    <b>{challengeBestDeck.name}</b><span>{CLS_META[challengeBestDeck.heroId]?.short || challengeBestDeck.heroId} · {challengeBestDeck.cards.length} 张 · 均费 {challengeBestDeck.avgCost}</span>
+                    <p>{challengeBestDeck.reasoning}</p>
+                    <div className="v5-mode-preview">{challengeBestDeck.cards.slice(0, 8).map((id, i) => <V5Card key={i} card={V5_CARDS[id]} size="mini" />)}</div>
+                  </div>
+                ) : <p className="dim">正在读取当前环境牌表…</p>
+              ) : (
+                <>
+                  <select className="v5-select" value={challengePickedDeck?.id || ''} onChange={(e) => setChallengeDeckId(e.target.value)}>
+                    {(challengeEnvDecks || []).map((d) => <option key={d.id} value={d.id}>{d.format === 'standard' ? '标准' : '狂野'} · {d.hsClassCn || CLS_META[d.heroId]?.short || d.heroId} · {d.name}</option>)}
+                  </select>
+                  {challengePickedDeck && (
+                    <div className="v5-challenge-deck">
+                      <b>{challengePickedDeck.name}</b><span>{CLS_META[challengePickedDeck.heroId]?.short || challengePickedDeck.heroId} · {challengePickedDeck.deck.length} 张 · 均费 {challengePickedDeck.avgCost}</span>
+                      <div className="v5-mode-preview">{challengePickedDeck.deck.slice(0, 8).map((id, i) => <V5Card key={i} card={V5_CARDS[id]} size="mini" />)}</div>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        )}
         <div className="v5-mode-actions">
-          <button className="v5-btn big" disabled={!chosenDeck} onClick={() => launchBattle({ heroId: battleHero, cards: chosenDeck.cards, mode: battleKind, factor: battleKind === 'ranked' ? 0.97 : 0.85, label: battleKind === 'ranked' ? '排位天梯' : '休闲对战' })}>开始对战</button>
+          <button className="v5-btn big" disabled={!chosenDeck || (battleKind === 'challenge' && !(challengeDeckMode === 'best' ? challengeBestDeck : challengePickedDeck))} onClick={() => {
+            if (battleKind === 'challenge') {
+              const ai = challengeDeckMode === 'best' ? challengeBestDeck : challengePickedDeck;
+              if (!ai) { toast && toast('AI 卡组尚未就绪'); return; }
+              launchBattle({
+                heroId: battleHero, cards: chosenDeck.cards, mode: 'challenge', factor: 1, label: `挑战 · ${ai.name}`,
+                enemyDeck: ai.cards || ai.deck, enemyHero: ai.heroId, enemyAI: 'expert',
+                zilliax: chosenDeck.zilliax, beatrixPick: chosenDeck.beatrixPick,
+              });
+            } else {
+              launchBattle({ heroId: battleHero, cards: chosenDeck.cards, mode: battleKind, factor: battleKind === 'ranked' ? 0.97 : 0.85, label: battleKind === 'ranked' ? '排位天梯' : '休闲对战', zilliax: chosenDeck.zilliax, beatrixPick: chosenDeck.beatrixPick });
+            }
+          }}>{battleKind === 'challenge' ? '挑战最强 AI' : '开始对战'}</button>
         </div>
         {lastResult && (
           <div className={`v5-mode-result ${lastResult.won ? 'win' : 'lose'}`}>
@@ -355,6 +430,8 @@ function HsPanel() {
   const [q, setQ] = useState('');
   const [typeF, setTypeF] = useState('all');
   const [clsF, setClsF] = useState('all');
+  const [scopeF, setScopeF] = useState('standard'); // v6.1：默认只显示当前标准环境可用卡牌
+  const [setF, setSetF] = useState('all');
   const [limit, setLimit] = useState(48);
   const [expanded, setExpanded] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -382,11 +459,19 @@ function HsPanel() {
   if (!stats || !env) return <div className="v5-modes-panel-head"><h3>炉石数据</h3><p>正在读取炉石全卡数据与环境卡组…</p></div>;
   const masteryMap = new Map((mastery?.decks || []).map((d) => [d.id, d]));
   const decks = env.decks.filter((d) => masteryMap.has(d.id) || true).filter((d) => (fmt === 'all' || d.format === fmt) && (era === 'all' || d.era === era));
+  const standardCount = catalog ? catalog.filter((c) => STANDARD_SETS.includes(c.set)).length : 0;
   const filtered = catalog ? catalog.filter((c) => {
+    if (scopeF === 'standard' && !STANDARD_SETS.includes(c.set)) return false;
+    if (setF !== 'all' && c.set !== setF) return false;
     if (q && !(c.name.includes(q) || c.text.includes(q))) return false;
     if (typeF !== 'all' && c.type !== typeF) return false;
     if (clsF !== 'all' && c.cls !== clsF) return false;
     return true;
+  }) : [];
+  const setOptions = catalog ? [...new Set(catalog.map((c) => c.set))].sort((a, b) => {
+    const ia = STANDARD_SETS.indexOf(a), ib = STANDARD_SETS.indexOf(b);
+    if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    return a.localeCompare(b);
   }) : [];
   const m = mastery?.summary;
   return (
@@ -469,7 +554,15 @@ function HsPanel() {
       {sub === 'cards' && (
         <>
           <div className="v5-hs-search">
-            <input className="v5-input" placeholder="搜索全部炉石卡牌（名称 / 效果文本）" value={q} onChange={(e) => { setQ(e.target.value); setLimit(48); }} />
+            <input className="v5-input" placeholder="搜索卡牌（名称 / 效果文本）" value={q} onChange={(e) => { setQ(e.target.value); setLimit(48); }} />
+            <select className="v5-select sm" value={scopeF} onChange={(e) => { setScopeF(e.target.value); setSetF('all'); setLimit(48); }}>
+              <option value="standard">标准环境（仅当前可用）</option>
+              <option value="wild">狂野（全部扩展包）</option>
+            </select>
+            <select className="v5-select sm" value={setF} onChange={(e) => { setSetF(e.target.value); setLimit(48); }}>
+              <option value="all">全部版本</option>
+              {setOptions.filter((s) => scopeF !== 'standard' || STANDARD_SETS.includes(s)).map((s) => <option key={s} value={s}>{SET_NAMES[s] || s}（{s}）{STANDARD_SETS.includes(s) ? ' · 标准' : ''}</option>)}
+            </select>
             <select className="v5-select sm" value={typeF} onChange={(e) => { setTypeF(e.target.value); setLimit(48); }}>
               <option value="all">全部类型</option><option value="MINION">随从</option><option value="SPELL">法术</option><option value="WEAPON">武器</option>
             </select>
@@ -477,19 +570,28 @@ function HsPanel() {
               <option value="all">全部职业</option>
               {Object.entries(env.classesCn).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
-            <span className="v5-hs-hit">命中 {filtered.length} 张 / 共 {stats.catalogCount} 张</span>
+            <span className="v5-hs-hit">命中 {filtered.length} 张 · {scopeF === 'standard' ? `标准可用 ${standardCount} 张` : `全部 ${stats.catalogCount} 张`}</span>
+          </div>
+          <div className="v5-set-quick">
+            <button className={setF === 'all' ? 'on' : ''} onClick={() => setSetF('all')}>全部版本</button>
+            {STANDARD_SETS.map((s) => <button key={s} className={setF === s ? 'on' : ''} onClick={() => { setScopeF('standard'); setSetF(s); setLimit(48); }}>{SET_NAMES[s] || s}</button>)}
           </div>
           {!catalog ? <p className="dim">正在载入 7400+ 张炉石卡牌图鉴…</p> : (
             <>
               <div className="v5-hs-cards">
-                {filtered.slice(0, limit).map((c) => (
-                  <div key={c.id} className={`v5-hs-card t-${c.type.toLowerCase()}`}>
-                    <div className="v5-hs-card-top"><i>{c.cost}</i><b>{c.name}</b><span>{c.type === 'MINION' ? `${c.atk}/${c.hp}` : c.type === 'WEAPON' ? `${c.atk}/${c.hp}` : ''}</span></div>
-                    <div className="v5-hs-card-meta">{env.classesCn[c.cls] || c.cls} · {c.type === 'MINION' ? '随从' : c.type === 'WEAPON' ? '武器' : '法术'} · {c.set}</div>
-                    <p>{c.text || '（无效果文本）'}</p>
-                  </div>
-                ))}
+                {filtered.slice(0, limit).map((c) => {
+                  const v5id = 'hs_' + String(c.id).toLowerCase();
+                  const runes = CARD_RUNES[v5id];
+                  return (
+                    <div key={c.id} className={`v5-hs-card t-${c.type.toLowerCase()}`}>
+                      <div className="v5-hs-card-top"><i>{c.cost}</i><b>{c.name}</b><span>{c.type === 'MINION' ? `${c.atk}/${c.hp}` : c.type === 'WEAPON' ? `${c.atk}/${c.hp}` : ''}</span></div>
+                      <div className="v5-hs-card-meta">{env.classesCn[c.cls] || c.cls} · {c.type === 'MINION' ? '随从' : c.type === 'WEAPON' ? '武器' : '法术'} · {SET_NAMES[c.set] || c.set} {runes ? <RuneRow runes={runes} compact /> : null}</div>
+                      <p>{c.text || '（无效果文本）'}</p>
+                    </div>
+                  );
+                })}
               </div>
+              {!filtered.length && <p className="dim">该版本 / 筛选条件下没有卡牌。</p>}
               {limit < filtered.length && <button className="v5-btn" style={{ marginTop: 10 }} onClick={() => setLimit(limit + 72)}>加载更多（还有 {filtered.length - limit} 张）</button>}
             </>
           )}
@@ -525,15 +627,22 @@ function BuilderPanel({ profile, patch, toast }) {
   const [limit, setLimit] = useState(60);
   const [analysis, setAnalysis] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const [sideboard, setSideboard] = useState([]); // v6.1：ETC 乐队 / 下水道之王 的 3 张备牌
+  const [zilliax, setZilliax] = useState([]); // v6.1：奇利亚斯豪华版3000型 2 个模块
+  const [pickSB, setPickSB] = useState(false);
+  const [codeInput, setCodeInput] = useState('');
+  const [codeOut, setCodeOut] = useState('');
+  const [fmtF, setFmtF] = useState('standard');
+  const [beatrixPick, setBeatrixPick] = useState(null);
   const [loadedDeckId, setLoadedDeckId] = useState(profile.decks[0]?.id || null);
   const [games, setGames] = useState(12);
   const [hsEnv, setHsEnv] = useState(getHsEnv());
   useEffect(() => { let alive = true; if (!hsEnv) loadHsEnv().then((e) => { if (alive) setHsEnv(e); }).catch(() => {}); return () => { alive = false; }; }, [hsEnv]);
 
   const pool = useMemo(() => {
-    const ids = [...poolFor(heroId)].filter((id) => V5_CARDS[id] && !V5_CARDS[id].token && V5_CARDS[id].rarity !== 'unused');
+    const ids = [...poolFor(heroId)].filter((id) => V5_CARDS[id] && !V5_CARDS[id].token && V5_CARDS[id].rarity !== 'unused' && (fmtF === 'wild' || isStandardCard(V5_CARDS[id])));
     return ids.sort((a, b) => V5_CARDS[a].cost - V5_CARDS[b].cost || V5_CARDS[a].name.localeCompare(V5_CARDS[b].name, 'zh'));
-  }, [heroId]);
+  }, [heroId, fmtF]);
   const counts = useMemo(() => { const m = {}; for (const id of cards) { const base = id.replace(/\+$/, ''); m[base] = (m[base] || 0) + 1; } return m; }, [cards]);
   const q = search.trim().toLowerCase();
   const filteredPool = pool.filter((id) => {
@@ -543,11 +652,17 @@ function BuilderPanel({ profile, patch, toast }) {
     return true;
   });
 
-  const ruleInfo = useMemo(() => deckRuleInfo(cards), [cards]);
-  const validation = useMemo(() => validateDeck(heroId, cards), [heroId, cards]);
-  const switchHero = (h) => { setHeroId(h); setCards([...STARTER_DECKS[h]]); setName('我的' + CLS_META[h].short); setAnalysis(null); };
+  const ruleInfo = useMemo(() => deckRuleInfo(cards, { sideboard, zilliax }), [cards, sideboard, zilliax]);
+  const validation = useMemo(() => validateDeck(heroId, cards, { sideboard, zilliax }), [heroId, cards, sideboard, zilliax]);
+  const switchHero = (h) => { setHeroId(h); setCards([...STARTER_DECKS[h]]); setName('我的' + CLS_META[h].short); setAnalysis(null); setSideboard([]); setZilliax([]); setPickSB(false); setBeatrixPick(null); setCodeOut(''); };
   const add = (id) => {
     const c = V5_CARDS[id]; if (!c) return;
+    if (pickSB && (ruleInfo.etc || ruleInfo.beastKing)) {
+      if (sideboard.length >= 3) { toast && toast('备牌最多 3 张，点击已选备牌可移除'); return; }
+      if (ruleInfo.beastKing && c.race !== 'BEAST') { toast && toast('下水道之王只能私藏野兽牌'); return; }
+      if (ruleInfo.etc && id === DECK_RULE_IDS.etc[0]) { toast && toast('不能把乐队经理本人放进乐队'); return; }
+      setSideboard([...sideboard, id]); setAnalysis(null); return;
+    }
     const max = deckMaxCopies(c);
     const total = cards.filter((x) => x.replace(/\+$/, '') === id).length;
     if (total >= max) { toast && toast(max === 1 ? '传说卡牌只能带 1 张' : '同一张卡最多带 2 张'); return; }
@@ -555,7 +670,29 @@ function BuilderPanel({ profile, patch, toast }) {
     const cost = Number(c.cost) || 0;
     if (ruleInfo.oddOnly && cost % 2 === 0) { toast && toast(`噬月者巴库：只能带奇数费用牌（这张是 ${cost} 费）`); return; }
     if (ruleInfo.evenOnly && cost % 2 === 1) { toast && toast(`吉恩·格雷迈恩：只能带偶数费用牌（这张是 ${cost} 费）`); return; }
+    if (c.runes) {
+      const cur = deckRuneTotals(cards);
+      const merged = { blood: Math.max(cur.blood, c.runes.blood || 0), frost: Math.max(cur.frost, c.runes.frost || 0), unholy: Math.max(cur.unholy, c.runes.unholy || 0) };
+      if (merged.blood + merged.frost + merged.unholy > 3) {
+        toast && toast(`死亡骑士符文槽不足：加入后需要 红${merged.blood}/蓝${merged.frost}/绿${merged.unholy}，3 个符文槽内放不下`);
+        return;
+      }
+    }
     setCards([...cards, id]); setAnalysis(null);
+  };
+  const addSideboard = (id) => {
+    const c = V5_CARDS[id]; if (!c || sideboard.length >= 3) return;
+    if (ruleInfo.beastKing && c.race !== 'BEAST') { toast && toast('下水道之王只能私藏野兽牌'); return; }
+    if (ruleInfo.etc && id === DECK_RULE_IDS.etc[0]) { toast && toast('不能把乐队经理本人放进乐队'); return; }
+    setSideboard([...sideboard, id]); setAnalysis(null);
+  };
+  const removeSideboard = (idx) => { const ns = sideboard.slice(); ns.splice(idx, 1); setSideboard(ns); setAnalysis(null); };
+  const toggleZilliax = (mid) => {
+    let nz;
+    if (zilliax.includes(mid)) nz = zilliax.filter((x) => x !== mid);
+    else if (zilliax.length >= 2) nz = [zilliax[1], mid];
+    else nz = [...zilliax, mid];
+    setZilliax(nz); setAnalysis(null);
   };
   const remove = (id) => {
     const idx = cards.lastIndexOf(id);
@@ -566,16 +703,45 @@ function BuilderPanel({ profile, patch, toast }) {
   };
   const loadDeck = (id) => {
     const d = profile.decks.find((x) => x.id === id); if (!d) return;
-    setLoadedDeckId(id); setHeroId(d.heroId); setCards([...d.cards]); setName(d.name); setAnalysis(null);
+    setLoadedDeckId(id); setHeroId(d.heroId); setCards([...d.cards]); setName(d.name);
+    setSideboard(Array.isArray(d.sideboard) ? [...d.sideboard] : []);
+    setZilliax(Array.isArray(d.zilliax) ? [...d.zilliax] : []);
+    setBeatrixPick(d.beatrixPick || null);
+    setAnalysis(null); setCodeOut(''); setPickSB(false);
   };
   const save = () => {
     if (!cards.length) { toast && toast('至少需要 1 张牌'); return; }
-    const v = validateDeck(heroId, cards);
+    const v = validateDeck(heroId, cards, { sideboard, zilliax });
     if (!v.ok) { toast && toast(v.errors[0] || '牌组不符合规则'); return; }
     let saved = null;
-    patch((p) => { const np = { ...p, decks: p.decks.slice() }; saved = addDeck(np, heroId, cards, name || '自定义牌组'); return np; });
+    const extra = { sideboard, zilliax, beatrixPick };
+    patch((p) => {
+      const np = { ...p, decks: p.decks.slice() };
+      const i = loadedDeckId ? np.decks.findIndex((d) => d.id === loadedDeckId) : -1;
+      if (i >= 0) { np.decks[i] = { ...np.decks[i], heroId, cards: [...cards], name: name || np.decks[i].name, sideboard: [...sideboard], zilliax: [...zilliax], beatrixPick }; saved = np.decks[i]; }
+      else saved = addDeck(np, heroId, cards, name || '自定义牌组', extra);
+      return np;
+    });
     setLoadedDeckId(saved?.id || loadedDeckId);
     toast && toast('牌组已保存');
+  };
+  const importCode = () => {
+    try {
+      const res = decodeDeck(codeInput);
+      setHeroId(res.heroId); setCards(res.cards); setName('导入的牌组');
+      setSideboard(Array.isArray(res.sideboard) ? res.sideboard.slice(0, 3) : []); setZilliax([]); setBeatrixPick(null); setLoadedDeckId(null);
+      setFmtF(res.format === 'wild' ? 'wild' : 'standard');
+      setAnalysis(null); setCodeOut('');
+      toast && toast(`已导入 ${CLS_META[res.heroId]?.short || res.heroId} 牌组：${res.cards.length} 张${res.warnings.length ? '（' + res.warnings.join('；') + '）' : ''}`);
+    } catch (e) { toast && toast('导入失败：' + (e.message || e)); }
+  };
+  const exportCode = () => {
+    try {
+      const res = encodeDeck(heroId, cards, { sideboard, format: fmtF });
+      setCodeOut(res.code); setCodeInput(res.code);
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(res.code).catch(() => {});
+      toast && toast(`已生成炉石卡组代码（${res.exported} 张）${res.unknown.length ? '，' + res.unknown.length + ' 张无法编码' : ''}`);
+    } catch (e) { toast && toast('导出失败：' + (e.message || e)); }
   };
   const del = () => {
     if (!loadedDeckId) return;
@@ -589,7 +755,8 @@ function BuilderPanel({ profile, patch, toast }) {
     try { envData = await loadHsEnv(); } catch (e) { envData = hsEnv; }
     setTimeout(() => {
       try {
-        const res = analyzeDeck(heroId, deckCards, { games, envDecks: envData?.decks || undefined });
+        const resolved = resolveSpecialDeckCards(deckCards, { zilliax, beatrixPick }).map((c) => c.cardId);
+        const res = analyzeDeck(heroId, resolved, { games, envDecks: envData?.decks || undefined, envData, heroId, sideboard, zilliax });
         setAnalysis(res);
       } catch (e) { console.error(e); toast && toast('分析失败'); }
       setAnalyzing(false);
@@ -605,7 +772,7 @@ function BuilderPanel({ profile, patch, toast }) {
 
   return (
     <>
-      <div className="v5-modes-panel-head"><h3>牌组构筑 · AI 分析</h3><p>标准构筑规则：正好 <b>{DECK_BASE_SIZE}</b> 张，传说限 1 张、其余限 2 张；特殊牌会改写规则：雷纳索尔王子（40 张 / 40 血）、裂魂者阿扎莉娜（20 张 + 20 张敌方复制）、时空大盗拉法姆（40 张）、噬月者巴库（仅奇数牌 + 强化技能）、吉恩·格雷迈恩（仅偶数牌 + 技能 1 费）。AI 分析支持任意数量（1–60 张）的自定义卡组。</p></div>
+      <div className="v5-modes-panel-head"><h3>牌组构筑 · AI 分析</h3><p>标准构筑规则：正好 <b>{DECK_BASE_SIZE}</b> 张，传说限 1 张、其余限 2 张；特殊牌会改写规则：雷纳索尔王子（40 张 / 40 血）、裂魂者阿扎莉娜（20 张 + 20 张敌方复制）、时空大盗拉法姆（40 张）、噬月者巴库（仅奇数牌）、吉恩·格雷迈恩（仅偶数牌）、奇利亚斯豪华版3000型（任选 2 个模块）、乐队经理精英牛头人酋长（牛里藏 3 张备牌）、下水道之王（私藏 3 张野兽）、指挥官碧阿崔克丝（2 费随从 + 10 张复制）；死亡骑士需满足红/蓝/绿符文各 ≤ 3。支持炉石官方卡组代码导入 / 导出。</p></div>
       <div className="v5-builder-top">
         <div className="v5-builder-decks">
           <span className="v5-mode-label">我的牌组</span>
@@ -624,9 +791,27 @@ function BuilderPanel({ profile, patch, toast }) {
           {CLASSES.map((h) => <button key={h} className={`v5-pill ${heroId === h ? 'on' : ''}`} style={{ '--cls': CLS_META[h].color }} onClick={() => switchHero(h)}>{CLS_META[h].short}</button>)}
         </div>
       </div>
+      <div className="v5-deckcode-row">
+        <textarea className="v5-input v5-deckcode-input" rows={2} placeholder="粘贴炉石传说卡组代码（例如 AAE...），支持从游戏直接复制的一整段文本" value={codeInput} onChange={(e) => setCodeInput(e.target.value)} />
+        <div className="v5-deckcode-btns">
+          <button className="v5-btn sm gold" onClick={importCode}>{'⬇ 导入卡组代码'}</button>
+          <button className="v5-btn sm" onClick={exportCode}>{'⬆ 导出卡组代码'}</button>
+          {codeOut && <span className="v5-deckcode-out" title="点击复制" onClick={() => { if (navigator.clipboard?.writeText) navigator.clipboard.writeText(codeOut); toast && toast('已复制卡组代码'); }}>{codeOut}</span>}
+        </div>
+      </div>
 
       <div className="v5-builder-layout">
         <div className="v5-builder-pool">
+          <div className="v5-collect-filters" style={{ marginBottom: 6 }}>
+            <button className={fmtF === 'standard' ? 'on' : ''} onClick={() => { setFmtF('standard'); setLimit(60); }}>标准环境</button>
+            <button className={fmtF === 'wild' ? 'on' : ''} onClick={() => { setFmtF('wild'); setLimit(60); }}>狂野（全卡）</button>
+            {(ruleInfo.etc || ruleInfo.beastKing) && (
+              <button className={pickSB ? 'on v5-pick-sb-on' : 'v5-pick-sb'} onClick={() => setPickSB((x) => !x)}>
+                {pickSB ? `● 正在选备牌（${sideboard.length}/3）· 点击取消` : `＋ 选择备牌（${sideboard.length}/3）`}
+              </button>
+            )}
+            <span className="v5-mode-label" style={{ marginLeft: 6 }}>当前版本可选 {pool.length} 张 · {fmtF === 'standard' ? '仅当前标准可用卡' : '狂野全部扩展包'}</span>
+          </div>
           <div className="v5-collect-filters">
             {[['all', '全部'], ['minion', '随从'], ['spell', '法术'], ['weapon', '武器'], ['hero', '英雄'], ['location', '地标'], ['cheap', '≤2 费'], ['keyword', '带关键词/效果'], ['common', '普通'], ['rare', '稀有'], ['epic', '史诗'], ['legendary', '传说']].map(([k, l]) => (
               <button key={k} className={filter === k ? 'on' : ''} onClick={() => { setFilter(k); setLimit(60); }}>{l}</button>
@@ -637,10 +822,13 @@ function BuilderPanel({ profile, patch, toast }) {
             {filteredPool.slice(0, limit).map((id) => {
               const n = counts[id] || 0;
               const card = V5_CARDS[id];
+              const max = deckMaxCopies(card);
+              const sbN = sideboard.filter((x) => x === id).length;
               return (
-                <div key={id} className={`v5-builder-card ${n >= 2 ? 'is-max' : ''}`} onClick={() => add(id)}>
-                  <V5Card card={card} size="pick" playable={n < 2} />
-                  {n > 0 && <span className="v5-builder-count">{n}/2</span>}
+                <div key={id} className={`v5-builder-card ${n >= max ? 'is-max' : ''} ${sbN ? 'is-sb' : ''}`} onClick={() => add(id)}>
+                  <V5Card card={card} size="pick" playable={n < max} />
+                  {n > 0 && <span className="v5-builder-count">{n}/{max}</span>}
+                  {sbN > 0 && <span className="v5-builder-sb-badge">备牌 ×{sbN}</span>}
                 </div>
               );
             })}
@@ -659,13 +847,59 @@ function BuilderPanel({ profile, patch, toast }) {
           </div>
           <div className={`v5-deck-status ${validation.ok ? 'ok' : 'bad'}`}>
             {ruleInfo.labels.map((l, i) => <div key={i} className="v5-deck-rule">★ {l}</div>)}
-            {validation.ok ? <div className="v5-deck-ok">✓ 牌组合法（{ruleInfo.size} 张），可以保存并出战</div> : validation.errors.slice(0, 3).map((e, i) => <div key={'e' + i} className="v5-deck-err">· {e}</div>)}
+            {(heroId === 'deathknight' || ruleInfo.runes.blood || ruleInfo.runes.frost || ruleInfo.runes.unholy) && (
+              <div className={`v5-rune-sum ${ruleInfo.runes.blood > 3 || ruleInfo.runes.frost > 3 || ruleInfo.runes.unholy > 3 ? 'bad' : ''}`}>
+                死亡骑士符文：<span className="rune-blood">鲜血 {ruleInfo.runes.blood}/3</span> · <span className="rune-frost">冰霜 {ruleInfo.runes.frost}/3</span> · <span className="rune-unholy">邪能 {ruleInfo.runes.unholy}/3</span>
+              </div>
+            )}
+            {validation.ok ? <div className="v5-deck-ok">✓ 牌组合法（{ruleInfo.size} 张），可以保存并出战</div> : validation.errors.slice(0, 4).map((e, i) => <div key={'e' + i} className="v5-deck-err">· {e}</div>)}
           </div>
+          {ruleInfo.zilliax && (
+            <div className="v5-special-panel">
+              <div className="v5-special-title">奇利亚斯豪华版3000型 · 选择 2 个模块（{zilliax.length}/2）</div>
+              <div className="v5-zlx-grid">
+                {ZILLIAX_MODULES.map((m) => (
+                  <button key={m.id} className={`v5-zlx-mod ${zilliax.includes(m.id) ? 'on' : ''}`} onClick={() => toggleZilliax(m.id)} title={m.text}>
+                    <b>{m.name}</b><span>{m.cost} 费 · {m.atk}/{m.hp}</span><small>{m.text}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {(ruleInfo.etc || ruleInfo.beastKing) && (
+            <div className="v5-special-panel">
+              <div className="v5-special-title">{ruleInfo.beastKing ? '下水道之王 · 私藏 3 张野兽牌' : '乐队经理精英牛头人酋长 · 乐队 3 张备牌'}（{sideboard.length}/3）</div>
+              <div className="v5-sb-slots">
+                {[0, 1, 2].map((i) => sideboard[i] ? (
+                  <button key={i} className="v5-sb-slot filled" onClick={() => removeSideboard(i)} title="点击移除">
+                    <b>{V5_CARDS[sideboard[i]]?.name || sideboard[i]}</b><span>{V5_CARDS[sideboard[i]]?.cost} 费 ×移除</span>
+                  </button>
+                ) : <span key={i} className="v5-sb-slot empty">空位 {i + 1}</span>)}
+              </div>
+              <button className={`v5-btn sm ${pickSB ? 'gold' : ''}`} onClick={() => setPickSB((x) => !x)}>{pickSB ? '完成备牌选择' : '从左侧卡池选择备牌'}</button>
+            </div>
+          )}
+          {ruleInfo.beatrix && (() => {
+            const picks = [...new Set(cards.filter((id) => id !== DECK_RULE_IDS.beatrix[0] && V5_CARDS[id] && V5_CARDS[id].cost === 2 && V5_CARDS[id].type === 'minion'))];
+            const chosen = beatrixPick && picks.includes(beatrixPick) ? beatrixPick : picks[0];
+            return (
+              <div className="v5-special-panel">
+                <div className="v5-special-title">指挥官碧阿崔克丝 · 选择复制对象（2 费随从，开局加入 10 张复制）</div>
+                <div className="v5-sb-slots">
+                  {picks.length ? picks.map((id) => (
+                    <button key={id} className={`v5-sb-slot ${chosen === id ? 'filled' : ''}`} onClick={() => { setBeatrixPick(id); setAnalysis(null); }}>
+                      <b>{V5_CARDS[id].name}</b><span>{chosen === id ? '✓ 已选' : '选择'}</span>
+                    </button>
+                  )) : <span className="dim">套牌中还没有 2 费随从，请先从左侧加入一张。</span>}
+                </div>
+              </div>
+            );
+          })()}
           <div className="v5-builder-decklist">
             {groups.map(([id, n]) => (
               <div key={id} className="v5-builder-row" {...tip(<CardDetail card={V5_CARDS[id]} />, { w: 300 })} onClick={() => remove(id)}>
                 <span className="v5-builder-cost">{V5_CARDS[id].cost}</span>
-                <span className="v5-builder-cname">{V5_CARDS[id].name}</span>
+                <span className="v5-builder-cname">{V5_CARDS[id].name}{V5_CARDS[id].runes ? <RuneRow runes={V5_CARDS[id].runes} compact /> : null}</span>
                 <span className="v5-builder-ctype">{TYPE_NAME[V5_CARDS[id].type]}</span>
                 <span className="v5-builder-qty">×{n}/{deckMaxCopies(V5_CARDS[id])}</span>
               </div>
@@ -711,8 +945,50 @@ function BuilderPanel({ profile, patch, toast }) {
               <b>AI 结论</b>
               <p className="v5-analysis-verdict">{analysis.verdict}</p>
               {analysis.suggestions.map((s, i) => <p key={i} className="v5-analysis-sug">· {s}</p>)}
-              <button className="v5-btn sm" onClick={() => { setAnalysis(null); runAnalysis(profile.decks.find((d) => d.id === loadedDeckId)?.cards || cards); }}>再测一次</button>
+              <button className="v5-btn sm" onClick={() => { setAnalysis(null); runAnalysis(cards); }}>再测一次</button>
             </div>
+            {analysis.recommendations && (
+              <div className="v5-analysis-box v5-analysis-rec">
+                <b>针对性调牌建议（对照当前环境 {analysis.recommendations.metaDecks} 套牌）</b>
+                {analysis.recommendations.swaps?.length > 0 && (
+                  <>
+                    <div className="v5-mode-label">推荐替换（费用基本不变）</div>
+                    {analysis.recommendations.swaps.map((s, i) => (
+                      <div key={i} className="v5-rec-swap"><span className="out">− {s.outName}</span><span className="arr">→</span><span className="in">+ {s.inName}</span><small>{s.why}</small></div>
+                    ))}
+                  </>
+                )}
+                {analysis.recommendations.adds?.length > 0 && (
+                  <>
+                    <div className="v5-mode-label">环境热门 · 可考虑加入</div>
+                    <div className="v5-rec-chips">
+                      {analysis.recommendations.adds.map((a) => <span key={a.id} className="v5-rec-add" {...tip(<CardDetail card={V5_CARDS[a.id]} />, { w: 300 })}><i>{a.cost}</i>{a.name}<em>{Math.round(a.share * 100)}%</em></span>)}
+                    </div>
+                  </>
+                )}
+                {analysis.recommendations.cuts?.length > 0 && (
+                  <>
+                    <div className="v5-mode-label">评分偏低 · 可考虑替换</div>
+                    <div className="v5-rec-chips">
+                      {analysis.recommendations.cuts.map((c) => <span key={c.id} className="v5-rec-cut" {...tip(<CardDetail card={V5_CARDS[c.id]} />, { w: 300 })}><i>{c.cost}</i>{c.name}<em>{c.rating.toFixed(1)}</em></span>)}
+                    </div>
+                  </>
+                )}
+                {analysis.recommendations.lowCostDeck && (
+                  <>
+                    <div className="v5-mode-label">更低费用替代卡组推荐</div>
+                    <div className="v5-rec-cheap">
+                      <b>{analysis.recommendations.lowCostDeck.name}</b>
+                      <span>{analysis.recommendations.lowCostDeck.heroName} · 均费 {analysis.recommendations.lowCostDeck.avgCost}（你的牌组 {analysis.recommendations.userAvgCost}）</span>
+                      <div className="v5-rec-cheap-cards">{analysis.recommendations.lowCostDeck.deck.slice(0, 10).map((id, i) => <V5Card key={i} card={V5_CARDS[id]} size="mini" />)}</div>
+                      {analysis.recommendations.lowCostDeck.deckstring && (
+                        <button className="v5-btn sm" onClick={() => { setCodeInput(analysis.recommendations.lowCostDeck.deckstring); if (navigator.clipboard?.writeText) navigator.clipboard.writeText(analysis.recommendations.lowCostDeck.deckstring); toast && toast('已复制低费推荐卡组代码，可粘贴到上方导入'); }}>复制该卡组代码</button>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
             {analysis.envRecord && (
               <div className="v5-analysis-box v5-analysis-env">
                 <b>炉石环境对局（{analysis.envRecord.games} 场）</b>

@@ -386,6 +386,9 @@ export function analyzeDeck(heroId, deckList, opts = {}) {
   const winrate = played ? (wins + draws * 0.5) / played : 0;
   const score = Math.round(avgRating * 10 + combos.reduce((s, c) => s + c.score, 0) * 2 + (curve[1] + curve[2]) * 0.4);
   const fmtRate = (f) => { const o = envRecord.byFormat[f]; return o && o.games ? +((o.wins + o.draws * 0.5) / o.games).toFixed(3) : null; };
+  // v6.1：深度分析 —— 按当前环境牌表给出 加入/替换/降费卡组 建议
+  const envPool = (opts.envDecks || []).filter((d) => d && Array.isArray(d.deck) && d.deck.length && d.heroId);
+  const rec = buildDeckRecommendations(heroId, cards, envPool, { avgCost, archetype: 'auto', curve });
   return {
     heroId, size: cards.length, avgCost: +avgCost.toFixed(1), avgRating: +avgRating.toFixed(1), curve, types, keywords: kw,
     combos, archetype, games: played, wins, draws, winrate: +winrate.toFixed(3),
@@ -395,8 +398,89 @@ export function analyzeDeck(heroId, deckList, opts = {}) {
       winrate: +((envRecord.wins + envRecord.draws * 0.5) / envRecord.games).toFixed(3),
       standardWinrate: fmtRate('standard'), wildWinrate: fmtRate('wild'), byDeck: envRecord.byDeck,
     } : null,
-    verdict: winrate >= 0.66 ? '强势牌组：可冲击更高天梯 / 更高幕数' : winrate >= 0.45 ? '均衡牌组：运营得当就有较高通关率' : '偏弱牌组：建议补充低费随从与联动 combo',
-    suggestions: suggest(cards, curve, combos),
+    recommendations: rec,
+    verdict: `${winrate >= 0.66 ? '强势牌组：可冲击更高天梯 / 更高幕数' : winrate >= 0.45 ? '均衡牌组：运营得当就有较高通关率' : '偏弱牌组：建议补充低费随从与联动 combo'}${rec && rec.metaDecks ? ` · 已对照当前环境 ${rec.metaDecks} 套同职业/环境牌表` : ''}`,
+    suggestions: [...suggest(cards, curve, combos), ...(rec?.summaryLines || [])],
+  };
+}
+
+/** v6.1：针对用户卡组的换牌/加入/降费替代建议（基于当前环境牌表 + 单卡评分） */
+export function buildDeckRecommendations(heroId, cards, envDecks, opts = {}) {
+  const list = (cards || []).map((c) => String(typeof c === 'string' ? c : c.cardId || '').replace(/\+$/, '')).filter((id) => V5_CARDS[id]);
+  const userCount = {}; for (const id of list) userCount[id] = (userCount[id] || 0) + 1;
+  const pool = new Set(poolFor(heroId || 'neutral'));
+  const sameHero = (envDecks || []).filter((d) => d.heroId === heroId);
+  const metaDecks = sameHero.length ? sameHero : (envDecks || []).filter((d) => d.format === 'standard');
+  const freq = {};
+  for (const d of metaDecks) for (const raw of d.deck || []) {
+    const id = String(typeof raw === 'string' ? raw : raw.cardId || '').replace(/\+$/, '');
+    if (V5_CARDS[id]) freq[id] = (freq[id] || 0) + 1;
+  }
+  const totalMeta = Math.max(1, metaDecks.length);
+  // 计算牌组当前平均费用（用于推荐更低费卡组）
+  let costSum = 0, cnt = 0; for (const id of list) { costSum += Number(V5_CARDS[id]?.cost) || 0; cnt++; }
+  const userAvgCost = cnt ? costSum / cnt : 0;
+  const addCandidates = Object.entries(freq).map(([id, n]) => {
+    const c = V5_CARDS[id];
+    return { id, name: c?.name || id, cost: Number(c?.cost) || 0, rating: cardRating(id), freq: n, share: +(n / totalMeta).toFixed(2), inDeck: !!userCount[id], playable: pool.has(id) };
+  }).filter((x) => x.playable && x.inDeck === false).sort((a, b) => b.freq - a.freq || b.rating - a.rating);
+  const adds = addCandidates.slice(0, 6).map((x) => ({ ...x, why: `当前环境 ${x.freq}/${totalMeta} 套（${Math.round(x.share * 100)}%）采用 · 单卡评分 ${x.rating.toFixed(1)}` }));
+  const uniqUser = [...new Set(list)].map((id) => ({ id, name: V5_CARDS[id]?.name || id, cost: Number(V5_CARDS[id]?.cost) || 0, rating: cardRating(id), copies: userCount[id] }));
+  const cuts = uniqUser.filter((x) => x.id !== 'hs_toy_330' && !freq[x.id]).sort((a, b) => a.rating - b.rating || b.cost - a.cost).slice(0, 6).map((x) => ({ ...x, why: `单卡评分 ${x.rating.toFixed(1)}，且未出现在同职业环境牌表中` }));
+  if (cuts.length < 4) {
+    for (const x of uniqUser.slice().sort((a, b) => a.rating - b.rating || b.cost - a.cost)) {
+      if (cuts.find((c) => c.id === x.id)) continue;
+      cuts.push({ ...x, why: `单卡评分 ${x.rating.toFixed(1)}（牌组内偏低）` });
+      if (cuts.length >= 4) break;
+    }
+  }
+  const swaps = [];
+  for (const cut of cuts) {
+    const match = addCandidates.find((a) => Math.abs(a.cost - cut.cost) <= 1 && !swaps.some((s) => s.inId === a.id));
+    if (!match) continue;
+    swaps.push({ outId: cut.id, outName: cut.name, outCost: cut.cost, inId: match.id, inName: match.name, inCost: match.cost, why: `用环境热门 ${match.name}（${match.freq}/${totalMeta} 套采用，评分 ${match.rating.toFixed(1)}）替换评分偏低的 ${cut.name}（评分 ${cut.rating.toFixed(1)}），费用基本不变` });
+    if (swaps.length >= 4) break;
+  }
+  // 更低费用卡组推荐：优先同职业、标准环境、均费明显更低且单卡质量不差的牌表
+  const scoreOfDeck = (d) => { let s = 0, n = 0; for (const raw of d.deck || []) { const id = String(typeof raw === 'string' ? raw : raw.cardId || ''); if (V5_CARDS[id]) { s += cardRating(id); n++; } } return n ? s / n : 0; };
+  const cheapDeck = (() => {
+    const std = (envDecks || []).filter((d) => (d.format || 'standard') === 'standard' && Array.isArray(d.deck) && d.deck.length >= 20);
+    const cands = std.map((d) => {
+      let s = 0, n = 0; for (const raw of d.deck) { const id = String(typeof raw === 'string' ? raw : raw.cardId || ''); if (V5_CARDS[id]) { s += Number(V5_CARDS[id].cost) || 0; n++; } }
+      return { d, avgCost: n ? +(s / n).toFixed(2) : 99, quality: +scoreOfDeck(d).toFixed(1) };
+    }).filter((x) => x.avgCost <= userAvgCost - 0.5 && x.avgCost <= 4.2);
+    const same = cands.filter((x) => x.d.heroId === heroId);
+    const pick = (same.length ? same : cands).sort((a, b) => b.quality - a.quality || a.avgCost - b.avgCost)[0];
+    if (!pick) return null;
+    return { id: pick.d.id, name: pick.d.name, heroId: pick.d.heroId, heroName: HEROES[pick.d.heroId]?.name || pick.d.heroId, avgCost: pick.avgCost, quality: pick.quality, deck: pick.d.deck, deckstring: pick.d.deckstring || '', sourceUrl: pick.d.sourceUrl || '' };
+  })();
+  const summaryLines = [];
+  if (adds.length) summaryLines.push(`环境热门可加入：${adds.slice(0, 3).map((a) => `${a.name}（${a.cost}费）`).join('、')}`);
+  if (swaps.length) summaryLines.push(`推荐替换：${swaps.slice(0, 2).map((s) => `${s.outName} → ${s.inName}`).join('；')}`);
+  if (cheapDeck) summaryLines.push(`更低费用替代卡组：${cheapDeck.name}（${cheapDeck.heroName}，均费 ${cheapDeck.avgCost}，当前牌组均费 ${userAvgCost.toFixed(1)}）`);
+  return { metaDecks: metaDecks.length, userAvgCost: +userAvgCost.toFixed(1), adds, cuts, swaps, lowCostDeck: cheapDeck, summaryLines };
+}
+
+/** v6.1：让 AI 按自己的理解组当前版本最强卡组（可选指定职业；综合单卡评分、环境热度与熟练度） */
+export function buildBestMetaDeck(envDecks, heroId = null, opts = {}) {
+  const std = (envDecks || []).filter((d) => Array.isArray(d.deck) && d.deck.length >= 20 && (d.format || 'standard') === 'standard');
+  const pool = heroId ? std.filter((d) => d.heroId === heroId) : std;
+  const list = pool.length ? pool : (envDecks || []).filter((d) => Array.isArray(d.deck) && d.deck.length >= 20);
+  const masteryMap = opts.mastery || {};
+  const scored = list.map((d) => {
+    let s = 0, n = 0; for (const raw of d.deck) { const id = String(typeof raw === 'string' ? raw : raw.cardId || '').replace(/\+$/, ''); if (V5_CARDS[id]) { s += cardRating(id); n++; } }
+    const avg = n ? s / n : 0;
+    const mastery = masteryMap[d.id]?.mastery ?? masteryMap[d.id]?.winrate * 100;
+    const archBonus = d.archetype === 'aggro' ? 1.6 : d.archetype === 'midrange' ? 1.2 : d.archetype === 'control' ? 0.8 : 1;
+    const score = avg + archBonus + (Number.isFinite(mastery) ? mastery * 0.04 : 0);
+    return { d, score, avg, mastery };
+  }).sort((a, b) => b.score - a.score);
+  const best = scored[0];
+  if (!best) return null;
+  return {
+    heroId: best.d.heroId, cards: best.d.deck.map((x) => (typeof x === 'string' ? x : x.cardId)), name: best.d.name, deckId: best.d.id,
+    format: best.d.format || 'standard', avgCost: best.d.avgCost, deckstring: best.d.deckstring || '', sourceUrl: best.d.sourceUrl || '',
+    reasoning: `AI 评估：${best.d.name}（${best.d.hsClassCn || HEROES[best.d.heroId]?.short || best.d.heroId}）单卡均分 ${best.avg.toFixed(1)}，原型 ${best.d.archetype || '中速'}，综合强度分 ${best.score.toFixed(1)}，为标准环境最强牌组候选。`,
   };
 }
 

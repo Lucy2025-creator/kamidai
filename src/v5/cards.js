@@ -3,9 +3,34 @@
 // 关键词完全按炉石：嘲讽 / 冲锋 / 突袭 / 风怒 / 圣盾 / 吸血 / 剧毒 / 潜行；另含冻结与战吼/亡语。
 import HS_LADDER_DATA from './hs-ladder-data.js';
 import HS_FULL_DATA from './hs-full-data.js';
+import HS_INDEX from './hs-card-index.js';
 const { HS_FULL, HS_TOKENS } = HS_FULL_DATA;
 const { HS_CARDS, HS_STARTERS, HS_LADDER_META } = HS_LADDER_DATA;
-export { HS_LADDER_META, HS_CARDS };
+const { CARD_RUNES, SPECIAL_CARD_IDS, ZILLIAX_MODULES, STANDARD_SETS, SET_NAMES, HERO_CLASS_DEFAULT } = HS_INDEX;
+export { HS_LADDER_META, HS_CARDS, CARD_RUNES, SPECIAL_CARD_IDS, ZILLIAX_MODULES, STANDARD_SETS, SET_NAMES, HERO_CLASS_DEFAULT };
+
+/** 死亡骑士卡牌符文消耗：{blood, frost, unholy} 或 null */
+export function runeCostOf(cardOrId) {
+  const id = typeof cardOrId === 'string' ? cardOrId : (cardOrId && (cardOrId.cardId || cardOrId.id));
+  const base = String(id || '').replace(/\+$/, '');
+  return CARD_RUNES[base] || null;
+}
+/** 牌组符文需求：按炉石规则取所有卡牌符文消耗的逐项最大值（3 个符文槽内自由分配，而不是把每张牌的符文相加） */
+export function deckRuneTotals(cards) {
+  const totals = { blood: 0, frost: 0, unholy: 0 };
+  for (const raw of cards || []) {
+    const id = String(typeof raw === 'string' ? raw : raw.cardId || '').replace(/\+$/, '');
+    const r = CARD_RUNES[id]; if (!r) continue;
+    totals.blood = Math.max(totals.blood, r.blood || 0);
+    totals.frost = Math.max(totals.frost, r.frost || 0);
+    totals.unholy = Math.max(totals.unholy, r.unholy || 0);
+  }
+  return totals;
+}
+/** 卡牌所属扩展包代码 / 中文名 / 是否属于当前标准环境 */
+export function cardSetOf(card) { return (card && (card.set || '')) || ''; }
+export function setNameOf(setCode) { return SET_NAMES[setCode] || setCode || '未知'; }
+export function isStandardCard(card) { return !!(card && STANDARD_SETS.includes(card.set || '')); }
 
 export const KW_NAME = {
   taunt: '嘲讽', charge: '冲锋', rush: '突袭', windfury: '风怒', divineShield: '圣盾',
@@ -563,6 +588,28 @@ function variantOf(c) {
 }
 
 // 每张牌至多生成一个 '+' 变体；构造变体是 O(1)，但大卡池下延迟生成（首次访问时）以加速启动
+// 奇利亚斯豪华版3000型：8 个模块两两组合成 28 张可构筑的合成随从
+const _ZLX_KW = [[/圣盾/, 'divineShield'], [/嘲讽/, 'taunt'], [/吸血/, 'lifesteal'], [/突袭/, 'rush'], [/扰魔/, 'elusive'], [/剧毒/, 'poisonous']];
+const _encodeZlxIdx = (id) => { const m = /t(\d+)$/.exec(id); return m ? +m[1] : 0; };
+for (let a = 0; a < ZILLIAX_MODULES.length; a++) {
+  for (let b = a + 1; b < ZILLIAX_MODULES.length; b++) {
+    const mA = ZILLIAX_MODULES[a], mB = ZILLIAX_MODULES[b];
+    const text = `奇利亚斯模块组合：${mA.name}（${mA.text}）+ ${mB.name}（${mB.text}）`;
+    const kw = [];
+    for (const [re, k] of _ZLX_KW) if (re.test(mA.text + mB.text) && !kw.includes(k)) kw.push(k);
+    const fx = [];
+    if (/召唤一个本随从的复制/.test(mA.text + mB.text)) fx.push({ ...op('summonCopy', 0, 'self', { trigger: 'battlecry' }) });
+    if (/你的其他随从拥有\+1攻击力/.test(mA.text + mB.text)) fx.push({ ...op('buff', 0, 'otherFriendlyMinions', { x: { atk: 1, hp: 0 } }), trigger: 'aura' });
+    if (/洗入你的牌库/.test(mA.text + mB.text)) fx.push({ ...op('draw', 1, 'self', { trigger: 'deathrattle' }) });
+    X[`hs_zlx_${a}_${b}`] = {
+      id: `hs_zlx_${a}_${b}`, name: '奇利亚斯豪华版3000型', cost: Math.max(1, Math.min(10, (mA.cost || 0) + (mB.cost || 0))),
+      atk: (mA.atk || 0) + (mB.atk || 0), hp: Math.max(1, (mA.hp || 0) + (mB.hp || 0)), type: 'minion', cls: 'neutral', rarity: 'legendary',
+      hs: true, hsId: `ZLX_${a}_${b}`, kw, effects: fx, combo: [], overload: 0, text, set: 'WHIZBANGS_WORKSHOP', zilliaxModules: [mA.id, mB.id],
+      unimpl: fx.length === 0 && kw.length === 0,
+    };
+  }
+}
+
 export const V5_CARDS = {};
 export const V5_CARD_LIST = [];
 for (const id of Object.keys(X)) {
@@ -572,8 +619,28 @@ for (const id of Object.keys(X)) {
   base.text = c.hs ? (c.text || '（无特殊效果）') : describeCard(base);
   base.target = c.hs ? (c.target || null) : chosenTargetOf(base);
   base.upgrade = defaultUpgrade(base);
+  if (CARD_RUNES[id]) base.runes = CARD_RUNES[id];
   V5_CARDS[id] = base;
   V5_CARD_LIST.push(base);
+}
+/** 对局前解析特殊构筑牌：把奇利亚斯豪华版3000型替换为按所选模块合成的随从 */
+export function resolveSpecialDeckCards(cards, opts = {}) {
+  const list = (cards || []).map((c) => (typeof c === 'string' ? { cardId: c, upgraded: false } : { ...c }));
+  const zlx = Array.isArray(opts.zilliax) ? opts.zilliax : [];
+  let repl = null;
+  if (zlx.length === 2) {
+    const ia = ZILLIAX_MODULES.findIndex((m) => m.id === zlx[0]), ib = ZILLIAX_MODULES.findIndex((m) => m.id === zlx[1]);
+    if (ia >= 0 && ib >= 0 && ia !== ib) repl = `hs_zlx_${Math.min(ia, ib)}_${Math.max(ia, ib)}`;
+  }
+  if (!repl) repl = 'hs_zlx_5_7'; // 默认：复制模块(97) + 完美模块(99) 的稳健组合
+  const out = list.map((c) => { const id = String(c.cardId || c).replace(/\+$/, ''); return id === 'hs_toy_330' ? { ...c, cardId: repl } : c; });
+  // 指挥官碧阿崔克丝：开局把所选 2 费随从的 10 张复制洗入牌库
+  const hasBeatrix = list.some((c) => String(c.cardId || c).replace(/\+$/, '') === DECK_RULE_IDS.beatrix[0]);
+  if (hasBeatrix) {
+    const pickId = opts.beatrixPick || (list.find((c) => { const id = String(c.cardId || c).replace(/\+$/, ''); const cc = V5_CARDS[id]; return id !== DECK_RULE_IDS.beatrix[0] && cc && cc.cost === 2 && cc.type === 'minion'; }) || {}).cardId;
+    if (pickId) for (let i = 0; i < 10; i++) out.push({ cardId: pickId, upgraded: false });
+  }
+  return out;
 }
 // '+' 变体（升级版）：全量炉石牌同样需要，但按需惰性生成，避免启动时一次性克隆 7500 张
 const _variantCache = new Map();
@@ -637,22 +704,44 @@ export const DECK_RULE_IDS = {
   rafaam: ['hs_time_005'], // 时空大盗拉法姆：套牌容量 40（奇闻：其中 10 张拉法姆）
   baku: ['hs_gil_826', 'hs_core_gil_826'], // 噬月者巴库：只能带奇数牌，升级英雄技能
   genn: ['hs_gil_692', 'hs_core_gil_692'], // 吉恩·格雷迈恩：只能带偶数牌，英雄技能 1 费
+  zilliax: SPECIAL_CARD_IDS.zilliax, // 奇利亚斯豪华版3000型：构筑时挑选 2 个模块
+  etc: SPECIAL_CARD_IDS.etc, // 乐队经理精英牛头人酋长：携带 3 张备牌（牛里藏三张）
+  beastKing: SPECIAL_CARD_IDS.beastKing, // 下水道之王：构筑时私藏三张野兽牌
+  beatrix: SPECIAL_CARD_IDS.beatrix, // 指挥官碧阿崔克丝：指定一张 2 费随从，加入 10 张复制（共 40 张）
 };
 export function deckMaxCopies(card) { return card && card.rarity === 'legendary' ? 1 : 2; }
 function _baseCardId(x) { return String(x == null ? '' : x).replace(/\+$/, ''); }
-export function deckRuleInfo(cards) {
+/** 当前牌组 / 构筑上下文下单卡最多可带几张（含碧阿崔克丝 11 张特例） */
+export function deckMaxCopiesIn(card, cards, opts = {}) {
+  if (!card) return 2;
+  if (card.id !== DECK_RULE_IDS.beatrix[0] && card.cost === 2 && card.type === 'minion' && card.rarity !== 'legendary') {
+    const list = (cards || []).map(_baseCardId);
+    if (list.some((id) => DECK_RULE_IDS.beatrix.includes(id))) return 11;
+  }
+  return deckMaxCopies(card);
+}
+export function deckRuleInfo(cards, opts = {}) {
   const list = cards || [];
   const has = (arr) => list.some((id) => arr.includes(_baseCardId(id)));
+  const sideboard = Array.isArray(opts.sideboard) ? opts.sideboard : [];
   const info = {
     base: DECK_BASE_SIZE, size: DECK_BASE_SIZE, hp: 30, heroPowerCost: null, upgradePower: false,
     oddOnly: false, evenOnly: false, renathal: false, azalina: false, rafaam: false, baku: false, genn: false,
+    zilliax: false, etc: false, beastKing: false, beatrix: false,
+    zilliaxModules: Array.isArray(opts.zilliax) ? opts.zilliax : [],
+    sideboard,
     labels: [], warnings: [], rafaamCount: 0, count: list.length, remaining: 0,
+    runes: deckRuneTotals(list),
   };
   info.renathal = has(DECK_RULE_IDS.renathal);
   info.azalina = has(DECK_RULE_IDS.azalina);
   info.rafaam = has(DECK_RULE_IDS.rafaam);
   info.baku = has(DECK_RULE_IDS.baku);
   info.genn = has(DECK_RULE_IDS.genn);
+  info.zilliax = has(DECK_RULE_IDS.zilliax);
+  info.etc = has(DECK_RULE_IDS.etc);
+  info.beastKing = has(DECK_RULE_IDS.beastKing);
+  info.beatrix = has(DECK_RULE_IDS.beatrix);
   if (info.renathal) { info.size = 40; info.hp = 40; info.labels.push('雷纳索尔王子：套牌容量与初始生命值 40'); }
   if (info.rafaam) {
     info.size = 40;
@@ -664,13 +753,31 @@ export function deckRuleInfo(cards) {
   if (info.azalina) { info.size = 20; info.hp = 40; info.labels.push('裂魂者阿扎莉娜：套牌 20 张，开局补入 20 张敌方牌库的复制'); }
   if (info.baku) { info.oddOnly = true; info.upgradePower = true; info.labels.push('噬月者巴库：只能带奇数法力值消耗的牌，英雄技能升级'); }
   if (info.genn) { info.evenOnly = true; info.heroPowerCost = 1; info.labels.push('吉恩·格雷迈恩：只能带偶数法力值消耗的牌，英雄技能消耗变为 1'); }
+  if (info.zilliax) {
+    const mods = info.zilliaxModules.filter((m) => ZILLIAX_MODULES.some((z) => z.id === m));
+    info.labels.push(`奇利亚斯豪华版3000型：选择 2 个模块（已选 ${mods.length}/2）`);
+    if (mods.length !== 2 || new Set(mods).size !== 2) info.warnings.push('奇利亚斯豪华版3000型：需要选择 2 个不同的模块');
+  }
+  if (info.etc) {
+    info.labels.push(`乐队经理精英牛头人酋长：携带 3 张备牌（已选 ${sideboard.length}/3）`);
+    if (sideboard.length !== 3) info.warnings.push('乐队经理精英牛头人酋长：需要用 3 张牌组建乐队（备牌）');
+  }
+  if (info.beastKing) {
+    info.labels.push(`下水道之王：私藏 3 张野兽牌（已选 ${sideboard.length}/3）`);
+    if (sideboard.length !== 3) info.warnings.push('下水道之王：需要选择 3 张私藏的野兽牌');
+  }
+  if (info.beatrix) {
+    info.labels.push('指挥官碧阿崔克丝：选择一张 2 费随从，开局它的 10 张复制会加入你的套牌（套牌仍为 30 张）');
+    const pick = list.find((id) => _baseCardId(id) !== DECK_RULE_IDS.beatrix[0] && (V5_CARDS[_baseCardId(id)] || {}).cost === 2 && (V5_CARDS[_baseCardId(id)] || {}).type === 'minion');
+    if (!pick) info.warnings.push('指挥官碧阿崔克丝：套牌中需要至少一张 2 费随从作为复制对象');
+  }
   if (info.baku && info.genn) info.warnings.push('巴库与吉恩的奇偶限制互相冲突，无法同时生效');
   info.remaining = Math.max(0, info.size - list.length);
   return info;
 }
-export function validateDeck(heroId, cards) {
+export function validateDeck(heroId, cards, opts = {}) {
   const list = cards || [];
-  const info = deckRuleInfo(list);
+  const info = deckRuleInfo(list, opts);
   const errors = [...info.warnings];
   const seen = {};
   const pool = new Set(poolFor(heroId));
@@ -685,6 +792,36 @@ export function validateDeck(heroId, cards) {
     const cost = Number(c.cost) || 0;
     if (info.oddOnly && cost % 2 === 0) errors.push(`巴库限制：只能带奇数费用牌（「${c.name}」为 ${cost} 费）`);
     if (info.evenOnly && cost % 2 === 1) errors.push(`吉恩限制：只能带偶数费用牌（「${c.name}」为 ${cost} 费）`);
+  }
+  if (info.beatrix) {
+    const hasPick = list.some((id) => _baseCardId(id) !== DECK_RULE_IDS.beatrix[0] && (V5_CARDS[_baseCardId(id)] || {}).cost === 2 && (V5_CARDS[_baseCardId(id)] || {}).type === 'minion');
+    if (!hasPick) errors.push('指挥官碧阿崔克丝：需要选择一张 2 费随从作为复制对象');
+  }
+  // 死亡骑士符文：鲜血 / 冰霜 / 邪能 各最多 3 个
+  if (heroId === 'deathknight' || info.runes.blood || info.runes.frost || info.runes.unholy) {
+    const r = info.runes; const used = (r.blood || 0) + (r.frost || 0) + (r.unholy || 0);
+    if (r.blood > 3 || r.frost > 3 || r.unholy > 3 || used > 3) errors.push(`死亡骑士符文配置不合法：3 个符文槽内最多携带 红${r.blood}/蓝${r.frost}/绿${r.unholy}（共 ${used} 个，逐项最多 3 且合计不超过 3）`);
+  }
+  // 特殊构筑：乐队经理 / 下水道之王 的 3 张备牌
+  const sideboard = Array.isArray(opts.sideboard) ? opts.sideboard : [];
+  if (info.etc || info.beastKing) {
+    if (sideboard.length !== 3) errors.push(`${info.etc ? '乐队经理精英牛头人酋长' : '下水道之王'}：需要选择正好 3 张${info.beastKing ? '野兽' : '备牌'}牌（当前 ${sideboard.length} 张）`);
+    const sseen = {};
+    for (const raw of sideboard) {
+      const sid = _baseCardId(raw); const sc = V5_CARDS[sid];
+      if (!sc || sc.token || sc.rarity === 'unused') { errors.push(`备牌无效：${raw}`); continue; }
+      if (!pool.has(sid) && sc.cls !== 'neutral') { errors.push(`备牌「${sc.name}」不是该英雄可用的卡牌`); continue; }
+      if (info.etc && sid === DECK_RULE_IDS.etc[0]) errors.push('乐队经理精英牛头人酋长不能把自己放进乐队');
+      if (info.beastKing && sc.race !== 'BEAST') errors.push(`下水道之王只能私藏野兽牌（「${sc.name}」不是野兽）`);
+      sseen[sid] = (sseen[sid] || 0) + 1;
+      if (sc.rarity === 'legendary' && sseen[sid] > 1) errors.push(`备牌中的传说卡牌「${sc.name}」只能带 1 张`);
+      else if (sseen[sid] > 2) errors.push(`备牌「${sc.name}」最多带 2 张`);
+    }
+  }
+  // 奇利亚斯模块
+  if (info.zilliax) {
+    const mods = Array.isArray(opts.zilliax) ? opts.zilliax : [];
+    if (mods.length !== 2 || new Set(mods).size !== 2 || mods.some((m) => !ZILLIAX_MODULES.some((z) => z.id === m))) errors.push('奇利亚斯豪华版3000型：需要选择 2 个不同的模块');
   }
   const uniq = [...new Set(errors)];
   if (list.length !== info.size) uniq.unshift(`套牌需要正好 ${info.size} 张（当前 ${list.length} 张，还差 ${Math.max(0, info.size - list.length)} 张）`);

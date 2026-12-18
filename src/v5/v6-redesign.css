@@ -411,3 +411,57 @@
 @media (prefers-reduced-motion: reduce) {
   .v5-arena-bg, .v6-board-emblem, .v6-ai-panel, .v5-result-ribbon, .v5-battle .v5-minion, .v5-battle .v5-motes i, .hs-btn-gold::after, .v5-btn.gold::after { animation: none !important; }
 }
+/* v6.1：悬浮/长按提示中的完整卡牌显示 + 死亡骑士符文徽标 */
+.v5-tipcard-full { display: flex; justify-content: center; padding: 8px 10px 4px; background: radial-gradient(ellipse at 50% 40%, rgba(80, 52, 22, .55), rgba(12, 8, 4, .2)); }
+.v5-tipcard-full .v5card { --cw: min(224px, 68vw); pointer-events: none; }
+.v5-tipcard-body { display: block; }
+.v5-runes { display: inline-flex; gap: 3px; vertical-align: middle; }
+.v5-runes i { font-style: normal; display: inline-flex; align-items: center; gap: 1px; padding: 0 4px; border-radius: 6px; font-size: .86em; font-weight: 800; line-height: 1.5; color: #fff; }
+.v5-runes i.rune-blood { background: linear-gradient(180deg, #c8283c, #6d0d1c); }
+.v5-runes i.rune-frost { background: linear-gradient(180deg, #2b8fe0, #123f7a); }
+.v5-runes i.rune-unholy { background: linear-gradient(180deg, #4ea05a, #194a24); }
+.v5-runes.sm i { font-size: .78em; padding: 0 3px; }
+
+/* v6.1：卡组代码、版本分类、符文、特殊构筑 */
+.v5-deckcode-row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px; border-radius: 12px; background: rgba(8, 6, 3, .45); border: 1px solid rgba(255, 214, 140, .22); }
+.v5-deckcode-input { flex: 1 1 320px; min-height: 42px; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; resize: vertical; }
+.v5-deckcode-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.v5-deckcode-out { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; padding: 4px 8px; border-radius: 8px; background: rgba(255, 210, 120, .12); color: #ffe3a2; cursor: pointer; border: 1px solid rgba(255, 210, 120, .3); }
+.v5-set-quick { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 10px; }
+.v5-set-quick button { border: 1px solid rgba(255, 220, 150, .25); background: rgba(20, 14, 8, .55); color: #d9c7a4; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; cursor: pointer; }
+.v5-set-quick button.on { background: linear-gradient(180deg, #e0b25a, #9b6a22); color: #1b1206; border-color: #ffe3a2; font-weight: 700; }
+.v5-rune-sum { margin: 4px 0; font-size: 11.5px; font-weight: 700; }
+.v5-rune-sum .rune-blood { color: #ff7b8a; } .v5-rune-sum .rune-frost { color: #7fc4ff; } .v5-rune-sum .rune-unholy { color: #8fdc98; }
+.v5-rune-sum.bad { color: #ff9c8a; text-decoration: underline; }
+.v5-special-panel { border: 1px solid rgba(255, 214, 140, .3); background: rgba(14, 10, 5, .55); border-radius: 12px; padding: 8px; margin: 6px 0; }
+.v5-special-title { font-size: 12px; font-weight: 800; color: #ffe0a0; margin-bottom: 6px; }
+.v5-zlx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-bottom: 6px; }
+.v5-zlx-mod { text-align: left; border: 1px solid rgba(255, 220, 160, .22); background: rgba(30, 22, 12, .65); color: #e9dcc2; border-radius: 9px; padding: 5px 7px; cursor: pointer; display: flex; flex-direction: column; gap: 1px; }
+.v5-zlx-mod b { font-size: 11.5px; } .v5-zlx-mod span { font-size: 10.5px; color: #ffcf7a; } .v5-zlx-mod small { font-size: 10px; color: #b9aa90; line-height: 1.35; }
+.v5-zlx-mod.on { border-color: #ffe08a; background: linear-gradient(180deg, rgba(120, 84, 30, .85), rgba(52, 34, 12, .85)); box-shadow: 0 0 0 1px rgba(255, 224, 138, .5); }
+.v5-sb-slots { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.v5-sb-slot { flex: 1 1 90px; min-height: 36px; border-radius: 9px; border: 1px dashed rgba(255, 220, 160, .35); background: rgba(20, 14, 8, .5); color: #cbb894; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 5px; cursor: pointer; }
+.v5-sb-slot.filled { border-style: solid; border-color: #ffd98a; color: #fff0cf; background: linear-gradient(180deg, rgba(110, 76, 26, .8), rgba(48, 30, 10, .8)); }
+.v5-sb-slot b { font-size: 11.5px; } .v5-sb-slot span { font-size: 10px; color: #ffcf7a; }
+.v5-builder-card.is-sb { outline: 2px solid #ffd98a; outline-offset: 1px; }
+.v5-builder-sb-badge { position: absolute; left: 3px; top: 3px; padding: 1px 5px; border-radius: 6px; background: #b77a22; color: #1a1206; font-size: 10px; font-weight: 800; }
+.v5-pick-sb-on { background: #b77a22 !important; color: #1a1206 !important; font-weight: 800; }
+@media (max-width: 720px) {
+  .v5-deckcode-row { padding: 6px; }
+  .v5-zlx-grid { grid-template-columns: 1fr 1fr; }
+  .v5-tipcard { width: min(300px, 92vw); }
+}
+
+/* v6.1：AI 调牌建议 */
+.v5-analysis-rec .v5-mode-label { margin: 8px 0 4px; }
+.v5-rec-swap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed rgba(255,220,150,.14); }
+.v5-rec-swap .out { color: #ff9e8c; text-decoration: line-through; } .v5-rec-swap .in { color: #9fe08a; font-weight: 700; } .v5-rec-swap .arr { color: #ffd98a; }
+.v5-rec-swap small { flex: 1 0 100%; color: #bfae90; line-height: 1.45; }
+.v5-rec-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.v5-rec-add, .v5-rec-cut { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 8px; font-size: 11.5px; border: 1px solid rgba(255,220,150,.25); background: rgba(20,14,8,.55); cursor: help; }
+.v5-rec-add { border-color: rgba(140,220,130,.4); } .v5-rec-cut { border-color: rgba(255,130,110,.35); }
+.v5-rec-add i, .v5-rec-cut i { font-style: normal; font-weight: 800; color: #ffd98a; min-width: 14px; text-align: center; }
+.v5-rec-add em, .v5-rec-cut em { font-style: normal; font-size: 10.5px; color: #9fe08a; } .v5-rec-cut em { color: #ff9e8c; }
+.v5-rec-cheap { padding: 6px; border-radius: 10px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,220,150,.2); display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.v5-rec-cheap b { color: #ffe3a2; } .v5-rec-cheap span { color: #cdbb9a; font-size: 11.5px; }
+.v5-rec-cheap-cards { display: flex; gap: 4px; overflow-x: auto; padding: 3px 0; }

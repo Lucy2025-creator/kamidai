@@ -2,6 +2,7 @@
 // KAMIDAI v5.1 · 炉石式卡牌组件（立绘视差 / 富文本关键词 / 重新设计的费用与攻血显示；纯 CSS+SVG）
 import React, { useRef } from 'react';
 import { CLS_META, clsOf, kwListOf, RARITY_META, TYPE_NAME, artOf, artPos, richTextOf, KW_DESC, STATUS_META, faceUrlOf } from './meta.js';
+import { SET_NAMES } from '../hs-card-index.js';
 import { tip } from './Tips.tsx';
 
 function hashOf(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0); }
@@ -122,7 +123,15 @@ export function RichText({ text, small = false }) {
   return parts.map((p, i) => p.k ? <b key={i} className={`v5-rich-kw ${small ? 'sm' : ''}`} data-kw={p.k}>{p.k}</b> : <span key={i}>{p.t}</span>);
 }
 
-/** 卡牌详情提示（全局悬浮 / 长按使用） */
+/** 符文显示（死亡骑士：鲜血 / 冰霜 / 邪能） */
+export function RuneRow({ runes, compact = false }) {
+  if (!runes) return null;
+  const items = [['blood', '鲜血', '🩸'], ['frost', '冰霜', '❄'], ['unholy', '邪能', '☠']].filter(([k]) => runes[k] > 0);
+  if (!items.length) return null;
+  return <span className={`v5-runes ${compact ? 'sm' : ''}`}>{items.map(([k, label, icon]) => <i key={k} className={`rune-${k}`} title={`${label}符文 ×${runes[k]}`}>{icon}{runes[k] > 1 ? runes[k] : ''}</i>)}</span>;
+}
+
+/** 卡牌详情提示（全局悬浮 / 长按使用）：完整卡牌（真实卡面或完整回退卡面）+ 文字与关键词说明 */
 export function CardDetail({ card }) {
   if (!card) return null;
   const cls = clsOf(card);
@@ -141,12 +150,13 @@ export function CardDetail({ card }) {
     <div className="v5-tipcard" style={{ '--cls': meta.color, '--rar': rar.color }}>
       <div className="v5-tipcard-head">
         <b>{card.name}</b>
-        <span className="v5-tipcard-meta">{TYPE_NAME[card.type] || '卡牌'} · {rar.name}{card.token ? ' · 衍生' : ''}{card.upgraded ? ' · 已升级' : ''}</span>
+        <span className="v5-tipcard-meta">{TYPE_NAME[card.type] || '卡牌'} · {rar.name}{card.set ? ` · ${(SET_NAMES || {})[card.set] || card.set}` : ''}{card.token ? ' · 衍生' : ''}{card.upgraded ? ' · 已升级' : ''}</span>
       </div>
+      <div className="v5-tipcard-full" aria-hidden="true"><V5Card card={card} size="reward" noTip /></div>
       <div className="v5-tipcard-body">
-        {faceUrlOf(card) ? <img className="v5-tipcard-face" src={faceUrlOf(card)} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> : <div className="v5-tipcard-art" style={{ backgroundImage: `url(${artOf(cls, card.type)})` }} />}
         <div className="v5-tipcard-info">
           <div className="v5-tipcard-text"><RichText text={card.text || '（没有特殊效果）'} /></div>
+          {card.runes && <div className="v5-tipcard-stats"><span>符文 <RuneRow runes={card.runes} /></span><span>上限：红/蓝/绿各 3 个</span></div>}
           {card.type !== 'spell' && (
             <div className="v5-tipcard-stats">
               <span>费用 <b>{card.cost}</b></span>
@@ -229,7 +239,7 @@ export function V5Card({ card, size = 'hand', onClick, onContextMenu, playable =
         {card.upgraded && <div className="v5card-upglow" aria-hidden="true">✦</div>}
         <div className="v5card-name">{card.name}</div>
         <div className="v5card-ribbon" aria-hidden="true" />
-        <div className="v5card-type">{TYPE_NAME[type] || '卡牌'}{card.token ? ' · 衍生' : ''}</div>
+        <div className="v5card-type">{TYPE_NAME[type] || '卡牌'}{card.token ? ' · 衍生' : ''}{card.runes ? ' · ' : ''}{card.runes ? <RuneRow runes={card.runes} compact /> : null}</div>
         <div className="v5card-text"><span><RichText text={card.text || ''} /></span></div>
         <div className="v5card-gem v5card-cost" title="法力消耗"><b>{card.displayCost ?? card.cost}</b><i>费</i></div>
         {(isMinion || isWeapon) && <div className="v5card-gem v5card-atk" title="攻击力"><b>{top}</b></div>}

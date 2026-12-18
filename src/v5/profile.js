@@ -88,8 +88,13 @@ export function buyPack(p) {
   p.coins -= 100; p.packs = (p.packs || 0) + 1; return true;
 }
 
-export function addDeck(p, heroId, cards, name = null) {
+export function addDeck(p, heroId, cards, name = null, extra = null) {
   const deck = { id: 'd' + Date.now().toString(36), name: name || `自定义牌组 ${p.decks.length + 1}`, heroId, cards: [...cards] };
+  if (extra && typeof extra === 'object') {
+    for (const k of ['sideboard', 'zilliax', 'format']) {
+      if (extra[k] != null) deck[k] = Array.isArray(extra[k]) ? [...extra[k]] : extra[k];
+    }
+  }
   p.decks.push(deck); return deck;
 }
 export function removeDeck(p, id) { p.decks = p.decks.filter((d) => d.id !== id); }

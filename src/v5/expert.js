@@ -11,7 +11,7 @@ import { EXPERT_MODEL } from './expert-weights.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sigmoid = (x) => 1 / (1 + Math.exp(-clamp(x, -30, 30)));
-const W2 = () => EXPERT_MODEL || { bias: 0, w: [0.34, 0.42, 0.18, 0.5, 0.22, 0.2, 0.06, 0.3, 0.12, 0.1, 0.08, 0.12], hand: 0.62, loc: 0.38, quest: 0.34, secret: 0.32, heroCard: 0.44, deck: 0.09 };
+const W2 = () => EXPERT_MODEL || { bias: 0, w: [0.34, 0.42, 0.18, 0.5, 0.22, 0.2, 0.06, 0.3, 0.12, 0.1, 0.08, 0.12, 0.1, 0.2, 0.08, 0.15], hand: 0.62, loc: 0.38, quest: 0.34, secret: 0.32, heroCard: 0.44, deck: 0.09 };
 
 function handQuality(p) {
   let s = 0;
@@ -44,6 +44,31 @@ export function stateFeatures(state, side) {
   const lowHp = (me.hp <= 12 ? -(12 - me.hp) * 0.12 : 0) - (foe.hp <= 12 ? -(12 - foe.hp) * 0.12 : 0);
   const activeEdge = state.active === side ? 0.35 : -0.35;
   const manaEdge = (me.mana || 0) * 0.11;
+  // v6.1 新增 4 维：牌库质量差 / 手牌相对牌库质量 / 场面关键词质量差 / 可打出手牌数差（让 AI 真正“理解卡组”）
+  const avgDeckRating = (p) => {
+    const d = p.deck || []; if (!d.length) return 3.2;
+    let s = 0; for (let i = 0; i < d.length; i++) { const c = d[i]; s += Number(cardRating(c.cardId, !!c.upgraded)) || 3.2; }
+    return s / d.length;
+  };
+  const avgHandRating = (p) => {
+    const h = p.hand || []; if (!h.length) return 0;
+    let s = 0, n = 0; for (let i = 0; i < h.length; i++) { const c = h[i]; if (!c || c.cardId === 'coin') continue; s += Number(cardRating(c.cardId, !!c.upgraded)) || 3.2; n++; }
+    return n ? s / n : 0;
+  };
+  const kwQuality = (p) => {
+    let q = 0;
+    for (const u of p.board || []) {
+      const k = u.kw || {};
+      q += (k.taunt ? 0.7 : 0) + (k.divineShield ? 1.1 : 0) + (k.lifesteal ? 0.9 : 0) + (k.poisonous ? 1.3 : 0) + (k.windfury ? 1.2 : 0) + (k.reborn ? 1.0 : 0) + (k.stealth ? 0.5 : 0);
+      const st = u.status || {};
+      q += Math.min(3, (st.poison || 0)) * 0.35 + Math.min(3, (st.ritual || 0)) * 0.3 + Math.min(3, (st.regen || 0)) * 0.2 + Math.min(3, (st.plating || 0)) * 0.2;
+    }
+    return q;
+  };
+  const mdq = avgDeckRating(me), fdq = avgDeckRating(foe);
+  const handDelta = (me.hand && me.hand.length ? avgHandRating(me) - mdq : 0) - (foe.hand && foe.hand.length ? avgHandRating(foe) - fdq : 0);
+  const kwEdge = kwQuality(me) - kwQuality(foe);
+  const playableDiff = (p) => { let n = 0; const mana = p.mana || 0; for (const c of p.hand || []) { if (!c) continue; const cost = c.cost != null ? c.cost : (V5_CARDS[c.cardId]?.cost || 0); if (cost <= mana) n++; } return n; };
   return [
     clamp((mb - fb) / 12, -3, 3),
     clamp((mh - fh) / 15, -3, 3),
@@ -57,6 +82,10 @@ export function stateFeatures(state, side) {
     clamp(lowHp, -2, 2),
     clamp(activeEdge, -1, 1),
     clamp((me.overload || 0) * -0.25, -1, 1),
+    clamp((mdq - fdq) / 4, -2, 2),
+    clamp(handDelta / 4, -1.5, 1.5),
+    clamp(kwEdge / 8, -2, 2),
+    clamp((playableDiff(me) - playableDiff(foe)) / 3, -1.5, 1.5),
   ];
 }
 
