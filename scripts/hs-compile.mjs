@@ -332,8 +332,8 @@ function parseClause(raw, ctx) {
   if ((m = /^造成等同于(.+?)的伤害/.exec(c))) return [mk('damage', ctx.defaultTarget || 'anyCharacter', 0, { vd: /攻击力/.test(m[1]) ? 'sourceAtk' : /手牌/.test(m[1]) ? 'friendlyHand' : 'sourceAtk' })];
   if (/^从你的牌库中发现/.test(c)) { const f = { type: /法术/.test(c) ? 'spell' : /随从/.test(c) ? 'minion' : /武器/.test(c) ? 'weapon' : undefined }; if (!f.type) delete f.type; return [mk('discover', 'self', 1, { filter: f })]; }
   if ((m = /^将(.+?)的攻击力和生命值变为(\d+)/.exec(c))) return [mk('setStats', targetKind(m[1], card) || 'anyMinion', 0, { atk: +m[2], hp: +m[2] })];
-  if ((m = /^使(.+?)的攻击力变为(\d+)/.exec(c))) return [mk('setStats', targetKind(m[1], card) || 'enemyMinion', 0, { atk: +m[2], atkOnly: true })];
-  if ((m = /^使(.+?)的生命值变为(\d+)/.exec(c))) return [mk('setStats', targetKind(m[1], card) || 'anyMinion', 0, { hp: +m[2], hpOnly: true })];
+  if ((m = /^(?:使|将)(.+?)的攻击力变为(\d+)/.exec(c))) return [mk('setStats', targetKind(m[1], card) || 'enemyMinion', 0, { atk: +m[2], atkOnly: true })];
+  if ((m = /^(?:使|将)(.+?)的生命值变为(\d+)/.exec(c))) { const k = targetKind(m[1], card) || (/所有随从/.test(c) ? 'allMinions' : 'anyMinion'); return [mk('setStats', k, 0, { hp: +m[2], hpOnly: true })]; }
   if ((m = /^沉默(?:一个)?(野兽|龙|恶魔|机械|海盗|鱼人|图腾|亡灵|纳迦|元素|野猪人)/.exec(c))) return [mk('silence', 'enemyRace:' + RACE_CN[m[1]], 1)];
   if (/^获取一张幸运币/.test(c)) return [mk('addToHand', 'coin', 1)];
   if (/^使(.+?)获得[“"].*/.test(c)) return [];
@@ -663,7 +663,7 @@ function parseClause(raw, ctx) {
   // ---- 控制权 / 回手
   if ((m = /^夺取(?:一个)?(?:随机)?(?:敌方)?随从的控制权/.exec(c))) return [mk('takeControl', /随机/.test(c) ? 'randomEnemyMinion' : 'enemyMinion', 1)];
   if (/^控制一个敌方随从|^获得一个敌方随从的控制权/.test(c)) return [mk('takeControl', 'enemyMinion', 1)];
-  if (/^将(?:一个|所有)?(?:敌方|友方)?随从移回|^将一个随从移回|^使一个随从回到/.test(c)) {
+  if (/^将(?:一个|所有)?(?:敌方|友方)?随从(?:从战场上)?移回|^将一个随从(?:从战场上)?移回|^使一个(?:友方|敌方)?随从(?:从战场上)?移回你的?手牌|^使一个随从回到/.test(c)) {
     if (/所有随从/.test(c)) return [mk('bounce', 'allMinions', 1)];
     if (/所有敌方随从/.test(c)) return [mk('bounce', 'allEnemyMinions', 1)];
     if (/敌方随从/.test(c)) return [mk('bounce', 'enemyMinion', 1)];
@@ -696,6 +696,7 @@ function parseClause(raw, ctx) {
     if (m[4]) out.push(mk('addKw', k, 1, { kw: KW_NAME_CN[m[4]] }));
     return out;
   }
+  if ((m = /^使(.+?)获得-(\d+)攻击力/.exec(c))) return [mk('buff', targetKind(m[1], card) || 'friendlyMinion', 0, { x: { atk: -+m[2], hp: 0 } })];
   if ((m = /^使(.+?)获得\+(\d+)攻击力(?:和(圣盾|嘲讽|突袭|吸血|风怒|潜行|复生|剧毒|冲锋))?/.exec(c))) {
     const k = targetKind(m[1], card) || 'friendlyMinion';
     const out = [mk('buff', k, 0, { x: { atk: +m[2], hp: 0 } })];
@@ -723,7 +724,7 @@ function parseClause(raw, ctx) {
 
   // ---- 法力水晶
   if (/^获得一个空的法力水晶/.test(c)) return [mk('manaMax', 'self', 1, { empty: true })];
-  if ((m = /^获得(\d+)个空的法力水晶/.exec(c))) return [mk('manaMax', 'self', +m[1], { empty: true })];
+  if ((m = /^获得(十|[一二两三四五六七八九\d]+)个空的法力水晶/.exec(c))) return [mk('manaMax', 'self', Math.min(10, CN_NUM[m[1]] || +m[1] || 1), { empty: true })];
   if ((m = /^获得(\d+)个法力水晶/.exec(c))) return [mk('manaMax', 'self', +m[1])];
   if ((m = /^在本回合中获得(\d+)个法力水晶|^获得(\d+)个临时法力水晶|^获得(\d+)点法力值/.exec(c))) return [mk('mana', 'self', +(m[1] || m[2] || m[3]))];
   if ((m = /^复原(?:(\d+|[两三四])个)?(?:你的)?法力水晶/.exec(c))) return [mk('refreshMana', 'self', m[1] ? num(m[1]) : 0)];
@@ -1072,9 +1073,13 @@ function semanticFallback(text, type) {
   if (/消灭/.test(t)) fx.push(mk('destroy', /所有敌方随从/.test(t) ? 'allEnemyMinions' : /一个敌方随从|随机/.test(t) ? 'randomEnemyMinion' : 'randomEnemyMinion', 1));
   if (/冻结/.test(t)) fx.push(mk('freeze', /所有敌人/.test(t) ? 'allEnemies' : /所有敌方随从/.test(t) ? 'allEnemyMinions' : 'randomEnemyMinion', 1));
   if (/沉默/.test(t)) fx.push(mk('silence', /所有.*随从/.test(t) ? 'allEnemyMinions' : 'randomEnemyMinion', 1));
-  if ((m = /获得\+(\d+)\/?\+?(\d+)?/.exec(t)) && !/法力值/.test(t)) fx.push(mk('buff', /所有.*随从/.test(t) ? 'friendlyMinions' : /其他/.test(t) ? 'otherFriendlyMinions' : 'self', 0, { x: { atk: +m[1], hp: m[2] ? +m[2] : 0 } }));
+  if ((m = /获得\+(\d+)\/?\+?(\d+)?/.exec(t)) && !/法力值/.test(t)) fx.push(mk('buff', /所有.*随从/.test(t) ? 'friendlyMinions' : /其他/.test(t) ? 'otherFriendlyMinions' : (type === 'spell' ? 'anyMinion' : 'self'), 0, { x: { atk: +m[1], hp: m[2] ? +m[2] : 0 } }));
   if ((m = /获得\+(\d+)攻击力/.exec(t)) && /你的英雄/.test(t)) fx.push(mk('heroAtk', 'self', +m[1]));
-  if ((m = /法力值消耗.*减少[（(]?(\d+)/.exec(t))) fx.push(mk('costMod', /随从牌/.test(t) ? 'handMinions' : /法术牌/.test(t) ? 'handSpells' : 'handAll', -+m[1], { trigger: 'aura' }));
+  if ((m = /法力值消耗.*减少[（(]?(\d+)/.exec(t))) {
+    const before = t.slice(0, m.index);
+    // “本牌/本随从/该牌的费用减少”是自身动态减费：不能近似成“手牌全体随从减费”，否则会严重破坏平衡，改为不自动套用错误近似。
+    if (!/本牌|本随从|该随从|此牌|这张牌|本武器|该武器/.test(before)) fx.push(mk('costMod', /随从牌/.test(t) ? 'handMinions' : /法术牌/.test(t) ? 'handSpells' : 'handAll', -+m[1], { trigger: 'aura' }));
+  }
   if (/洗入|洗回|洗混/.test(t) && !fx.length) fx.push(mk('shuffleHand', 'self', 1));
   if (/复制/.test(t) && !fx.length) fx.push(mk('copyCard', 'randomEnemyBoard', 1));
   if (/获得.*控制权/.test(t)) fx.push(mk('takeControl', 'randomEnemyMinion', 1));
@@ -1091,8 +1096,8 @@ function semanticFallback(text, type) {
     else if (/你的英雄.*免疫|英雄在攻击时免疫/.test(t)) fx.push(mk('armor', 'friendlyHero', 2));
     else if (/填满你的面板|填满你的面板/.test(t)) fx.push(mk('summon', undefined, 3, { dyn: { name: '雏龙', atk: 1, hp: 1, kw: [] }, trigger: 'endOfTurn' }));
     else if (/下一个.+立即攻击|立即攻击一个随机敌人/.test(t)) fx.push(mk('forceAttack', 'self', 1));
-    else if (/法力值消耗增加[（(](\d+)/.test(t)) { const mm = /增加[（(](\d+)/.exec(t); fx.push(mk('costMod', 'handMinions', +mm[1], { trigger: 'aura', who: 'enemy' })); }
-    else if (/法力值消耗为[（(]1[）)]点/.test(t)) fx.push(mk('costSet', 'handAll', 1, { trigger: 'aura' }));
+    else if (/法力值消耗增加[（(](\d+)/.test(t) && /手牌/.test(t) && !/英雄技能|技能/.test(t)) { const mm = /增加[（(](\d+)/.exec(t); fx.push(mk('costMod', 'handMinions', +mm[1], { trigger: 'aura', who: 'enemy' })); }
+    else if (/你的法术|法术牌/.test(t) && /法力值消耗为[（(]1[）)]点/.test(t)) fx.push(mk('costSet', 'handSpells', 1, { trigger: 'aura' }));
     else if (/攻击力.*互换|法力值消耗和攻击力互换/.test(t)) fx.push(mk('swapStats', 'friendlyMinions', 1));
     else if (/弃掉/.test(t)) fx.push(mk('discard', 'random', 1));
     else if (/复制/.test(t)) fx.push(mk('copyCard', 'randomEnemyBoard', 1));
@@ -1106,6 +1111,7 @@ function semanticFallback(text, type) {
 function compileCard(c, stats, tokens) {
   const rawText = c.text || '';
   const text = clean(rawText);
+  const unmStart = stats.unmatched.length;
   const mech = new Set(c.mechanics || []);
   const rawType = c.type;
   const isHeroPlayable = rawType === 'HERO' && c.cost != null;
@@ -1230,8 +1236,14 @@ function compileCard(c, stats, tokens) {
     effects = [];
   }
   // 语义兜底：有文本但规则未命中任何效果
-  if (!effects.length && !buckets.choose && !quest && text && type !== 'hero') {
+  // 注意：只带关键词/过载/法术伤害/连击/地标效果/任务 的牌已经拥有真实效果，绝不能再叠加占位近似效果。
+  const alreadyHasFx = effects.length > 0 || buckets.combo.length > 0 || (buckets.choose && buckets.choose.length > 0) || !!quest
+    || (type === 'location' && buckets.other.length > 0) || kw.length > 0 || overload > 0 || spellPower > 0;
+  // 若所有子句都已被规则识别（含“识别为无需实现/仅文本说明”的空效果子句），说明这是设计上的简化表达，不再叠加占位近似。
+  const cardUnmatched = stats.unmatched.length - unmStart;
+  if (!alreadyHasFx && cardUnmatched > 0 && text && type !== 'hero') {
     let fb = semanticFallback(text, type);
+    try { (stats.semanticCards = stats.semanticCards || []).push({ id: c.id, name: c.name, type, text, fb: fb.map((e) => e.op || e.t || '?') }); } catch (e) {}
     // 最终近似兜底：保证每张有文本的牌都有可执行效果（approx 标记）
     if (!fb.length) {
       const trimmed = text.trim();
@@ -1326,6 +1338,10 @@ function compileCard(c, stats, tokens) {
   // 过滤掉空效果
   out.effects = (out.effects || []).filter((e) => e && e.op);
   out.combo = (out.combo || []).filter((e) => e && e.op);
+  {
+    const hasExec = (out.effects && out.effects.length) || (out.combo && out.combo.length) || (out.chooseOne && out.chooseOne.length) || out.hero || out.location || out.quest || out.titan || out.secret || (out.kw && out.kw.length) || out.tradeable || out.magnetic || /^回响$/.test((out.text || '').trim());
+    if (out.text && out.text.trim() && out.text !== '（无特殊效果）' && !hasExec) { out.unimpl = true; stats.unimpl = (stats.unimpl || 0) + 1; }
+  }
   return out;
 }
 
@@ -1392,10 +1408,15 @@ function main() {
   const top = Object.entries(um).sort((a, b) => b[1] - a[1]).slice(0, 70);
   const report = {
     collectible: count, tokens: tcount, clauses: stats.clauses, matched: stats.matched, fallback: stats.fallback,
+    semanticFallbackCards: (stats.semanticCards || []).length, semanticFallbackCount: stats.semanticFallback || 0, cardsUnimpl: stats.unimpl || 0,
     clauseCoverage: stats.clauses ? +(stats.matched / Math.max(1, stats.clauses - stats.fallback) ).toFixed(3) : 0,
     unmatchedTotal: stats.unmatched.length, cardsNoFx: stats.cardsNoFx, cardsNoFxList: stats.cardsNoFxList, topUnmatched: top,
   };
   fs.writeFileSync(path.join(ROOT, 'data/hearthstone/compile-stats.json'), JSON.stringify(report, null, 1), 'utf8');
+  if (process.env.KCC_DUMP) {
+    fs.writeFileSync(path.join(ROOT, '.tmp/kcc-dump.json'), JSON.stringify({ unmatched: stats.unmatched, semanticCards: stats.semanticCards || [], semanticCount: stats.semanticFallback || 0 }, null, 1), 'utf8');
+    console.log('dumped .tmp/kcc-dump.json semanticCards=' + (stats.semanticCards || []).length + ' semantic=' + (stats.semanticFallback || 0));
+  }
   console.log(`compiled collectible=${count} tokens=${tcount} size=${(payload.length / 1048576).toFixed(2)}MB`);
   console.log(`clauses=${stats.clauses} matched=${stats.matched} fallback=${stats.fallback} unmatched=${stats.unmatched.length} (${(stats.unmatched.length / Math.max(1, stats.clauses) * 100).toFixed(1)}%)`);
   console.log(`cards with text but no fx/kw: ${stats.cardsNoFx}`);

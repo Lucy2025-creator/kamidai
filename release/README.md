@@ -4,8 +4,8 @@
 
 | 文件 | 大小 | SHA256 | 用法 |
 | --- | --- | --- | --- |
-| `KAMIDAI-v6.0-android.apk` | 61.38 MB | `4B0AD543E56B667861EB78F39534D93C511097A6F0C69D057133BAE4A991ACC1` | Android 8.0+（minSdk 26）安装包，`versionCode 12` / `versionName 6.0-native`。**纯 Java Canvas 原生 UI + Rhino 引擎，不嵌入 WebView**；内嵌 8,346 张本地卡面与 5.4 MB 引擎包。与旧版同一签名密钥，可直接覆盖安装。 |
-| `KAMIDAI-v6.0-web.zip` | 59.17 MB | `28B6B6F2D5B45CB7AD052635CACB2A2672E6BC0A5C5ED3FDD21CF5160E2461E4` | 网页版静态站点（8,501 个文件，含本地卡面），解压到任意静态服务器根路径即可。 |
+| `KAMIDAI-v6.0-android.apk` | 61.37 MB | `1093681E8C992E4F20F69BA7C3853AC2E6A55270E9057BB042B0AF923BCB8EDA` | Android 8.0+（minSdk 26）安装包，`versionCode 12` / `versionName 6.0-native`。**纯 Java Canvas 原生 UI + Rhino 引擎，不嵌入 WebView**；内嵌 8,346 张本地卡面与引擎包。与旧版同一签名密钥，可直接覆盖安装。 |
+| `KAMIDAI-v6.0-web.zip` | 59.17 MB | `FA71647956C33B4F8ED0763851C9FCA8522F3767B1D3D06D6F1F868345826FDE` | 网页版静态站点（8,501 个文件，含本地卡面），解压到任意静态服务器根目录即可。 |
 
 - GitHub 仓库：<https://github.com/Lucy2025-creator/kamidai> · Releases：<https://github.com/Lucy2025-creator/kamidai/releases>
 - 每次自动更新（GitHub Actions 每日 20:00 UTC / 推送 main / 手动）都会构建双端并发布一个新的 Release（含 Web 与原生 APK）。

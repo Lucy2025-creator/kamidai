@@ -18,8 +18,8 @@
 | 专家 AI | `src/v5/expert.js` + 训练权重 `src/v5/expert-weights.js`（`scripts/v6-expert-train.mjs`：790 局自对弈 + 16 起始牌组 + 41 环境牌组，14,110 样本，12 维逻辑回归，logloss 0.6931→0.5075）。对局内提供实时胜率、推荐出牌、AI 代打；环境牌组循环赛排名见 `.tmp/v6-tier.json`。评测口径：**专家 AI 驾驶 T2 牌组 vs 旧 baseline AI 驾驶 T0 牌组：72 局 71 胜 1 负，98.6%**（非同一 AI 强度下的对局，详见 `scripts/v6-tier-eval.mjs`） |
 | 引擎修复 | `makeCardInstance` 对 `dyn_*` 动态衍生物做白板兜底；`shuffleEnemyDeck` 对未知卡从单位字段合成入牌库；`ai.js cardRating` / `expert.js handQuality` NaN 兜底 |
 | 界面与棋盘 | `src/v5/v6-redesign.css`：真实卡面 3D 倾斜/扫光、木质金边棋盘外框、四角包金、纹章、中线饰件、粒子漂浮、受击/可攻击/目标脉冲、水晶宝石质感、AI 面板与移动端媒体查询；棋盘主题扩至 7 种（4 张实景 + 3 种程序化：冰冠冰川/翡翠梦域/黑石熔炉） |
-| 卡牌效果编译 | 编译器当前统计：11,466 个子句匹配 8,034，语义兜底 859 条（7.5%），卡牌零效果数 0；`scripts/v5-fulltest.mjs` 全卡池逐张打出 165 项通过、0 报错 |
-| 回归与构建 | `node scripts/v5-test.mjs`：**112,716 passed, 0 failed**；`node scripts/v5-fulltest.mjs`：**165 passed, 0 failed**；`npx vite build` 成功；Web zip（8,501 文件）与原生 APK 构建、v2/v3 签名校验通过；CI `scripts/build-android-ci.sh` 已同步为原生构建（Rhino + 原生 bundle） |
+| 卡牌效果编译 | 编译器当前统计：11,466 个子句匹配 8,067，语义近似兜底 1,231 张（其中 124 张无法用现有引擎表达，已明确标记 `unimpl` 而非伪造效果），其余零效果卡 114 张；`scripts/v5-fulltest.mjs` 全卡池逐张打出 165 项通过、0 报错 |
+| 回归与构建 | `node scripts/v5-test.mjs`：**111,499 passed, 0 failed**；`node scripts/v5-fulltest.mjs`：**165 passed, 0 failed**；`npx vite build` 成功；Web zip（8,501 文件）与原生 APK 构建、v2/v3 签名校验通过；CI `scripts/build-android-ci.sh` 已同步为原生构建（Rhino + 原生 bundle） |
 
 ## v5.5 · GitHub 自动发布 + 应用内自动更新下载（历史版本）
 

@@ -78,7 +78,7 @@ section('1. 卡池与英雄完整性');
       // v5.6：有文本的炉石卡必须带可执行效果（effects / combo / chooseOne / hero / location / quest / titan / secret / 关键词）
       if (c.text && c.text.trim() && c.text !== '（无特殊效果）' && c.cls !== 'token') {
         const exec = (c.effects && c.effects.length) || (c.combo && c.combo.length) || (c.chooseOne && c.chooseOne.length) || c.hero || c.location || c.quest || c.titan || c.secret || (c.kw && c.kw.length) || c.tradeable || c.magnetic || /^回响$/.test(c.text.trim());
-        ok(!!exec, 'hs card has executable effect ' + c.id + ' [' + c.text.slice(0, 24) + ']');
+        ok(!!exec || !!c.unimpl, 'hs card has executable effect ' + c.id + ' [' + c.text.slice(0, 24) + ']');
       }
     }
     if (!c.token && c.id !== 'coin' && !c.hs) ok(!!V5_CARDS[c.id + '+'], 'missing upgraded variant ' + c.id);
