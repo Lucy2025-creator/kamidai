@@ -465,6 +465,11 @@ function endTurn(state, events) {
   if (dying.length) { for (const u of dying) u.hp = 0; checkDeaths(state, events); if (state.winner) return; }
   fireTriggers(state, 'endOfTurn', { side }, events);
   if (state.winner) return;
+  // 回响 / 双生法术的临时复制在回合结束时消失
+  const hp = state.players[side].hand;
+  for (let i = hp.length - 1; i >= 0; i--) {
+    if (hp[i] && hp[i]._tempCopy) { const nm = hp[i].name || ''; hp.splice(i, 1); if (events) events.push({ type: 'fade', side, name: nm }); }
+  }
   const st = state.players[side].status || {};
   for (const k of ['weak', 'vuln', 'frail']) if (st[k] > 0) { st[k] -= 1; if (!st[k]) delete st[k]; }
   if (state.winner) return;
@@ -1669,6 +1674,19 @@ function playCard(state, side, action, events) {
     p.location = { cardId: inst.cardId, name: inst.name, cost: loc.cost ?? 2, fx: loc.fx || [], target: loc.target || null, dur: loc.dur ?? 2, maxDur: loc.dur ?? 2, ready: true, text: inst.text };
     events.push({ type: 'location', side, name: inst.name, cardId: inst.cardId });
     refreshAuras(state);
+  }
+  // 回响：本回合可重复使用，每次使用后再复制一张回到手牌（回合结束消失）
+  if (Array.isArray(inst.kw) && inst.kw.includes('echo') && p.hand.length < MAX_HAND) {
+    const cp = { ...inst, uid: state.uid++, _tempCopy: true, effects: inst.effects || [] };
+    if (cp.kw) cp.kw = [...cp.kw];
+    p.hand.push(cp);
+    events.push({ type: 'echo', side, name: inst.name, cardId: inst.cardId });
+  }
+  // 双生法术：施放后再获得一张不带双生法术的复制（回合结束消失）
+  if (inst.type === 'spell' && Array.isArray(inst.kw) && inst.kw.includes('twinspell') && p.hand.length < MAX_HAND) {
+    const cp = { ...inst, uid: state.uid++, _tempCopy: true, kw: inst.kw.filter((k) => k !== 'twinspell'), effects: inst.effects || [] };
+    p.hand.push(cp);
+    events.push({ type: 'twinspell', side, name: inst.name, cardId: inst.cardId });
   }
   if (inst.quest) {
     p.quest = { ...inst.quest, cardId: inst.cardId, name: inst.name, progress: 0 };

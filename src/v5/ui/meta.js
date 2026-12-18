@@ -117,18 +117,22 @@ export function richTextOf(text) {
   if (last < s.length) parts.push({ t: s.slice(last) });
   return parts;
 }
-/** v6：本地打包的炉石真实卡面（public/v5/cardart/{id}.webp）；非炉石卡返回 null，回退本作立绘 */
-export function faceUrlOf(card) {
-  const raw = String((card && (card.cardId || card.id)) || '');
-  const base = raw.replace(/\+$/, '');
-  if (!/^hs_/.test(base)) return null;
-  return `./v5/cardart/${base}.webp`;
+/** v6.4：炉石真实卡面文件路径 —— 一律小写 `hs_<id>.webp`（大小写混用的旧 id 也能命中） */
+function hsFaceBase(card) {
+  const raw = String((card && (card.cardId || card.id)) || '').trim();
+  const base = raw.replace(/\+$/, '').toLowerCase();
+  if (!/^hs_[a-z0-9_]+$/.test(base)) return null;
+  return base;
 }
 
-/** v6.2 · 高清卡面（384px 宽，标准环境/衍生 token 已打包），缺图时回退 128px */
+/** v6：本地打包的炉石真实卡面（public/v5/cardart/hs_<id>.webp 128px 兜底）；非炉石卡返回 null，回退本作立绘 */
+export function faceUrlOf(card) {
+  const base = hsFaceBase(card);
+  return base ? `./v5/cardart/${base}.webp` : null;
+}
+
+/** v6.4 · 高清卡面（512px 宽，标准环境/全衍生 token 已打包）：public/v5/cardart-hd/hs_<id>.webp，缺图时回退 128px */
 export function faceUrlHdOf(card) {
-  const raw = String((card && (card.cardId || card.id)) || '');
-  const base = raw.replace(/\+$/, '');
-  if (!/^hs_/.test(base)) return null;
-  return `./v5/cardart-hd/${base}.webp`;
+  const base = hsFaceBase(card);
+  return base ? `./v5/cardart-hd/${base}.webp` : null;
 }

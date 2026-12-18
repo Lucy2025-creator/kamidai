@@ -410,7 +410,7 @@ const model = {
   hand: finalModel.hand ?? 0.62, loc: finalModel.loc ?? 0.38, quest: finalModel.quest ?? 0.34, secret: finalModel.secret ?? 0.32, heroCard: finalModel.heroCard ?? 0.44, deck: finalModel.deck ?? 0.09,
 };
 const meta = {
-  trainedAt: new Date().toISOString(), version: 'v6.3', tag: GEN_TAG, hiddenInfo: true,
+  trainedAt: new Date().toISOString(), version: (process.env.KAMIDAI_MODEL_VERSION || 'v6.4'), tag: GEN_TAG, hiddenInfo: true,
   generations: GEN_COUNT, games: totalGames, samples: totalSamples, proDecks: proDecks.length, proGames, proSamples,
   envDecks: envDecks.length, starters: starterDecks.length, featureDim: FEAT_DIM,
   trainDecks: trainDecks.length, unseenDecks: unseenDecks.length, holdoutDecks: holdoutDecks.length, synthDecks: synthDecks.length,
