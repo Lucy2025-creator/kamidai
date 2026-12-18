@@ -521,6 +521,8 @@ function BuilderPanel({ profile, patch, toast }) {
   const [cards, setCards] = useState([...STARTER_DECKS.blade]);
   const [name, setName] = useState('我的构筑');
   const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
+  const [limit, setLimit] = useState(60);
   const [analysis, setAnalysis] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [loadedDeckId, setLoadedDeckId] = useState(profile.decks[0]?.id || null);
@@ -533,7 +535,13 @@ function BuilderPanel({ profile, patch, toast }) {
     return ids.sort((a, b) => V5_CARDS[a].cost - V5_CARDS[b].cost || V5_CARDS[a].name.localeCompare(V5_CARDS[b].name, 'zh'));
   }, [heroId]);
   const counts = useMemo(() => { const m = {}; for (const id of cards) { const base = id.replace(/\+$/, ''); m[base] = (m[base] || 0) + 1; } return m; }, [cards]);
-  const filteredPool = pool.filter((id) => filter === 'all' || (filter === 'cheap' && V5_CARDS[id].cost <= 2) || (filter === 'keyword' && (V5_CARDS[id].kw || []).length) || V5_CARDS[id].rarity === filter || V5_CARDS[id].type === filter);
+  const q = search.trim().toLowerCase();
+  const filteredPool = pool.filter((id) => {
+    const c = V5_CARDS[id]; const f = filter;
+    if (f !== 'all' && !((f === 'cheap' && c.cost <= 2) || (f === 'keyword' && ((c.kw || []).length || c.combo?.length || c.chooseOne?.length || c.quest || c.hero || c.location)) || c.rarity === f || c.type === f || (typeof c.cls === 'string' && c.cls === f))) return false;
+    if (q && !((c.name || '').toLowerCase().includes(q) || (c.text || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
 
   const switchHero = (h) => { setHeroId(h); setCards([...STARTER_DECKS[h]]); setName('我的' + CLS_META[h].short); setAnalysis(null); };
   const add = (id) => {
@@ -611,12 +619,13 @@ function BuilderPanel({ profile, patch, toast }) {
       <div className="v5-builder-layout">
         <div className="v5-builder-pool">
           <div className="v5-collect-filters">
-            {[['all', '全部'], ['minion', '随从'], ['spell', '法术'], ['weapon', '武器'], ['cheap', '≤2 费'], ['keyword', '带关键词'], ['rare', '稀有'], ['epic', '史诗'], ['legendary', '传说']].map(([k, l]) => (
-              <button key={k} className={filter === k ? 'on' : ''} onClick={() => setFilter(k)}>{l}</button>
+            {[['all', '全部'], ['minion', '随从'], ['spell', '法术'], ['weapon', '武器'], ['hero', '英雄'], ['location', '地标'], ['cheap', '≤2 费'], ['keyword', '带关键词/效果'], ['common', '普通'], ['rare', '稀有'], ['epic', '史诗'], ['legendary', '传说']].map(([k, l]) => (
+              <button key={k} className={filter === k ? 'on' : ''} onClick={() => { setFilter(k); setLimit(60); }}>{l}</button>
             ))}
+            <input className="v5-input v5-builder-search" placeholder={`搜索卡牌名或效果（${pool.length} 张可构筑）`} value={search} onChange={(e) => { setSearch(e.target.value); setLimit(60); }} />
           </div>
           <div className="v5-builder-grid">
-            {filteredPool.map((id) => {
+            {filteredPool.slice(0, limit).map((id) => {
               const n = counts[id] || 0;
               const card = V5_CARDS[id];
               return (
@@ -627,6 +636,12 @@ function BuilderPanel({ profile, patch, toast }) {
               );
             })}
           </div>
+          {filteredPool.length > limit && (
+            <div style={{ textAlign: 'center', padding: '10px 0 18px' }}>
+              <button className="v5-btn sm" onClick={() => setLimit((x) => x + 80)}>显示更多（已显示 {limit} / {filteredPool.length}）</button>
+            </div>
+          )}
+          {!filteredPool.length && <div className="dim" style={{ padding: 16 }}>没有符合条件的卡牌，换个搜索词或筛选试试。</div>}
         </div>
         <div className="v5-builder-side">
           <div className="v5-builder-deckhead">

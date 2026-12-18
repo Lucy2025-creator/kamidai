@@ -1,4 +1,4 @@
-﻿# KAMIDAI v5.5 · 实时天梯牌表全自动更新 + 双端打包 + GitHub Release 发布流水线
+# KAMIDAI v5.6 · 实时天梯牌表全自动更新 + 双端打包 + GitHub Release 发布流水线
 # 依次执行：爬取 Vicious Syndicate 最新标准/狂野周报 -> 重算 AI 熟练度 -> 构建 Web zip + Android APK
 #          -> 提交刷新后的天梯数据到 GitHub -> 创建新的 GitHub Release（游戏内自动检测并下载更新）
 # 用法：powershell -ExecutionPolicy Bypass -File scripts\v5-auto-update.ps1 [-SkipBuild] [-SkipTrain] [-SkipGit] [-SkipPublish] [-Games 48]
@@ -60,9 +60,9 @@ try {
   } else { Log '[2/6] 跳过训练' }
 
   if (-not $SkipBuild) {
-    Log '[3/6] 构建网页版（vite build + release/KAMIDAI-v5.5-web.zip）...'
+    Log '[3/6] 构建网页版（vite build + release/KAMIDAI-v5.6-web.zip）...'
     RunLogged 'powershell.exe' @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $PSScriptRoot 'build-web.ps1')) 'build-web'
-    Log '[4/6] 构建 Android APK（vite build + 签名 release/KAMIDAI-v5.5-android.apk）...'
+    Log '[4/6] 构建 Android APK（vite build + 签名 release/KAMIDAI-v5.6-android.apk）...'
     RunLogged 'powershell.exe' @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $PSScriptRoot 'build-android.ps1')) 'build-android'
   } else { Log '[3/6][4/6] 跳过构建' }
 
@@ -83,8 +83,8 @@ try {
 
   if (-not $SkipPublish) {
     Log '[6/6] 发布 GitHub Release...'
-    $apk = Join-Path $root 'release\KAMIDAI-v5.5-android.apk'
-    $zip = Join-Path $root 'release\KAMIDAI-v5.5-web.zip'
+    $apk = Join-Path $root 'release\KAMIDAI-v5.6-android.apk'
+    $zip = Join-Path $root 'release\KAMIDAI-v5.6-web.zip'
     $files = @()
     if (Test-Path $apk) { $files += $apk }
     if (Test-Path $zip) { $files += $zip }

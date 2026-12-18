@@ -2,15 +2,19 @@
 // 设计口径：费用 1–10、英雄 30 血、单排 7 随从位、手牌上限 10；
 // 关键词完全按炉石：嘲讽 / 冲锋 / 突袭 / 风怒 / 圣盾 / 吸血 / 剧毒 / 潜行；另含冻结与战吼/亡语。
 import HS_LADDER_DATA from './hs-ladder-data.js';
+import HS_FULL_DATA from './hs-full-data.js';
+const { HS_FULL, HS_TOKENS } = HS_FULL_DATA;
 const { HS_CARDS, HS_STARTERS, HS_LADDER_META } = HS_LADDER_DATA;
 export { HS_LADDER_META, HS_CARDS };
 
 export const KW_NAME = {
   taunt: '嘲讽', charge: '冲锋', rush: '突袭', windfury: '风怒', divineShield: '圣盾',
   lifesteal: '吸血', poisonous: '剧毒', stealth: '潜行',
-  spellDamage: '法术伤害', reborn: '复生',
+  spellDamage: '法术伤害', reborn: '复生', elusive: '扰魔', immune: '免疫', cantAttack: '无法攻击',
+  battlecry: '战吼', deathrattle: '亡语', freeze: '冻结', combo: '连击', overload: '过载',
+  magnetic: '磁力', tradeable: '可交易', echo: '回响', twinspell: '双生法术',
 };
-export const KW_ORDER = ['taunt', 'charge', 'rush', 'windfury', 'divineShield', 'lifesteal', 'poisonous', 'stealth', 'spellDamage', 'reborn'];
+export const KW_ORDER = ['taunt', 'charge', 'rush', 'windfury', 'divineShield', 'lifesteal', 'poisonous', 'stealth', 'spellDamage', 'reborn', 'elusive', 'immune', 'cantAttack'];
 export const KW_DESC = {
   taunt: '嘲讽：敌方必须优先攻击该随从。',
   charge: '冲锋：入场当回合即可攻击随从或英雄。',
@@ -22,6 +26,13 @@ export const KW_DESC = {
   stealth: '潜行：无法被攻击或成为法术目标，主动攻击后显形。',
   spellDamage: '法术伤害：你的法术牌造成的伤害提高（+数值）。',
   reborn: '复生：第一次死亡后以 1 点生命复活（失去所有附加效果）。',
+  elusive: '扰魔：无法成为对手法术或英雄技能的目标。',
+  immune: '免疫：不会受到伤害。',
+  cantAttack: '无法攻击：该随从不能进行攻击。',
+  magnetic: '磁力：可与其他机械合体，或作为随从单独打出。',
+  tradeable: '可交易：消耗1点法力值，将其拖入牌库并抽一张牌。',
+  echo: '回响：本回合中每打出一张回响牌，都会在手中生成一张它的复制。',
+  twinspell: '双生法术：施放后会将一张复制置入你的手牌。',
   battlecry: '战吼：从手牌打出该随从时触发。',
   deathrattle: '亡语：该随从死亡时触发。',
   freeze: '冻结：被冻结的随从跳过下一次攻击。',
@@ -56,6 +67,9 @@ const sp = (...e) => e.map((x) => ({ trigger: 'spell', ...x }));
 const X = {}; // card index, filled by defs
 // 实时天梯牌表译制的炉石卡牌（随 v5.3 打包，归属 11 位炉石英雄 / 中立）
 for (const [id, c] of Object.entries(HS_CARDS)) { if (!X[id]) X[id] = { ...c, id }; }
+// v5.6 全量炉石卡牌（7543 张可收集 + 900 张衍生物，全部带可执行效果）
+for (const [id, c] of Object.entries(HS_FULL)) { X[id] = { ...c, id }; }
+for (const [id, c] of Object.entries(HS_TOKENS)) { if (!X[id]) X[id] = { ...c, id, token: true, cls: 'token' }; }
 function add(cls, c) { c.cls = cls; c.id = c.id; X[c.id] = c; return c; }
 const extra = (o) => ({ combo: o.combo || [], overload: o.overload || 0, spellPower: o.spellPower || 0, art: o.art || null, ...(o.diesAtEnd ? { diesAtEnd: true } : {}) });
 const mn = (cls, id, name, cost, atk, hp, o = {}) => add(cls, { id, name, cost, atk, hp, type: 'minion', kw: o.kw || [], effects: o.fx || [], rarity: o.r || 'common', token: !!o.token, ...extra(o) });
@@ -548,6 +562,7 @@ function variantOf(c) {
   return v;
 }
 
+// 每张牌至多生成一个 '+' 变体；构造变体是 O(1)，但大卡池下延迟生成（首次访问时）以加速启动
 export const V5_CARDS = {};
 export const V5_CARD_LIST = [];
 for (const id of Object.keys(X)) {
@@ -559,11 +574,21 @@ for (const id of Object.keys(X)) {
   base.upgrade = defaultUpgrade(base);
   V5_CARDS[id] = base;
   V5_CARD_LIST.push(base);
-  if (!base.token && id !== 'coin') {
-    const up = variantOf(base);
-    V5_CARDS[id + '+'] = up;
-  }
 }
+// '+' 变体（升级版）：全量炉石牌同样需要，但按需惰性生成，避免启动时一次性克隆 7500 张
+const _variantCache = new Map();
+export function getVariant(base) {
+  if (!base || base.token || base.id === 'coin' || base.id.endsWith('+')) return null;
+  if (_variantCache.has(base.id)) return _variantCache.get(base.id);
+  let up = null;
+  try { up = variantOf(base); } catch (e) { up = null; }
+  if (up) up.id = base.id + '+';
+  _variantCache.set(base.id, up);
+  if (up) V5_CARDS[up.id] = up;
+  return up;
+}
+// 兼容旧代码：直接访问 V5_CARDS[id + '+'] 时也能拿到已生成的变体
+for (const base of V5_CARD_LIST) { getVariant(base); }
 for (const id of Object.keys(V5_CARDS)) {
   const c = V5_CARDS[id];
   if (!c.upgrade && c.upgraded) c.upgrade = UPGRADES[c.id.replace(/\+$/, '')] || null;
@@ -575,13 +600,22 @@ export const CLASSES = [...KAMIDAI_CLASSES, ...HS_HERO_IDS];
 export const NEUTRAL_IDS = Object.keys(X).filter((id) => X[id].cls === 'neutral' && !X[id].hs);
 export const HS_NEUTRAL_IDS = Object.keys(X).filter((id) => X[id].cls === 'neutral' && X[id].hs);
 
-// 收藏/构筑卡池：每个职业的专属牌（炉石英雄 = 该职业炉石译制牌 + 炉石中立译制牌）
+// 收藏/构筑卡池：每个职业的专属牌（炉石英雄 = 该职业炉石牌（含双职业）+ 炉石中立牌）
+const _classCache = new Map();
+const _poolCache = new Map();
 export function classCardIds(heroId) {
-  return V5_CARD_LIST.filter((c) => c.cls === heroId && !c.token).map((c) => c.id);
+  if (_classCache.has(heroId)) return _classCache.get(heroId);
+  const out = V5_CARD_LIST.filter((c) => !c.token && (c.cls === heroId || (c.classes && c.classes.includes(heroId)))).map((c) => c.id);
+  _classCache.set(heroId, out);
+  return out;
 }
 export function poolFor(heroId) {
-  if (HS_HERO_IDS.includes(heroId)) return [...classCardIds(heroId), ...HS_NEUTRAL_IDS];
-  return [...classCardIds(heroId), ...NEUTRAL_IDS];
+  if (_poolCache.has(heroId)) return _poolCache.get(heroId);
+  let out;
+  if (HS_HERO_IDS.includes(heroId)) out = [...classCardIds(heroId), ...HS_NEUTRAL_IDS];
+  else out = [...classCardIds(heroId), ...NEUTRAL_IDS];
+  _poolCache.set(heroId, out);
+  return out;
 }
 
 // 起始牌组（18 张，按 AI 爬塔模拟校准的难度适中的固定构筑）

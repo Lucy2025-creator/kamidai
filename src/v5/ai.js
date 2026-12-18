@@ -79,7 +79,14 @@ export function evalState(state, side) {
 // ---------------------------------------------------------------- 单牌评分（用于卡组强度 / 对手构筑 / 分析）
 const OP_VALUE = {
   damage: 1.05, heal: 0.45, draw: 1.7, buff: 1.35, summon: 2.0, destroy: 2.6, freeze: 1.15, armor: 0.55,
-  mana: 1.4, equip: 1.8, addKw: 1.5, buffWeapon: 1.4, status: 1.05,
+  mana: 1.4, equip: 1.8, addKw: 1.5, buffWeapon: 1.4, status: 1.05, manaMax: 1.8,
+  setStats: 1.6, doubleStats: 2.2, swapStats: 1.0, silence: 1.3, transform: 1.8, bounce: 0.7,
+  takeControl: 3.0, stealCard: 1.6, copyCard: 1.3, shuffleDeck: 0.5, addToHand: 1.5, discover: 2.2,
+  castRandomSpell: 1.8, reduceCost: 1.0, costMod: 1.0, costSet: 1.0, recruit: 2.4, resurrect: 2.2,
+  summonCopy: 2.0, discard: 0.1, mill: 0.8, oppDraw: 0.2, forceAttack: 0.9, extraAttack: 1.1,
+  refreshMana: 1.0, resetPower: 1.0, buffHand: 1.2, shuffleHand: 0.3, triggerDeathrattle: 1.8, dredge: 1.2,
+  counter: 1.2, heroAtk: 0.8, destroyWeapon: 1.0, shuffleEnemyDeck: 1.2, setHeroHp: 1.0, overload: -0.55,
+  spellDamage: 1.6, multiClass: 0.4,
 };
 function effectValue(e, card) {
   let v = (OP_VALUE[e.op] || 0) * (e.v || 1);
@@ -98,6 +105,7 @@ function effectValueRawCard(id) {
 
 export function cardRating(cardOrId, upgraded = false) {
   const id = typeof cardOrId === 'string' ? cardOrId : cardOrId.cardId;
+  if (typeof cardOrId === 'string' && _ratingCache.has(id + (upgraded ? '+' : ''))) return _ratingCache.get(id + (upgraded ? '+' : ''));
   const base = V5_CARDS[id]; if (!base) return 0;
   const c = upgraded ? (V5_CARDS[id + '+'] || base) : base;
   let v = 1.2 + (c.atk || 0) * 1.05 + (c.hp || c.dur || 0) * 0.92;
@@ -113,12 +121,29 @@ export function cardRating(cardOrId, upgraded = false) {
     v += ev;
   }
   for (const e of c.combo || []) v += effectValue(e, c) * 0.55;
+  for (const opt of c.chooseOne || []) {
+    let best = 0; for (const e of opt.effects || []) best = Math.max(best, effectValue(e, c));
+    v += best * 0.85;
+  }
+  if (c.hero && c.hero.power) {
+    let hv = 0; for (const e of c.hero.power.fx || []) hv += effectValue(e, c);
+    v += (c.armor || 0) * 0.5 + hv * 0.75 + 2.0;
+  }
+  if (c.location && c.location.fx) {
+    let lv = 0; for (const e of c.location.fx) lv += effectValue(e, c);
+    v += lv * (c.location.dur || 2) * 0.75;
+  }
+  if (c.quest) v += 2.6 + (c.quest.reward || []).reduce((a, e) => a + effectValue(e, c), 0) * 0.5;
+  if (c.titan && c.titan.length) { let tv = 0; for (const opt of c.titan) for (const e of opt.effects || []) tv = Math.max(tv, effectValue(e, c)); v += tv * 0.9; }
   if (c.overload) v -= c.overload * 0.9;
   // 费用效率：高费牌需要更强的效果才值得
   v = v - (c.cost || 0) * 0.55;
   if (c.cost === 0) v += 0.4;
-  return Math.max(0.5, v);
+  const result = Math.max(0.5, v);
+  if (typeof cardOrId === 'string') _ratingCache.set(id + (upgraded ? '+' : ''), result);
+  return result;
 }
+const _ratingCache = new Map();
 
 export function deckStrengthOf(heroId, deck) {
   const cards = (deck || []).map((c) => (typeof c === 'string' ? { cardId: c, upgraded: false } : c)).filter((c) => V5_CARDS[c.cardId]);

@@ -1,6 +1,6 @@
 # Build the deployable KAMIDAI web/PWA release.
 # Outputs: dist/ (vite), release/web/ (static site), release/KAMIDAI-v4.0-web.zip
-param([string]$OutputZip = 'KAMIDAI-v5.5-web.zip')
+param([string]$OutputZip = 'KAMIDAI-v5.6-web.zip')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root 'dist'

@@ -69,6 +69,9 @@ jobs:
       - name: 回归测试（v5 内核）
         run: node scripts/v5-test.mjs
 
+      - name: 全量炉石卡牌效果测试（7543+ 张逐张打出）
+        run: node scripts/v5-fulltest.mjs
+
       - name: Vite 构建
         run: node node_modules/vite/bin/vite.js build
 

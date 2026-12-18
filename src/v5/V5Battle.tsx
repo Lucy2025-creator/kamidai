@@ -1,7 +1,7 @@
 // @ts-nocheck
 // KAMIDAI v5.1 · 炉石式对局界面：拖拽出牌/攻击 · 全局悬浮与长按提示 · 乱序牌组 · 多棋盘视差动效（纯 DOM/CSS/SVG）
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { applyAction, attackersFor, attackTargets, targetsFor, MAX_MANA } from './engine.js';
+import { applyAction, attackersFor, attackTargets, targetsFor, MAX_MANA, cardCost } from './engine.js';
 import { chooseAction } from './ai.js';
 import { HEROES, V5_CARDS } from './cards.js';
 import { POTIONS, usePotion } from './run.js';
@@ -190,6 +190,7 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
   const [shuffleSeed, setShuffleSeed] = useState(1);
   const [hint, setHint] = useState('');
   const [drag, setDrag] = useState(null);
+  const [choice, setChoice] = useState(null); // 抉择/泰坦选项弹窗 { index, target?, pos? }
   const dragRef = useRef(null);
   const suppressClick = useRef(false);
   const arenaRef = useRef(null);
@@ -318,6 +319,25 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
         case 'lifesteal': break;
         case 'keyword': case 'addKw': break;
         case 'win': lines.push(ev.winner === 'player' ? '★ 你赢了！' : ev.winner === 'draw' ? '平局' : '你败北了……'); break;
+        case 'quest': case 'questProgress': lines.push(`任务进度更新${ev.name ? '：' + ev.name : ''}${ev.progress != null ? `（${ev.progress}${ev.need != null ? '/' + ev.need : ''}）` : ''}`); break;
+        case 'questDone': lines.push(`★ 完成任务「${ev.name || ''}」`); break;
+        case 'secret': lines.push(`奥秘被触发${ev.name ? '：' + ev.name : ''}`); break;
+        case 'secretRevealed': lines.push('一个奥秘被揭示'); break;
+        case 'discover': if (ev.name) lines.push(`${actorName(ev.side)} 发现并选择了「${ev.name}」`); break;
+        case 'transform': lines.push('一个随从变形了'); break;
+        case 'bounce': lines.push('一张随从牌被移回手牌'); break;
+        case 'takeControl': lines.push('控制权发生了转移！'); break;
+        case 'silence': lines.push('一个随从被沉默'); break;
+        case 'shuffle': lines.push('一张牌被洗入牌库'); break;
+        case 'discard': lines.push(`${actorName(ev.side)} 弃掉了一张牌`); break;
+        case 'mill': lines.push('牌库顶的牌被移除了'); break;
+        case 'trade': lines.push(`${actorName(ev.side)} 交易了「${ev.name || '一张牌'}」`); break;
+        case 'location': lines.push(`${actorName(ev.side)} 打出了地标「${ev.name || ''}」`); break;
+        case 'locationUse': lines.push(`${actorName(ev.side)} 启动了地标「${ev.name || ''}」`); break;
+        case 'locationBreak': lines.push('地标被摧毁'); break;
+        case 'castSpell': lines.push(`${actorName(ev.side)} 施放了${ev.name ? '「' + ev.name + '」' : '一个法术'}`); break;
+        case 'countered': lines.push('一个效果被反制！'); break;
+        case 'heroCard': case 'heroPowerChanged': lines.push(`${actorName(ev.side)} 的英雄发生了变身`); break;
         default: break;
       }
     }
@@ -401,6 +421,8 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     } else if (sel.kind === 'atk') {
       for (const t of attackTargets(state, 'player', sel.attacker)) targetKeys.add(refKeyOf(t));
       targetKindLabel = '选择攻击目标';
+    } else if (sel.kind === 'location') {
+      if (p.location?.target) { for (const t of targetsFor(state, 'player', p.location.target)) targetKeys.add(refKeyOf(t)); targetKindLabel = '选择地标的目标'; }
     }
   }
   const canTarget = (key) => !!targetKeys && targetKeys.has(key);
@@ -556,7 +578,11 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     if (!sel) return null;
     if (sel.kind === 'hand') {
       const c = p.hand[sel.index]; if (!c) return null;
-      if (c.target && canTarget(refKeyOf(ref))) return { type: 'play', handIndex: sel.index, target: ref };
+      if (c.target && canTarget(refKeyOf(ref))) return { type: 'play', handIndex: sel.index, target: ref, ...(sel.option != null ? { option: sel.option } : {}) };
+      return null;
+    }
+    if (sel.kind === 'location') {
+      if (p.location?.target && canTarget(refKeyOf(ref))) return { type: 'location', target: ref };
       return null;
     }
     if (sel.kind === 'power') {
@@ -577,6 +603,8 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     return null;
   };
 
+  const needsChoice = (c) => !!(c && c.chooseOne && c.chooseOne.length > 1);
+  const effCost = (c) => { try { return cardCost(state, 'player', c); } catch { return c.cost || 0; } };
   const handleDrop = (info, drop, keys) => {
     if (!drop) return;
     if (!drop.key && drop.hand) return; // 拖回手牌 = 取消
@@ -594,18 +622,20 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     }
     if (info.kind === 'card') {
       const c = p.hand[info.index]; if (!c) return;
-      if (c.cost > p.mana) { shake('法力水晶不足'); return; }
+      if (effCost(c) > p.mana) { shake('法力水晶不足'); return; }
       if (c.type === 'minion' && p.board.length >= 7) { shake('战场已满（最多 7 个随从）'); return; }
+      const pos = c.type === 'minion' && drop.lane ? drop.pos : undefined;
       if (c.target) {
         if (!targetsFor(state, 'player', c.target).length) { shake('没有合法目标'); return; }
-        if (legal) { playerAct({ type: 'play', handIndex: info.index, target: targetRef, pos: c.type === 'minion' && drop.lane ? drop.pos : undefined }); return; }
+        if (legal) { if (needsChoice(c)) { setChoice({ index: info.index, target: targetRef, pos }); return; } playerAct({ type: 'play', handIndex: info.index, target: targetRef, pos }); return; }
         if (c.type === 'minion' && drop.lane) { setSel({ kind: 'hand', index: info.index }); setHint('请选择一个目标'); return; }
         if (c.type === 'spell' && !drop.lane && !drop.key) return;
         setSel({ kind: 'hand', index: info.index }); setHint('请把牌拖到合法目标上');
         return;
       }
+      if (needsChoice(c)) { setChoice({ index: info.index, target: null, pos }); return; }
       const action = { type: 'play', handIndex: info.index };
-      if (c.type === 'minion' && drop.lane && drop.pos != null) action.pos = drop.pos;
+      if (pos != null) action.pos = pos;
       playerAct(action);
       return;
     }
@@ -639,7 +669,7 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     if (!myTurn) return;
     const c = p.hand[i]; if (!c) return;
     if (sel?.kind === 'hand' && sel.index === i) { setSel(null); return; }
-    if (c.cost > p.mana) { shake('法力水晶不足'); return; }
+    if (effCost(c) > p.mana) { shake('法力水晶不足'); return; }
     if (c.type === 'minion' && p.board.length >= 7) { shake('战场已满（最多 7 个随从）'); return; }
     if (c.target) {
       const tg = targetsFor(state, 'player', c.target);
@@ -647,6 +677,7 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
       setSel({ kind: 'hand', index: i });
       return;
     }
+    if (needsChoice(c)) { setChoice({ index: i, target: null, pos: null }); return; }
     playerAct({ type: 'play', handIndex: i });
   };
 
@@ -921,7 +952,9 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
           <div className={`v5-hand ${p.hand.length >= 7 ? 'many' : ''} ${p.hand.length >= 9 ? 'huge' : ''}`} data-n={p.hand.length} style={{ '--hand-n': p.hand.length }}>
             {p.hand.map((c, i) => {
               const hasTarget = !c.target || targetsFor(state, 'player', c.target).length > 0;
-              const playable = myTurn && c.cost <= p.mana && !(c.type === 'minion' && p.board.length >= 7) && hasTarget;
+              const costNow = effCost(c);
+              const playable = myTurn && costNow <= p.mana && !(c.type === 'minion' && p.board.length >= 7) && hasTarget;
+              const shownCard = costNow !== c.cost ? { ...c, displayCost: costNow } : c;
               const selected = sel?.kind === 'hand' && sel.index === i;
               const isDragSrc = drag?.kind === 'card' && drag.index === i;
               const n = p.hand.length;
@@ -933,7 +966,7 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
                   style={{ '--i': off, '--n': n, '--ov': ov, zIndex: selected ? 60 : isDragSrc ? 70 : 20 + i, '--rot': `${off * Math.min(3.4, 20 / Math.max(1, n))}deg`, '--y': `${Math.abs(off) * Math.min(4, 18 / Math.max(1, n))}px` }}
                   onPointerDown={(e) => { if (!suppressClick.current) beginDrag(e, { kind: 'card', index: i }); }}
                   onContextMenu={(ev) => { ev.preventDefault(); setSel(null); }}>
-                  <V5Card card={c} size="hand" playable={!!playable} selected={selected} dim={myTurn && !playable} dragging={isDragSrc}
+                  <V5Card card={shownCard} size="hand" playable={!!playable} selected={selected} dim={myTurn && !playable} dragging={isDragSrc}
                     onClick={(ev) => { ev?.stopPropagation?.(); clickHand(i); }} />
                 </div>
               );
@@ -950,8 +983,28 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
           </div>
         </div>
 
+        {/* 地标按钮 */}
+        {myTurn && p.location && p.location.dur > 0 && (
+          <button type="button" className="v5-btn sm v5-loc-btn" style={{ position: 'absolute', left: 10, bottom: 178, zIndex: 65 }}
+            title={p.location.text || ''}
+            onClick={(ev) => {
+              ev.stopPropagation();
+              if (p.location.cost > p.mana) { shake('法力水晶不足'); return; }
+              if (p.location.target) { const tg = targetsFor(state, 'player', p.location.target); if (!tg.length) { shake('地标没有合法目标'); return; } setSel({ kind: 'location' }); setHint('请选择地标的目标'); }
+              else playerAct({ type: 'location' });
+            }}>
+            启动地标「{p.location.name}」· {p.location.cost}费 · 耐久{p.location.dur}
+          </button>
+        )}
+
         {/* 提示条 */}
         {(hint || targetKindLabel) && <div className="v5-hintbar" onClick={(ev) => ev.stopPropagation()}>{hint || targetKindLabel}{targetKindLabel && !hint && <span className="v5-hint-cancel" onClick={() => setSel(null)}>取消（Esc）</span>}</div>}
+        {myTurn && sel?.kind === 'hand' && p.hand[sel.index]?.tradeable && p.mana >= 1 && (
+          <button type="button" className="v5-btn sm v5-trade-btn" style={{ position: 'absolute', left: '50%', bottom: 190, transform: 'translateX(-50%)', zIndex: 66 }}
+            onClick={(ev) => { ev.stopPropagation(); const idx = sel.index; setSel(null); playerAct({ type: 'trade', handIndex: idx }); }}>
+            交易「{p.hand[sel.index].name}」（1费，换一张牌）
+          </button>
+        )}
 
         {/* 飘字 / 斩击 */}
         <div className="v5-floats">
@@ -974,6 +1027,31 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
       )}
       {drag && (drag.kind === 'power' || drag.kind === 'potion') && (
         <div className="v5-drag-arrow" id="v5-drag-arrow" style={{ transform: `translate3d(${dragPosRef.current.x}px, ${dragPosRef.current.y}px, 0)` }}><span>{drag.kind === 'power' ? '✦' : '⚗'}</span></div>
+      )}
+
+      {/* 抉择弹窗 */}
+      {choice && p.hand[choice.index] && (
+        <div className="v5-modal-mask" onClick={(ev) => { ev.stopPropagation(); setChoice(null); }}>
+          <div className="v5-modal v5-choice-modal" onClick={(ev) => ev.stopPropagation()}>
+            <div className="v5-modal-head">
+              <span>抉择 · {p.hand[choice.index].name}</span>
+              <button className="v5-log-close" onClick={() => setChoice(null)}>×</button>
+            </div>
+            <div className="v5-choice-options">
+              {p.hand[choice.index].chooseOne.map((opt, oi) => (
+                <button key={oi} className="v5-choice-opt" onClick={() => {
+                  const ch = choice; setChoice(null);
+                  const cc = p.hand[ch.index]; if (!cc) return;
+                  if (cc.target) { setSel({ kind: 'hand', index: ch.index, option: oi }); setHint('请选择「' + cc.name + '」的目标'); }
+                  else { const a = { type: 'play', handIndex: ch.index, option: oi }; if (ch.pos != null) a.pos = ch.pos; playerAct(a); }
+                }}>
+                  <b>选项 {oi + 1}</b>
+                  <span>{opt.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
 
       {/* 战报面板 */}

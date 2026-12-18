@@ -111,8 +111,12 @@ export function CardDetail({ card }) {
   const cls = clsOf(card);
   const meta = CLS_META[cls] || CLS_META.neutral;
   const rar = RARITY_META[card.rarity || 'common'] || RARITY_META.common;
-  const kws = [...new Set([...kwListOf(card), ...(card.spellPower ? ['spellDamage'] : []), ...(card.combo?.length ? ['combo'] : []), ...(card.overload ? ['overload'] : [])])];
-  const extraKw = kws.map((k) => KW_DESC[k]).filter(Boolean);
+  const kws = [...new Set([...kwListOf(card), ...(card.spellPower ? ['spellDamage'] : []), ...(card.combo?.length ? ['combo'] : []), ...(card.overload ? ['overload'] : []), ...(card.magnetic ? ['magnetic'] : []), ...(card.tradeable ? ['tradeable'] : []), ...(card.hero?.power ? ['heroPower'] : [])])];
+  const extraKw = kws.map((k) => KW_DESC[k] || (k === 'heroPower' && card.hero?.power ? `英雄技能「${card.hero.power.name}」（${card.hero.power.cost}费）：${card.hero.power.text || ''}` : '')).filter(Boolean);
+  if (card.hero?.power) extraKw.unshift(`变身：获得${card.armor ?? 5}点护甲，英雄技能变为「${card.hero.power.name}」（${card.hero.power.cost}费）：${card.hero.power.text || ''}`);
+  if (card.quest) extraKw.unshift(`任务：${card.quest.text || card.text}${card.quest.reward?.length ? '（完成后获得奖励）' : ''}`);
+  if (card.chooseOne?.length) extraKw.unshift('抉择：从以下选项中选择其一——' + card.chooseOne.map((o, i) => `${i + 1}. ${o.name}`).join('；'));
+  if (card.location) extraKw.unshift(`地标：可点击使用${card.location.dur || card.dur || 2}次，每次使用后失去1点耐久。`);
   const statusKws = [];
   const re = /【([^】]+)】/g; let m; const s = card.text || '';
   while ((m = re.exec(s))) { if (STATUS_META[m[1]] && !statusKws.includes(m[1])) statusKws.push(m[1]); }
@@ -127,8 +131,9 @@ export function CardDetail({ card }) {
       {card.type !== 'spell' && (
         <div className="v5-tipcard-stats">
           <span>费用 <b>{card.cost}</b></span>
-          <span>攻击 <b>{card.atk}</b></span>
-          <span>{card.type === 'weapon' ? '耐久' : '生命'} <b>{card.type === 'weapon' ? card.dur : card.hp}</b></span>
+          {(card.type === 'minion' || card.type === 'weapon') && <span>攻击 <b>{card.atk}</b></span>}
+          {(card.type === 'minion' || card.type === 'weapon' || card.type === 'location') && <span>{card.type === 'minion' ? '生命' : '耐久'} <b>{card.type === 'minion' ? card.hp : (card.dur ?? card.location?.dur ?? card.hp)}</b></span>}
+          {card.type === 'hero' && <span>护甲 <b>{card.armor ?? 5}</b></span>}
         </div>
       )}
       {(extraKw.length > 0 || statusKws.length > 0) && (
@@ -158,7 +163,11 @@ export function V5Card({ card, size = 'hand', onClick, onContextMenu, playable =
   const hue = (seed % 5) * 14 - 28;
   const isTaunt = kws.includes('taunt');
   const top = card.atk;
-  const bottom = type === 'weapon' ? card.dur : card.hp;
+  const isMinion = type === 'minion';
+  const isWeapon = type === 'weapon';
+  const isLocation = type === 'location';
+  const isHero = type === 'hero';
+  const bottom = isWeapon || isLocation ? (card.dur ?? card.location?.dur ?? 1) : card.hp;
   const tipProps = noTip ? {} : tip(<CardDetail card={card} />, { w: 300 });
   const onMove = (e) => {
     const el = ref.current; if (!el) return;
@@ -200,9 +209,11 @@ export function V5Card({ card, size = 'hand', onClick, onContextMenu, playable =
         <div className="v5card-ribbon" aria-hidden="true" />
         <div className="v5card-type">{TYPE_NAME[type] || '卡牌'}{card.token ? ' · 衍生' : ''}</div>
         <div className="v5card-text"><span><RichText text={card.text || ''} /></span></div>
-        <div className="v5card-gem v5card-cost" title="法力消耗"><b>{card.cost}</b><i>费</i></div>
-        {type !== 'spell' && <div className="v5card-gem v5card-atk" title="攻击力"><b>{top}</b></div>}
-        {type !== 'spell' && <div className={`v5card-gem v5card-hp ${type === 'weapon' ? 'is-dur' : ''}`} title={type === 'weapon' ? '耐久度' : '生命值'}><b>{bottom}</b></div>}
+        <div className="v5card-gem v5card-cost" title="法力消耗"><b>{card.displayCost ?? card.cost}</b><i>费</i></div>
+        {(isMinion || isWeapon) && <div className="v5card-gem v5card-atk" title="攻击力"><b>{top}</b></div>}
+        {isMinion && <div className="v5card-gem v5card-hp" title="生命值"><b>{bottom}</b></div>}
+        {(isWeapon || isLocation) && <div className={`v5card-gem v5card-hp is-dur`} title={isWeapon ? '耐久度' : '地标耐久'}><b>{bottom}</b></div>}
+        {isHero && <div className="v5card-gem v5card-hp" title="护甲"><b>{card.armor ?? 5}</b></div>}
         {card.overload ? <div className="v5card-overload" title="过载">过载 {card.overload}</div> : null}
         <div className="v5card-rarity" title={rar.name}><i /></div>
         {onClick && <div className="v5card-hit" />}

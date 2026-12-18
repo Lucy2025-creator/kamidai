@@ -2,7 +2,7 @@
 # Prereq: run .android-build/setup-toolchain.ps1 once (downloads Microsoft OpenJDK 17 + Android SDK 34 build-tools/platform).
 # Web assets are taken from dist/ — run `node node_modules/vite/bin/vite.js build` first.
 param(
-  [string]$OutputName = 'KAMIDAI-v5.5-android.apk'
+  [string]$OutputName = 'KAMIDAI-v5.6-android.apk'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot

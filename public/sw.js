@@ -1,5 +1,5 @@
 /* KAMIDAI web/PWA service worker — network-first for navigation, cache-first for hashed assets. */
-const CACHE = 'kamidai-web-v55-mobile-1';
+const CACHE = 'kamidai-web-v56-mobile-1';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {

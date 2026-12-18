@@ -33,7 +33,7 @@ export const RARITY_META = {
   legendary: { name: '传说', color: '#ffb23e', dust: 400 },
 };
 
-export const TYPE_NAME = { minion: '随从', spell: '法术', weapon: '武器' };
+export const TYPE_NAME = { minion: '随从', spell: '法术', weapon: '武器', hero: '英雄', location: '地标' };
 
 export function clsOf(card) {
   if (!card) return 'neutral';
@@ -86,13 +86,16 @@ export function boardForSeed(seed = 0) {
 /** 把卡牌描述拆成富文本片段（关键词 / 状态高亮，供悬浮提示与卡面显示） */
 export function richTextOf(text) {
   const parts = [];
-  const re = /【([^】]+)】/g;
+  const KW_WORDS = '超级风怒|战吼|亡语|连击|流放|法术迸发|暴怒|激励|荣誉消灭|超杀|过量治疗|压轴|快枪|奥秘|任务线|支线任务|任务|抉择|嘲讽|圣盾|突袭|冲锋|风怒|吸血|剧毒|潜行|复生|扰魔|磁力|可交易|回响|双生法术|休眠|泰坦|锻造|兆示|起始休眠状态|发现|随机|在本回合中|在本局对战中|如果你的牌库里没有相同的牌';
+  const re = new RegExp(`【[^】]+】|${KW_WORDS}`, 'g');
   let last = 0, m;
   const s = String(text || '');
   while ((m = re.exec(s))) {
     if (m.index > last) parts.push({ t: s.slice(last, m.index) });
-    parts.push({ k: m[1], t: m[0] });
-    last = m.index + m[0].length;
+    const raw = m[0];
+    if (raw.startsWith('【')) parts.push({ k: raw.slice(1, -1), t: raw });
+    else parts.push({ k: raw, t: raw });
+    last = m.index + raw.length;
   }
   if (last < s.length) parts.push({ t: s.slice(last) });
   return parts;

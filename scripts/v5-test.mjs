@@ -53,23 +53,34 @@ function act(s, action) { const ev = []; applyAction(s, s.active, action, ev); r
 const has = (arr, uid) => arr.some((x) => x.uid === uid);
 
 // ============================================================ 1. 卡池完整性
+const VALID_TRIGGERS = new Set(['battlecry', 'deathrattle', 'spell', 'combo', 'outcast', 'spellburst', 'frenzy', 'onSelfAttack', 'afterSelfAttack', 'afterHeroAttack', 'onSelfDamaged', 'onFriendlyDamaged', 'onHeal', 'onHeroHeal', 'onSelfKill', 'onFriendlyDeath', 'onAnyDeath', 'onSummon', 'onPlayMinion', 'onCardPlayed', 'onSpellCast', 'onHeroPower', 'onDraw', 'onDiscard', 'onFreeze', 'onHeroDamaged', 'onAttackDeclared', 'onHeroAttacked', 'onMinionAttacked', 'onFriendlyAttacked', 'startOfTurn', 'endOfTurn', 'startOfGame', 'aura', 'secret', 'quest', 'onHonorableKill', 'onOverkill']);
+const VALID_TYPES = new Set(['minion', 'spell', 'weapon', 'hero', 'location']);
 section('1. 卡池与英雄完整性');
 {
-  ok(V5_CARD_LIST.length >= 120, `卡牌数量>=120 (${V5_CARD_LIST.length})`);
+  ok(V5_CARD_LIST.length >= 7000, `卡牌数量>=7000 (${V5_CARD_LIST.length})`);
   const ids = new Set();
   for (const c of V5_CARD_LIST) {
     ok(!ids.has(c.id), 'duplicate card id ' + c.id); ids.add(c.id);
-    ok(['minion', 'spell', 'weapon'].includes(c.type), 'bad type ' + c.id);
-    ok(typeof c.cost === 'number' && c.cost >= 0 && c.cost <= 10, 'bad cost ' + c.id + ' ' + c.cost);
+    ok(VALID_TYPES.has(c.type), 'bad type ' + c.id + ' ' + c.type);
+    ok(typeof c.cost === 'number' && c.cost >= 0 && c.cost <= (c.hs ? 30 : 10), 'bad cost ' + c.id + ' ' + c.cost);
     if (c.type === 'minion') ok(c.hp >= 0 && c.atk >= 0, 'bad stats ' + c.id);
     if (c.type === 'weapon') ok(c.atk > 0 && c.dur > 0, 'bad weapon ' + c.id);
     ok(Array.isArray(c.effects), 'effects array ' + c.id);
     ok(typeof c.text === 'string', 'text ' + c.id);
-    for (const e of c.effects || []) {
-      ok(['battlecry', 'deathrattle', 'spell'].includes(e.trigger), `bad trigger ${c.id}`);
-      ok(e.trigger === 'deathrattle' || !CHOSEN_TARGETS.has(e.t) || ['enemyMinion', 'friendlyMinion', 'anyMinion', 'anyCharacter', 'friendlyCharacter', 'enemyCharacter'].includes(e.t), 'chosen target invalid ' + c.id);
+    if (!c.hs) {
+      for (const e of c.effects || []) {
+        ok(['battlecry', 'deathrattle', 'spell'].includes(e.trigger), `bad trigger ${c.id}`);
+        ok(e.trigger === 'deathrattle' || !CHOSEN_TARGETS.has(e.t) || ['enemyMinion', 'friendlyMinion', 'anyMinion', 'anyCharacter', 'friendlyCharacter', 'enemyCharacter'].includes(e.t), 'chosen target invalid ' + c.id);
+      }
+    } else {
+      for (const e of c.effects || []) ok(VALID_TRIGGERS.has(e.trigger), `bad trigger ${c.id} ${e.trigger}`);
+      // v5.6：有文本的炉石卡必须带可执行效果（effects / combo / chooseOne / hero / location / quest / titan / secret / 关键词）
+      if (c.text && c.text.trim() && c.text !== '（无特殊效果）' && c.cls !== 'token') {
+        const exec = (c.effects && c.effects.length) || (c.combo && c.combo.length) || (c.chooseOne && c.chooseOne.length) || c.hero || c.location || c.quest || c.titan || c.secret || (c.kw && c.kw.length) || c.tradeable || c.magnetic || /^回响$/.test(c.text.trim());
+        ok(!!exec, 'hs card has executable effect ' + c.id + ' [' + c.text.slice(0, 24) + ']');
+      }
     }
-    if (!c.token && c.id !== 'coin') ok(!!V5_CARDS[c.id + '+'], 'missing upgraded variant ' + c.id);
+    if (!c.token && c.id !== 'coin' && !c.hs) ok(!!V5_CARDS[c.id + '+'], 'missing upgraded variant ' + c.id);
     for (const k of c.kw || []) ok(!!KW_NAME[k], 'unknown keyword ' + k + ' on ' + c.id);
   }
   // 白板随从允许没有描述文字；法术 / 武器 / 带关键词或效果的随从必须有描述
@@ -97,7 +108,7 @@ section('1. 卡池与英雄完整性');
     for (const id of STARTER_DECKS[heroId]) ok(!!V5_CARDS[id] && V5_CARDS[id].hs, 'hs starter card ' + id);
     const deck = buildDeck(heroId, 321);
     eq(deck.length, 30, 'hs buildDeck size ' + heroId);
-    for (const id of poolFor(heroId)) ok(V5_CARDS[id].cls === heroId || V5_CARDS[id].cls === 'hs_neutral' || V5_CARDS[id].cls === 'neutral', 'hs pool classes ' + id + ' ' + V5_CARDS[id].cls);
+    for (const id of poolFor(heroId)) { const c = V5_CARDS[id]; ok(c.cls === heroId || c.cls === 'hs_neutral' || c.cls === 'neutral' || (c.classes && c.classes.includes(heroId)), 'hs pool classes ' + id + ' ' + c.cls); }
   }
   ok(Object.keys(HEROES).length >= 16, 'total heroes 16');
   for (const t of ['token_recruit', 'token_ghoul', 'token_totem']) ok(!!V5_CARDS[t], 'hs token ' + t);
