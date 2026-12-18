@@ -1,11 +1,10 @@
-// KAMIDAI v5.1 · 视觉设定（炉石式卡框 / 杀戮尖塔式羊皮纸 / 职业故事 / 关键词 / 状态 / 棋盘）
+// KAMIDAI v5.1 · 视觉设定（炉石式卡框 / 羊皮纸 / 职业故事 / 关键词 / 棋盘）
 import { KW_DESC } from '../cards.js';
-import { STATUS_META } from '../status.js';
 
 export const CLS_META = {
   blade: { name: '绯月武士', short: '绯月武士', color: '#e2574c', deep: '#3c0d14', mid: '#8c1d28', glow: '#ffb35c', emblem: 'katana', hero: './v5/hero_blade.jpg', archetype: '武器 · 护甲 · 冲锋', difficulty: 2, rating: '★★☆☆☆' },
-  shrine: { name: '白狐巫女', short: '白狐巫女', color: '#ff9d6e', deep: '#4a1710', mid: '#a83a26', glow: '#ffe0b0', emblem: 'torii', hero: './v5/hero_shrine.jpg', archetype: '圣盾 · 亡语 · 仪式', difficulty: 1, rating: '★☆☆☆☆' },
-  oni: { name: '鬼王', short: '鬼王', color: '#ff8a3c', deep: '#301006', mid: '#8f2f10', glow: '#ffd05c', emblem: 'oni', hero: './v5/hero_oni.jpg', archetype: '自伤 · 过载 · 力量', difficulty: 3, rating: '★★★☆☆' },
+  shrine: { name: '白狐巫女', short: '白狐巫女', color: '#ff9d6e', deep: '#4a1710', mid: '#a83a26', glow: '#ffe0b0', emblem: 'torii', hero: './v5/hero_shrine.jpg', archetype: '圣盾 · 亡语 · 治疗', difficulty: 1, rating: '★☆☆☆☆' },
+  oni: { name: '鬼王', short: '鬼王', color: '#ff8a3c', deep: '#301006', mid: '#8f2f10', glow: '#ffd05c', emblem: 'oni', hero: './v5/hero_oni.jpg', archetype: '自伤 · 过载 · 连击', difficulty: 3, rating: '★★★☆☆' },
   onmyo: { name: '阴阳师', short: '阴阳师', color: '#9b8cff', deep: '#16143e', mid: '#3d328f', glow: '#bfe3ff', emblem: 'star', hero: './v5/hero_onmyo.jpg', archetype: '法术伤害 · 冻结 · 连击', difficulty: 4, rating: '★★★★☆' },
   shinobi: { name: '疾风忍者', short: '忍者', color: '#4fe0b8', deep: '#0a2724', mid: '#145a52', glow: '#d8ffe8', emblem: 'shuriken', hero: './v5/hero_shinobi.jpg', archetype: '连击 · 潜行 · 剧毒', difficulty: 3, rating: '★★★☆☆' },
   neutral: { name: '中立', short: '中立', color: '#d8b36a', deep: '#33261a', mid: '#6b5136', glow: '#ffe8b8', emblem: 'cloud', hero: '' },
@@ -24,7 +23,7 @@ export const CLS_META = {
   druid: { name: '德鲁伊·玛法里奥', short: '德鲁伊', color: '#e8a04c', deep: '#2e1a08', mid: '#7a4718', glow: '#ffe0a8', emblem: 'leaf', hero: './v5/hero_druid.jpg', archetype: '跳费 · 自然 · 利爪', difficulty: 2, rating: '★★☆☆☆' },
 };
 
-export { KW_DESC, STATUS_META };
+export { KW_DESC };
 
 export const RARITY_META = {
   common: { name: '普通', color: '#d9d0bd', dust: 5 },

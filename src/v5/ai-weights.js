@@ -2,8 +2,7 @@
 export const AI_WEIGHTS = {
   atk: 1, hp: 1.063, taunt: 0.5, divineShield: 1.226, windfury: 0.562, lifesteal: 0.883, poisonous: 1.3,
   stealth: 0.349, rush: 0.25, charge: 0.25, spellDamage: 1, reborn: 1.111, frozen: 0.6, hpSelf: 1.157, lowHp: 1.2,
-  statusStr: 0.9, statusDex: 0.5, statusThorns: 0.6, statusRitual: 1.4, statusRegen: 0.5, statusPlating: 0.5,
-  statusPoison: 0.5, statusVuln: 0.401, hand: 1.144, deck: 1, weapon: 0.528, foeBoard: 1.356, manaLeft: 0.05,
+  hand: 1.144, deck: 1, weapon: 0.528, foeBoard: 1.356, manaLeft: 0.05,
   overload: 0.4,
 };
 export const AI_TRAINED_AT = "2026-12-17T18:33:44.343Z";

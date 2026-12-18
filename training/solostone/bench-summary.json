@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-12-19",
+  "note": "所有数字来自本机实测；wallSeconds=进程墙钟（含启动/JIT），internalSeconds=引擎对局循环内部秒表（batch 汇总字段）。样本口径：decisionSamples=每局 actions 数之和（每次选定一个合法任务记 1 个决策样本）；positionSamples=每局 turns 数之和（每个回合记 1 个局面样本）。",
+  "before": {
+    "sim_classic_s0_random": {
+      "command": "dotnet HsSim.dll sim --suite classic --seeds 0..0 --policy random",
+      "games": 64, "bytes": 509271, "wallSeconds": 4.423,
+      "decisionSamples": 6691, "positionSamples": 1957,
+      "gamesPerSecond": 14.47,
+      "decisionSamplesPerMillionSeconds": 661.05,
+      "positionSamplesPerMillionSeconds": 2259.1,
+      "winner1": 31, "winner2": 33, "draw": 0,
+      "exampleGame": "classic-mage-vs-mage-s0-random: winner=2, turns=32, actions=109"
+    },
+    "fuzz_games50": {
+      "command": "dotnet HsSim.dll fuzz --games 50 --seed 1",
+      "games": 50, "wallSeconds": 10.485, "internalSeconds": 9.107,
+      "failures": 0, "deterministic": 50, "cloneProbes": false,
+      "gamesPerSecondWall": 4.77, "gamesPerSecondInternal": 5.49
+    },
+    "sim_classic_s0_9_random": {
+      "command": "dotnet HsSim.dll sim --suite classic --seeds 0..9 --policy random",
+      "games": 640, "bytes": 4941945, "wallSeconds": 13.715,
+      "decisionSamples": 64727, "positionSamples": 18728,
+      "gamesPerSecond": 46.66,
+      "decisionSamplesPerMillionSeconds": 211.89,
+      "positionSamplesPerMillionSeconds": 732.33
+    }
+  },
+  "after": {
+    "sim_classic_s0_9_random_unchanged_path": {
+      "command": "dotnet HsSim.dll sim --suite classic --seeds 0..9 --policy random",
+      "games": 640, "bytes": 4941945, "wallSeconds": 13.464,
+      "note": "原 sim 路径未改，输出字节数与优化前完全一致，作为回归 parity 对照。"
+    },
+    "batch_greedy_500_light_w8": {
+      "command": "dotnet HsSim.dll batch --suite classic --games 500 --seeds 0..499 --policy greedy --workers 8 --light",
+      "games": 500, "bytes": 196696, "wallSeconds": 2.966, "internalSeconds": 1.386,
+      "decisionSamples": 28691, "positionSamples": 8294,
+      "gamesPerSecondInternal": 360.75,
+      "decisionSamplesPerMillionSeconds": 48.308,
+      "positionSamplesPerMillionSeconds": 167.109,
+      "avgActions": 57.4, "avgTurns": 16.6,
+      "winner1": 280, "winner2": 219, "draw": 1, "failures": 0
+    },
+    "batch_random_500_light_w8": {
+      "command": "dotnet HsSim.dll batch --suite classic --games 500 --seeds 0..499 --policy random --workers 8 --light",
+      "games": 500, "bytes": 221406, "wallSeconds": 3.978, "internalSeconds": 2.592,
+      "decisionSamples": 50704, "positionSamples": 14669,
+      "gamesPerSecondInternal": 192.9,
+      "decisionSamplesPerMillionSeconds": 51.12,
+      "positionSamplesPerMillionSeconds": 176.7,
+      "avgActions": 101.4, "avgTurns": 29.3,
+      "winner1": 255, "winner2": 245, "draw": 0, "failures": 0
+    },
+    "batch_greedy_64_full_w8": {
+      "command": "dotnet HsSim.dll batch --suite classic --games 64 --seeds 0..63 --policy greedy --workers 8",
+      "games": 64, "internalSeconds": 0.628,
+      "decisionSamples": 3776, "positionSamples": 1080,
+      "gamesPerSecondInternal": 101.91,
+      "decisionSamplesPerMillionSeconds": 166.31,
+      "positionSamplesPerMillionSeconds": 581.48, "failures": 0
+    },
+    "batch_greedy_64_light_w8": {
+      "command": "dotnet HsSim.dll batch --suite classic --games 64 --seeds 0..63 --policy greedy --workers 8 --light",
+      "games": 64, "internalSeconds": 0.439,
+      "decisionSamples": 3776, "positionSamples": 1080,
+      "gamesPerSecondInternal": 145.79,
+      "decisionSamplesPerMillionSeconds": 116.26,
+      "positionSamplesPerMillionSeconds": 406.48, "failures": 0
+    }
+  },
+  "goldensRegression": {
+    "modern.json": { "games": 40, "matched": 40, "mismatches": 0, "wallSeconds": 2.042 },
+    "classic-source.json": { "games": 320, "matched": 320, "mismatches": 0, "wallSeconds": 5.839 }
+  },
+  "speedupRatios": {
+    "note": "分母为优化前 sim classic s0-9 random（46.66 games/s，211.89 s/M 决策样本）。",
+    "gamesPerSecond_afterBatchGreedyLight": 7.73,
+    "decisionSampleThroughput_afterBatchGreedyLight": 4.39,
+    "gamesPerSecond_afterBatchGreedyFull": 2.18,
+    "decisionSampleThroughput_afterBatchGreedyFull": 1.27,
+    "lightVsFull_decisionSampleTime": 1.43,
+    "lightVsFull_gamesPerSecond": 1.43
+  }
+}

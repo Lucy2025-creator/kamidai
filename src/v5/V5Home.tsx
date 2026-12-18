@@ -3,9 +3,9 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { CLASSES, KAMIDAI_CLASSES, HS_HERO_IDS, HEROES, STARTER_DECKS, V5_CARDS } from './cards.js';
 import { RELICS, STARTER_RELIC } from './run.js';
-import { V5Card, Crest, RichText } from './ui/V5Card.tsx';
+import { V5Card, Crest } from './ui/V5Card.tsx';
 import { RelicIcon } from './ui/V5Relic.tsx';
-import { CLS_META, STATUS_META } from './ui/meta.js';
+import { CLS_META } from './ui/meta.js';
 import { tip } from './ui/Tips.tsx';
 import { HsTopBar, HsBottomNav } from './ui/HsChrome.tsx';
 import { checkForUpdate, startUpdateDownload, formatSize, hasNativeUpdater, APP_VERSION } from './update.js';
@@ -13,7 +13,7 @@ import { checkForUpdate, startUpdateDownload, formatSize, hasNativeUpdater, APP_
 export const SELECT_BLURB = {
   blade: '以刀立名的赤月剑士。叠甲、装备武器，以风怒与冲锋正面破阵。',
   shrine: '侍奉稻荷的白狐巫女。圣盾与亡语随从成群，狐火符咒边铺场边回复。',
-  oni: '鬼之国的末代鬼王。以自伤换取过载与力量，用命搏出压倒性的场面。',
+  oni: '鬼之国的末代鬼王。以自伤换取过载与连击，用命搏出压倒性的场面。',
   onmyo: '观星司命的阴阳师。法术伤害、冻结与连击层层叠加，慢热但后期无解。',
   shinobi: '夜行于城下的疾风忍者。连击、潜行、剧毒，出手即定生死。',
   warrior: '部落的战士酋长。叠甲、挥砍武器、带冲锋随从正面碾碎对手。',
@@ -284,16 +284,6 @@ export function V5Select({ onStart, onBack, profile }) {
             <div className="hs-plaque hs-select-blurb">
               <h3>{meta.name}<small>{meta.archetype} · 难度 {meta.rating}</small></h3>
               <p>{blurb}</p>
-              <div className="hs-passive">
-                <span className="hs-tag">职业被动</span>
-                <b>{h.passive.label}</b>
-                <p><RichText text={h.passive.text} /></p>
-                <div className="hs-chips">
-                  {Object.entries(h.passive.status || {}).map(([k, v]) => (
-                    <i key={k} style={{ '--stc': STATUS_META[k]?.color }} {...tip(<div className="v5-tipsmall"><b>{STATUS_META[k]?.name} ×{v}</b><p>{STATUS_META[k]?.desc}</p></div>)}>{STATUS_META[k]?.icon} {STATUS_META[k]?.name} {v}</i>
-                  ))}
-                </div>
-              </div>
             </div>
 
             <div className="hs-select-duo">

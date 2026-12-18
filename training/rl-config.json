@@ -1,0 +1,40 @@
+{
+  "version": "rl-1.0",
+  "terminal": {
+    "win": 1,
+    "loss": -1,
+    "draw": 0
+  },
+  "potential": {
+    "heroHp": 0.012,
+    "armor": 0.004,
+    "board": 0.01,
+    "handSize": 0.015,
+    "deckSize": 0.003,
+    "opening": 0.02
+  },
+  "event": {
+    "manaEfficiency": 0.04,
+    "lethalBonus": 0.3,
+    "missedLethal": -0.4,
+    "gamble": 0.05,
+    "riskyAhead": -0.02,
+    "curve": 0.01
+  },
+  "gamma": 0.97,
+  "thresholds": {
+    "behindV": 0.35,
+    "aheadV": 0.65
+  },
+  "exploration": {
+    "epsilon": 0.1,
+    "candidateK": 3,
+    "lookaheadProb": 0.14,
+    "learnerShare": 0.5
+  },
+  "cardIntel": {
+    "lambda": 0.15
+  },
+  "iterations": 20,
+  "learnerShare": 0.5
+}

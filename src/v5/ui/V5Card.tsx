@@ -1,7 +1,7 @@
 // @ts-nocheck
 // KAMIDAI v5.1 · 炉石式卡牌组件（立绘视差 / 富文本关键词 / 重新设计的费用与攻血显示；纯 CSS+SVG）
 import React, { useRef } from 'react';
-import { CLS_META, clsOf, kwListOf, RARITY_META, TYPE_NAME, artOf, artPos, richTextOf, KW_DESC, STATUS_META, faceUrlOf, faceUrlHdOf } from './meta.js';
+import { CLS_META, clsOf, kwListOf, RARITY_META, TYPE_NAME, artOf, artPos, richTextOf, KW_DESC, faceUrlOf, faceUrlHdOf } from './meta.js';
 import { SET_NAMES } from '../hs-card-index.js';
 import { tip } from './Tips.tsx';
 
@@ -148,9 +148,6 @@ export function CardDetail({ card }) {
   if (card.quest) extraKw.unshift(`任务：${card.quest.text || card.text}${card.quest.reward?.length ? '（完成后获得奖励）' : ''}`);
   if (card.chooseOne?.length) extraKw.unshift('抉择：从以下选项中选择其一——' + card.chooseOne.map((o, i) => `${i + 1}. ${o.name}`).join('；'));
   if (card.location) extraKw.unshift(`地标：可点击使用${card.location.dur || card.dur || 2}次，每次使用后失去1点耐久。`);
-  const statusKws = [];
-  const re = /【([^】]+)】/g; let m; const s = card.text || '';
-  while ((m = re.exec(s))) { if (STATUS_META[m[1]] && !statusKws.includes(m[1])) statusKws.push(m[1]); }
   return (
     <div className="v5-tipcard" style={{ '--cls': meta.color, '--rar': rar.color }}>
       <div className="v5-tipcard-head">
@@ -172,10 +169,9 @@ export function CardDetail({ card }) {
           )}
         </div>
       </div>
-      {(extraKw.length > 0 || statusKws.length > 0) && (
+      {extraKw.length > 0 && (
         <div className="v5-tipcard-kws">
           {extraKw.map((d, i) => <p key={i}>{d}</p>)}
-          {statusKws.map((k) => <p key={k}><b>{STATUS_META[k].name}：</b>{STATUS_META[k].desc}</p>)}
         </div>
       )}
     </div>

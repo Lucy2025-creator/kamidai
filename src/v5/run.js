@@ -17,7 +17,7 @@ export const ACT_BOSSES = [
 export const MAX_POTIONS = 3;
 export const MAX_POTIONS_HARD = 5;
 
-export const RELIC_MOD_KEYS = ['armor', 'maxHp', 'gold', 'eliteHeal', 'postHeal', 'shopDiscount', 'startStr', 'startDex', 'startRegen', 'startThorns', 'startPlating', 'startRitual', 'potionSlots', 'rewardCardExtra', 'startMana'];
+export const RELIC_MOD_KEYS = ['armor', 'maxHp', 'gold', 'eliteHeal', 'postHeal', 'shopDiscount', 'potionSlots', 'rewardCardExtra', 'startMana'];
 
 export const RELICS = {
   r_red_moon: { name: '赤月印', cls: 'blade', rarity: 'starter', art: 'moon', desc: '每场战斗开始时获得2点护甲；战斗胜利后恢复9点生命。', mods: { armor: 2, postHeal: 9 } },
@@ -29,34 +29,34 @@ export const RELICS = {
   r_guard_seal: { name: '守护符', rarity: 'common', art: 'seal', desc: '每场战斗开始时获得3点护甲。', mods: { armor: 3 } },
   r_gold_idol: { name: '招财猫', rarity: 'common', art: 'cat', desc: '战斗胜利额外获得6灵玉。', mods: { gold: 6 } },
   r_phoenix: { name: '不死鸟之羽', rarity: 'rare', art: 'feather', desc: '击败精英后恢复5点生命，最大生命 +2。', mods: { eliteHeal: 5, maxHp: 2 } },
-  r_war_banner: { name: '赤备战旗', rarity: 'rare', art: 'banner', desc: '战斗开始时获得1层【力量】。', mods: { startStr: 1 } },
-  r_jade_pendant: { name: '翡翠玉佩', rarity: 'rare', art: 'jade', desc: '战斗开始时获得2层【敏捷】。', mods: { startDex: 2 } },
-  r_herb_satchel: { name: '药草香囊', rarity: 'common', art: 'herb', desc: '战斗开始时获得2层【再生】。', mods: { startRegen: 2 } },
-  r_thorn_mail: { name: '荆棘胴甲', rarity: 'rare', art: 'thorn', desc: '战斗开始时获得2层【荆棘】。', mods: { startThorns: 2 } },
-  r_iron_plating: { name: '铁甲片', rarity: 'common', art: 'plate', desc: '战斗开始时获得2层【多层护甲】。', mods: { startPlating: 2 } },
-  r_ritual_candle: { name: '不灭祭烛', rarity: 'epic', art: 'candle', desc: '战斗开始时获得1层【仪式】——每回合获得1点力量。', mods: { startRitual: 1 } },
+  r_war_banner: { name: '赤备战旗', rarity: 'rare', art: 'banner', desc: '每场战斗开始时获得2点护甲。', mods: { armor: 2 } },
+  r_jade_pendant: { name: '翡翠玉佩', rarity: 'rare', art: 'jade', desc: '最大生命 +2。', mods: { maxHp: 2 } },
+  r_herb_satchel: { name: '药草香囊', rarity: 'common', art: 'herb', desc: '战斗胜利后恢复5点生命。', mods: { postHeal: 5 } },
+  r_iron_mail: { name: '铁皮胴甲', rarity: 'rare', art: 'thorn', desc: '每场战斗开始时获得3点护甲。', mods: { armor: 3 } },
+  r_iron_plate: { name: '铁甲片', rarity: 'common', art: 'plate', desc: '每场战斗开始时获得2点护甲。', mods: { armor: 2 } },
+  r_eternal_candle: { name: '不灭蜡烛', rarity: 'epic', art: 'candle', desc: '每场战斗开始时获得1点护甲，战斗胜利后恢复5点生命。', mods: { armor: 1, postHeal: 5 } },
   r_merchant_ring: { name: '商人指环', rarity: 'rare', art: 'ring', desc: '商店所有商品与删牌服务打 75 折。', mods: { shopDiscount: 0.25 } },
   r_potion_belt: { name: '药师腰带', rarity: 'rare', art: 'potion', desc: '药水栏上限 +1。', mods: { potionSlots: 1 } },
   r_extra_card: { name: '招福神签', rarity: 'rare', art: 'omikuji', desc: '战斗胜利后的卡牌奖励多 1 个选项。', mods: { rewardCardExtra: 1 } },
   r_mana_lens: { name: '法力透镜', rarity: 'epic', art: 'lens', desc: '每场战斗的第一个回合额外获得 1 点法力水晶。', mods: { startMana: 1 } },
   r_smoke_bomb: { name: '烟玉', rarity: 'common', art: 'smoke', desc: '最大生命 +3，战斗胜利额外获得3灵玉。', mods: { maxHp: 3, gold: 3 } },
   r_blood_hourglass: { name: '血沙漏', rarity: 'epic', art: 'hourglass', desc: '战斗胜利后恢复12点生命。', mods: { postHeal: 12 } },
-  r_spirit_stone: { name: '魂石', rarity: 'rare', art: 'stone', desc: '战斗开始时获得1点护甲与1层【力量】。', mods: { armor: 1, startStr: 1 } },
-  r_dragon_pearl: { name: '龙珠', rarity: 'epic', art: 'pearl', desc: '最大生命 +6，战斗开始时获得2层【力量】。', mods: { maxHp: 6, startStr: 2 } },
+  r_spirit_stone: { name: '魂石', rarity: 'rare', art: 'stone', desc: '战斗开始时获得1点护甲，最大生命 +1。', mods: { armor: 1, maxHp: 1 } },
+  r_dragon_pearl: { name: '龙珠', rarity: 'epic', art: 'pearl', desc: '最大生命 +6，战斗开始时获得2点护甲。', mods: { maxHp: 6, armor: 2 } },
   r_crimson_lantern: { name: '绯红灯笼', rarity: 'common', art: 'lantern', desc: '最大生命 +8。', mods: { maxHp: 8 } },
   r_shrine_bell: { name: '神社古铃', rarity: 'common', art: 'bell', desc: '战斗胜利后恢复6点生命，额外获得4灵玉。', mods: { postHeal: 6, gold: 4 } },
   // ---- 11 位炉石英雄专属初始遗物（各自独立矢量美术）
   r_hs_horde: { name: '部落战旗', cls: 'warrior', rarity: 'starter', art: 'hs_horde', desc: '每场战斗开始时获得2点护甲；战斗胜利后恢复8点生命。', mods: { armor: 2, postHeal: 8 } },
-  r_hs_light: { name: '圣光徽记', cls: 'paladin', rarity: 'starter', art: 'hs_light', desc: '每场战斗开始时获得1层【多层护甲】，最大生命 +2；战斗胜利后恢复8点生命。', mods: { startPlating: 1, maxHp: 2, postHeal: 8 } },
+  r_hs_light: { name: '圣光徽记', cls: 'paladin', rarity: 'starter', art: 'hs_light', desc: '每场战斗开始时获得1点护甲，最大生命 +2；战斗胜利后恢复8点生命。', mods: { armor: 1, maxHp: 2, postHeal: 8 } },
   r_hs_eye: { name: '圣言残页', cls: 'priest', rarity: 'starter', art: 'hs_eye', desc: '最大生命 +4；战斗胜利后恢复9点生命。', mods: { maxHp: 4, postHeal: 9 } },
-  r_hs_frost: { name: '霜之哀伤碎片', cls: 'deathknight', rarity: 'starter', art: 'hs_frost', desc: '每场战斗开始时获得2层【多层护甲】；战斗胜利后恢复7点生命。', mods: { startPlating: 2, postHeal: 7 } },
+  r_hs_frost: { name: '霜之哀伤碎片', cls: 'deathknight', rarity: 'starter', art: 'hs_frost', desc: '每场战斗开始时获得2点护甲；战斗胜利后恢复7点生命。', mods: { armor: 2, postHeal: 7 } },
   r_hs_skull: { name: '灵魂契约', cls: 'warlock', rarity: 'starter', art: 'hs_skull', desc: '战斗胜利后恢复10点生命，额外获得5灵玉。', mods: { gold: 5, postHeal: 10 } },
-  r_hs_claw: { name: '恶魔之爪徽', cls: 'demonhunter', rarity: 'starter', art: 'hs_claw', desc: '战斗开始时获得1层【力量】，战斗胜利额外获得4灵玉。', mods: { startStr: 1, gold: 4, postHeal: 5 } },
+  r_hs_claw: { name: '恶魔之爪徽', cls: 'demonhunter', rarity: 'starter', art: 'hs_claw', desc: '战斗开始时获得1点护甲，战斗胜利额外获得4灵玉。', mods: { armor: 1, gold: 4, postHeal: 5 } },
   r_hs_flame: { name: '奥术余烬', cls: 'mage', rarity: 'starter', art: 'hs_flame', desc: '每场战斗开始时获得1点护甲，最大生命 +2；战斗胜利后恢复8点生命。', mods: { armor: 1, maxHp: 2, postHeal: 8 } },
-  r_hs_totem: { name: '图腾之魂', cls: 'shaman', rarity: 'starter', art: 'hs_totem', desc: '战斗开始时获得1层【再生】；战斗胜利后恢复9点生命。', mods: { startRegen: 1, postHeal: 9 } },
-  r_hs_dagger: { name: '淬毒匕首', cls: 'rogue', rarity: 'starter', art: 'hs_dagger', desc: '战斗开始时获得1层【敏捷】，战斗胜利额外获得4灵玉。', mods: { startDex: 1, gold: 4, postHeal: 5 } },
-  r_hs_bow: { name: '荒野长弓', cls: 'hunter', rarity: 'starter', art: 'hs_bow', desc: '战斗开始时获得1层【力量】；战斗胜利后恢复9点生命。', mods: { startStr: 1, postHeal: 9 } },
-  r_hs_leaf: { name: '自然之种', cls: 'druid', rarity: 'starter', art: 'hs_leaf', desc: '战斗开始时获得2层【再生】；战斗胜利后恢复7点生命。', mods: { startRegen: 2, postHeal: 7 } },
+  r_hs_totem: { name: '图腾之魂', cls: 'shaman', rarity: 'starter', art: 'hs_totem', desc: '最大生命 +1；战斗胜利后恢复9点生命。', mods: { maxHp: 1, postHeal: 9 } },
+  r_hs_dagger: { name: '淬毒匕首', cls: 'rogue', rarity: 'starter', art: 'hs_dagger', desc: '战斗开始时获得1点护甲，战斗胜利额外获得4灵玉。', mods: { armor: 1, gold: 4, postHeal: 5 } },
+  r_hs_bow: { name: '荒野长弓', cls: 'hunter', rarity: 'starter', art: 'hs_bow', desc: '战斗开始时获得1点护甲；战斗胜利后恢复9点生命。', mods: { armor: 1, postHeal: 9 } },
+  r_hs_leaf: { name: '自然之种', cls: 'druid', rarity: 'starter', art: 'hs_leaf', desc: '最大生命 +2；战斗胜利后恢复7点生命。', mods: { maxHp: 2, postHeal: 7 } },
 };
 export const STARTER_RELIC = {
   blade: 'r_red_moon', shrine: 'r_fox_charm', oni: 'r_blood_pact', onmyo: 'r_star_map', shinobi: 'r_wind_ring',
@@ -98,7 +98,7 @@ export const EVENTS = [
     { label: '付 25 灵玉求一道护身符（最大生命 +3）', kind: 'maxhp_cost', v: 3, cost: 25 },
   ] },
   { id: 'e_test', name: '古试炼场', desc: '残破的石碑上刻着：以血换力，以力破局。', options: [
-    { label: '接受试炼（失去 4 点生命，获得 2 层力量）', kind: 'status', status: 'str', v: 2, costHp: 4 },
+    { label: '接受试炼（失去 4 点生命，获得 15 灵玉）', kind: 'gold', v: 15, costHp: 4 },
     { label: '离开', kind: 'none' },
   ] },
   { id: 'e_merchant', name: '行脚商', desc: '“灵玉不白花，宝贝管够。”', options: [
@@ -108,10 +108,10 @@ export const EVENTS = [
   ] },
   { id: 'e_mirror', name: '心魔镜', desc: '镜中的你笑得意味深长：“有些东西，该放下了。”', options: [
     { label: '付 20 灵玉删去一张牌', kind: 'remove', cost: 20 },
-    { label: '对镜自省（获得 1 层敏捷）', kind: 'status', status: 'dex', v: 1 },
+    { label: '对镜自省（最大生命 +1）', kind: 'maxhp', v: 1 },
   ] },
   { id: 'e_wolf', name: '白狼幼崽', desc: '一只受伤的白狼幼崽在雪地里呜咽，见你靠近却并不逃开。', options: [
-    { label: '为它包扎（获得 1 层再生）', kind: 'status', status: 'regen', v: 1 },
+    { label: '为它包扎（恢复 6 点生命）', kind: 'heal', v: 6 },
     { label: '留下草药（最大生命 +2）', kind: 'maxhp', v: 2 },
   ] },
   { id: 'e_armory', name: '旧兵器库', desc: '尘封的架子上还挂着几件未锈透的兵刃。', options: [
@@ -119,15 +119,15 @@ export const EVENTS = [
     { label: '拆下铜钉换钱（+22 灵玉）', kind: 'gold', v: 22 },
   ] },
   { id: 'e_altar', name: '血之祭坛', desc: '祭坛上的烛火无风自动，低语着古老的交易。', options: [
-    { label: '献上 12 点生命（获得 2 层荆棘）', kind: 'status', status: 'thorns', v: 2, costHp: 12 },
-    { label: '投入 20 灵玉（获得 2 层多层护甲）', kind: 'status_cost', status: 'plating', v: 2, cost: 20 },
+    { label: '献上 12 点生命（获得 30 灵玉）', kind: 'gold', v: 30, costHp: 12 },
+    { label: '投入 20 灵玉（最大生命 +3）', kind: 'maxhp_cost', v: 3, cost: 20 },
   ] },
   { id: 'e_story', name: '路边的旧斗笠', desc: '斗笠下压着一封没寄出的信，字迹被雨水晕开。', options: [
     { label: '把信收好（获得 1 张稀有牌）', kind: 'card', rarity: 'rare' },
     { label: '在信背面写下自己的名字（最大生命 +2）', kind: 'maxhp', v: 2 },
   ] },
   { id: 'room_shrine', name: '荒野神龛', desc: '一座被藤蔓缠绕的小神龛，石台上还留着未熄的香火。', options: [
-    { label: '合掌祈愿（随机获得 2 层力量 / 敏捷 / 再生）', kind: 'blessing' },
+    { label: '合掌祈愿（最大生命 +2 / 恢复 8 点生命 / +15 灵玉）', kind: 'blessing' },
     { label: '掸去香灰（恢复 8 点生命）', kind: 'heal', v: 8 },
   ] },
   { id: 'room_gamble', name: '地下赌坊', desc: '骰盅一开，众人屏息——这里只认灵玉。', options: [
@@ -337,11 +337,6 @@ export function startBattle(run) {
   const pend = run.pending;
   const mods = relicMods(run);
   run.battles += 1;
-  const myPassive = { ...(HEROES[run.heroId]?.passive?.status || {}) };
-  for (const [k, v] of Object.entries({ str: mods.startStr, dex: mods.startDex, regen: mods.startRegen, thorns: mods.startThorns, plating: mods.startPlating, ritual: mods.startRitual })) if (v) myPassive[k] = (myPassive[k] || 0) + v;
-  const enemyPassive = { ...(HEROES[pend.enemyHeroId]?.passive?.status || {}) };
-  for (const k of Object.keys(enemyPassive)) enemyPassive[k] = Math.max(1, Math.floor(enemyPassive[k] * 0.6));
-  for (const [k, v] of Object.entries(run.statuses || {})) if (v) myPassive[k] = (myPassive[k] || 0) + v;
   const nodeType = pend.nodeType;
   const state = createBattle({
     heroId: run.heroId, enemyHeroId: pend.enemyHeroId, seed: (run.seed + run.battles * 977 + run.act * 31) >>> 0,
@@ -349,9 +344,6 @@ export function startBattle(run) {
     playerHp: run.hp, playerMaxHp: run.maxHp, enemyHp: pend.enemyMaxHp, enemyMaxHp: pend.enemyMaxHp,
     playerArmor: mods.armor, boardTheme: (run.seed + run.act * 17 + run.battles * 5) >>> 0, startHandBonus: 1,
   });
-  // 开局被动 / 遗物 / 事件状态在首回合抽牌之后附加，避免开场直接结算再生影响跨战斗生命值
-  for (const [k, v] of Object.entries(myPassive)) if (v) state.players.player.status[k] = (state.players.player.status[k] || 0) + v;
-  for (const [k, v] of Object.entries(enemyPassive)) if (v) state.players.enemy.status[k] = (state.players.enemy.status[k] || 0) + v;
   if (mods.startMana) state.players.player.mana = Math.min(10, state.players.player.mana + mods.startMana);
   state.runRef = { heroId: run.heroId, enemyHeroId: pend.enemyHeroId, enemyName: nodeType === 'boss' ? ACT_BOSSES[run.act].name : (HEROES[pend.enemyHeroId]?.short || '对手'), nodeType };
   return state;
@@ -476,7 +468,7 @@ export function resolveEvent(run, optionIndex, payload = {}) {
       if (run.gold < (opt.cost || 0)) return false;
       run.gold -= opt.cost; run.maxHp += opt.v || 0; run.hp += opt.v || 0; break;
     }
-    case 'gold': run.gold += opt.v || 0; break;
+    case 'gold': if (opt.costHp) run.hp = Math.max(1, run.hp - opt.costHp); run.gold += opt.v || 0; break;
     case 'relic': {
       if (run.gold < (opt.cost || 0)) return false;
       const r = genRelics(run, 1, rng)[0]; if (!r) return false;
@@ -510,22 +502,12 @@ export function resolveEvent(run, optionIndex, payload = {}) {
       if (run.gold < (opt.cost || 0) || run.potions.length >= potionCap(run)) return false;
       run.gold -= opt.cost; run.potions.push(pick(rng, POTION_IDS)); break;
     }
-    case 'status': {
-      if (opt.costHp) run.hp = Math.max(1, run.hp - opt.costHp);
-      run.events = run.events || {};
-      run.statuses = run.statuses || {};
-      run.statuses[opt.status] = (run.statuses[opt.status] || 0) + (opt.v || 0);
-      break;
-    }
-    case 'status_cost': {
-      if (run.gold < (opt.cost || 0)) return false;
-      run.gold -= opt.cost; run.statuses = run.statuses || {};
-      run.statuses[opt.status] = (run.statuses[opt.status] || 0) + (opt.v || 0); break;
-    }
     case 'blessing': {
-      const s = pick(rng, ['str', 'dex', 'regen']);
-      run.statuses = run.statuses || {};
-      run.statuses[s] = (run.statuses[s] || 0) + 2; break;
+      const s = pick(rng, ['maxhp', 'heal', 'gold']);
+      if (s === 'maxhp') { run.maxHp += 2; run.hp += 2; }
+      else if (s === 'heal') run.hp = Math.min(run.maxHp, run.hp + 8);
+      else run.gold += 15;
+      break;
     }
     case 'gamble': {
       if (run.gold < (opt.cost || 0)) return false;

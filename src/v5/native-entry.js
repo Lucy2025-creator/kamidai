@@ -4,7 +4,6 @@ import { V5_CARDS, HEROES, STARTER_DECKS, CLASSES, KW_DESC } from './cards.js';
 import { chooseAction } from './ai.js';
 import { expertChooseAction, estimateWinrate, recommendMove } from './expert.js';
 import { CLS_META, RARITY_META, TYPE_NAME, BOARDS } from './ui/meta.js';
-import { STATUS_META } from './status.js';
 
 if (typeof globalThis !== 'undefined' && !globalThis.structuredClone) globalThis.structuredClone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -66,7 +65,7 @@ function mkSide(side) {
     uid: u.uid, cardId: u.cardId, name: u.name, atk: u.atk, hp: u.hp, maxHp: u.maxHp ?? u.hp, cost: u.cost || 0,
     canAtk: !!atkMap[refKey({ type: 'minion', side, uid: u.uid })],
     taunt: !!(u.kw && u.kw.taunt), shield: !!(u.kw && u.kw.divineShield), stealth: !!(u.kw && u.kw.stealth), frozen: !!u.frozen,
-    kws: Object.keys(u.kw || {}).filter((k) => u.kw[k]), status: u.status || {}, canTarget: false, text: u.text || '', cls: u.cls || 'neutral',
+    kws: Object.keys(u.kw || {}).filter((k) => u.kw[k]), canTarget: false, text: u.text || '', cls: u.cls || 'neutral',
   }));
   const hp = p.heroPower || { name: '英雄技能', cost: 2, text: '' };
   const hpwTarget = !!(hp && hp.target);
@@ -99,7 +98,7 @@ const api = {
   heroes() {
     return R(CLASSES.map((id) => {
       const h = HEROES[id] || {}; const m = CLS_META[id] || {};
-      return { id, name: h.name || m.name || id, title: h.title || '', story: h.story || '', color: m.color || '#d8b36a', archetype: m.archetype || '', power: h.power ? { name: h.power.name, cost: h.power.cost, text: h.power.text || '' } : null, passive: h.passive ? { label: h.passive.label, text: h.passive.text || '' } : null, deckSize: (STARTER_DECKS[id] || []).length };
+      return { id, name: h.name || m.name || id, title: h.title || '', story: h.story || '', color: m.color || '#d8b36a', archetype: m.archetype || '', power: h.power ? { name: h.power.name, cost: h.power.cost, text: h.power.text || '' } : null, passive: null, deckSize: (STARTER_DECKS[id] || []).length };
     }));
   },
   start(heroId, enemyHeroId, seed) {
@@ -203,7 +202,7 @@ const api = {
     return R(all);
   },
   boardCount() { return String(BOARDS.length); },
-  statusMeta() { return R(STATUS_META); },
+  statusMeta() { return R({}); },
 };
 
 globalThis.KMR = api;

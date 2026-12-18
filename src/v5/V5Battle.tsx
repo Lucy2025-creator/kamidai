@@ -3,12 +3,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { applyAction, attackersFor, attackTargets, targetsFor, MAX_MANA, cardCost } from './engine.js';
 import { chooseAction } from './ai.js';
-import { estimateWinrate, recommendMove, expertChooseAction } from './expert.js';
+import { estimateWinrate, recommendMove, strongChooseAction, STRONG_AI_PROFILE } from './expert.js';
+import { inferOpponentDeck } from './deck-intel.js';
 import { EXPERT_META } from './expert-weights.js';
 import { HEROES, V5_CARDS } from './cards.js';
 import { POTIONS, usePotion } from './run.js';
 import { V5Card, V5CardBack, Crest, CardDetail, RichText } from './ui/V5Card.tsx';
-import { CLS_META, KW_DESC, TYPE_NAME, clsOf, kwListOf, BOARDS, STATUS_META, faceUrlOf, faceUrlHdOf, artOf } from './ui/meta.js';
+import { CLS_META, KW_DESC, TYPE_NAME, clsOf, kwListOf, BOARDS, faceUrlOf, faceUrlHdOf, artOf } from './ui/meta.js';
 import { tip, hideTip } from './ui/Tips.tsx';
 
 const refKeyOf = (r) => (!r ? '' : r.type === 'hero' ? `hero:${r.side}` : `minion:${r.side}:${r.uid}`);
@@ -118,26 +119,7 @@ function UnitArt({ hd, sd, fallback }) {
   );
 }
 
-/** 状态图标行（力量/敏捷/虚弱/易伤/脆弱/中毒/再生/荆棘/仪式/多层护甲） */
-function StatusRow({ p, side }) {
-  const entries = Object.entries(p.status || {}).filter(([, v]) => v > 0);
-  if (!entries.length) return null;
-  return (
-    <div className={`hb-hstatus ${side || ''}`}>
-      {entries.map(([k, v]) => {
-        const m = STATUS_META[k]; if (!m) return null;
-        return (
-          <span key={k} className={`hb-hst st-${k}`} style={{ '--stc': m.color }}
-            {...tip(<div className="v5-tipsmall"><b style={{ color: m.color }}>{m.icon} {m.name} ×{v}</b><p>{m.desc}</p></div>, { w: 240 })}>
-            <b>{m.icon}</b><i>{v}</i>
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
-/** 英雄技能 / 被动 提示节点 */
+/** 英雄提示节点（炉石原版信息：英雄名/故事/技能/生命护甲/手牌牌库/武器/地标/任务/奥秘） */
 function heroTipNode(heroId, p, side) {
   const hero = HEROES[heroId];
   const meta = CLS_META[heroId] || CLS_META.blade;
@@ -151,15 +133,13 @@ function heroTipNode(heroId, p, side) {
         <span className="v5-tiphero-cost">{pw.cost}</span>
         <div><b>英雄技能 · {pw.name}</b><p><RichText text={pw.text} /></p></div>
       </div>
-      {hero.passive && (
-        <div className="v5-tiphero-passive">
-          <b>职业被动 · {hero.passive.label}</b>
-          <p><RichText text={hero.passive.text} /></p>
-        </div>
-      )}
       <div className="v5-tiphero-stats">
         <span>生命 <b>{p.hp}/{p.maxHp}</b></span><span>护甲 <b>{p.armor}</b></span><span>手牌 <b>{p.hand.length}</b></span><span>牌库 <b>{p.deck.length}</b></span>
       </div>
+      {p.weapon && <div className="v5-tiphero-power"><span className="v5-tiphero-cost">⚔</span><div><b>武器 · {p.weapon.name}</b><p>{p.weapon.atk}/{p.weapon.dur}</p></div></div>}
+      {p.location && p.location.name && <div className="v5-tiphero-power"><span className="v5-tiphero-cost">✦</span><div><b>地标 · {p.location.name}</b><p>{p.location.text || '己方地标，可点击使用'}</p></div></div>}
+      {p.quest && <div className="v5-tiphero-power"><span className="v5-tiphero-cost">✧</span><div><b>任务 · {p.quest.name || '任务'}</b><p>{p.quest.progress || 0}/{p.quest.need || '—'}</p></div></div>}
+      {!!p.secrets?.length && <div className="v5-tiphero-power"><span className="v5-tiphero-cost">✦</span><div><b>奥秘 <b>×{p.secrets.length}</b></b></div></div>}
     </div>
   );
 }
@@ -186,12 +166,10 @@ function HeroPortrait({ p, side, heroId, isTarget, isHit, canAtk, onClick, onPoi
 /** 英雄技能圆钮 */
 function HeroPowerBtn({ p, side, heroId, isTarget, usable, dragging, onClick, onPointerDown }) {
   const power = p.heroPower;
-  const hero = HEROES[heroId];
   const tipProps = tip((
     <div className="v5-tipsmall">
       <b>英雄技能 · {power.name}（{power.cost} 费）</b>
       <p><RichText text={power.text} /></p>
-      {hero?.passive && <p className="dim">职业被动「{hero.passive.label}」：<RichText text={hero.passive.text} /></p>}
       <p className="dim">{side === 'player' ? (p.heroPowerUsed ? '本回合已使用' : usable ? '点击使用（可拖拽到目标）' : '法力水晶不足') : '对手每回合可支付费用使用一次'}</p>
     </div>
   ), { w: 300 });
@@ -225,9 +203,8 @@ function MinionUnit({ u, side, selected, targetable, canAtk, isHit, onClick, onP
   const fullHp = u.maxHp ?? u.hp;
   const hd = faceUrlHdOf(u);
   const sd = faceUrlOf(u);
-  const pseudo = { ...cardOfUnit(u), status: u.status };
+  const pseudo = { ...cardOfUnit(u) };
   const tipProps = tip(<CardDetail card={pseudo} />, { w: 320 });
-  const statusEntries = !u.status ? [] : Object.entries(u.status).filter(([, v]) => v > 0).slice(0, 3);
   return (
     <div
       className={[
@@ -260,13 +237,6 @@ function MinionUnit({ u, side, selected, targetable, canAtk, isHit, onClick, onP
           <i key={k} className={`hb-unit-kw k-${k}`} {...tip(<div className="v5-tipsmall"><b>{KW_DESC[k]?.split('：')[0]}</b><p>{KW_DESC[k]?.split('：').slice(1).join('：')}</p></div>, { w: 230 })}>{KW_DESC[k]?.slice(0, 2) || k}</i>
         ))}
       </div>
-      {statusEntries.length > 0 && (
-        <div className="hb-unit-status">
-          {statusEntries.map(([k, v]) => (
-            <span key={k} className="hb-unit-st" style={{ '--stc': STATUS_META[k]?.color }} {...tip(<div className="v5-tipsmall"><b>{STATUS_META[k]?.name} ×{v}</b><p>{STATUS_META[k]?.desc}</p></div>, { w: 230 })}>{STATUS_META[k]?.icon}{v}</span>
-          ))}
-        </div>
-      )}
       <b className={`hb-unit-atk ${u.atk > (u._origin?.atk ?? u.atk) ? 'buffed' : ''}`}>{u.atk}</b>
       <b className={`hb-unit-hp ${u.hp < fullHp ? 'hurt' : ''}`}>{u.hp}</b>
     </div>
@@ -316,6 +286,7 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
   // —— v6 专家 AI：实时胜率 / 推荐打法 / AI 代打 ——
   const [aiWin, setAiWin] = useState(null);        // {winrate, samples}
   const [aiHint, setAiHint] = useState('');         // 推荐动作中文描述
+  const [oppIntel, setOppIntel] = useState('');     // v6.5 对手卡组推断（公开信息）
   const [autoPlay, setAutoPlay] = useState(false);
   const [aiToast, setAiToast] = useState('');
   const [aiOpen, setAiOpen] = useState(false);
@@ -464,20 +435,6 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
         case 'equip': lines.push(`${actorName(ev.side)} 装备了「${ev.name || '武器'}」`); break;
         case 'buffWeapon': lines.push(`${actorName(ev.side)} 的武器获得强化`); break;
         case 'weaponBreak': lines.push(`${actorName(ev.side)} 的武器破碎了`); break;
-        case 'status': {
-          const ref = ev.target || { type: 'hero', side: ev.side || 'player' };
-          const c = centerOf(refKeyOf(ref)); const sm = STATUS_META[ev.status];
-          if (c) newFloats.push({ id: floatId.current++, x: c.x, y: c.y - 44, text: `+${ev.amount} ${sm?.name || ev.status}`, kind: 'status' });
-          lines.push(`${actorName(ref.side || ev.side)} 获得 ${ev.amount} 层【${sm?.name || ev.status}】`);
-          break;
-        }
-        case 'poison': {
-          const c = centerOf(`hero:${ev.side}`);
-          if (c) newFloats.push({ id: floatId.current++, x: c.x, y: c.y - 34, text: `中毒 -${ev.amount}`, kind: 'dmg' });
-          hitKeys.add(`hero:${ev.side}`);
-          lines.push(`${actorName(ev.side)} 毒发，受到 ${ev.amount} 点伤害`);
-          break;
-        }
         case 'overload': lines.push(`${actorName(ev.side)} 因过载锁住 ${ev.amount} 个法力水晶`); break;
         case 'lifesteal': break;
         case 'keyword': case 'addKw': break;
@@ -578,7 +535,8 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     let queue = [];
     let guard = 0;
     const sp = Math.max(0.25, Number(prefsRef.current.foeSpeed) || 1);
-    const thinkMs = sp >= 4 ? 70 : sp >= 2 ? 120 : 160;
+    // v6.5：对手专家 AI 与 AI 代打共用同一个最强 AI（strongChooseAction / STRONG_AI_PROFILE），速度档位只改变思考预算
+    const thinkMs = sp >= 4 ? 200 : sp >= 2 ? 260 : 320;
     const endOfTurn = () => { busyRef.current = false; bump(); };
     const step = () => {
       if (state.winner) { busyRef.current = false; finishIfOver(); return; }
@@ -591,7 +549,7 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
         if (!queue.length) {
           let a = null;
           if ((state as any).enemyAI === 'expert') {
-            try { a = expertChooseAction(state, 'enemy', { rollouts: 2, candidates: 6, budgetMs: thinkMs, maxTurns: 24, maxSteps: 260 }); } catch (err) { a = null; }
+            try { a = strongChooseAction(state, 'enemy', { ...STRONG_AI_PROFILE, budgetMs: thinkMs, maxTurns: 28, maxSteps: 320 }); } catch (err) { a = null; }
           }
           if (!a) a = chooseAction(state, 'enemy', { level: 'normal', budget: 40, depth: 2, beam: 5, sequence: true });
           if (!a) a = { type: 'end' };
@@ -1016,6 +974,15 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     return () => { cancelled = true; clearTimeout(t); };
   }, [rev, state.winner, state.turn]);
 
+  // v6.5 对手卡组推断：跟随每次状态变化，仅用对手职业 + 已公开打出的牌/场面（公开信息，<2ms，带缓存）
+  useEffect(() => {
+    if (state.winner) return;
+    try {
+      const inf = inferOpponentDeck(state, 'player');
+      if (inf && inf.summary) setOppIntel((prev) => (prev === inf.summary ? prev : inf.summary));
+    } catch (e) { /* 推断失败不影响对局 */ }
+  }, [rev, state.winner]);
+
   // 推荐打法：玩家回合静默计算最优动作
   useEffect(() => {
     if (!myTurn || state.winner || autoPlay || drag) { if (state.winner || autoPlay) setAiHint(''); return; }
@@ -1036,11 +1003,12 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     let cancelled = false;
     const asp = Math.max(0.25, Number(prefsRef.current.autoSpeed) || 1);
     const delay = Math.round(380 / asp);
-    const think = asp >= 4 ? 100 : asp >= 2 ? 150 : 200;
+    // v6.5：AI 代打 = 最强 AI（与对手专家 AI / 训练期最强策略同一实现）
+    const think = asp >= 4 ? 200 : asp >= 2 ? 260 : 320;
     const t = setTimeout(() => {
       if (cancelled || busyRef.current || state.winner || state.active !== 'player') return;
       let a;
-      try { a = expertChooseAction(state, 'player', { rollouts: 2, candidates: 6, budgetMs: think, maxTurns: 28, maxSteps: 320 }); } catch (e) { a = { type: 'end' }; }
+      try { a = strongChooseAction(state, 'player', { ...STRONG_AI_PROFILE, budgetMs: think, maxTurns: 28, maxSteps: 320 }); } catch (e) { a = { type: 'end' }; }
       if (cancelled) return;
       if (!a || a.type === 'end') { endTurn(); return; }
       try { execActions('player', [a]); } catch (e) { setAutoPlay(false); setAiToast('AI 代打中断：' + (e?.message || e)); return; }
@@ -1204,11 +1172,10 @@ return (
           </div>
           <div className="hb-hinfo foe">
             <div className="hb-hname story" {...tip(heroTipNode(e.heroId, e, 'enemy'), { w: 300 })}>{e.heroName}</div>
-            <StatusRow p={e} side="enemy" />
             {!!e.secrets?.length && (
-              <div className="hb-hstatus">
+              <div className="hb-secrets">
                 {e.secrets.map((s, i) => (
-                  <span key={i} className="hb-hst" style={{ '--stc': '#c9a8ff' }} {...tip(<div className="v5-tipsmall"><b>奥秘</b><p>对手的奥秘，触发前不可见。</p></div>, { w: 200 })}><b>?</b><i>{i + 1}</i></span>
+                  <span key={i} className="hb-secret" style={{ '--stc': '#c9a8ff' }} {...tip(<div className="v5-tipsmall"><b>奥秘</b><p>对手的奥秘，触发前不可见。</p></div>, { w: 200 })}><b>?</b><i>{i + 1}</i></span>
                 ))}
               </div>
             )}
@@ -1312,11 +1279,10 @@ return (
           />
           <div className="hb-hinfo me">
             <div className="hb-hname story" {...tip(heroTipNode(p.heroId, p, 'player'), { w: 300 })}>{p.heroName}</div>
-            <StatusRow p={p} side="player" />
             {!!p.secrets?.length && (
-              <div className="hb-hstatus">
+              <div className="hb-secrets">
                 {p.secrets.map((s, i) => (
-                  <span key={i} className="hb-hst" style={{ '--stc': '#c9a8ff' }} {...tip(<div className="v5-tipsmall"><b>你的奥秘：{s.name || '奥秘'}</b><p>{s.text || '对手触发其条件时生效。'}</p></div>, { w: 230 })}><b>✦</b></span>
+                  <span key={i} className="hb-secret" style={{ '--stc': '#c9a8ff' }} {...tip(<div className="v5-tipsmall"><b>你的奥秘：{s.name || '奥秘'}</b><p>{s.text || '对手触发其条件时生效。'}</p></div>, { w: 230 })}><b>✦</b></span>
                 ))}
               </div>
             )}
@@ -1469,12 +1435,13 @@ return (
                   <b>{aiWin ? `${Math.round(aiWin.winrate * 100)}%` : '—'}</b>
                 </div>
                 <div className="hb-ai-hint">{state.winner ? '对局结束' : opponentTurn ? '等待对手行动…' : autoPlay ? 'AI 正在代打…' : (aiHint || '正在分析最优打法…')}</div>
+                <div className="hb-ai-deck">{oppIntel || '对手卡组推断：等待对手亮牌…'}</div>
                 <button type="button" className={`hb-ai-auto ${autoPlay ? 'on' : ''}`} disabled={!!state.winner} onClick={toggleAuto}>{autoPlay ? '⏸ 停止代打' : '▶ 让 AI 代打'}</button>
                 <div className="hb-row">
                   <div className="hb-row-l"><b>代打速度</b><small>AI 每一步的出牌节奏</small></div>
                   <div className="hb-seg">{SPEED_OPTS.map(([v, label]) => <button type="button" key={v} className={prefs.autoSpeed === v ? 'on' : ''} onClick={() => setPref('autoSpeed', v)}>{label}</button>)}</div>
                 </div>
-                <p className="hb-note">模型：{EXPERT_META?.generations ?? '—'} 代隐藏信息自对弈 · {EXPERT_META?.samples ?? 0} 个局面样本 · 16 维公开信息评估 + 未知区域信念采样推演{EXPERT_META?.unknownOpponentEval ? ` · 未见牌组真实胜率 ${Math.round((EXPERT_META.unknownOpponentEval.trueSkillUnseenWinrate ?? 0) * 100)}%` : ''}。</p>
+                <p className="hb-note">模型：{EXPERT_META?.generations ?? '—'} 代隐藏信息自对弈 · {EXPERT_META?.samples ?? 0} 个局面样本 · 20 维公开信息评估 + 对手卡组推断后验信念采样 + 斩杀搜索 · 代打与对手专家 AI 使用同一最强策略{EXPERT_META?.unknownOpponentEval ? ` · 未见牌组真实胜率 ${Math.round((EXPERT_META.unknownOpponentEval.trueSkillUnseenWinrate ?? 0) * 100)}%` : ''}。</p>
                 {aiToast && <p className="hb-note">{aiToast}</p>}
               </div>
             </div>

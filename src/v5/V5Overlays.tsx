@@ -8,7 +8,7 @@ import {
 import { V5_CARDS, HEROES } from './cards.js';
 import { V5Card, V5CardBack, Crest, CardDetail } from './ui/V5Card.tsx';
 import { RelicIcon } from './ui/V5Relic.tsx';
-import { CLS_META, STATUS_META } from './ui/meta.js';
+import { CLS_META } from './ui/meta.js';
 import { tip } from './ui/Tips.tsx';
 import { V5DeckModal } from './V5Map.tsx';
 
@@ -214,7 +214,7 @@ export function V5Event({ run, onDone }) {
   const ev = pend && pend.type === 'event' ? EVENTS.find((x) => x.id === pend.eventId) : null;
   if (!pend || pend.type !== 'event' || !ev) return null;
 
-  const snapState = () => ({ hp: run.hp, maxHp: run.maxHp, gold: run.gold, deck: run.deck.length, relics: [...run.relics], potions: [...run.potions], statuses: { ...(run.statuses || {}) } });
+  const snapState = () => ({ hp: run.hp, maxHp: run.maxHp, gold: run.gold, deck: run.deck.length, relics: [...run.relics], potions: [...run.potions] });
   const applyOption = (idx) => {
     const opt = ev.options[idx];
     const snap = snapState();
@@ -223,7 +223,7 @@ export function V5Event({ run, onDone }) {
       if (run.gold < (opt.cost || 0)) return;
       setPickCard(idx); return;
     }
-    if (['relic', 'maxhp_cost', 'potion_cost', 'status_cost', 'upgrade_cost', 'gamble'].includes(opt.kind) && run.gold < (opt.cost || 0)) return;
+    if (['relic', 'maxhp_cost', 'potion_cost', 'upgrade_cost', 'gamble'].includes(opt.kind) && run.gold < (opt.cost || 0)) return;
     if (resolveEvent(run, idx, {})) showOutcome(snap);
     else setPickedIdx(null);
   };
@@ -235,7 +235,6 @@ export function V5Event({ run, onDone }) {
     if (run.deck.length !== snap.deck.length) lines.push(run.deck.length > snap.deck.length ? `牌组 +${run.deck.length - snap.deck.length} 张` : `牌组 ${run.deck.length - snap.deck.length} 张`);
     if (run.potions.length !== snap.potions.length) lines.push(`获得药水：${POTIONS[run.potions[run.potions.length - 1]]?.name || ''}`);
     for (const r of run.relics) if (!snap.relics.includes(r)) lines.push(`获得遗物：${RELICS[r]?.name}`);
-    for (const [k, v] of Object.entries(run.statuses || {})) { const before = snap.statuses[k] || 0; if (v > before) lines.push(`获得状态：${STATUS_META[k]?.name || k} +${v - before}`); }
     if (run.deck.some((c) => c.upgraded) && snap.deck === run.deck.length) lines.push('一张牌被永久升级了');
     setOutcome(lines.length ? lines.join('　·　') : '似乎什么也没有发生……');
   };

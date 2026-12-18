@@ -6,6 +6,10 @@
 import { V5_CARDS, CLASSES, NEUTRAL_IDS, poolFor, HEROES, KW_NAME } from './cards.js';
 import { createBattle, enumerateActions, applyAction, cloneState, other, spellPowerOf } from './engine.js';
 import { AI_WEIGHTS } from './ai-weights.js';
+import { searchBestAction } from './expert.js';
+import { EXPERT_MODEL } from './expert-weights.js';
+import { deepAnalyzeDeck } from './deck-analysis.js';
+import { adaptToDeck } from './deck-adapt.js';
 
 export { AI_WEIGHTS };
 
@@ -21,7 +25,6 @@ function rngFrom(seed) {
 }
 
 const W = () => AI_WEIGHTS;
-const stSum = (s, k) => (s && s[k] ? s[k] : 0);
 
 export function unitValue(u) {
   if (!u) return 0;
@@ -39,7 +42,6 @@ export function unitValue(u) {
   if (k.spellDamage) v += (u.spellPower || 1) * w.spellDamage;
   if (k.reborn) v += w.reborn;
   if (u.frozen) v -= w.frozen;
-  v += u.atk * stSum(u.status, 'str') * 0.35;
   return Math.max(0.1, v);
 }
 
@@ -48,11 +50,7 @@ export function heroValue(p, w) {
   let v = hp * w.hpSelf;
   // 低血量惩罚（非线性）：更容易被斩杀
   if (p.hp + p.armor < 14) v -= (14 - p.hp - p.armor) * w.lowHp;
-  const st = p.status || {};
-  v += stSum(st, 'str') * w.statusStr + stSum(st, 'dex') * w.statusDex + stSum(st, 'thorns') * w.statusThorns + stSum(st, 'ritual') * w.statusRitual;
-  v += stSum(st, 'regen') * w.statusRegen + stSum(st, 'plating') * w.statusPlating + stSum(st, 'poison') * w.statusPoison;
   v += (p.heroAtk || 0) * (w.atk || 3) * 0.4;
-  v -= stSum(st, 'weak') * 0.5 + stSum(st, 'vuln') * w.statusVuln + stSum(st, 'frail') * 0.4;
   return v;
 }
 
@@ -79,7 +77,7 @@ export function evalState(state, side) {
 // ---------------------------------------------------------------- 单牌评分（用于卡组强度 / 对手构筑 / 分析）
 const OP_VALUE = {
   damage: 1.05, heal: 0.45, draw: 1.7, buff: 1.35, summon: 2.0, destroy: 2.6, freeze: 1.15, armor: 0.55,
-  mana: 1.4, equip: 1.8, addKw: 1.5, buffWeapon: 1.4, status: 1.05, manaMax: 1.8,
+  mana: 1.4, equip: 1.8, addKw: 1.5, buffWeapon: 1.4, manaMax: 1.8,
   setStats: 1.6, doubleStats: 2.2, swapStats: 1.0, silence: 1.3, transform: 1.8, bounce: 0.7,
   takeControl: 3.0, stealCard: 1.6, copyCard: 1.3, shuffleDeck: 0.5, addToHand: 1.5, discover: 2.2,
   castRandomSpell: 1.8, reduceCost: 1.0, costMod: 1.0, costSet: 1.0, recruit: 2.4, resurrect: 2.2,
@@ -94,7 +92,6 @@ function effectValue(e, card) {
   if (e.op === 'damage') { if (e.t === 'allEnemyMinions') v *= 2.2; if (e.t === 'anyCharacter' || e.t === 'enemyCharacter') v *= 1.15; if (e.t === 'allCharacters' || e.t === 'allMinions') v *= 1.9; if (e.t === 'randomEnemyMinion') v *= 0.8; }
   if (e.op === 'heal') { if (e.t === 'friendlyHero' || e.t === 'anyCharacter') v *= 1; else v *= 0.8; }
   if (e.op === 'summon') v = (effectValueRawCard(e.cardId) || 3) * (e.v || 1) * 0.9;
-  if (e.op === 'status') { const sw = { str: 1.7, dex: 1.4, regen: 1.1, thorns: 1.2, plating: 1.0, ritual: 1.8, weak: 1.2, vuln: 1.1, poison: 1.2 }; v = (e.v || 1) * (sw[e.status] || 1) * (e.t === 'friendlyHero' || e.t === 'anyCharacter' ? 1 : 1.1); }
   if (e.op === 'addKw') { const kw = { taunt: 0.6, divineShield: 1.4, poisonous: 1.8, lifesteal: 0.9, windfury: 1.5, stealth: 0.7, reborn: 1.6 }[e.kw] || 0.6; v = kw; }
   return v;
 }
@@ -245,7 +242,7 @@ const SYNERGY = [
   ['divineShield', 'buff', 1.5, '圣盾随从 + 增益：护盾保住场面，增益滚大雪球'],
   ['taunt', 'heal', 1.3, '嘲讽随从 + 治疗：护住英雄，拖到后期'],
   ['deathrattle', 'summon', 1.4, '亡语随从 + 召唤：铺场链源源不断'],
-  ['weapon', 'str', 1.5, '武器 + 力量/攻击加成：英雄每回合稳定输出'],
+  ['weapon', 'buff', 1.5, '武器 + 增益：英雄每回合稳定输出'],
   ['rush', 'buff', 1.3, '突袭随从 + 增益：当回合解场抢节奏'],
   ['poisonous', 'stealth', 1.7, '潜行 + 剧毒：无法被选中的必杀威胁'],
   ['freeze', 'aoe', 1.5, '冻结 + 群体伤害：控住场面再清场'],
@@ -253,7 +250,7 @@ const SYNERGY = [
   ['overload', 'aoe', 1.1, '过载高爆发 + 群解：爆发回合后清理场面'],
   ['reborn', 'buff', 1.4, '复生随从 + 增益：死一次还能再站场'],
   ['battlecry', 'draw', 1.2, '战吼 + 过牌：资源不断，持续施压'],
-  ['armor', 'thorns', 1.3, '护甲/荆棘 + 防御：让快攻无从下手'],
+  ['armor', 'heal', 1.3, '护甲/治疗 + 防御：让快攻无从下手'],
 ];
 
 export function cardTags(cardOrId) {
@@ -278,9 +275,6 @@ export function cardTags(cardOrId) {
     if (e.op === 'freeze') t.add('freeze');
     if (e.op === 'armor') t.add('armor');
     if (e.op === 'summon') t.add('summon');
-    if (e.op === 'status' && e.status === 'str') t.add('str');
-    if (e.op === 'status' && e.status === 'thorns') t.add('thorns');
-    if (e.op === 'status' && e.status === 'regen') t.add('heal');
   }
   if (c.type === 'spell') t.add('spell');
   return [...t];
@@ -312,6 +306,33 @@ export function analyzeCombos(deck) {
   const seen = new Set(); const res = [];
   for (const c of out) { const k = [c.a, c.b].sort().join('|') + c.why; if (!seen.has(k)) { seen.add(k); res.push(c); } if (res.length >= 6) break; }
   return res;
+}
+
+/** v6.5：用最强 AI 策略（训练模型 + 同回合连招搜索 searchBestAction，与 AI 代打 / 对手专家 AI 同一实现）自动打完一局，供卡组分析模拟对局使用 */
+export function strongAutoPlayBattle(state, opts = {}) {
+  const maxTurns = opts.maxTurns || 80;
+  const maxSteps = opts.maxSteps || 1600;
+  const depth = opts.depth ?? 2, width = opts.width ?? 4, budgetMs = opts.budgetMs ?? 10;
+  const model = opts.model || EXPERT_MODEL;
+  let steps = 0, outer = 0;
+  while (!state.winner && state.turn <= maxTurns && steps < maxSteps && outer++ < 160) {
+    const sideNow = state.active, turn0 = state.turn;
+    let inner = 0, ended = false;
+    while (!state.winner && state.active === sideNow && state.turn === turn0 && inner++ < 20 && steps < maxSteps) {
+      let a;
+      try { a = searchBestAction(state, sideNow, model, depth, width, budgetMs).a || { type: 'end' }; } catch (e) { a = chooseAction(state, sideNow, { level: 'fast', fast: true }); }
+      if (!a || a.type === 'end') {
+        try { applyAction(state, sideNow, { type: 'end' }, []); } catch (e) { state.winner = state.winner || 'draw'; }
+        ended = true; break;
+      }
+      try { applyAction(state, sideNow, a, []); } catch (e) { try { applyAction(state, sideNow, { type: 'end' }, []); } catch (e2) { state.winner = state.winner || 'draw'; } break; }
+      steps += 1;
+    }
+    if (!state.winner && state.active === sideNow && state.turn === turn0) { try { applyAction(state, sideNow, { type: 'end' }, []); } catch (e) { state.winner = state.winner || 'draw'; break; } }
+    if (ended && steps >= maxSteps) break;
+  }
+  if (!state.winner) state.winner = state.players.player.hp >= state.players.enemy.hp ? 'player' : 'enemy';
+  return state;
 }
 
 export function analyzeDeck(heroId, deckList, opts = {}) {
@@ -360,7 +381,7 @@ export function analyzeDeck(heroId, deckList, opts = {}) {
           heroId: heroId || 'blade', enemyHeroId: opp.heroId, seed: (opts.seed || 1) * 977 + i * 53 + 11,
           playerDeck: playDeck, enemyDeck: opp.deck.map((id) => (typeof id === 'string' ? { cardId: id, upgraded: false } : id)),
         });
-        autoPlayBattle(state, { maxTurns: 100, maxSteps: 2600, fast: true });
+        strongAutoPlayBattle(state, { maxTurns: 70, maxSteps: 1400, depth: 2, width: 4, budgetMs: 8 });
         const won = state.winner === 'player', drew = state.winner === 'draw';
         if (won) wins += 1; else if (drew) draws += 1;
         played += 1; totalTurns += state.turn;
@@ -377,7 +398,7 @@ export function analyzeDeck(heroId, deckList, opts = {}) {
           heroId: heroId || 'blade', enemyHeroId: enemyHero, seed: (opts.seed || 1) * 977 + i * 53 + 11,
           playerDeck: playDeck, enemyDeck,
         });
-        autoPlayBattle(state, { maxTurns: 100, maxSteps: 2600, fast: true });
+        strongAutoPlayBattle(state, { maxTurns: 70, maxSteps: 1400, depth: 2, width: 4, budgetMs: 8 });
         if (state.winner === 'player') wins += 1; else if (state.winner === 'draw') draws += 1;
         played += 1; totalTurns += state.turn;
       }
@@ -389,6 +410,29 @@ export function analyzeDeck(heroId, deckList, opts = {}) {
   // v6.1：深度分析 —— 按当前环境牌表给出 加入/替换/降费卡组 建议
   const envPool = (opts.envDecks || []).filter((d) => d && Array.isArray(d.deck) && d.deck.length && d.heroId);
   const rec = buildDeckRecommendations(heroId, cards, envPool, { avgCost, archetype: 'auto', curve });
+  // v6.5：深度分析（制胜点 / 致命缺陷 / 发现与随机性 / 留牌 / 打法总纲）+ 任意卡组的快速自对弈适配
+  let deep = null, adaptation = null;
+  try {
+    if (opts.adapt !== false && cards.length) {
+      const ad = adaptToDeck(heroId || 'blade', cards.map((c) => ({ cardId: c.cardId, upgraded: c.upgraded })), {
+        games: opts.adaptGames ?? 6, budgetMs: opts.adaptBudgetMs ?? 1500, seed: opts.seed || 1,
+      });
+      adaptation = {
+        games: ad.games, samples: ad.samples, winrate: ad.winrate, avgTurns: ad.avgTurns,
+        baseLogloss: ad.baseLogloss, adaptedLogloss: ad.adaptedLogloss, elapsedMs: ad.elapsedMs, deltaMax: ad.delta?.maxAbs ?? 0,
+      };
+    }
+    deep = deepAnalyzeDeck(heroId || 'blade', cards.map((c) => ({ cardId: c.cardId, upgraded: !!c.upgraded })), {
+      cardRating, curve, types, avgCost, archetype, combos, envDecks: envPool,
+      simulation: { games: played, wins, draws, winrate: +winrate.toFixed(3), byDeck: envRecord.byDeck.slice(0, 12) },
+      adaptation,
+    });
+    if (deep) deep.adaptation = adaptation;
+  } catch (e) { deep = null; }
+  const baseSug = [...suggest(cards, curve, combos), ...(rec?.summaryLines || [])];
+  const mergedSug = baseSug.slice();
+  for (const s of (deep?.suggestions || [])) if (!mergedSug.includes(s)) mergedSug.push(s);
+  const baseVerdict = `${winrate >= 0.66 ? '强势牌组：可冲击更高天梯 / 更高幕数' : winrate >= 0.45 ? '均衡牌组：运营得当就有较高通关率' : '偏弱牌组：建议补充低费随从与联动 combo'}${rec && rec.metaDecks ? ` · 已对照当前环境 ${rec.metaDecks} 套同职业/环境牌表` : ''}`;
   return {
     heroId, size: cards.length, avgCost: +avgCost.toFixed(1), avgRating: +avgRating.toFixed(1), curve, types, keywords: kw,
     combos, archetype, games: played, wins, draws, winrate: +winrate.toFixed(3),
@@ -399,8 +443,9 @@ export function analyzeDeck(heroId, deckList, opts = {}) {
       standardWinrate: fmtRate('standard'), wildWinrate: fmtRate('wild'), byDeck: envRecord.byDeck,
     } : null,
     recommendations: rec,
-    verdict: `${winrate >= 0.66 ? '强势牌组：可冲击更高天梯 / 更高幕数' : winrate >= 0.45 ? '均衡牌组：运营得当就有较高通关率' : '偏弱牌组：建议补充低费随从与联动 combo'}${rec && rec.metaDecks ? ` · 已对照当前环境 ${rec.metaDecks} 套同职业/环境牌表` : ''}`,
-    suggestions: [...suggest(cards, curve, combos), ...(rec?.summaryLines || [])],
+    verdict: deep?.summary ? `${baseVerdict} · ${deep.summary}` : baseVerdict,
+    suggestions: mergedSug,
+    deep, adaptation,
   };
 }
 

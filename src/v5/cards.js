@@ -123,7 +123,6 @@ const extra = (o) => ({ combo: o.combo || [], overload: o.overload || 0, spellPo
 const mn = (cls, id, name, cost, atk, hp, o = {}) => add(cls, { id, name, cost, atk, hp, type: 'minion', kw: o.kw || [], effects: o.fx || [], rarity: o.r || 'common', token: !!o.token, ...extra(o) });
 const sl = (cls, id, name, cost, o = {}) => add(cls, { id, name, cost, type: 'spell', effects: o.fx || [], rarity: o.r || 'common', token: !!o.token, ...extra(o) });
 const wp = (cls, id, name, cost, atk, dur, o = {}) => add(cls, { id, name, cost, type: 'weapon', atk, dur, effects: o.fx || [], rarity: o.r || 'common', token: !!o.token, ...extra(o) });
-const st = (status, v, t, x) => op('status', v, t, { status, ...(x || {}) });
 
 // ---------------------------------------------------------------- 衍生物 / 基础牌
 sl('token', 'coin', '幸运币', 0, { fx: sp(op('mana', 1, 'self')), token: true });
@@ -306,70 +305,70 @@ sl('shinobi', 'k_shunpo', '瞬步', 1, { fx: sp(op('buff', 0, 'friendlyMinion', 
 sl('shinobi', 'k_flash', '瞬影斩', 4, { fx: sp(op('damage', 4, 'enemyMinion'), op('draw', 1, 'self')) });
 sl('shinobi', 'k_bladestorm', '刃舞', 6, { fx: sp(op('damage', 3, 'allEnemyMinions')) });
 
-// ================================================================ v5.1 扩充卡池：联动 / 连击 / 过载 / 复生 / 法术伤害 / 状态
+// ================================================================ v5.1 扩充卡池：联动 / 连击 / 过载 / 复生 / 法术伤害（v6.5：移除杀戮尖塔式状态，统一为炉石原版机制）
 // ---- 中立
-mn('neutral', 'n_sage', '星读僧', 2, 2, 3, { fx: bc(st('str', 1, 'friendlyHero')), r: 'rare' });
+mn('neutral', 'n_sage', '星读僧', 2, 2, 3, { fx: bc(op('draw', 1, 'self')), r: 'rare' });
 mn('neutral', 'n_shieldbearer', '铁盾侍从', 2, 1, 4, { kw: ['taunt'], fx: dr(op('armor', 2, 'friendlyHero')), r: 'common' });
 mn('neutral', 'n_spellweaver', '咒术织者', 3, 2, 3, { kw: ['spellDamage'], spellPower: 1, r: 'rare' });
 mn('neutral', 'n_alchemist', '炼金术士', 3, 3, 3, { fx: bc(op('addKw', 0, 'friendlyMinion', { kw: 'poisonous' })), r: 'rare' });
-mn('neutral', 'n_thorns', '荆棘卫士', 4, 3, 5, { kw: ['taunt'], fx: bc(st('thorns', 2, 'friendlyHero')), r: 'rare' });
-mn('neutral', 'n_herbalist', '药草师', 2, 2, 2, { fx: bc(st('regen', 2, 'friendlyHero')), r: 'common' });
+mn('neutral', 'n_thorns', '荆棘卫士', 4, 3, 5, { kw: ['taunt'], fx: bc(op('armor', 3, 'friendlyHero')), r: 'rare' });
+mn('neutral', 'n_herbalist', '药草师', 2, 2, 2, { fx: bc(op('heal', 4, 'friendlyHero')), r: 'common' });
 mn('neutral', 'n_flagbearer', '军旗手', 3, 2, 4, { fx: bc(op('buff', 0, 'otherFriendlyMinions', { x: { atk: 1, hp: 0 } })), r: 'rare' });
 mn('neutral', 'n_heal_wisp', '回春灵', 1, 1, 1, { fx: dr(op('heal', 3, 'friendlyHero')), r: 'common' });
 mn('neutral', 'n_tengu_king', '天狗大将', 7, 6, 6, { kw: ['windfury'], r: 'legendary' });
 mn('neutral', 'n_kitsune_queen', '九尾狐后', 9, 7, 7, { fx: bc(op('summon', 2, 'self', { cardId: 't_fox' }), op('buff', 0, 'otherFriendlyMinions', { x: { atk: 1, hp: 1 } })), r: 'legendary' });
 mn('neutral', 'n_dragon', '荒海龙神', 8, 7, 7, { kw: ['rush'], fx: bc(op('damage', 2, 'allEnemyMinions')), r: 'epic' });
-mn('neutral', 'n_duelist', '浪客', 2, 2, 2, { kw: ['rush'], fx: bc(st('dex', 1, 'friendlyHero')), r: 'common' });
-sl('neutral', 'n_oath', '武者誓约', 3, { fx: sp(st('str', 2, 'friendlyHero')), r: 'rare' });
-sl('neutral', 'n_barrier', '结界符', 2, { fx: sp(st('plating', 3, 'friendlyHero')), r: 'common' });
+mn('neutral', 'n_duelist', '浪客', 2, 2, 2, { kw: ['rush'], fx: bc(op('armor', 2, 'friendlyHero')), r: 'common' });
+sl('neutral', 'n_oath', '武者誓约', 3, { fx: sp(op('buff', 0, 'allFriendlyMinions', { x: { atk: 2, hp: 0 } })), r: 'rare' });
+sl('neutral', 'n_barrier', '结界符', 2, { fx: sp(op('armor', 5, 'friendlyHero')), r: 'common' });
 sl('neutral', 'n_venom', '淬毒术', 2, { fx: sp(op('addKw', 0, 'friendlyMinion', { kw: 'poisonous' }), op('buff', 0, 'friendlyMinion', { x: { atk: 1, hp: 1 } })), r: 'common' });
 sl('neutral', 'n_rebirth', '回生符', 3, { fx: sp(op('addKw', 0, 'friendlyMinion', { kw: 'reborn' }), op('buff', 0, 'friendlyMinion', { x: { atk: 1, hp: 1 } })), r: 'rare' });
 sl('neutral', 'n_snipe', '狙击', 3, { fx: sp(op('damage', 4, 'enemyMinion')), combo: sp(op('draw', 1, 'self')), r: 'common' });
 sl('neutral', 'n_storm_call', '唤雷', 4, { fx: sp(op('damage', 2, 'allEnemyMinions')), overload: 1, r: 'rare' });
-sl('neutral', 'n_salve', '急救草药', 1, { fx: sp(op('heal', 4, 'anyCharacter'), st('regen', 1, 'anyCharacter')), r: 'common' });
+sl('neutral', 'n_salve', '急救草药', 1, { fx: sp(op('heal', 4, 'anyCharacter'), op('draw', 1, 'self')), r: 'common' });
 
-// ---- 绯月武士 blade（武器 / 护甲 / 冲锋 / 力量）
+// ---- 绯月武士 blade（武器 / 护甲 / 冲锋）
 mn('blade', 'b_smith', '锻刀师', 3, 2, 4, { fx: bc(op('equip', 0, 'self', { cardId: 't_samurai_no' })), r: 'rare' });
 mn('blade', 'b_warlord', '赤备大将', 5, 4, 5, { fx: bc(op('buffWeapon', 2, 'self', { dur: 1 })), r: 'rare' });
 mn('blade', 'b_standard', '绯月战旗', 4, 0, 4, { fx: bc(op('buff', 0, 'friendlyMinions', { x: { atk: 1, hp: 0 } })), r: 'unused' });
-mn('blade', 'b_ironwill', '铁血武士', 4, 3, 3, { kw: ['charge'], fx: bc(st('str', 1, 'friendlyHero')), r: 'rare' });
+mn('blade', 'b_ironwill', '铁血武士', 4, 3, 3, { kw: ['charge'], fx: bc(op('armor', 2, 'friendlyHero')), r: 'rare' });
 mn('blade', 'b_reborn', '不灭剑鬼', 5, 4, 4, { kw: ['reborn'], fx: bc(op('buffWeapon', 1, 'self')), r: 'epic' });
 mn('blade', 'b_legend', '剑圣·月读', 8, 7, 7, { kw: ['charge', 'windfury'], r: 'legendary' });
 mn('blade', 'b_guard', '铁壁武士', 2, 2, 3, { kw: ['taunt'], fx: bc(op('armor', 2, 'friendlyHero')), r: 'common' });
 sl('blade', 'b_duel', '决斗', 2, { fx: sp(op('damage', 2, 'enemyMinion')), combo: sp(op('damage', 1, 'enemyMinion'), op('draw', 1, 'self')), r: 'common' });
-sl('blade', 'b_battlecry', '破阵战吼', 3, { fx: sp(st('str', 2, 'friendlyHero')), overload: 1, r: 'rare' });
-sl('blade', 'b_armorup', '甲胄精通', 1, { fx: sp(st('dex', 2, 'friendlyHero')), r: 'rare' });
-sl('blade', 'b_shieldwall', '盾墙', 4, { fx: sp(op('armor', 8, 'friendlyHero'), st('thorns', 1, 'friendlyHero')), r: 'rare' });
-wp('blade', 'b_odachi', '大太刀', 4, 4, 2, { fx: bc(st('str', 1, 'friendlyHero')), r: 'rare' });
+sl('blade', 'b_battlecry', '破阵战吼', 3, { fx: sp(op('heroAtk', 2, 'self')), overload: 1, r: 'rare' });
+sl('blade', 'b_armorup', '甲胄精通', 1, { fx: sp(op('armor', 4, 'friendlyHero')), r: 'rare' });
+sl('blade', 'b_shieldwall', '盾墙', 4, { fx: sp(op('armor', 8, 'friendlyHero'), op('addKw', 0, 'allFriendlyMinions', { kw: 'taunt' })), r: 'rare' });
+wp('blade', 'b_odachi', '大太刀', 4, 4, 2, { fx: bc(op('heroAtk', 1, 'self')), r: 'rare' });
 wp('blade', 'b_meteor', '陨铁刀', 2, 2, 3, { r: 'common' });
 
-// ---- 白狐巫女 shrine（圣盾 / 亡语 / 回复 / 仪式 / 复生）
+// ---- 白狐巫女 shrine（圣盾 / 亡语 / 回复 / 复生）
 mn('shrine', 's_oracle', '狐巫祝', 2, 1, 3, { fx: bc(op('addKw', 0, 'friendlyMinion', { kw: 'divineShield' })), r: 'rare' });
 mn('shrine', 's_reborn', '转生巫女', 3, 2, 3, { kw: ['reborn'], fx: bc(op('heal', 2, 'friendlyHero')), r: 'rare' });
-mn('shrine', 's_ritualist', '祭仪巫女', 3, 2, 4, { fx: bc(st('ritual', 1, 'friendlyHero')), r: 'epic' });
-mn('shrine', 's_barrier', '狐面结界兵', 4, 3, 4, { kw: ['taunt'], fx: bc(st('plating', 3, 'friendlyHero')), r: 'rare' });
+mn('shrine', 's_ritualist', '祭仪巫女', 3, 2, 4, { fx: bc(op('buff', 0, 'otherFriendlyMinions', { x: { atk: 1, hp: 0 } })), r: 'epic' });
+mn('shrine', 's_barrier', '狐面结界兵', 4, 3, 4, { kw: ['taunt'], fx: bc(op('armor', 3, 'friendlyHero')), r: 'rare' });
 mn('shrine', 's_guardian2', '圣域守卫', 5, 4, 6, { kw: ['divineShield'], fx: bc(op('heal', 4, 'friendlyHero')), r: 'common' });
-mn('shrine', 's_legend', '稻荷神使·铃', 8, 6, 8, { kw: ['taunt'], fx: bc(op('summon', 2, 'self', { cardId: 't_fox' }), st('regen', 3, 'friendlyHero')), r: 'legendary' });
+mn('shrine', 's_legend', '稻荷神使·铃', 8, 6, 8, { kw: ['taunt'], fx: bc(op('summon', 2, 'self', { cardId: 't_fox' }), op('heal', 4, 'friendlyHero')), r: 'legendary' });
 mn('shrine', 's_fox_shield', '白狐护法', 2, 2, 2, { kw: ['divineShield'], r: 'common' });
-sl('shrine', 's_blessing', '狐神祝祷', 3, { fx: sp(op('buff', 0, 'allFriendlyMinions', { x: { atk: 1, hp: 1 } }), st('regen', 2, 'friendlyHero')), r: 'rare' });
+sl('shrine', 's_blessing', '狐神祝祷', 3, { fx: sp(op('buff', 0, 'allFriendlyMinions', { x: { atk: 1, hp: 1 } }), op('heal', 4, 'friendlyHero')), r: 'rare' });
 sl('shrine', 's_purify', '净化', 2, { fx: sp(op('heal', 3, 'anyCharacter'), op('draw', 1, 'self')), r: 'common' });
 sl('shrine', 's_revive2', '复生仪式', 4, { fx: sp(op('addKw', 0, 'friendlyMinion', { kw: 'reborn' }), op('buff', 0, 'friendlyMinion', { x: { atk: 2, hp: 2 } })), r: 'rare' });
-sl('shrine', 's_judgement', '狐火审判', 4, { fx: sp(op('damage', 3, 'enemyMinion'), st('weak', 2, 'enemyHero')), r: 'rare' });
-sl('shrine', 's_ritual_spell', '祈年祭', 2, { fx: sp(st('ritual', 2, 'friendlyHero')), overload: 1, r: 'epic' });
+sl('shrine', 's_judgement', '狐火审判', 4, { fx: sp(op('damage', 3, 'enemyMinion'), op('damage', 2, 'enemyHero')), r: 'rare' });
+sl('shrine', 's_ritual_spell', '祈年祭', 2, { fx: sp(op('buff', 0, 'allFriendlyMinions', { x: { atk: 1, hp: 1 } })), overload: 1, r: 'epic' });
 
-// ---- 鬼王 oni（自伤 / 过载 / 连击 / 力量 / 鬼众）
+// ---- 鬼王 oni（自伤 / 过载 / 连击 / 鬼众）
 mn('oni', 'o_overload', '雷鬼', 2, 4, 3, { overload: 2, r: 'rare' });
 mn('oni', 'o_berserk', '狂血鬼', 3, 3, 3, { fx: bc(op('damage', 1, 'friendlyHero'), op('draw', 1, 'self')), r: 'common' });
 mn('oni', 'o_combo', '双鬼', 2, 2, 2, { combo: bc(op('buff', 0, 'self', { x: { atk: 2, hp: 1 } })), r: 'rare' });
-mn('oni', 'o_shaman', '鬼祭司', 3, 2, 4, { fx: bc(st('str', 2, 'friendlyHero'), op('damage', 2, 'friendlyHero')), r: 'rare' });
+mn('oni', 'o_shaman', '鬼祭司', 3, 2, 4, { fx: bc(op('damage', 2, 'enemyHero'), op('damage', 2, 'friendlyHero')), r: 'rare' });
 mn('oni', 'o_reborn', '重生恶鬼', 4, 4, 3, { kw: ['reborn'], r: 'rare' });
-mn('oni', 'o_legend', '鬼王·夜叉', 8, 7, 7, { kw: ['lifesteal'], fx: bc(op('damage', 2, 'allEnemyMinions'), st('str', 2, 'friendlyHero')), r: 'legendary' });
+mn('oni', 'o_legend', '鬼王·夜叉', 8, 7, 7, { kw: ['lifesteal'], fx: bc(op('damage', 2, 'allEnemyMinions'), op('heroAtk', 2, 'self')), r: 'legendary' });
 mn('oni', 'o_imp_master', '小鬼头目', 1, 1, 2, { fx: bc(op('summon', 1, 'self', { cardId: 't_grunt' })), r: 'common' });
 sl('oni', 'o_combos', '连环血斩', 2, { fx: sp(op('damage', 2, 'anyCharacter')), combo: sp(op('damage', 2, 'anyCharacter'), op('heal', 2, 'friendlyHero')), r: 'common' });
 sl('oni', 'o_overload2', '熔岩爆裂', 3, { fx: sp(op('damage', 5, 'enemyMinion'), op('damage', 1, 'allEnemyMinions')), overload: 2, r: 'rare' });
-sl('oni', 'o_ritual', '血肉仪式', 2, { fx: sp(op('damage', 2, 'friendlyHero'), st('str', 2, 'friendlyHero')), r: 'common' });
-sl('oni', 'o_poison', '腐蚀之血', 3, { fx: sp(st('poison', 4, 'enemyHero'), op('draw', 1, 'self')), r: 'rare' });
-sl('oni', 'o_thorns', '尖刺甲', 2, { fx: sp(st('thorns', 2, 'friendlyHero'), op('armor', 2, 'friendlyHero')), r: 'common' });
+sl('oni', 'o_ritual', '血肉仪式', 2, { fx: sp(op('damage', 2, 'friendlyHero'), op('heroAtk', 2, 'self')), r: 'common' });
+sl('oni', 'o_poison', '腐蚀之血', 3, { fx: sp(op('damage', 4, 'enemyHero'), op('draw', 1, 'self')), r: 'rare' });
+sl('oni', 'o_thorns', '尖刺甲', 2, { fx: sp(op('armor', 4, 'friendlyHero'), op('damage', 1, 'allEnemyMinions')), r: 'common' });
 wp('oni', 'o_axe', '鬼金棒', 4, 4, 2, { fx: bc(op('damage', 2, 'friendlyHero')), r: 'rare' });
 
 // ---- 阴阳师 onmyo（法术伤害 / 冻结 / 连击 / 过载 / 星象）
@@ -383,23 +382,23 @@ mn('onmyo', 'y_ward', '符阵守卫', 1, 1, 2, { kw: ['taunt'], r: 'common' });
 sl('onmyo', 'y_combo_spell', '元素连弹', 1, { fx: sp(op('damage', 1, 'anyCharacter')), combo: sp(op('damage', 2, 'anyCharacter'), op('freeze', 1, 'enemyMinion')), r: 'common' });
 sl('onmyo', 'y_chain', '连锁雷击', 3, { fx: sp(op('damage', 2, 'randomEnemyMinion'), op('damage', 2, 'randomEnemyMinion'), op('damage', 2, 'randomEnemyMinion')), r: 'rare' });
 sl('onmyo', 'y_overload3', '天雷', 4, { fx: sp(op('damage', 7, 'anyCharacter')), overload: 2, r: 'epic' });
-sl('onmyo', 'y_weaken', '迟滞符', 2, { fx: sp(st('weak', 2, 'enemyHero'), st('vuln', 2, 'enemyHero')), r: 'rare' });
+sl('onmyo', 'y_weaken', '迟滞符', 2, { fx: sp(op('freeze', 1, 'enemyMinion'), op('damage', 2, 'enemyMinion')), r: 'rare' });
 sl('onmyo', 'y_frostnova', '寒霜新星', 4, { fx: sp(op('damage', 1, 'allEnemyMinions'), op('freeze', 1, 'allEnemyMinions'), op('draw', 1, 'self')), r: 'rare' });
-sl('onmyo', 'y_insight2', '观星', 2, { fx: sp(op('draw', 2, 'self'), st('dex', 1, 'friendlyHero')), r: 'common' });
+sl('onmyo', 'y_insight2', '观星', 2, { fx: sp(op('draw', 2, 'self'), op('armor', 2, 'friendlyHero')), r: 'common' });
 
-// ---- 疾风忍者 shinobi（连击 / 潜行 / 剧毒 / 匕首 / 易伤）
+// ---- 疾风忍者 shinobi（连击 / 潜行 / 剧毒 / 匕首）
 mn('shinobi', 'k_combo', '连斩忍者', 3, 3, 3, { combo: bc(op('summon', 1, 'self', { cardId: 't_shadow' })), r: 'rare' });
 mn('shinobi', 'k_reborn', '不死忍者', 4, 3, 4, { kw: ['reborn'], r: 'rare' });
-mn('shinobi', 'k_weakener', '破甲刺客', 3, 2, 3, { fx: bc(st('vuln', 2, 'enemyHero')), r: 'rare' });
+mn('shinobi', 'k_weakener', '破甲刺客', 3, 2, 3, { fx: bc(op('damage', 2, 'enemyHero')), r: 'rare' });
 mn('shinobi', 'k_poisoner', '剧毒大师', 4, 3, 4, { kw: ['poisonous'], fx: bc(op('draw', 1, 'self')), r: 'epic' });
 mn('shinobi', 'k_legend', '影王·疾风', 8, 6, 6, { kw: ['stealth', 'windfury'], fx: bc(op('buff', 0, 'otherFriendlyMinions', { x: { atk: 2, hp: 1 } })), r: 'legendary' });
 mn('shinobi', 'k_shade', '影足', 1, 2, 1, { kw: ['stealth'], r: 'common' });
 sl('shinobi', 'k_combo_spell', '连环背刺', 2, { fx: sp(op('damage', 2, 'enemyMinion')), combo: sp(op('damage', 2, 'enemyMinion'), op('addKw', 0, 'friendlyMinion', { kw: 'stealth' })), r: 'common' });
-sl('shinobi', 'k_vuln', '破绽', 1, { fx: sp(st('vuln', 2, 'enemyHero')), r: 'common' });
+sl('shinobi', 'k_vuln', '破绽', 1, { fx: sp(op('damage', 2, 'enemyMinion')), r: 'common' });
 sl('shinobi', 'k_overload', '雷遁', 3, { fx: sp(op('damage', 4, 'enemyMinion'), op('damage', 2, 'enemyHero')), overload: 1, r: 'rare' });
-sl('shinobi', 'k_poison_spell', '毒雾', 3, { fx: sp(st('poison', 3, 'enemyHero'), op('damage', 1, 'allEnemyMinions')), r: 'rare' });
+sl('shinobi', 'k_poison_spell', '毒雾', 3, { fx: sp(op('damage', 1, 'allEnemyMinions'), op('damage', 3, 'enemyHero')), r: 'rare' });
 sl('shinobi', 'k_evade2', '替身术', 2, { fx: sp(op('addKw', 0, 'friendlyMinion', { kw: 'stealth' }), op('draw', 1, 'self')), r: 'common' });
-wp('shinobi', 'k_poison_dagger', '毒牙', 3, 2, 2, { fx: bc(st('vuln', 1, 'enemyHero')), r: 'rare' });
+wp('shinobi', 'k_poison_dagger', '毒牙', 3, 2, 2, { fx: bc(op('heroAtk', 1, 'self')), r: 'rare' });
 wp('shinobi', 'k_shadow_blade', '影刃', 5, 4, 2, { fx: bc(op('draw', 1, 'self')), r: 'epic' });
 
 // 补一个衍生素材武器
@@ -420,7 +419,7 @@ export const BALANCE_PATCH = {
   n_sage: { atk: 1, hp: 2 },
   n_thorns: { hp: 4 },
   n_snipe: { fx: sp(op('damage', 3, 'enemyMinion')), combo: sp(op('draw', 1, 'self')) },
-  n_salve: { cost: 2, fx: sp(op('heal', 3, 'anyCharacter'), st('regen', 1, 'anyCharacter')) },
+  n_salve: { cost: 2, fx: sp(op('heal', 3, 'anyCharacter'), op('draw', 1, 'self')) },
   n_dragon: { cost: 10, atk: 6, hp: 6 },
   n_tengu_king: { atk: 5 },
   n_duelist: { hp: 1 },
@@ -455,10 +454,10 @@ export const BALANCE_PATCH = {
   s_avatar: { cost: 8 },
   s_sentinel: { hp: 4 },
   s_guardian2: { atk: 4, hp: 4, fx: bc(op('heal', 2, 'friendlyHero')) },
-  s_legend: { hp: 7, fx: bc(op('summon', 2, 'self', { cardId: 't_fox' }), st('regen', 1, 'friendlyHero')) },
+  s_legend: { hp: 7, fx: bc(op('summon', 2, 'self', { cardId: 't_fox' }), op('heal', 2, 'friendlyHero')) },
   s_heal: { fx: sp(op('heal', 3, 'anyCharacter')) },
   s_shield: { cost: 1 },
-  s_barrier: { fx: bc(st('plating', 2, 'friendlyHero')) },
+  s_barrier: { fx: bc(op('armor', 2, 'friendlyHero')) },
   s_purify: { fx: sp(op('heal', 2, 'anyCharacter'), op('draw', 1, 'self')) },
   s_faith: { cost: 5 },
   s_light: { cost: 3 },
@@ -474,7 +473,7 @@ export const BALANCE_PATCH = {
   o_contract: { cost: 2 },
   o_combos: { fx: sp(op('damage', 2, 'anyCharacter')), combo: sp(op('damage', 1, 'anyCharacter'), op('heal', 1, 'friendlyHero')) },
   o_overload2: { overload: 1, fx: sp(op('damage', 4, 'enemyMinion'), op('damage', 2, 'enemyHero')) },
-  o_legend: { cost: 9, atk: 6, hp: 6, fx: bc(op('damage', 1, 'allEnemyMinions'), st('str', 1, 'friendlyHero')) },
+  o_legend: { cost: 9, atk: 6, hp: 6, fx: bc(op('damage', 1, 'allEnemyMinions'), op('heroAtk', 1, 'self')) },
   o_fiend: { atk: 4 },
   o_siphon: { cost: 4 },
   o_ritual: { cost: 1 },
@@ -522,16 +521,12 @@ function effectText(e) {
     case 'summon': return `召唤${e.v}个${X[e.cardId]?.name || '随从'}`;
     case 'destroy': return `消灭${t}`;
     case 'freeze': return `冻结${t === '所有敌方随从' ? '所有敌方随从' : t}`;
+    case 'heroAtk': return `本回合使你的英雄获得+${e.v}点攻击力`;
     case 'armor': return `获得${e.v}点护甲`;
     case 'mana': return `本回合获得${e.v}点法力水晶`;
     case 'equip': return `装备一把${X[e.cardId]?.atk}/${X[e.cardId]?.dur}的${X[e.cardId]?.name || '武器'}`;
     case 'addKw': return `使${t}获得【${KW_NAME[e.kw] || e.kw}】`;
     case 'buffWeapon': return e.v ? `使你的武器获得+${e.v}攻击${e.dur ? `与+${e.dur}耐久` : ''}` : `使你的武器获得+${e.dur || 1}耐久`;
-    case 'status': {
-      const sn = ({ str: '力量', dex: '敏捷', weak: '虚弱', vuln: '易伤', frail: '脆弱', poison: '中毒', regen: '再生', thorns: '荆棘', ritual: '仪式', plating: '多层护甲' })[e.status] || e.status;
-      const who = t ? `使${t}` : '';
-      return `${who}获得${e.v}层【${sn}】`;
-    }
     default: return '';
   }
 }
@@ -597,7 +592,7 @@ function variantOf(c) {
   if (up.dur && c.type === 'weapon') v.dur = (c.dur || 0) + up.dur;
   if (up.v) {
     for (const e of [...v.effects, ...v.combo]) {
-      if (['damage', 'heal', 'armor', 'status'].includes(e.op)) e.v = (e.v || 0) + up.v;
+      if (['damage', 'heal', 'armor', 'heroAtk', 'buffWeapon'].includes(e.op)) e.v = (e.v || 0) + up.v;
       else if (e.op === 'buff' && e.x) {
         if (e.x.atk) e.x.atk += up.v; else e.x.hp += up.v;
       } else if (e.op === 'buffWeapon') e.v = (e.v || 0) + up.v;
@@ -879,107 +874,75 @@ function _padStarterDeck(heroId, rawIds, targetSize = DECK_BASE_SIZE) {
 }
 for (const h of CLASSES) STARTER_DECKS[h] = _padStarterDeck(h, STARTER_DECKS[h], DECK_BASE_SIZE);
 
-// 英雄与英雄技能（完全按炉石：2 费、每回合一次；职业被动 = 杀戮尖塔式初始状态）
+// 英雄与英雄技能（完全按炉石：2 费、每回合一次；无自造职业被动状态）
 export const HEROES = {
   blade: {
     name: '绯月武士·焰司', cls: 'blade', short: '绯月武士', title: '赤月下的誓约剑士',
-    story: '绯月城破那夜，焰司在燃烧的鸟居前立誓：以手中太刀重铸武士之名。他背负着全族最后的刀铭，行走于妖乱之地，每斩一妖，刀身便多一道赤纹。',
-    passive: { label: '赤月誓约', text: '战斗开始时获得 1 层【力量】。', status: { str: 1 } },
-    power: { name: '全副武装', cost: 2, fx: [{ op: 'armor', v: 2, t: 'friendlyHero' }], text: '获得2点护甲。' },
+    story: '绯月城破那夜，焰司在燃烧的鸟居前立誓：以手中太刀重铸武士之名。他背负着全族最后的刀铭，行走于妖乱之地，每斩一妖，刀身便多一道赤纹。',    power: { name: '全副武装', cost: 2, fx: [{ op: 'armor', v: 2, t: 'friendlyHero' }], text: '获得2点护甲。' },
   },
   shrine: {
     name: '白狐巫女·铃音', cls: 'shrine', short: '白狐巫女', title: '稻荷神社最后的奉火人',
-    story: '铃音自小能听见狐火中的低语。当幽狐林的封印松动，她带着神社的御守与半截断箭出发，要找回失踪的九尾白狐，也找回被封印夺走的春天。',
-    passive: { label: '狐神庇佑', text: '战斗开始时获得 2 层【再生】。', status: { regen: 2 } },
-    power: { name: '次级治疗术', cost: 2, fx: [{ op: 'heal', v: 2, t: 'anyCharacter' }], text: '为一个角色恢复2点生命。' },
+    story: '铃音自小能听见狐火中的低语。当幽狐林的封印松动，她带着神社的御守与半截断箭出发，要找回失踪的九尾白狐，也找回被封印夺走的春天。',    power: { name: '次级治疗术', cost: 2, fx: [{ op: 'heal', v: 2, t: 'anyCharacter' }], text: '为一个角色恢复2点生命。' },
   },
   oni: {
     name: '鬼王·赤牙', cls: 'oni', short: '鬼王', title: '以血为契的鬼族大将',
-    story: '赤牙曾是鬼族最年轻的王，为救族人签下血契，将自己的名字一半交给深渊。他不在乎世人如何称呼鬼神，只在乎熔岩尽头是否还有能与他痛饮的对手。',
-    passive: { label: '血之契约', text: '战斗开始时获得 1 层【仪式】——每回合开始时获得 1 点力量。', status: { ritual: 1 } },
-    power: { name: '生命分流', cost: 2, fx: [{ op: 'draw', v: 1, t: 'self' }, { op: 'damage', v: 2, t: 'friendlyHero' }], text: '抽1张牌并受到2点伤害。' },
+    story: '赤牙曾是鬼族最年轻的王，为救族人签下血契，将自己的名字一半交给深渊。他不在乎世人如何称呼鬼神，只在乎熔岩尽头是否还有能与他痛饮的对手。',    power: { name: '生命分流', cost: 2, fx: [{ op: 'draw', v: 1, t: 'self' }, { op: 'damage', v: 2, t: 'friendlyHero' }], text: '抽1张牌并受到2点伤害。' },
   },
   onmyo: {
     name: '阴阳师·晴明', cls: 'onmyo', short: '阴阳师', title: '观星卜命的末代阴阳师',
-    story: '晴明在星盘中窥见天守阁上盘踞的“无明”，那是一位被遗忘的星辰。他收起折扇，以符咒为笔、星象为墨，决定独自去改写那一页早已写好的命数。',
-    passive: { label: '星象护体', text: '战斗开始时获得 1 层【敏捷】与 1 层【多层护甲】。', status: { dex: 1, plating: 1 } },
-    power: { name: '火焰冲击', cost: 2, fx: [{ op: 'damage', v: 1, t: 'anyCharacter' }], text: '对1个角色造成1点伤害。' },
+    story: '晴明在星盘中窥见天守阁上盘踞的“无明”，那是一位被遗忘的星辰。他收起折扇，以符咒为笔、星象为墨，决定独自去改写那一页早已写好的命数。',    power: { name: '火焰冲击', cost: 2, fx: [{ op: 'damage', v: 1, t: 'anyCharacter' }], text: '对1个角色造成1点伤害。' },
   },
   shinobi: {
     name: '疾风忍者·疾风', cls: 'shinobi', short: '疾风忍者', title: '无主之影，风中之刃',
-    story: '疾风不属于任何忍者里。他曾在雨夜接下最后一单委托——刺杀“无明”，却在交手中失去记忆，只记得一句话：风过无痕，唯义长存。',
-    passive: { label: '影遁', text: '战斗开始时获得 1 层【力量】与 1 层【多层护甲】。', status: { str: 1, plating: 1 } },
-    power: { name: '装备匕首', cost: 2, fx: [{ op: 'equip', v: 0, t: 'self', cardId: 'token_dagger' }], text: '装备一把1/2的匕首。' },
+    story: '疾风不属于任何忍者里。他曾在雨夜接下最后一单委托——刺杀“无明”，却在交手中失去记忆，只记得一句话：风过无痕，唯义长存。',    power: { name: '装备匕首', cost: 2, fx: [{ op: 'equip', v: 0, t: 'self', cardId: 'token_dagger' }], text: '装备一把1/2的匕首。' },
   },
 };
 
-// ---------------------------------------------------------------- 11 位炉石英雄（等级 30 血、2 费英雄技能完全按炉石；被动 = 杀戮尖塔式初始状态）
+// ---------------------------------------------------------------- 11 位炉石英雄（等级 30 血、2 费英雄技能完全按炉石原版；无额外被动状态）
 export const HS_HEROES = {
   warrior: {
     name: '加尔鲁什·地狱咆哮', cls: 'warrior', short: '加尔鲁什', title: '部落的大酋长',
-    story: '他曾因父亲的罪孽在流放中长大，却在鲜血与雷鸣中找回了兽人失落的荣耀。如今他扛起部落战旗，用战歌与铁拳向每一个轻视他的人证明：地狱咆哮之子绝不低头。',
-    passive: { label: '为了部落', text: '战斗开始时获得 1 层【力量】。', status: { str: 1 } },
-    power: { name: '全副武装', cost: 2, fx: [{ op: 'armor', v: 2, t: 'friendlyHero' }], text: '获得2点护甲。' },
+    story: '他曾因父亲的罪孽在流放中长大，却在鲜血与雷鸣中找回了兽人失落的荣耀。如今他扛起部落战旗，用战歌与铁拳向每一个轻视他的人证明：地狱咆哮之子绝不低头。',    power: { name: '全副武装', cost: 2, fx: [{ op: 'armor', v: 2, t: 'friendlyHero' }], text: '获得2点护甲。' },
   },
   paladin: {
     name: '乌瑟尔·光明使者', cls: 'paladin', short: '乌瑟尔', title: '白银之手骑士团创始人',
-    story: '他是最早追随圣光的圣骑士，将白银之手的教义传遍洛丹伦。即使面对最深的黑暗，他也相信：只要还有一个人愿意举盾，光明就未曾熄灭。',
-    passive: { label: '圣光庇护', text: '战斗开始时获得 1 层【多层护甲】与 1 层【再生】。', status: { plating: 1, regen: 1 } },
-    power: { name: '援军', cost: 2, fx: [{ op: 'summon', v: 1, t: 'self', cardId: 'token_recruit' }], text: '召唤1个1/1的白银新兵。' },
+    story: '他是最早追随圣光的圣骑士，将白银之手的教义传遍洛丹伦。即使面对最深的黑暗，他也相信：只要还有一个人愿意举盾，光明就未曾熄灭。',    power: { name: '援军', cost: 2, fx: [{ op: 'summon', v: 1, t: 'self', cardId: 'token_recruit' }], text: '召唤1个1/1的白银新兵。' },
   },
   priest: {
     name: '安度因·乌瑞恩', cls: 'priest', short: '安度因', title: '暴风城的年轻国王',
-    story: '他曾在暴风城的花园里读着圣典长大，也曾在战场上学着放下武器。作为国王，他的祷言既是治愈伤者的光，也是安抚亡者的宁静。',
-    passive: { label: '圣言术', text: '战斗开始时获得 1 层【再生】与 1 层【多层护甲】。', status: { regen: 1, plating: 1 } },
-    power: { name: '次级治疗术', cost: 2, fx: [{ op: 'heal', v: 2, t: 'anyCharacter' }], text: '为一个角色恢复2点生命。' },
+    story: '他曾在暴风城的花园里读着圣典长大，也曾在战场上学着放下武器。作为国王，他的祷言既是治愈伤者的光，也是安抚亡者的宁静。',    power: { name: '次级治疗术', cost: 2, fx: [{ op: 'heal', v: 2, t: 'anyCharacter' }], text: '为一个角色恢复2点生命。' },
   },
   deathknight: {
     name: '巫妖王', cls: 'deathknight', short: '巫妖王', title: '冰封王座的统治者',
-    story: '耐奥祖的低语与阿尔萨斯的坠落，最终在冰封王座上合二为一。他统御着无尽的亡灵大军，每一次倒下的仆从都会成为他新的兵器。',
-    passive: { label: '天灾军团', text: '战斗开始时获得 1 层【多层护甲】与 1 层【仪式】。', status: { plating: 1, ritual: 1 } },
-    power: { name: '食尸鬼冲锋', cost: 2, fx: [{ op: 'summon', v: 1, t: 'self', cardId: 'token_ghoul' }], text: '召唤1个1/1并具有冲锋的食尸鬼，它会在回合结束时死亡。' },
+    story: '耐奥祖的低语与阿尔萨斯的坠落，最终在冰封王座上合二为一。他统御着无尽的亡灵大军，每一次倒下的仆从都会成为他新的兵器。',    power: { name: '食尸鬼冲锋', cost: 2, fx: [{ op: 'summon', v: 1, t: 'self', cardId: 'token_ghoul' }], text: '召唤1个1/1并具有冲锋的食尸鬼，它会在回合结束时死亡。' },
   },
   warlock: {
     name: '古尔丹', cls: 'warlock', short: '古尔丹', title: '暗影议会的术士',
-    story: '为了追寻力量，他喝下了恶魔之血，也将整个兽人氏族推入深渊。对古尔丹而言，生命不过是账本上的数字，而契约，永远是最划算的交易。',
-    passive: { label: '血之契约', text: '战斗开始时获得 1 层【仪式】——每回合开始时获得 1 点力量。', status: { ritual: 1 } },
-    power: { name: '生命分流', cost: 2, fx: [{ op: 'draw', v: 1, t: 'self' }, { op: 'damage', v: 2, t: 'friendlyHero' }], text: '抽1张牌并受到2点伤害。' },
+    story: '为了追寻力量，他喝下了恶魔之血，也将整个兽人氏族推入深渊。对古尔丹而言，生命不过是账本上的数字，而契约，永远是最划算的交易。',    power: { name: '生命分流', cost: 2, fx: [{ op: 'draw', v: 1, t: 'self' }, { op: 'damage', v: 2, t: 'friendlyHero' }], text: '抽1张牌并受到2点伤害。' },
   },
   demonhunter: {
     name: '伊利丹·怒风', cls: 'demonhunter', short: '伊利丹', title: '背叛者，也是拯救者',
-    story: '他舍弃双眼换来了看清恶魔本质的力量，却因此被族人永远放逐。伊利丹从不后悔走上那条无人理解的道路——他只知道，有些敌人必须有人去猎杀。',
-    passive: { label: '恶魔之怒', text: '战斗开始时获得 1 层【力量】。', status: { str: 1 } },
-    power: { name: '恶魔之爪', cost: 2, fx: [{ op: 'heroAtk', v: 1, t: 'self' }], text: '本回合获得+1攻击力。' },
+    story: '他舍弃双眼换来了看清恶魔本质的力量，却因此被族人永远放逐。伊利丹从不后悔走上那条无人理解的道路——他只知道，有些敌人必须有人去猎杀。',    power: { name: '恶魔之爪', cost: 2, fx: [{ op: 'heroAtk', v: 1, t: 'self' }], text: '本回合获得+1攻击力。' },
   },
   mage: {
     name: '吉安娜·普罗德摩尔', cls: 'mage', short: '吉安娜', title: '达拉然的肯瑞托领袖',
-    story: '她曾在魔法之都的塔楼里学习冰雪与火焰的奥秘，也曾在战争中选择放下仇恨。吉安娜的奥术精准而克制，每一道寒冰都藏着她的决断。',
-    passive: { label: '奥术智慧', text: '战斗开始时获得 2 层【敏捷】。', status: { dex: 2 } },
-    power: { name: '火焰冲击', cost: 2, fx: [{ op: 'damage', v: 1, t: 'anyCharacter' }], text: '对1个角色造成1点伤害。' },
+    story: '她曾在魔法之都的塔楼里学习冰雪与火焰的奥秘，也曾在战争中选择放下仇恨。吉安娜的奥术精准而克制，每一道寒冰都藏着她的决断。',    power: { name: '火焰冲击', cost: 2, fx: [{ op: 'damage', v: 1, t: 'anyCharacter' }], text: '对1个角色造成1点伤害。' },
   },
   shaman: {
     name: '萨尔', cls: 'shaman', short: '萨尔', title: '霜狼氏族的萨满',
-    story: '从角斗场的奴隶到部落的领袖，萨尔一生都在为族人的自由而战。他聆听四大元素的低语，风暴、火焰与大地的力量在他掌中汇成守护之盾。',
-    passive: { label: '元素共鸣', text: '战斗开始时获得 1 层【敏捷】与 1 层【再生】。', status: { dex: 1, regen: 1 } },
-    power: { name: '图腾召唤', cost: 2, fx: [{ op: 'summon', v: 1, t: 'self', cardId: 'token_totem' }], text: '召唤1个0/2并具有嘲讽的石爪图腾。' },
+    story: '从角斗场的奴隶到部落的领袖，萨尔一生都在为族人的自由而战。他聆听四大元素的低语，风暴、火焰与大地的力量在他掌中汇成守护之盾。',    power: { name: '图腾召唤', cost: 2, fx: [{ op: 'summon', v: 1, t: 'self', cardId: 'token_totem' }], text: '召唤1个0/2并具有嘲讽的石爪图腾。' },
   },
   rogue: {
     name: '瓦莉拉·萨古纳尔', cls: 'rogue', short: '瓦莉拉', title: '血精灵的暗影刺客',
-    story: '她曾是角斗场里的常胜冠军，也曾在暴风城的阴影中为王权效力。瓦莉拉只忠于自己的判断，两把淬毒匕首比任何誓言都更可靠。',
-    passive: { label: '暗影步', text: '战斗开始时获得 1 层【敏捷】与 1 层【多层护甲】。', status: { dex: 1, plating: 1 } },
-    power: { name: '匕首精通', cost: 2, fx: [{ op: 'equip', v: 0, t: 'self', cardId: 'token_dagger' }], text: '装备一把1/2的匕首。' },
+    story: '她曾是角斗场里的常胜冠军，也曾在暴风城的阴影中为王权效力。瓦莉拉只忠于自己的判断，两把淬毒匕首比任何誓言都更可靠。',    power: { name: '匕首精通', cost: 2, fx: [{ op: 'equip', v: 0, t: 'self', cardId: 'token_dagger' }], text: '装备一把1/2的匕首。' },
   },
   hunter: {
     name: '雷克萨', cls: 'hunter', short: '雷克萨', title: '火刃氏族的荒野游侠',
-    story: '他只身穿越贫瘠之地，与野兽为伴，与风沙为伍。雷克萨不善于言辞，但他的弓弦每次响起，都会让敌人记住荒野的法则。',
-    passive: { label: '野兽本能', text: '战斗开始时获得 1 层【力量】与 1 层【荆棘】。', status: { str: 1, thorns: 1 } },
-    power: { name: '稳固射击', cost: 2, fx: [{ op: 'damage', v: 2, t: 'enemyHero' }], text: '对敌方英雄造成2点伤害。' },
+    story: '他只身穿越贫瘠之地，与野兽为伴，与风沙为伍。雷克萨不善于言辞，但他的弓弦每次响起，都会让敌人记住荒野的法则。',    power: { name: '稳固射击', cost: 2, fx: [{ op: 'damage', v: 2, t: 'enemyHero' }], text: '对敌方英雄造成2点伤害。' },
   },
   druid: {
     name: '玛法里奥·怒风', cls: 'druid', short: '玛法里奥', title: '塞纳里奥议会的领袖',
-    story: '他在翡翠梦境中沉睡了无数岁月，守护着自然与凡世之间的平衡。当森林再次被烈焰惊醒，玛法里奥回应了召唤，以月火与利爪守护万物。',
-    passive: { label: '自然之愈', text: '战斗开始时获得 2 层【再生】。', status: { regen: 2 } },
-    power: { name: '变形', cost: 2, fx: [{ op: 'armor', v: 1, t: 'friendlyHero' }, { op: 'heroAtk', v: 1, t: 'self' }], text: '获得1点护甲，本回合获得+1攻击力。' },
+    story: '他在翡翠梦境中沉睡了无数岁月，守护着自然与凡世之间的平衡。当森林再次被烈焰惊醒，玛法里奥回应了召唤，以月火与利爪守护万物。',    power: { name: '变形', cost: 2, fx: [{ op: 'armor', v: 1, t: 'friendlyHero' }, { op: 'heroAtk', v: 1, t: 'self' }], text: '获得1点护甲，本回合获得+1攻击力。' },
   },
 };
 Object.assign(HEROES, HS_HEROES);

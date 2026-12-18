@@ -2,9 +2,74 @@
 
 > 炉石式卡牌对局 × 杀戮尖塔式远征 —— 执一纸神代契约，召唤百鬼与式神。
 
-**v6.4 · 炉石式对战区整体重制（绝对坐标 + 视差棋盘）+ 全站高清卡面 2,506 张 + 回响/双生法术引擎落地 + 56,000 局隐藏信息重训**
+**v6.5 · 全卡逐张效果复刻（11,592 张）+ 11 职业回归炉石原版规则 + 第 4 批 18 个关键词全部落地 + SoloStone 真实对战闭环 + AI 模拟训练 1.0（10,200,000 局强化学习）**
 
-## v6.4 · 本次更新（当前版本）
+## v6.5 · 本次更新（当前版本）
+
+| 模块 | v6.5 实现 |
+| --- | --- |
+| AI 对手卡组推断 | 新增 `src/v5/deck-intel.js`：`inferOpponentDeck` 依据对手公开已打出的牌（`cardsPlayed`）+ 职业 + 卡组库（`DECK_DB` 204 套）给出候选牌组后验概率、archetype 混合、关键威胁牌与中文摘要；`beliefFor`（LRU 缓存）、`determinizeHidden`（信念采样：对手手牌/牌库/奥秘按推断后验替换）、`sampleOpponentPool`、`sampleOpponentSecrets` 全部只读公开信息，隐藏区域改动不影响推断（`v65-intel-test` 33 项断言） |
+| AI 代打 = 最强 AI | `STRONG_AI_PROFILE = { rollouts:3, candidates:10, budgetMs:420, maxTurns:30, maxSteps:360, searchDepth:2, searchWidth:12, desperationThreshold:0.3 }`；`strongChooseAction` 与 `expertChooseAction(STRONG_AI_PROFILE)` 完全同一策略；对局内「🤖 AI 面板 → 让 AI 代打」即调用 `strongChooseAction`（代打速度 5 档可调） |
+| 卡组深度分析 | `src/v5/deck-analysis.js` + `ai.js`：制胜点（深度推断，如节奏压制/铺场推进/关键 Combo/武器路线/资源价值）、致命缺陷（如缺少 AOE）、发现/随机性评估（方差/依赖度/孤注一掷翻盘点）、留牌指南与关键牌、针对性调牌建议、任意卡组快速自对弈适配（`deck-adapt.js` 的 `adaptToDeck`）全部接入「牌组构筑 · AI 分析」页（CDP 实测字段可见） |
+| 历史卡组 150+ | 新增 `scripts/build-historical-decks.mjs` + `public/v5/hs/historical-decks.json`：**132 套历史流派牌组**（11 职业各 12 套，覆盖 Classic/NAXX/GVG/LOE/WOG/Karazhan/MSG/Ungoro/KFT/Kobolds/Witchwood/Boomsday/TGT/Rastakhan/RoU/Uldum/DoD/AoO/SoU/Barrens/Festival/TITANS/Whizbang/Paradise/Great Dark Beyond 等年代与 aggro/midrange/control/combo 四流派）；`v65-build-deckdb.mjs` 重建 `src/v5/deck-db.js`：**204 套**（env 41 / pro 15 / historical 132 / starter 16） |
+| 专家 AI 2.0（20 维隐藏信息特征） | `src/v5/expert.js` 的 `stateFeatures` 16→**20 维**（新增斩杀临近度、手牌直伤储量、面对明面场攻生存余量、场面宽度差，全部来自公开信息 + 己方手牌）；新增 `findLethalLine`（本回合确定斩杀线搜索）、`recommendMulligan`（按对手流派留牌）、`cardIsStochastic`/`cardFaceDamage`（随机性/直伤识别）；`expertChooseAction` 增加「孤注一掷」：`staticWinProb < 0.3` 时自动提高 rollout 权重 α≥0.85、推演次数 ≥3、候选 ≥8，并偏向带随机性/发现的高波动翻盘线；顺风局不赌。`scripts/v65-mastery-train.mjs`（4 代 × 9,000 局 = **48,150 局 / 874,478 样本**）→ 权重写入 `src/v5/expert-weights.js`（version v6.5，20 维）：世代门禁 G1 72.0%/核验 75.0%、G2 53.0%/55.0%、G3 57.0%/50.0%、G4 51.0%/51.0%（G4 未达 52% 门槛，如实记录，`allGenerationsDominant=false`）；未知对手牌组（未见牌组）真实胜率 **81.0%（81-19）**、训练池 80.0%、纯随机合成牌组 76.5%、对第 1 代同协议未见牌组 **58.0%** |
+| 挑战最强 AI + 卡组分析 UI | `V5Modes.jsx` 新增「挑战最强 AI」模式：指定 AI 环境卡组 / 「AI 自组当前最强卡组」（显示 AI 评估：单卡均分、原型、综合强度分）；对局面板「专家 AI · 实时分析」显示当前胜率、候选动作、对手卡组推断、AI 代打、模型信息（4 代隐藏信息自对弈 · 874,478 样本 · 20 维公开信息评估 · 未见牌组真实胜率 81%） |
+| 11 职业去除非原版状态 | 删除 `src/v5/status.js` 与全部自造英雄状态（plating 多层护甲 / ritual 仪式 / str / dex / frail / vuln / weak / poison / regen / thorns）；`cards.js / engine.js / ai.js / expert.js / run.js / UI` 中英雄被动清空、状态改回炉石原版 op（armor / heroAtk / heal / draw / buff / damage / freeze），11 个炉石职业（战士/圣骑士/牧师/死亡骑士/术士/恶魔猎手/法师/萨满/潜行者/猎人/德鲁伊）+ 5 个本作主将均按原版规则；CDP 实测对战界面/深度分析页无任何 plating/ritual/多层护甲 等芯片 |
+| 全卡逐张效果复刻（HS_FULL 7543 + HS_TOKENS 4049） | `scripts/hs-compile.mjs` 第二轮全量重写：废除 semanticFallback（`semanticOrigin=0`），编译范围扩展到 **HS_FULL 7,543 + HS_TOKENS 4,049 = 11,592 张**（V5_CARDS 19,673）；新增 imbue / dormant / infuseTick / starshipAccumulate / starshipLaunch / miniaturize / darkGift / corruptCheck / omen / colossal / splashAdjacent / rewind / grantDeathrattle / grantBattlecry / addCorpse / fullHealHero / destroyEnemySecrets / copyEnemySecrets / unlockOverload / giveCoinToEnemy / forceAttackTarget / drawCostSpells / powerCharges / powerBonus 等 op 与 corpsesGE 条件；修复 `splitLabelRespect` 丢弃标签前缀导致「亡语变战吼、奥秘变法术」的回归（HS 数据 deathrattle 966 / secret 123 / battlecry 3511 / spell 4054）；`v65-fullcard-test.mjs`：**可收集 7,543 + 衍生物 4,049 = 11,592 张全部通过**（打出失败 0 / 异常 0 / 无观测效果 0；观测渠道 immediate 7464 / trigger 1474 / event 21） |
+| 逐卡审计（真实审计脚本输出） | `scripts/v65-card-audit.mjs` 重跑 `training/card-effect-audit.json`：总卡 11,592（有规则文本 10,502 / 90.6%）；**matched 9,989（86.2%）/ partial 58（0.5%）/ semantic 0 / noFx 1,545（13.3%）/ missing 0**；有可执行效果 withExec 8,959（77.3%，占有文本 85.3%）；可收集分档 matched 6,544 / partial 39 / noFx 960，withExec 6,516/7,543（86.4%）；unknownOps = `[]`；`metrics.examples` 13 张真实执行示例（休眠/注能/腐蚀/锻造/星舰/灌注/巨型/黑暗赠礼/回溯/兆示/法术迸发/过量治疗等） |
+| 第 4 批关键词清零（18 个） | 见下表「第 4 批关键词落地表」：`excavate 25`（发掘：发现一张费用降低(1)的牌，可升级多次；op excavate + cond excavateCountGE）、`finale 24`（压轴：本回合已用过其他牌则额外效果；cond otherCardPlayedThisTurn，修复「压轴」误映 manaZero）、`tourist 13`（游客：字段 tourist + 构筑联动）、`fabled 12`（奇闻：字段 fabled + 本体效果）、`quickdraw 19`（快枪：trigger quickdraw + 引擎 `_drawnThisTurn` 闸门）、`overheal 14`（过量治疗：trigger onOverheal + 仅被过量治疗者自身/同侧触发 + healed>0 闸门）、`dormant 167`（休眠：字段 dormant / op dormant / dyn.dormant，自我休眠与使目标休眠 N 回合、唤醒不可攻击/不可被指定）、`reborn 117`（复生：kw/addKw reborn，赋予他牌复生也会 1 血复活一次）、`colossal 31`（巨型：op colossal + 附属肢体生成）、`infuse 83`（注能：字段 infuse{need,fx}，达标后追加升级效果）、`corrupt 76`（腐蚀：字段 corrupt{threshold,fx} + corruptCheck，腐蚀前后效果都生效）、`forge 42`（锻造：字段 forge{cost,alt.fx} + 修复 forgeCard 读取 alt.fx + onForge 触发 + forgedCountGE）、`kindred 30`（延系：cond sameTypePlayed / sameRacePlayed）、`spellburst 55`（法术迸发：trigger spellburst + 施法后触发一次防重复）、`echo 22`（回响：kw / addKw echo + 「手牌全体随从获得回响」）、`manathirst 21`（法力渴求：cond maxManaGE 兜底映射）、`tradeable 64`（可交易：字段 tradeable + trade 动作）、`magnetic 59`（磁力：kw/addKw magnetic + 合体判定修复为板内校验 + 属性合并去重） |
+| 第 4 批单测 | 新增 5 个逐词单测脚本（真跑引擎状态断言）：`scripts/v66-kw-a-test.mjs` **26 通过 / 0 失败**（发掘 7 / 压轴 4 / 游客 7 / 奇闻 8）、`v66-kw-b-test.mjs` **12 / 0**（快枪 5 / 过量治疗 6 + 静态核对）、`v66-kw-c1-test.mjs` **26 / 0**（休眠 10 / 复生 8 / 巨型 8）、`v66-kw-c2-test.mjs` **30 / 0**（注能 8 / 腐蚀 8 / 锻造 8 / 延系 6）、`v66-kw-c3-test.mjs` **17 / 0**（法术迸发 4 / 回响 3 / 法力渴求 3 / 可交易 3 / 磁力 4）；合计 **111 条断言全绿**，已加入 CI |
+| 第 4 批审计残余（如实、不掩盖） | 审计 `metrics.batch4Residuals` 共 80 条残余：reference 类别名/他牌/衍生物引用 30 张 + reference(noFx) 15 张、complexTrigger 未建模复杂触发 22 张、substring 子串误匹配 6 张（「恢复生命」误含子串「复生」）、**ownUnlanded 真·本牌效果未落地 4 张**：`hs_yog_530` 暮光头领古加尔（随机畸变腐蚀整局）、`hs_dmf_188t` 腐蚀术（批量腐蚀手牌）、`hs_tlc_251` 蛮鱼挑战者（下一个延系效果触发两次）、`hs_gdb_136t` 星系投影（占位正文无 trigger）；逐条样本在 `training/card-effect-audit.json` 的 `metrics.batch4Residuals`。所有 18 个关键词在审计脚本 KEYWORDS 中 `implemented=true`，残余均为类别名/他牌引用/复杂触发，无「引擎未实现」项 |
+| SoloStone 真实模拟接入 | 接入开源 **SoloStone**（`third_party/SoloStone`，AGPL-3.0，C#/.NET 10 修改版 SabberStone 引擎 + `sim/HsSim` 无头模拟器；源码约 74MB 不入库，仅提交补丁 `third_party/SoloStone-kamidai.patch` 与文档 `docs/solostone-report.md`、`docs/solostone-patch.md`）；新增 `HsSim batch` 子命令（`sim/HsSim/BatchRunner.cs` + `GreedyPolicy.cs` + `Program.cs` 修改）：进程内多局、预加载、`--light` 去掉逐步指纹与 decision 轨迹、greedy 策略、多线程；补丁后 **360.75 局/秒（8 线程，优化前原路径 46.66 局/秒，7.73×）**，决策样本吞吐 4.39×；**优化后每百万决策样本耗时 48.3 秒（原 211.9 秒）/ 每百万局面样本耗时 167.1 秒（原 732.3 秒）**；goldens check 不回退 |
+| SoloStone 训练闭环（3 轮） | 新增 `scripts/v66-solostone-loop.mjs`：每轮 ① KAMIDAI 自对弈训练（调用 `v65-mastery-train.mjs`，`KAMIDAI_WEIGHTS_OUT`/`KAMIDAI_TRAIN_OUT` 写到 `training/solostone/round{k}/`，不覆盖主权重）→ ② SoloStone batch 主采样 6,000 局/轮（classic/modern/core-reprints 均分，greedy，8 线程，`--light`）+ 留出套件 standard-batch-1 评估 600 局/轮（greedy 300 + random 300）→ ③ 样本回流（牌组×牌组胜率先验 Laplace α=1，Brier/logloss 校准写入 `round{k}/feedback.json`）→ ④ 未见牌组重评；3 轮结果：SoloStone 主采样 **18,000 局** + 留出 **1,800 局**（共 19,800 局）+ KAMIDAI 自对弈 9,000 局；SoloStone 决策样本 **1,185,141** / 局面样本 **306,392** + KAMIDAI 样本 162,165；累计样本账本 **3,431,975**（v6.4 基数 1,778,277）；留出 greedy 先手侧胜率 57.3% / 55.0% / 56.7%，random 49.3% / 54.3% / 54.7%；策略层次如实说明：SoloStone 内为 greedy/random 策略逐步决策，KAMIDAI 权重仅作套牌抽样先验与胜率校准，无 JS 权重逐决策驱动 C# 引擎；日志 `training/solostone/loop-master.log` / `loop-round{1,2,3}.log` |
+| AI 模拟训练 1.0（第 5 批·强化学习） | 新增 `src/v5/rl-reward.js`（奖励配置 `RL_REWARD_CONFIG` + 势能/事件/终局/斩杀可用性函数）+ `scripts/v66-rl-train.mjs`（`worker_threads` 多线程，自对弈 RL：终局 ±1 + 势能塑形 γΦ(s′)−Φ(s) + 事件奖励 manaEfficiency/lethalBonus/missedLethal/gamble/riskyAhead/curve + 起手质量；1 步前瞻 fitted value iteration（候选 = quickPolicy 建议 + K−1 随机合法动作，比较事件奖励 + γV(s′)，斩杀直接 1e6）；每轮聚合卡牌级统计 → 价值网络 20 维 logistic 拟合（replay 上限 300k）→ 评测 vs 快速启发式 / 上一代 → 写 `training/rl/checkpoint-iter-*.json` 与 `state.json`（`--resume` 可续跑）→ 逐卡理解 `training/v67-card-understanding.json`）。**主训练 20 轮 × 510,000 局 = 10,200,000 局真实完整对局**（> 1,000 万局目标达成），新增 20 维局面价值样本 **800,000** 条（局数≠样本数，分列）；耗时 **140 分钟**、均吞吐 **1,212 局/秒**（16 worker）；对快速启发式（32 套未见牌组、100 局换边）Stage 0 基线 **61.0%** → 训练后 **54.0%**，平均回报 0.2408，价值 logloss 0.5140；总账本（RL 10.2M + SoloStone 闭环 28,800 + v6.5 专家自对弈 48,150 + 消融 900,000）= **11,176,950 局** |
+| RL 奖励参数表 | 终局 win +1 / loss −1 / draw 0；势能：heroHp 0.012、armor 0.004、board 0.010、handSize 0.015、deckSize 0.003、opening 0.020（≤3 费 +1、≥6 费 −0.25，最多 ×4）；事件：manaEfficiency 0.04、lethalBonus +0.30、missedLethal −0.40、gamble +0.05（V<0.35 时打随机牌）、riskyAhead −0.02（V>0.65 时乱赌）、curve 0.01；γ=0.97；阈值 behindV 0.35 / aheadV 0.65；探索 ε=0.10、candidateK=3、lookaheadProb=0.10（评测 0.35）、learnerShare=0.30；逐卡理解项 λ=0.15（V 叠加 tanh(Σ卡牌价值分/6)×λ×0.05，己方手牌/场面 +、对手场面 −）。逐项设计理由与消融见 `training/v67-rl-report.md` 与 `training/rl-config.json` |
+| 逐卡理解表 | `training/v67-card-understanding.json`：每张牌记录 appear / winInDeck / played / winPlayed / drawn / winDrawn / opening / winKept / playRate / avgTurn / valueScore（=(胜局内打出次数−0.5×打出次数)/√(打出次数+25)），并输出 topValue / worstValue / topPlayed；模型侧以 `cardIntel`（λ=0.15）进入 1 步前瞻的 V(s′) 评估，直接作用于策略 |
+| RL 阶段报告 | `training/v67-rl-report.md` + `training/v67-rl-report.json`（由 `scripts/v67-rl-report.mjs` 生成）：阶段总表（阶段｜局数｜样本｜胜率｜奖励｜备注：Stage 0 基线 → Stage 1 自对弈 RL 20 轮 → Stage 2 SoloStone 回流 → Stage 3 全量 10.2M 完成总账）、逐迭代曲线、奖励参数表与设计理由、消融对照（`full` / `terminal_only` / `no_potential` / `no_event` / `no_gamble_lethal` / `no_mana` 各 150k 局）、逐卡理解 Top 价值 / 最坑、耗时吞吐与遗留问题 |
+| 回归测试 | `v5-test` **130,974 / 0**；`v5-fulltest` **166 / 0**；`v61-test` 70 / 0；`v63-hidden-test` 11 / 0；`v65-test` **69 / 0**（新增：对手推断/信念采样/20 维特征不偷看/斩杀/孤注一掷/留牌/代打=最强 AI/深度分析）；`v65-intel-test` 33 / 0；`v65-analysis-test` 全通过；`v65-historical-test` 全通过；`v65-fullcard-test` 11,592 全过；`v66-kw-{a,b,c1,c2,c3}-test` 111 / 0；`v65-cdp-test` **26 / 0**（1440×900 桌面 + 390×844 移动零 JS 异常）。修复 v65-test 暴露的 2 处问题：孤注一掷时即使调用方传入更小 rollouts 也至少推演 3 次；隐藏信息决策断言改为只改「决策方对手」的隐藏区域（决策方自己的手牌/牌库对自身可见）。v5-test 的 `VALID_TRIGGERS` 白名单补充 `quickdraw / onOverheal / onForge / forge / onDamaged` |
+| 构建 / 部署 | `package.json` / `src/v5/update.js` 版本 **6.5.0**；`vite build` 通过（dist JS 6,259.67 kB gzip 1,072.18 kB / CSS 291.03 kB）；`.github/workflows/hs-ladder-auto.yml` 新增 5 个关键词单测 + 全卡/情报/分析/历史卡组测试步骤，push 触发构建 → CI 自动 Release（`v6.5.0-build.N`）；`.gitignore` 排除 `third_party/SoloStone/`、`training/rl/state.json`、`training/solostone/round*/ss-*.jsonl`，保留 `training/rl/*.log`、`training/solostone/*.log` 入库 |
+
+### 第 4 批关键词落地表（审计脚本 `scripts/v65-card-audit.mjs` 输出，`training/card-effect-audit.json` → `metrics.batch4Residuals`）
+
+| 关键词 | 分组 | 落地信号（engine/compiler） | 单测断言 | mentions → uncovered（旧基线 → 新） | 残余归类 |
+| --- | --- | --- | ---: | --- | --- |
+| excavate 发掘 | A | op `excavate` + cond `excavateCountGE` | 7 | 25 → 4（旧 25） | reference(noFx) 2 / complexTrigger 2 |
+| finale 压轴 | A | cond `otherCardPlayedThisTurn`（压轴误映 manaZero 已修） | 4 | 24 → 0（旧 24） | — |
+| tourist 游客 | A | 字段 `tourist` + 本体效果 | 7 | 13 → 0（旧 13） | — |
+| fabled 奇闻 | A | 字段 `fabled` + 本体效果 | 8 | 12 → 1（旧 12） | reference 1 |
+| quickdraw 快枪 | B | trigger `quickdraw` + `_drawnThisTurn` 闸门 | 5 | 19 → 3（旧 19） | reference 2 / reference(noFx) 1 |
+| overheal 过量治疗 | B | trigger `onOverheal` + 同侧/自身过滤 + healed>0 | 6 | 14 → 4（旧 14） | complexTrigger 3 / reference(noFx) 1 |
+| dormant 休眠 | C1 | 字段 `dormant` / op `dormant` / dyn.dormant + 回合递减唤醒 | 10 | 167 → 5（旧 68） | 衍生物休眠/条件引用 |
+| reborn 复生 | C1 | kw / addKw `reborn`（赋予他牌复生生效、1 血复活一次） | 8 | 117 → 25（旧 31） | 衍生物复生 / 类别名 / 子串误匹配 6 |
+| colossal 巨型 | C1 | op/字段 `colossal` + 附属肢体生成（无肢体牌按 dyn 兜底） | 8 | 31 → 5（旧 6） | 类别名引用 3 / 形容词 2 |
+| infuse 注能 | C2 | 字段 `infuse{need,fx}` + 引擎 infuseTick | 8 | 83 → 2（旧 29） | 类别名被动 2 |
+| corrupt 腐蚀 | C2 | 字段 `corrupt{threshold,fx}` + `corruptCheck` | 8 | 76 → 9（旧 41） | 类别名引用 3 / 复杂动作 6 |
+| forge 锻造 | C2 | 字段 `forge{cost,alt.fx}` + `onForge` 触发 + `forgedCountGE` | 8 | 42 → 0（旧 21） | — |
+| kindred 延系 | C2 | cond `sameTypePlayed` / `sameRacePlayed` | 6 | 30 → 2（旧 10） | 类别名引用 2 |
+| spellburst 法术迸发 | C3 | trigger `spellburst`（施法后一次防重复） | 4 | 55 → 3（旧 12） | 未建模动态 2 / 占位正文 1 |
+| echo 回响 | C3 | kw / addKw `echo`（手牌全体随从赋予回响） | 3 | 22 → 1（旧 2） | 他牌描述 1 |
+| manathirst 法力渴求 | C3 | cond `maxManaGE` + manathirstFallback | 3 | 21 → 0（旧 7） | — |
+| tradeable 可交易 | C3 | 字段 `tradeable` + trade 动作（洗回牌库补抽 1） | 3 | 64 → 3（旧 4） | 类别名 1 / 衍生物引用 2（衍生物已带 tradeable） |
+| magnetic 磁力 | C3 | kw / addKw `magnetic` + 合体判定/属性合并修复 | 4 | 59 → 10（旧 11） | 类别名/他牌描述/衍生物引用 |
+| **合计** | | | **111** | 残余 80 条（reference 45 / complexTrigger 22 / substring 6 / ownUnlanded 4） | 已全覆盖关键词（starship/omen/rewind/darkGift/prepare/imbue/miniaturize/twinspell）未回退 |
+
+### 第 5 批 RL 阶段总表（简明版，详细版见 `training/v67-rl-report.md`）
+
+| 阶段 | 局数 | 样本 | 胜率 | 奖励（平均回报） | 备注 |
+|---|---:|---:|---:|---:|---|
+| Stage 0 · 基线评测 | 0 | 0 | 61.0% | — | v6.5 专家权重（20 维）+ 1 步前瞻 P=0.35 vs 快速启发式，100 局换边（61-39-0），未见牌组 32 套 |
+| Stage 1 · 自对弈 RL（迭代 1–5） | 2,550,000 | 200,000 | 52.0% | 0.2409 | 累计 2,550,000 局；对上一代 50.0%；价值 logloss 0.5176→0.5134；1122 局/秒；先手加权胜率 54.0% |
+| Stage 1 · 自对弈 RL（迭代 6–10） | 2,550,000 | 200,000 | 47.0% | 0.2391 | 累计 5,100,000 局；对上一代 50.0%；价值 logloss 0.5148→0.5141；1248 局/秒；先手加权胜率 54.0% |
+| Stage 1 · 自对弈 RL（迭代 11–15） | 2,550,000 | 200,000 | 53.0% | 0.2396 | 累计 7,650,000 局；对上一代 50.0%；价值 logloss 0.5150→0.5126；1341 局/秒；先手加权胜率 54.0% |
+| Stage 1 · 自对弈 RL（迭代 16–20） | 2,550,000 | 200,000 | 54.0% | 0.2396 | 累计 10,200,000 局；对上一代 50.0%；价值 logloss 0.5142→0.5140；1192 局/秒；先手加权胜率 54.0% |
+| Stage 2 · SoloStone 真实模拟回流 | 28,800 | 1,653,698 | — | — | SoloStone 3 轮闭环：3 轮主采样合计 18,000 局（greedy，8 线程，classic/modern/core-reprints）+ 留出评估 1,800 局（standard-batch-1，greedy+random）；新增 SoloStone 决策样本 1,185,141 / 局面样本 306,392；KAMIDAI 自对弈 9,000 局 / 162,165 样本；回流用于套牌先验与胜率校准（非 JS 权重逐决策驱动 C# 引擎）；详见 docs/solostone-report.md |
+| Stage 3 · 全量完成总账 | 10,200,000 | 800,000 | 54.0% | 0.2398 | 主 RL 训练 20 迭代累计 10,200,000 局（> 10,000,000 局目标已达成）；全量账本（含 SoloStone 19,800、v6.5 专家自对弈 48,150、消融 900,000）= 11,176,950 局；总耗时 140 分钟，均吞吐 1212 局/秒 |
+
+**RL 阶段如实结论**：① 10,200,000 局真实完整对局已完成、价值 logloss 0.5176 → 0.5140；但最终对快速启发式 **54.0%**，低于 Stage 0 基线 61.0%，20 轮中「vs 上一代」19 轮为 50.0%（1 轮 51.0%）——在 100 局换边评测（噪声 ±10pp）下**未观测到可测的棋力提升**，不把「局数达标」说成「AI 显著变强」；② 复盘发现训练器奖励代码取卡 bug（引擎出牌动作只带 `handIndex` 不带 `cardId`），`manaEfficiency / curve / gamble / riskyAhead` 四项事件奖励在 10.2M 主训练与 6 组消融中从未触发（`gambleActs` 全 0）；已修复（`cardOfAction` 按 handIndex 取卡），50k 局验证 `gambleActs` 0 → 228,841、平均回报 0.2481 → 0.7030（`training/rl/ablation-full-fixed/summary.json`），**修复版尚未重跑 10.2M 主训练**（下一版重训）；③ 6 组消融（full 对照 + 5 组关闭项）最终 vs 快速启发式全部 55.0%，差异落在噪声内，不可区分。完整数据与局限见 `training/v67-rl-report.md` §3 / §8。
+
+奖励参数表、消融实验对比（5 组）、逐卡理解 Top 价值/最坑列表与遗留问题全部写在 `training/v67-rl-report.md`；原始阶段数据在 `training/v67-rl-report.json`。
+
+## v6.4 · 历史版本（炉石式对战区整体重制 + 全站高清卡面 + 回响/双生法术引擎落地）
 
 | 模块 | v6.4 实现 |
 | --- | --- |

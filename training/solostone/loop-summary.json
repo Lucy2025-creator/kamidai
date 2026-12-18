@@ -1,0 +1,3353 @@
+{
+  "generatedAt": "2026-12-18T19:07:03.064Z",
+  "baselineV64Samples": 1778277,
+  "config": {
+    "rounds": 3,
+    "gamesPerRound": 6000,
+    "workers": 8,
+    "policy": "greedy",
+    "suites": [
+      "classic",
+      "modern",
+      "core-reprints"
+    ],
+    "heldOutSuite": "standard-batch-1",
+    "heldOutGames": 300,
+    "kamidaiGen": 2,
+    "kamidaiGames": 3000,
+    "kamidaiEval": 60,
+    "kamidaiMinWin": 0.52,
+    "skipKamidai": false
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "startedAt": "2026-12-18T18:49:37.546Z",
+      "finishedAt": "2026-12-18T18:55:37.960Z",
+      "kamidai": {
+        "exitCode": 2,
+        "games": 3000,
+        "samples": 54055,
+        "selfplayWinrate": 0.65,
+        "unseenWinrate": 0.75,
+        "featureDim": 20,
+        "modelHash": "8979c1ac7c23083077a63ac6155f0bd8afaac61f09ea5258664ff81381e824ed",
+        "weights": [
+          0.4174,
+          0.4365,
+          0.163,
+          0.4804,
+          0.203,
+          0.1916,
+          0.0565,
+          0.2916,
+          0.1445,
+          0.1166,
+          0.0703,
+          0.1161,
+          0.1752,
+          0.1207,
+          0.0803,
+          0.1301,
+          0.4092,
+          0.2347,
+          0.2911,
+          0.1406
+        ],
+        "mix": {
+          "baseMix": 0.45,
+          "hand": 0.62,
+          "loc": 0.38,
+          "quest": 0.34,
+          "secret": 0.32,
+          "heroCard": 0.44,
+          "deck": 0.09
+        }
+      },
+      "solostone": {
+        "policy": "greedy",
+        "games": 6000,
+        "decisionSamples": 392524,
+        "positionSamples": 101665,
+        "avgActions": 65.42,
+        "avgTurns": 16.94,
+        "winner1": 2762,
+        "winner2": 3238,
+        "draw": 0,
+        "failures": 0,
+        "suiteStats": {
+          "classic": {
+            "games": 2000,
+            "failures": 0,
+            "wallSeconds": 9.84,
+            "gamesPerSecond": 203.252,
+            "decisionSamples": 115509,
+            "positionSamples": 33446,
+            "decisionSamplesPerMillionSeconds": 85.188,
+            "positionSamplesPerMillionSeconds": 294.206,
+            "policy": "greedy",
+            "workers": 8,
+            "light": true,
+            "suite": "classic"
+          },
+          "modern": {
+            "games": 2000,
+            "failures": 0,
+            "wallSeconds": 12.688,
+            "gamesPerSecond": 157.629,
+            "decisionSamples": 159851,
+            "positionSamples": 39372,
+            "decisionSamplesPerMillionSeconds": 79.374,
+            "positionSamplesPerMillionSeconds": 322.259,
+            "policy": "greedy",
+            "workers": 8,
+            "light": true,
+            "suite": "modern"
+          },
+          "core-reprints": {
+            "games": 2000,
+            "failures": 0,
+            "wallSeconds": 22.612,
+            "gamesPerSecond": 88.449,
+            "decisionSamples": 117164,
+            "positionSamples": 28847,
+            "decisionSamplesPerMillionSeconds": 192.994,
+            "positionSamplesPerMillionSeconds": 783.86,
+            "policy": "greedy",
+            "workers": 8,
+            "light": true,
+            "suite": "core-reprints"
+          }
+        },
+        "matchMatrix": {
+          "mage-frost|mage-frost": {
+            "games": 30,
+            "p1Wins": 2
+          },
+          "mage-frost|mage": {
+            "games": 24,
+            "p1Wins": 3
+          },
+          "mage-frost|paladin-control": {
+            "games": 34,
+            "p1Wins": 13
+          },
+          "mage-frost|paladin": {
+            "games": 26,
+            "p1Wins": 17
+          },
+          "mage-frost|priest-combo": {
+            "games": 34,
+            "p1Wins": 7
+          },
+          "mage-frost|priest": {
+            "games": 30,
+            "p1Wins": 4
+          },
+          "mage-frost|warrior-control": {
+            "games": 40,
+            "p1Wins": 9
+          },
+          "mage-frost|warrior": {
+            "games": 31,
+            "p1Wins": 6
+          },
+          "mage|mage-frost": {
+            "games": 38,
+            "p1Wins": 13
+          },
+          "mage|mage": {
+            "games": 24,
+            "p1Wins": 11
+          },
+          "mage|paladin-control": {
+            "games": 33,
+            "p1Wins": 26
+          },
+          "mage|paladin": {
+            "games": 46,
+            "p1Wins": 43
+          },
+          "mage|priest-combo": {
+            "games": 30,
+            "p1Wins": 22
+          },
+          "mage|priest": {
+            "games": 27,
+            "p1Wins": 12
+          },
+          "mage|warrior-control": {
+            "games": 33,
+            "p1Wins": 20
+          },
+          "mage|warrior": {
+            "games": 31,
+            "p1Wins": 19
+          },
+          "paladin-control|mage-frost": {
+            "games": 32,
+            "p1Wins": 8
+          },
+          "paladin-control|mage": {
+            "games": 32,
+            "p1Wins": 5
+          },
+          "paladin-control|paladin-control": {
+            "games": 24,
+            "p1Wins": 18
+          },
+          "paladin-control|paladin": {
+            "games": 37,
+            "p1Wins": 26
+          },
+          "paladin-control|priest-combo": {
+            "games": 36,
+            "p1Wins": 20
+          },
+          "paladin-control|priest": {
+            "games": 39,
+            "p1Wins": 11
+          },
+          "paladin-control|warrior-control": {
+            "games": 39,
+            "p1Wins": 14
+          },
+          "paladin-control|warrior": {
+            "games": 31,
+            "p1Wins": 6
+          },
+          "paladin|mage-frost": {
+            "games": 37,
+            "p1Wins": 16
+          },
+          "paladin|mage": {
+            "games": 19,
+            "p1Wins": 5
+          },
+          "paladin|paladin-control": {
+            "games": 36,
+            "p1Wins": 27
+          },
+          "paladin|paladin": {
+            "games": 25,
+            "p1Wins": 18
+          },
+          "paladin|priest-combo": {
+            "games": 30,
+            "p1Wins": 17
+          },
+          "paladin|priest": {
+            "games": 28,
+            "p1Wins": 11
+          },
+          "paladin|warrior-control": {
+            "games": 32,
+            "p1Wins": 21
+          },
+          "paladin|warrior": {
+            "games": 28,
+            "p1Wins": 12
+          },
+          "priest-combo|mage-frost": {
+            "games": 29,
+            "p1Wins": 7
+          },
+          "priest-combo|mage": {
+            "games": 30,
+            "p1Wins": 12
+          },
+          "priest-combo|paladin-control": {
+            "games": 31,
+            "p1Wins": 24
+          },
+          "priest-combo|paladin": {
+            "games": 26,
+            "p1Wins": 18
+          },
+          "priest-combo|priest-combo": {
+            "games": 29,
+            "p1Wins": 15
+          },
+          "priest-combo|priest": {
+            "games": 27,
+            "p1Wins": 9
+          },
+          "priest-combo|warrior-control": {
+            "games": 32,
+            "p1Wins": 15
+          },
+          "priest-combo|warrior": {
+            "games": 26,
+            "p1Wins": 5
+          },
+          "priest|mage-frost": {
+            "games": 25,
+            "p1Wins": 15
+          },
+          "priest|mage": {
+            "games": 35,
+            "p1Wins": 21
+          },
+          "priest|paladin-control": {
+            "games": 29,
+            "p1Wins": 27
+          },
+          "priest|paladin": {
+            "games": 40,
+            "p1Wins": 39
+          },
+          "priest|priest-combo": {
+            "games": 32,
+            "p1Wins": 27
+          },
+          "priest|priest": {
+            "games": 37,
+            "p1Wins": 30
+          },
+          "priest|warrior-control": {
+            "games": 36,
+            "p1Wins": 25
+          },
+          "priest|warrior": {
+            "games": 23,
+            "p1Wins": 18
+          },
+          "warrior-control|mage-frost": {
+            "games": 34,
+            "p1Wins": 14
+          },
+          "warrior-control|mage": {
+            "games": 24,
+            "p1Wins": 10
+          },
+          "warrior-control|paladin-control": {
+            "games": 28,
+            "p1Wins": 26
+          },
+          "warrior-control|paladin": {
+            "games": 25,
+            "p1Wins": 19
+          },
+          "warrior-control|priest-combo": {
+            "games": 33,
+            "p1Wins": 26
+          },
+          "warrior-control|priest": {
+            "games": 39,
+            "p1Wins": 19
+          },
+          "warrior-control|warrior-control": {
+            "games": 34,
+            "p1Wins": 21
+          },
+          "warrior-control|warrior": {
+            "games": 31,
+            "p1Wins": 15
+          },
+          "warrior|mage-frost": {
+            "games": 37,
+            "p1Wins": 25
+          },
+          "warrior|mage": {
+            "games": 31,
+            "p1Wins": 17
+          },
+          "warrior|paladin-control": {
+            "games": 35,
+            "p1Wins": 35
+          },
+          "warrior|paladin": {
+            "games": 24,
+            "p1Wins": 21
+          },
+          "warrior|priest-combo": {
+            "games": 37,
+            "p1Wins": 35
+          },
+          "warrior|priest": {
+            "games": 29,
+            "p1Wins": 19
+          },
+          "warrior|warrior-control": {
+            "games": 23,
+            "p1Wins": 16
+          },
+          "warrior|warrior": {
+            "games": 33,
+            "p1Wins": 30
+          },
+          "proof-mage|proof-mage": {
+            "games": 529,
+            "p1Wins": 75
+          },
+          "proof-mage|proof-warrior": {
+            "games": 482,
+            "p1Wins": 85
+          },
+          "proof-warrior|proof-mage": {
+            "games": 482,
+            "p1Wins": 201
+          },
+          "proof-warrior|proof-warrior": {
+            "games": 507,
+            "p1Wins": 190
+          },
+          "core-2026-1|core-2026-1": {
+            "games": 56,
+            "p1Wins": 28
+          },
+          "core-2026-1|core-2026-2": {
+            "games": 62,
+            "p1Wins": 32
+          },
+          "core-2026-1|core-2026-3": {
+            "games": 44,
+            "p1Wins": 21
+          },
+          "core-2026-1|core-2026-4": {
+            "games": 68,
+            "p1Wins": 37
+          },
+          "core-2026-1|core-reprints-1": {
+            "games": 55,
+            "p1Wins": 41
+          },
+          "core-2026-1|core-reprints-2": {
+            "games": 73,
+            "p1Wins": 30
+          },
+          "core-2026-2|core-2026-1": {
+            "games": 43,
+            "p1Wins": 19
+          },
+          "core-2026-2|core-2026-2": {
+            "games": 54,
+            "p1Wins": 32
+          },
+          "core-2026-2|core-2026-3": {
+            "games": 65,
+            "p1Wins": 28
+          },
+          "core-2026-2|core-2026-4": {
+            "games": 40,
+            "p1Wins": 11
+          },
+          "core-2026-2|core-reprints-1": {
+            "games": 54,
+            "p1Wins": 35
+          },
+          "core-2026-2|core-reprints-2": {
+            "games": 64,
+            "p1Wins": 16
+          },
+          "core-2026-3|core-2026-1": {
+            "games": 51,
+            "p1Wins": 32
+          },
+          "core-2026-3|core-2026-2": {
+            "games": 61,
+            "p1Wins": 27
+          },
+          "core-2026-3|core-2026-3": {
+            "games": 48,
+            "p1Wins": 34
+          },
+          "core-2026-3|core-2026-4": {
+            "games": 60,
+            "p1Wins": 46
+          },
+          "core-2026-3|core-reprints-1": {
+            "games": 56,
+            "p1Wins": 48
+          },
+          "core-2026-3|core-reprints-2": {
+            "games": 53,
+            "p1Wins": 24
+          },
+          "core-2026-4|core-2026-1": {
+            "games": 55,
+            "p1Wins": 36
+          },
+          "core-2026-4|core-2026-2": {
+            "games": 45,
+            "p1Wins": 29
+          },
+          "core-2026-4|core-2026-3": {
+            "games": 52,
+            "p1Wins": 34
+          },
+          "core-2026-4|core-2026-4": {
+            "games": 58,
+            "p1Wins": 32
+          },
+          "core-2026-4|core-reprints-1": {
+            "games": 60,
+            "p1Wins": 55
+          },
+          "core-2026-4|core-reprints-2": {
+            "games": 56,
+            "p1Wins": 33
+          },
+          "core-reprints-1|core-2026-1": {
+            "games": 49,
+            "p1Wins": 8
+          },
+          "core-reprints-1|core-2026-2": {
+            "games": 61,
+            "p1Wins": 17
+          },
+          "core-reprints-1|core-2026-3": {
+            "games": 59,
+            "p1Wins": 12
+          },
+          "core-reprints-1|core-2026-4": {
+            "games": 68,
+            "p1Wins": 16
+          },
+          "core-reprints-1|core-reprints-1": {
+            "games": 44,
+            "p1Wins": 15
+          },
+          "core-reprints-1|core-reprints-2": {
+            "games": 46,
+            "p1Wins": 0
+          },
+          "core-reprints-2|core-2026-1": {
+            "games": 61,
+            "p1Wins": 48
+          },
+          "core-reprints-2|core-2026-2": {
+            "games": 51,
+            "p1Wins": 35
+          },
+          "core-reprints-2|core-2026-3": {
+            "games": 60,
+            "p1Wins": 52
+          },
+          "core-reprints-2|core-2026-4": {
+            "games": 54,
+            "p1Wins": 42
+          },
+          "core-reprints-2|core-reprints-1": {
+            "games": 62,
+            "p1Wins": 58
+          },
+          "core-reprints-2|core-reprints-2": {
+            "games": 52,
+            "p1Wins": 31
+          }
+        },
+        "matchMatrixRound": {
+          "mage-frost|mage-frost": {
+            "games": 30,
+            "p1Wins": 2
+          },
+          "mage-frost|mage": {
+            "games": 24,
+            "p1Wins": 3
+          },
+          "mage-frost|paladin-control": {
+            "games": 34,
+            "p1Wins": 13
+          },
+          "mage-frost|paladin": {
+            "games": 26,
+            "p1Wins": 17
+          },
+          "mage-frost|priest-combo": {
+            "games": 34,
+            "p1Wins": 7
+          },
+          "mage-frost|priest": {
+            "games": 30,
+            "p1Wins": 4
+          },
+          "mage-frost|warrior-control": {
+            "games": 40,
+            "p1Wins": 9
+          },
+          "mage-frost|warrior": {
+            "games": 31,
+            "p1Wins": 6
+          },
+          "mage|mage-frost": {
+            "games": 38,
+            "p1Wins": 13
+          },
+          "mage|mage": {
+            "games": 24,
+            "p1Wins": 11
+          },
+          "mage|paladin-control": {
+            "games": 33,
+            "p1Wins": 26
+          },
+          "mage|paladin": {
+            "games": 46,
+            "p1Wins": 43
+          },
+          "mage|priest-combo": {
+            "games": 30,
+            "p1Wins": 22
+          },
+          "mage|priest": {
+            "games": 27,
+            "p1Wins": 12
+          },
+          "mage|warrior-control": {
+            "games": 33,
+            "p1Wins": 20
+          },
+          "mage|warrior": {
+            "games": 31,
+            "p1Wins": 19
+          },
+          "paladin-control|mage-frost": {
+            "games": 32,
+            "p1Wins": 8
+          },
+          "paladin-control|mage": {
+            "games": 32,
+            "p1Wins": 5
+          },
+          "paladin-control|paladin-control": {
+            "games": 24,
+            "p1Wins": 18
+          },
+          "paladin-control|paladin": {
+            "games": 37,
+            "p1Wins": 26
+          },
+          "paladin-control|priest-combo": {
+            "games": 36,
+            "p1Wins": 20
+          },
+          "paladin-control|priest": {
+            "games": 39,
+            "p1Wins": 11
+          },
+          "paladin-control|warrior-control": {
+            "games": 39,
+            "p1Wins": 14
+          },
+          "paladin-control|warrior": {
+            "games": 31,
+            "p1Wins": 6
+          },
+          "paladin|mage-frost": {
+            "games": 37,
+            "p1Wins": 16
+          },
+          "paladin|mage": {
+            "games": 19,
+            "p1Wins": 5
+          },
+          "paladin|paladin-control": {
+            "games": 36,
+            "p1Wins": 27
+          },
+          "paladin|paladin": {
+            "games": 25,
+            "p1Wins": 18
+          },
+          "paladin|priest-combo": {
+            "games": 30,
+            "p1Wins": 17
+          },
+          "paladin|priest": {
+            "games": 28,
+            "p1Wins": 11
+          },
+          "paladin|warrior-control": {
+            "games": 32,
+            "p1Wins": 21
+          },
+          "paladin|warrior": {
+            "games": 28,
+            "p1Wins": 12
+          },
+          "priest-combo|mage-frost": {
+            "games": 29,
+            "p1Wins": 7
+          },
+          "priest-combo|mage": {
+            "games": 30,
+            "p1Wins": 12
+          },
+          "priest-combo|paladin-control": {
+            "games": 31,
+            "p1Wins": 24
+          },
+          "priest-combo|paladin": {
+            "games": 26,
+            "p1Wins": 18
+          },
+          "priest-combo|priest-combo": {
+            "games": 29,
+            "p1Wins": 15
+          },
+          "priest-combo|priest": {
+            "games": 27,
+            "p1Wins": 9
+          },
+          "priest-combo|warrior-control": {
+            "games": 32,
+            "p1Wins": 15
+          },
+          "priest-combo|warrior": {
+            "games": 26,
+            "p1Wins": 5
+          },
+          "priest|mage-frost": {
+            "games": 25,
+            "p1Wins": 15
+          },
+          "priest|mage": {
+            "games": 35,
+            "p1Wins": 21
+          },
+          "priest|paladin-control": {
+            "games": 29,
+            "p1Wins": 27
+          },
+          "priest|paladin": {
+            "games": 40,
+            "p1Wins": 39
+          },
+          "priest|priest-combo": {
+            "games": 32,
+            "p1Wins": 27
+          },
+          "priest|priest": {
+            "games": 37,
+            "p1Wins": 30
+          },
+          "priest|warrior-control": {
+            "games": 36,
+            "p1Wins": 25
+          },
+          "priest|warrior": {
+            "games": 23,
+            "p1Wins": 18
+          },
+          "warrior-control|mage-frost": {
+            "games": 34,
+            "p1Wins": 14
+          },
+          "warrior-control|mage": {
+            "games": 24,
+            "p1Wins": 10
+          },
+          "warrior-control|paladin-control": {
+            "games": 28,
+            "p1Wins": 26
+          },
+          "warrior-control|paladin": {
+            "games": 25,
+            "p1Wins": 19
+          },
+          "warrior-control|priest-combo": {
+            "games": 33,
+            "p1Wins": 26
+          },
+          "warrior-control|priest": {
+            "games": 39,
+            "p1Wins": 19
+          },
+          "warrior-control|warrior-control": {
+            "games": 34,
+            "p1Wins": 21
+          },
+          "warrior-control|warrior": {
+            "games": 31,
+            "p1Wins": 15
+          },
+          "warrior|mage-frost": {
+            "games": 37,
+            "p1Wins": 25
+          },
+          "warrior|mage": {
+            "games": 31,
+            "p1Wins": 17
+          },
+          "warrior|paladin-control": {
+            "games": 35,
+            "p1Wins": 35
+          },
+          "warrior|paladin": {
+            "games": 24,
+            "p1Wins": 21
+          },
+          "warrior|priest-combo": {
+            "games": 37,
+            "p1Wins": 35
+          },
+          "warrior|priest": {
+            "games": 29,
+            "p1Wins": 19
+          },
+          "warrior|warrior-control": {
+            "games": 23,
+            "p1Wins": 16
+          },
+          "warrior|warrior": {
+            "games": 33,
+            "p1Wins": 30
+          },
+          "proof-mage|proof-mage": {
+            "games": 529,
+            "p1Wins": 75
+          },
+          "proof-mage|proof-warrior": {
+            "games": 482,
+            "p1Wins": 85
+          },
+          "proof-warrior|proof-mage": {
+            "games": 482,
+            "p1Wins": 201
+          },
+          "proof-warrior|proof-warrior": {
+            "games": 507,
+            "p1Wins": 190
+          },
+          "core-2026-1|core-2026-1": {
+            "games": 56,
+            "p1Wins": 28
+          },
+          "core-2026-1|core-2026-2": {
+            "games": 62,
+            "p1Wins": 32
+          },
+          "core-2026-1|core-2026-3": {
+            "games": 44,
+            "p1Wins": 21
+          },
+          "core-2026-1|core-2026-4": {
+            "games": 68,
+            "p1Wins": 37
+          },
+          "core-2026-1|core-reprints-1": {
+            "games": 55,
+            "p1Wins": 41
+          },
+          "core-2026-1|core-reprints-2": {
+            "games": 73,
+            "p1Wins": 30
+          },
+          "core-2026-2|core-2026-1": {
+            "games": 43,
+            "p1Wins": 19
+          },
+          "core-2026-2|core-2026-2": {
+            "games": 54,
+            "p1Wins": 32
+          },
+          "core-2026-2|core-2026-3": {
+            "games": 65,
+            "p1Wins": 28
+          },
+          "core-2026-2|core-2026-4": {
+            "games": 40,
+            "p1Wins": 11
+          },
+          "core-2026-2|core-reprints-1": {
+            "games": 54,
+            "p1Wins": 35
+          },
+          "core-2026-2|core-reprints-2": {
+            "games": 64,
+            "p1Wins": 16
+          },
+          "core-2026-3|core-2026-1": {
+            "games": 51,
+            "p1Wins": 32
+          },
+          "core-2026-3|core-2026-2": {
+            "games": 61,
+            "p1Wins": 27
+          },
+          "core-2026-3|core-2026-3": {
+            "games": 48,
+            "p1Wins": 34
+          },
+          "core-2026-3|core-2026-4": {
+            "games": 60,
+            "p1Wins": 46
+          },
+          "core-2026-3|core-reprints-1": {
+            "games": 56,
+            "p1Wins": 48
+          },
+          "core-2026-3|core-reprints-2": {
+            "games": 53,
+            "p1Wins": 24
+          },
+          "core-2026-4|core-2026-1": {
+            "games": 55,
+            "p1Wins": 36
+          },
+          "core-2026-4|core-2026-2": {
+            "games": 45,
+            "p1Wins": 29
+          },
+          "core-2026-4|core-2026-3": {
+            "games": 52,
+            "p1Wins": 34
+          },
+          "core-2026-4|core-2026-4": {
+            "games": 58,
+            "p1Wins": 32
+          },
+          "core-2026-4|core-reprints-1": {
+            "games": 60,
+            "p1Wins": 55
+          },
+          "core-2026-4|core-reprints-2": {
+            "games": 56,
+            "p1Wins": 33
+          },
+          "core-reprints-1|core-2026-1": {
+            "games": 49,
+            "p1Wins": 8
+          },
+          "core-reprints-1|core-2026-2": {
+            "games": 61,
+            "p1Wins": 17
+          },
+          "core-reprints-1|core-2026-3": {
+            "games": 59,
+            "p1Wins": 12
+          },
+          "core-reprints-1|core-2026-4": {
+            "games": 68,
+            "p1Wins": 16
+          },
+          "core-reprints-1|core-reprints-1": {
+            "games": 44,
+            "p1Wins": 15
+          },
+          "core-reprints-1|core-reprints-2": {
+            "games": 46,
+            "p1Wins": 0
+          },
+          "core-reprints-2|core-2026-1": {
+            "games": 61,
+            "p1Wins": 48
+          },
+          "core-reprints-2|core-2026-2": {
+            "games": 51,
+            "p1Wins": 35
+          },
+          "core-reprints-2|core-2026-3": {
+            "games": 60,
+            "p1Wins": 52
+          },
+          "core-reprints-2|core-2026-4": {
+            "games": 54,
+            "p1Wins": 42
+          },
+          "core-reprints-2|core-reprints-1": {
+            "games": 62,
+            "p1Wins": 58
+          },
+          "core-reprints-2|core-reprints-2": {
+            "games": 52,
+            "p1Wins": 31
+          }
+        },
+        "deckWinrates": {
+          "mage-frost": {
+            "games": 511,
+            "wins": 223
+          },
+          "mage": {
+            "games": 481,
+            "wins": 301
+          },
+          "paladin-control": {
+            "games": 520,
+            "wins": 162
+          },
+          "paladin": {
+            "games": 484,
+            "wins": 175
+          },
+          "priest-combo": {
+            "games": 491,
+            "wins": 197
+          },
+          "priest": {
+            "games": 513,
+            "wins": 343
+          },
+          "warrior-control": {
+            "games": 517,
+            "wins": 278
+          },
+          "warrior": {
+            "games": 483,
+            "wins": 321
+          },
+          "proof-mage": {
+            "games": 2022,
+            "wins": 895
+          },
+          "proof-warrior": {
+            "games": 1978,
+            "wins": 1105
+          },
+          "core-2026-1": {
+            "games": 673,
+            "wins": 333
+          },
+          "core-2026-2": {
+            "games": 654,
+            "wins": 303
+          },
+          "core-2026-3": {
+            "games": 657,
+            "wins": 358
+          },
+          "core-2026-4": {
+            "games": 674,
+            "wins": 383
+          },
+          "core-reprints-1": {
+            "games": 658,
+            "wins": 147
+          },
+          "core-reprints-2": {
+            "games": 684,
+            "wins": 476
+          }
+        },
+        "deckWinratesRound": {
+          "mage-frost": {
+            "games": 511,
+            "wins": 223,
+            "winrate": 0.4364
+          },
+          "mage": {
+            "games": 481,
+            "wins": 301,
+            "winrate": 0.6258
+          },
+          "paladin-control": {
+            "games": 520,
+            "wins": 162,
+            "winrate": 0.3115
+          },
+          "paladin": {
+            "games": 484,
+            "wins": 175,
+            "winrate": 0.3616
+          },
+          "priest-combo": {
+            "games": 491,
+            "wins": 197,
+            "winrate": 0.4012
+          },
+          "priest": {
+            "games": 513,
+            "wins": 343,
+            "winrate": 0.6686
+          },
+          "warrior-control": {
+            "games": 517,
+            "wins": 278,
+            "winrate": 0.5377
+          },
+          "warrior": {
+            "games": 483,
+            "wins": 321,
+            "winrate": 0.6646
+          },
+          "proof-mage": {
+            "games": 2022,
+            "wins": 895,
+            "winrate": 0.4426
+          },
+          "proof-warrior": {
+            "games": 1978,
+            "wins": 1105,
+            "winrate": 0.5586
+          },
+          "core-2026-1": {
+            "games": 673,
+            "wins": 333,
+            "winrate": 0.4948
+          },
+          "core-2026-2": {
+            "games": 654,
+            "wins": 303,
+            "winrate": 0.4633
+          },
+          "core-2026-3": {
+            "games": 657,
+            "wins": 358,
+            "winrate": 0.5449
+          },
+          "core-2026-4": {
+            "games": 674,
+            "wins": 383,
+            "winrate": 0.5682
+          },
+          "core-reprints-1": {
+            "games": 658,
+            "wins": 147,
+            "winrate": 0.2234
+          },
+          "core-reprints-2": {
+            "games": 684,
+            "wins": 476,
+            "winrate": 0.6959
+          }
+        }
+      },
+      "calibration": {
+        "method": "牌组×牌组经验胜率先验（Laplace 平滑 α=1）；held-out 上算 Brier 与 logloss；无深度网络/逐决策权重",
+        "baseWinrate": 0.5,
+        "priorPairs": 104,
+        "brier": 0.25,
+        "logloss": 0.69315,
+        "heldOutGames": 300
+      },
+      "heldOut": {
+        "suite": "standard-batch-1",
+        "greedyGames": 300,
+        "greedyFirstSideWinrate": 0.5733,
+        "randomGames": 300,
+        "randomFirstSideWinrate": 0.4933
+      },
+      "cumulative": {
+        "kamidaiSamples": 54055,
+        "ssDecisionSamples": 392524,
+        "ssPositionSamples": 101665,
+        "totalSamples": 2326521
+      }
+    },
+    {
+      "round": 2,
+      "startedAt": "2026-12-18T18:55:37.963Z",
+      "finishedAt": "2026-12-18T19:02:02.525Z",
+      "kamidai": {
+        "exitCode": 2,
+        "games": 3000,
+        "samples": 54055,
+        "selfplayWinrate": 0.633,
+        "unseenWinrate": 0.75,
+        "featureDim": 20,
+        "modelHash": "5f313398b55a80ae96d8e9f2fc2867b385b2020bb6e73d16d9851192c6893e7c",
+        "weights": [
+          0.4174,
+          0.4365,
+          0.163,
+          0.4804,
+          0.203,
+          0.1916,
+          0.0565,
+          0.2916,
+          0.1445,
+          0.1166,
+          0.0703,
+          0.1161,
+          0.1752,
+          0.1207,
+          0.0803,
+          0.1301,
+          0.4092,
+          0.2347,
+          0.2911,
+          0.1406
+        ],
+        "mix": {
+          "baseMix": 0.45,
+          "hand": 0.62,
+          "loc": 0.38,
+          "quest": 0.34,
+          "secret": 0.32,
+          "heroCard": 0.44,
+          "deck": 0.09
+        }
+      },
+      "solostone": {
+        "policy": "greedy",
+        "games": 6000,
+        "decisionSamples": 396006,
+        "positionSamples": 102339,
+        "avgActions": 66,
+        "avgTurns": 17.06,
+        "winner1": 2787,
+        "winner2": 3213,
+        "draw": 0,
+        "failures": 0,
+        "suiteStats": {
+          "classic": {
+            "games": 2000,
+            "failures": 0,
+            "wallSeconds": 7.377,
+            "gamesPerSecond": 271.113,
+            "decisionSamples": 116219,
+            "positionSamples": 33539,
+            "decisionSamplesPerMillionSeconds": 63.475,
+            "positionSamplesPerMillionSeconds": 219.953,
+            "policy": "greedy",
+            "workers": 8,
+            "light": true,
+            "suite": "classic"
+          },
+          "modern": {
+            "games": 2000,
+            "failures": 0,
+            "wallSeconds": 8.842,
+            "gamesPerSecond": 226.193,
+            "decisionSamples": 162971,
+            "positionSamples": 40015,
+            "decisionSamplesPerMillionSeconds": 54.255,
+            "positionSamplesPerMillionSeconds": 220.967,
+            "policy": "greedy",
+            "workers": 8,
+            "light": true,
+            "suite": "modern"
+          },
+          "core-reprints": {
+            "games": 2000,
+            "failures": 0,
+            "wallSeconds": 12.714,
+            "gamesPerSecond": 157.307,
+            "decisionSamples": 116816,
+            "positionSamples": 28785,
+            "decisionSamplesPerMillionSeconds": 108.838,
+            "positionSamplesPerMillionSeconds": 441.688,
+            "policy": "greedy",
+            "workers": 8,
+            "light": true,
+            "suite": "core-reprints"
+          }
+        },
+        "matchMatrix": {
+          "mage-frost|mage-frost": {
+            "games": 53,
+            "p1Wins": 3
+          },
+          "mage-frost|mage": {
+            "games": 50,
+            "p1Wins": 7
+          },
+          "mage-frost|paladin-control": {
+            "games": 72,
+            "p1Wins": 33
+          },
+          "mage-frost|paladin": {
+            "games": 61,
+            "p1Wins": 29
+          },
+          "mage-frost|priest-combo": {
+            "games": 63,
+            "p1Wins": 17
+          },
+          "mage-frost|priest": {
+            "games": 62,
+            "p1Wins": 7
+          },
+          "mage-frost|warrior-control": {
+            "games": 74,
+            "p1Wins": 16
+          },
+          "mage-frost|warrior": {
+            "games": 65,
+            "p1Wins": 7
+          },
+          "mage|mage-frost": {
+            "games": 81,
+            "p1Wins": 28
+          },
+          "mage|mage": {
+            "games": 62,
+            "p1Wins": 29
+          },
+          "mage|paladin-control": {
+            "games": 59,
+            "p1Wins": 50
+          },
+          "mage|paladin": {
+            "games": 82,
+            "p1Wins": 76
+          },
+          "mage|priest-combo": {
+            "games": 58,
+            "p1Wins": 43
+          },
+          "mage|priest": {
+            "games": 56,
+            "p1Wins": 26
+          },
+          "mage|warrior-control": {
+            "games": 57,
+            "p1Wins": 34
+          },
+          "mage|warrior": {
+            "games": 62,
+            "p1Wins": 36
+          },
+          "paladin-control|mage-frost": {
+            "games": 60,
+            "p1Wins": 21
+          },
+          "paladin-control|mage": {
+            "games": 61,
+            "p1Wins": 11
+          },
+          "paladin-control|paladin-control": {
+            "games": 68,
+            "p1Wins": 42
+          },
+          "paladin-control|paladin": {
+            "games": 72,
+            "p1Wins": 44
+          },
+          "paladin-control|priest-combo": {
+            "games": 68,
+            "p1Wins": 42
+          },
+          "paladin-control|priest": {
+            "games": 70,
+            "p1Wins": 24
+          },
+          "paladin-control|warrior-control": {
+            "games": 69,
+            "p1Wins": 25
+          },
+          "paladin-control|warrior": {
+            "games": 66,
+            "p1Wins": 10
+          },
+          "paladin|mage-frost": {
+            "games": 65,
+            "p1Wins": 24
+          },
+          "paladin|mage": {
+            "games": 44,
+            "p1Wins": 13
+          },
+          "paladin|paladin-control": {
+            "games": 68,
+            "p1Wins": 49
+          },
+          "paladin|paladin": {
+            "games": 49,
+            "p1Wins": 36
+          },
+          "paladin|priest-combo": {
+            "games": 53,
+            "p1Wins": 26
+          },
+          "paladin|priest": {
+            "games": 61,
+            "p1Wins": 29
+          },
+          "paladin|warrior-control": {
+            "games": 52,
+            "p1Wins": 33
+          },
+          "paladin|warrior": {
+            "games": 59,
+            "p1Wins": 24
+          },
+          "priest-combo|mage-frost": {
+            "games": 65,
+            "p1Wins": 20
+          },
+          "priest-combo|mage": {
+            "games": 63,
+            "p1Wins": 21
+          },
+          "priest-combo|paladin-control": {
+            "games": 67,
+            "p1Wins": 55
+          },
+          "priest-combo|paladin": {
+            "games": 53,
+            "p1Wins": 39
+          },
+          "priest-combo|priest-combo": {
+            "games": 54,
+            "p1Wins": 36
+          },
+          "priest-combo|priest": {
+            "games": 61,
+            "p1Wins": 26
+          },
+          "priest-combo|warrior-control": {
+            "games": 63,
+            "p1Wins": 33
+          },
+          "priest-combo|warrior": {
+            "games": 55,
+            "p1Wins": 13
+          },
+          "priest|mage-frost": {
+            "games": 60,
+            "p1Wins": 30
+          },
+          "priest|mage": {
+            "games": 70,
+            "p1Wins": 42
+          },
+          "priest|paladin-control": {
+            "games": 64,
+            "p1Wins": 61
+          },
+          "priest|paladin": {
+            "games": 72,
+            "p1Wins": 66
+          },
+          "priest|priest-combo": {
+            "games": 74,
+            "p1Wins": 66
+          },
+          "priest|priest": {
+            "games": 75,
+            "p1Wins": 59
+          },
+          "priest|warrior-control": {
+            "games": 65,
+            "p1Wins": 48
+          },
+          "priest|warrior": {
+            "games": 50,
+            "p1Wins": 39
+          },
+          "warrior-control|mage-frost": {
+            "games": 57,
+            "p1Wins": 29
+          },
+          "warrior-control|mage": {
+            "games": 54,
+            "p1Wins": 19
+          },
+          "warrior-control|paladin-control": {
+            "games": 46,
+            "p1Wins": 43
+          },
+          "warrior-control|paladin": {
+            "games": 51,
+            "p1Wins": 38
+          },
+          "warrior-control|priest-combo": {
+            "games": 65,
+            "p1Wins": 49
+          },
+          "warrior-control|priest": {
+            "games": 66,
+            "p1Wins": 31
+          },
+          "warrior-control|warrior-control": {
+            "games": 75,
+            "p1Wins": 46
+          },
+          "warrior-control|warrior": {
+            "games": 57,
+            "p1Wins": 30
+          },
+          "warrior|mage-frost": {
+            "games": 61,
+            "p1Wins": 39
+          },
+          "warrior|mage": {
+            "games": 65,
+            "p1Wins": 34
+          },
+          "warrior|paladin-control": {
+            "games": 77,
+            "p1Wins": 76
+          },
+          "warrior|paladin": {
+            "games": 66,
+            "p1Wins": 62
+          },
+          "warrior|priest-combo": {
+            "games": 66,
+            "p1Wins": 62
+          },
+          "warrior|priest": {
+            "games": 68,
+            "p1Wins": 48
+          },
+          "warrior|warrior-control": {
+            "games": 52,
+            "p1Wins": 35
+          },
+          "warrior|warrior": {
+            "games": 61,
+            "p1Wins": 56
+          },
+          "proof-mage|proof-mage": {
+            "games": 1060,
+            "p1Wins": 154
+          },
+          "proof-mage|proof-warrior": {
+            "games": 948,
+            "p1Wins": 171
+          },
+          "proof-warrior|proof-mage": {
+            "games": 982,
+            "p1Wins": 407
+          },
+          "proof-warrior|proof-warrior": {
+            "games": 1010,
+            "p1Wins": 368
+          },
+          "core-2026-1|core-2026-1": {
+            "games": 106,
+            "p1Wins": 52
+          },
+          "core-2026-1|core-2026-2": {
+            "games": 124,
+            "p1Wins": 65
+          },
+          "core-2026-1|core-2026-3": {
+            "games": 102,
+            "p1Wins": 49
+          },
+          "core-2026-1|core-2026-4": {
+            "games": 123,
+            "p1Wins": 71
+          },
+          "core-2026-1|core-reprints-1": {
+            "games": 117,
+            "p1Wins": 89
+          },
+          "core-2026-1|core-reprints-2": {
+            "games": 132,
+            "p1Wins": 53
+          },
+          "core-2026-2|core-2026-1": {
+            "games": 103,
+            "p1Wins": 48
+          },
+          "core-2026-2|core-2026-2": {
+            "games": 99,
+            "p1Wins": 57
+          },
+          "core-2026-2|core-2026-3": {
+            "games": 123,
+            "p1Wins": 51
+          },
+          "core-2026-2|core-2026-4": {
+            "games": 105,
+            "p1Wins": 38
+          },
+          "core-2026-2|core-reprints-1": {
+            "games": 106,
+            "p1Wins": 70
+          },
+          "core-2026-2|core-reprints-2": {
+            "games": 120,
+            "p1Wins": 26
+          },
+          "core-2026-3|core-2026-1": {
+            "games": 93,
+            "p1Wins": 64
+          },
+          "core-2026-3|core-2026-2": {
+            "games": 105,
+            "p1Wins": 62
+          },
+          "core-2026-3|core-2026-3": {
+            "games": 109,
+            "p1Wins": 75
+          },
+          "core-2026-3|core-2026-4": {
+            "games": 121,
+            "p1Wins": 88
+          },
+          "core-2026-3|core-reprints-1": {
+            "games": 104,
+            "p1Wins": 85
+          },
+          "core-2026-3|core-reprints-2": {
+            "games": 123,
+            "p1Wins": 58
+          },
+          "core-2026-4|core-2026-1": {
+            "games": 119,
+            "p1Wins": 79
+          },
+          "core-2026-4|core-2026-2": {
+            "games": 97,
+            "p1Wins": 61
+          },
+          "core-2026-4|core-2026-3": {
+            "games": 103,
+            "p1Wins": 71
+          },
+          "core-2026-4|core-2026-4": {
+            "games": 109,
+            "p1Wins": 65
+          },
+          "core-2026-4|core-reprints-1": {
+            "games": 109,
+            "p1Wins": 97
+          },
+          "core-2026-4|core-reprints-2": {
+            "games": 99,
+            "p1Wins": 66
+          },
+          "core-reprints-1|core-2026-1": {
+            "games": 112,
+            "p1Wins": 31
+          },
+          "core-reprints-1|core-2026-2": {
+            "games": 121,
+            "p1Wins": 29
+          },
+          "core-reprints-1|core-2026-3": {
+            "games": 107,
+            "p1Wins": 20
+          },
+          "core-reprints-1|core-2026-4": {
+            "games": 135,
+            "p1Wins": 26
+          },
+          "core-reprints-1|core-reprints-1": {
+            "games": 94,
+            "p1Wins": 34
+          },
+          "core-reprints-1|core-reprints-2": {
+            "games": 108,
+            "p1Wins": 1
+          },
+          "core-reprints-2|core-2026-1": {
+            "games": 121,
+            "p1Wins": 89
+          },
+          "core-reprints-2|core-2026-2": {
+            "games": 125,
+            "p1Wins": 95
+          },
+          "core-reprints-2|core-2026-3": {
+            "games": 109,
+            "p1Wins": 91
+          },
+          "core-reprints-2|core-2026-4": {
+            "games": 105,
+            "p1Wins": 82
+          },
+          "core-reprints-2|core-reprints-1": {
+            "games": 103,
+            "p1Wins": 98
+          },
+          "core-reprints-2|core-reprints-2": {
+            "games": 109,
+            "p1Wins": 68
+          }
+        },
+        "matchMatrixRound": {
+          "mage-frost|mage-frost": {
+            "games": 23,
+            "p1Wins": 1
+          },
+          "mage-frost|mage": {
+            "games": 26,
+            "p1Wins": 4
+          },
+          "mage-frost|paladin-control": {
+            "games": 38,
+            "p1Wins": 20
+          },
+          "mage-frost|paladin": {
+            "games": 35,
+            "p1Wins": 12
+          },
+          "mage-frost|priest-combo": {
+            "games": 29,
+            "p1Wins": 10
+          },
+          "mage-frost|priest": {
+            "games": 32,
+            "p1Wins": 3
+          },
+          "mage-frost|warrior-control": {
+            "games": 34,
+            "p1Wins": 7
+          },
+          "mage-frost|warrior": {
+            "games": 34,
+            "p1Wins": 1
+          },
+          "mage|mage-frost": {
+            "games": 43,
+            "p1Wins": 15
+          },
+          "mage|mage": {
+            "games": 38,
+            "p1Wins": 18
+          },
+          "mage|paladin-control": {
+            "games": 26,
+            "p1Wins": 24
+          },
+          "mage|paladin": {
+            "games": 36,
+            "p1Wins": 33
+          },
+          "mage|priest-combo": {
+            "games": 28,
+            "p1Wins": 21
+          },
+          "mage|priest": {
+            "games": 29,
+            "p1Wins": 14
+          },
+          "mage|warrior-control": {
+            "games": 24,
+            "p1Wins": 14
+          },
+          "mage|warrior": {
+            "games": 31,
+            "p1Wins": 17
+          },
+          "paladin-control|mage-frost": {
+            "games": 28,
+            "p1Wins": 13
+          },
+          "paladin-control|mage": {
+            "games": 29,
+            "p1Wins": 6
+          },
+          "paladin-control|paladin-control": {
+            "games": 44,
+            "p1Wins": 24
+          },
+          "paladin-control|paladin": {
+            "games": 35,
+            "p1Wins": 18
+          },
+          "paladin-control|priest-combo": {
+            "games": 32,
+            "p1Wins": 22
+          },
+          "paladin-control|priest": {
+            "games": 31,
+            "p1Wins": 13
+          },
+          "paladin-control|warrior-control": {
+            "games": 30,
+            "p1Wins": 11
+          },
+          "paladin-control|warrior": {
+            "games": 35,
+            "p1Wins": 4
+          },
+          "paladin|mage-frost": {
+            "games": 28,
+            "p1Wins": 8
+          },
+          "paladin|mage": {
+            "games": 25,
+            "p1Wins": 8
+          },
+          "paladin|paladin-control": {
+            "games": 32,
+            "p1Wins": 22
+          },
+          "paladin|paladin": {
+            "games": 24,
+            "p1Wins": 18
+          },
+          "paladin|priest-combo": {
+            "games": 23,
+            "p1Wins": 9
+          },
+          "paladin|priest": {
+            "games": 33,
+            "p1Wins": 18
+          },
+          "paladin|warrior-control": {
+            "games": 20,
+            "p1Wins": 12
+          },
+          "paladin|warrior": {
+            "games": 31,
+            "p1Wins": 12
+          },
+          "priest-combo|mage-frost": {
+            "games": 36,
+            "p1Wins": 13
+          },
+          "priest-combo|mage": {
+            "games": 33,
+            "p1Wins": 9
+          },
+          "priest-combo|paladin-control": {
+            "games": 36,
+            "p1Wins": 31
+          },
+          "priest-combo|paladin": {
+            "games": 27,
+            "p1Wins": 21
+          },
+          "priest-combo|priest-combo": {
+            "games": 25,
+            "p1Wins": 21
+          },
+          "priest-combo|priest": {
+            "games": 34,
+            "p1Wins": 17
+          },
+          "priest-combo|warrior-control": {
+            "games": 31,
+            "p1Wins": 18
+          },
+          "priest-combo|warrior": {
+            "games": 29,
+            "p1Wins": 8
+          },
+          "priest|mage-frost": {
+            "games": 35,
+            "p1Wins": 15
+          },
+          "priest|mage": {
+            "games": 35,
+            "p1Wins": 21
+          },
+          "priest|paladin-control": {
+            "games": 35,
+            "p1Wins": 34
+          },
+          "priest|paladin": {
+            "games": 32,
+            "p1Wins": 27
+          },
+          "priest|priest-combo": {
+            "games": 42,
+            "p1Wins": 39
+          },
+          "priest|priest": {
+            "games": 38,
+            "p1Wins": 29
+          },
+          "priest|warrior-control": {
+            "games": 29,
+            "p1Wins": 23
+          },
+          "priest|warrior": {
+            "games": 27,
+            "p1Wins": 21
+          },
+          "warrior-control|mage-frost": {
+            "games": 23,
+            "p1Wins": 15
+          },
+          "warrior-control|mage": {
+            "games": 30,
+            "p1Wins": 9
+          },
+          "warrior-control|paladin-control": {
+            "games": 18,
+            "p1Wins": 17
+          },
+          "warrior-control|paladin": {
+            "games": 26,
+            "p1Wins": 19
+          },
+          "warrior-control|priest-combo": {
+            "games": 32,
+            "p1Wins": 23
+          },
+          "warrior-control|priest": {
+            "games": 27,
+            "p1Wins": 12
+          },
+          "warrior-control|warrior-control": {
+            "games": 41,
+            "p1Wins": 25
+          },
+          "warrior-control|warrior": {
+            "games": 26,
+            "p1Wins": 15
+          },
+          "warrior|mage-frost": {
+            "games": 24,
+            "p1Wins": 14
+          },
+          "warrior|mage": {
+            "games": 34,
+            "p1Wins": 17
+          },
+          "warrior|paladin-control": {
+            "games": 42,
+            "p1Wins": 41
+          },
+          "warrior|paladin": {
+            "games": 42,
+            "p1Wins": 41
+          },
+          "warrior|priest-combo": {
+            "games": 29,
+            "p1Wins": 27
+          },
+          "warrior|priest": {
+            "games": 39,
+            "p1Wins": 29
+          },
+          "warrior|warrior-control": {
+            "games": 29,
+            "p1Wins": 19
+          },
+          "warrior|warrior": {
+            "games": 28,
+            "p1Wins": 26
+          },
+          "proof-mage|proof-mage": {
+            "games": 531,
+            "p1Wins": 79
+          },
+          "proof-mage|proof-warrior": {
+            "games": 466,
+            "p1Wins": 86
+          },
+          "proof-warrior|proof-mage": {
+            "games": 500,
+            "p1Wins": 206
+          },
+          "proof-warrior|proof-warrior": {
+            "games": 503,
+            "p1Wins": 178
+          },
+          "core-2026-1|core-2026-1": {
+            "games": 50,
+            "p1Wins": 24
+          },
+          "core-2026-1|core-2026-2": {
+            "games": 62,
+            "p1Wins": 33
+          },
+          "core-2026-1|core-2026-3": {
+            "games": 58,
+            "p1Wins": 28
+          },
+          "core-2026-1|core-2026-4": {
+            "games": 55,
+            "p1Wins": 34
+          },
+          "core-2026-1|core-reprints-1": {
+            "games": 62,
+            "p1Wins": 48
+          },
+          "core-2026-1|core-reprints-2": {
+            "games": 59,
+            "p1Wins": 23
+          },
+          "core-2026-2|core-2026-1": {
+            "games": 60,
+            "p1Wins": 29
+          },
+          "core-2026-2|core-2026-2": {
+            "games": 45,
+            "p1Wins": 25
+          },
+          "core-2026-2|core-2026-3": {
+            "games": 58,
+            "p1Wins": 23
+          },
+          "core-2026-2|core-2026-4": {
+            "games": 65,
+            "p1Wins": 27
+          },
+          "core-2026-2|core-reprints-1": {
+            "games": 52,
+            "p1Wins": 35
+          },
+          "core-2026-2|core-reprints-2": {
+            "games": 56,
+            "p1Wins": 10
+          },
+          "core-2026-3|core-2026-1": {
+            "games": 42,
+            "p1Wins": 32
+          },
+          "core-2026-3|core-2026-2": {
+            "games": 44,
+            "p1Wins": 35
+          },
+          "core-2026-3|core-2026-3": {
+            "games": 61,
+            "p1Wins": 41
+          },
+          "core-2026-3|core-2026-4": {
+            "games": 61,
+            "p1Wins": 42
+          },
+          "core-2026-3|core-reprints-1": {
+            "games": 48,
+            "p1Wins": 37
+          },
+          "core-2026-3|core-reprints-2": {
+            "games": 70,
+            "p1Wins": 34
+          },
+          "core-2026-4|core-2026-1": {
+            "games": 64,
+            "p1Wins": 43
+          },
+          "core-2026-4|core-2026-2": {
+            "games": 52,
+            "p1Wins": 32
+          },
+          "core-2026-4|core-2026-3": {
+            "games": 51,
+            "p1Wins": 37
+          },
+          "core-2026-4|core-2026-4": {
+            "games": 51,
+            "p1Wins": 33
+          },
+          "core-2026-4|core-reprints-1": {
+            "games": 49,
+            "p1Wins": 42
+          },
+          "core-2026-4|core-reprints-2": {
+            "games": 43,
+            "p1Wins": 33
+          },
+          "core-reprints-1|core-2026-1": {
+            "games": 63,
+            "p1Wins": 23
+          },
+          "core-reprints-1|core-2026-2": {
+            "games": 60,
+            "p1Wins": 12
+          },
+          "core-reprints-1|core-2026-3": {
+            "games": 48,
+            "p1Wins": 8
+          },
+          "core-reprints-1|core-2026-4": {
+            "games": 67,
+            "p1Wins": 10
+          },
+          "core-reprints-1|core-reprints-1": {
+            "games": 50,
+            "p1Wins": 19
+          },
+          "core-reprints-1|core-reprints-2": {
+            "games": 62,
+            "p1Wins": 1
+          },
+          "core-reprints-2|core-2026-1": {
+            "games": 60,
+            "p1Wins": 41
+          },
+          "core-reprints-2|core-2026-2": {
+            "games": 74,
+            "p1Wins": 60
+          },
+          "core-reprints-2|core-2026-3": {
+            "games": 49,
+            "p1Wins": 39
+          },
+          "core-reprints-2|core-2026-4": {
+            "games": 51,
+            "p1Wins": 40
+          },
+          "core-reprints-2|core-reprints-1": {
+            "games": 41,
+            "p1Wins": 40
+          },
+          "core-reprints-2|core-reprints-2": {
+            "games": 57,
+            "p1Wins": 37
+          }
+        },
+        "deckWinrates": {
+          "mage-frost": {
+            "games": 1002,
+            "wins": 427
+          },
+          "mage": {
+            "games": 986,
+            "wins": 615
+          },
+          "paladin-control": {
+            "games": 1055,
+            "wins": 331
+          },
+          "paladin": {
+            "games": 957,
+            "wins": 350
+          },
+          "priest-combo": {
+            "games": 982,
+            "wins": 403
+          },
+          "priest": {
+            "games": 1049,
+            "wins": 680
+          },
+          "warrior-control": {
+            "games": 978,
+            "wins": 522
+          },
+          "warrior": {
+            "games": 991,
+            "wins": 672
+          },
+          "proof-mage": {
+            "games": 4050,
+            "wins": 1806
+          },
+          "proof-warrior": {
+            "games": 3950,
+            "wins": 2194
+          },
+          "core-2026-1": {
+            "games": 1358,
+            "wins": 670
+          },
+          "core-2026-2": {
+            "games": 1327,
+            "wins": 592
+          },
+          "core-2026-3": {
+            "games": 1308,
+            "wins": 728
+          },
+          "core-2026-4": {
+            "games": 1334,
+            "wins": 767
+          },
+          "core-reprints-1": {
+            "games": 1310,
+            "wins": 301
+          },
+          "core-reprints-2": {
+            "games": 1363,
+            "wins": 942
+          }
+        },
+        "deckWinratesRound": {
+          "mage-frost": {
+            "games": 491,
+            "wins": 204,
+            "winrate": 0.4155
+          },
+          "mage": {
+            "games": 505,
+            "wins": 314,
+            "winrate": 0.6218
+          },
+          "paladin-control": {
+            "games": 535,
+            "wins": 169,
+            "winrate": 0.3159
+          },
+          "paladin": {
+            "games": 473,
+            "wins": 175,
+            "winrate": 0.37
+          },
+          "priest-combo": {
+            "games": 491,
+            "wins": 206,
+            "winrate": 0.4196
+          },
+          "priest": {
+            "games": 536,
+            "wins": 337,
+            "winrate": 0.6287
+          },
+          "warrior-control": {
+            "games": 461,
+            "wins": 244,
+            "winrate": 0.5293
+          },
+          "warrior": {
+            "games": 508,
+            "wins": 351,
+            "winrate": 0.6909
+          },
+          "proof-mage": {
+            "games": 2028,
+            "wins": 911,
+            "winrate": 0.4492
+          },
+          "proof-warrior": {
+            "games": 1972,
+            "wins": 1089,
+            "winrate": 0.5522
+          },
+          "core-2026-1": {
+            "games": 685,
+            "wins": 337,
+            "winrate": 0.492
+          },
+          "core-2026-2": {
+            "games": 673,
+            "wins": 289,
+            "winrate": 0.4294
+          },
+          "core-2026-3": {
+            "games": 651,
+            "wins": 370,
+            "winrate": 0.5684
+          },
+          "core-2026-4": {
+            "games": 660,
+            "wins": 384,
+            "winrate": 0.5818
+          },
+          "core-reprints-1": {
+            "games": 652,
+            "wins": 154,
+            "winrate": 0.2362
+          },
+          "core-reprints-2": {
+            "games": 679,
+            "wins": 466,
+            "winrate": 0.6863
+          }
+        }
+      },
+      "calibration": {
+        "method": "牌组×牌组经验胜率先验（Laplace 平滑 α=1）；held-out 上算 Brier 与 logloss；无深度网络/逐决策权重",
+        "baseWinrate": 0.5,
+        "priorPairs": 104,
+        "brier": 0.25,
+        "logloss": 0.69315,
+        "heldOutGames": 300
+      },
+      "heldOut": {
+        "suite": "standard-batch-1",
+        "greedyGames": 300,
+        "greedyFirstSideWinrate": 0.55,
+        "randomGames": 300,
+        "randomFirstSideWinrate": 0.5433
+      },
+      "cumulative": {
+        "kamidaiSamples": 108110,
+        "ssDecisionSamples": 788530,
+        "ssPositionSamples": 204004,
+        "totalSamples": 2878921
+      }
+    },
+    {
+      "round": 3,
+      "startedAt": "2026-12-18T19:02:02.528Z",
+      "finishedAt": "2026-12-18T19:07:03.063Z",
+      "kamidai": {
+        "exitCode": 2,
+        "games": 3000,
+        "samples": 54055,
+        "selfplayWinrate": 0.633,
+        "unseenWinrate": 0.75,
+        "featureDim": 20,
+        "modelHash": "9e34572d25e5f4007c328b1cc14949ef14a55029658af4ac902221523b2f1f09",
+        "weights": [
+          0.4174,
+          0.4365,
+          0.163,
+          0.4804,
+          0.203,
+          0.1916,
+          0.0565,
+          0.2916,
+          0.1445,
+          0.1166,
+          0.0703,
+          0.1161,
+          0.1752,
+          0.1207,
+          0.0803,
+          0.1301,
+          0.4092,
+          0.2347,
+          0.2911,
+          0.1406
+        ],
+        "mix": {
+          "baseMix": 0.45,
+          "hand": 0.62,
+          "loc": 0.38,
+          "quest": 0.34,
+          "secret": 0.32,
+          "heroCard": 0.44,
+          "deck": 0.09
+        }
+      },
+      "solostone": {
+        "policy": "greedy",
+        "games": 6000,
+        "decisionSamples": 396611,
+        "positionSamples": 102388,
+        "avgActions": 66.1,
+        "avgTurns": 17.06,
+        "winner1": 2744,
+        "winner2": 3254,
+        "draw": 2,
+        "failures": 0,
+        "suiteStats": {
+          "classic": {
+            "games": 2000,
+            "failures": 0,
+            "wallSeconds": 6.534,
+            "gamesPerSecond": 306.091,
+            "decisionSamples": 117523,
+            "positionSamples": 33821,
+            "decisionSamplesPerMillionSeconds": 55.598,
+            "positionSamplesPerMillionSeconds": 193.194,
+            "policy": "greedy",
+            "workers": 8,
+            "light": true,
+            "suite": "classic"
+          },
+          "modern": {
+            "games": 2000,
+            "failures": 0,
+            "wallSeconds": 8.339,
+            "gamesPerSecond": 239.837,
+            "decisionSamples": 162752,
+            "positionSamples": 39860,
+            "decisionSamplesPerMillionSeconds": 51.237,
+            "positionSamplesPerMillionSeconds": 209.207,
+            "policy": "greedy",
+            "workers": 8,
+            "light": true,
+            "suite": "modern"
+          },
+          "core-reprints": {
+            "games": 2000,
+            "failures": 0,
+            "wallSeconds": 16.447,
+            "gamesPerSecond": 121.603,
+            "decisionSamples": 116336,
+            "positionSamples": 28707,
+            "decisionSamplesPerMillionSeconds": 141.375,
+            "positionSamplesPerMillionSeconds": 572.926,
+            "policy": "greedy",
+            "workers": 8,
+            "light": true,
+            "suite": "core-reprints"
+          }
+        },
+        "matchMatrix": {
+          "mage-frost|mage-frost": {
+            "games": 89,
+            "p1Wins": 4
+          },
+          "mage-frost|mage": {
+            "games": 81,
+            "p1Wins": 13
+          },
+          "mage-frost|paladin-control": {
+            "games": 106,
+            "p1Wins": 42
+          },
+          "mage-frost|paladin": {
+            "games": 97,
+            "p1Wins": 43
+          },
+          "mage-frost|priest-combo": {
+            "games": 97,
+            "p1Wins": 31
+          },
+          "mage-frost|priest": {
+            "games": 92,
+            "p1Wins": 13
+          },
+          "mage-frost|warrior-control": {
+            "games": 101,
+            "p1Wins": 19
+          },
+          "mage-frost|warrior": {
+            "games": 95,
+            "p1Wins": 10
+          },
+          "mage|mage-frost": {
+            "games": 114,
+            "p1Wins": 38
+          },
+          "mage|mage": {
+            "games": 97,
+            "p1Wins": 49
+          },
+          "mage|paladin-control": {
+            "games": 97,
+            "p1Wins": 83
+          },
+          "mage|paladin": {
+            "games": 116,
+            "p1Wins": 105
+          },
+          "mage|priest-combo": {
+            "games": 87,
+            "p1Wins": 60
+          },
+          "mage|priest": {
+            "games": 91,
+            "p1Wins": 44
+          },
+          "mage|warrior-control": {
+            "games": 88,
+            "p1Wins": 54
+          },
+          "mage|warrior": {
+            "games": 86,
+            "p1Wins": 54
+          },
+          "paladin-control|mage-frost": {
+            "games": 96,
+            "p1Wins": 28
+          },
+          "paladin-control|mage": {
+            "games": 96,
+            "p1Wins": 22
+          },
+          "paladin-control|paladin-control": {
+            "games": 94,
+            "p1Wins": 59
+          },
+          "paladin-control|paladin": {
+            "games": 107,
+            "p1Wins": 64
+          },
+          "paladin-control|priest-combo": {
+            "games": 96,
+            "p1Wins": 60
+          },
+          "paladin-control|priest": {
+            "games": 100,
+            "p1Wins": 35
+          },
+          "paladin-control|warrior-control": {
+            "games": 98,
+            "p1Wins": 35
+          },
+          "paladin-control|warrior": {
+            "games": 98,
+            "p1Wins": 25
+          },
+          "paladin|mage-frost": {
+            "games": 91,
+            "p1Wins": 39
+          },
+          "paladin|mage": {
+            "games": 85,
+            "p1Wins": 29
+          },
+          "paladin|paladin-control": {
+            "games": 92,
+            "p1Wins": 67
+          },
+          "paladin|paladin": {
+            "games": 85,
+            "p1Wins": 65
+          },
+          "paladin|priest-combo": {
+            "games": 96,
+            "p1Wins": 60
+          },
+          "paladin|priest": {
+            "games": 90,
+            "p1Wins": 41
+          },
+          "paladin|warrior-control": {
+            "games": 79,
+            "p1Wins": 48
+          },
+          "paladin|warrior": {
+            "games": 83,
+            "p1Wins": 37
+          },
+          "priest-combo|mage-frost": {
+            "games": 99,
+            "p1Wins": 27
+          },
+          "priest-combo|mage": {
+            "games": 93,
+            "p1Wins": 34
+          },
+          "priest-combo|paladin-control": {
+            "games": 92,
+            "p1Wins": 68
+          },
+          "priest-combo|paladin": {
+            "games": 80,
+            "p1Wins": 58
+          },
+          "priest-combo|priest-combo": {
+            "games": 80,
+            "p1Wins": 55
+          },
+          "priest-combo|priest": {
+            "games": 104,
+            "p1Wins": 40
+          },
+          "priest-combo|warrior-control": {
+            "games": 104,
+            "p1Wins": 51
+          },
+          "priest-combo|warrior": {
+            "games": 75,
+            "p1Wins": 19
+          },
+          "priest|mage-frost": {
+            "games": 87,
+            "p1Wins": 40
+          },
+          "priest|mage": {
+            "games": 94,
+            "p1Wins": 57
+          },
+          "priest|paladin-control": {
+            "games": 101,
+            "p1Wins": 97
+          },
+          "priest|paladin": {
+            "games": 99,
+            "p1Wins": 91
+          },
+          "priest|priest-combo": {
+            "games": 97,
+            "p1Wins": 85
+          },
+          "priest|priest": {
+            "games": 109,
+            "p1Wins": 84
+          },
+          "priest|warrior-control": {
+            "games": 105,
+            "p1Wins": 82
+          },
+          "priest|warrior": {
+            "games": 73,
+            "p1Wins": 54
+          },
+          "warrior-control|mage-frost": {
+            "games": 93,
+            "p1Wins": 55
+          },
+          "warrior-control|mage": {
+            "games": 91,
+            "p1Wins": 36
+          },
+          "warrior-control|paladin-control": {
+            "games": 67,
+            "p1Wins": 58
+          },
+          "warrior-control|paladin": {
+            "games": 83,
+            "p1Wins": 64
+          },
+          "warrior-control|priest-combo": {
+            "games": 93,
+            "p1Wins": 71
+          },
+          "warrior-control|priest": {
+            "games": 94,
+            "p1Wins": 41
+          },
+          "warrior-control|warrior-control": {
+            "games": 116,
+            "p1Wins": 70
+          },
+          "warrior-control|warrior": {
+            "games": 94,
+            "p1Wins": 46
+          },
+          "warrior|mage-frost": {
+            "games": 90,
+            "p1Wins": 58
+          },
+          "warrior|mage": {
+            "games": 94,
+            "p1Wins": 48
+          },
+          "warrior|paladin-control": {
+            "games": 109,
+            "p1Wins": 105
+          },
+          "warrior|paladin": {
+            "games": 91,
+            "p1Wins": 87
+          },
+          "warrior|priest-combo": {
+            "games": 101,
+            "p1Wins": 94
+          },
+          "warrior|priest": {
+            "games": 100,
+            "p1Wins": 75
+          },
+          "warrior|warrior-control": {
+            "games": 80,
+            "p1Wins": 54
+          },
+          "warrior|warrior": {
+            "games": 92,
+            "p1Wins": 83
+          },
+          "proof-mage|proof-mage": {
+            "games": 1544,
+            "p1Wins": 235
+          },
+          "proof-mage|proof-warrior": {
+            "games": 1456,
+            "p1Wins": 248
+          },
+          "proof-warrior|proof-mage": {
+            "games": 1480,
+            "p1Wins": 589
+          },
+          "proof-warrior|proof-warrior": {
+            "games": 1520,
+            "p1Wins": 566
+          },
+          "core-2026-1|core-2026-1": {
+            "games": 171,
+            "p1Wins": 91
+          },
+          "core-2026-1|core-2026-2": {
+            "games": 178,
+            "p1Wins": 98
+          },
+          "core-2026-1|core-2026-3": {
+            "games": 156,
+            "p1Wins": 67
+          },
+          "core-2026-1|core-2026-4": {
+            "games": 169,
+            "p1Wins": 93
+          },
+          "core-2026-1|core-reprints-1": {
+            "games": 170,
+            "p1Wins": 129
+          },
+          "core-2026-1|core-reprints-2": {
+            "games": 190,
+            "p1Wins": 71
+          },
+          "core-2026-2|core-2026-1": {
+            "games": 159,
+            "p1Wins": 74
+          },
+          "core-2026-2|core-2026-2": {
+            "games": 148,
+            "p1Wins": 84
+          },
+          "core-2026-2|core-2026-3": {
+            "games": 175,
+            "p1Wins": 77
+          },
+          "core-2026-2|core-2026-4": {
+            "games": 159,
+            "p1Wins": 62
+          },
+          "core-2026-2|core-reprints-1": {
+            "games": 165,
+            "p1Wins": 112
+          },
+          "core-2026-2|core-reprints-2": {
+            "games": 180,
+            "p1Wins": 39
+          },
+          "core-2026-3|core-2026-1": {
+            "games": 142,
+            "p1Wins": 96
+          },
+          "core-2026-3|core-2026-2": {
+            "games": 165,
+            "p1Wins": 98
+          },
+          "core-2026-3|core-2026-3": {
+            "games": 162,
+            "p1Wins": 116
+          },
+          "core-2026-3|core-2026-4": {
+            "games": 164,
+            "p1Wins": 117
+          },
+          "core-2026-3|core-reprints-1": {
+            "games": 156,
+            "p1Wins": 130
+          },
+          "core-2026-3|core-reprints-2": {
+            "games": 180,
+            "p1Wins": 82
+          },
+          "core-2026-4|core-2026-1": {
+            "games": 165,
+            "p1Wins": 106
+          },
+          "core-2026-4|core-2026-2": {
+            "games": 149,
+            "p1Wins": 93
+          },
+          "core-2026-4|core-2026-3": {
+            "games": 154,
+            "p1Wins": 104
+          },
+          "core-2026-4|core-2026-4": {
+            "games": 183,
+            "p1Wins": 113
+          },
+          "core-2026-4|core-reprints-1": {
+            "games": 175,
+            "p1Wins": 157
+          },
+          "core-2026-4|core-reprints-2": {
+            "games": 157,
+            "p1Wins": 103
+          },
+          "core-reprints-1|core-2026-1": {
+            "games": 157,
+            "p1Wins": 41
+          },
+          "core-reprints-1|core-2026-2": {
+            "games": 183,
+            "p1Wins": 39
+          },
+          "core-reprints-1|core-2026-3": {
+            "games": 157,
+            "p1Wins": 35
+          },
+          "core-reprints-1|core-2026-4": {
+            "games": 185,
+            "p1Wins": 40
+          },
+          "core-reprints-1|core-reprints-1": {
+            "games": 146,
+            "p1Wins": 45
+          },
+          "core-reprints-1|core-reprints-2": {
+            "games": 172,
+            "p1Wins": 1
+          },
+          "core-reprints-2|core-2026-1": {
+            "games": 194,
+            "p1Wins": 139
+          },
+          "core-reprints-2|core-2026-2": {
+            "games": 185,
+            "p1Wins": 134
+          },
+          "core-reprints-2|core-2026-3": {
+            "games": 164,
+            "p1Wins": 136
+          },
+          "core-reprints-2|core-2026-4": {
+            "games": 159,
+            "p1Wins": 124
+          },
+          "core-reprints-2|core-reprints-1": {
+            "games": 151,
+            "p1Wins": 145
+          },
+          "core-reprints-2|core-reprints-2": {
+            "games": 175,
+            "p1Wins": 101
+          }
+        },
+        "matchMatrixRound": {
+          "mage-frost|mage-frost": {
+            "games": 36,
+            "p1Wins": 1
+          },
+          "mage-frost|mage": {
+            "games": 31,
+            "p1Wins": 6
+          },
+          "mage-frost|paladin-control": {
+            "games": 34,
+            "p1Wins": 9
+          },
+          "mage-frost|paladin": {
+            "games": 36,
+            "p1Wins": 14
+          },
+          "mage-frost|priest-combo": {
+            "games": 34,
+            "p1Wins": 14
+          },
+          "mage-frost|priest": {
+            "games": 30,
+            "p1Wins": 6
+          },
+          "mage-frost|warrior-control": {
+            "games": 27,
+            "p1Wins": 3
+          },
+          "mage-frost|warrior": {
+            "games": 30,
+            "p1Wins": 3
+          },
+          "mage|mage-frost": {
+            "games": 33,
+            "p1Wins": 10
+          },
+          "mage|mage": {
+            "games": 35,
+            "p1Wins": 20
+          },
+          "mage|paladin-control": {
+            "games": 38,
+            "p1Wins": 33
+          },
+          "mage|paladin": {
+            "games": 34,
+            "p1Wins": 29
+          },
+          "mage|priest-combo": {
+            "games": 29,
+            "p1Wins": 17
+          },
+          "mage|priest": {
+            "games": 35,
+            "p1Wins": 18
+          },
+          "mage|warrior-control": {
+            "games": 31,
+            "p1Wins": 20
+          },
+          "mage|warrior": {
+            "games": 24,
+            "p1Wins": 18
+          },
+          "paladin-control|mage-frost": {
+            "games": 36,
+            "p1Wins": 7
+          },
+          "paladin-control|mage": {
+            "games": 35,
+            "p1Wins": 11
+          },
+          "paladin-control|paladin-control": {
+            "games": 26,
+            "p1Wins": 17
+          },
+          "paladin-control|paladin": {
+            "games": 35,
+            "p1Wins": 20
+          },
+          "paladin-control|priest-combo": {
+            "games": 28,
+            "p1Wins": 18
+          },
+          "paladin-control|priest": {
+            "games": 30,
+            "p1Wins": 11
+          },
+          "paladin-control|warrior-control": {
+            "games": 29,
+            "p1Wins": 10
+          },
+          "paladin-control|warrior": {
+            "games": 32,
+            "p1Wins": 15
+          },
+          "paladin|mage-frost": {
+            "games": 26,
+            "p1Wins": 15
+          },
+          "paladin|mage": {
+            "games": 41,
+            "p1Wins": 16
+          },
+          "paladin|paladin-control": {
+            "games": 24,
+            "p1Wins": 18
+          },
+          "paladin|paladin": {
+            "games": 36,
+            "p1Wins": 29
+          },
+          "paladin|priest-combo": {
+            "games": 43,
+            "p1Wins": 34
+          },
+          "paladin|priest": {
+            "games": 29,
+            "p1Wins": 12
+          },
+          "paladin|warrior-control": {
+            "games": 27,
+            "p1Wins": 15
+          },
+          "paladin|warrior": {
+            "games": 24,
+            "p1Wins": 13
+          },
+          "priest-combo|mage-frost": {
+            "games": 34,
+            "p1Wins": 7
+          },
+          "priest-combo|mage": {
+            "games": 30,
+            "p1Wins": 13
+          },
+          "priest-combo|paladin-control": {
+            "games": 25,
+            "p1Wins": 13
+          },
+          "priest-combo|paladin": {
+            "games": 27,
+            "p1Wins": 19
+          },
+          "priest-combo|priest-combo": {
+            "games": 26,
+            "p1Wins": 19
+          },
+          "priest-combo|priest": {
+            "games": 43,
+            "p1Wins": 14
+          },
+          "priest-combo|warrior-control": {
+            "games": 41,
+            "p1Wins": 18
+          },
+          "priest-combo|warrior": {
+            "games": 20,
+            "p1Wins": 6
+          },
+          "priest|mage-frost": {
+            "games": 27,
+            "p1Wins": 10
+          },
+          "priest|mage": {
+            "games": 24,
+            "p1Wins": 15
+          },
+          "priest|paladin-control": {
+            "games": 37,
+            "p1Wins": 36
+          },
+          "priest|paladin": {
+            "games": 27,
+            "p1Wins": 25
+          },
+          "priest|priest-combo": {
+            "games": 23,
+            "p1Wins": 19
+          },
+          "priest|priest": {
+            "games": 34,
+            "p1Wins": 25
+          },
+          "priest|warrior-control": {
+            "games": 40,
+            "p1Wins": 34
+          },
+          "priest|warrior": {
+            "games": 23,
+            "p1Wins": 15
+          },
+          "warrior-control|mage-frost": {
+            "games": 36,
+            "p1Wins": 26
+          },
+          "warrior-control|mage": {
+            "games": 37,
+            "p1Wins": 17
+          },
+          "warrior-control|paladin-control": {
+            "games": 21,
+            "p1Wins": 15
+          },
+          "warrior-control|paladin": {
+            "games": 32,
+            "p1Wins": 26
+          },
+          "warrior-control|priest-combo": {
+            "games": 28,
+            "p1Wins": 22
+          },
+          "warrior-control|priest": {
+            "games": 28,
+            "p1Wins": 10
+          },
+          "warrior-control|warrior-control": {
+            "games": 41,
+            "p1Wins": 24
+          },
+          "warrior-control|warrior": {
+            "games": 37,
+            "p1Wins": 16
+          },
+          "warrior|mage-frost": {
+            "games": 29,
+            "p1Wins": 19
+          },
+          "warrior|mage": {
+            "games": 29,
+            "p1Wins": 14
+          },
+          "warrior|paladin-control": {
+            "games": 32,
+            "p1Wins": 29
+          },
+          "warrior|paladin": {
+            "games": 25,
+            "p1Wins": 25
+          },
+          "warrior|priest-combo": {
+            "games": 35,
+            "p1Wins": 32
+          },
+          "warrior|priest": {
+            "games": 32,
+            "p1Wins": 27
+          },
+          "warrior|warrior-control": {
+            "games": 28,
+            "p1Wins": 19
+          },
+          "warrior|warrior": {
+            "games": 31,
+            "p1Wins": 27
+          },
+          "proof-mage|proof-mage": {
+            "games": 484,
+            "p1Wins": 81
+          },
+          "proof-mage|proof-warrior": {
+            "games": 508,
+            "p1Wins": 77
+          },
+          "proof-warrior|proof-mage": {
+            "games": 498,
+            "p1Wins": 182
+          },
+          "proof-warrior|proof-warrior": {
+            "games": 510,
+            "p1Wins": 198
+          },
+          "core-2026-1|core-2026-1": {
+            "games": 65,
+            "p1Wins": 39
+          },
+          "core-2026-1|core-2026-2": {
+            "games": 54,
+            "p1Wins": 33
+          },
+          "core-2026-1|core-2026-3": {
+            "games": 54,
+            "p1Wins": 18
+          },
+          "core-2026-1|core-2026-4": {
+            "games": 46,
+            "p1Wins": 22
+          },
+          "core-2026-1|core-reprints-1": {
+            "games": 53,
+            "p1Wins": 40
+          },
+          "core-2026-1|core-reprints-2": {
+            "games": 58,
+            "p1Wins": 18
+          },
+          "core-2026-2|core-2026-1": {
+            "games": 56,
+            "p1Wins": 26
+          },
+          "core-2026-2|core-2026-2": {
+            "games": 49,
+            "p1Wins": 27
+          },
+          "core-2026-2|core-2026-3": {
+            "games": 52,
+            "p1Wins": 26
+          },
+          "core-2026-2|core-2026-4": {
+            "games": 54,
+            "p1Wins": 24
+          },
+          "core-2026-2|core-reprints-1": {
+            "games": 59,
+            "p1Wins": 42
+          },
+          "core-2026-2|core-reprints-2": {
+            "games": 60,
+            "p1Wins": 13
+          },
+          "core-2026-3|core-2026-1": {
+            "games": 49,
+            "p1Wins": 32
+          },
+          "core-2026-3|core-2026-2": {
+            "games": 60,
+            "p1Wins": 36
+          },
+          "core-2026-3|core-2026-3": {
+            "games": 53,
+            "p1Wins": 41
+          },
+          "core-2026-3|core-2026-4": {
+            "games": 43,
+            "p1Wins": 29
+          },
+          "core-2026-3|core-reprints-1": {
+            "games": 52,
+            "p1Wins": 45
+          },
+          "core-2026-3|core-reprints-2": {
+            "games": 57,
+            "p1Wins": 24
+          },
+          "core-2026-4|core-2026-1": {
+            "games": 46,
+            "p1Wins": 27
+          },
+          "core-2026-4|core-2026-2": {
+            "games": 52,
+            "p1Wins": 32
+          },
+          "core-2026-4|core-2026-3": {
+            "games": 51,
+            "p1Wins": 33
+          },
+          "core-2026-4|core-2026-4": {
+            "games": 74,
+            "p1Wins": 48
+          },
+          "core-2026-4|core-reprints-1": {
+            "games": 66,
+            "p1Wins": 60
+          },
+          "core-2026-4|core-reprints-2": {
+            "games": 58,
+            "p1Wins": 37
+          },
+          "core-reprints-1|core-2026-1": {
+            "games": 45,
+            "p1Wins": 10
+          },
+          "core-reprints-1|core-2026-2": {
+            "games": 62,
+            "p1Wins": 10
+          },
+          "core-reprints-1|core-2026-3": {
+            "games": 50,
+            "p1Wins": 15
+          },
+          "core-reprints-1|core-2026-4": {
+            "games": 50,
+            "p1Wins": 14
+          },
+          "core-reprints-1|core-reprints-1": {
+            "games": 52,
+            "p1Wins": 11
+          },
+          "core-reprints-1|core-reprints-2": {
+            "games": 64,
+            "p1Wins": 0
+          },
+          "core-reprints-2|core-2026-1": {
+            "games": 73,
+            "p1Wins": 50
+          },
+          "core-reprints-2|core-2026-2": {
+            "games": 60,
+            "p1Wins": 39
+          },
+          "core-reprints-2|core-2026-3": {
+            "games": 55,
+            "p1Wins": 45
+          },
+          "core-reprints-2|core-2026-4": {
+            "games": 54,
+            "p1Wins": 42
+          },
+          "core-reprints-2|core-reprints-1": {
+            "games": 48,
+            "p1Wins": 47
+          },
+          "core-reprints-2|core-reprints-2": {
+            "games": 66,
+            "p1Wins": 33
+          }
+        },
+        "deckWinrates": {
+          "mage-frost": {
+            "games": 1517,
+            "wins": 645
+          },
+          "mage": {
+            "games": 1507,
+            "wins": 929
+          },
+          "paladin-control": {
+            "games": 1543,
+            "wins": 507
+          },
+          "paladin": {
+            "games": 1459,
+            "wins": 567
+          },
+          "priest-combo": {
+            "games": 1474,
+            "wins": 583
+          },
+          "priest": {
+            "games": 1545,
+            "wins": 997
+          },
+          "warrior-control": {
+            "games": 1502,
+            "wins": 799
+          },
+          "warrior": {
+            "games": 1453,
+            "wins": 972
+          },
+          "proof-mage": {
+            "games": 6024,
+            "wins": 2683
+          },
+          "proof-warrior": {
+            "games": 5976,
+            "wins": 3317
+          },
+          "core-2026-1": {
+            "games": 2022,
+            "wins": 989
+          },
+          "core-2026-2": {
+            "games": 1994,
+            "wins": 910
+          },
+          "core-2026-3": {
+            "games": 1937,
+            "wins": 1072
+          },
+          "core-2026-4": {
+            "games": 2002,
+            "wins": 1146
+          },
+          "core-reprints-1": {
+            "games": 1963,
+            "wins": 446
+          },
+          "core-reprints-2": {
+            "games": 2082,
+            "wins": 1436
+          }
+        },
+        "deckWinratesRound": {
+          "mage-frost": {
+            "games": 515,
+            "wins": 218,
+            "winrate": 0.4233
+          },
+          "mage": {
+            "games": 521,
+            "wins": 314,
+            "winrate": 0.6027
+          },
+          "paladin-control": {
+            "games": 488,
+            "wins": 176,
+            "winrate": 0.3607
+          },
+          "paladin": {
+            "games": 502,
+            "wins": 217,
+            "winrate": 0.4323
+          },
+          "priest-combo": {
+            "games": 492,
+            "wins": 180,
+            "winrate": 0.3659
+          },
+          "priest": {
+            "games": 496,
+            "wins": 317,
+            "winrate": 0.6391
+          },
+          "warrior-control": {
+            "games": 524,
+            "wins": 277,
+            "winrate": 0.5286
+          },
+          "warrior": {
+            "games": 462,
+            "wins": 300,
+            "winrate": 0.6494
+          },
+          "proof-mage": {
+            "games": 1974,
+            "wins": 877,
+            "winrate": 0.4443
+          },
+          "proof-warrior": {
+            "games": 2026,
+            "wins": 1123,
+            "winrate": 0.5543
+          },
+          "core-2026-1": {
+            "games": 664,
+            "wins": 319,
+            "winrate": 0.4804
+          },
+          "core-2026-2": {
+            "games": 667,
+            "wins": 318,
+            "winrate": 0.4768
+          },
+          "core-2026-3": {
+            "games": 629,
+            "wins": 344,
+            "winrate": 0.5469
+          },
+          "core-2026-4": {
+            "games": 668,
+            "wins": 379,
+            "winrate": 0.5674
+          },
+          "core-reprints-1": {
+            "games": 653,
+            "wins": 145,
+            "winrate": 0.2221
+          },
+          "core-reprints-2": {
+            "games": 719,
+            "wins": 494,
+            "winrate": 0.6871
+          }
+        }
+      },
+      "calibration": {
+        "method": "牌组×牌组经验胜率先验（Laplace 平滑 α=1）；held-out 上算 Brier 与 logloss；无深度网络/逐决策权重",
+        "baseWinrate": 0.5,
+        "priorPairs": 104,
+        "brier": 0.25,
+        "logloss": 0.69315,
+        "heldOutGames": 300
+      },
+      "heldOut": {
+        "suite": "standard-batch-1",
+        "greedyGames": 300,
+        "greedyFirstSideWinrate": 0.5667,
+        "randomGames": 300,
+        "randomFirstSideWinrate": 0.5467
+      },
+      "cumulative": {
+        "kamidaiSamples": 162165,
+        "ssDecisionSamples": 1185141,
+        "ssPositionSamples": 306392,
+        "totalSamples": 3431975
+      }
+    }
+  ],
+  "cumulative": {
+    "kamidaiSamples": 162165,
+    "ssDecisionSamples": 1185141,
+    "ssPositionSamples": 306392
+  },
+  "grandTotalSamples": 3431975,
+  "sampleDefinition": {
+    "decisionSample": "每局 actions 数之和（每次选定一个合法任务）",
+    "positionSample": "每局 turns 数之和（每个回合一个局面）"
+  },
+  "linkageNote": "KAMIDAI expert-weights/deck-intel 仅作为套牌抽样先验与胜率校准；SoloStone 引擎内选牌由 greedy/random/first 策略完成，无 JS 权重逐决策驱动 C#。"
+}

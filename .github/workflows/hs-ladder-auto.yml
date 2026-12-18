@@ -53,18 +53,19 @@ jobs:
             fi
           fi
 
-      - name: v6.3 抓取职业选手赛事牌表 + 隐藏信息协议 AI 世代自训练（定时/手动才重训；push 直接用仓库内权重）
+      - name: v6.5 抓取职业选手赛事牌表 + 重建卡组库（天梯/职业/历史）+ 场景化 AI 世代自训练（定时/手动才重训；push 直接用仓库内权重）
         run: |
           set +e
           node scripts/fetch-pro-data.mjs
+          node scripts/v65-build-deckdb.mjs
           if [ "${{ github.event_name }}" != "push" ]; then
-            node scripts/v63-hidden-train.mjs 2 12000 100 0.52
+            node scripts/v65-mastery-train.mjs 2 12000 100 0.52
             code=$?
             if [ $code -ne 0 ]; then
-              echo "::warning::隐藏信息协议世代训练未全部过门禁（退出码 $code），继续使用当前权重"
+              echo "::warning::v6.5 场景化世代训练未全部过门禁（退出码 $code），继续使用当前权重"
             fi
           else
-            echo "push 构建：使用仓库内 v6.3 隐藏信息协议权重（不覆盖 8 代训练成果）"
+            echo "push 构建：使用仓库内 v6.5 隐藏信息+对手推断权重（不覆盖完整训练成果）"
           fi
 
       - name: 重算 AI 全卡组熟练度与权重
@@ -100,6 +101,24 @@ jobs:
       - name: v6.3 隐藏信息协议自检（特征不偷看对手手牌/牌库，推演做信念采样）
         run: node scripts/v63-hidden-test.mjs
 
+      - name: v6.5 对手卡组推断 / 斩杀 / 留牌 / 孤注一掷 / 卡组深度分析 / 快速自对弈适配自检
+        run: node scripts/v65-test.mjs
+
+      - name: 第 4 批关键词逐词单测（excavate/finale/tourist/fabled/quickdraw/overheal/dormant/reborn/colossal/infuse/corrupt/forge/kindred/spellburst/echo/manathirst/tradeable/magnetic）
+        run: |
+          node scripts/v66-kw-a-test.mjs
+          node scripts/v66-kw-b-test.mjs
+          node scripts/v66-kw-c1-test.mjs
+          node scripts/v66-kw-c2-test.mjs
+          node scripts/v66-kw-c3-test.mjs
+
+      - name: 全卡逐张效果测试（可收集 7543 + 衍生物 4049）与 v6.5 附加自检
+        run: |
+          node scripts/v65-fullcard-test.mjs
+          node scripts/v65-intel-test.mjs
+          node scripts/v65-analysis-test.mjs
+          node scripts/v65-historical-test.mjs
+
       - name: Vite 构建
         run: node node_modules/vite/bin/vite.js build
 
@@ -115,7 +134,7 @@ jobs:
         run: |
           git config user.name "kamidai-ladder-bot"
           git config user.email "kamidai-ladder-bot@users.noreply.github.com"
-          git add public/v5/hs src/v5/hs-ladder-data.js src/v5/expert-weights.js training/expert-train.json data/hearthstone public/v5/hero_*.jpg public/v5/art_*.jpg 2>/dev/null || true
+          git add public/v5/hs src/v5/deck-db.js src/v5/hs-ladder-data.js src/v5/expert-weights.js training/expert-train.json data/hearthstone public/v5/hero_*.jpg public/v5/art_*.jpg 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "天梯数据无变化，跳过提交"
           else

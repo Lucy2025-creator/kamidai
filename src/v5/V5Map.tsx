@@ -7,7 +7,7 @@ import { V5_CARDS, HEROES } from './cards.js';
 import { V5Card, Crest } from './ui/V5Card.tsx';
 import { RelicIcon } from './ui/V5Relic.tsx';
 import { tip } from './ui/Tips.tsx';
-import { CLS_META, STATUS_META } from './ui/meta.js';
+import { CLS_META } from './ui/meta.js';
 
 const ACT_BLURB = [
   '樱落城 · 绯樱纷飞的城下町，妖物在月色中骚动。',
@@ -17,11 +17,11 @@ const ACT_BLURB = [
 const NODE_TIPS = {
   monster: '战斗：普通敌人会依据你的牌组强度动态调整牌组。胜利恢复部分生命，并获得灵玉与选牌奖励。',
   elite: '精英：更强的对手与更厚的牌组，但胜利后必掉遗物并有更高概率出现已升级卡牌。',
-  event: '未知事件：踏入后触发一段随机事件，可能获得卡牌、遗物、状态或付出代价。',
+  event: '未知事件：踏入后触发一段随机事件，可能获得卡牌、遗物或灵玉，也可能付出代价。',
   shop: '商店：用灵玉购买卡牌、遗物、药水，也可以付费删去一张牌。',
   rest: '营火：休息恢复 30% 最大生命，或锻造永久升级一张牌。',
   treasure: '宝箱：打开后获得灵玉与一件随机遗物。',
-  shrine: '神龛：特殊的祝福事件——可随机获得 2 层力量/敏捷/再生，或恢复 8 点生命。',
+  shrine: '神龛：特殊的祝福事件——可随机获得最大生命、灵玉或恢复生命。',
   forge: '锻造坊：流浪铁匠的居所，可付费升级卡牌或购买遗物。',
   gamble: '赌坊：押 20 灵玉赌一把，有机会赢回 45 灵玉。',
   boss: '首领：每一幕的最终战。胜利后恢复生命、获得大量灵玉与稀有奖励，并进入下一幕。',
@@ -38,11 +38,10 @@ export function V5RunBar({ run, onDeck, onAbandon, right = null }) {
   const hero = HEROES[run.heroId];
   const hpPct = Math.max(0, Math.min(100, (run.hp / run.maxHp) * 100));
   const cap = potionCap(run);
-  const statuses = Object.entries(run.statuses || {}).filter(([, v]) => v > 0);
   return (
     <div className="v5-runbar">
       <div className="v5-runbar-left">
-        <div className="v5-rb-hero" {...tip(<div className="v5-tiphero" style={{ '--cls': meta.color }}><div className="v5-tiphero-head"><b>{hero.name}</b><span>{hero.title}</span></div><p className="v5-tiphero-story">{hero.story}</p>{hero.passive && <div className="v5-tiphero-passive"><b>职业被动 · {hero.passive.label}</b><p>{hero.passive.text}</p></div>}<div className="v5-tiphero-power"><span className="v5-tiphero-cost">{hero.power.cost}</span><div><b>英雄技能 · {hero.power.name}</b><p>{hero.power.text}</p></div></div></div>, { w: 300 })}>
+        <div className="v5-rb-hero" {...tip(<div className="v5-tiphero" style={{ '--cls': meta.color }}><div className="v5-tiphero-head"><b>{hero.name}</b><span>{hero.title}</span></div><p className="v5-tiphero-story">{hero.story}</p><div className="v5-tiphero-power"><span className="v5-tiphero-cost">{hero.power.cost}</span><div><b>英雄技能 · {hero.power.name}</b><p>{hero.power.text}</p></div></div></div>, { w: 300 })}>
           <img src={meta.hero} alt="" draggable={false} />
           <span>{hero.name}</span>
         </div>
@@ -50,11 +49,6 @@ export function V5RunBar({ run, onDeck, onAbandon, right = null }) {
           <div className="v5-rb-hpbar"><i style={{ width: hpPct + '%' }} /></div>
           <b>{run.hp}/{run.maxHp}</b>
         </div>
-        {statuses.length > 0 && (
-          <div className="v5-rb-status">
-            {statuses.map(([k, v]) => { const m = STATUS_META[k]; if (!m) return null; return <span key={k} className="v5-status" style={{ '--stc': m.color }} {...tip(<div className="v5-tipsmall"><b>{m.icon} {m.name} ×{v}</b><p>{m.desc}</p><p className="dim">事件 / 神龛获得，每场战斗开局自动附加。</p></div>)}><b>{m.icon}</b><i>{v}</i></span>; })}
-          </div>
-        )}
         <div className="v5-rb-gold" {...tip(<div className="v5-tipsmall"><b>灵玉 {run.gold}</b><p>远征内货币：商店消费、事件、赌坊、锻造坊通用。</p></div>)}>◈ {run.gold}</div>
         <div className="v5-rb-pot" title="药水栏">
           {Array.from({ length: cap }, (_, i) => {

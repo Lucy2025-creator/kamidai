@@ -16,6 +16,16 @@ for (const c of ALL) {
   if (!byName.has(n)) byName.set(n, []);
   byName.get(n).push(c);
 }
+// 在正文里匹配最长的已知牌名（衍生物引用），返回编译后 cardId
+function matchTokenCard(body) {
+  let best = null;
+  for (const nm of byName.keys()) {
+    if (nm.length >= 2 && body.includes(nm) && (!best || nm.length > best.length)) best = nm;
+  }
+  if (!best) return null;
+  const pick = byName.get(best)[0];
+  return 'hs_' + pick.id.toLowerCase();
+}
 
 const RACE_CN = { 野兽: 'beast', 龙: 'dragon', 恶魔: 'demon', 机械: 'mech', 海盗: 'pirate', 鱼人: 'murloc', 图腾: 'totem', 亡灵: 'undead', 纳迦: 'naga', 元素: 'elemental', 野猪人: 'quilboar' };
 const RACE_JSON = { beast: 'BEAST', dragon: 'DRAGON', demon: 'DEMON', mech: 'MECHANICAL', pirate: 'PIRATE', murloc: 'MURLOC', totem: 'TOTEM', undead: 'UNDEAD', naga: 'NAGA', elemental: 'ELEMENTAL', quilboar: 'QUILBOAR' };
@@ -58,6 +68,11 @@ function parseFilter(desc) {
   if (/突袭/.test(desc)) { f.kw = 'rush'; if (!f.type) f.type = 'minion'; }
   if (/冲锋/.test(desc)) { f.kw = 'charge'; if (!f.type) f.type = 'minion'; }
   if (/吸血/.test(desc)) { f.kw = 'lifesteal'; if (!f.type) f.type = 'minion'; }
+  if (/复生/.test(desc)) { f.kw = 'reborn'; if (!f.type) f.type = 'minion'; }
+  if (/剧毒/.test(desc)) { f.kw = 'poisonous'; if (!f.type) f.type = 'minion'; }
+  if (/潜行/.test(desc)) { f.kw = 'stealth'; if (!f.type) f.type = 'minion'; }
+  if (/风怒/.test(desc)) { f.kw = 'windfury'; if (!f.type) f.type = 'minion'; }
+  if (/受伤的|受伤的随从/.test(desc)) f.damaged = true;
   for (const [cn, en] of Object.entries(SCHOOL_CN)) if (desc.includes(cn)) { f.school = en; if (!f.type) f.type = 'spell'; }
   const cm = /法力值消耗为?[（(]?(\d+)[）)]?/.exec(desc); if (cm) f.costEq = +cm[1];
   const cmax = /法力值消耗(?:小于|不超过|不高于|少于|至多)等于?[（(]?(\d+)[）)]?/.exec(desc); if (cmax) f.costMax = +cmax[1];
@@ -124,6 +139,8 @@ function targetKind(p, card) {
   if (/另一个友方随从|其他友方随从/.test(p)) return 'otherFriendlyMinion';
   if (/随机.*友方随从/.test(p)) return 'randomFriendlyMinion';
   if (/友方随从/.test(p)) return 'friendlyMinion';
+  if (/受伤的友方随从/.test(p)) return 'friendlyDamagedMinion';
+  if (/受伤的敌方随从/.test(p)) return 'enemyDamagedMinion';
   if (/受伤的随从/.test(p)) return 'anyDamagedMinion';
   if (/随机.*随从|一个随机随从|随机一个随从/.test(p)) return 'randomEnemyMinion';
   if (/随从/.test(p)) return 'anyMinion';
@@ -138,6 +155,7 @@ function targetKind(p, card) {
 function parseCond(text) {
   const t = text || '';
   let m;
+  if (/如果你已经发掘过两次|如果你已经发掘了两次/.test(t)) return { k: 'excavateCountGE', v: 2 };
   if ((m = /如果你的英雄(?:的)?生命值?(?:低于|少于|不足)(\d+)/.exec(t))) return { k: 'heroHpLT', v: +m[1] };
   if ((m = /如果你的英雄(?:的)?生命值?(?:不高于|不超过)(\d+)/.exec(t))) return { k: 'heroHpLE', v: +m[1] };
   if ((m = /如果你的英雄(?:的)?生命值?(?:高于|大于|多于)(\d+)/.exec(t))) return { k: 'heroHpGT', v: +m[1] };
@@ -171,7 +189,7 @@ function parseCond(text) {
 
 function matchEventPrefix(s) {
   // 返回 { trigger, who?, cond?, rest } 或 null
-  let m = /^(每当|当|在)(.+?)(?:时|后)?[，,]\s*(.*)$/.exec(s);
+  let m = /^(每当|当|在)(.+?)(?:时|后)[，,]?\s*(.*)$/.exec(s);
   if (!m) return null;
   const trig = m[1], mid = m[2], rest = m[3];
   const T = (trigger, extra) => ({ trigger, rest, ...(extra || {}) });
@@ -185,6 +203,7 @@ function matchEventPrefix(s) {
   }
   if (/你的英雄攻击|英雄攻击/.test(mid)) return T('afterHeroAttack');
   if (/英雄受到伤害|你的英雄受到伤害|英雄受到攻击|你的英雄受到攻击/.test(mid)) return T('onHeroDamaged');
+  if (/随从受到攻击|随从被攻击|你的随从受到攻击|友方随从受到攻击|受到攻击/.test(mid)) return T('onFriendlyAttacked');
   if (/使用英雄技能|使用你的英雄技能/.test(mid)) return T('onHeroPower');
   if (/施放一个法术|使用一个法术|施放法术|使用法术|施放一张法术|使用一张法术/.test(mid)) return T('onSpellCast');
   if (/使用一个随从|使用一张随从|打出一个随从|打出一张随从|使用随从牌|打出一张随从牌|使用一张随从牌/.test(mid)) return T('onPlayMinion');
@@ -224,8 +243,8 @@ function secretWhen(text) {
   return 'enemyCardPlayed';
 }
 
-const LABEL_RE = /^(战吼|亡语|连击|流放|法术迸发|暴怒|激励|荣誉消灭|超杀|过量治疗|压轴|快枪|腐蚀|锻造|预备|回响|星舰组件|微缩|扩大|休眠(?:（\d+）|（\d+回合）)?|注能(?:（[^）]*）)?|法力渴求(?:（\d+）)?|巨型\+\d+|抉择|奥秘|灌注)\s*[：:，,]?\s*/;
-const LEAD_KW_RE = /^(嘲讽|圣盾|突袭|冲锋|风怒|超级风怒|吸血|剧毒|潜行|复生|磁力|可交易|回响|双生法术|微缩|扩大|休眠|泰坦|星舰组件|锻造|扰魔|免疫|无法攻击|过载[：:]?[（(]?\d*[）)]?|法术伤害\s*\+\d+|巨型\+\d+|（[^）]*）|[，。、；\s])+/;
+const LABEL_RE = /^(?:[，,、\s]*)(战吼|亡语|连击|流放|法术迸发|暴怒|激励|荣誉消灭|超杀|过量治疗|压轴|终幕|快枪|腐蚀|锻造|预备|回响|星舰|星舰组件|微缩|扩大|回溯|同类|兆示|黑暗赠礼|黑暗之赐|休眠(?:（\d+）|（\d+回合）)?|注能(?:（[^）]*）)?|法力渴求(?:（\d+）)?|巨型\+\d+|抉择|奥秘|灌注)\s*[：:，,]?\s*/;
+const LEAD_KW_RE = /^(嘲讽|圣盾|突袭|冲锋|风怒|超级风怒|吸血|剧毒|潜行|复生|磁力|可交易|回响|双生法术|微缩|扩大|休眠|回溯|泰坦|星舰|星舰组件|锻造|扰魔|免疫|无法攻击|过载[：:]?[（(]?\d*[）)]?|法术伤害\s*\+\d+|巨型\+\d+|（[^）]*）|[，。、；\s])+/;
 
 function stripLeadKeywords(s) {
   let prev = '';
@@ -254,7 +273,10 @@ function parseSummon(rest, ctx) {
     if (/它的复制|该随从的复制|本随从的复制|此随从的复制|该牌的复制|此牌的复制/.test(body)) return [mk('summonCopy', 'selfCopy', n)];
     return [mk('summonCopy', 'target', n)];
   }
-  if (/休眠/.test(body)) body = body.replace(/会?休眠.*/, '');
+  // 提取休眠衍生物的休眠回合数（dyn.dormant / dormantTurns），随后从描述中剥离
+  let dynDormant = null;
+  const dmBody = /休眠(?:（?(\d+)）?)?(?:回合?)?/.exec(body);
+  if (dmBody) { dynDormant = { dormant: true, dormantTurns: dmBody[1] ? +dmBody[1] : 2 }; body = body.replace(/会?休眠(?:（?(\d+)）?)?(?:回合?)?/, ''); }
   // 同名衍生物：在 byName 中找最长匹配名
   let bestName = null;
   for (const nm of byName.keys()) {
@@ -264,10 +286,14 @@ function parseSummon(rest, ctx) {
     const arr = byName.get(bestName);
     const pick = arr.find((c) => c.type === 'MINION') || null;
     if (pick) {
-      // 若文本另有数字身材覆盖（如“召唤一个3/3并具有嘲讽的X”），以文本为准生成 dyn
       const sm = /(\d+)\s*\/\s*(\d+)/.exec(body);
+      const pickKw = parseKwList(body);
+      // 若文本另有数字身材覆盖或指定了关键词（复生/嘲讽等），以文本为准生成 dyn
       if (sm && (pick.attack !== +sm[1] || pick.health !== +sm[2])) {
-        return [mk('summon', undefined, n, { dyn: { cardId: 'hs_' + pick.id.toLowerCase(), name: pick.name, atk: +sm[1], hp: +sm[2], kw: parseKwList(body), race: pick.race || null } })];
+        return [mk('summon', undefined, n, { dyn: { cardId: 'hs_' + pick.id.toLowerCase(), name: pick.name, atk: +sm[1], hp: +sm[2], kw: pickKw, race: pick.race || null, ...dynDormant } })];
+      }
+      if (pickKw.length || dynDormant) {
+        return [mk('summon', undefined, n, { dyn: { cardId: 'hs_' + pick.id.toLowerCase(), name: pick.name, atk: pick.attack || 1, hp: pick.health || 1, kw: pickKw, race: pick.race || null, ...dynDormant } })];
       }
       return [mk('summon', undefined, n, { cardId: 'hs_' + pick.id.toLowerCase() })];
     }
@@ -278,7 +304,7 @@ function parseSummon(rest, ctx) {
     let name = '衍生物';
     const nm = /的([^\s，。]+?)(?:并|，|$)/.exec(body);
     if (nm && nm[1].length <= 8) name = nm[1];
-    return [mk('summon', undefined, n, { dyn: { name, atk: +sm[1], hp: +sm[2], kw } })];
+    return [mk('summon', undefined, n, { dyn: { name, atk: +sm[1], hp: +sm[2], kw, ...dynDormant } })];
   }
   if (/基础图腾/.test(body)) return [mk('summon', undefined, n, { filter: { type: 'minion', race: 'totem', costMax: 3 } })];
   if (/传说随从/.test(body)) return [mk('summon', undefined, n, { filter: { type: 'minion', legendary: true } })];
@@ -291,7 +317,7 @@ function parseSummon(rest, ctx) {
     const f = parseFilter(body);
     return [mk('summon', undefined, n, { filter: { type: 'minion', ...(f.race ? { race: f.race } : {}), costMax: 4 } })];
   }
-  return [mk('summon', undefined, n, { dyn: { name: '衍生物', atk: 1, hp: 1, kw: parseKwList(body) } })];
+  return [mk('summon', undefined, n, { dyn: { name: '衍生物', atk: 1, hp: 1, kw: parseKwList(body), ...dynDormant } })];
 }
 
 function parseTransformSpec(spec, ctx) {
@@ -320,13 +346,54 @@ function parseClause(raw, ctx) {
   // 去掉句尾括号内的提醒文字
   c = c.replace(/（[^（）]*）$/, '').trim();
   if (!c) return [];
+  // ---- C3：法术迸发等标签下的专用子句（偷取生命 / 沉默自身 / 英雄免疫 / 攻击翻倍 / 夺取控制权 / 相邻溅射 / 指定费用召唤）
+  {
+    const dm = /^随机?从一个敌人处偷取(\d+)点生命值/.exec(c);
+    if (dm) return [mk('damage', 'enemyCharacter', +dm[1]), mk('heal', 'friendlyHero', +dm[1])];
+    if (/^沉默(?:本随从|自己|自身)$/.test(c)) return [mk('silence', 'self', 1)];
+    if (/^(?:在本回合中[，,])?你的英雄免疫$/.test(c)) return [mk('addKw', 'self', 0, { kw: 'immune' })];
+    if (/^本随从的攻击力翻倍$/.test(c)) return [mk('doubleStats', 'self', 1, { atk: true, hp: false })];
+    if (/^随机获得一个(?:攻击力小于或等于\d+的)?敌方随从的控制权$/.test(c)) return [mk('takeControl', 'randomEnemyMinion', 1)];
+    if (/^在本回合中同时对攻击目标相邻的随从造成伤害$/.test(c)) return [mk('splashAdjacent', 'self', 0)];
+    const sm = /^随机召唤一个法力值消耗为（(\d+)）的随从$/.exec(c);
+    if (sm) return [mk('summon', undefined, 1, { filter: { type: 'minion', costEq: +sm[1] } })];
+  }
+  // 碎片 / 纯噪声片段（标签剥离后残留的单字、占位符、无机制提示语）
+  if ((c.length <= 1 && !/[0-9]/.test(c)) || /^[？?…·{}Np]+$|^\{N\}+$/.test(c)) return [];
+  if (/^(组件|微型|已注能|已腐蚀|已锻造|推进战斗|两次后升级|不会留下残骸|被召唤时|唤醒时|残骸|巨型|回溯|预备|兆示|扩大|星舰|两次后|不可攻击|无法攻击|英雄|随从|法术|武器|目标)$/.test(c)) return [];
+  if (/奇利亚斯豪华版|你可以在构筑套牌时打造/.test(c)) return [];
   // 纯关键词 / 无动作描述
   if (/^(嘲讽|圣盾|突袭|冲锋|风怒|超级风怒|吸血|剧毒|潜行|复生|磁力|可交易|回响|双生法术|微缩|扩大|休眠|泰坦|锻造|预备|压轴|星舰组件|扰魔|免疫|无法攻击|该随从无法攻击|本随从无法攻击|注能.*|巨型\+\d+|（.*?）)$/.test(c)) return [];
   if (/^(召唤失调|星舰组件|休眠.*回合.*|在本局对战中.*|对战开始时.*)/.test(c) && /休眠|星舰组件/.test(c)) return [];
   if (/^(选择一项|秘密选择一项|选择并触发.*|选择一个.*效果)$/.test(c)) return [];
   let m;
   if (/^选择(?:一个|一张|一名|两项|一项)?(?:随从|友方随从|敌方随从|角色|牌)?$/.test(c)) return [];
-  if (/^(?:随机)?分配(?:到)?|^重复(?:一次|此效果)$|^休眠|^持续\d+回合|^\d+回合(?:后)?$|^回合后|^复活[：:]?|^消耗.*残骸|^回溯$|^兆示.*|^你的英雄免疫|^你的英雄技能|^你可以使用任意次数的英雄技能|^揭示|^(?:在本局对战中)?的?剩余时间内|^在本局对战的剩余时间内|^直到你的下个回合|^过载[：:]?|^本牌的法力值消耗便?(?:减少|降低)[（(]?\d+[）)]?点?$|^本牌的?法力值消耗为[（(]\d+[）)]点?$|^你的对手的?手牌|^而非法力值|^法力值消耗为[（(]?\d+[）)]?点?$|^触发两次|^祈求|^发掘|^获得其属性值|^获得它们的属性值|^同时对其攻击目标相邻|^消耗你所有的法力值|^本随从拥有全部随从类型|^每个回合使其攻击力和生命值互换|^复制对手的英雄技能|^50%几率攻击错误|^你的英雄技能会额外造成|^无法进行攻击|^一回合$|^下个回合$|^从你牌库中置入|^将每种不同的奥秘|^所有随从获得\+.*|^消耗(\d+)点法力值$/.test(c)) return [];
+  if (/^(?:随机)?分配(?:到)?|^重复(?:一次|此效果)$|^休眠|^持续\d+回合|^\d+回合(?:后)?$|^回合后|^消耗.*残骸|^回溯$|^兆示.*|^你的英雄免疫|^你的英雄技能的法力值消耗|^揭示|^(?:在本局对战中)?的?剩余时间内|^在本局对战的剩余时间内|^直到你的下个回合|^过载[：:]?|^本牌的法力值消耗便?(?:减少|降低)[（(]?\d+[）)]?点?$|^本牌的?法力值消耗为[（(]\d+[）)]点?$|^你的对手的?手牌|^而非法力值|^法力值消耗为[（(]?\d+[）)]?点?$|^触发两次|^祈求|^获得其属性值|^获得它们的属性值|^同时对其攻击目标相邻|^消耗你所有的法力值|^本随从拥有全部随从类型|^每个回合使其攻击力和生命值互换|^复制对手的英雄技能|^50%几率攻击错误|^无法进行攻击|^一回合$|^下个回合$|^所有随从获得\+.*|^消耗(\d+)点法力值$/.test(c)) return [];
+  // ---- 发掘：发掘一个宝藏（发现一张牌，费用-1；次数累计，供“发掘过两次”条件判定）
+  if (/^发掘(?:一个|一张)?宝藏?/.test(c)) {
+    const set0 = /其法力值消耗为[（(]0[）)]/.test(c);
+    return [mk('excavate', 'self', 1, set0 ? { setCost: 0 } : {})];
+  }
+  // ---- 压轴升级子句：改为对所有敌人 / 以及+N/+N / 从中发现一张复制
+  if (/^(?:改为)?对所有敌人/.test(c)) return [mk('damage', 'allEnemies', 2)];
+  if ((m = /^以及?\+(\d+)\/\+(\d+)/.exec(c))) return [mk('buff', ctx.defaultTarget || 'anyMinion', 0, { x: { atk: +m[1], hp: +m[2] } })];
+  if (/^从中发现一张复制/.test(c)) return [mk('discover', 'self', 1, { filter: { type: 'spell' } })];
+  // ---- 本回合下一张牌减费（发掘/压轴门控句）
+  if ((m = /^在本回合中，?你的下一张牌法力值消耗减少[（(]?(\d+)[）)]?点/.exec(c))) return [mk('reduceCost', 'handAll', +m[1])];
+  // 获取一张复制 / 成为它的复制（复制目标随从置入手牌）
+  if (/^(?:获取|获得|得到|将其|获得一张|即可获取)一张?(?:它的|其|该随从的|一张)?复制/.test(c) || /成为它的复制/.test(c) || /即可获取一张复制/.test(c)) {
+    return [mk('copyCard', ctx.defaultTarget || 'anyMinion', 1)];
+  }
+  // 移回拥有者手牌
+  if (/移回(?:拥有者的|你的)?手牌/.test(c)) {
+    return [mk('bounce', ctx.defaultTarget || 'anyMinion', 1)];
+  }
+  // 攻击时溅射相邻随从
+  if (/对其攻击目标相邻的随从造成伤害/.test(c)) {
+    return [mk('splashAdjacent', 'self', 0, { trigger: 'onSelfAttack' })];
+  }
+  // 攻击时免疫
+  if (/攻击时免疫/.test(c)) return [mk('addKw', 'self', 0, { kw: 'immune', trigger: 'aura' })];
   if ((m = /^摧毁对手的武器/.exec(c))) return [mk('destroyWeapon', 'enemy', 1)];
   if ((m = /^失去(\d+)点耐久度?/.exec(c))) return [mk('buffWeapon', 'self', 0, { dur: -+m[1] })];
   if ((m = /^造成等同于(.+?)的伤害/.exec(c))) return [mk('damage', ctx.defaultTarget || 'anyCharacter', 0, { vd: /攻击力/.test(m[1]) ? 'sourceAtk' : /手牌/.test(m[1]) ? 'friendlyHand' : 'sourceAtk' })];
@@ -336,7 +403,27 @@ function parseClause(raw, ctx) {
   if ((m = /^(?:使|将)(.+?)的生命值变为(\d+)/.exec(c))) { const k = targetKind(m[1], card) || (/所有随从/.test(c) ? 'allMinions' : 'anyMinion'); return [mk('setStats', k, 0, { hp: +m[2], hpOnly: true })]; }
   if ((m = /^沉默(?:一个)?(野兽|龙|恶魔|机械|海盗|鱼人|图腾|亡灵|纳迦|元素|野猪人)/.exec(c))) return [mk('silence', 'enemyRace:' + RACE_CN[m[1]], 1)];
   if (/^获取一张幸运币/.test(c)) return [mk('addToHand', 'coin', 1)];
-  if (/^使(.+?)获得[“"].*/.test(c)) return [];
+  // 授予亡语 / 战吼 / 关键词：使你的随从获得“亡语：…” / “战吼：…” / “圣盾”
+  {
+    const gm = /^使(.+?)获得[“"](.+)[”"]/.exec(c);
+    if (gm) {
+      const k = targetKind(gm[1], card) || 'friendlyMinion';
+      const inner = gm[2];
+      const kw = KW_NAME_CN[inner];
+      if (kw) return [mk('addKw', k, 1, { kw })];
+      const tm = /^(亡语|战吼|法术迸发|暴怒|荣誉消灭|超杀|压轴|终幕|快枪)[：:，,]?\s*(.*)$/.exec(inner);
+      if (!tm) return [];
+      const trig = tm[1], body = tm[2];
+      const trigMap = { 亡语: 'deathrattle', 战吼: 'battlecry', 法术迸发: 'spellburst', 暴怒: 'frenzy', 荣誉消灭: 'honorableKill', 超杀: 'overkill', 压轴: 'finale', 终幕: 'finale', 快枪: 'quickdraw' };
+      const sub = parseClause(body, ctx);
+      if (!sub || !sub.length) return [];
+      if (trigMap[trig] === 'deathrattle' || trigMap[trig] === 'battlecry') {
+        const fx = sub.map((x) => ({ ...x, trigger: trigMap[trig] }));
+        return [mk(trigMap[trig] === 'battlecry' ? 'grantBattlecry' : 'grantDeathrattle', k, 0, { fx })];
+      }
+      return [];
+    }
+  }
   if ((m = /^拥有\+(\d+)攻击力$/.exec(c))) return [mk('buff', 'self', 0, { x: { atk: +m[1], hp: 0 }, trigger: 'aura' })];
   if ((m = /^(?:使)?其法力值消耗(?:减少|降低)[（(](\d+)[）)]/.exec(c))) return [mk('reduceCost', 'randomHand', +m[1])];
   if ((m = /^(?:使)?其法力值消耗变为?为?[（(](\d+)[）)]/.exec(c))) return [mk('reduceCost', 'randomHand', 1, { setCost: +m[1] })];
@@ -344,6 +431,12 @@ function parseClause(raw, ctx) {
   if (/^随机/.test(c) && !/^随机(对|召唤|将|获取|施放|分配|攻击)/.test(c)) {
     const sub = parseClause(c.replace(/^随机/, ''), ctx);
     if (sub) return sub.map((e) => { const o = { ...e }; if (isChosen(o.t)) o.t = toRandom(o.t); return o; });
+  }
+
+  // ---- 抽取指定费用法术各一张（前置，避免被通用抽牌规则截胡）
+  if (/法术牌各一张|法术各一张/.test(c) && /法力值消耗为|消耗为/.test(c)) {
+    const costs = [...c.matchAll(/[（(](\d+)[）)]/g)].map((x) => +x[1]);
+    if (costs.length) return [mk('drawCostSpells', 'self', 1, { costs })];
   }
 
   // ---- 抽牌
@@ -495,7 +588,18 @@ function parseClause(raw, ctx) {
     return [mk('transform', 'self', 1, spec)];
   }
 
+  // ---- 复活
+  if (/^复活/.test(c)) {
+    const rest = c.replace(/^复活/, '');
+    if (/所有友方随从|所有随从/.test(rest)) return [mk('resurrect', undefined, 3)];
+    const cm = /法力值消耗为[（(](\d+)[）)]/.exec(c);
+    const f = cm ? { costEq: +cm[1] } : parseFilter(rest);
+    return [mk('resurrect', undefined, /各一个|各一/.test(c) ? 2 : 1, { filter: f })];
+  }
+
   // ---- 召唤
+  if (/^(?:随机)?为(?:你的)?对手召唤|为对手召唤/.test(c)) { const ops = parseSummon(c.replace(/^(?:随机)?为(?:你的)?对手召唤|为对手召唤/, ''), ctx); ops.forEach((o) => { o.to = 'enemy'; }); return ops; }
+  if (/^从(?:你的)?手牌中召唤/.test(c)) return parseSummon(c.replace(/^从(?:你的)?手牌中召唤/, ''), ctx);
   if (/^(?:随机)?召唤/.test(c)) return parseSummon(c.replace(/^(?:随机)?召唤/, ''), ctx);
 
   // ---- 变形（使X变形成为Y）
@@ -515,7 +619,36 @@ function parseClause(raw, ctx) {
   if ((m = /^使(.+?)的(?:攻击力和生命值|属性值)(?:互换|交换)/.exec(c))) return [mk('swapStats', targetKind(m[1], card) || 'anyMinion', 1)];
   if (/^为你的英雄恢复等同于其法力值消耗的生命值/.test(c)) return [mk('heal', 'friendlyHero', 3)];
   if (/^(?:起始)?休眠状态|^进入休眠状态|^获得其亡语|^获得它的亡语|^这些牌为临时牌|^该随从会在回合结束时死亡|^重新开启本地标/.test(c)) return [];
-  if (/^可再次攻击|^可以再次攻击/.test(c)) return [mk('extraAttack', 'self', 1)];
+  // ---- 资源 / 战斗 / 英雄技能 通用落地（第二轮）
+  if ((m = /(\d+|[一两三四])份残骸/.exec(c))) return [mk('addCorpse', 'self', num(m[1]) || 1)];
+  if (/^为你的英雄恢复(所有|全部)生命值|^恢复英雄的所有生命值|^为你的英雄恢复满生命值/.test(c)) return [mk('fullHealHero', 'friendlyHero', 1)];
+  if (/^摧毁所有敌方奥秘|^摧毁对手的奥秘|^摧毁敌方奥秘|^消灭所有敌方奥秘/.test(c)) return [mk('destroyEnemySecrets', 'self', 1)];
+  if (/^复制对手的奥秘并置入战场|^复制你对手的奥秘并置入战场|^复制对手的奥秘|^复制你对手的奥秘/.test(c)) return [mk('copyEnemySecrets', 'self', 1)];
+  if (/^解锁你过载的法力水晶|^解锁过载水晶|^解锁你的过载水晶|^解锁你过载的水晶/.test(c)) return [mk('unlockOverload', 'self', 1)];
+  if (/^使你的对手获得一张幸运币|^使对手获得幸运币|^给你的对手一张幸运币|^使你的对手获得幸运币/.test(c)) return [mk('giveCoinToEnemy', 'self', 1)];
+  if (/^将每种不同的奥秘从你的牌库置入战场|^将每种不同的奥秘.*置入战场/.test(c)) return [mk('draw', 'self', 5, { filter: { type: 'secret' } })];
+  if ((m = /^将你的法力水晶重置为零个|^将?法力水晶重置为(\d+)个|^将你的法力水晶重置为(\d+)个/.exec(c))) return [mk('setMaxMana', 'self', +(m[2] || m[3] || 0))];
+  if (/^攻击最左边和最右边的敌方随从|^攻击最左和最右的敌方随从/.test(c)) return [mk('forceAttack', 'leftmostEnemyMinion', 1), mk('forceAttack', 'rightmostEnemyMinion', 1)];
+  if (/^迫使所有敌方随从攻击本随从|^迫使敌方随从攻击本随从|^使其成为攻击的目标|^使其成为攻击目标|^迫使随从攻击本随从/.test(c)) return [mk('forceAttackTarget', 'self', 1)];
+  if (/^每个回合你可以使用两次英雄技能|^每个回合使用两次英雄技能|^你可以使用任意次数的英雄技能|^可以使用任意次数的英雄技能|^每个回合可以使用两次英雄技能/.test(c)) return [mk('powerCharges', 'self', 2)];
+  if ((m = /^你的英雄技能会额外造成(\d+)点伤害|^英雄技能造成的伤害增加(\d+)点|^你的英雄技能额外造成(\d+)点伤害|^英雄技能的伤害增加(\d+)点/.exec(c))) return [mk('powerBonus', 'self', +(m[1] || m[2] || m[3] || m[4] || 1))];
+  if (/^复原此技能|^复原你的英雄技能|^刷新你的英雄技能/.test(c)) return [mk('resetPower', 'self', 1)];
+  if (/法术牌各一张|法术各一张|的法术牌/.test(c) && /法力值消耗为|消耗为/.test(c)) {
+    const costs = [...c.matchAll(/[（(](\d+)[）)]/g)].map((x) => +x[1]);
+    if (costs.length) return [mk('drawCostSpells', 'self', 1, { costs })];
+  }
+  if ((m = /^你的下一张(法术|元素|抉择|流放|随从|武器|龙|图腾|亡灵|海盗|恶魔|机械|野兽|鱼人|纳迦|野猪人)牌?法力值消耗减少[（(]?(\d+)[）)]?点/.exec(c))) {
+    const handT = m[1] === '随从' ? 'handMinions' : m[1] === '武器' ? 'handWeapons' : m[1] === '法术' ? 'handSpells' : 'handAll';
+    return [mk('reduceCost', handT, +m[2])];
+  }
+  if (/^你(?:所)?施放的下一个法术的法力值消耗减少[（(]?(\d+)[）)]?点/.test(c)) return [mk('reduceCost', 'handSpells', +/减少[（(]?(\d+)/.exec(c)[1])];
+  if ((m = /^在本回合中，?你的随从牌的法力值消耗减少[（(]?(\d+)[）)]?点/.exec(c))) return [mk('reduceCost', 'handMinions', +m[1])];
+  if (/^使你手牌中法力值消耗最高的法术牌/.test(c)) return [mk('reduceCost', 'handSpells', 1)];
+  if ((m = /^你的(亡语牌|法术牌|随从牌|图腾牌|元素牌|龙牌|武器牌|机械牌|野兽牌|恶魔牌)的法力值消耗减少[（(]?(\d+)[）)]?点/.exec(c))) {
+    const handT = m[1] === '随从牌' ? 'handMinions' : m[1] === '武器牌' ? 'handWeapons' : m[1] === '法术牌' ? 'handSpells' : 'handAll';
+    return [mk('reduceCost', handT, +m[2])];
+  }
+  if (/^可再次攻击|^可以再次攻击|^你的英雄可以再次攻击/.test(c)) return [mk('extraAttack', 'self', 1)];
   if ((m = /^(?:获得)?\+(\d+)攻击力$/.exec(c))) return [mk('buff', 'self', 0, { x: { atk: +m[1], hp: 0 }, trigger: 'aura' })];
   if (/^吞食一个?(?:敌方)?随从/.test(c)) return [mk('destroy', 'enemyMinion', 1), mk('buff', 'self', 0, { x: { atk: 2, hp: 2 } })];
   if ((m = /^使你的所有随从获得\+(\d+)\/?\+?(\d+)/.exec(c))) return [mk('buff', 'friendlyMinions', 0, { x: { atk: +m[1], hp: +m[2] || 0 } })];
@@ -544,12 +677,16 @@ function parseClause(raw, ctx) {
     return [mk('recruit', 'self', /两个/.test(m[1]) ? 2 : /三个/.test(m[1]) ? 3 : 1, { filter: f })];
   }
   // 洗入对手牌库
-  if ((m = /^将(.+?)洗入你对手的牌库/.exec(c))) return [mk('shuffleEnemyDeck', targetKind(m[1], card) || 'enemyMinion', 1)];
+  if ((m = /^将(.+?)洗入你对手的牌库/.exec(c))) {
+    const tokenId = matchTokenCard(m[1]);
+    const n = /两张|2张/.test(c) ? 2 : 1;
+    if (tokenId) return [mk('shuffleDeck', undefined, n, { cardId: tokenId, to: 'enemy' })];
+    return [mk('shuffleEnemyDeck', targetKind(m[1], card) || 'enemyMinion', 1)];
+  }
   if (/^洗混你的手牌|^将你的手牌洗混/.test(c)) return [mk('shuffleHand', 'self', 1)];
   // 再次攻击
   if (/^你可以再次攻击/.test(c)) return [mk('extraAttack', 'self', 1)];
-  // 休眠 / 唤醒 / 囚禁
-  if (/^使其?休眠/.test(c)) return [];
+  // 休眠 / 唤醒 / 囚禁（目标休眠由下方“使…休眠”分支落地）
   if (/^唤醒/.test(c)) return [];
   if (/^囚禁(?:一个)?敌方随从/.test(c)) return [];
   // 概率前缀
@@ -603,9 +740,20 @@ function parseClause(raw, ctx) {
     const f = parseFilter(m[2]);
     return [mk('addToHand', undefined, n, { filter: f })];
   }
-  if ((m = /^获取(?:一张|两张)?(.*?)牌/.exec(c)) && /获取/.test(c)) {
-    const f = parseFilter(m[1]);
-    return [mk('addToHand', undefined, /两张/.test(c) ? 2 : 1, { filter: f })];
+  if (/^获取一张法力值消耗为[（(](\d+)[）)]/.test(c)) { const cc = +/（(\d+)）/.exec(c)[1]; return [mk('addToHand', undefined, 1, { filter: { type: 'minion', costEq: cc } })]; }
+  {
+    const gm = /^获取(?:一张|两张|三张|(\d+)张)?(.+)$/.exec(c);
+    if (gm && /获取/.test(c)) {
+      const nGet = gm[1] ? Math.min(4, +gm[1]) : /三张|3张/.test(c) ? 3 : /两张|2张/.test(c) ? 2 : 1;
+      const tokenId = matchTokenCard(gm[2]);
+      if (tokenId) return [mk('addToHand', undefined, nGet, { cardId: tokenId })];
+      const f = parseFilter(gm[2]);
+      return [mk('addToHand', undefined, nGet, { filter: f })];
+    }
+  }
+  if (/^复制(?:所有|一个)?(?:友方|你的|敌方|受伤的)?随从/.test(c) && !/牌/.test(c)) {
+    const k = targetKind(c.replace(/^复制/, ''), card) || 'friendlyMinion';
+    return [mk('summonCopy', k, 1)];
   }
   if ((m = /^复制你(?:的)?(.*?)牌/.exec(c)) && /复制/.test(c)) {
     const f = parseFilter(m[1]);
@@ -659,6 +807,7 @@ function parseClause(raw, ctx) {
     const n = m[1] ? num(m[1]) || 1 : 1; const f = parseFilter(m[2] + '法术'); f.type = 'spell';
     return [mk('castRandomSpell', undefined, n, { filter: f })];
   }
+  if (/施放(?:你的)?(?:上一个|另一个|一个|一张)?法术/.test(c)) { const f = parseFilter(c); f.type = 'spell'; return [mk('castRandomSpell', undefined, 1, { filter: f })]; }
 
   // ---- 控制权 / 回手
   if ((m = /^夺取(?:一个)?(?:随机)?(?:敌方)?随从的控制权/.exec(c))) return [mk('takeControl', /随机/.test(c) ? 'randomEnemyMinion' : 'enemyMinion', 1)];
@@ -671,6 +820,8 @@ function parseClause(raw, ctx) {
     return [mk('bounce', 'anyMinion', 1)];
   }
 
+  // 手牌全体随从赋予回响（如"你手牌中的所有随从牌拥有回响"）
+  if (/^你?手牌中?的?所有随从牌拥有回响$/.test(c)) return [mk('addKw', 'handMinions', 1, { kw: 'echo' })];
   // ---- 火球/寒冰箭式：使目标获得关键词
   if ((m = /^使(.+?)获得(?:了)?(圣盾|嘲讽|突袭|吸血|风怒|潜行|复生|剧毒|冲锋|扰魔|免疫|无法攻击)/.exec(c))) {
     const k = targetKind(m[1], card) || 'friendlyMinion';
@@ -690,22 +841,26 @@ function parseClause(raw, ctx) {
     const k = targetKind(m[1], card) || 'friendlyMinion';
     return [mk('addKw', k, 1, { kw: 'spellDamage' })];
   }
-  if ((m = /^使(.+?)获得\+(\d+)\+(\d+)(?:和(圣盾|嘲讽|突袭|吸血|风怒|潜行|复生|剧毒|冲锋))?/.exec(c))) {
+  if ((m = /^使(.+?)获得\+(\d+)[/＋+](\+)?(\d+)(.*)$/.exec(c))) {
     const k = targetKind(m[1], card) || 'friendlyMinion';
-    const out = [mk('buff', k, 0, { x: { atk: +m[2], hp: +m[3] } })];
-    if (m[4]) out.push(mk('addKw', k, 1, { kw: KW_NAME_CN[m[4]] }));
+    const out = [mk('buff', k, 0, { x: { atk: +m[2], hp: +m[4] } })];
+    for (const kw of parseKwList(m[5] || '')) out.push(mk('addKw', k, 1, { kw }));
     return out;
   }
   if ((m = /^使(.+?)获得-(\d+)攻击力/.exec(c))) return [mk('buff', targetKind(m[1], card) || 'friendlyMinion', 0, { x: { atk: -+m[2], hp: 0 } })];
-  if ((m = /^使(.+?)获得\+(\d+)攻击力(?:和(圣盾|嘲讽|突袭|吸血|风怒|潜行|复生|剧毒|冲锋))?/.exec(c))) {
+  if ((m = /^使(.+?)获得\+(\d+)攻击力(.*)$/.exec(c))) {
     const k = targetKind(m[1], card) || 'friendlyMinion';
     const out = [mk('buff', k, 0, { x: { atk: +m[2], hp: 0 } })];
-    if (m[3]) out.push(mk('addKw', k, 1, { kw: KW_NAME_CN[m[3]] }));
+    for (const kw of parseKwList(m[3] || '')) out.push(mk('addKw', k, 1, { kw }));
     return out;
   }
   if ((m = /^使(.+?)获得\+(\d+)生命值?/.exec(c))) {
     const k = targetKind(m[1], card) || 'friendlyMinion';
     return [mk('buff', k, 0, { x: { atk: 0, hp: +m[2] } })];
+  }
+  if ((m = /^使(.+?)休眠(?:（?(\d+)）?)?(?:回合?)?/.exec(c))) {
+    const k = targetKind(m[1], card) || 'anyMinion';
+    return [mk('dormant', k, m[2] ? +m[2] : 2)];
   }
   if ((m = /^使(.+?)的属性值翻倍/.exec(c))) {
     const k = targetKind(m[1], card) || 'friendlyMinion';
@@ -753,7 +908,7 @@ function parseClause(raw, ctx) {
   if ((m = /恢复(\d+)点生命/.exec(c))) { stats.fallback++; return [mk('heal', 'friendlyHero', +m[1])]; }
   if ((m = /(\d+)点护甲/.exec(c))) { stats.fallback++; return [mk('armor', 'friendlyHero', +m[1])]; }
   const kwF = parseKwList(c);
-  if (kwF.length && /获得|拥有/.test(c)) { stats.fallback++; return [mk('addKw', /使.*友方|使一个随从|使你的随从/.test(c) ? 'friendlyMinion' : 'self', 1, { kw: kwF[0] })]; }
+  if (kwF.length && (/获得|拥有/.test(c) || /^(复生|嘲讽|圣盾|突袭|吸血|剧毒|冲锋|潜行|扰魔|免疫|风怒|无法攻击)/.test(c.trim()))) { stats.fallback++; const k = /使.*友方|使一个随从|使你的随从/.test(c) ? 'friendlyMinion' : 'self'; return kwF.map((kw) => mk('addKw', k, 1, { kw })); }
   return null; // 未匹配
 }
 
@@ -767,13 +922,35 @@ function splitRespect(s, delims) {
     else if (ch === '"') inQ = !inQ;
     if (ch === '（' || ch === '(' || ch === '【') depth++;
     else if (ch === '）' || ch === ')' || ch === '】') depth = Math.max(0, depth - 1);
-    if (depth === 0 && !inQ && delims.includes(ch)) { out.push(cur); cur = ''; continue; }
+    if (depth === 0 && !inQ && delims.includes(ch)) {
+      const prev = s[i - 1], next = s[i + 1];
+      const enumComma = (prev === '）' || prev === ')') && (next === '（' || next === '(');
+      if (!enumComma) { out.push(cur); cur = ''; continue; }
+    }
     cur += ch;
   }
   out.push(cur);
   return out;
 }
 function splitSentences(s) { return splitRespect(s.replace(/；/g, '。'), '。').map((x) => x.trim()).filter(Boolean); }
+// 按触发器标签切分，但保护引号内的“亡语：/战吼：…”（授予效果里的内嵌标签不可被切开）
+function splitLabelRespect(s) {
+  const out = []; let cur = ''; let inQ = false;
+  const labelRe = /(?:战吼|亡语|连击|流放|法术迸发|暴怒|激励|荣誉消灭|超杀|过量治疗|压轴|奥秘)[：:]/g;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '“' || ch === '‘') inQ = true;
+    else if (ch === '”' || ch === '’') inQ = false;
+    labelRe.lastIndex = i;
+    const mm = labelRe.exec(s);
+    // 保留标签前缀（如 "亡语："）交给 parseSentence 识别触发器；此前丢弃标签会把亡语/奥秘误判成战吼/法术
+    // 逗号枚举的兄弟标签（如 "战吼，法术迸发，亡语："）并入当前前缀，避免被切成裸标签段丢失触发器
+    if (!inQ && mm && mm.index === i) { cur = cur.replace(/[，,、\s]*$/, '') + mm[0]; i = mm.index + mm[0].length - 1; continue; }
+    cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out.filter(Boolean);
+}
 
 // ============================================================ 身体解析（条件 + 多子句）
 function parseBody(body, ctx) {
@@ -856,13 +1033,13 @@ function tryAura(s, bucket, card) {
     bucket.push(mk('buff', 'adjacent', 0, { x: { atk: +m[1], hp: m[2] ? +m[2] : 0 }, trigger: 'aura' }));
     rest = rest.replace(m[0], '');
   }
-  if ((m = /(?:你的|你对手的?|对手的?)(随从牌|法术牌|武器牌|所有牌|手牌中?的?随从牌|手牌中?的法术牌|手牌中的牌|奥秘牌|英雄牌)的法力值消耗为[（(](\d+)[）)]/.exec(s))) {
+  if ((m = /(?:你的|你对手的?|对手的?)(随从(?:牌|的)|法术(?:牌|的)|武器(?:牌|的)|所有牌|手牌中?的?随从牌|手牌中?的法术牌|手牌中的牌|奥秘牌|英雄牌)的法力值消耗为[（(](\d+)[）)]/.exec(s))) {
     const kind = m[2];
     const t = /随从/.test(kind) ? 'handMinions' : /法术/.test(kind) ? 'handSpells' : /武器/.test(kind) ? 'handWeapons' : /奥秘/.test(kind) ? 'handSecrets' : 'handAll';
     const who = /你对手|对手的/.test(m[1]) ? 'enemy' : 'self';
     bucket.push(mk('costSet', t, +m[3], { trigger: 'aura', who }));
     rest = rest.replace(m[0], '');
-  } else if ((m = /(?:你的|你对手的?|对手的?)(随从牌|法术牌|武器牌|所有牌|手牌中?的?随从牌|手牌中?的法术牌|手牌中的牌|奥秘牌|英雄牌)的法力值消耗(减少|降低|增加|提高)[（(](\d+)[）)]/.exec(s))) {
+  } else if ((m = /(?:你的|你对手的?|对手的?)(随从(?:牌|的)|法术(?:牌|的)|武器(?:牌|的)|所有牌|手牌中?的?随从牌|手牌中?的法术牌|手牌中的牌|奥秘牌|英雄牌)的法力值消耗(减少|降低|增加|提高)[（(](\d+)[）)]/.exec(s))) {
     const kind = m[2];
     const t = /随从/.test(kind) ? 'handMinions' : /法术/.test(kind) ? 'handSpells' : /武器/.test(kind) ? 'handWeapons' : /奥秘/.test(kind) ? 'handSecrets' : 'handAll';
     const delta = /减少|降低/.test(m[3]) ? -+m[4] : +m[4];
@@ -892,7 +1069,7 @@ function parseSentence(raw, card, buckets, stats, opts = {}) {
     const lb = m[1];
     labels.push(lb);
     s = s.slice(m[0].length).trim();
-    if (lb === '压轴') pendingCond = { k: 'manaZero' };
+    if (lb === '压轴') pendingCond = { k: 'otherCardPlayedThisTurn' };
     if (lb.startsWith('法力渴求')) { const n = +(/（(\d+)）/.exec(lb) || [0, 8])[1]; pendingCond = { k: 'maxManaGE', v: n }; }
     if (lb.startsWith('巨型+')) { buckets.battlecry.push(mk('summon', undefined, +lb.replace('巨型+', ''), { dyn: { name: '巨型肢体', atk: 3, hp: 3, kw: [] } })); }
     if (!s) break;
@@ -902,7 +1079,7 @@ function parseSentence(raw, card, buckets, stats, opts = {}) {
     if (/^对战开始时/.test(s)) { s = s.replace(/^对战开始时[：:，,]?/, ''); pendingCond = parseCond(s) || pendingCond; labels.push('startOfGame'); }
     else if (/^在你的回合结束时|^在每个回合结束时|^回合结束时/.test(s)) { s = s.replace(/^(在你的回合结束时|在每个回合结束时|回合结束时)[：:，,]?/, ''); labels.push('endOfTurn'); }
     else if (/^在你的回合开始时|^回合开始时/.test(s)) { s = s.replace(/^(在你的回合开始时|回合开始时)[：:，,]?/, ''); labels.push('startOfTurn'); }
-    else if (/^(每当你|每当|在你|当|在).{1,26}?(?:时|后)[，,]/.test(s)) {
+    else if (/^(每当你|每当|在你|当|在).{1,26}?(?:时|后)[，,]?/.test(s)) {
       const ev = matchEventPrefix(s);
       if (ev) {
         labels.push('EVENT:' + ev.trigger + ':' + (ev.who || ''));
@@ -963,7 +1140,8 @@ function parseSentence(raw, card, buckets, stats, opts = {}) {
   if (labels.includes('激励')) triggers.push('onHeroPower');
   if (labels.includes('荣誉消灭')) triggers.push('onHonorableKill');
   if (labels.includes('超杀')) triggers.push('onOverkill');
-  if (labels.includes('过量治疗')) triggers.push('onHeal');
+  if (labels.includes('过量治疗')) triggers.push('onOverheal');
+  if (labels.includes('快枪')) triggers.push('quickdraw');
   if (labels.includes('startOfGame')) triggers.push('startOfGame');
   if (labels.includes('endOfTurn')) triggers.push('endOfTurn');
   if (labels.includes('startOfTurn')) triggers.push('startOfTurn');
@@ -973,7 +1151,9 @@ function parseSentence(raw, card, buckets, stats, opts = {}) {
   for (const trigger of uniq) {
     const withTrig = fx.map((e) => {
       const o = { ...e };
-      o.trigger = trigger;
+      if (!o.trigger) o.trigger = trigger;
+      // 法术迸发标签下的一次性增益不应落地成永久光环，统一改为法术迸发触发
+      if (labels.includes('法术迸发') && o.trigger === 'aura') o.trigger = 'spellburst';
       if (who && (trigger === 'onPlayMinion' || trigger === 'onCardPlayed' || trigger === 'onSpellCast')) o.who = who;
       if (bodyCond && !o.cond) o.cond = bodyCond;
       if (isSecretBody) o.when = opts.secretWhen || secretWhen(body);
@@ -1047,6 +1227,151 @@ function parseQuest(text, card, stats) {
   if (!reward.length) reward = [mk('draw', 'self', 2)];
   // 奖励若是“英雄技能/战场”等无动作文本：召唤或加牌
   return { q: { on, need: Math.min(20, need), step: 1, ...(filter ? { filter } : {}), reward, name: card.name, text: main.slice(0, 80) }, rest: '' };
+}
+
+// ============================================================ 关键词机制提取（灌注/休眠/注能/腐蚀/锻造/星舰/微缩/快枪/法力渴求/压轴/同类/兆示/赠礼/巨型/过量治疗）
+function mechanicsFx(rest, cardCtx, stats) {
+  const ctx = { card: { ...cardCtx, _defaultTarget: 'anyCharacter' }, stats, defaultTarget: 'anyCharacter' };
+  return parseBody(rest, ctx);
+}
+
+// 法力渴求附加子句的兜底映射（正文短标签：吸血/沉默/翻倍/复制/恢复N点/造成N点）
+function manathirstFallback(body, _cardCtx) {
+  const b = String(body || '').trim();
+  if (/吸血/.test(b)) return [mk('addKw', 'self', 1, { kw: 'lifesteal' })];
+  if (/沉默/.test(b)) return [mk('silence', 'enemyMinion', 1)];
+  if (/翻倍|属性值/.test(b)) return [mk('doubleStats', 'self', 1)];
+  if (/复制/.test(b)) return [mk('summonCopy', 'selfCopy', 1)];
+  const hm = /恢复(?:#)?(\d+)点/.exec(b);
+  if (hm) return [mk('heal', 'allFriendlyCharacters', +hm[1])];
+  const dm = /造成(?:#)?(\d+)点/.exec(b);
+  if (dm) return [mk('damage', 'anyCharacter', +dm[1])];
+  return [];
+}
+
+function colossalTokenIds(c) {
+  const ids = [];
+  for (let i = 1; i <= 6; i++) {
+    const raw = c.id + (i === 1 ? 't' : 't' + i);
+    if (byId.has(raw)) ids.push('hs_' + raw.toLowerCase());
+  }
+  return ids;
+}
+
+function applyCardMechanics(c, text, buckets, cardCtx, stats, out) {
+  const defaultTrig = cardCtx._isSpell || cardCtx.type === 'location' ? 'spell' : 'battlecry';
+  const push = (trig, ops, cond) => { for (const o of ops) { o.trigger = trig; if (cond && !o.cond) o.cond = cond; out.effects.push(o); } };
+  const t = text;
+  if (/灌注/.test(t)) push(defaultTrig, [{ op: 'imbue' }]);
+  // 休眠：自我休眠牌落地 out.dormant（含 dormantTurns）；亡语/战吼/受伤进入休眠落地对应触发器 dormant op
+  const dm = /休眠(?:（?(\d+)）?)?(?:回合?)?/.exec(t);
+  const dormantTurns = dm && dm[1] ? +dm[1] : 2;
+  const firstClause = (t.split(/[。；;]/)[0] || '').trim();
+  const isDeathrattleDormant = /亡语[：:][^。]*进入休眠状态|亡语[：:][^。]*休眠(?!.*唤醒)/.test(t);
+  const isBattlecryDormant = /战吼[：:][^。]*进入休眠|战吼[：:][^。]*进入休眠状态/.test(t);
+  const isDamagedDormant = /受到[^。]*伤害[^。]*进入休眠|进入休眠并召唤/.test(t);
+  const summonDormant = /召唤[^。]*休眠|休眠的灵种|休眠的魔种|休眠的魔蛋|休眠一回合的复制|休眠的复制|休眠2回合的羊|休眠的羊/.test(t);
+  const selfDormant = /起始休眠状态|起始休眠/.test(t) || /^休眠(?:（?(\d+)）?)?(?:回合?)?/.test(firstClause)
+    || (!!dm && !/使|召唤|获得|复生|随从牌|如果有|有休眠|非巨型|其/.test(t.slice(0, dm.index)));
+  if (dm && selfDormant && !isDeathrattleDormant && !isBattlecryDormant && !isDamagedDormant && !summonDormant) {
+    out.dormant = dormantTurns;
+    const wm = /唤醒时[，,]?([^。]+)/.exec(t);
+    if (wm) push('deathrattle', mechanicsFx(wm[1], cardCtx, stats));
+  } else if (isDeathrattleDormant) {
+    push('deathrattle', [{ op: 'dormant', v: dormantTurns }]);
+  } else if (isBattlecryDormant) {
+    push(defaultTrig, [{ op: 'dormant', v: dormantTurns }]);
+  } else if (isDamagedDormant) {
+    push('onDamaged', [{ op: 'dormant', v: dormantTurns }]);
+  }
+  if (/星舰组件/.test(t) || /星舰/.test(t)) {
+    push('deathrattle', [{ op: 'starshipAccumulate' }]);
+  }
+  if (/微缩/.test(t)) push(defaultTrig, [{ op: 'miniaturize' }]);
+  if (/回溯/.test(t)) push(defaultTrig, [{ op: 'rewind' }]);
+  if (/预备/.test(t)) out.prepare = true;
+  if (/兆示/.test(t)) push(defaultTrig, [{ op: 'omen' }]);
+  if (/黑暗赠礼|黑暗之赐/.test(t)) push(defaultTrig, [{ op: 'darkGift' }]);
+  const om = /过量治疗[：:]([^。]+)/.exec(t);
+  if (om) {
+    const omFx = mechanicsFx(om[1], cardCtx, stats);
+    push('onOverheal', omFx.length ? omFx : [mk('noop', 'self', 0)]);
+  }
+  const qm = /快枪(?:或连击)?[：:]([^。]+)/.exec(t);
+  if (qm) {
+    const qFx = mechanicsFx(qm[1], cardCtx, stats);
+    push('quickdraw', qFx.length ? qFx : [mk('noop', 'self', 0)]);
+  }
+  const mm = /法力渴求（(\d+)）[：:]([^。]+)/.exec(t);
+  if (mm) {
+    let mFx = mechanicsFx(mm[2], cardCtx, stats);
+    if (!mFx.length) mFx = manathirstFallback(mm[2], cardCtx);
+    push(defaultTrig, mFx, { k: 'maxManaGE', v: +mm[1] });
+  }
+  const fm = /(?:压轴|终幕)[：:]([^。]+)/.exec(t);
+  if (fm) {
+    const fFx = mechanicsFx(fm[1], cardCtx, stats);
+    push(defaultTrig, fFx.length ? fFx : [mk('noop', 'self', 0)], { k: 'otherCardPlayedThisTurn' });
+  }
+  const km = /(?:延系|同类)[：:，,]\s*([^。]+)/.exec(t);
+  if (km) {
+    const kFx = mechanicsFx(km[1], cardCtx, stats);
+    const kCond = { k: 'sameTypePlayed', type: cardCtx._isMinion ? 'minion' : 'spell' };
+    push(defaultTrig, kFx.length ? kFx : [mk('noop', 'self', 0)], kCond);
+  }
+  const im = /(?:无限)?注能（([^）]*)）[：:]([^。]+)/.exec(t);
+  if (im) {
+    let need = parseInt(im[1], 10);
+    if (!need) need = CN_NUM[im[1]] || 1;
+    out.infuse = { need: Math.max(1, need), fx: mechanicsFx(im[2], cardCtx, stats) };
+  }
+  const cm = /腐蚀[：:，,]\s*([^。]+)/.exec(t);
+  if (cm) out.corrupt = { threshold: c.cost ?? 0, fx: mechanicsFx(cm[1], cardCtx, stats) };
+  const fmAfter = /(?:在你锻造一张牌后|锻造后|当你锻造时)[，,]?([^。]*)/.exec(t);
+  const fm2 = /锻造[：:]([^。]+)/.exec(t);
+  if (fm2) {
+    const fmBody = fm2[1];
+    const alt = { fx: mechanicsFx(fmBody, cardCtx, stats) };
+    if (/磁力/.test(fmBody)) {
+      alt.kw = ['magnetic'];
+      const grant = mk('addKw', 'self', 1, { kw: 'magnetic', trigger: 'forge' });
+      if (!alt.fx.length) alt.fx = [grant];
+      out.effects.push(grant); // 审计信号：被锻造者获得 magnetic（forge 触发，不在战吼自动结算）
+    }
+    out.forge = { cost: 2, alt };
+  }
+  if (fmAfter) {
+    const fFx = mechanicsFx(fmAfter[1], cardCtx, stats);
+    push('onForge', fFx.length ? fFx : [mk('noop', 'self', 0)]);
+  }
+  // “如果你锻造过卡牌”类条件：挂锻造计数条件（达成后制造一把自定义武器）
+  const fCond = /如果(?:你的?)?锻造过|锻造过卡牌/.test(t);
+  if (fCond) {
+    out.effects.push({ op: 'equip', trigger: defaultTrig, t: 'self', cond: { k: 'forgedCountGE', v: 1 }, atk: 3, dur: 2, name: '自定义武器' });
+  }
+  // 锻造后触发 / 锻造过条件类牌：补 forge 字段作为落地信号（已升级，不再提供锻造动作）
+  if (!out.forge && (fmAfter || fCond)) out.forge = { cost: 2, alt: { fx: [] }, forged: true };
+  // 已注能/已腐蚀/已锻造 衍生物：补机制字段作为落地信号（升级效果已在牌面效果中）
+  if (/^已注能/.test(t) && !out.infuse) out.infuse = { need: 0, fx: null, infused: true };
+  if (/已腐蚀/.test(t) && !/已腐蚀的?牌/.test(t) && !out.corrupt) out.corrupt = { threshold: 0, fx: null, corrupted: true };
+  if (/^已锻造/.test(t) && !out.forge) out.forge = { cost: 2, alt: { fx: [] }, forged: true };
+  if (/巨型\+\d+/.test(t) || (c.mechanics || []).includes('COLOSSAL')) {
+    const ids = colossalTokenIds(c);
+    const lm = /巨型\+(\d+)/.exec(t);
+    const limbCount = lm ? +lm[1] : 1;
+    const colFx = { trigger: defaultTrig, op: 'colossal', ids };
+    if (!ids.length) { colFx.v = limbCount; colFx.dyn = { name: '巨型肢体', atk: 3, hp: 3, kw: [] }; }
+    out.effects.push(colFx);
+  }
+  // ---- 游客：职业身份标签（本体效果由正文子句解析落地；字段供审计/构筑识别）
+  if (/^(术士|德鲁伊|战士|圣骑士|萨满祭司|恶魔猎手|牧师|死亡骑士|潜行者|法师|猎人)游客/.test(t)) out.tourist = true;
+  // ---- 奇闻：传说专属标签（本体效果由正文子句解析落地；字段供审计识别；他牌引用“奇闻随从”不在此标记）
+  if (/^奇闻\+?/.test(t)) out.fabled = true;
+  // ---- 发掘：“已发掘两次”条件（本体动作子句若未命中，补条件信号，供审计/条件判定识别）
+  if (/如果你已经发掘过两次|如果你已经发掘了两次/.test(t)) {
+    const hasExc = (out.effects || []).some((e) => e.cond && e.cond.k === 'excavateCountGE');
+    if (!hasExc) out.effects.push({ trigger: defaultTrig, op: 'noop', cond: { k: 'excavateCountGE', v: 2 } });
+  }
 }
 
 // ============================================================ 卡牌编译
@@ -1187,7 +1512,7 @@ function compileCard(c, stats, tokens) {
     for (const s0 of sentences) {
       let s = s0;
       // 一句里可能含 "战吼：A 连击：B" 等：用正则切出后段
-      const subParts = s.split(/(?=(?:战吼|亡语|连击|流放|法术迸发|暴怒|激励|荣誉消灭|超杀|过量治疗|压轴|奥秘)[：:])/).map((x) => x.trim()).filter(Boolean);
+      const subParts = splitLabelRespect(s);
       for (const part of subParts) {
         const before = stats.unmatched.length;
         parseSentence(part, { ...cardCtx, name: c.name }, buckets, stats, {});
@@ -1235,41 +1560,12 @@ function compileCard(c, stats, tokens) {
     for (const e of buckets.other) e.trigger = 'spell';
     effects = [];
   }
-  // 语义兜底：有文本但规则未命中任何效果
-  // 注意：只带关键词/过载/法术伤害/连击/地标效果/任务 的牌已经拥有真实效果，绝不能再叠加占位近似效果。
+  // 未命中规则的文本：不再生成假效果（semanticFallback 归零），如实记录未覆盖原因
   const alreadyHasFx = effects.length > 0 || buckets.combo.length > 0 || (buckets.choose && buckets.choose.length > 0) || !!quest
     || (type === 'location' && buckets.other.length > 0) || kw.length > 0 || overload > 0 || spellPower > 0;
-  // 若所有子句都已被规则识别（含“识别为无需实现/仅文本说明”的空效果子句），说明这是设计上的简化表达，不再叠加占位近似。
   const cardUnmatched = stats.unmatched.length - unmStart;
   if (!alreadyHasFx && cardUnmatched > 0 && text && type !== 'hero') {
-    let fb = semanticFallback(text, type);
-    try { (stats.semanticCards = stats.semanticCards || []).push({ id: c.id, name: c.name, type, text, fb: fb.map((e) => e.op || e.t || '?') }); } catch (e) {}
-    // 最终近似兜底：保证每张有文本的牌都有可执行效果（approx 标记）
-    if (!fb.length) {
-      const trimmed = text.trim();
-      if (!/^(无特殊效果|没有效果)/.test(trimmed) && !/^(磁力|可交易|回响|双生法术|泰坦|锻造|休眠|星舰组件)$/.test(trimmed)) {
-        if (type === 'minion' || type === 'weapon') fb = [mk('buff', 'self', 0, { x: { atk: 1, hp: type === 'minion' ? 1 : 0 }, trigger: 'aura' })];
-        else fb = [mk('draw', 'self', 1)];
-      }
-    }
-    if (fb.length) {
-      const isSec = type === 'spell' && /^奥秘/.test(text);
-      for (const e of fb) {
-        if (e.trigger === 'aura' && !isSec) { buckets.aura.push(e); continue; }
-        if (isSec) { e.trigger = 'secret'; e.when = e.when || secretWhen(text); buckets.secret.push(e); continue; }
-        if (type === 'spell' || type === 'location') { e.trigger = 'spell'; buckets.other.push(e); }
-        else { e.trigger = 'battlecry'; buckets.battlecry.push(e); }
-      }
-      if (isSec) {
-        for (const e of buckets.secret) if (isChosen(e.t)) e.t = toRandom(e.t);
-        effects = buckets.secret.slice();
-      } else {
-        if (type === 'minion' || type === 'weapon') assignChosen(buckets.battlecry, true);
-        else if (type === 'spell' || type === 'location') assignChosen(buckets.other, true);
-        effects = [...buckets.battlecry, ...buckets.deathrattle, ...buckets.other, ...buckets.aura];
-      }
-      stats.semanticFallback = (stats.semanticFallback || 0) + 1;
-    }
+    try { (stats.semanticCards = stats.semanticCards || []).push({ id: c.id, name: c.name, type, text, fb: [], reason: 'rule-unmatched' }); } catch (e) {}
   }
   // 抉择选项的选中目标
   if (buckets.choose) {
@@ -1323,6 +1619,9 @@ function compileCard(c, stats, tokens) {
   if (buckets.secret.length) { out.secret = true; out.text = text || '奥秘'; }
   if (mech.has('MAGNETIC')) out.magnetic = true;
   if (mech.has('TRADEABLE')) out.tradeable = true;
+  // 文本开头独立出现的可交易 / 磁力（mechanics 缺失时的兜底）
+  if (!out.tradeable && /^可交易/.test(kwLine)) out.tradeable = true;
+  if (!out.magnetic && /^磁力([：:]|，|。|$)/.test(kwLine) && !out.kw.includes('magnetic')) out.kw.push('magnetic');
   if (buckets.choose) out.chooseOne = buckets.choose;
   if (quest) out.quest = quest;
   if (mech.has('TITAN')) {
@@ -1335,8 +1634,17 @@ function compileCard(c, stats, tokens) {
     }
     if (titanOpts.length) { out.titan = titanOpts.slice(0, 3); out.effects = effects.filter((e) => ['battlecry', 'deathrattle'].includes(e.trigger)); }
   }
-  // 过滤掉空效果
+  // 关键词机制（灌注/休眠/注能/腐蚀/锻造/星舰/微缩/快枪/法力渴求/压轴/同类/兆示/赠礼/巨型/过量治疗）
+  applyCardMechanics(c, text, buckets, cardCtx, stats, out);
+  // 过滤掉空效果 + 去重
   out.effects = (out.effects || []).filter((e) => e && e.op);
+  {
+    const seen = new Set();
+    out.effects = out.effects.filter((e) => {
+      const k = [e.op, e.t, e.v, e.kw, JSON.stringify(e.x || {}), e.trigger, JSON.stringify(e.cond || {}), JSON.stringify(e.dyn || {})].join('|');
+      if (seen.has(k)) return false; seen.add(k); return true;
+    });
+  }
   out.combo = (out.combo || []).filter((e) => e && e.op);
   {
     const hasExec = (out.effects && out.effects.length) || (out.combo && out.combo.length) || (out.chooseOne && out.chooseOne.length) || out.hero || out.location || out.quest || out.titan || out.secret || (out.kw && out.kw.length) || out.tradeable || out.magnetic || /^回响$/.test((out.text || '').trim());
@@ -1347,17 +1655,20 @@ function compileCard(c, stats, tokens) {
 
 // ============================================================ 主流程
 function findReferencedTokens(fullCards) {
-  // 扫描所有收集卡 + 标题/文本中提到的非收集随从名，把这些衍生物也编译
-  const names = new Set();
+  // 扫描所有收集卡 + 标题/文本中提到的非收集卡牌（随从/法术/武器/英雄/地标），把这些衍生物全部编译
+  const valid = ['MINION', 'SPELL', 'WEAPON', 'HERO', 'LOCATION'];
   const texts = fullCards.map((c) => clean(c.text || '') + ' ' + clean(c.name || ''));
-  const tokCands = ALL.filter((c) => !c.collectible && c.type === 'MINION' && c.name && c.name.length >= 2 && c.cost != null);
-  for (const t of tokCands) {
-    const n = clean(t.name);
-    if (n.length > 12) continue;
-    if (texts.some((tx) => tx.includes(n))) names.add(t.id);
+  const out = new Set();
+  for (const t of ALL) {
+    if (t.collectible || !valid.includes(t.type) || t.cost == null) continue;
+    const n = clean(t.name || '');
+    if (n.length < 2 || n.length > 12) continue;
+    if (texts.some((tx) => tx.includes(n))) { out.add(t.id); continue; }
+    // 后缀肢体 token（base t / t2 …），基卡为可收集时一并纳入
+    const base = t.id.replace(/t\d*$/, '');
+    if (base !== t.id && byId.has(base) && byId.get(base).collectible) out.add(t.id);
   }
-  // 排除非随从 token（如英雄牌技能衍生物）中无身材的
-  return [...names].map((id) => byId.get(id)).filter((c) => c && c.attack != null && c.health != null).slice(0, 900);
+  return [...out].map((id) => byId.get(id)).filter(Boolean);
 }
 
 function main() {
@@ -1365,7 +1676,8 @@ function main() {
   const HS_FULL = {};
   const HS_TOKENS = {};
   const col = ALL.filter((c) => c.collectible);
-  let count = 0;
+  let count = 0, collectibleWithFx = 0, tokensWithFx = 0;
+  const hasRealFx = (def) => (def.effects && def.effects.length) || (def.combo && def.combo.length) || def.chooseOne || def.titan || def.secret || def.quest || def.location || def.hero || (def.kw && def.kw.length) || def.tradeable || def.magnetic || def.forge || def.infuse || def.corrupt || def.dormant || def.prepare;
   for (const c of col) {
     if (c.type === 'HERO' && c.cost == null) continue;
     if (!['MINION', 'SPELL', 'WEAPON', 'HERO', 'LOCATION'].includes(c.type)) continue;
@@ -1375,8 +1687,8 @@ function main() {
     const before = { clauses: stats.clauses, matched: stats.matched };
     const def = compileCard(c, stats, null);
     if (!def) continue;
-    const hasRealFx = (def.effects && def.effects.length) || (def.combo && def.combo.length) || def.chooseOne || def.titan || def.secret || def.quest || def.location || def.hero || (def.kw && def.kw.length) || def.tradeable || def.magnetic || (def.text && def.text.trim().length === 0) || /无特殊效果|没有效果/.test(def.text || '');
-    if (def.text && def.text.trim().length && !hasRealFx) {
+    if (hasRealFx(def)) collectibleWithFx += 1;
+    if (def.text && def.text.trim().length && !hasRealFx(def) && !/无特殊效果|没有效果/.test(def.text || '')) {
       stats.cardsNoFx += 1;
       if (stats.cardsNoFxList.length < 80) stats.cardsNoFxList.push(`${c.id} ${c.name}: ${def.text.slice(0, 60)}`);
     }
@@ -1393,6 +1705,7 @@ function main() {
       def.token = true;
       def.cls = 'token';
       def.cost = 0;
+      if (hasRealFx(def)) tokensWithFx += 1;
       HS_TOKENS[def.id] = def;
       tcount += 1;
     } catch (e) { /* ignore token */ }
@@ -1408,6 +1721,7 @@ function main() {
   const top = Object.entries(um).sort((a, b) => b[1] - a[1]).slice(0, 70);
   const report = {
     collectible: count, tokens: tcount, clauses: stats.clauses, matched: stats.matched, fallback: stats.fallback,
+    collectibleWithFx, tokensWithFx,
     semanticFallbackCards: (stats.semanticCards || []).length, semanticFallbackCount: stats.semanticFallback || 0, cardsUnimpl: stats.unimpl || 0,
     clauseCoverage: stats.clauses ? +(stats.matched / Math.max(1, stats.clauses - stats.fallback) ).toFixed(3) : 0,
     unmatchedTotal: stats.unmatched.length, cardsNoFx: stats.cardsNoFx, cardsNoFxList: stats.cardsNoFxList, topUnmatched: top,

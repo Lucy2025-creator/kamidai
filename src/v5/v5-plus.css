@@ -37,10 +37,9 @@
 .v5-tiphero-head b { font-family: var(--v5-serif); font-size: 17px; color: #ffe8b8; }
 .v5-tiphero-head span { font-size: 11.5px; color: #cdb48b; }
 .v5-tiphero-story { margin: 7px 0; color: #d8c8ac; font-size: 12px; line-height: 1.6; }
-.v5-tiphero-power, .v5-tiphero-passive { display: flex; gap: 8px; align-items: flex-start; margin-top: 7px; padding: 7px 9px; background: rgba(255, 220, 150, .07); border: 1px solid rgba(255, 220, 150, .2); border-radius: 8px; }
-.v5-tiphero-passive { display: block; }
-.v5-tiphero-power b, .v5-tiphero-passive b { color: #ffd98a; }
-.v5-tiphero-power p, .v5-tiphero-passive p { margin: 2px 0 0; }
+.v5-tiphero-power { display: flex; gap: 8px; align-items: flex-start; margin-top: 7px; padding: 7px 9px; background: rgba(255, 220, 150, .07); border: 1px solid rgba(255, 220, 150, .2); border-radius: 8px; }
+.v5-tiphero-power b { color: #ffd98a; }
+.v5-tiphero-power p { margin: 2px 0 0; }
 .v5-tiphero-cost { flex: 0 0 auto; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #d6f1ff, #3d8ff0 50%, #123f9a); border: 2px solid #f3e0ae; font-family: Georgia, serif; font-weight: 900; color: #fff; }
 .v5-tiphero-stats { display: flex; gap: 10px; margin-top: 8px; font-size: 11.5px; color: #bfa987; flex-wrap: wrap; }
 .v5-tiphero-stats b { color: #ffe2ad; }
@@ -150,12 +149,9 @@
 .v5-arena.is-dragging-active .v5-arena-bg { transform: translate3d(calc(var(--px) * -22px), calc(var(--py) * -16px), 0) scale(1.06); }
 .v5-hero-portrait img { translate: calc(var(--px) * 5px) calc(var(--py) * 4px); transition: translate .2s ease-out; }
 .v5-hero-wrap > .v5-power { z-index: 4; }
-.v5-status-row { position: absolute; left: 50%; top: calc(100% + 22px); transform: translateX(-50%); display: flex; gap: 3px; z-index: 6; white-space: nowrap; }
-.v5-status { position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 1px 5px 1px 4px; border-radius: 9px; background: linear-gradient(180deg, #2c1c10, #140c07); border: 1.5px solid color-mix(in srgb, var(--stc, #ffd98a) 65%, #3a2410); box-shadow: 0 2px 5px rgba(0, 0, 0, .55); color: var(--stc, #ffd98a); font-size: 11px; line-height: 1.25; cursor: help; }
-.v5-status b { font-size: 11px; font-weight: 400; }
-.v5-status i { font-style: normal; font-family: Georgia, serif; font-weight: 900; color: #fff2d8; font-size: 11.5px; }
-.v5-rb-status { display: flex; gap: 4px; }
-.v5-minion-status { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); background: #1a100a; border: 1px solid var(--stc); border-radius: 8px; padding: 0 4px; font-size: 9px; color: var(--stc); z-index: 6; white-space: nowrap; }
+.hb-secrets { display: flex; flex-wrap: wrap; gap: 3px; }
+.hb-secret { display: inline-flex; align-items: center; gap: 2px; padding: 0 5px; border-radius: 6px; font-size: 10.5px; line-height: 16px; background: rgba(10, 6, 3, .8); border: 1px solid color-mix(in srgb, var(--stc, #bbb) 70%, transparent); color: var(--stc, #fff); white-space: nowrap; }
+.hb-secret b { font-size: 10px; } .hb-secret i { font-style: normal; font-weight: 800; }
 .v5-hero-wrap.is-target .v5-power, .v5-hero-wrap.is-target .v5-hero-portrait { cursor: crosshair; }
 .v5-minion.is-dragover .v5-minion-art, .v5-minion.is-target.is-dragover .v5-minion-art { box-shadow: 0 0 0 2px #2c1a0a, 0 0 0 5px #fff2a8, 0 0 28px 8px rgba(255, 210, 90, .95); transform: scale(1.1); }
 .v5-hero-wrap.is-target .v5-hero-portrait { box-shadow: 0 0 0 2px #3a2208, 0 0 0 6px rgba(255, 100, 80, .95), 0 0 28px 6px rgba(255, 90, 60, .7), 0 8px 18px rgba(0, 0, 0, .72); }
@@ -201,11 +197,6 @@
 .v5-select-story { position: absolute; left: 16px; right: 16px; bottom: 70px; z-index: 3; background: linear-gradient(180deg, rgba(16, 9, 6, .55), rgba(16, 9, 6, .88)); border-left: 3px solid var(--glow, #ffd27a); padding: 8px 12px; border-radius: 0 10px 10px 0; backdrop-filter: blur(4px); }
 .v5-select-story-label { font-family: var(--v5-serif); font-size: 12px; letter-spacing: .2em; color: var(--glow, #ffd27a); margin-bottom: 3px; }
 .v5-select-story p { margin: 0; font-size: 12.5px; line-height: 1.65; color: #f0e0c6; text-shadow: 0 1px 2px rgba(0, 0, 0, .8); }
-.v5-select-passive { margin-top: 8px; padding: 8px 10px; border-radius: 9px; background: rgba(255, 220, 150, .08); border: 1px solid rgba(255, 220, 150, .25); }
-.v5-select-passive > span { font-family: var(--v5-serif); font-size: 12.5px; color: #ffd98a; letter-spacing: .06em; }
-.v5-select-passive p { margin: 3px 0 0; font-size: 12.5px; color: #e8d6b6; }
-.v5-select-status-chips { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
-.v5-select-status-chips i { font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 10px; background: rgba(0, 0, 0, .3); border: 1px solid color-mix(in srgb, var(--stc, #ffd98a) 65%, #3a2410); color: var(--stc, #ffd98a); }
 .v5-select-art .v5-select-name b { font-family: var(--v5-serif); }
 
 /* ==========================================================================
@@ -373,3 +364,17 @@
   .v5-mode-hero-art { width: 46px; height: 46px; }
   .v5-builder-grid { max-height: 42vh; }
 }
+/* ===== v6.5 卡组深度分析 / 对手推断 ===== */
+.v5-analysis-deep { gap: 8px; }
+.v5-deep-win, .v5-deep-flaw { border: 1px solid rgba(255,255,255,.09); border-radius: 10px; padding: 8px 10px; background: rgba(255,255,255,.03); margin-bottom: 6px; }
+.v5-deep-title { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.v5-deep-title strong { font-size: 13px; color: #ffe7b0; }
+.v5-deep-title em { font-style: normal; color: #ffb64d; letter-spacing: 1px; font-size: 12px; }
+.v5-deep-win p, .v5-deep-flaw p { margin: 4px 0 0; font-size: 12px; line-height: 1.55; color: #dfe6f2; }
+.v5-deep-win small, .v5-deep-flaw small { display: block; margin-top: 4px; font-size: 11px; color: #9fb0c9; }
+.v5-deep-advice { color: #bfe6c4 !important; }
+.v5-deep-plan { margin-top: 6px; font-size: 12px; color: #cfe3ff; line-height: 1.55; }
+.v5-deep-adapt { margin-top: 6px; font-size: 11px; color: #9fd4c4; }
+.v5-deep-flaw.sev-fatal { border-color: rgba(255,90,90,.55); background: rgba(255,60,60,.08); }
+.v5-deep-flaw.sev-major { border-color: rgba(255,170,60,.45); background: rgba(255,150,40,.06); }
+.hb-ai-deck { margin: 6px 0 8px; font-size: 12px; line-height: 1.5; color: #cfe3ff; background: rgba(80,140,255,.10); border: 1px solid rgba(120,170,255,.25); border-radius: 8px; padding: 6px 9px; }

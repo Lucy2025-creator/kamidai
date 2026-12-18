@@ -54,7 +54,7 @@ function act(s, action) { const ev = []; applyAction(s, s.active, action, ev); r
 const has = (arr, uid) => arr.some((x) => x.uid === uid);
 
 // ============================================================ 1. 卡池完整性
-const VALID_TRIGGERS = new Set(['battlecry', 'deathrattle', 'spell', 'combo', 'outcast', 'spellburst', 'frenzy', 'onSelfAttack', 'afterSelfAttack', 'afterHeroAttack', 'onSelfDamaged', 'onFriendlyDamaged', 'onHeal', 'onHeroHeal', 'onSelfKill', 'onFriendlyDeath', 'onAnyDeath', 'onSummon', 'onPlayMinion', 'onCardPlayed', 'onSpellCast', 'onHeroPower', 'onDraw', 'onDiscard', 'onFreeze', 'onHeroDamaged', 'onAttackDeclared', 'onHeroAttacked', 'onMinionAttacked', 'onFriendlyAttacked', 'startOfTurn', 'endOfTurn', 'startOfGame', 'aura', 'secret', 'quest', 'onHonorableKill', 'onOverkill']);
+const VALID_TRIGGERS = new Set(['battlecry', 'deathrattle', 'spell', 'combo', 'outcast', 'spellburst', 'frenzy', 'onSelfAttack', 'afterSelfAttack', 'afterHeroAttack', 'onSelfDamaged', 'onFriendlyDamaged', 'onHeal', 'onHeroHeal', 'onSelfKill', 'onFriendlyDeath', 'onAnyDeath', 'onSummon', 'onPlayMinion', 'onCardPlayed', 'onSpellCast', 'onHeroPower', 'onDraw', 'onDiscard', 'onFreeze', 'onHeroDamaged', 'onAttackDeclared', 'onHeroAttacked', 'onMinionAttacked', 'onFriendlyAttacked', 'startOfTurn', 'endOfTurn', 'startOfGame', 'aura', 'secret', 'quest', 'onHonorableKill', 'onOverkill', 'quickdraw', 'onOverheal', 'onForge', 'forge', 'onDamaged']);
 const VALID_TYPES = new Set(['minion', 'spell', 'weapon', 'hero', 'location']);
 section('1. 卡池与英雄完整性');
 {

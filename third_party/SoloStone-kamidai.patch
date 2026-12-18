@@ -1,0 +1,345 @@
+diff --git "a/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/BatchRunner.cs" "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/BatchRunner.cs"
+new file mode 100644
+index 0000000..bd39586
+--- /dev/null
++++ "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/BatchRunner.cs"
+@@ -0,0 +1,151 @@
++using System.Collections.Concurrent;
++using System.Diagnostics;
++using System.Text.Json;
++using SabberStoneCore.Enums;
++using SabberStoneCore.Model;
++using SabberStoneCore.Model.Entities;
++using SabberStoneCore.Tasks.PlayerTasks;
++
++namespace HsSim;
++
++// 闭环批量对局的紧凑记录：不含 legalShas/decisions/history 等大字段。
++public sealed class BatchGameResult
++{
++    public string Id { get; set; }
++    public string Suite { get; set; }
++    public string Player { get; set; }
++    public string Opponent { get; set; }
++    public int Seed { get; set; }
++    public string Policy { get; set; }
++    // 1 = 先手胜, 2 = 后手胜, 0 = 平/未分胜负
++    public int Winner { get; set; }
++    public int Turns { get; set; }
++    public int Actions { get; set; }
++    public int PlayedCards { get; set; }
++    public List<string> Cards { get; set; } = new();
++    public string Failure { get; set; }
++}
++
++public sealed class BatchOptions
++{
++    public string Suite { get; set; } = "classic";
++    public string[] Decks { get; set; }
++    public int Games { get; set; } = 64;
++    public int SeedStart { get; set; } = 0;
++    public int SeedEnd { get; set; } = 0;
++    public string Policy { get; set; } = "greedy";
++    public int Workers { get; set; } = 4;
++    public bool Light { get; set; }
++    // ordered = 全部两两配对 × 种子；random = 按种子随机配对
++    public string Pairs { get; set; } = "random";
++    public string Out { get; set; }
++}
++
++public static class BatchRunner
++{
++    private sealed record Spec(string Suite, string Player, string Opponent, int Seed, string Policy);
++
++    public static (List<BatchGameResult> Results, long WallMs, long DecisionSamples, long PositionSamples) Run(BatchOptions o)
++    {
++        string[] ids = o.Decks != null && o.Decks.Length > 0 ? o.Decks : Simulation.DeckIds(o.Suite);
++        var specs = new List<Spec>();
++        var random = new PolicyRandom(unchecked((ulong)o.SeedStart ^ 0x4241544348UL));
++        if (o.Pairs == "ordered")
++        {
++            foreach (string first in ids)
++            foreach (string second in ids)
++            for (int seed = o.SeedStart; seed <= o.SeedEnd; seed++)
++                specs.Add(new Spec(o.Suite, first, second, seed, o.Policy));
++        }
++        else
++        {
++            for (int i = 0; i < o.Games; i++)
++            {
++                string first = ids[random.Index(ids.Length)];
++                string second = ids[random.Index(ids.Length)];
++                int seed = unchecked((int)(o.SeedStart + i));
++                specs.Add(new Spec(o.Suite, first, second, seed, o.Policy));
++            }
++        }
++
++        var results = new ConcurrentBag<BatchGameResult>();
++        long decisions = 0, positions = 0;
++        var watch = Stopwatch.StartNew();
++        var parallel = new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, o.Workers) };
++        Parallel.ForEach(specs, parallel, spec =>
++        {
++            BatchGameResult result = RunOne(spec, o);
++            results.Add(result);
++            Interlocked.Add(ref decisions, result.Actions);
++            Interlocked.Add(ref positions, result.Turns);
++        });
++        watch.Stop();
++        return (results.OrderBy(r => r.Id).ToList(), watch.ElapsedMilliseconds, decisions, positions);
++    }
++
++    private static BatchGameResult RunOne(Spec spec, BatchOptions o)
++    {
++        var record = new GameRecord
++        {
++            Id = $"{spec.Suite}-{spec.Player}-vs-{spec.Opponent}-s{spec.Seed}-{spec.Policy}",
++            Suite = spec.Suite, Player = spec.Player, Opponent = spec.Opponent,
++            Seed = spec.Seed, Policy = spec.Policy
++        };
++        var result = new BatchGameResult
++        {
++            Id = record.Id, Suite = spec.Suite, Player = spec.Player, Opponent = spec.Opponent,
++            Seed = spec.Seed, Policy = spec.Policy
++        };
++        Game game = null;
++        int step = 0;
++        try
++        {
++            game = Simulation.Create(record, replay: false);
++            var random = new PolicyRandom(unchecked((ulong)record.Seed) ^ 0x485353494DUL);
++            while (game.State != State.COMPLETE)
++            {
++                if (game.Turn > 200) throw new InvariantException("termination.turns", $"turn {game.Turn}");
++                if (step >= 20000) throw new InvariantException("termination.actions", "20000 actions");
++                List<PlayerTask> legal = Simulation.Legal(game);
++                if (legal.Count == 0) throw new InvariantException("legal.empty", $"action {step}, turn {game.Turn}");
++                int index;
++                try
++                {
++                    index = spec.Policy switch
++                    {
++                        "first" => 0,
++                        "greedy" => GreedyPolicy.Choose(game, legal),
++                        _ => random.Index(legal.Count)
++                    };
++                }
++                catch (Exception policyError)
++                {
++                    // 策略打分异常不拖垮整局：回退到第一个合法任务，并在记录中标注。
++                    result.Failure = "policy: " + policyError.GetType().Name + ": " + policyError.Message;
++                    index = 0;
++                }
++                if (index < 0 || index >= legal.Count) throw new InvariantException("replay.illegal", $"action {step}");
++                PlayerTask task = legal[index];
++                if (task.PlayerTaskType == PlayerTaskType.PLAY_CARD && task.Source?.Card != null)
++                {
++                    result.PlayedCards++;
++                    if (result.Cards.Count < 24) result.Cards.Add(task.Source.Card.Id);
++                }
++                if (!Simulation.Process(game, task)) throw new InvariantException("legal.rejected", $"action {step}");
++                step++;
++            }
++            result.Turns = game.Turn;
++            result.Actions = step;
++            result.Winner = game.Player1.PlayState == PlayState.WON ? 1 : game.Player2.PlayState == PlayState.WON ? 2 : 0;
++            if (!o.Light) Simulation.Finish(record, game);
++        }
++        catch (Exception error)
++        {
++            result.Turns = game?.Turn ?? 0;
++            result.Actions = step;
++            string policyNote = result.Failure == null ? "" : result.Failure + "; ";
++            result.Failure = policyNote + error.ToString();
++        }
++        return result;
++    }
++}
+diff --git "a/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/GreedyPolicy.cs" "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/GreedyPolicy.cs"
+new file mode 100644
+index 0000000..d96d107
+--- /dev/null
++++ "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/GreedyPolicy.cs"
+@@ -0,0 +1,92 @@
++using SabberStoneCore.Enums;
++using SabberStoneCore.Model;
++using SabberStoneCore.Model.Entities;
++using SabberStoneCore.Tasks.PlayerTasks;
++
++namespace HsSim;
++
++// 贪心策略：不克隆局面、不做深度搜索，直接按启发式分值在当前合法任务中选最优。
++// 优先级：致命斩杀（打脸可致死）→ 出牌（场面/价值）→ 有利交换 → 打脸 → 英雄技能 → 其他。
++public static class GreedyPolicy
++{
++    public static int Choose(Game game, List<PlayerTask> legal)
++    {
++        Controller self = game.CurrentPlayer;
++        Controller opp = game.CurrentOpponent;
++        int lethalFace = 0;
++        foreach (PlayerTask t in legal)
++        {
++            if (t.Target == opp.Hero && t.Source is ICharacter attacker)
++                lethalFace += attacker.Card.ATK;
++        }
++        bool lethal = lethalFace >= opp.Hero.Health;
++
++        double bestScore = double.NegativeInfinity;
++        int bestIndex = 0;
++        for (int i = 0; i < legal.Count; i++)
++        {
++            PlayerTask t = legal[i];
++            double score = t.PlayerTaskType switch
++            {
++                PlayerTaskType.END_TURN => -100,
++                PlayerTaskType.CHOOSE => 50,
++                PlayerTaskType.HERO_ATTACK or PlayerTaskType.MINION_ATTACK => AttackScore(t, opp, lethal),
++                PlayerTaskType.PLAY_CARD => PlayScore(t),
++                PlayerTaskType.HERO_POWER => 4,
++                PlayerTaskType.TRADE_CARD => 1,
++                PlayerTaskType.ACTIVATE_LOCATION => 3,
++                PlayerTaskType.ACTIVATE_OLD_GOD => 3,
++                PlayerTaskType.PREPARE_CARD => 1,
++                _ => 0
++            };
++            if (score > bestScore)
++            {
++                bestScore = score;
++                bestIndex = i;
++            }
++        }
++        return bestIndex;
++    }
++
++    private static double AttackScore(PlayerTask t, Controller opp, bool lethal)
++    {
++        ICharacter attacker = t.Source as ICharacter;
++        ICharacter target = t.Target;
++        if (target == null) return 0;
++        Card tc = target.Card;
++        int enemyAtk = tc?.ATK ?? 0;
++        int enemyHp = target.Health;
++        if (opp != null && target == opp.Hero)
++        {
++            int atk = attacker?.Card?.ATK ?? 0;
++            return atk * 3 + (lethal ? 1000 : 0);
++        }
++        double score = enemyHp + enemyAtk * 0.5;
++        int aHp = attacker?.Health ?? 0;
++        if (aHp > enemyAtk) score += 2;
++        if (tc?.Taunt == true) score += 1;
++        return score;
++    }
++
++    private static double PlayScore(PlayerTask t)
++    {
++        IPlayable source = t.Source;
++        if (source?.Card == null) return 0;
++        Card card = source.Card;
++        switch (card.Type)
++        {
++            case CardType.MINION:
++                return card.Cost * 2 + card.ATK + card.Health;
++            case CardType.WEAPON:
++                return card.Cost * 2 + card.ATK * 2;
++            case CardType.SPELL:
++                return card.Cost * 2 + 2;
++            case CardType.LOCATION:
++                return card.Cost * 2 + 3;
++            case CardType.HERO:
++                return card.Cost * 2 + 4;
++            default:
++                return card.Cost * 2;
++        }
++    }
++}
+diff --git "a/D:\\DSH\\Future\\kamidai\\.tmp\\SoloStone-orig/sim/HsSim/Program.cs" "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/Program.cs"
+index 78fbc95..4b3af0e 100644
+--- "a/D:\\DSH\\Future\\kamidai\\.tmp\\SoloStone-orig/sim/HsSim/Program.cs"
++++ "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/Program.cs"
+@@ -158,6 +158,11 @@ public static class Program
+                 int seed = int.Parse(Get(options, "seed", "1"));
+                 return Fuzz(games, seed, options.ContainsKey("clone-probes"));
+             }
++            if (args[0] == "batch")
++            {
++                var options = Options(args[1..], "suite", "decks", "games", "seeds", "policy", "workers", "out", "light", "pairs");
++                return Batch(options);
++            }
+             throw new ArgumentException("unknown command: " + args[0]);
+         }
+         catch (UsageException error)
+@@ -434,7 +439,7 @@ public static class Program
+         {
+             string key = args[i].StartsWith("--", StringComparison.Ordinal) ? args[i][2..] : "";
+             if (!allowed.Contains(key) || values.ContainsKey(key)) throw new ArgumentException("unknown or duplicate option: " + args[i]);
+-            if (key is "dump" or "clone-probes") values.Add(key, "true");
++            if (key is "dump" or "clone-probes" or "light") values.Add(key, "true");
+             else
+             {
+                 if (++i >= args.Length) throw new ArgumentException("missing option value: " + key);
+@@ -614,6 +619,64 @@ public static class Program
+         return failures.Count == 0 ? 0 : 1;
+     }
+ 
++    // 闭环批量对局：进程内多局循环，紧凑 JSONL 输出；不改动既有 sim/goldens/fuzz 记录语义。
++    private static int Batch(Dictionary<string, string> options)
++    {
++        var seeds = Seeds(Get(options, "seeds", "0..0"));
++        var batch = new BatchOptions
++        {
++            Suite = Get(options, "suite", "classic"),
++            Decks = options.ContainsKey("decks") ? Get(options, "decks", "").Split(',', StringSplitOptions.RemoveEmptyEntries) : null,
++            Games = Positive(Get(options, "games", "64")),
++            SeedStart = seeds.Start,
++            SeedEnd = seeds.End,
++            Policy = BatchPolicy(options),
++            Workers = Math.Max(1, int.Parse(Get(options, "workers", "4"))),
++            Light = options.ContainsKey("light"),
++            Pairs = Get(options, "pairs", "random"),
++            Out = options.GetValueOrDefault("out", null)
++        };
++#if SOURCE_ENGINE
++        PoolSnapshots.Save();
++#endif
++        var (results, wallMs, decisions, positions) = BatchRunner.Run(batch);
++        if (batch.Out != null)
++        {
++            string[] lines = results.Select(record => JsonSerializer.Serialize(record, Json)).ToArray();
++            SaveText(batch.Out, string.Join("\n", lines) + "\n");
++        }
++        else
++        {
++            foreach (var record in results) Console.WriteLine(JsonSerializer.Serialize(record, Json));
++        }
++        int failures = results.Count(record => record.Failure != null);
++        double wallSeconds = wallMs / 1000.0;
++        var summary = new
++        {
++            games = results.Count,
++            failures,
++            wallSeconds = Math.Round(wallSeconds, 3),
++            gamesPerSecond = Math.Round(results.Count / wallSeconds, 3),
++            decisionSamples = decisions,
++            positionSamples = positions,
++            decisionSamplesPerMillionSeconds = decisions > 0 ? Math.Round(wallSeconds / decisions * 1_000_000, 3) : 0,
++            positionSamplesPerMillionSeconds = positions > 0 ? Math.Round(wallSeconds / positions * 1_000_000, 3) : 0,
++            policy = batch.Policy,
++            workers = batch.Workers,
++            light = batch.Light,
++            suite = batch.Suite
++        };
++        Console.Error.WriteLine("batch: " + JsonSerializer.Serialize(summary, Json));
++        return failures == 0 ? 0 : 1;
++    }
++
++    private static string BatchPolicy(Dictionary<string, string> options)
++    {
++        string policy = Get(options, "policy", "greedy");
++        if (policy is not ("random" or "first" or "greedy")) throw new ArgumentException("policy must be random, first or greedy");
++        return policy;
++    }
++
+     private static void Diagnostics(string id, Exception error)
+     {
+         foreach (string key in new[] { "originalState", "cloneState" })

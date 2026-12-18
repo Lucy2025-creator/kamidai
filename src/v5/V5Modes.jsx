@@ -26,12 +26,6 @@ const TABS = [
 function seedNow() { return (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0; }
 function fmtTime(iso) { try { return new Date(iso).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }); } catch { return iso || '—'; } }
 
-function applyPassive(state, heroId, enemyHeroId) {
-  const my = { ...(HEROES[heroId]?.passive?.status || {}) };
-  const en = { ...(HEROES[enemyHeroId]?.passive?.status || {}) };
-  for (const [k, v] of Object.entries(my)) if (v) state.players.player.status[k] = (state.players.player.status[k] || 0) + v;
-  for (const [k, v] of Object.entries(en)) if (v) state.players.enemy.status[k] = (state.players.enemy.status[k] || 0) + v;
-}
 
 function HeroPicker({ value, onChange }) {
   return (
@@ -41,7 +35,7 @@ function HeroPicker({ value, onChange }) {
         const hero = HEROES[h];
         return (
           <button key={h} className={`v5-mode-hero ${value === h ? 'on' : ''}`} style={{ '--cls': m.color, '--deep': m.deep }}
-            {...tip(<div className="v5-tiphero" style={{ '--cls': m.color }}><div className="v5-tiphero-head"><b>{hero.name}</b><span>{hero.title}</span></div><p className="v5-tiphero-story">{hero.story}</p><div className="v5-tiphero-power"><span className="v5-tiphero-cost">{hero.power.cost}</span><div><b>{hero.power.name}</b><p>{hero.power.text}</p></div></div><div className="v5-tiphero-passive"><b>{hero.passive.label}</b><p>{hero.passive.text}</p></div></div>, { w: 300 })}
+            {...tip(<div className="v5-tiphero" style={{ '--cls': m.color }}><div className="v5-tiphero-head"><b>{hero.name}</b><span>{hero.title}</span></div><p className="v5-tiphero-story">{hero.story}</p><div className="v5-tiphero-power"><span className="v5-tiphero-cost">{hero.power.cost}</span><div><b>{hero.power.name}</b><p>{hero.power.text}</p></div></div></div>, { w: 300 })}
             onClick={() => onChange(h)}>
             <span className="v5-mode-hero-art"><img src={m.hero} alt="" draggable={false} /></span>
             <span className="v5-mode-hero-name">{m.name}</span>
@@ -103,7 +97,6 @@ export default function V5Modes({ initialMode = 'battle', profile, setProfile, o
       heroId, enemyHeroId: foeHero, seed, playerDeck: deckNorm, enemyDeck: foeDeck, boardTheme: seed, ...opts,
     });
     if (enemyAI) state.enemyAI = enemyAI;
-    applyPassive(state, heroId, foeHero);
     state.runRef = { heroId, enemyHeroId: foeHero, enemyName: HEROES[foeHero]?.short || '对手', nodeType: mode };
     setLastResult(null);
     setActiveBattle({ state, meta: { ...cfg, heroId, mode, seed, foeHero, label, cards: deckNorm } });
@@ -947,6 +940,51 @@ function BuilderPanel({ profile, patch, toast }) {
               {analysis.suggestions.map((s, i) => <p key={i} className="v5-analysis-sug">· {s}</p>)}
               <button className="v5-btn sm" onClick={() => { setAnalysis(null); runAnalysis(cards); }}>再测一次</button>
             </div>
+            {analysis.deep && (
+              <>
+                <div className="v5-analysis-box v5-analysis-deep">
+                  <b>制胜点（{analysis.deep.winConditions.length}）· 深度推断</b>
+                  {analysis.deep.winConditions.map((w, i) => (
+                    <div key={i} className="v5-deep-win">
+                      <div className="v5-deep-title"><strong>{w.title}</strong><em>{'★'.repeat(Math.max(1, Math.min(5, w.strength || 1)))}</em></div>
+                      <p>{w.description}</p>
+                      {w.evidence?.length > 0 && <small>{w.evidence.join(' · ')}</small>}
+                    </div>
+                  ))}
+                  {analysis.deep.gamePlan && <p className="v5-deep-plan">打法总纲：{analysis.deep.gamePlan}</p>}
+                  {analysis.deep.adaptation && (
+                    <p className="v5-deep-adapt">任意卡组快速自对弈适配：{analysis.deep.adaptation.games} 局 / {analysis.deep.adaptation.samples} 条样本 · 自对弈胜率 {Math.round((analysis.deep.adaptation.winrate || 0) * 100)}% · 适配后 logloss {analysis.deep.adaptation.adaptedLogloss}（基线 {analysis.deep.adaptation.baseLogloss}）</p>
+                  )}
+                </div>
+                <div className="v5-analysis-box v5-analysis-deep">
+                  <b>致命缺陷（{analysis.deep.fatalFlaws.length}）</b>
+                  {analysis.deep.fatalFlaws.map((f, i) => (
+                    <div key={i} className={`v5-deep-flaw sev-${f.severity === '致命' ? 'fatal' : f.severity === '严重' ? 'major' : 'minor'}`}>
+                      <div className="v5-deep-title"><strong>[{f.severity}] {f.title}</strong></div>
+                      <p>{f.description}</p>
+                      {f.evidence?.length > 0 && <small>{f.evidence.join(' · ')}</small>}
+                      <p className="v5-deep-advice">建议：{f.advice}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="v5-analysis-box v5-analysis-deep">
+                  <b>发现 / 随机性评估（{analysis.deep.randomness.cards.length} 种 · 方差 {analysis.deep.randomness.variance} · 依赖度 {analysis.deep.randomness.score}/100）</b>
+                  <p className="dim">{analysis.deep.randomness.assessment}</p>
+                  {analysis.deep.randomness.cards.map((c, i) => (
+                    <div key={i} className="v5-combo-line"><b>{c.name} ×{c.count}</b><span>{c.kind} · {c.note}</span></div>
+                  ))}
+                  {analysis.deep.randomness.gambleOuts?.length > 0 && <p className="v5-deep-plan">孤注一掷翻盘点：{analysis.deep.randomness.gambleOuts.join('；')}</p>}
+                </div>
+                <div className="v5-analysis-box v5-analysis-deep">
+                  <b>留牌指南 &amp; 关键牌</b>
+                  <p className="dim">{analysis.deep.mulligan.principle}</p>
+                  <p>对快攻留：{(analysis.deep.mulligan.vsAggro?.keep || []).join('、') || '—'}</p>
+                  <p>对控制留：{(analysis.deep.mulligan.vsControl?.keep || []).join('、') || '—'}</p>
+                  {analysis.deep.keyCards?.length > 0 && <p>关键牌：{analysis.deep.keyCards.slice(0, 6).map((k) => `${k.name}（${k.role}）`).join('、')}</p>}
+                  {analysis.deep.similarMetaDecks?.length > 0 && <p>相似环境牌组：{analysis.deep.similarMetaDecks.map((s) => `${s.name}（${Math.round((s.similarity || 0) * 100)}%）`).join('、')}</p>}
+                </div>
+              </>
+            )}
             {analysis.recommendations && (
               <div className="v5-analysis-box v5-analysis-rec">
                 <b>针对性调牌建议（对照当前环境 {analysis.recommendations.metaDecks} 套牌）</b>

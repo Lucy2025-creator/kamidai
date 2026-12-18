@@ -75,6 +75,11 @@ export function makeCardInstance(state, cardId, upgraded = false) {
   if (c.race || c.provides) inst.race = c.race || c.provides;
   if (c.colossal) inst.colossal = c.colossal;
   if (c.power) inst.power = c.power;
+  if (c.forge) inst.forge = c.forge;
+  if (c.dormant) { inst.dormant = true; inst.dormantTurns = c.dormant; }
+  if (c.prepare) inst.prepare = true;
+  if (c.infuse) { inst.infuseNeed = c.infuse.need; inst.infuseFx = c.infuse.fx || null; inst.infuseAtk = c.infuse.atk || 0; inst.infuseHp = c.infuse.hp || 0; }
+  if (c.corrupt) { inst.corrupt = c.corrupt; inst.corruptId = c.corrupt.id || null; inst.corruptFx = c.corrupt.fx || null; inst.corruptAtk = c.corrupt.atk || 0; inst.corruptHp = c.corrupt.hp || 0; }
   return inst;
 }
 function minionFromInstance(inst, justPlayed) {
@@ -85,7 +90,8 @@ function minionFromInstance(inst, justPlayed) {
     uid: inst.uid, cardId: inst.cardId, upgraded: inst.upgraded, name: inst.name, cost: inst.cost, cls: inst.cls, rarity: inst.rarity,
     atk: baseAtk, hp: baseHp, maxHp: baseHp, baseAtk, baseHp, buffAtk: 0, buffHp: 0, auraAtk: 0, auraHp: 0, auraKw: {},
     kw, _baseKw: { ...kw }, effects: inst.effects || [], text: inst.text, spellPower: inst.spellPower || 0, race: inst.race || inst.provides || null,
-    justPlayed: !!justPlayed, attacksThisTurn: 0, frozen: false, token: !!inst.token, _poisoned: false, status: {}, diesAtEnd: !!inst.diesAtEnd,
+    justPlayed: !!justPlayed, attacksThisTurn: 0, frozen: false, token: !!inst.token, _poisoned: false, diesAtEnd: !!inst.diesAtEnd,
+    dormant: !!inst.dormant, dormantTurns: inst.dormantTurns || 0,
     _origin: { atk: baseAtk, hp: baseHp, kw: { ...kw }, effects: inst.effects || [], text: inst.text, cardId: inst.cardId },
   };
 }
@@ -94,12 +100,13 @@ function makeDynUnit(state, d, fixedSide) {
   const atk = Math.max(0, d.atk ?? 0), hp = Math.max(1, d.hp ?? 1);
   const id = d.cardId || ('dyn_' + String(d.name || 'token').replace(/\s+/g, '_'));
   const u = {
-    uid: state.uid++, cardId: id, upgraded: false, name: d.name || '衍生物', cost: 0, cls: d.cls || 'token', rarity: 'common',
+    uid: state.uid++, cardId: id, upgraded: false, name: d.name || '衍生物', cost: 0, cls: d.cls || 'token', rarity: 'common', type: 'minion',
     atk, hp, maxHp: hp, baseAtk: atk, baseHp: hp, buffAtk: 0, buffHp: 0, auraAtk: 0, auraHp: 0, auraKw: {}, kw, _baseKw: { ...kw },
     effects: d.effects || [], text: d.text || '', spellPower: 0, justPlayed: true, attacksThisTurn: 0, frozen: false, token: true,
-    _poisoned: false, status: {}, race: d.race || null, _origin: { atk, hp, kw: { ...kw }, effects: d.effects || [], text: d.text || '', cardId: id },
+    _poisoned: false, race: d.race || null, _origin: { atk, hp, kw: { ...kw }, effects: d.effects || [], text: d.text || '', cardId: id },
   };
   if (d.charge) { u.justPlayed = false; }
+  if (d.dormant) { u.dormant = true; u.dormantTurns = d.dormantTurns || 2; }
   return u;
 }
 function normalizeDeck(list) {
@@ -155,12 +162,13 @@ export function createBattle(opts = {}) {
       side, heroId: hero.id || heroId, heroName: hero.name, hp, maxHp, armor: opts[side + 'Armor'] || 0,
       mana: 0, maxMana: 0, maxManaCap: 10, fatigue: 0, deck: shuffle(state, normalizeDeck(deckList)), hand: [], board: [], weapon: null,
       heroPowerUsed: false, heroPower: makeBattleHeroPower(hero.power, rule), attacksThisTurn: 0, heroAtk: 0, stats: { cardsPlayed: 0 },
-      status: {}, overload: 0, locked: 0, cardsPlayedThisTurn: 0, extraMana: opts.extraMana || 0, startHandBonus: opts.startHandBonus || 0,
+      overload: 0, locked: 0, cardsPlayedThisTurn: 0, extraMana: opts.extraMana || 0, startHandBonus: opts.startHandBonus || 0,
       secrets: [], quest: null, location: null, heroCard: null,
       cardsPlayed: [], spellsCast: [], graveyard: [], cardsPlayedThisGame: 0,
       deathsThisGame: 0, deathsThisTurn: 0, spellsThisTurn: 0, heroDamagedThisTurn: 0, extraAttacks: 0, _spellDepth: 0,
+      imbueLevel: 0, starship: { atk: 0, hp: 0, built: false }, lastPlayedType: null, lastPlayedRace: null,
+      corpses: 0, powerCharges: 1, powerBonus: 0, powerUsedCount: 0, excavateCount: 0, forgedCount: 0,
     };
-    if (opts[side + 'Status']) for (const [k, v] of Object.entries(opts[side + 'Status'])) p.status[k] = (p.status[k] || 0) + v;
     state.players[side] = p;
   }
   // 裂魂者阿扎莉娜：套牌 20 张 + 开局补入 20 张敌方牌库的复制
@@ -233,6 +241,7 @@ function drawCard(state, side, events, silent = false) {
   if (next.cost != null) inst._costSet = next.cost;
   if (p.hand.length >= MAX_HAND) { if (events && !silent) events.push({ type: 'burn', side, name: inst.name }); return; }
   p.hand.push(inst);
+  inst._drawnThisTurn = state.turn > 0;
   if (events && !silent) events.push({ type: 'draw', side, cardId: inst.cardId, uid: inst.uid, name: inst.name, upgraded: inst.upgraded, handIndex: p.hand.length - 1 });
   if (!silent && state.turn > 0 && !state._noTriggers) {
     fireTriggers(state, 'onDraw', { side, cardId: inst.cardId, race: V5_CARDS[inst.cardId]?.race || V5_CARDS[inst.cardId]?.provides || null, inst }, events);
@@ -392,7 +401,6 @@ function refreshAuras(state) {
       for (const t of targets) {
         if (e.op === 'buff') { t.auraAtk += (e.x?.atk || 0) + (e.v || 0); t.auraHp += (e.x?.hp || 0) + (e.v || 0); }
         else if (e.op === 'addKw' && e.kw) { if (!t._kwBroken || !t._kwBroken[e.kw]) t.auraKw[e.kw] = true; }
-        else if (e.op === 'status' && e.status) { /* auras for statuses skipped */ }
       }
     }
     for (const u of all) recomputeUnit(u);
@@ -428,6 +436,7 @@ function beginTurn(state, side, events) {
   p.overload = 0;
   p.mana = Math.max(0, p.maxMana - p.locked);
   p.heroPowerUsed = false;
+  p.powerUsedCount = 0;
   p.attacksThisTurn = 0;
   p.heroAtk = 0;
   p.cardsPlayedThisTurn = 0;
@@ -436,19 +445,12 @@ function beginTurn(state, side, events) {
   p.heroDamagedThisTurn = 0;
   p.extraAttacks = 0;
   if (p.location) p.location.ready = true;
-  for (const u of p.board) { u.justPlayed = false; u.attacksThisTurn = 0; u._spellburstUsed = false; }
-  if (events) events.push({ type: 'turn', side, turn: state.turn });
-  // 杀戮尖塔式状态：回合开始时结算
-  const st = p.status || (p.status = {});
-  if (st.poison > 0) {
-    const d = st.poison; p.hp -= d; st.poison -= 1;
-    if (events) events.push({ type: 'poison', side, amount: d, target: { type: 'hero', side } });
-    updateWinner(state, events);
+  for (const u of p.board) {
+    u.justPlayed = false; u.attacksThisTurn = 0; u._spellburstUsed = false;
+    if (u.dormant) { u.dormantTurns = (u.dormantTurns || 1) - 1; if (u.dormantTurns <= 0) { u.dormant = false; if (events) events.push({ type: 'wake', side, uid: u.uid, name: u.name }); } }
   }
-  if (st.regen > 0) { healCharacter(state, heroRef(side), st.regen, events); st.regen -= 1; }
-  if (st.ritual > 0) { st.str = (st.str || 0) + st.ritual; if (events) events.push({ type: 'status', side, status: 'str', amount: st.ritual }); }
-  if (st.plating > 0) { const gain = Math.max(0, st.plating + (st.dex || 0)); p.armor += gain; st.plating -= 1; if (events) events.push({ type: 'armor', side, amount: gain, total: p.armor }); }
-  for (const k of Object.keys(st)) if (!st[k]) delete st[k];
+  for (const h of p.hand) h._drawnThisTurn = false;
+  if (events) events.push({ type: 'turn', side, turn: state.turn });
   if (p.locked > 0 && events) events.push({ type: 'overload', side, amount: p.locked });
   drawCard(state, side, events, false);
   if (state.turn > 1 && !state._noTriggers) {
@@ -470,8 +472,6 @@ function endTurn(state, events) {
   for (let i = hp.length - 1; i >= 0; i--) {
     if (hp[i] && hp[i]._tempCopy) { const nm = hp[i].name || ''; hp.splice(i, 1); if (events) events.push({ type: 'fade', side, name: nm }); }
   }
-  const st = state.players[side].status || {};
-  for (const k of ['weak', 'vuln', 'frail']) if (st[k] > 0) { st[k] -= 1; if (!st[k]) delete st[k]; }
   if (state.winner) return;
   beginTurn(state, other(side), events);
 }
@@ -493,14 +493,18 @@ function healCharacter(state, ref, amount, events) {
     const p = state.players[ref.side];
     const before = p.hp; p.hp = Math.min(p.maxHp, p.hp + amount);
     healed = p.hp - before;
+    const overflow = Math.max(0, amount - (p.maxHp - before));
     if (healed > 0 && events) events.push({ type: 'heal', target: ref, amount: healed });
     if (healed > 0 && state.turn > 0) fireTriggers(state, 'onHeroHeal', { side: ref.side, amount: healed }, events);
+    if (overflow > 0 && healed > 0 && state.turn > 0) fireTriggers(state, 'onOverheal', { side: ref.side, amount: overflow }, events);
   } else {
     const u = findUnit(state, ref); if (!u) return 0;
     const before = u.hp; u.hp = Math.min(u.maxHp, u.hp + amount);
     healed = u.hp - before;
+    const overflow = Math.max(0, amount - (u.maxHp - before));
     if (healed > 0 && events) events.push({ type: 'heal', target: ref, amount: healed });
     if (healed > 0 && state.turn > 0) fireTriggers(state, 'onHeal', { side: ref.side, target: ref, amount: healed }, events);
+    if (overflow > 0 && healed > 0 && state.turn > 0) fireTriggers(state, 'onOverheal', { side: ref.side, target: ref, amount: overflow }, events);
   }
   return healed;
 }
@@ -511,7 +515,6 @@ function damageCharacter(state, ref, amount, opts = {}) {
   let dealt = 0;
   if (ref.type === 'hero') {
     const p = state.players[ref.side];
-    if (p.status && p.status.vuln > 0) amount = Math.floor(amount * 1.5);
     const absorbed = Math.min(p.armor, amount);
     p.armor -= absorbed;
     dealt = amount - absorbed;
@@ -530,7 +533,6 @@ function damageCharacter(state, ref, amount, opts = {}) {
       if (events) events.push({ type: 'shield', target: ref });
       return 0; // 圣盾抵消，无伤害、不触发剧毒/吸血
     }
-    if (u.status && u.status.vuln > 0) amount = Math.floor(amount * 1.5);
     if (u.kw && u.kw.immune) return 0;
     u.hp -= amount; dealt = amount;
     if (opts.source && opts.source.kw && opts.source.kw.poisonous && amount > 0) u._poisoned = true;
@@ -579,6 +581,8 @@ function checkDeaths(state, events) {
       for (const e of (u.effects || []).filter((x) => x.trigger === 'deathrattle')) {
         resolveEffect(state, e, { side, source: u, target: null, events });
       }
+      // 注能：友方随从死亡为手牌中的注能牌积累进度
+      resolveEffect(state, { op: 'infuseTick' }, { side, source: u, target: null, events });
       if (!u._silenced) fireTriggers(state, 'onFriendlyDeath', { side, dead: u, deadSide: side, race: u.race || null }, events);
       fireTriggers(state, 'onAnyDeath', { side, dead: u, deadSide: side }, events);
       // 复生：第一次死亡后以 1 点生命复活（回到原牌面，不带复生）
@@ -590,7 +594,7 @@ function checkDeaths(state, events) {
           const nu = {
             ...u, uid: state.uid++, hp: 1, maxHp: 1, baseHp: 1, baseAtk: orig.atk ?? u.atk, atk: orig.atk ?? u.atk, buffAtk: 0, buffHp: 0, auraAtk: 0, auraHp: 0, auraKw: {},
             kw, _baseKw: { ...kw }, justPlayed: true, attacksThisTurn: 0, frozen: false, _poisoned: false, _reborned: true,
-            status: {}, effects: orig.effects || u.effects || [], text: orig.text ?? u.text, cardId: orig.cardId || u.cardId, _silenced: false,
+            effects: orig.effects || u.effects || [], text: orig.text ?? u.text, cardId: orig.cardId || u.cardId, _silenced: false,
           };
           p.board.push(nu);
           if (events) events.push({ type: 'reborn', side, uid: nu.uid, name: nu.name, cardId: nu.cardId });
@@ -607,8 +611,8 @@ export function targetsFor(state, side, kind) {
   if (!kind) return [];
   const foe = other(side), me = state.players[side], en = state.players[foe];
   const mr = (u, sd) => minionRef(u, sd);
-  const visible = (u) => !u.kw.stealth && !u.kw.elusive; // 潜行/扰魔：不能被对手指定为目标
-  const showAll = (u) => !u.kw.stealth;
+  const visible = (u) => !u.kw.stealth && !u.kw.elusive && !u.dormant; // 潜行/扰魔/休眠：不能被对手指定为目标
+  const showAll = (u) => !u.kw.stealth && !u.dormant;
   const fBoard = me.board.filter(showAll), eBoard = en.board.filter(visible);
   const raceOf = (u) => V5_CARDS[u.cardId] || u;
   const raceKind = /^(?:friendly|enemy|any|otherFriendly)Race:(.+)$/.exec(kind)?.[1];
@@ -804,6 +808,15 @@ function checkCond(state, cond, ctx) {
     case 'overloaded': return (me.locked || 0) > 0 || (me.overload || 0) > 0;
     case 'heroDamagedThisTurn': return (me.heroDamagedThisTurn || 0) > 0;
     case 'heroDamagedThisTurnGE': return (me.heroDamagedThisTurn || 0) >= (c.v || 0);
+    case 'drawnThisTurn': return !!(ctx.source && ctx.source._drawnThisTurn);
+    case 'sameTypePlayed': return !!c.type && me.lastPlayedType === c.type;
+    case 'sameRacePlayed': return !!c.race && me.lastPlayedRace === c.race;
+    case 'forgedCountGE': return (me.forgedCount || 0) >= (c.v || 1);
+    case 'starshipBuilt': return !!(me.starship && me.starship.built);
+    case 'starshipComponentsGE': return ((me.starship && me.starship.components) || 0) >= (c.v || 1);
+    case 'excavateCountGE': return (me.excavateCount || 0) >= (c.v || 0);
+    case 'otherCardPlayedThisTurn': return (me.cardsPlayedThisTurn || 0) >= 2;
+    case 'corpsesGE': return (me.corpses || 0) >= (c.v || 1);
     default: return true;
   }
 }
@@ -926,7 +939,7 @@ function resolveOnce(state, e, ctx, side) {
         if (tg.type !== 'minion') continue;
         const u = findUnit(state, tg); if (!u) continue;
         const o = u._origin || {};
-        u._silenced = true; u.effects = []; u.kw = {}; u._baseKw = {}; u.status = {}; u.auraAtk = 0; u.auraHp = 0; u.auraKw = {};
+        u._silenced = true; u.effects = []; u.kw = {}; u._baseKw = {}; u.auraAtk = 0; u.auraHp = 0; u.auraKw = {};
         u.buffAtk = 0; u.buffHp = 0; u.baseAtk = o.atk ?? u.baseAtk; u.baseHp = o.hp ?? u.baseHp; u.spellPower = 0; u.diesAtEnd = false; u.frozen = u.frozen;
         recomputeUnit(u); u.hp = Math.min(u.hp, u.maxHp);
         if (events) events.push({ type: 'silence', target: tg });
@@ -1119,7 +1132,7 @@ function resolveOnce(state, e, ctx, side) {
     case 'shuffleDeck': {
       const n = Math.max(1, v || 1);
       for (let i = 0; i < n; i++) {
-        let cardId = e.cardId, toSide = side, upgraded = false;
+        let cardId = e.cardId, toSide = e.to === 'enemy' ? foe : side, upgraded = false;
         if (e.fromTarget) { const tg = targets[0]; const u = tg && findUnit(state, tg); if (!u) continue; cardId = u.cardId; toSide = e.toSelf ? side : tg.side; upgraded = !!u.upgraded; }
         if (!cardId && e.filter) { const pool = poolIds(e.filter, state, side); if (!pool.length) continue; cardId = pickRand(state, pool); }
         if (!cardId || !V5_CARDS[cardId]) continue;
@@ -1184,6 +1197,13 @@ function resolveOnce(state, e, ctx, side) {
       break;
     }
     case 'addKw':
+      if (e.t === 'handMinions' || e.t === 'handSpells' || e.t === 'handAll') {
+        const list = e.t === 'handMinions' ? me.hand.filter((x) => x.type === 'minion')
+          : e.t === 'handSpells' ? me.hand.filter((x) => x.type === 'spell') : me.hand;
+        for (const c of list) { if (Array.isArray(c.kw) && !c.kw.includes(e.kw)) c.kw.push(e.kw); }
+        if (events) events.push({ type: 'keyword', hand: true, kw: e.kw });
+        break;
+      }
       for (const tg of targets) {
         if (tg.type !== 'minion') continue;
         const u = findUnit(state, tg); if (!u) continue;
@@ -1205,8 +1225,7 @@ function resolveOnce(state, e, ctx, side) {
       break;
     case 'armor': {
       const p = me;
-      let gain = v + (p.status?.dex || 0);
-      if (p.status?.frail > 0) gain = Math.max(1, Math.floor(gain * 0.75));
+      const gain = v;
       p.armor += gain;
       if (events) events.push({ type: 'armor', side, amount: gain, total: p.armor });
       break;
@@ -1235,22 +1254,6 @@ function resolveOnce(state, e, ctx, side) {
         if (events) events.push({ type: 'shuffle', target: tg, side: foe });
       }
       refreshAuras(state);
-      break;
-    }
-    case 'status': {
-      if (!e.status) break;
-      for (const tg of targets) {
-        if (tg.type === 'hero') {
-          const t = state.players[tg.side]; if (!t.status) t.status = {};
-          t.status[e.status] = (t.status[e.status] || 0) + (v || 0);
-          if (events) events.push({ type: 'status', target: tg, side: tg.side, status: e.status, amount: v || 0 });
-        } else {
-          const u = findUnit(state, tg); if (!u) continue;
-          if (!u.status) u.status = {};
-          u.status[e.status] = (u.status[e.status] || 0) + (v || 0);
-          if (events) events.push({ type: 'status', target: tg, side: tg.side, status: e.status, amount: v || 0 });
-        }
-      }
       break;
     }
     case 'buffWeapon': {
@@ -1282,7 +1285,9 @@ function resolveOnce(state, e, ctx, side) {
       break;
     }
     case 'refreshMana': { me.mana = v > 0 ? Math.min(me.maxMana, me.mana + v) : Math.max(0, me.maxMana - (me.locked || 0)); if (v === 0) me.locked = 0; if (events) events.push({ type: 'mana', side, amount: v || 0 }); break; }
-    case 'resetPower': { me.heroPowerUsed = false; break; }
+    case 'resetPower': { me.heroPowerUsed = false; me.powerUsedCount = 0; break; }
+    case 'powerCharges': { me.powerCharges = Math.max(1, v || 2); if (events) events.push({ type: 'powerCharges', side, charges: me.powerCharges }); break; }
+    case 'powerBonus': { me.powerBonus = (me.powerBonus || 0) + v; if (events) events.push({ type: 'powerBonus', side, bonus: me.powerBonus }); break; }
     case 'buffHand': {
       let list = me.hand;
       if (e.t === 'handMinions') list = me.hand.filter((c) => c.type === 'minion');
@@ -1325,6 +1330,45 @@ function resolveOnce(state, e, ctx, side) {
       damageCharacter(state, tg, dmg, { events, source: src, sourceSide: side });
       if (tg.type === 'minion') { const tu = findUnit(state, tg); if (tu && tu.atk > 0) damageCharacter(state, minionRef(src, side), tu.atk, { events, source: tu, sourceSide: foe }); }
       checkDeaths(state, events);
+      break;
+    }
+    case 'grantDeathrattle': case 'grantBattlecry': {
+      const trig = e.op === 'grantDeathrattle' ? 'deathrattle' : 'battlecry';
+      for (const tg of targets) {
+        if (tg.type !== 'minion') continue;
+        const u = findUnit(state, tg); if (!u) continue;
+        const fx = (e.fx || []).map((x) => ({ ...x, trigger: trig }));
+        u.effects = [...(u.effects || []), ...fx];
+        if (e.kw) { u.kw = { ...u.kw, [e.kw]: true }; u._baseKw = { ...(u._baseKw || u.kw), [e.kw]: true }; }
+        if (events) events.push({ type: 'grant', target: tg, trigger: trig });
+      }
+      break;
+    }
+    case 'addCorpse': { me.corpses = (me.corpses || 0) + v; if (events) events.push({ type: 'corpse', side, amount: v }); break; }
+    case 'fullHealHero': { me.hp = me.maxHp; if (events) events.push({ type: 'heal', target: { type: 'hero', side }, amount: me.maxHp }); break; }
+    case 'destroyEnemySecrets': { en.secrets = []; if (events) events.push({ type: 'secretsCleared', side: foe }); break; }
+    case 'copyEnemySecrets': { me.secrets = [...me.secrets, ...en.secrets]; if (events) events.push({ type: 'secretsCopied', side }); break; }
+    case 'unlockOverload': { me.locked = 0; me.overload = 0; if (events) events.push({ type: 'unlockOverload', side }); break; }
+    case 'giveCoinToEnemy': { addToHand(state, foe, makeCardInstance(state, 'coin', false)); break; }
+    case 'forceAttackTarget': {
+      const src = ctx.source; if (!src) break;
+      const pool = en.board.filter((u) => !u.kw.stealth && !u.kw.elusive);
+      if (!pool.length) break;
+      const atk = pickRand(state, pool);
+      events && events.push({ type: 'attack', attacker: minionRef(atk, foe), target: minionRef(src, side) });
+      damageCharacter(state, minionRef(src, side), atk.atk, { events, source: atk, sourceSide: foe });
+      if (src.atk > 0) damageCharacter(state, minionRef(atk, foe), src.atk, { events, source: src, sourceSide: side });
+      checkDeaths(state, events);
+      break;
+    }
+    case 'drawCostSpells': {
+      const costs = e.costs || [];
+      for (const cc of costs) {
+        const idx = me.deck.findIndex((d) => { const c = V5_CARDS[d.cardId]; return c && c.type === 'spell' && (c.cost ?? 0) === cc; });
+        if (idx < 0) continue;
+        const [next] = me.deck.splice(idx, 1);
+        addToHand(state, side, makeCardInstance(state, next.cardId, next.upgraded));
+      }
       break;
     }
     case 'overload': { me.overload = (me.overload || 0) + v; if (events) events.push({ type: 'overload', side, amount: v }); break; }
@@ -1399,6 +1443,192 @@ function resolveOnce(state, e, ctx, side) {
     case 'counter': { if (ctx.triggerCtx) ctx.triggerCtx.cancel = true; break; }
     case 'counterMinion': { /* handled by secret ctx.cancelSummon */ if (ctx.triggerCtx) ctx.triggerCtx.cancel = true; break; }
     case 'destroyWeapon': { const wp = state.players[e.t === 'friendly' ? side : foe].weapon; if (wp) { state.players[e.t === 'friendly' ? side : foe].weapon = null; if (events) events.push({ type: 'weaponBreak', side: e.t === 'friendly' ? side : foe }); } break; }
+    // ---- 灌注：升级当前英雄技能（数值随灌注等级提升）
+    case 'imbue': {
+      me.imbueLevel = (me.imbueLevel || 0) + 1;
+      const lv = me.imbueLevel;
+      const base = me.heroPower || { cost: 2, fx: [], name: '英雄技能', text: '' };
+      const fx = (base.fx || []).map((x) => {
+        const o = { ...x };
+        if (['damage', 'heal', 'armor', 'heroAtk', 'setHeroHp'].includes(o.op)) o.v = (Number(o.v) || 0) + lv;
+        else if (o.op === 'summon') o.v = Math.max(1, (Number(o.v) || 1) + (lv >= 2 ? 1 : 0));
+        return o;
+      });
+      me.heroPower = { ...base, fx, upgraded: true, name: lv > 1 ? '强化·' + (base.name || '英雄技能') : (base.name || '灌注技能') };
+      if (events) events.push({ type: 'imbue', side, level: lv, name: me.heroPower.name });
+      break;
+    }
+    // ---- 休眠：N 回合内不能攻击/被选中，回合开始递减
+    case 'dormant': {
+      let u = ctx.source;
+      const tRef = ctx.target;
+      if (tRef) { const tu = findUnit(state, tRef); if (tu) u = tu; }
+      if (u) { u.dormant = true; u.dormantTurns = e.v || 2; if (events) events.push({ type: 'dormant', side, uid: u.uid, turns: u.dormantTurns }); }
+      break;
+    }
+    // ---- 注能：友方随从死亡时为手牌中的注能牌积累进度，达标后升级
+    case 'infuseTick': {
+      for (const inst of me.hand.slice()) {
+        if (!(inst.infuseNeed > 0)) continue;
+        inst.infuseNeed -= 1;
+        if (inst.infuseNeed <= 0) {
+          if (inst.infuseFx) { inst.effects = [...(inst.effects || []), ...inst.infuseFx]; }
+          if (inst.infuseAtk) inst._buffAtk = (inst._buffAtk || 0) + inst.infuseAtk;
+          if (inst.infuseHp) inst._buffHp = (inst._buffHp || 0) + inst.infuseHp;
+          inst.infused = true;
+          if (events) events.push({ type: 'infused', side, name: inst.name });
+        }
+      }
+      break;
+    }
+    // ---- 星舰：组件死亡累加属性；发射时按累计属性召唤星舰
+    case 'starshipAccumulate': {
+      const src = ctx.source; if (!src) break;
+      me.starship = me.starship || { atk: 0, hp: 0, built: false, components: 0 };
+      me.starship.atk += Math.max(0, src.baseAtk ?? src.atk ?? 0);
+      me.starship.hp += Math.max(1, src.baseHp ?? src.maxHp ?? src.hp ?? 1);
+      me.starship.components = (me.starship.components || 0) + 1;
+      me.starship.built = true;
+      if (events) events.push({ type: 'starshipBuild', side, atk: me.starship.atk, hp: me.starship.hp, components: me.starship.components });
+      break;
+    }
+    case 'starshipLaunch': {
+      const st = me.starship;
+      if (!st || !st.built) break;
+      if (me.board.length >= MAX_BOARD) break;
+      const u = makeDynUnit(state, { name: '星舰', atk: Math.min(12, st.atk), hp: Math.min(12, st.hp), kw: [] });
+      me.board.push(u);
+      if (events) events.push({ type: 'summon', side, uid: u.uid, cardId: u.cardId, name: u.name });
+      fireTriggers(state, 'onSummon', { side, summoned: u, race: u.race || null }, events);
+      me.starship = { atk: 0, hp: 0, built: false, components: 0 };
+      refreshAuras(state);
+      break;
+    }
+    // ---- 微缩：获取一张 1 费 1/1 的复制置入手牌
+    case 'miniaturize': {
+      const src = ctx.source;
+      const name = src ? src.name + ' 复制' : '微缩复制';
+      const inst = { ...makeCardInstance(state, 'token_tokenminion', false), name, cost: 1, type: 'minion', atk: 1, hp: 1, _costSet: 1 };
+      addToHand(state, side, inst);
+      if (events) events.push({ type: 'miniaturize', side, name });
+      break;
+    }
+    // ---- 黑暗赠礼：随机获得一项赠礼加成
+    case 'darkGift': {
+      const gifts = ['buff', 'shield', 'armor', 'draw'];
+      const g = gifts[Math.floor(rand(state) * gifts.length)];
+      if (g === 'buff' && me.board.length) { const u = pickRand(state, me.board); u.buffAtk = (u.buffAtk || 0) + 2; u.buffHp = (u.buffHp || 0) + 2; recomputeUnit(u); }
+      else if (g === 'shield' && me.board.length) { const u = pickRand(state, me.board); u.kw = { ...u.kw, divineShield: true }; u._baseKw = { ...(u._baseKw || u.kw), divineShield: true }; }
+      else if (g === 'armor') { me.armor += 4; if (events) events.push({ type: 'armor', side, amount: 4, total: me.armor }); }
+      else drawCards(state, side, 1, events);
+      if (events) events.push({ type: 'darkGift', side, gift: g });
+      break;
+    }
+    // ---- 腐蚀：手中存在更高费牌时升级为腐蚀版本
+    case 'corruptCheck': {
+      for (const inst of me.hand.slice()) {
+        if (!inst.corrupt || inst.corrupted) continue;
+        const thr = inst.corrupt.threshold ?? 0;
+        const higher = me.hand.some((x) => x.uid !== inst.uid && (x.cost || 0) >= thr);
+        if (!higher) continue;
+        if (inst.corruptId && V5_CARDS[inst.corruptId]) {
+          const ci = makeCardInstance(state, inst.corruptId, false);
+          const idx = me.hand.findIndex((x) => x.uid === inst.uid);
+          if (idx >= 0) me.hand[idx] = ci;
+        } else if (inst.corruptFx) {
+          inst.effects = [...(inst.effects || []), ...inst.corruptFx];
+          if (inst.corruptAtk) inst._buffAtk = (inst._buffAtk || 0) + inst.corruptAtk;
+          if (inst.corruptHp) inst._buffHp = (inst._buffHp || 0) + inst.corruptHp;
+          inst.corrupted = true;
+        }
+        if (events) events.push({ type: 'corrupt', side, name: inst.name });
+      }
+      break;
+    }
+    // ---- 兆示：揭示牌库顶并择优（近似为探底）
+    case 'omen': {
+      const n = Math.min(3, me.deck.length);
+      if (!n) break;
+      const bottom = me.deck.slice(0, n);
+      let best = bottom[0], bestV = -1;
+      for (const d of bottom) { const c = V5_CARDS[d.cardId]; const val = simpleCardValue(c) + rand(state) * 0.01; if (val > bestV) { bestV = val; best = d; } }
+      me.deck = me.deck.filter((d) => d !== best);
+      me.deck.push(best);
+      if (events) events.push({ type: 'omen', side, name: V5_CARDS[best.cardId]?.name || '' });
+      break;
+    }
+    // ---- 发掘：发掘一个宝藏（发现一张牌，费用-1；发掘次数累计，供“发掘过两次”条件判定）
+    case 'excavate': {
+      me.excavateCount = (me.excavateCount || 0) + 1;
+      const tier = me.excavateCount;
+      const pool = poolIds(e.filter || {}, state, side);
+      if (pool.length) {
+        const picks = [];
+        const copy = pool.slice();
+        for (let i = 0; i < Math.min(3, copy.length); i++) { const k = Math.floor(rand(state) * copy.length); picks.push(copy.splice(k, 1)[0]); }
+        let best = picks[0], bestV = -1;
+        for (const id of picks) { const c = V5_CARDS[id]; const val = simpleCardValue(c) + rand(state) * 0.01; if (val > bestV) { bestV = val; best = id; } }
+        const inst = makeCardInstance(state, best, false);
+        inst._excavateTier = tier;
+        if (e.setCost != null) inst._costSet = e.setCost;
+        else inst._costMod = (inst._costMod || 0) + (e.delta ?? -1);
+        addToHand(state, side, inst);
+        if (events) events.push({ type: 'excavate', side, cardId: best, name: inst.name, tier });
+      }
+      break;
+    }
+    // ---- 巨型：召唤附属肢体 token
+    case 'colossal': {
+      const ids = (e.ids || []).filter((id) => V5_CARDS[id]);
+      for (const id of ids) {
+        if (me.board.length >= MAX_BOARD) break;
+        const inst = makeCardInstance(state, id, false);
+        if (inst.type !== 'minion') continue;
+        const u = minionFromInstance(inst, false);
+        me.board.push(u);
+        if (events) events.push({ type: 'summon', side, uid: u.uid, cardId: u.cardId, name: u.name });
+        fireTriggers(state, 'onSummon', { side, summoned: u, race: u.race || null }, events);
+      }
+      // 无附属肢体牌时：按描述生成巨型肢体衍生物（dyn 或默认 3/3）
+      if (!ids.length) {
+        const limbs = Math.max(1, e.v || 1);
+        for (let i = 0; i < limbs; i++) {
+          if (me.board.length >= MAX_BOARD) break;
+          const dyn = e.dyn || { name: '巨型肢体', atk: 3, hp: 3, kw: [] };
+          const u = makeDynUnit(state, dyn);
+          me.board.push(u);
+          if (events) events.push({ type: 'summon', side, uid: u.uid, cardId: u.cardId, name: u.name });
+          fireTriggers(state, 'onSummon', { side, summoned: u, race: u.race || null }, events);
+        }
+      }
+      refreshAuras(state);
+      break;
+    }
+    // ---- 溅射：对攻击目标相邻的随从造成等同攻击力的伤害
+    // ---- 回溯：两种结果均保留（再执行一次本来源的战吼/法术效果）
+    case 'rewind': {
+      const src = ctx.source;
+      if (!src) break;
+      const fx = (src.effects || []).filter((e) => e.op !== 'rewind' && (e.trigger === 'battlecry' || e.trigger === 'spell'));
+      for (const e of fx) {
+        resolveEffect(state, { ...e }, { side, source: src, target: ctx.target, events, sourceSide: side });
+      }
+      break;
+    }
+    case 'splashAdjacent': {
+      const src = ctx.source;
+      const tgt = ctx.target ? findUnit(state, ctx.target) : null;
+      if (!src || !tgt) break;
+      // 棋盘单位不带 side 字段：目标归属以 ref.side 为准，回退为按棋盘包含关系推断
+      const tSide = (ctx.target && (ctx.target.side === 'player' || ctx.target.side === 'enemy')) ? ctx.target.side : (state.players[side].board.includes(tgt) ? side : foe);
+      const board = state.players[tSide].board;
+      const idx = board.indexOf(tgt);
+      const neighbors = [board[idx - 1], board[idx + 1]].filter(Boolean);
+      for (const nb of neighbors) {
+        resolveOnce(state, { op: 'damage', t: 'target', v: src.atk }, { source: src, target: minionRef(nb, tSide), events }, side);
+      }
+      break;
+    }
     case 'noop': default: break;
   }
 }
@@ -1419,6 +1649,11 @@ function minionTriggers(state, trigger, ctx, events, opts = {}) {
         if (trigger === 'onFriendlyDamaged' && ctx.side !== sd) continue;
         if (trigger === 'onFriendlyDeath' && ctx.side !== sd) continue;
         if (trigger === 'onHeal' && ctx.side !== sd) continue;
+        if (trigger === 'onOverheal') {
+          if (ctx.side !== sd) continue;
+          if (ctx.target && ctx.target.type === 'hero') continue; // 英雄过量不触发随从的过量效果
+          if (ctx.targetUid && ctx.targetUid !== u.uid) continue; // 仅被过量治疗的随从自身触发
+        }
         if (trigger === 'onHeroHeal' && ctx.side !== sd) continue;
         if (trigger === 'onHeroDamaged' && ctx.side !== sd) continue;
         if (trigger === 'onSummon' && ctx.side !== sd) continue;
@@ -1580,6 +1815,8 @@ function playCard(state, side, action, events) {
   p.stats.cardsPlayed += 1;
   p.cardsPlayedThisGame = (p.cardsPlayedThisGame || 0) + 1;
   p.cardsPlayed.push(inst.cardId);
+  p.lastPlayedType = inst.type;
+  p.lastPlayedRace = inst.race || inst.provides || null;
   const comboActive = (inst.combo && inst.combo.length) && (p.cardsPlayedThisTurn || 0) > 0;
   // 流放：从手牌最左或最右打出
   const outcastActive = handLenBefore === 1 || handIdx === 0 || handIdx === handLenBefore - 1;
@@ -1593,14 +1830,15 @@ function playCard(state, side, action, events) {
   if (inst.type === 'minion') {
     if (isMagneticAttach) {
       const host = findUnit(state, action.target);
-      if (host && host.side === side) {
+      if (host && p.board.includes(host)) {
         const addA = inst.atk + (inst._buffAtk || 0), addH = inst.hp + (inst._buffHp || 0);
-        host.baseAtk += addA; host.baseHp += addH;
+        host.baseAtk = (host.baseAtk ?? host.atk ?? 0) + addA;
+        host.baseHp = (host.baseHp ?? host.maxHp ?? host.hp ?? 1) + addH;
         for (const k of inst.kw) { host.kw = { ...host.kw, [k]: true }; host._baseKw = { ...(host._baseKw || {}), [k]: true }; }
         if (inst.effects?.length) host.effects = [...(host.effects || []), ...inst.effects];
         if (inst.spellPower) host.spellPower = (host.spellPower || 0) + inst.spellPower;
-        recomputeUnit(host); host.hp += addH;
-        for (const e of (inst.effects || []).filter((x) => x.trigger === 'battlecry')) resolveEffect(state, e, { side, source: host, target: tgt, events });
+        recomputeUnit(host);
+        for (const e of (inst.effects || []).filter((x) => x.trigger === 'battlecry' || (x.trigger === 'quickdraw' && inst._drawnThisTurn))) resolveEffect(state, e, { side, source: host, target: tgt, events });
         if (comboActive) for (const e of inst.combo) resolveEffect(state, e, { side, source: host, target: tgt, events });
         if (events) events.push({ type: 'buff', target: minionRef(host, side), atk: inst.atk, hp: inst.hp, magnetic: true });
         refreshAuras(state); checkDeaths(state, events);
@@ -1612,7 +1850,7 @@ function playCard(state, side, action, events) {
     const pos = Math.max(0, Math.min(p.board.length, action.pos == null ? p.board.length : action.pos));
     p.board.splice(pos, 0, u);
     refreshAuras(state);
-    for (const e of (u.effects || []).filter((x) => x.trigger === 'battlecry')) resolveEffect(state, e, { side, source: u, target: tgt, events, sourceSide: side });
+    for (const e of (u.effects || []).filter((x) => x.trigger === 'battlecry' || (x.trigger === 'quickdraw' && inst._drawnThisTurn))) resolveEffect(state, e, { side, source: u, target: tgt, events, sourceSide: side });
     if (comboActive) {
       events.push({ type: 'combo', side, name: inst.name });
       for (const e of inst.combo) resolveEffect(state, e, { side, source: u, target: tgt, events });
@@ -1628,7 +1866,7 @@ function playCard(state, side, action, events) {
       events.push({ type: 'secret', side, name: inst.name, cardId: inst.cardId });
       refreshAuras(state);
     } else {
-      for (const e of (inst.effects || []).filter((x) => x.trigger === 'spell')) resolveEffect(state, e, { side, source: null, target: tgt, events, spell: true });
+      for (const e of (inst.effects || []).filter((x) => x.trigger === 'spell' || (x.trigger === 'quickdraw' && inst._drawnThisTurn))) resolveEffect(state, e, { side, source: null, target: tgt, events, spell: true });
       if (comboActive) {
         events.push({ type: 'combo', side, name: inst.name });
         for (const e of inst.combo) resolveEffect(state, e, { side, source: null, target: tgt, events, spell: true });
@@ -1695,6 +1933,8 @@ function playCard(state, side, action, events) {
   if (inst.type === 'spell' || inst.type === 'minion' || inst.type === 'weapon' || inst.type === 'hero') {
     fireTriggers(state, 'onCardPlayed', { side, cardId: inst.cardId, name: inst.name, cardType: inst.type }, events);
   }
+  // 腐蚀：打出更高费牌后，升级手中的腐蚀牌
+  resolveEffect(state, { op: 'corruptCheck' }, { side, source: null, target: null, events });
   refreshAuras(state);
   updateWinner(state, events);
   return true;
@@ -1704,7 +1944,7 @@ export function attackersFor(state, side) {
   const p = state.players[side];
   const list = [];
   for (const u of p.board) {
-    if (u.atk <= 0 || u.frozen) continue;
+    if (u.atk <= 0 || u.frozen || u.dormant) continue;
     if (u.kw && u.kw.cantAttack) continue;
     const max = u.kw.windfury ? 2 : 1;
     if ((u.attacksThisTurn || 0) >= max) continue;
@@ -1761,17 +2001,14 @@ function executeAttack(state, side, action, events) {
     // 本随从攻击时
     if (!a._silenced) for (const e of (a.effects || []).slice()) if (e.trigger === 'onSelfAttack') resolveEffect(state, e, { side, source: a, target: tgtRef, events, triggerCtx: {} });
     const foeP = state.players[foe];
-    let dmg = a.atk + (p.status?.str || 0) + (a.status?.str || 0);
-    if ((p.status?.weak || 0) > 0 || (a.status?.weak || 0) > 0) dmg = Math.floor(dmg * 0.75);
+    const dmg = a.atk;
     const targetHpBefore = tgt ? tgt.hp : 0, targetAtkBefore = tgt ? tgt.atk : 0;
     let firstStrike = !!a.kw.megaWindfury && (a.attacksThisTurn || 0) === 1;
     damageCharacter(state, tgtRef, dmg, { events, source: a, sourceSide: side });
     if (tgt && tgt.atk > 0 && !(a.kw.divineShield && false)) {
-      let ret = tgt.atk + (foeP.status?.str || 0) + (tgt.status?.str || 0);
-      if ((foeP.status?.weak || 0) > 0 || (tgt.status?.weak || 0) > 0) ret = Math.floor(ret * 0.75);
+      const ret = tgt.atk;
       damageCharacter(state, minionRef(a, side), ret, { events, source: tgt, sourceSide: foe });
     }
-    if (tgtRef.type === 'hero' && (foeP.status?.thorns || 0) > 0) damageCharacter(state, minionRef(a, side), foeP.status.thorns, { events });
     const atkRef = minionRef(a, side);
     const killedTarget = !!(tgt && (tgt.hp <= 0 || tgt._poisoned));
     checkDeaths(state, events);
@@ -1803,8 +2040,7 @@ function executeAttack(state, side, action, events) {
     const tgt = tgtRef.type === 'hero' ? null : findUnit(state, tgtRef);
     if (tgtRef.type === 'minion' && !tgt) return false;
     const foeP = state.players[foe];
-    let wAtk = (hasWeapon ? p.weapon.atk : bonusAtk) + (hasWeapon ? bonusAtk : 0) + (p.status?.str || 0);
-    if ((p.status?.weak || 0) > 0) wAtk = Math.floor(wAtk * 0.75);
+    let wAtk = (hasWeapon ? p.weapon.atk : bonusAtk) + (hasWeapon ? bonusAtk : 0);
     if (hasWeapon) { p.weapon.dur -= 1; if (p.weapon.dur <= 0) { const w = p.weapon; events.push({ type: 'weaponBreak', side }); p.weapon = null; for (const e of (V5_CARDS[w.cardId]?.effects || []).filter((x) => x.trigger === 'deathrattle')) resolveEffect(state, e, { side, target: null, events }); } }
     p.heroAtk = 0;
     p.attacksThisTurn = (p.attacksThisTurn || 0) + 1;
@@ -1814,11 +2050,9 @@ function executeAttack(state, side, action, events) {
     else { fireTriggers(state, 'onMinionAttacked', { side: tgtRef.side, attacker: { type: 'hero', side }, target: tgtRef }, events); fireTriggers(state, 'onFriendlyAttacked', { side: tgtRef.side, attacker: { type: 'hero', side }, target: tgtRef }, events); }
     damageCharacter(state, tgtRef, wAtk, { events, source: null, sourceSide: side });
     if (tgt && tgt.atk > 0) {
-      let ret = tgt.atk + (foeP.status?.str || 0) + (tgt.status?.str || 0);
-      if ((foeP.status?.weak || 0) > 0) ret = Math.floor(ret * 0.75);
+      const ret = tgt.atk;
       damageCharacter(state, heroRef(side), ret, { events });
     }
-    if (tgtRef.type === 'hero' && (foeP.status?.thorns || 0) > 0) damageCharacter(state, heroRef(side), foeP.status.thorns, { events });
     checkDeaths(state, events);
     // 「在你的英雄攻击后」
     fireTriggers(state, 'afterHeroAttack', { side, target: tgtRef }, events);
@@ -1834,15 +2068,21 @@ function fireTriggersByUnit(state, unit, trigger, ctx) {
 function useHeroPower(state, side, action, events) {
   const p = state.players[side];
   const hpw = p.heroPower;
-  if (p.heroPowerUsed || p.mana < hpw.cost || state.winner) return false;
+  const charges = p.powerCharges || 1;
+  if (p.powerUsedCount >= charges || p.mana < hpw.cost || state.winner) return false;
   if (hpw.target) {
     const ok = targetsFor(state, side, hpw.target).some((t) => sameRef(t, action.target));
     if (!ok) return false;
   }
   p.mana -= hpw.cost;
+  p.powerUsedCount += 1;
   p.heroPowerUsed = true;
   events.push({ type: 'heroPower', side, name: hpw.name });
-  for (const e of hpw.fx) resolveEffect(state, e, { side, source: null, target: action.target || null, events });
+  const bonus = p.powerBonus || 0;
+  for (const e of hpw.fx) {
+    const e2 = e.op === 'damage' && bonus ? { ...e, v: (e.v || 0) + bonus } : e;
+    resolveEffect(state, e2, { side, source: null, target: action.target || null, events });
+  }
   checkDeaths(state, events);
   fireTriggers(state, 'onHeroPower', { side, target: action.target || null }, events);
   return true;
@@ -1863,6 +2103,26 @@ function useLocation(state, side, action, events) {
   checkDeaths(state, events);
   if (loc.dur <= 0) { p.location = null; events.push({ type: 'locationBreak', side }); }
   refreshAuras(state);
+  return true;
+}
+
+function forgeCard(state, side, action, events) {
+  const p = state.players[side];
+  const inst = p.hand[action.handIndex];
+  if (!inst || !inst.forge || p.mana < 2) return false;
+  const alt = inst.forge.alt || {};
+  p.mana -= 2;
+  p.forgedCount = (p.forgedCount || 0) + 1;
+  const up = makeCardInstance(state, inst.cardId, false);
+  up.effects = [...(up.effects || []), ...(alt.fx || [])];
+  if (alt.kw) up.kw = [...new Set([...up.kw, ...alt.kw])];
+  if (alt.atk != null) up.atk = alt.atk;
+  if (alt.hp != null) up.hp = alt.hp;
+  if (alt.cost != null) up.cost = alt.cost;
+  up.forge = null; up.forged = true;
+  p.hand[action.handIndex] = up;
+  if (events) events.push({ type: 'forge', side, name: up.name });
+  fireTriggers(state, 'onForge', { side, cardId: up.cardId, forged: up }, events);
   return true;
 }
 
@@ -1915,6 +2175,7 @@ export function enumerateActions(state, side = state.active, opts = {}) {
       for (const opt of addOpts) acts.push({ type: 'play', handIndex: i, ...(opt != null ? { option: opt } : {}) });
     }
     if (c.tradeable && p.mana >= 1) acts.push({ type: 'trade', handIndex: i });
+    if (c.forge && !c.forge.forged && p.mana >= 2) acts.push({ type: 'forge', handIndex: i });
   }
   if (!p.heroPowerUsed && p.mana >= p.heroPower.cost) {
     if (p.heroPower.target) { for (const t of targetsFor(state, side, p.heroPower.target)) acts.push({ type: 'heroPower', target: t }); }
@@ -1940,6 +2201,7 @@ export function applyAction(state, side, action, events = null) {
   else if (action.type === 'heroPower') useHeroPower(state, side, action, ev);
   else if (action.type === 'location') useLocation(state, side, action, ev);
   else if (action.type === 'trade') tradeCard(state, side, action, ev);
+  else if (action.type === 'forge') forgeCard(state, side, action, ev);
   return state;
 }
 

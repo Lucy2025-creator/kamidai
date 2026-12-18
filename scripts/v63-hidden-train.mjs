@@ -256,6 +256,7 @@ function trainLogistic(data, initModel, opts = {}) {
   const D = FEAT_DIM;
   const epochs = opts.epochs || 8, batchSize = opts.batchSize || 512, lr0 = opts.lr || 0.06, l2 = 0.0006;
   let w = initModel.w.slice(0, D).map((x) => Number(x) || 0);
+  while (w.length < D) w.push(0); // v6.5：特征维度增加时，旧权重数组自动补零（避免 undefined → NaN）
   let bias = Number(initModel.bias) || 0;
   const n = data.length; const idx = new Int32Array(n); for (let i = 0; i < n; i++) idx[i] = i;
   const rng = mkRng(opts.seed || 12345);

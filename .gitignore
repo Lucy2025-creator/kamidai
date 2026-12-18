@@ -33,3 +33,20 @@ training/artifacts/
 Thumbs.db
 # v6.2 高清卡面（由 scripts/fetch-hd-cardart.py 在本地 / CI 重新生成，不入库）
 public/v5/cardart-hd/
+
+# v6.5 第 3 批：SoloStone 第三方源码（AGPL-3.0，约 74MB）不入库；仓库只保留补丁与说明文档
+third_party/SoloStone/
+# v6.7 AI 训练 1.0：RL 大体积中间状态（可复算，不入库；检查点 / 摘要 / 逐卡理解表入库）
+training/rl/state.json
+training/rl/ablation-*/state.json
+# SoloStone 对局原始 jsonl 体积大，入库仅保留 feedback / loop-summary 等摘要
+training/solostone/round*/ss-*.jsonl
+# training/ 下的关键训练日志保留入库（不受上方 *.log 忽略影响）
+!training/rl/*.log
+!training/solostone/*.log
+# 消融实验只保留 summary.json（逐卡表/检查点可由 summary 的重跑复算，压缩体积）
+training/rl/ablation-*/card-understanding.json
+training/rl/ablation-*/checkpoint-iter-*.json
+# SoloStone 基准原始输出（约 4.7MB×2，可由 scripts/v66-solostone-loop.mjs bench 复算；统计已写入 bench-summary.json）
+training/solostone/bench-before-classic-s0-9.json
+training/solostone/bench-after-sim-random-s0-9.json

@@ -245,8 +245,6 @@
 .hb-unit-kw { font-style: normal; font-size: calc(10px * var(--k, 1)); line-height: calc(15px * var(--k, 1)); padding: 0 calc(4px * var(--k, 1)); border-radius: calc(5px * var(--k, 1));
   background: rgba(14, 9, 5, .88); border: 1px solid rgba(255, 220, 150, .5); color: #ffe6b0; white-space: nowrap; font-weight: 700; }
 .hb-unit-kw.k-taunt { display: none; }
-.hb-unit-status { position: absolute; right: calc(-2px * var(--k, 1)); top: calc(2px * var(--k, 1)); display: flex; flex-direction: column; gap: 1px; z-index: 6; }
-.hb-unit-st { font-size: calc(9.5px * var(--k, 1)); line-height: 1.25; padding: 0 calc(3px * var(--k, 1)); border-radius: calc(4px * var(--k, 1)); background: rgba(8, 5, 3, .85); border: 1px solid var(--stc, #999); color: var(--stc, #fff); white-space: nowrap; }
 
 /* ---------------- 手牌 ---------------- */
 .hb-hand { position: absolute; z-index: 30; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
@@ -342,7 +340,6 @@
 .hb-float.heal { color: #7bf08a; }
 .hb-float.armor { color: #d5e2f2; font-size: 22px; }
 .hb-float.buff { color: #9cf08a; font-size: 24px; }
-.hb-float.status { color: #ffd98a; font-size: 21px; }
 .hb-float.shield { color: #ffe98a; font-size: 22px; }
 .hb-float.sheet { color: #a8dcff; font-size: 22px; }
 .hb-float.secret { color: #d3a8ff; font-size: 22px; }
@@ -503,10 +500,10 @@
 .hb-hinfo .hb-hname { display: flex; align-items: baseline; gap: 5px; font-size: 12.5px; font-weight: 800; color: #ffe9bd; text-shadow: 0 1px 2px #000; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .hb-hinfo .hb-hname span { font-size: 10.5px; font-weight: 400; opacity: .62; }
 .hb-hinfo .hb-hname.story { pointer-events: auto; cursor: help; }
-.hb-hstatus { display: flex; flex-wrap: wrap; gap: 3px; }
+.hb-secrets { display: flex; flex-wrap: wrap; gap: 3px; }
 .hb[data-vp="tall"] .hb-hinfo .hb-hname { font-size: 11px; }
-.hb-hst { display: inline-flex; align-items: center; gap: 2px; padding: 0 5px; border-radius: 6px; font-size: 10.5px; line-height: 16px; background: rgba(10, 6, 3, .8); border: 1px solid color-mix(in srgb, var(--stc, #bbb) 70%, transparent); color: var(--stc, #fff); white-space: nowrap; }
-.hb-hst b { font-size: 10px; } .hb-hst i { font-style: normal; font-weight: 800; }
+.hb-secret { display: inline-flex; align-items: center; gap: 2px; padding: 0 5px; border-radius: 6px; font-size: 10.5px; line-height: 16px; background: rgba(10, 6, 3, .8); border: 1px solid color-mix(in srgb, var(--stc, #bbb) 70%, transparent); color: var(--stc, #fff); white-space: nowrap; }
+.hb-secret b { font-size: 10px; } .hb-secret i { font-style: normal; font-weight: 800; }
 
 /* 槽位里的整卡图：完整显示卡面（不裁切） */
 .hb-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; pointer-events: none; background: radial-gradient(ellipse at 50% 40%, rgba(46, 30, 16, .9), rgba(14, 9, 5, .95)); }
@@ -531,14 +528,14 @@
 .hb[data-vp="tall"] .hb-slot-atk, .hb[data-vp="tall"] .hb-slot-dur { font-size: 11px; }
 .hb[data-vp="tall"] .hb-slot-tag { font-size: 8px; }
 .hb[data-vp="tall"] .hb-deck-n { min-width: 18px; height: 18px; font-size: 10.5px; right: -5px; bottom: -5px; }
-.hb[data-vp="tall"] .hb-hstatus { max-width: 108px; }
-.hb[data-vp="tall"] .hb-hst { font-size: 9px; line-height: 13px; padding: 0 3px; }
+.hb[data-vp="tall"] .hb-secrets { max-width: 108px; }
+.hb[data-vp="tall"] .hb-secret { font-size: 9px; line-height: 13px; padding: 0 3px; }
 
 /* 「你的回合/对手回合」横幅位于中线中段；小屏上移到中线略上方避免压住随从 */
 .hb-reveal, .hb-discover, .hb-burst { max-width: 100%; }
 
 /* ---------------- v6.4 收尾补丁 ---------------- */
-.hb-hinfo .hb-hstatus { pointer-events: auto; }
+.hb-hinfo .hb-secrets { pointer-events: auto; }
 .hb-discover-card .hb-scaled { position: absolute; inset: 0; }
 .hb-drag-path { stroke: #ffc94a; }
 .hb-drag-svg.k-power .hb-drag-path { stroke: #8fd0ff; }
