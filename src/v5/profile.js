@@ -35,9 +35,11 @@ export function loadProfile() {
     if (!p || p.v !== 1) return defaultProfile();
     const d = defaultProfile();
     const decks = (Array.isArray(p.decks) && p.decks.length ? p.decks : d.decks).slice();
-    // v5.3 迁移：为旧存档补上 11 位炉石英雄的初始牌组
+    // v5.3 迁移：为旧存档补上 11 位炉石英雄的初始牌组；v6 迁移：旧版非 30 张的初始牌组升级为 v6 30 张合法牌组
     for (const hero of CLASSES) {
-      if (!decks.some((x) => x.heroId === hero)) decks.push({ id: 'starter_' + hero, name: '初始构筑 · ' + (HEROES[hero]?.short || hero), heroId: hero, cards: [...STARTER_DECKS[hero]] });
+      const i = decks.findIndex((x) => x.heroId === hero && x.id === 'starter_' + hero);
+      if (i < 0) decks.push({ id: 'starter_' + hero, name: '初始构筑 · ' + (HEROES[hero]?.short || hero), heroId: hero, cards: [...STARTER_DECKS[hero]] });
+      else if ((decks[i].cards || []).length !== STARTER_DECKS[hero].length && (decks[i].cards || []).length < 30) decks[i] = { ...decks[i], cards: [...STARTER_DECKS[hero]] };
     }
     return { ...d, ...p, owned: p.owned || {}, decks };
   } catch (e) { return defaultProfile(); }

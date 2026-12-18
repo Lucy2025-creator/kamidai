@@ -232,7 +232,7 @@ function enemyDeckFor(run, heroId, node, enemyMaxHp) {
   // 硬上限：无论敌人职业基准多高，精英/Boss/普通敌人的实际目标强度都不超过玩家校准强度的 66% / 74% / 53%
   const cap = node.type === 'elite' ? 0.66 : node.type === 'boss' ? 0.74 : 0.53;
   const target = Math.max(6, Math.min(rawTarget, calPower * cap));
-  const size = node.type === 'monster' ? 20 : node.type === 'elite' ? 22 : 24;
+  const size = 30;
   return buildAdaptiveDeck(heroId, seed, target, size);
 }
 function enemyHpFor(run, node) {

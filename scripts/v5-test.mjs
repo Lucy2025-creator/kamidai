@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import {
   V5_CARDS, V5_CARD_LIST, HEROES, STARTER_DECKS, KW_NAME, CHOSEN_TARGETS, poolFor, classCardIds, NEUTRAL_IDS,
+  deckRuleInfo, validateDeck, DECK_BASE_SIZE, deckMaxCopies,
 } from '../src/v5/cards.js';
 import {
   createBattle, applyAction, enumerateActions, attackersFor, attackTargets, targetsFor, cloneState, makeCardInstance,
@@ -90,7 +91,7 @@ section('1. 卡池与英雄完整性');
   for (const heroId of ['blade', 'shrine', 'oni', 'onmyo', 'shinobi']) {
     ok(!!HEROES[heroId], 'hero ' + heroId);
     eq(HEROES[heroId].power.cost, 2, 'hero power cost ' + heroId);
-    eq((STARTER_DECKS[heroId] || []).length, 18, 'starter deck size ' + heroId);
+    eq((STARTER_DECKS[heroId] || []).length, DECK_BASE_SIZE, 'starter deck size ' + heroId);
     for (const id of STARTER_DECKS[heroId]) ok(!!V5_CARDS[id], 'starter card exists ' + id);
     const deck = buildDeck(heroId, 123);
     eq(deck.length, 30, 'buildDeck size ' + heroId);
@@ -104,13 +105,65 @@ section('1. 卡池与英雄完整性');
     ok(!!h, 'hs hero ' + heroId);
     eq(h.power.cost, 2, 'hs hero power cost ' + heroId);
     ok(typeof h.story === 'string' && h.story.length > 10, 'hs hero story ' + heroId);
-    eq((STARTER_DECKS[heroId] || []).length, 18, 'hs starter deck size ' + heroId);
+    eq((STARTER_DECKS[heroId] || []).length, DECK_BASE_SIZE, 'hs starter deck size ' + heroId);
     for (const id of STARTER_DECKS[heroId]) ok(!!V5_CARDS[id] && V5_CARDS[id].hs, 'hs starter card ' + id);
     const deck = buildDeck(heroId, 321);
     eq(deck.length, 30, 'hs buildDeck size ' + heroId);
     for (const id of poolFor(heroId)) { const c = V5_CARDS[id]; ok(c.cls === heroId || c.cls === 'hs_neutral' || c.cls === 'neutral' || (c.classes && c.classes.includes(heroId)), 'hs pool classes ' + id + ' ' + c.cls); }
   }
   ok(Object.keys(HEROES).length >= 16, 'total heroes 16');
+  // ---- v6：30 张基础牌组规则 + 特殊规则牌（雷纳索尔 / 阿扎莉娜 / 巴库 / 吉恩 / 拉法姆） ----
+  eq(DECK_BASE_SIZE, 30, 'v6 deck base size 30');
+  {
+    const wDeck = [...STARTER_DECKS.warrior];
+    ok(validateDeck('warrior', wDeck).ok, 'v6 starter warrior deck valid (30 cards)');
+    eq(validateDeck('warrior', wDeck.slice(0, 29)).ok, false, 'v6 29-card deck rejected');
+    const leg = wDeck.find((id) => V5_CARDS[id] && V5_CARDS[id].rarity === 'legendary' && V5_CARDS[id].cls !== 'token') || 'hs_core_ex1_383';
+    const twoLeg = [...wDeck.slice(0, 28), leg, leg];
+    eq(validateDeck('warrior', twoLeg).ok, false, 'v6 duplicate legendary rejected');
+    const mc = poolFor('warrior').find((id) => { const c = V5_CARDS[id]; return c && !c.token && c.rarity !== 'legendary' && c.cls !== 'token' && (c.cost || 0) > 0; });
+    const three = [...wDeck.slice(0, 27), mc, mc, mc];
+    eq(validateDeck('warrior', three).ok, false, 'v6 three copies of common rejected');
+    // 雷纳索尔王子：牌组 40 张、40 血
+    const renId = 'hs_rev_018';
+    ok(!!V5_CARDS[renId], 'v6 renathal exists');
+    const renDeck = [renId];
+    { const cnt = {}; for (const id of poolFor('warrior')) { const c = V5_CARDS[id]; if (!c || c.token || c.rarity === 'legendary' || c.rarity === 'unused') continue; const base = id.replace(/\+$/, ''); const seen = cnt[base] || 0; if (seen >= 2) continue; cnt[base] = seen + 1; renDeck.push(id); if (renDeck.length >= 40) break; } }
+    const renRule = deckRuleInfo(renDeck); eq(renRule.size, 40, 'v6 renathal deck size 40');
+    ok(validateDeck('warrior', renDeck).ok, 'v6 renathal 40-card deck valid');
+    const renState = createBattle({ heroId: 'warrior', enemyHeroId: 'mage', playerDeck: renDeck, enemyDeck: STARTER_DECKS.mage, seed: 42 });
+    eq(renState.players.player.maxHp, 40, 'v6 renathal hero 40 hp');
+    eq(renState.players.player.hp, 40, 'v6 renathal hero starts 40 hp');
+    ok(renState.players.player.deck.length + renState.players.player.hand.length >= 40, 'v6 renathal deck+hand 40');
+    // 巴库：仅奇数牌，强化英雄技能
+    const bakuId = 'hs_gil_826'; ok(!!V5_CARDS[bakuId], 'v6 baku exists');
+    const bakuDeck = [bakuId]; for (const id of poolFor('mage')) { const c = V5_CARDS[id]; if (!c || c.token || c.rarity === 'legendary' || c.rarity === 'unused' || (Number(c.cost) || 0) % 2 === 0) continue; for (let k = 0; k < 2 && bakuDeck.length < 30; k++) bakuDeck.push(id); if (bakuDeck.length >= 30) break; }
+    eq(deckRuleInfo(bakuDeck).oddOnly, true, 'v6 baku odd-only rule');
+    ok(validateDeck('mage', bakuDeck).ok, 'v6 baku odd mage deck valid');
+    const evenMage = STARTER_DECKS.mage.find((id) => (V5_CARDS[id]?.cost || 0) % 2 === 0);
+    if (evenMage) eq(validateDeck('mage', [...bakuDeck.slice(0, 29), evenMage]).ok, false, 'v6 baku rejects even card');
+    const bakuState = createBattle({ heroId: 'mage', enemyHeroId: 'warrior', playerDeck: bakuDeck, enemyDeck: STARTER_DECKS.warrior, seed: 43 });
+    ok(/强化/.test(bakuState.players.player.heroPower.name) && bakuState.players.player.heroPower.cost === 2, 'v6 baku upgrades hero power');
+    // 吉恩：仅偶数牌，技能 1 费
+    const gennId = 'hs_gil_692'; ok(!!V5_CARDS[gennId], 'v6 genn exists');
+    const gennDeck = [gennId]; for (const id of poolFor('warrior')) { const c = V5_CARDS[id]; if (!c || c.token || c.rarity === 'legendary' || c.rarity === 'unused' || (Number(c.cost) || 0) % 2 === 1) continue; for (let k = 0; k < 2 && gennDeck.length < 30; k++) gennDeck.push(id); if (gennDeck.length >= 30) break; }
+    eq(deckRuleInfo(gennDeck).evenOnly, true, 'v6 genn even-only rule');
+    ok(validateDeck('warrior', gennDeck).ok, 'v6 genn even warrior deck valid');
+    const gennState = createBattle({ heroId: 'warrior', enemyHeroId: 'mage', playerDeck: gennDeck, enemyDeck: STARTER_DECKS.mage, seed: 44 });
+    eq(gennState.players.player.heroPower.cost, 1, 'v6 genn hero power costs 1');
+    // 阿扎莉娜：20 张牌 + 敌方 20 张复制 + 40 血量上限
+    const azId = 'hs_jail_430'; ok(!!V5_CARDS[azId], 'v6 azalina exists');
+    const azDeck = [azId, ...poolFor('priest').filter((id) => { const c = V5_CARDS[id]; return c && !c.token && c.rarity !== 'legendary' && c.rarity !== 'unused'; }).slice(0, 19)];
+    const azRule = deckRuleInfo(azDeck); eq(azRule.size, 20, 'v6 azalina deck size 20');
+    const azState = createBattle({ heroId: 'priest', enemyHeroId: 'mage', playerDeck: azDeck, enemyDeck: STARTER_DECKS.mage, seed: 45 });
+    eq(azState.players.player.maxHp, 40, 'v6 azalina hero 40 hp');
+    eq(azState.players.player.deck.length + azState.players.player.hand.length, 40, 'v6 azalina gets 20 copies');
+    // 拉法姆：40 张牌组规则
+    const rafId = 'hs_time_005'; ok(!!V5_CARDS[rafId], 'v6 rafaam exists');
+    const rafRule = deckRuleInfo([rafId, ...STARTER_DECKS.warlock.slice(0, 10)]); eq(rafRule.size, 40, 'v6 rafaam deck size 40');
+    // 每套起始牌组 16 套全部合法
+    for (const hid of Object.keys(STARTER_DECKS)) ok(validateDeck(hid, STARTER_DECKS[hid]).ok, 'v6 starter valid ' + hid);
+  }
   for (const t of ['token_recruit', 'token_ghoul', 'token_totem']) ok(!!V5_CARDS[t], 'hs token ' + t);
   for (const id of ['r_hs_horde', 'r_hs_light', 'r_hs_eye', 'r_hs_frost', 'r_hs_skull', 'r_hs_claw', 'r_hs_flame', 'r_hs_totem', 'r_hs_dagger', 'r_hs_bow', 'r_hs_leaf']) ok(!!RELICS[id], 'hs starter relic ' + id);
   const hsEnv = JSON.parse(readFileSync(new URL('../public/v5/hs/env.json', import.meta.url), 'utf8'));

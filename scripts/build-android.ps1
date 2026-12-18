@@ -2,7 +2,7 @@
 # Prereq: run .android-build/setup-toolchain.ps1 once (downloads Microsoft OpenJDK 17 + Android SDK 34 build-tools/platform).
 # Web assets are taken from dist/ — run `node node_modules/vite/bin/vite.js build` first.
 param(
-  [string]$OutputName = 'KAMIDAI-v5.6-android.apk'
+  [string]$OutputName = 'KAMIDAI-v6.0-android.apk'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -53,6 +53,8 @@ Step 'building web assets (vite build)'
 Push-Location $root
 try { Run $node @('node_modules/vite/bin/vite.js', 'build') } finally { Pop-Location }
 if (-not (Test-Path (Join-Path $dist 'index.html'))) { throw 'dist/index.html missing after build' }
+Step 'building native Rhino engine bundle (ES5)'
+Run $node @('scripts/build-native-bundle.mjs')
 
 $env:JAVA_HOME = $jdk
 $env:ANDROID_HOME = $sdk
@@ -78,7 +80,9 @@ Step 'javac MainActivity'
 $classes = Join-Path $build 'classes'
 if (Test-Path $classes) { Remove-Item $classes -Recurse -Force }
 New-Item -ItemType Directory -Force $classes | Out-Null
-Run "$jdk\bin\javac.exe" @('-encoding', 'UTF-8', '-source', '8', '-target', '8', '-Xlint:-options', '-classpath', $androidJar, '-d', $classes, (Join-Path $app 'src\com\kamidai\game\MainActivity.java'))
+$rhino = Join-Path $app 'libs\rhino-d8.jar'
+if (-not (Test-Path $rhino)) { throw 'android/libs/rhino-d8.jar missing' }
+Run "$jdk\bin\javac.exe" @('-encoding', 'UTF-8', '-source', '8', '-target', '8', '-Xlint:-options', '-classpath', ($androidJar + ';' + $rhino), '-d', $classes, (Join-Path $app 'src\com\kamidai\game\MainActivity.java'))
 
 Step 'd8 dex'
 $dexDir = Join-Path $build 'dex'
@@ -87,12 +91,12 @@ New-Item -ItemType Directory -Force $dexDir | Out-Null
 $classesJar = Join-Path $build 'classes.jar'
 if (Test-Path $classesJar) { Remove-Item $classesJar -Force }
 Run "$jdk\bin\jar.exe" @('cf', $classesJar, '-C', $classes, '.')
-Run "$bt\d8.bat" @('--release', '--lib', $androidJar, '--min-api', '24', '--output', $dexDir, $classesJar)
+Run "$bt\d8.bat" @('--release', '--lib', $androidJar, '--min-api', '26', '--output', $dexDir, $classesJar, $rhino)
 $dex = Join-Path $dexDir 'classes.dex'
 if (-not (Test-Path $dex)) { throw 'classes.dex was not produced' }
 
 Step 'adding assets/www and classes.dex to APK (forward-slash zip names)'
-Run $python @((Join-Path $root 'scripts\apk-add-files.py'), $unsigned, (Join-Path $app 'assets'), $dex)
+Run $python @((Join-Path $root 'scripts\apk-add-files.py'), $unsigned, (Join-Path $app 'assets'), $dexDir)
 
 Step 'zipalign'
 $aligned = Join-Path $build 'app-aligned.apk'

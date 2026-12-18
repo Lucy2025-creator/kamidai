@@ -626,8 +626,98 @@ export const STARTER_DECKS = {
   onmyo: ['y_apprentice', 'y_apprentice', 'y_spellweaver', 'y_spellweaver', 'y_fireling', 'y_fireling', 'y_golem', 'y_golem', 'y_ice_elem', 'y_ice_elem', 'y_shikigami', 'y_shikigami', 'y_archmage', 'y_fireball', 'y_fireball', 'y_meteor', 'y_starfire', 'y_phoenix'],
   shinobi: ['k_shade', 'k_shade', 'k_thrower', 'k_thrower', 'k_scout', 'k_scout', 'k_assassin', 'k_assassin', 'k_weakener', 'k_weakener', 'k_poisoner', 'k_wind', 'k_wind', 'k_master', 'k_blade', 'k_combo_spell', 'k_poison_spell', 'k_dual'],
 };
-// 11 位炉石英雄的起始牌组：取自各自职业最便宜的一套实时天梯牌表前 18 张（由 scripts/v5-hs-ladder.mjs 生成）
+// 11 位炉石英雄的起始牌组：取自各自职业最便宜的一套实时天梯牌表（由 scripts/v5-hs-ladder.mjs 生成）
 Object.assign(STARTER_DECKS, HS_STARTERS);
+
+// ============================================================ 牌组规则（v6：基础 30 张 + 特殊牌改写规则）
+export const DECK_BASE_SIZE = 30;
+export const DECK_RULE_IDS = {
+  renathal: ['hs_rev_018', 'hs_core_rev_018'], // 雷纳索尔王子：套牌容量与初始生命值为 40
+  azalina: ['hs_jail_430'], // 裂魂者阿扎莉娜：20 张套牌 + 开局 20 张敌方牌库复制，生命 40
+  rafaam: ['hs_time_005'], // 时空大盗拉法姆：套牌容量 40（奇闻：其中 10 张拉法姆）
+  baku: ['hs_gil_826', 'hs_core_gil_826'], // 噬月者巴库：只能带奇数牌，升级英雄技能
+  genn: ['hs_gil_692', 'hs_core_gil_692'], // 吉恩·格雷迈恩：只能带偶数牌，英雄技能 1 费
+};
+export function deckMaxCopies(card) { return card && card.rarity === 'legendary' ? 1 : 2; }
+function _baseCardId(x) { return String(x == null ? '' : x).replace(/\+$/, ''); }
+export function deckRuleInfo(cards) {
+  const list = cards || [];
+  const has = (arr) => list.some((id) => arr.includes(_baseCardId(id)));
+  const info = {
+    base: DECK_BASE_SIZE, size: DECK_BASE_SIZE, hp: 30, heroPowerCost: null, upgradePower: false,
+    oddOnly: false, evenOnly: false, renathal: false, azalina: false, rafaam: false, baku: false, genn: false,
+    labels: [], warnings: [], rafaamCount: 0, count: list.length, remaining: 0,
+  };
+  info.renathal = has(DECK_RULE_IDS.renathal);
+  info.azalina = has(DECK_RULE_IDS.azalina);
+  info.rafaam = has(DECK_RULE_IDS.rafaam);
+  info.baku = has(DECK_RULE_IDS.baku);
+  info.genn = has(DECK_RULE_IDS.genn);
+  if (info.renathal) { info.size = 40; info.hp = 40; info.labels.push('雷纳索尔王子：套牌容量与初始生命值 40'); }
+  if (info.rafaam) {
+    info.size = 40;
+    const rc = list.filter((id) => /拉法姆/.test((V5_CARDS[_baseCardId(id)] || {}).name || '')).length;
+    info.rafaamCount = rc;
+    info.labels.push('时空大盗拉法姆：套牌容量 40（奇闻：需 10 张拉法姆）');
+    if (rc < 10) info.warnings.push(`时空大盗拉法姆：需要 10 张拉法姆（当前 ${rc} 张）`);
+  }
+  if (info.azalina) { info.size = 20; info.hp = 40; info.labels.push('裂魂者阿扎莉娜：套牌 20 张，开局补入 20 张敌方牌库的复制'); }
+  if (info.baku) { info.oddOnly = true; info.upgradePower = true; info.labels.push('噬月者巴库：只能带奇数法力值消耗的牌，英雄技能升级'); }
+  if (info.genn) { info.evenOnly = true; info.heroPowerCost = 1; info.labels.push('吉恩·格雷迈恩：只能带偶数法力值消耗的牌，英雄技能消耗变为 1'); }
+  if (info.baku && info.genn) info.warnings.push('巴库与吉恩的奇偶限制互相冲突，无法同时生效');
+  info.remaining = Math.max(0, info.size - list.length);
+  return info;
+}
+export function validateDeck(heroId, cards) {
+  const list = cards || [];
+  const info = deckRuleInfo(list);
+  const errors = [...info.warnings];
+  const seen = {};
+  const pool = new Set(poolFor(heroId));
+  for (const raw of list) {
+    const id = _baseCardId(raw);
+    const c = V5_CARDS[id];
+    if (!c || c.token || c.rarity === 'unused') { errors.push(`无效卡牌：${raw}`); continue; }
+    if (!pool.has(id)) { errors.push(`「${c.name}」不是该英雄可用的卡牌`); continue; }
+    seen[id] = (seen[id] || 0) + 1;
+    if (c.rarity === 'legendary' && seen[id] > 1) errors.push(`传说卡牌「${c.name}」只能带 1 张`);
+    else if (seen[id] > 2) errors.push(`「${c.name}」最多带 2 张`);
+    const cost = Number(c.cost) || 0;
+    if (info.oddOnly && cost % 2 === 0) errors.push(`巴库限制：只能带奇数费用牌（「${c.name}」为 ${cost} 费）`);
+    if (info.evenOnly && cost % 2 === 1) errors.push(`吉恩限制：只能带偶数费用牌（「${c.name}」为 ${cost} 费）`);
+  }
+  const uniq = [...new Set(errors)];
+  if (list.length !== info.size) uniq.unshift(`套牌需要正好 ${info.size} 张（当前 ${list.length} 张，还差 ${Math.max(0, info.size - list.length)} 张）`);
+  return { ok: uniq.length === 0, errors: uniq, info, size: info.size };
+}
+// 将起始牌组补足/裁剪为合法的 30 张（遵循传说 1 张、其余 2 张上限）
+function _padStarterDeck(heroId, rawIds, targetSize = DECK_BASE_SIZE) {
+  const pool = poolFor(heroId).filter((id) => { const c = V5_CARDS[id]; return c && !c.token && c.rarity !== 'unused'; });
+  const cand = pool.slice().sort((a, b) => {
+    const ca = V5_CARDS[a], cb = V5_CARDS[b];
+    return (ca.cost - cb.cost) || ((ca.rarity === 'legendary' ? 1 : 0) - (cb.rarity === 'legendary' ? 1 : 0)) || a.localeCompare(b);
+  });
+  const poolSet = new Set(pool);
+  const seen = {}; const out = [];
+  const tryAdd = (id) => {
+    if (!poolSet.has(id)) return false;
+    const c = V5_CARDS[id]; if (!c) return false;
+    const n = seen[id] || 0; if (n >= deckMaxCopies(c)) return false;
+    seen[id] = n + 1; out.push(id); return true;
+  };
+  for (const id of rawIds || []) { if (out.length >= targetSize) break; tryAdd(id); }
+  for (const pass of [0, 1, 2]) {
+    for (const id of cand) {
+      if (out.length >= targetSize) break;
+      const c = V5_CARDS[id];
+      if (pass === 0 && (c.rarity === 'legendary' || c.cost < 1 || c.cost > 4)) continue;
+      if (pass === 1 && (c.rarity === 'legendary' || c.cost > 7)) continue;
+      tryAdd(id);
+    }
+  }
+  return out;
+}
+for (const h of CLASSES) STARTER_DECKS[h] = _padStarterDeck(h, STARTER_DECKS[h], DECK_BASE_SIZE);
 
 // 英雄与英雄技能（完全按炉石：2 费、每回合一次；职业被动 = 杀戮尖塔式初始状态）
 export const HEROES = {

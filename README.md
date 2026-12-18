@@ -2,13 +2,26 @@
 
 > 炉石式卡牌对局 × 杀戮尖塔式远征 —— 执一纸神代契约，召唤百鬼与式神。
 
-**v5.5 · 每次自动更新都发布 GitHub Release + 应用内自动更新下载（当前版本）**
+**v6.0 · 全卡真实卡面 + 30 张牌组规则 + 专家 AI（实时胜率/推荐/代打）+ 原生 Android 应用（当前版本）**
 
 - 运行地址（当前会话）：<http://127.0.0.1:5178>
 - GitHub 仓库：<https://github.com/Lucy2025-creator/kamidai>（Releases 页 <https://github.com/Lucy2025-creator/kamidai/releases>）
-- 发布产物：[release/KAMIDAI-v5.5-android.apk](release/KAMIDAI-v5.5-android.apk)（versionCode 10 / 5.5-mobile）与 [release/KAMIDAI-v5.5-web.zip](release/KAMIDAI-v5.5-web.zip)，大小与 SHA256 见 [release/README.md](release/README.md)；网页目录版在 [release/web/](release/web/)
+- 发布产物：`release/KAMIDAI-v6.0-android.apk`（61.38 MB，versionCode 12 / 6.0-native，**原生 Canvas UI + Rhino 引擎，不使用 WebView**）与 `release/KAMIDAI-v6.0-web.zip`（59.17 MB），详见 release/README.md
 
-## v5.5 · GitHub 自动发布 + 应用内自动更新下载（当前版本）
+## v6.0 · 重制（当前版本）
+
+| 模块 | v6.0 实现 |
+| --- | --- |
+| 原生 Android 应用 | `android/src/com/kamidai/game/MainActivity.java` 全部重写为纯 Java `View`/`Canvas` 客户端：首页选将（16 职业头像 + 故事 + 英雄技能）、对局棋盘、手牌、拖拽出牌/拖拽攻击/指向目标、长按卡牌或单位查看详情、牌组一览（战斗中乱序）、AI 胜率条 + 推荐出牌 + 「AI 代打」、敌方 AI 回合逐步演出、结算与再战。对局引擎/专家 AI/卡牌数据通过 **Rhino 1.9.3**（`android/libs/rhino-d8.jar`，已剔除会让 d8 崩溃的 `MethodParameters` 属性）运行 `android/assets/kmr-bundle-es5.js`（`src/v5/native-entry.js` 桥接，`scripts/build-native-bundle.mjs` 打包）。`AndroidManifest`：versionCode 12 / versionName 6.0-native / minSdk 26 / 竖屏；APK 仅含 1 个 `classes.dex`（含 Rhino + 原生 UI），assets 内嵌全部卡面与引擎包 |
+| 全卡真实卡面 | `public/v5/cardart/*.webp` 共 **8,346 张**（128×194，实测 8,443 个映射的 98.85%；余下 94 个为服务端 404 的无渲染衍生物/酒馆卡，3 个酒馆卡超时）。Web 端 `CardFace` 与原生端 `faceBmp()` 均直接加载本地卡面，加载不到时才回退绘制 |
+| 30 张牌组规则 | `DECK_BASE_SIZE=30`；特殊牌改写规则：雷纳索尔（40 张/40 血）、阿扎莉娜（20 张/40 血/开局复制敌方 20 张）、巴库（仅奇数费→强化英雄技能）、吉恩（仅偶数费→英雄技能 1 费）、拉法姆（40 张规则）；`validateDeck` 校验张数/重复/传说唯一，16 套起始牌组均为 30 张 |
+| 专家 AI | `src/v5/expert.js` + 训练权重 `src/v5/expert-weights.js`（`scripts/v6-expert-train.mjs`：790 局自对弈 + 16 起始牌组 + 41 环境牌组，14,110 样本，12 维逻辑回归，logloss 0.6931→0.5075）。对局内提供实时胜率、推荐出牌、AI 代打；环境牌组循环赛排名见 `.tmp/v6-tier.json`。评测口径：**专家 AI 驾驶 T2 牌组 vs 旧 baseline AI 驾驶 T0 牌组：72 局 71 胜 1 负，98.6%**（非同一 AI 强度下的对局，详见 `scripts/v6-tier-eval.mjs`） |
+| 引擎修复 | `makeCardInstance` 对 `dyn_*` 动态衍生物做白板兜底；`shuffleEnemyDeck` 对未知卡从单位字段合成入牌库；`ai.js cardRating` / `expert.js handQuality` NaN 兜底 |
+| 界面与棋盘 | `src/v5/v6-redesign.css`：真实卡面 3D 倾斜/扫光、木质金边棋盘外框、四角包金、纹章、中线饰件、粒子漂浮、受击/可攻击/目标脉冲、水晶宝石质感、AI 面板与移动端媒体查询；棋盘主题扩至 7 种（4 张实景 + 3 种程序化：冰冠冰川/翡翠梦域/黑石熔炉） |
+| 卡牌效果编译 | 编译器当前统计：11,466 个子句匹配 8,034，语义兜底 859 条（7.5%），卡牌零效果数 0；`scripts/v5-fulltest.mjs` 全卡池逐张打出 165 项通过、0 报错 |
+| 回归与构建 | `node scripts/v5-test.mjs`：**112,716 passed, 0 failed**；`node scripts/v5-fulltest.mjs`：**165 passed, 0 failed**；`npx vite build` 成功；Web zip（8,501 文件）与原生 APK 构建、v2/v3 签名校验通过；CI `scripts/build-android-ci.sh` 已同步为原生构建（Rhino + 原生 bundle） |
+
+## v5.5 · GitHub 自动发布 + 应用内自动更新下载（历史版本）
 
 | 模块 | v5.5 实现 |
 | --- | --- |

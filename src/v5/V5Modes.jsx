@@ -1,7 +1,7 @@
 // @ts-nocheck
 // KAMIDAI v5.1 · 炉石式模式中心：休闲/排位对战、竞技场、酒馆乱斗、收藏开包、牌组构筑与 AI 分析
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CLASSES, KAMIDAI_CLASSES, HS_HERO_IDS, HEROES, V5_CARDS, V5_CARD_LIST, STARTER_DECKS, poolFor } from './cards.js';
+import { CLASSES, KAMIDAI_CLASSES, HS_HERO_IDS, HEROES, V5_CARDS, V5_CARD_LIST, STARTER_DECKS, poolFor, validateDeck, deckRuleInfo, deckMaxCopies, DECK_BASE_SIZE } from './cards.js';
 import { createBattle } from './engine.js';
 import { buildAdaptiveDeck, deckStrengthOf, analyzeDeck, buildDeck } from './ai.js';
 import V5Battle from './V5Battle.tsx';
@@ -73,7 +73,7 @@ export default function V5Modes({ initialMode = 'battle', profile, setProfile, o
     const foes = CLASSES.filter((x) => x !== heroId);
     const foeHero = enemyHero || foes[seed % foes.length];
     const myPower = deckStrengthOf(heroId, deckNorm);
-    const foeDeck = buildAdaptiveDeck(foeHero, seed, Math.max(8, myPower * factor), 26);
+    const foeDeck = buildAdaptiveDeck(foeHero, seed, Math.max(8, myPower * factor), 30);
     const state = createBattle({
       heroId, enemyHeroId: foeHero, seed, playerDeck: deckNorm, enemyDeck: foeDeck, boardTheme: seed, ...opts,
     });
@@ -543,11 +543,18 @@ function BuilderPanel({ profile, patch, toast }) {
     return true;
   });
 
+  const ruleInfo = useMemo(() => deckRuleInfo(cards), [cards]);
+  const validation = useMemo(() => validateDeck(heroId, cards), [heroId, cards]);
   const switchHero = (h) => { setHeroId(h); setCards([...STARTER_DECKS[h]]); setName('我的' + CLS_META[h].short); setAnalysis(null); };
   const add = (id) => {
+    const c = V5_CARDS[id]; if (!c) return;
+    const max = deckMaxCopies(c);
     const total = cards.filter((x) => x.replace(/\+$/, '') === id).length;
-    if (total >= 2) { toast && toast('同一张卡最多带 2 张'); return; }
-    if (cards.length >= 40) { toast && toast('牌组最多 40 张'); return; }
+    if (total >= max) { toast && toast(max === 1 ? '传说卡牌只能带 1 张' : '同一张卡最多带 2 张'); return; }
+    if (cards.length >= ruleInfo.size) { toast && toast(`牌组最多 ${ruleInfo.size} 张（特殊牌规则）`); return; }
+    const cost = Number(c.cost) || 0;
+    if (ruleInfo.oddOnly && cost % 2 === 0) { toast && toast(`噬月者巴库：只能带奇数费用牌（这张是 ${cost} 费）`); return; }
+    if (ruleInfo.evenOnly && cost % 2 === 1) { toast && toast(`吉恩·格雷迈恩：只能带偶数费用牌（这张是 ${cost} 费）`); return; }
     setCards([...cards, id]); setAnalysis(null);
   };
   const remove = (id) => {
@@ -563,6 +570,8 @@ function BuilderPanel({ profile, patch, toast }) {
   };
   const save = () => {
     if (!cards.length) { toast && toast('至少需要 1 张牌'); return; }
+    const v = validateDeck(heroId, cards);
+    if (!v.ok) { toast && toast(v.errors[0] || '牌组不符合规则'); return; }
     let saved = null;
     patch((p) => { const np = { ...p, decks: p.decks.slice() }; saved = addDeck(np, heroId, cards, name || '自定义牌组'); return np; });
     setLoadedDeckId(saved?.id || loadedDeckId);
@@ -596,7 +605,7 @@ function BuilderPanel({ profile, patch, toast }) {
 
   return (
     <>
-      <div className="v5-modes-panel-head"><h3>牌组构筑 · AI 分析</h3><p>支持任意张数（1–40 张）的自定义牌组；AI 用自对弈训练的评估权重模拟对局，快速给出胜率、曲线与联动 combo。</p></div>
+      <div className="v5-modes-panel-head"><h3>牌组构筑 · AI 分析</h3><p>标准构筑规则：正好 <b>{DECK_BASE_SIZE}</b> 张，传说限 1 张、其余限 2 张；特殊牌会改写规则：雷纳索尔王子（40 张 / 40 血）、裂魂者阿扎莉娜（20 张 + 20 张敌方复制）、时空大盗拉法姆（40 张）、噬月者巴库（仅奇数牌 + 强化技能）、吉恩·格雷迈恩（仅偶数牌 + 技能 1 费）。AI 分析支持任意数量（1–60 张）的自定义卡组。</p></div>
       <div className="v5-builder-top">
         <div className="v5-builder-decks">
           <span className="v5-mode-label">我的牌组</span>
@@ -645,8 +654,12 @@ function BuilderPanel({ profile, patch, toast }) {
         </div>
         <div className="v5-builder-side">
           <div className="v5-builder-deckhead">
-            <b>{CLS_META[heroId]?.name} · {cards.length} 张</b>
-            <button className="v5-btn sm gold" onClick={save}>保存</button>
+            <b>{CLS_META[heroId]?.name} · {cards.length}/{ruleInfo.size} 张</b>
+            <button className="v5-btn sm gold" disabled={!validation.ok} onClick={save}>保存</button>
+          </div>
+          <div className={`v5-deck-status ${validation.ok ? 'ok' : 'bad'}`}>
+            {ruleInfo.labels.map((l, i) => <div key={i} className="v5-deck-rule">★ {l}</div>)}
+            {validation.ok ? <div className="v5-deck-ok">✓ 牌组合法（{ruleInfo.size} 张），可以保存并出战</div> : validation.errors.slice(0, 3).map((e, i) => <div key={'e' + i} className="v5-deck-err">· {e}</div>)}
           </div>
           <div className="v5-builder-decklist">
             {groups.map(([id, n]) => (
@@ -654,10 +667,10 @@ function BuilderPanel({ profile, patch, toast }) {
                 <span className="v5-builder-cost">{V5_CARDS[id].cost}</span>
                 <span className="v5-builder-cname">{V5_CARDS[id].name}</span>
                 <span className="v5-builder-ctype">{TYPE_NAME[V5_CARDS[id].type]}</span>
-                <span className="v5-builder-qty">×{n}</span>
+                <span className="v5-builder-qty">×{n}/{deckMaxCopies(V5_CARDS[id])}</span>
               </div>
             ))}
-            {!groups.length && <div className="dim">从左侧点击卡牌加入牌组（最多 2 张同名，1–40 张）。</div>}
+            {!groups.length && <div className="dim">从左侧点击卡牌加入牌组（基础 30 张：传说 1 张、其余 2 张；特殊牌会改变张数上限与构筑限制）。</div>}
           </div>
           <div className="v5-builder-analyze">
             <div className="v5-mode-label">AI 对局分析（模拟场次）</div>

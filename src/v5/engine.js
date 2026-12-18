@@ -8,7 +8,7 @@
 //    吸血按造成的伤害为英雄回血；冻结的随从跳过下一次攻击后解冻；突袭当回合只能打随从
 //  · v5.6 全量炉石效果：战吼/亡语/连击/流放/法术迸发/奥秘/任务/英雄牌/地标/泰坦/磁力/可交易/
 //    光环（属性与减费）/ 回合与事件触发器 / 条件 / 发现 / 变形 / 沉默 / 控制 / 复活 / 复制 / 随机施法 等
-import { V5_CARDS, V5_CARD_LIST, HEROES, KW_NAME, CHOSEN_TARGETS } from './cards.js';
+import { V5_CARDS, V5_CARD_LIST, HEROES, KW_NAME, CHOSEN_TARGETS, deckRuleInfo } from './cards.js';
 
 export const MAX_MANA = 10;
 export const MAX_BOARD = 7;
@@ -46,7 +46,11 @@ export function findUnit(state, ref) {
 export function makeCardInstance(state, cardId, upgraded = false) {
   let c = upgraded ? V5_CARDS[cardId + '+'] : null;
   if (!c) c = V5_CARDS[cardId];
-  if (!c) throw new Error('v5 unknown card: ' + cardId);
+  if (!c) {
+    // 动态衍生物（dyn_*，例如随机召唤的野兽等）不在卡表中：构造一个等价的白板实例，保证不会中断对局
+    const nm = String(cardId || '').replace(/^dyn_/, '');
+    c = { id: String(cardId || ('dyn_' + nm)), name: nm || '衍生物', cost: 0, type: 'minion', atk: 1, hp: 1, text: '', kw: [], effects: [], cls: 'token', rarity: 'common', token: true };
+  }
   const inst = {
     uid: state.uid++, cardId: c.id.replace(/\+$/, ''), upgraded: !!c.upgraded, name: c.name, cost: c.cost, type: c.type,
     atk: c.atk || 0, hp: c.hp || 0, dur: c.dur || 0, kw: [...(c.kw || [])], effects: c.effects || [], text: c.text, target: c.target || null,
@@ -97,19 +101,54 @@ function normalizeDeck(list) {
 }
 
 // ------------------------------------------------------------------ 创建对局
+function makeBattleHeroPower(power, rule) {
+  let pw = JSON.parse(JSON.stringify(power || { cost: 2, fx: [], name: '英雄技能', text: '' }));
+  if (rule && rule.heroPowerCost != null) pw.cost = rule.heroPowerCost;
+  if (rule && rule.upgradePower) {
+    pw.name = '强化·' + (pw.name || '英雄技能');
+    pw.upgraded = true;
+    if (pw.name === '强化·生命分流') {
+      pw.fx = [{ op: 'draw', v: 1, t: 'self' }];
+      pw.text = '抽1张牌。（强化后不再受到伤害）';
+    } else {
+      for (const e of pw.fx || []) {
+        if (e.op === 'damage' || e.op === 'armor' || e.op === 'heroAtk') e.v = (Number(e.v) || 0) + 1;
+        else if (e.op === 'heal') e.v = (Number(e.v) || 0) + 2;
+        else if (e.op === 'summon') e.v = Math.max(2, Number(e.v) || 1) + (e.v >= 2 ? 1 : 0);
+      }
+    }
+    const parts = (pw.fx || []).map((e) => {
+      if (e.op === 'damage') return `造成${e.v}点伤害`;
+      if (e.op === 'armor') return `获得${e.v}点护甲`;
+      if (e.op === 'heal') return `恢复${e.v}点生命`;
+      if (e.op === 'heroAtk') return `本回合获得+${e.v}攻击力`;
+      if (e.op === 'draw') return `抽${e.v}张牌`;
+      if (e.op === 'summon') return `召唤${e.v}个随从`;
+      if (e.op === 'equip') return '装备武器';
+      return '';
+    }).filter(Boolean);
+    if (parts.length) pw.text = parts.join('，') + '。';
+  }
+  return pw;
+}
+
 export function createBattle(opts = {}) {
   const seed = (opts.seed ?? 20261217) >>> 0;
   const state = { v: 6, seed, rng: seed || 1, turn: 0, active: 'player', winner: null, uid: 1, events: [], players: {}, boardTheme: opts.boardTheme ?? seed, _depth: 0 };
+  const ruleOf = {};
   for (const side of ['player', 'enemy']) {
     const heroId = side === 'player' ? (opts.heroId || 'blade') : (opts.enemyHeroId || opts.heroId || 'shrine');
     const hero = HEROES[heroId] || HEROES.blade;
-    const maxHp = opts[side + 'MaxHp'] ?? HERO_HP;
+    const rawDeck = (side === 'player' ? (opts.playerDeck || opts.deck) : (opts.enemyDeck || opts.deck)) || [];
+    const rule = deckRuleInfo(rawDeck.map((x) => (typeof x === 'string' ? x : (x && x.cardId))));
+    ruleOf[side] = rule;
+    const maxHp = opts[side + 'MaxHp'] ?? Math.max(HERO_HP, rule.hp || HERO_HP);
     const hp = Math.max(1, Math.min(maxHp, opts[side + 'Hp'] ?? maxHp));
     const deckList = opts[side + 'Deck'] || opts.deck || [];
     const p = {
       side, heroId: hero.id || heroId, heroName: hero.name, hp, maxHp, armor: opts[side + 'Armor'] || 0,
       mana: 0, maxMana: 0, maxManaCap: 10, fatigue: 0, deck: shuffle(state, normalizeDeck(deckList)), hand: [], board: [], weapon: null,
-      heroPowerUsed: false, heroPower: hero.power, attacksThisTurn: 0, heroAtk: 0, stats: { cardsPlayed: 0 },
+      heroPowerUsed: false, heroPower: makeBattleHeroPower(hero.power, rule), attacksThisTurn: 0, heroAtk: 0, stats: { cardsPlayed: 0 },
       status: {}, overload: 0, locked: 0, cardsPlayedThisTurn: 0, extraMana: opts.extraMana || 0, startHandBonus: opts.startHandBonus || 0,
       secrets: [], quest: null, location: null, heroCard: null,
       cardsPlayed: [], spellsCast: [], graveyard: [], cardsPlayedThisGame: 0,
@@ -117,6 +156,14 @@ export function createBattle(opts = {}) {
     };
     if (opts[side + 'Status']) for (const [k, v] of Object.entries(opts[side + 'Status'])) p.status[k] = (p.status[k] || 0) + v;
     state.players[side] = p;
+  }
+  // 裂魂者阿扎莉娜：套牌 20 张 + 开局补入 20 张敌方牌库的复制
+  for (const side of ['player', 'enemy']) {
+    if (!ruleOf[side] || !ruleOf[side].azalina) continue;
+    const p = state.players[side], oe = state.players[other(side)];
+    const src = shuffle(state, oe.deck.map((d) => ({ cardId: d.cardId, upgraded: d.upgraded })));
+    for (let i = 0; i < 20 && src.length; i++) { const s = src[i % src.length]; p.deck.push(makeCardInstance(state, s.cardId, !!s.upgraded)); }
+    shuffle(state, p.deck);
   }
   const p0 = state.players.player, e0 = state.players.enemy;
   if (opts.bothArmor) { p0.armor += opts.bothArmor; e0.armor += opts.bothArmor; }
@@ -1169,7 +1216,10 @@ function resolveOnce(state, e, ctx, side) {
         if (tg.type !== 'minion') continue;
         const idx = en.board.findIndex((x) => x.uid === tg.uid); if (idx < 0) continue;
         const [u] = en.board.splice(idx, 1);
-        const ci = makeCardInstance(state, u.cardId, !!u.upgraded); en.deck.push(ci);
+        let ci;
+        if (V5_CARDS[u.cardId]) ci = makeCardInstance(state, u.cardId, !!u.upgraded);
+        else ci = { uid: state.uid++, cardId: u.cardId, upgraded: false, name: u.name, cost: 0, type: 'minion', atk: u.baseAtk ?? u.atk ?? 0, hp: u.baseHp ?? u.maxHp ?? u.hp ?? 1, dur: 0, kw: Object.keys(u.kw || {}).filter((k) => u.kw[k]), effects: u.effects || [], text: u.text || '', target: null, cls: u.cls || 'token', rarity: 'common', token: true };
+        en.deck.push(ci);
         shuffle(state, en.deck);
         if (events) events.push({ type: 'shuffle', target: tg, side: foe });
       }

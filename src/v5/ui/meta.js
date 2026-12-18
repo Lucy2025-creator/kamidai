@@ -78,6 +78,9 @@ export const BOARDS = [
   { id: 1, name: '幽狐竹林', img: './v5/board_1.jpg', accent: '#7ee0a8', motes: 'firefly' },
   { id: 2, name: '熔岩鬼砦', img: './v5/board_2.jpg', accent: '#ff9a4c', motes: 'ember' },
   { id: 3, name: '星象天守', img: './v5/board_3.jpg', accent: '#a99bff', motes: 'star' },
+  { id: 4, name: '冰冠冰川', img: '', accent: '#9fd8ff', motes: 'snow' },
+  { id: 5, name: '翡翠梦域', img: '', accent: '#8fe08a', motes: 'leaf' },
+  { id: 6, name: '黑石熔炉', img: '', accent: '#ff7a3c', motes: 'ember' },
 ];
 export function boardForSeed(seed = 0) {
   return BOARDS[Math.abs(seed >>> 0) % BOARDS.length];
@@ -99,4 +102,11 @@ export function richTextOf(text) {
   }
   if (last < s.length) parts.push({ t: s.slice(last) });
   return parts;
+}
+/** v6：本地打包的炉石真实卡面（public/v5/cardart/{id}.webp）；非炉石卡返回 null，回退本作立绘 */
+export function faceUrlOf(card) {
+  const raw = String((card && (card.cardId || card.id)) || '');
+  const base = raw.replace(/\+$/, '');
+  if (!/^hs_/.test(base)) return null;
+  return `./v5/cardart/${base}.webp`;
 }

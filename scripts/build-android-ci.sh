@@ -38,6 +38,9 @@ rm -rf "$APP/assets/www"
 mkdir -p "$APP/assets"
 cp -r "$DIST" "$APP/assets/www"
 
+log "生成原生引擎包 android/assets/kmr-bundle-es5.js"
+(cd "$ROOT" && node scripts/build-native-bundle.mjs)
+
 mkdir -p "$BUILD" "$ROOT/release"
 
 log "aapt2 compile resources"
@@ -49,11 +52,13 @@ rm -f "$BUILD/app-unsigned.apk"
 "$BT/aapt2" link -o "$BUILD/app-unsigned.apk" -I "$PLATFORM_JAR" \
   --manifest "$APP/AndroidManifest.xml" -R "$BUILD/res.zip" --auto-add-overlay
 
-log "javac MainActivity"
+log "javac MainActivity (native Canvas UI + Rhino 引擎)"
+RHINO_JAR="$APP/libs/rhino-d8.jar"
+if [ ! -f "$RHINO_JAR" ]; then echo "缺少 $RHINO_JAR" >&2; exit 1; fi
 rm -rf "$BUILD/classes"
 mkdir -p "$BUILD/classes"
 javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options \
-  -classpath "$PLATFORM_JAR" -d "$BUILD/classes" \
+  -classpath "$PLATFORM_JAR:$RHINO_JAR" -d "$BUILD/classes" \
   "$APP/src/com/kamidai/game/MainActivity.java"
 
 rm -f "$BUILD/classes.jar"
@@ -62,11 +67,11 @@ rm -f "$BUILD/classes.jar"
 log "d8 dex"
 rm -rf "$BUILD/dex"
 mkdir -p "$BUILD/dex"
-"$BT/d8" --release --lib "$PLATFORM_JAR" --min-api 24 --output "$BUILD/dex" "$BUILD/classes.jar"
+"$BT/d8" --release --lib "$PLATFORM_JAR" --min-api 26 --output "$BUILD/dex" "$BUILD/classes.jar" "$RHINO_JAR"
 if [ ! -f "$BUILD/dex/classes.dex" ]; then echo "classes.dex 未生成" >&2; exit 1; fi
 
 log "写入 assets/www 与 classes.dex"
-python3 "$ROOT/scripts/apk-add-files.py" "$BUILD/app-unsigned.apk" "$APP/assets" "$BUILD/dex/classes.dex"
+python3 "$ROOT/scripts/apk-add-files.py" "$BUILD/app-unsigned.apk" "$APP/assets" "$BUILD/dex"
 
 log "zipalign"
 rm -f "$BUILD/app-aligned.apk"

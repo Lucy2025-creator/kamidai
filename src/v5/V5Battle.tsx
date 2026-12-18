@@ -3,6 +3,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { applyAction, attackersFor, attackTargets, targetsFor, MAX_MANA, cardCost } from './engine.js';
 import { chooseAction } from './ai.js';
+import { estimateWinrate, recommendMove, expertChooseAction } from './expert.js';
+import { EXPERT_META } from './expert-weights.js';
 import { HEROES, V5_CARDS } from './cards.js';
 import { POTIONS, usePotion } from './run.js';
 import { V5Card, V5CardBack, Crest, CardDetail, RichText } from './ui/V5Card.tsx';
@@ -178,8 +180,13 @@ function MinionToken({ u, side, selected, targetable, canAtk, isHit, onClick, on
 }
 
 export default function V5Battle({ run, state, onFinish, onQuit = null }) {
-  const [, setRev] = useState(0);
+  const [rev, setRev] = useState(0);
   const bump = useCallback(() => setRev((x) => x + 1), []);
+  // —— v6 专家 AI：实时胜率 / 推荐打法 / AI 代打 ——
+  const [aiWin, setAiWin] = useState(null);        // {winrate, samples}
+  const [aiHint, setAiHint] = useState('');         // 推荐动作中文描述
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [aiToast, setAiToast] = useState('');
   const [sel, setSel] = useState(null);
   const [log, setLog] = useState([]);
   const [logOpen, setLogOpen] = useState(false);
@@ -204,7 +211,7 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
   const bossName = state.runRef?.enemyName || e.heroName;
   const board = BOARDS[Math.abs((state.boardTheme ?? 0)) % BOARDS.length];
   const potions = run?.potions || [];
-  const boardUrl = new URL(board.img.replace('./', './'), document.baseURI).href;
+  const boardUrl = board.img ? new URL(board.img.replace('./', './'), document.baseURI).href : '';
 
   const pushLog = useCallback((lines) => {
     if (!lines || !lines.length) return;
@@ -751,6 +758,65 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
 
   const blankClick = () => { if (sel) setSel(null); };
 
+  // ---------------------------------------------------------------- v6 专家 AI：实时胜率 / 推荐 / 代打
+  // 实时胜率：每次状态变化（rev）后按时间预算做轻量推演
+  useEffect(() => {
+    if (state.winner) { setAiWin({ winrate: state.winner === 'player' ? 1 : state.winner === 'draw' ? 0.5 : 0, samples: 0 }); return; }
+    let cancelled = false;
+    const t = setTimeout(() => {
+      try {
+        const r = estimateWinrate(state, 'player', { budgetMs: 90, samples: 6, maxTurns: 28, maxSteps: 320, salt: state.turn + rev });
+        if (!cancelled && Number.isFinite(r.winrate)) setAiWin(r);
+      } catch (e) { /* 推演失败不影响对局 */ }
+    }, 60);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [rev, state.winner, state.turn]);
+
+  // 推荐打法：玩家回合静默计算最优动作
+  useEffect(() => {
+    if (!myTurn || state.winner || autoPlay || drag) { if (state.winner || autoPlay) setAiHint(''); return; }
+    let cancelled = false;
+    const t = setTimeout(() => {
+      if (busyRef.current || state.winner || state.active !== 'player') return;
+      try {
+        const r = recommendMove(state, 'player', { rollouts: 2, candidates: 6, budgetMs: 150, maxTurns: 28, maxSteps: 320 });
+        if (!cancelled) setAiHint((r.text || '').replace(/^我方/, ''));
+      } catch (e) { /* ignore */ }
+    }, 150);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [rev, myTurn, state.winner, autoPlay, !!sel]);
+
+  // AI 代打：每 380ms 自动执行一个专家动作，直到结束回合；对手回合结束后自动继续
+  useEffect(() => {
+    if (!autoPlay || !myTurn || state.winner) return;
+    let cancelled = false;
+    const t = setTimeout(() => {
+      if (cancelled || busyRef.current || state.winner || state.active !== 'player') return;
+      let a;
+      try { a = expertChooseAction(state, 'player', { rollouts: 2, candidates: 6, budgetMs: 200, maxTurns: 28, maxSteps: 320 }); } catch (e) { a = { type: 'end' }; }
+      if (cancelled) return;
+      if (!a || a.type === 'end') { endTurn(); return; }
+      try { execActions('player', [a]); } catch (e) { setAutoPlay(false); setAiToast('AI 代打中断：' + (e?.message || e)); return; }
+      if (state.winner) { finishIfOver(); return; }
+      if (state.active === 'enemy') { busyRef.current = true; bump(); runEnemyTurn(); }
+      else bump();
+    }, 380);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [autoPlay, rev, myTurn, state.winner]);
+
+  useEffect(() => { if (state.winner && autoPlay) setAutoPlay(false); }, [state.winner]);
+  useEffect(() => { if (!aiToast) return; const t = setTimeout(() => setAiToast(''), 2400); return () => clearTimeout(t); }, [aiToast]);
+
+  const toggleAuto = (ev) => {
+    ev?.stopPropagation?.();
+    setSel(null); cancelDrag();
+    setAutoPlay((x) => {
+      const nx = !x;
+      if (nx && state.active !== 'player') { /* 等对手回合结束自动开始 */ }
+      return nx;
+    });
+  };
+
   const parallaxRaf = useRef(0);
   const parallaxPtr = useRef({ x: 0, y: 0 });
   const onArenaMove = (ev) => {
@@ -808,12 +874,30 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
         </div>
       </div>
 
-      <div ref={arenaRef} className={`v5-arena ${opponentTurn ? 'is-opp-turn' : 'is-my-turn'} ${drag ? 'is-dragging-active' : ''}`} style={{ '--v5-arena-img': `url(${boardUrl})`, '--board-accent': board.accent }} onPointerMove={onArenaMove} onPointerLeave={onArenaLen}>
-        {/* 视差背景层 + 氛围粒子 */}
+      <div ref={arenaRef} className={`v5-arena ${opponentTurn ? 'is-opp-turn' : 'is-my-turn'} ${drag ? 'is-dragging-active' : ''}`} style={{ '--v5-arena-img': boardUrl ? `url(${boardUrl})` : 'none', '--board-accent': board.accent }} onPointerMove={onArenaMove} onPointerLeave={onArenaLen}>
+        {/* 视差背景层 + 氛围粒子 + 炉石式木质棋盘边框装饰 */}
         <div className="v5-arena-bg" aria-hidden="true" />
         <div className="v5-arena-bg-glow" aria-hidden="true" />
+        <div className="v6-board-frame" aria-hidden="true"><i className="tl" /><i className="tr" /><i className="bl" /><i className="br" /><span className="v6-board-emblem" /></div>
         <div className={`v5-motes motes-${board.motes}`} aria-hidden="true">
           {motes.map((m, i) => <i key={i} style={{ left: `${m.left}%`, top: `${m.top}%`, width: m.size, height: m.size, animationDelay: `${m.delay}s`, animationDuration: `${m.dur}s`, '--dx': `${(i % 5 - 2) * 14}px` }} />)}
+        </div>
+
+        {/* v6 专家 AI 面板：实时胜率 / 推荐打法 / AI 代打 */}
+        <div className={`v6-ai-panel ${autoPlay ? 'auto-on' : ''}`} onClick={(ev) => ev.stopPropagation()} onPointerDown={(ev) => ev.stopPropagation()}>
+          <div className="v6-ai-win" {...tip(<div className="v5-tipsmall"><b>专家 AI 实时胜率</b><p>由自对弈训练得到的评估函数 + 蒙特卡洛推演（随机目标、发现、乱数都按多种随机种子展开）估算你当前的胜率。</p><p className="dim">已训练 {EXPERT_META?.games ?? 0} 局 / {EXPERT_META?.samples ?? 0} 个局面样本{aiWin?.samples ? ` · 本次推演 ${aiWin.samples} 条世界线` : ''}</p></div>, { w: 280 })}>
+            <span className="v6-ai-win-label">AI 胜率</span>
+            <div className="v6-ai-bar"><i className="v6-ai-bar-player" style={{ width: `${Math.round((aiWin?.winrate ?? 0.5) * 100)}%` }} /></div>
+            <b className="v6-ai-win-num">{aiWin ? `${Math.round(aiWin.winrate * 100)}%` : '—'}</b>
+          </div>
+          <div className="v6-ai-hint" {...tip(<div className="v5-tipsmall"><b>推荐打法</b><p>专家 AI 从全部合法动作中筛选候选，再以多种随机种子推演至终局，取期望胜率最高的动作。</p><p className="dim">点击「AI 代打」可由 AI 自动替你完成每个回合。</p></div>, { w: 270 })}>
+            <span className="v6-ai-badge">推荐</span>
+            <span className="v6-ai-hint-txt">{state.winner ? '对局结束' : opponentTurn ? '等待对手行动…' : autoPlay ? 'AI 正在代打…' : (aiHint || '正在分析最优打法…')}</span>
+          </div>
+          <button type="button" className={`v6-ai-auto-btn ${autoPlay ? 'on' : ''}`} disabled={!!state.winner} onClick={toggleAuto}>
+            {autoPlay ? '⏸ 停止代打' : 'AI 代打'}
+          </button>
+          {aiToast && <div className="v6-ai-toast">{aiToast}</div>}
         </div>
 
         {/* 对手手牌 */}

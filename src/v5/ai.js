@@ -139,7 +139,8 @@ export function cardRating(cardOrId, upgraded = false) {
   // 费用效率：高费牌需要更强的效果才值得
   v = v - (c.cost || 0) * 0.55;
   if (c.cost === 0) v += 0.4;
-  const result = Math.max(0.5, v);
+  let result = Math.max(0.5, v);
+  if (!Number.isFinite(result)) result = Math.max(0.5, 1.5 + (c.atk || 0) * 0.8 + (c.hp || c.dur || 0) * 0.7);
   if (typeof cardOrId === 'string') _ratingCache.set(id + (upgraded ? '+' : ''), result);
   return result;
 }
@@ -159,7 +160,7 @@ export function deckStrengthOf(heroId, deck) {
   return (avg * 18 + Math.min(18, synergy));
 }
 
-export function buildAdaptiveDeck(heroId, seed = 1, targetPower = 80, size = 24) {
+export function buildAdaptiveDeck(heroId, seed = 1, targetPower = 80, size = 30) {
   const rng = rngFrom(seed * 7919 + 17);
   const pool = poolFor(heroId).filter((id) => V5_CARDS[id] && !V5_CARDS[id].token && ['common', 'rare', 'epic', 'legendary'].includes(V5_CARDS[id].rarity));
   if (!pool.length) return Array.from({ length: size }, () => 'n_foxcub');
