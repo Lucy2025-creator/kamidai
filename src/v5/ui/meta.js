@@ -66,10 +66,24 @@ export function artPos(seed = 0) {
   return `${x}% ${y}%`;
 }
 
+/** 描述文本里出现的关键词（用于卡面/悬浮说明，按炉石官方语义） */
+const TEXT_KW = [
+  ['发现', 'discover'], ['灌注', 'imbue'], ['回溯', 'rewind'], ['揭示', 'joust'], ['锻造', 'forge'],
+  ['法力渴求', 'manathirst'], ['压轴', 'finale'], ['快枪', 'quickdraw'], ['注能', 'infuse'], ['微缩', 'miniaturize'],
+  ['发掘', 'excavate'], ['游客', 'tourist'], ['星舰', 'starship'], ['奇闻', 'fabled'], ['法术迸发', 'spellburst'],
+  ['过量治疗', 'overheal'], ['延系', 'kindred'], ['预备', 'prepare'], ['黑暗之赐', 'darkGift'], ['休眠', 'dormant'],
+  ['泰坦', 'titan'],
+];
+export function textKeywordsOf(text) {
+  if (!text) return [];
+  return TEXT_KW.filter(([zh]) => text.includes(zh)).map(([, k]) => k);
+}
+
 export function kwListOf(unit) {
-  if (!unit || !unit.kw) return [];
-  if (Array.isArray(unit.kw)) return unit.kw;
-  return Object.keys(unit.kw).filter((k) => unit.kw[k]);
+  if (!unit) return [];
+  const base = Array.isArray(unit.kw) ? unit.kw : unit.kw ? Object.keys(unit.kw).filter((k) => unit.kw[k]) : [];
+  const extra = textKeywordsOf(unit.text).filter((k) => !base.includes(k));
+  return extra.length ? [...base, ...extra] : base;
 }
 
 /** 多种棋盘随机展示（按对局种子选择） */
@@ -109,4 +123,12 @@ export function faceUrlOf(card) {
   const base = raw.replace(/\+$/, '');
   if (!/^hs_/.test(base)) return null;
   return `./v5/cardart/${base}.webp`;
+}
+
+/** v6.2 · 高清卡面（384px 宽，标准环境/衍生 token 已打包），缺图时回退 128px */
+export function faceUrlHdOf(card) {
+  const raw = String((card && (card.cardId || card.id)) || '');
+  const base = raw.replace(/\+$/, '');
+  if (!/^hs_/.test(base)) return null;
+  return `./v5/cardart-hd/${base}.webp`;
 }

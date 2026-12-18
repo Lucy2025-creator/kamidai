@@ -1,7 +1,7 @@
 // @ts-nocheck
 // KAMIDAI v5.1 · 炉石式卡牌组件（立绘视差 / 富文本关键词 / 重新设计的费用与攻血显示；纯 CSS+SVG）
 import React, { useRef } from 'react';
-import { CLS_META, clsOf, kwListOf, RARITY_META, TYPE_NAME, artOf, artPos, richTextOf, KW_DESC, STATUS_META, faceUrlOf } from './meta.js';
+import { CLS_META, clsOf, kwListOf, RARITY_META, TYPE_NAME, artOf, artPos, richTextOf, KW_DESC, STATUS_META, faceUrlOf, faceUrlHdOf } from './meta.js';
 import { SET_NAMES } from '../hs-card-index.js';
 import { tip } from './Tips.tsx';
 
@@ -100,19 +100,24 @@ export function Crest({ cls = 'neutral', type = 'minion' }) {
   );
 }
 
-/** 真实卡面（本地打包）：加载成功时给卡牌加 has-face 类，显示完整炉石卡面；失败则回退到文字+通用立绘 */
-export function CardFace({ src, onState }) {
-  if (!src) return null;
+/** 真实卡面（本地打包）：优先高清 384px，失败回退 128px，最终回退到文字+通用立绘 */
+export function CardFace({ src, hdSrc, onState }) {
+  const [stage, setStage] = React.useState(0);
+  const url = stage === 0 && hdSrc ? hdSrc : src;
+  if (!url) return null;
   return (
     <img
       className="v5card-face"
-      src={src}
+      src={url}
       alt=""
-      loading="lazy"
+      loading="eager"
       decoding="async"
       draggable={false}
       onLoad={(e) => { const host = e.currentTarget.closest('.v5card'); if (host) host.classList.add('has-face'); onState && onState(true); }}
-      onError={(e) => { e.currentTarget.style.display = 'none'; onState && onState(false); }}
+      onError={(e) => {
+        if (stage === 0 && hdSrc) { setStage(1); return; }
+        e.currentTarget.style.display = 'none'; onState && onState(false);
+      }}
     />
   );
 }
@@ -228,7 +233,7 @@ export function V5Card({ card, size = 'hand', onClick, onContextMenu, playable =
       title={title || undefined}
     >
       <div className="v5card-inner">
-        <CardFace src={faceUrlOf(card)} />
+        <CardFace src={faceUrlOf(card)} hdSrc={faceUrlHdOf(card)} />
         <div className="v5card-art">
           <img className="v5card-art-img" src={artOf(cls, type)} alt="" loading="lazy" decoding="async" draggable={false} style={{ objectPosition: artPos(seed), '--flip': (seed >> 7) % 2 ? -1 : 1, '--zbase': 1.06 + ((seed >> 5) % 3) * 0.08 }} />
           <Crest cls={cls} type={type === 'spell' ? 'spell' : 'minion'} />

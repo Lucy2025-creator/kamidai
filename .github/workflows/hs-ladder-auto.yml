@@ -80,6 +80,14 @@ jobs:
             fi
           fi
 
+      - name: v6.2 下载高清卡面（512x 渲染 → 384px WebP，缓存命中则跳过）
+        run: |
+          set +e
+          python3 -m pip install --quiet pillow
+          python3 scripts/fetch-hd-cardart.py
+          code=$?
+          if [ $code -ne 0 ]; then echo "::warning::高清卡面下载失败，用 128px 卡面回退"; fi
+
       - name: 回归测试（v5 内核）
         run: node scripts/v5-test.mjs
 

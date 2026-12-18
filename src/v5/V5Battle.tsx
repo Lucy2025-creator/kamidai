@@ -8,7 +8,7 @@ import { EXPERT_META } from './expert-weights.js';
 import { HEROES, V5_CARDS } from './cards.js';
 import { POTIONS, usePotion } from './run.js';
 import { V5Card, V5CardBack, Crest, CardDetail, RichText } from './ui/V5Card.tsx';
-import { CLS_META, KW_DESC, TYPE_NAME, clsOf, kwListOf, artOf, artPos, BOARDS, STATUS_META } from './ui/meta.js';
+import { CLS_META, KW_DESC, TYPE_NAME, clsOf, kwListOf, BOARDS, STATUS_META, faceUrlOf, faceUrlHdOf } from './ui/meta.js';
 import { tip, hideTip } from './ui/Tips.tsx';
 
 const refKeyOf = (r) => (!r ? '' : r.type === 'hero' ? `hero:${r.side}` : `minion:${r.side}:${r.uid}`);
@@ -85,6 +85,58 @@ function heroTipNode(heroId, p, side) {
   );
 }
 
+/** 高清卡面图片：优先 384px，失败回退 128px，再失败隐藏（绝不留白框） */
+function FaceImg({ card, className = 'hsb-face', alt = '' }) {
+  const [stage, setStage] = React.useState(0);
+  const hd = faceUrlHdOf(card);
+  const sd = faceUrlOf(card);
+  const url = stage === 0 ? hd : sd;
+  if (!card || !url) return null;
+  return (
+    <img
+      className={className}
+      src={url}
+      alt={alt}
+      draggable={false}
+      decoding="async"
+      onError={(e) => { if (stage === 0 && hd) { setStage(1); return; } e.currentTarget.style.opacity = '0'; }}
+    />
+  );
+}
+
+function cardArtVar(card) {
+  const url = faceUrlOf(card) || faceUrlHdOf(card);
+  return url ? `url(${url})` : 'none';
+}
+
+/** 卡牌视觉：有炉石真实卡面就显示卡面，本作原创卡回退到绘制卡面（按容器等比缩放，版面不塌） */
+function CardVisual({ card }) {
+  const ref = useRef(null);
+  const [k, setK] = useState(1);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      const w = el.clientWidth || 68;
+      const h = el.clientHeight || 95;
+      setK(Math.min(w / 112, h / 157));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  if (!card) return null;
+  if (faceUrlOf(card)) return <FaceImg card={card} />;
+  return (
+    <div className="hsb-scaled" ref={ref}>
+      <div className="hsb-scaled-in" style={{ transform: `scale(${k.toFixed(3)})` }}>
+        <V5Card card={card} size="hand" noTip />
+      </div>
+    </div>
+  );
+}
+
 /** 英雄头像框（头像 + 生命宝石 + 护甲 + 状态 + 技能徽章） */
 function HeroPortrait({ p, side, heroId, isTarget, isHit, canAtk, onClick, extra, dragging }) {
   const meta = CLS_META[heroId] || CLS_META.blade;
@@ -100,27 +152,26 @@ function HeroPortrait({ p, side, heroId, isTarget, isHit, canAtk, onClick, extra
     </div>
   ), { w: 300 });
   return (
-    <div className={`v5-hero-wrap ${side} ${isTarget ? 'is-target' : ''} ${isHit ? 'is-hit' : ''}`}>
-      <div className={`v5-hero-portrait ${canAtk ? 'can-atk' : ''} ${dragging ? 'is-dragging' : ''}`} data-ref={`hero:${side}`}
-        onPointerDown={(e) => { if (e.target.closest('.v5-power')) return; extra?.onPortraitDown?.(e, { type: 'hero', side }); }}
+    <div className={`hsb-hero-side ${side}`}>
+      <div className={`hsb-portrait ${canAtk ? 'can-atk' : ''} ${isTarget ? 'is-target' : ''} ${isHit ? 'is-hit' : ''} ${dragging ? 'is-dragging' : ''}`}
+        data-ref={`hero:${side}`}
+        onPointerDown={(e) => { if (e.target.closest('.hsb-power')) return; extra?.onPortraitDown?.(e, { type: 'hero', side }); }}
         onClick={(e) => { e.stopPropagation(); onClick && onClick({ type: 'hero', side }); }}>
         <img src={heroArt(heroId)} alt={p.heroName} draggable={false} />
-        <div className="v5-hero-vignette" />
-        <div className="v5-hero-name">{p.heroName}</div>
-        <div className="v5-hero-hp" {...tip(<div className="v5-tipsmall"><b>生命 {p.hp}/{p.maxHp} · 护甲 {p.armor}</b><p>生命降到 0 即告负；护甲会优先吸收伤害。{p.status?.vuln > 0 ? '当前【易伤】：受到的伤害 +50%。' : ''}</p></div>)}><b>{p.hp}</b>{p.armor > 0 && <span className="v5-armor" title="护甲">{p.armor}</span>}</div>
-        <StatusRow p={p} side={side} />
+        <div className="hsb-hp" {...tip(<div className="v5-tipsmall"><b>生命 {p.hp}/{p.maxHp} · 护甲 {p.armor}</b><p>生命降到 0 即告负；护甲会优先吸收伤害。{p.status?.vuln > 0 ? '当前【易伤】：受到的伤害 +50%。' : ''}</p></div>)}><b>{p.hp}</b></div>
+        {p.armor > 0 && <div className="hsb-armor" title="护甲">{p.armor}</div>}
+        {p.heroAtk > 0 && <div className="hsb-atkbadge" title="英雄攻击力">{p.heroAtk}</div>}
       </div>
-      {/* 英雄技能徽章（点击或拖拽到合法目标） */}
       <button
         type="button"
-        className={`v5-power ${usable ? 'usable' : ''} ${side !== 'player' ? 'foe' : ''} ${extra?.powerDragging ? 'is-dragging' : ''}`}
+        className={`hsb-power ${usable ? 'usable' : ''} ${side !== 'player' ? 'foe' : ''} ${extra?.powerDragging ? 'is-dragging' : ''}`}
         {...powerTipProps}
         onPointerDown={(e) => { powerTipProps.onPointerDown?.(e); if (side === 'player' && usable && power.target) { e.stopPropagation(); extra?.onPowerDown?.(e); } }}
         onClick={(e) => { e.stopPropagation(); side === 'player' && extra?.onPower && extra.onPower(); }}
       >
         <Crest cls={heroId} type="minion" />
-        <span className="v5-power-cost">{power.cost}</span>
-        <span className="v5-power-name">{power.name}</span>
+        <span className="hsb-power-cost">{power.cost}</span>
+        <span className="hsb-power-name">{power.name}</span>
       </button>
     </div>
   );
@@ -136,45 +187,41 @@ function cardOfUnit(u) {
 function MinionToken({ u, side, selected, targetable, canAtk, isHit, onClick, onPointerDown, dragover, statusHidden }) {
   const kws = kwListOf(u);
   const cls = clsOf({ cls: u.cls, token: u.token });
-  const seed = hashOf(u.cardId || u.uid);
   const fullHp = u.maxHp ?? u.hp;
   const pseudo = { ...cardOfUnit(u), cost: u.cost, status: u.status };
   const tipProps = tip(<CardDetail card={pseudo} />, { w: 300 });
   return (
     <div
       className={[
-        'v5-minion', selected ? 'is-selected' : '', targetable ? 'is-target' : '', canAtk ? 'can-atk' : '', isHit ? 'is-hit' : '',
+        'hsb-minion', selected ? 'is-selected' : '', targetable ? 'is-target' : '', canAtk ? 'can-atk' : '', isHit ? 'is-hit' : '',
         dragover ? 'is-dragover' : '',
         u.justPlayed ? 'sleep' : '', u.frozen ? 'frozen' : '', kws.includes('stealth') ? 'stealthed' : '',
         kws.includes('divineShield') ? 'has-shield' : '', kws.includes('poisonous') ? 'has-poison' : '',
-        kws.includes('taunt') ? 'has-taunt' : '', u._poisoned ? 'poisoned' : '', kws.includes('reborn') ? 'has-reborn' : '', kws.includes('lifesteal') ? 'has-lifesteal' : '', kws.includes('spellDamage') ? 'has-spellpower' : '',
+        kws.includes('taunt') ? 'has-taunt' : '', u._poisoned ? 'poisoned' : '', kws.includes('reborn') ? 'has-reborn' : '', kws.includes('lifesteal') ? 'has-lifesteal' : '',
       ].filter(Boolean).join(' ')}
       data-ref={`minion:${side}:${u.uid}`}
+      style={{ '--art': cardArtVar(pseudo) }}
       {...tipProps}
       onPointerDown={(e) => { tipProps.onPointerDown?.(e); onPointerDown && onPointerDown(e, u); }}
       onClick={(e) => { e.stopPropagation(); onClick && onClick(u); }}
     >
-      <div className="v5-minion-frame">
-        <div className="v5-minion-art">
-          <img src={artOf(cls, 'minion')} alt="" draggable={false} style={{ objectPosition: artPos(seed), transform: `scale(${1.05 + ((seed >> 5) % 3) * 0.08}) scaleX(${(seed >> 7) % 2 ? -1 : 1})` }} />
-        </div>
-        <div className="v5-minion-name">{u.name}</div>
-        <div className={`v5-minion-atk ${u.atk > (u._origin?.atk ?? u.atk) ? 'buffed' : ''}`} title="攻击力">{u.atk}</div>
-        <div className={`v5-minion-hp ${u.hp < fullHp ? 'hurt' : ''}`} title="生命值">{u.hp}</div>
-        {kws.includes('divineShield') && <div className="v5-shield-bubble" />}
-        {u.frozen && <div className="v5-frozen-ice" />}
-        {u._poisoned && <div className="v5-poison-mark">毒</div>}
-        {u.hp < fullHp && <div className="v5-hurt" />}
-        {!statusHidden && u.status && Object.entries(u.status).filter(([, v]) => v > 0).map(([k, v]) => (
-          <span key={k} className={`v5-minion-status st-${k}`} style={{ '--stc': STATUS_META[k]?.color }} {...tip(<div className="v5-tipsmall"><b>{STATUS_META[k]?.name} ×{v}</b><p>{STATUS_META[k]?.desc}</p></div>)}>{STATUS_META[k]?.icon}{v}</span>
+      {kws.includes('taunt') && <div className="hsb-taunt" />}
+      <div className="hsb-kws">
+        {kws.filter((k) => k !== 'taunt').slice(0, 3).map((k) => (
+          <i key={k} className={`hsb-kw k-${k}`} {...tip(<div className="v5-tipsmall"><b>{KW_DESC[k]?.split('：')[0]}</b><p>{KW_DESC[k]?.split('：').slice(1).join('：')}</p></div>)}>{KW_DESC[k]?.slice(0, 2) || k}</i>
         ))}
-        <div className="v5-minion-kws">
-          {kws.filter((k) => k !== 'taunt').map((k) => (
-            <i key={k} className={`v5-kw k-${k}`} {...tip(<div className="v5-tipsmall"><b>{KW_DESC[k]?.split('：')[0]}</b><p>{KW_DESC[k]?.split('：').slice(1).join('：')}</p></div>)}>{KW_DESC[k]?.slice(0, 2) || k}</i>
+      </div>
+      {!statusHidden && u.status && Object.keys(u.status).filter((k) => (u.status[k] || 0) > 0).length > 0 && (
+        <div className="hsb-statuses">
+          {Object.entries(u.status).filter(([, v]) => v > 0).slice(0, 3).map(([k, v]) => (
+            <span key={k} className="hsb-st" style={{ '--stc': STATUS_META[k]?.color }} {...tip(<div className="v5-tipsmall"><b>{STATUS_META[k]?.name} ×{v}</b><p>{STATUS_META[k]?.desc}</p></div>)}>{STATUS_META[k]?.icon}{v}</span>
           ))}
         </div>
-      </div>
-      {canAtk && <div className="v5-ready-ring" aria-hidden="true" />}
+      )}
+      <div className={`hsb-atk ${u.atk > (u._origin?.atk ?? u.atk) ? 'buffed' : ''}`} title="攻击力">{u.atk}</div>
+      <div className={`hsb-hp ${u.hp < fullHp ? 'hurt' : ''}`} title="生命值">{u.hp}</div>
+      <div className="hsb-name">{u.name}</div>
+      {canAtk && <div className="hsb-ready-ring" aria-hidden="true" />}
     </div>
   );
 }
@@ -187,6 +234,10 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
   const [aiHint, setAiHint] = useState('');         // 推荐动作中文描述
   const [autoPlay, setAutoPlay] = useState(false);
   const [aiToast, setAiToast] = useState('');
+  const [aiOpen, setAiOpen] = useState(false);
+  const [reveal, setReveal] = useState(null);      // 出牌展示 {card, side, id}
+  const [discover, setDiscover] = useState(null);  // 发现结果展示 {options, picked, side, id}
+  const [burst, setBurst] = useState(null);        // 法术爆发 {text, side, id}
   const [sel, setSel] = useState(null);
   const [log, setLog] = useState([]);
   const [logOpen, setLogOpen] = useState(false);
@@ -238,6 +289,7 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     const lines = [];
     const newFloats = [];
     const hitKeys = new Set();
+    let pendingReveal = null, pendingBurst = null, pendingDiscover = null;
     const actorName = (side) => (side === 'player' ? '你' : bossName);
     for (const ev of evs) {
       switch (ev.type) {
@@ -251,7 +303,13 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
           lines.push(`${actorName(ev.side)} 牌库已空，受到 ${ev.amount} 点疲劳伤害`);
           break;
         }
-        case 'play': lines.push(`${actorName(ev.side)} 打出「${ev.name || ''}」${ev.combo ? '（连击！）' : ''}`); break;
+        case 'play': {
+          lines.push(`${actorName(ev.side)} 打出「${ev.name || ''}」${ev.combo ? '（连击！）' : ''}`);
+          const pc = V5_CARDS[ev.cardId];
+          if (ev.side === 'enemy' && pc) pendingReveal = { card: { ...pc, upgraded: !!ev.upgraded }, side: 'enemy', kind: pc.type === 'spell' ? 'spell' : 'card', name: ev.name || pc.name };
+          if (pc?.type === 'spell') pendingBurst = { text: ev.name || pc.name, side: ev.side };
+          break;
+        }
         case 'combo': lines.push(`✦ ${actorName(ev.side)} 触发连击「${ev.name}」`); break;
         case 'heroPower': lines.push(`${actorName(ev.side)} 使用英雄技能「${ev.name}」`); break;
         case 'attack': {
@@ -295,8 +353,18 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
           if (c && txt) newFloats.push({ id: floatId.current++, x: c.x, y: c.y - 24, text: txt, kind: 'buff' });
           break;
         }
-        case 'summon': lines.push(`${actorName(ev.side)} 召唤了「${ev.name}」`); break;
-        case 'death': lines.push(`「${ev.name}」阵亡`); break;
+        case 'summon': {
+          lines.push(`${actorName(ev.side)} 召唤了「${ev.name}」`);
+          const c = centerOf(`minion:${ev.side}:${ev.uid}`);
+          if (c) newFloats.push({ id: floatId.current++, x: c.x, y: c.y - 12, text: '', kind: 'summon' });
+          break;
+        }
+        case 'death': {
+          lines.push(`「${ev.name}」阵亡`);
+          const c = ev.uid != null ? centerOf(`minion:${ev.side}:${ev.uid}`) : null;
+          if (c) newFloats.push({ id: floatId.current++, x: c.x, y: c.y, text: '', kind: 'death' });
+          break;
+        }
         case 'reborn': {
           const c = centerOf(`minion:${ev.side}:${ev.uid}`);
           if (c) newFloats.push({ id: floatId.current++, x: c.x, y: c.y - 30, text: '复生！', kind: 'shield' });
@@ -328,9 +396,18 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
         case 'win': lines.push(ev.winner === 'player' ? '★ 你赢了！' : ev.winner === 'draw' ? '平局' : '你败北了……'); break;
         case 'quest': case 'questProgress': lines.push(`任务进度更新${ev.name ? '：' + ev.name : ''}${ev.progress != null ? `（${ev.progress}${ev.need != null ? '/' + ev.need : ''}）` : ''}`); break;
         case 'questDone': lines.push(`★ 完成任务「${ev.name || ''}」`); break;
-        case 'secret': lines.push(`奥秘被触发${ev.name ? '：' + ev.name : ''}`); break;
+        case 'secret': {
+          lines.push(`奥秘被触发${ev.name ? '：' + ev.name : ''}`);
+          const c = centerOf(`hero:${ev.side}`);
+          if (c) newFloats.push({ id: floatId.current++, x: c.x, y: c.y - 26, text: '奥秘触发', kind: 'secret' });
+          break;
+        }
         case 'secretRevealed': lines.push('一个奥秘被揭示'); break;
-        case 'discover': if (ev.name) lines.push(`${actorName(ev.side)} 发现并选择了「${ev.name}」`); break;
+        case 'discover': {
+          if (ev.name) lines.push(`${actorName(ev.side)} 发现并选择了「${ev.name}」`);
+          if (ev.options?.length) pendingDiscover = { side: ev.side, options: ev.options.slice(0, 3), picked: ev.cardId };
+          break;
+        }
         case 'transform': lines.push('一个随从变形了'); break;
         case 'bounce': lines.push('一张随从牌被移回手牌'); break;
         case 'takeControl': lines.push('控制权发生了转移！'); break;
@@ -342,7 +419,7 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
         case 'location': lines.push(`${actorName(ev.side)} 打出了地标「${ev.name || ''}」`); break;
         case 'locationUse': lines.push(`${actorName(ev.side)} 启动了地标「${ev.name || ''}」`); break;
         case 'locationBreak': lines.push('地标被摧毁'); break;
-        case 'castSpell': lines.push(`${actorName(ev.side)} 施放了${ev.name ? '「' + ev.name + '」' : '一个法术'}`); break;
+        case 'castSpell': lines.push(`${actorName(ev.side)} 施放了${ev.name ? '「' + ev.name + '」' : '一个法术'}`); if (ev.name) pendingBurst = { text: ev.name, side: ev.side }; break;
         case 'countered': lines.push('一个效果被反制！'); break;
         case 'heroCard': case 'heroPowerChanged': lines.push(`${actorName(ev.side)} 的英雄发生了变身`); break;
         default: break;
@@ -359,6 +436,21 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
       setHits((prev) => [...prev, ...arr]);
       addTimer(() => setHits((prev) => prev.filter((k) => !arr.includes(k))), 380);
     }
+    if (pendingReveal) {
+      const r = { ...pendingReveal, id: floatId.current++ };
+      setReveal(r);
+      addTimer(() => setReveal((cur) => (cur && cur.id === r.id ? null : cur)), 1250);
+    }
+    if (pendingBurst) {
+      const b = { ...pendingBurst, id: floatId.current++ };
+      setBurst(b);
+      addTimer(() => setBurst((cur) => (cur && cur.id === b.id ? null : cur)), 800);
+    }
+    if (pendingDiscover) {
+      const d = { ...pendingDiscover, id: floatId.current++ };
+      setDiscover(d);
+      addTimer(() => setDiscover((cur) => (cur && cur.id === d.id ? null : cur)), 1500);
+    }
   }, [state, bossName, pushLog]);
 
   const finishIfOver = useCallback(() => {
@@ -373,10 +465,10 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     for (const one of actionList) {
       if (state.winner) break;
       const ev = [];
-      applyAction(state, side, one, ev);
+      try { applyAction(state, side, one, ev); } catch (err) { console.warn('KAMIDAI action failed', one, err); }
       collected.push(...ev);
     }
-    processEvents(collected, side);
+    try { processEvents(collected, side); } catch (err) { console.warn('KAMIDAI event render failed', err); }
     bump();
     if (state.winner) finishIfOver();
   }, [state, processEvents, bump, finishIfOver]);
@@ -393,22 +485,38 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     }
   }, [myTurn, execActions, state]);
 
+  // 对手回合：单步驱动，任何异常都不会卡死（保证一定会走到结束回合）
   const runEnemyTurn = useCallback(() => {
     let queue = [];
+    let guard = 0;
+    const endOfTurn = () => { busyRef.current = false; bump(); };
     const step = () => {
       if (state.winner) { busyRef.current = false; finishIfOver(); return; }
-      if (state.active !== 'enemy') { busyRef.current = false; bump(); return; }
-      if (!queue.length) {
-        const a = (state as any).enemyAI === 'expert'
-          ? (() => { try { return expertChooseAction(state, 'enemy', { rollouts: 2, candidates: 6, budgetMs: 180, maxTurns: 28, maxSteps: 320 }); } catch (e) { return chooseAction(state, 'enemy', { level: 'normal', budget: 40, depth: 2, beam: 5, sequence: true }); } })()
-          : chooseAction(state, 'enemy', { level: 'normal', budget: 40, depth: 2, beam: 5, sequence: true });
-        queue = a.type === 'seq' ? a.actions.slice() : [a];
+      if (state.active !== 'enemy') { endOfTurn(); return; }
+      if (++guard > 90) { // 保险丝：绝不会无限循环
+        try { execActions('enemy', [{ type: 'end' }]); } catch (err) { console.warn(err); }
+        endOfTurn(); return;
       }
-      const one = queue.shift() || { type: 'end' };
-      execActions('enemy', [one]);
-      addTimer(step, state.winner ? 200 : 620);
+      try {
+        if (!queue.length) {
+          let a = null;
+          if ((state as any).enemyAI === 'expert') {
+            try { a = expertChooseAction(state, 'enemy', { rollouts: 2, candidates: 6, budgetMs: 160, maxTurns: 24, maxSteps: 260 }); } catch (err) { a = null; }
+          }
+          if (!a) a = chooseAction(state, 'enemy', { level: 'normal', budget: 40, depth: 2, beam: 5, sequence: true });
+          if (!a) a = { type: 'end' };
+          queue = a.type === 'seq' ? a.actions.slice() : [a];
+          if (!queue.length) queue = [{ type: 'end' }];
+        }
+        const one = queue.shift() || { type: 'end' };
+        execActions('enemy', [one]);
+      } catch (err) {
+        console.warn('KAMIDAI enemy turn error', err);
+      }
+      if (state.winner) { addTimer(() => { busyRef.current = false; finishIfOver(); }, 700); return; }
+      addTimer(step, 640);
     };
-    addTimer(step, 760);
+    addTimer(step, 700);
   }, [state, execActions, finishIfOver, bump]);
 
   // ---------------------------------------------------------------- 合法目标 / 可攻击者
@@ -463,18 +571,18 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
     const inArena = x >= ar.left && x <= ar.right && y >= ar.top && y <= ar.bottom;
     const el = document.elementFromPoint(x, y);
     const refKey = el?.closest?.('[data-ref]')?.getAttribute('data-ref') || null;
-    const laneEl = el?.closest?.('.v5-lane.player');
-    const handEl = el?.closest?.('.v5-handbar');
+    const laneEl = el?.closest?.('.hsb-board.player');
+    const handEl = el?.closest?.('.hsb-handbar');
     if (info?.kind === 'card') {
       const c = p.hand[info.index];
       if (c?.type === 'minion') {
         const laneTop = ar.top + ar.height * 0.015;
         const laneBottom = ar.top + ar.height * 0.82;
         if (!handEl && inArena && y >= laneTop && y <= laneBottom) {
-          const laneNode = laneEl || document.querySelector('.v5-lane.player');
+          const laneNode = laneEl || document.querySelector('.hsb-board.player');
           let pos = 0;
           if (laneNode) {
-            const cards = [...laneNode.querySelectorAll('.v5-minion')];
+            const cards = [...laneNode.querySelectorAll('.hsb-minion')];
             pos = cards.length;
             for (let i = 0; i < cards.length; i++) { const r = cards[i].getBoundingClientRect(); if (x < r.left + r.width / 2) { pos = i; break; } }
           }
@@ -865,177 +973,130 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
 
   const parseDragAttackerKey = (attacker) => (attacker.type === 'hero' ? 'hero:player' : `minion:player:${attacker.uid}`);
 
-  return (
-    <div className={`v5-screen v5-battle board-${board.id}`} onClick={blankClick}>
-      <div className="v5-b-head hs-b-topbar">
-        <div className="hs-b-act">第 {(run?.act ?? 0) + 1} 幕</div>
-        <div className="v5-b-loc"><b>{['樱落城', '幽狐林', '天守阁'][run?.act ?? 0]}</b><i>第 {run?.floor ?? 0} 层 · {board.name}</i></div>
-        <div className="v5-b-actions">
-          <button className="hs-hud-btn" onClick={(e) => { e.stopPropagation(); setShuffleSeed((x) => x + 1); setShowDeck(true); }}><span className="hs-hud-ic">🃏</span><span>牌组</span><i>{run?.deck?.length ?? p.deck.length}</i></button>
-          {onQuit && <button className="hs-hud-btn danger" onClick={(e) => { e.stopPropagation(); onQuit(); }}><span className="hs-hud-ic">🚪</span><span>认输退出</span></button>}
-        </div>
+return (
+    <div className={`hsb ${opponentTurn ? 'is-opp-turn' : 'is-my-turn'}`} onClick={blankClick}>
+      {/* 棋盘背景（纯 CSS 重绘：石纹 + 金环纹章 + 光尘） */}
+      <div className="hsb-arena" aria-hidden="true" />
+      <div className="hsb-glow" aria-hidden="true" />
+      <div className="hsb-motes" aria-hidden="true">
+        {motes.map((m, i) => <i key={i} style={{ left: `${m.left}%`, top: `${m.top}%`, width: m.size, height: m.size, animationDelay: `${m.delay}s`, animationDuration: `${m.dur}s`, '--dx': `${(i % 5 - 2) * 14}px` }} />)}
       </div>
 
-      <div ref={arenaRef} className={`v5-arena ${opponentTurn ? 'is-opp-turn' : 'is-my-turn'} ${drag ? 'is-dragging-active' : ''}`} style={{ '--v5-arena-img': boardUrl ? `url(${boardUrl})` : 'none', '--board-accent': board.accent }} onPointerMove={onArenaMove} onPointerLeave={onArenaLen}>
-        {/* 视差背景层 + 氛围粒子 + 炉石式木质棋盘边框装饰 */}
-        <div className="v5-arena-bg" aria-hidden="true" />
-        <div className="v5-arena-bg-glow" aria-hidden="true" />
-        <div className="v6-board-frame" aria-hidden="true"><i className="tl" /><i className="tr" /><i className="bl" /><i className="br" /><span className="v6-board-emblem" /></div>
-        <div className={`v5-motes motes-${board.motes}`} aria-hidden="true">
-          {motes.map((m, i) => <i key={i} style={{ left: `${m.left}%`, top: `${m.top}%`, width: m.size, height: m.size, animationDelay: `${m.delay}s`, animationDuration: `${m.dur}s`, '--dx': `${(i % 5 - 2) * 14}px` }} />)}
-        </div>
+      {/* ---------------------------------------------------------------- 顶栏 */}
+      <header className="hsb-top">
+        <span className="hsb-act">第 {(run?.act ?? 0) + 1} 幕</span>
+        <div className="hsb-loc"><b>{['樱落城', '幽狐林', '天守阁'][run?.act ?? 0]}</b><i>第 {run?.floor ?? 0} 层 · {board.name}</i></div>
+        <button className="hsb-topbtn" onClick={(e) => { e.stopPropagation(); setShuffleSeed((x) => x + 1); setShowDeck(true); }}>🂠 牌组 <i>{run?.deck?.length ?? p.deck.length}</i></button>
+        <button className="hsb-topbtn" onClick={(e) => { e.stopPropagation(); setAiOpen(true); }}>AI <i>{aiWin ? Math.round(aiWin.winrate * 100) + '%' : '—'}</i></button>
+        {onQuit && <button className="hsb-topbtn danger" onClick={(e) => { e.stopPropagation(); onQuit(); }}>退出</button>}
+      </header>
 
-        {/* v6 专家 AI 面板：实时胜率 / 推荐打法 / AI 代打 */}
-        <div className={`v6-ai-panel ${autoPlay ? 'auto-on' : ''}`} onClick={(ev) => ev.stopPropagation()} onPointerDown={(ev) => ev.stopPropagation()}>
-          <div className="v6-ai-win" {...tip(<div className="v5-tipsmall"><b>专家 AI 实时胜率</b><p>由自对弈训练得到的评估函数 + 蒙特卡洛推演（随机目标、发现、乱数都按多种随机种子展开）估算你当前的胜率。</p><p className="dim">已训练 {EXPERT_META?.games ?? 0} 局 / {EXPERT_META?.samples ?? 0} 个局面样本{aiWin?.samples ? ` · 本次推演 ${aiWin.samples} 条世界线` : ''}</p></div>, { w: 280 })}>
-            <span className="v6-ai-win-label">AI 胜率</span>
-            <div className="v6-ai-bar"><i className="v6-ai-bar-player" style={{ width: `${Math.round((aiWin?.winrate ?? 0.5) * 100)}%` }} /></div>
-            <b className="v6-ai-win-num">{aiWin ? `${Math.round(aiWin.winrate * 100)}%` : '—'}</b>
+      {/* ---------------------------------------------------------------- 对手英雄 */}
+      <section className="hsb-hero enemy">
+        <HeroPortrait p={e} side="enemy" heroId={e.heroId} isTarget={canTarget('hero:enemy') || dragTargetKeys.has('hero:enemy')} isHit={hits.includes('hero:enemy')} canAtk={false} onClick={clickHero} dragging={false} />
+        <div className="hsb-hero-meta">
+          <div className="hsb-hero-name" {...tip(heroTipNode(e.heroId, e, 'enemy'), { w: 300 })}>{e.heroName}<span>{e.deck.length} 张牌库</span></div>
+          <div className="hsb-opprow">
+            <span className="hsb-oppcards"><i /><i /><i />{e.hand.length}</span>
+            <div className="hsb-crystals">{Array.from({ length: 10 }).map((_, i) => <i key={i} className={`hsb-crystal ${i < e.mana ? 'full' : i < e.maxMana ? '' : 'locked'}`} />)}<span className="hsb-crystal-num">{e.mana}/{e.maxMana}</span></div>
           </div>
-          <div className="v6-ai-hint" {...tip(<div className="v5-tipsmall"><b>推荐打法</b><p>专家 AI 从全部合法动作中筛选候选，再以多种随机种子推演至终局，取期望胜率最高的动作。</p><p className="dim">点击「AI 代打」可由 AI 自动替你完成每个回合。</p></div>, { w: 270 })}>
-            <span className="v6-ai-badge">推荐</span>
-            <span className="v6-ai-hint-txt">{state.winner ? '对局结束' : opponentTurn ? '等待对手行动…' : autoPlay ? 'AI 正在代打…' : (aiHint || '正在分析最优打法…')}</span>
-          </div>
-          <button type="button" className={`v6-ai-auto-btn ${autoPlay ? 'on' : ''}`} disabled={!!state.winner} onClick={toggleAuto}>
-            {autoPlay ? '⏸ 停止代打' : 'AI 代打'}
-          </button>
-          {aiToast && <div className="v6-ai-toast">{aiToast}</div>}
+          <StatusRow p={e} side="enemy" />
+          {!!e.secrets?.length && <div className="hsb-secrets">{e.secrets.map((s, i) => <span key={i} className="hsb-secret" {...tip(<div className="v5-tipsmall"><b>奥秘</b><p>对手的奥秘，触发前不可见。</p></div>)}>?</span>)}</div>}
         </div>
-
-        {/* 对手手牌 */}
-        <div className="v5-opp-hand" {...tip(<div className="v5-tipsmall"><b>对手手牌</b><p>剩余 {e.hand.length} 张（上限 10 张）</p></div>)}>
-          {e.hand.slice(0, 10).map((_, i) => <V5CardBack key={i} size="enemyhand" />)}
-          <span className="v5-opp-hand-n">{e.hand.length} 张手牌</span>
+        <div className="hsb-hero-right">
+          {e.weapon ? (
+            <div className="hsb-weapon" {...tip(<div className="v5-tipsmall"><b>{e.weapon.name} {e.weapon.atk}/{e.weapon.dur}</b><p>对手英雄每次攻击消耗 1 点耐久并造成等量伤害。</p></div>)}>
+              <Crest cls={e.heroId} type="weapon" /><b>{e.weapon.atk}</b><i>{e.weapon.dur}</i>
+            </div>
+          ) : <div className="hsb-empty-slot">武器</div>}
         </div>
+      </section>
 
-        {/* 对手牌库（左上角） */}
-        <div className="hs-opp-deck" {...tip(<div className="v5-tipsmall"><b>对手牌库</b><p>剩余 {e.deck?.length ?? 0} 张</p></div>)}>
-          <V5CardBack size="mini" count={e.deck?.length ?? 0} />
-          <span>对手牌库 {e.deck?.length ?? 0}</span>
+      {/* ---------------------------------------------------------------- 对手战场 */}
+      <section className="hsb-board enemy" data-lane="enemy">
+        {e.board.map((u) => {
+          const key = `minion:enemy:${u.uid}`;
+          return (
+            <MinionToken key={u.uid} u={u} side="enemy" targetable={canTarget(key) || dragTargetKeys.has(key)} dragover={drag?.overKey === key} isHit={hits.includes(key)}
+              onClick={(m) => clickMinion(m, 'enemy')} />
+          );
+        })}
+        {!e.board.length && <div className="hsb-board-empty">对手场上没有随从</div>}
+      </section>
+
+      {/* ---------------------------------------------------------------- 中线 */}
+      <div className="hsb-mid">
+        <span key={`${state.active}-${state.turn}-${state.winner || ''}`} className={`hsb-turn ${opponentTurn ? 'foe' : ''}`}>
+          {state.winner ? '对决结束' : opponentTurn ? `${bossName} 的回合…` : '你的回合'}
+        </span>
+      </div>
+
+      {/* ---------------------------------------------------------------- 己方战场 */}
+      <section className="hsb-board player" data-lane="player">
+        {p.board.map((u) => {
+          const key = `minion:player:${u.uid}`;
+          const canAtk = attackerKeys.has(key);
+          const isSelAtk = sel?.kind === 'atk' && sel.attacker.type === 'minion' && sel.attacker.uid === u.uid;
+          const isDragAtk = drag?.kind === 'atk' && drag.attacker.type === 'minion' && drag.attacker.uid === u.uid;
+          return (
+            <MinionToken key={u.uid} u={u} side="player" targetable={canTarget(key) || dragTargetKeys.has(key)} dragover={drag?.overKey === key} isHit={hits.includes(key)} canAtk={canAtk && !sel} selected={isSelAtk || isDragAtk}
+              onClick={(m) => clickMinion(m, 'player')}
+              onPointerDown={(ev, m) => { if (myTurn && !sel && attackerKeys.has(key)) beginDrag(ev, { kind: 'atk', attacker: { type: 'minion', uid: u.uid } }); }} />
+          );
+        })}
+        {!p.board.length && <div className="hsb-board-empty">{drag?.kind === 'card' ? '松手召唤到这个位置' : '拖拽手牌到场上的任意位置召唤随从'}</div>}
+      </section>
+
+      {/* ---------------------------------------------------------------- 己方英雄 */}
+      <section className="hsb-hero player">
+        <HeroPortrait p={p} side="player" heroId={p.heroId} isTarget={false} isHit={hits.includes('hero:player')}
+          canAtk={attackerKeys.has('hero:player') && !sel} onClick={clickHero}
+          dragging={drag?.kind === 'atk' && drag.attacker?.type === 'hero'}
+          extra={{
+            onPower: clickPower,
+            onPowerDown: (ev) => { if (myTurn && !sel) beginDrag(ev, { kind: 'power' }); },
+            onPortraitDown: (ev) => { if (myTurn && !sel && attackerKeys.has('hero:player')) beginDrag(ev, { kind: 'atk', attacker: { type: 'hero', side: 'player' } }); },
+            powerDragging: drag?.kind === 'power',
+          }} />
+        <div className="hsb-hero-meta">
+          <div className="hsb-hero-name" {...tip(heroTipNode(p.heroId, p, 'player'), { w: 300 })}>{p.heroName}<span>{p.deck.length} 张牌库</span></div>
+          <div className="hsb-crystals">{Array.from({ length: 10 }).map((_, i) => <i key={i} className={`hsb-crystal ${i < p.mana ? 'full' : i < p.maxMana ? '' : 'locked'} ${i >= p.maxMana - (p.locked || 0) && i < p.maxMana && i >= p.mana ? 'over' : ''}`} />)}<span className="hsb-crystal-num">{p.mana}/{p.maxMana}</span></div>
+          <StatusRow p={p} side="player" />
+          {!!p.secrets?.length && <div className="hsb-secrets">{p.secrets.map((s, i) => <span key={i} className="hsb-secret" {...tip(<div className="v5-tipsmall"><b>你的奥秘：{s.name || '奥秘'}</b><p>{s.text || '对手触发其条件时生效。'}</p></div>)}>✦</span>)}</div>}
         </div>
-
-        {/* 炉石式左侧战报按钮 */}
-        <button type="button" className={`hs-history-btn ${logOpen ? 'on' : ''}`} onClick={(e) => { e.stopPropagation(); setLogOpen((x) => !x); }}
-          {...tip(<div className="v5-tipsmall"><b>战报</b><p>查看本局出牌、攻击、伤害与回合记录。</p></div>)}>
-          <span className="hs-history-ic">📜</span>
-          <span className="hs-history-txt">{logOpen ? '收起战报' : '战报'}</span>
-        </button>
-
-        {/* 对手英雄区 */}
-        <div className="v5-hero-zone enemy">
-          <div className="v5-weapon-slot">
-            {e.weapon ? (
-              <div className="v5-weapon" {...tip(<div className="v5-tipsmall"><b>{e.weapon.name} {e.weapon.atk}/{e.weapon.dur}</b><p>对手英雄每次攻击消耗 1 点耐久并造成等量伤害。</p></div>)}>
-                <Crest cls={e.heroId} type="weapon" />
-                <b>{e.weapon.atk}</b><i>{e.weapon.dur}</i>
-              </div>
-            ) : <div className="v5-slot-empty">武器</div>}
-          </div>
-          <div className="v5-hero-core">
-            <HeroPortrait p={e} side="enemy" heroId={e.heroId} isTarget={canTarget('hero:enemy') || dragTargetKeys.has('hero:enemy')} isHit={hits.includes('hero:enemy')} canAtk={false} onClick={clickHero} dragging={drag?.kind === 'atk' && drag.attacker?.type === 'hero'} />
-          </div>
-          <div className="v5-side-info enemy">
-            <ManaCrystals p={e} small />
-          </div>
+        <div className="hsb-hero-right">
+          {p.weapon ? (
+            <div className={`hsb-weapon ${attackerKeys.has('hero:player') && !sel ? 'can-atk' : ''}`}
+              {...tip(<div className="v5-tipsmall"><b>{p.weapon.name} {p.weapon.atk}/{p.weapon.dur}</b><p>拖拽武器或英雄头像到目标即可用英雄攻击（每回合 1 次，消耗 1 点耐久）。</p></div>, { onPointerDown: (ev) => { if (myTurn && !sel && attackerKeys.has('hero:player')) beginDrag(ev, { kind: 'atk', attacker: { type: 'hero', side: 'player' } }); } })}
+              onClick={(ev) => { ev.stopPropagation(); if (suppressClick.current) return; if (!sel && attackerKeys.has('hero:player')) pickAttacker({ type: 'hero', side: 'player' }); }}>
+              <Crest cls={p.heroId} type="weapon" /><b>{p.weapon.atk}</b><i>{p.weapon.dur}</i>
+            </div>
+          ) : <div className="hsb-empty-slot">武器</div>}
         </div>
+      </section>
 
-        {/* 对手战场 */}
-        <div className="v5-lane enemy" data-lane="enemy">
-          {e.board.map((u) => {
-            const key = `minion:enemy:${u.uid}`;
-            const dragingKey = drag?.overKey || null;
-      return (
-              <MinionToken key={u.uid} u={u} side="enemy" targetable={canTarget(key) || dragTargetKeys.has(key)} dragover={dragingKey === key} isHit={hits.includes(key)}
-                onClick={(m) => clickMinion(m, 'enemy')} />
-            );
-          })}
-          {!e.board.length && <div className="v5-lane-empty">对手场上没有随从</div>}
-        </div>
-
-        {/* 中线 */}
-        <div className="v5-midline">
-          <span key={`${state.active}-${state.turn}-${state.winner || ''}`} className="v5-turn-banner">
-            {state.winner ? '对决结束' : opponentTurn ? `${bossName} 的回合…` : '你的回合'}
-          </span>
-        </div>
-
-        {/* 己方战场 */}
-        <div className="v5-lane player" data-lane="player">
-          {p.board.map((u) => {
-            const key = `minion:player:${u.uid}`;
-            const canAtk = attackerKeys.has(key);
-            const isSelAtk = sel?.kind === 'atk' && sel.attacker.type === 'minion' && sel.attacker.uid === u.uid;
-            const isDragAtk = drag?.kind === 'atk' && drag.attacker.type === 'minion' && drag.attacker.uid === u.uid;
-            return (
-              <MinionToken key={u.uid} u={u} side="player" targetable={canTarget(key) || dragTargetKeys.has(key)} dragover={drag?.overKey === key} isHit={hits.includes(key)} canAtk={canAtk && !sel} selected={isSelAtk || isDragAtk}
-                onClick={(m) => clickMinion(m, 'player')}
-                onPointerDown={(ev, m) => { if (myTurn && !sel && attackerKeys.has(key)) beginDrag(ev, { kind: 'atk', attacker: { type: 'minion', uid: u.uid } }); }} />
-            );
-          })}
-          {!p.board.length && <div className="v5-lane-empty">{drag?.kind === 'card' ? '松手将随从召唤到这里' : '拖拽手牌到场上的任意位置召唤随从'}</div>}
-        </div>
-
-        {/* 己方英雄区 */}
-        <div className="v5-hero-zone player">
-          <div className="v5-weapon-slot">
-            {p.weapon ? (
-              <div className={`v5-weapon ${attackerKeys.has('hero:player') && !sel ? 'can-atk' : ''}`}
-                {...tip(<div className="v5-tipsmall"><b>{p.weapon.name} {p.weapon.atk}/{p.weapon.dur}</b><p>拖拽武器或英雄头像到目标即可用英雄攻击（每回合 1 次，消耗 1 点耐久）。</p></div>, { onPointerDown: (ev) => { if (myTurn && !sel && attackerKeys.has('hero:player')) beginDrag(ev, { kind: 'atk', attacker: { type: 'hero', side: 'player' } }); } })}
-                onClick={(ev) => { ev.stopPropagation(); if (suppressClick.current) return; if (!sel && attackerKeys.has('hero:player')) pickAttacker({ type: 'hero', side: 'player' }); }}>
-                <Crest cls={p.heroId} type="weapon" />
-                <b>{p.weapon.atk}</b><i>{p.weapon.dur}</i>
-              </div>
-            ) : <div className="v5-slot-empty">武器</div>}
-          </div>
-          <div className="v5-hero-core">
-            <HeroPortrait p={p} side="player" heroId={p.heroId} isTarget={false} isHit={hits.includes('hero:player')}
-              canAtk={attackerKeys.has('hero:player') && !sel} onClick={clickHero}
-              dragging={drag?.kind === 'atk' && drag.attacker?.type === 'hero'}
-              extra={{
-                onPower: clickPower,
-                onPowerDown: (ev) => { if (myTurn && !sel) beginDrag(ev, { kind: 'power' }); },
-                onPortraitDown: (ev) => { if (myTurn && !sel && attackerKeys.has('hero:player')) beginDrag(ev, { kind: 'atk', attacker: { type: 'hero', side: 'player' } }); },
-                powerDragging: drag?.kind === 'power',
-              }} />
-          </div>
-        </div>
-
-        {/* 炉石式左下角：药水栏 + 法力水晶托盘 */}
-        <div className="v5-potions">
-          {[0, 1, 2, 3].slice(0, Math.max(3, potions.length)).map((i) => {
-            const id = potions[i];
-            const pot = id ? POTIONS[id] : null;
-            const pTip = pot
-              ? <div className="v5-tipsmall"><b>药水 · {pot.name}</b><p>{pot.text}</p><p className="dim">{myTurn ? '点击或拖拽到目标使用（不消耗法力，每回合不限次数）' : ''}</p></div>
-              : <div className="v5-tipsmall"><b>空药水栏</b><p>可在商店购买药水，或在战斗奖励中获得。</p></div>;
-            return (
-              <button key={i} type="button" className={`v5-potion ${pot ? 'has' : ''} ${sel?.kind === 'potion' && sel.index === i ? 'is-selected' : ''} ${drag?.kind === 'potion' && drag.index === i ? 'is-dragging' : ''}`}
-                {...tip(pTip, { onPointerDown: (ev) => { if (myTurn && pot && !sel && pot.target) beginDrag(ev, { kind: 'potion', index: i }); } })}
-                onClick={(ev) => { ev.stopPropagation(); if (suppressClick.current) { suppressClick.current = false; return; } if (pot) clickPotion(i); }}>
-                <span className="v5-potion-bottle">{pot ? '⚗' : ''}</span>
-                {pot && <span className="v5-potion-name">{pot.name.slice(0, 2)}</span>}
-              </button>
-            );
-          })}
-        </div>
-        <div className="hs-mana-tray">
+      {/* ---------------------------------------------------------------- 手牌 + 法力 + 结束回合 */}
+      <div className="hsb-hand">
+        <div className="hsb-hand-left">
           <ManaCrystals p={p} />
-          <span className="hs-mana-label">法力</span>
-          {p.overload > 0 && <span className="hs-overload-tag">过载 {p.overload}</span>}
-        </div>
-
-        {/* 炉石式右下角：己方牌库 */}
-        <div className="hs-deck-slot" {...tip(<div className="v5-tipsmall"><b>牌库剩余 {p.deck.length} 张</b><p>点击右上角「牌组」可随时查看完整牌组（战斗中乱序）。</p></div>)}>
-          <div className="v5-deck-stack">
-            <V5CardBack size="mini" count={p.deck.length} />
+          {p.overload > 0 && <span className="hsb-crystal-num" style={{ color: '#ffcf7a' }}>过载 {p.overload}</span>}
+          <div className="hsb-deck" onClick={(e) => { e.stopPropagation(); setShuffleSeed((x) => x + 1); setShowDeck(true); }} {...tip(<div className="v5-tipsmall"><b>牌库剩余 {p.deck.length} 张</b><p>点击查看完整牌组（战斗中乱序）。</p></div>)}>
+            <span className="hsb-deckstack"><i /><i /><i /></span><span>{p.deck.length}</span>
           </div>
-          <span>牌库 {p.deck.length}</span>
+          {p.location && p.location.dur > 0 && (
+            <button type="button" className="hsb-topbtn" style={{ borderColor: 'rgba(160,220,255,.45)' }} title={p.location.text || ''}
+              onClick={(ev) => {
+                ev.stopPropagation();
+                if (!myTurn) return;
+                if (p.location.cost > p.mana) { shake('法力水晶不足'); return; }
+                if (p.location.target) { const tg = targetsFor(state, 'player', p.location.target); if (!tg.length) { shake('地标没有合法目标'); return; } setSel({ kind: 'location' }); setHint('请选择地标的目标'); }
+                else playerAct({ type: 'location' });
+              }}>地标 {p.location.dur}</button>
+          )}
         </div>
 
-        {/* 手牌区 */}
-        <div className="v5-handbar">
-          <div className="v5-hand-info">手牌 {p.hand.length}/10</div>
-          <div className={`v5-hand ${p.hand.length >= 7 ? 'many' : ''} ${p.hand.length >= 9 ? 'huge' : ''}`} data-n={p.hand.length} style={{ '--hand-n': p.hand.length }}>
+        <div className="hsb-handbar">
+          <div className={`hsb-hand-inner ${myTurn ? 'is-turn' : ''}`} data-n={p.hand.length}>
             {p.hand.map((c, i) => {
               const hasTarget = !c.target || targetsFor(state, 'player', c.target).length > 0;
               const costNow = effCost(c);
@@ -1046,73 +1107,129 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
               const n = p.hand.length;
               const mid = (n - 1) / 2;
               const off = i - mid;
-              const ov = n >= 10 ? '-36px' : n >= 8 ? '-30px' : n >= 7 ? '-24px' : n >= 6 ? '-18px' : n >= 5 ? '-12px' : '-4px';
+              const ov = n >= 10 ? -34 : n >= 8 ? -26 : n >= 7 ? -20 : n >= 6 ? -14 : n >= 5 ? -8 : -3;
               return (
-                <div key={c.uid} className={`v5-hand-card ${isDragSrc ? 'is-drag-src' : ''}`}
-                  style={{ '--i': off, '--n': n, '--ov': ov, zIndex: selected ? 60 : isDragSrc ? 70 : 20 + i, '--rot': `${off * Math.min(3.4, 20 / Math.max(1, n))}deg`, '--y': `${Math.abs(off) * Math.min(4, 18 / Math.max(1, n))}px` }}
+                <div key={c.uid} className={`hsb-hcard ${selected ? 'sel' : ''} ${playable ? 'playable' : 'dim'} ${isDragSrc ? 'dragsrc' : ''}`}
+                  style={{ '--i': off, '--ov': `${ov}px`, zIndex: selected ? 90 : isDragSrc ? 95 : 30 + i, '--rot': `${off * Math.min(1.7, 9 / Math.max(1, n))}deg`, '--ty': `${-Math.abs(off) * Math.min(3, 10 / Math.max(1, n))}px` }}
                   onPointerDown={(e) => { if (!suppressClick.current) beginDrag(e, { kind: 'card', index: i }); }}
-                  onContextMenu={(ev) => { ev.preventDefault(); setSel(null); }}>
-                  <V5Card card={shownCard} size="hand" playable={!!playable} selected={selected} dim={myTurn && !playable} dragging={isDragSrc}
-                    onClick={(ev) => { ev?.stopPropagation?.(); clickHand(i); }} />
+                  onContextMenu={(ev) => { ev.preventDefault(); setSel(null); }}
+                  {...tip(<CardDetail card={shownCard} />, { w: 300 })}>
+                  <CardVisual card={shownCard} />
+                  {costNow !== c.cost && <span className="hsb-hcostmod">{costNow}</span>}
                 </div>
               );
             })}
           </div>
         </div>
 
-        {/* 炉石式结束回合按钮：右缘独立椭圆按钮 */}
-        <div className="hs-endturn-wrap">
-          <div className="v5-endturn">
-            <button type="button" className={`v5-endbtn ${myTurn ? 'ready' : ''}`} disabled={!myTurn} onClick={(ev) => { ev.stopPropagation(); endTurn(); }}>
-              <span>{myTurn ? '结束回合' : opponentTurn ? '对手行动中' : '…'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 地标按钮 */}
-        {myTurn && p.location && p.location.dur > 0 && (
-          <button type="button" className="v5-btn sm v5-loc-btn" style={{ position: 'absolute', left: 10, bottom: 178, zIndex: 65 }}
-            title={p.location.text || ''}
-            onClick={(ev) => {
-              ev.stopPropagation();
-              if (p.location.cost > p.mana) { shake('法力水晶不足'); return; }
-              if (p.location.target) { const tg = targetsFor(state, 'player', p.location.target); if (!tg.length) { shake('地标没有合法目标'); return; } setSel({ kind: 'location' }); setHint('请选择地标的目标'); }
-              else playerAct({ type: 'location' });
-            }}>
-            启动地标「{p.location.name}」· {p.location.cost}费 · 耐久{p.location.dur}
+        <div className="hsb-hand-right">
+          <button type="button" className={`hsb-endbtn ${myTurn ? 'ready' : ''} ${opponentTurn ? 'pass' : ''}`} disabled={!myTurn} onClick={(ev) => { ev.stopPropagation(); endTurn(); }}>
+            {myTurn ? '结束回合' : opponentTurn ? '对手行动中' : '…'}
           </button>
-        )}
-
-        {/* 提示条 */}
-        {(hint || targetKindLabel) && <div className="v5-hintbar" onClick={(ev) => ev.stopPropagation()}>{hint || targetKindLabel}{targetKindLabel && !hint && <span className="v5-hint-cancel" onClick={() => setSel(null)}>取消（Esc）</span>}</div>}
-        {myTurn && sel?.kind === 'hand' && p.hand[sel.index]?.tradeable && p.mana >= 1 && (
-          <button type="button" className="v5-btn sm v5-trade-btn" style={{ position: 'absolute', left: '50%', bottom: 190, transform: 'translateX(-50%)', zIndex: 66 }}
-            onClick={(ev) => { ev.stopPropagation(); const idx = sel.index; setSel(null); playerAct({ type: 'trade', handIndex: idx }); }}>
-            交易「{p.hand[sel.index].name}」（1费，换一张牌）
-          </button>
-        )}
-
-        {/* 飘字 / 斩击 */}
-        <div className="v5-floats">
-          {floats.map((f) => <div key={f.id} className={`v5-float ${f.kind}`} style={{ left: f.x, top: f.y }}>{f.text}</div>)}
-          {slash && <div className="v5-slash" style={{ left: slash.x, top: slash.y, width: slash.len, transform: `rotate(${slash.ang}deg)` }} />}
         </div>
       </div>
 
+      {/* 战报按钮 */}
+      <button type="button" className={`hsb-logbtn ${logOpen ? 'on' : ''}`} onClick={(e) => { e.stopPropagation(); setLogOpen((x) => !x); }}
+        {...tip(<div className="v5-tipsmall"><b>战报</b><p>查看本局出牌、攻击、伤害与回合记录。</p></div>)}>
+        <span style={{ fontSize: 13 }}>📜</span><span>战报</span>
+      </button>
+
+      {/* 毒/状态飘字、斩击 */}
+      <div className="hsb-floats">
+        {floats.map((f) => <div key={f.id} className={`hsb-float ${f.kind}`} style={{ left: f.x, top: f.y }}>{f.text}</div>)}
+        {slash && <div className="v5-slash" style={{ left: slash.x, top: slash.y, width: slash.len, transform: `rotate(${slash.ang}deg)` }} />}
+      </div>
+
+      {/* 发现：三选一结果展示 */}
+      {discover && (
+        <div className={`hsb-discover ${discover.side === 'enemy' ? 'foe' : ''}`}>
+          <div className="hsb-discover-title">发现</div>
+          <div className="hsb-discover-row">
+            {discover.options.map((id) => {
+              const cd = V5_CARDS[id];
+              return (
+                <div key={id} className={`hsb-discover-card ${id === discover.picked ? 'picked' : ''}`}>
+                  <b>{cd?.cost ?? ''}</b>
+                  <span>{cd?.name || id}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 对手出牌大图展示 */}
+      {reveal && (
+        <div className={`hsb-reveal ${reveal.side}`} key={reveal.id}>
+          <div className="hsb-reveal-card"><CardVisual card={reveal.card} /></div>
+          <div className="hsb-reveal-name">{reveal.side === 'enemy' ? '对手打出' : '你打出'} · {reveal.card.name}</div>
+        </div>
+      )}
+      {burst && <div className={`hsb-burst ${burst.side}`} key={burst.id}><span>{burst.text}</span></div>}
+
+      {/* 提示条 */}
+      {(hint || targetKindLabel) && <div className="hsb-hint">{hint || targetKindLabel}{targetKindLabel && !hint && <button onClick={() => setSel(null)}>取消</button>}</div>}
+
+      {/* 交易按钮 */}
+      {myTurn && sel?.kind === 'hand' && p.hand[sel.index]?.tradeable && p.mana >= 1 && (
+        <button type="button" className="hsb-hint" style={{ bottom: 196, background: 'rgba(20,30,45,.95)', cursor: 'pointer' }}
+          onClick={(ev) => { ev.stopPropagation(); const idx = sel.index; setSel(null); playerAct({ type: 'trade', handIndex: idx }); }}>
+          交易「{p.hand[sel.index].name}」（1 费，换一张牌）
+        </button>
+      )}
+
+      {/* 药水栏 */}
+      {potions.length > 0 && (
+        <div className="hsb-potions">
+          {[0, 1, 2, 3].slice(0, Math.max(3, potions.length)).map((i) => {
+            const id = potions[i];
+            const pot = id ? POTIONS[id] : null;
+            const pTip = pot
+              ? <div className="v5-tipsmall"><b>药水 · {pot.name}</b><p>{pot.text}</p><p className="dim">{myTurn ? '点击或拖拽到目标使用（不消耗法力）' : ''}</p></div>
+              : <div className="v5-tipsmall"><b>空药水栏</b><p>可在商店购买药水，或在战斗奖励中获得。</p></div>;
+            return (
+              <button key={i} type="button" className={`v5-potion ${pot ? 'has' : ''} ${sel?.kind === 'potion' && sel.index === i ? 'is-selected' : ''}`}
+                {...tip(pTip, { onPointerDown: (ev) => { if (myTurn && pot && !sel && pot.target) beginDrag(ev, { kind: 'potion', index: i }); } })}
+                onClick={(ev) => { ev.stopPropagation(); if (suppressClick.current) { suppressClick.current = false; return; } if (pot) clickPotion(i); }}>
+                <span className="v5-potion-bottle">{pot ? '⚗' : ''}</span>
+                {pot && <span className="v5-potion-name">{pot.name.slice(0, 2)}</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* 拖拽幽灵 */}
       {drag && drag.kind === 'card' && p.hand[drag.index] && (
-        <div className="v5-drag-ghost" id="v5-drag-ghost" style={{ transform: `translate3d(${dragPosRef.current.x}px, ${dragPosRef.current.y}px, 0) translate(-50%, -112%) scale(0.9) rotate(-2deg)` }}>
-          <V5Card card={p.hand[drag.index]} size="hand" noTip playable className="is-ghost" />
+        <div className="hsb-ghost" id="v5-drag-ghost" style={{ transform: `translate3d(${dragPosRef.current.x}px, ${dragPosRef.current.y}px, 0) translate(-50%, -112%) scale(.9) rotate(-3deg)` }}>
+          <CardVisual card={p.hand[drag.index]} />
           <span className="v5-drag-tip">{drag.lane ? '松手召唤' : drag.overKey ? '松手选中目标' : '拖到战场或目标上'}</span>
         </div>
       )}
       {drag && drag.kind === 'atk' && (
-        <div className="v5-drag-arrow" id="v5-drag-arrow" style={{ transform: `translate3d(${dragPosRef.current.x}px, ${dragPosRef.current.y}px, 0)` }}>
-          <span>⚔</span>
-        </div>
+        <div className="hsb-arrow" id="v5-drag-arrow" style={{ transform: `translate3d(${dragPosRef.current.x}px, ${dragPosRef.current.y}px, 0)` }}><span>⚔</span></div>
       )}
       {drag && (drag.kind === 'power' || drag.kind === 'potion') && (
-        <div className="v5-drag-arrow" id="v5-drag-arrow" style={{ transform: `translate3d(${dragPosRef.current.x}px, ${dragPosRef.current.y}px, 0)` }}><span>{drag.kind === 'power' ? '✦' : '⚗'}</span></div>
+        <div className="hsb-arrow" id="v5-drag-arrow" style={{ transform: `translate3d(${dragPosRef.current.x}px, ${dragPosRef.current.y}px, 0)` }}><span>{drag.kind === 'power' ? '✦' : '⚗'}</span></div>
+      )}
+
+      {/* AI 面板 */}
+      {aiOpen && (
+        <div className="hsb-ai-modal" onClick={(ev) => { ev.stopPropagation(); setAiOpen(false); }}>
+          <div className="hsb-ai-sheet" onClick={(ev) => ev.stopPropagation()}>
+            <div className="hsb-ai-sheet-head">专家 AI · 实时分析 <button onClick={() => setAiOpen(false)}>×</button></div>
+            <div className="hsb-ai-sheet-win">
+              <span>当前胜率</span>
+              <div className="hsb-ai-bar"><i style={{ width: `${Math.round((aiWin?.winrate ?? 0.5) * 100)}%` }} /></div>
+              <b>{aiWin ? `${Math.round(aiWin.winrate * 100)}%` : '—'}</b>
+            </div>
+            <div className="hsb-ai-sheet-hint">{state.winner ? '对局结束' : opponentTurn ? '等待对手行动…' : autoPlay ? 'AI 正在代打…' : (aiHint || '正在分析最优打法…')}</div>
+            <button type="button" className={`hsb-ai-auto ${autoPlay ? 'on' : ''}`} disabled={!!state.winner} onClick={toggleAuto}>{autoPlay ? '⏸ 停止代打' : '▶ 让 AI 代打'}</button>
+            <p className="hsb-ai-sheet-note">模型：{EXPERT_META?.generations ?? '—'} 代自对弈 · {EXPERT_META?.samples ?? 0} 个局面样本 · 16 维局面评估 + 多世界线推演。</p>
+            {aiToast && <div className="hsb-ai-sheet-note">{aiToast}</div>}
+          </div>
+        </div>
       )}
 
       {/* 抉择弹窗 */}
@@ -1140,25 +1257,25 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
         </div>
       )}
 
-      {/* 战报面板 */}
+      {/* 战报 */}
       {logOpen && (
-        <div className="v5-log-panel" onClick={(ev) => ev.stopPropagation()}>
-          <div className="v5-log-head">战报 <button className="v5-log-close" onClick={() => setLogOpen(false)}>×</button></div>
-          <div className="v5-log-body">
-            {log.slice().reverse().map((l, i) => <div key={i} className="v5-log-line">{l}</div>)}
-            {!log.length && <div className="v5-log-line dim">战斗刚刚开始。</div>}
+        <div className="hsb-logpanel" onClick={(ev) => ev.stopPropagation()}>
+          <div className="hsb-logpanel-head">战报 <button onClick={() => setLogOpen(false)}>×</button></div>
+          <div className="hsb-logpanel-body">
+            {log.slice().reverse().map((l, i) => <div key={i} className="hsb-logline">{l}</div>)}
+            {!log.length && <div className="hsb-logline dim">战斗刚刚开始。</div>}
           </div>
         </div>
       )}
 
-      {/* 牌组一览（随时查看，战斗中乱序） */}
+      {/* 牌组一览（战斗中乱序） */}
       {showDeck && (
         <div className="v5-modal-mask" onClick={(ev) => { ev.stopPropagation(); setShowDeck(false); }}>
           <div className="v5-modal" onClick={(ev) => ev.stopPropagation()}>
             <div className="v5-modal-head">
-              <span>牌组一览（乱序） · 共 {deckShuffled.length} 张 · 牌库剩余 {p.deck.length} 张</span>
+              <span>牌组一览（乱序） · {deckShuffled.length} 张 · 牌库 {p.deck.length}</span>
               <span className="v5-deck-tools">
-                <button className="v5-btn ghost sm" onClick={() => setDeckGrouped((x) => !x)}>{deckGrouped ? '按单张乱序' : '合并同名'}</button>
+                <button className="v5-btn ghost sm" onClick={() => setDeckGrouped((x) => !x)}>{deckGrouped ? '按单张' : '合并同名'}</button>
                 <button className="v5-btn ghost sm" onClick={() => setShuffleSeed((x) => x + 1)}>重新洗牌</button>
                 <button className="v5-log-close" onClick={() => setShowDeck(false)}>×</button>
               </span>
@@ -1172,20 +1289,22 @@ export default function V5Battle({ run, state, onFinish, onQuit = null }) {
                 if (!card) return null;
                 return <div key={key} className="v5-deck-item"><V5Card card={card} size="pick" /><span className="v5-deck-mult">×{n}</span></div>;
               })}
-              {!deckShuffled.length && <div className="v5-log-line dim">牌组为空。</div>}
+              {!deckShuffled.length && <div className="hsb-logline dim">牌组为空。</div>}
             </div>
           </div>
         </div>
       )}
 
-      {/* 胜负横幅 */}
+      {/* 胜负 */}
       {state.winner && (
-        <div className="v5-result-banner">
-          <div className={`v5-result-ribbon ${state.winner === 'player' ? 'win' : 'lose'}`}>
-            {state.winner === 'player' ? '胜  利' : state.winner === 'draw' ? '平  局' : '败  北'}
-          </div>
+        <div className={`hsb-result ${state.winner === 'player' ? 'win' : 'lose'}`}>
+          <b>{state.winner === 'player' ? '胜 利' : state.winner === 'draw' ? '平 局' : '败 北'}</b>
         </div>
       )}
     </div>
   );
 }
+
+
+
+
