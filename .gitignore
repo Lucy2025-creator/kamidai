@@ -41,6 +41,9 @@ training/rl/state.json
 training/rl/ablation-*/state.json
 # SoloStone 对局原始 jsonl 体积大，入库仅保留 feedback / loop-summary 等摘要
 training/solostone/round*/ss-*.jsonl
+# monitor 运行时回放数据（由 monitor-server / monitor-play 生成，不入库）
+monitor-data/
+
 # training/ 下的关键训练日志保留入库（不受上方 *.log 忽略影响）
 !training/rl/*.log
 !training/solostone/*.log
