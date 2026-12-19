@@ -109,7 +109,67 @@ async function main() {
     ok(messages.some((m) => m.type === 'replays'), 'SSE 首条消息携带回放列表');
     ok(messages.some((m) => m.kind === 'snapshot'), 'SSE 推送 snapshot 事件');
 
-    // 5) 404 兜底
+    // 5) 隐藏信息掩码：默认事件不得包含对手手牌/牌库/奥秘身份/英雄牌/任务与 truth
+    const leakGame = 'test-leak-001';
+    const leakEv = {
+      kind: 'snapshot', gameId: leakGame,
+      snapshot: {
+        turn: 1, active: 'player', players: {
+          player: { heroName: '战士', hand: [{ cardId: 'hs_at_001', name: '怒火中烧', cost: 1, text: '+2攻' }] },
+          enemy: {
+            heroName: '法师',
+            hand: [{ cardId: 'hs_ex1_619', name: '火球术', cost: 4, text: '造成6点伤害' }],
+            deck: [{ cardId: 'hs_ex1_277', name: '寒冰箭', cost: 2, text: '打3冰冻' }],
+            secrets: [{ cardId: 'hs_ex1_289', name: '寒冰屏障', cost: 3 }],
+            heroCard: { cardId: 'hs_ex1_304', name: '奥术智慧' },
+            quests: [{ cardId: 'hs_new1', name: '任务：成长' }],
+          },
+        },
+      },
+      truth: { opponentDeck: ['hs_ex1_619'], opponentHand: ['hs_ex1_619'], opponentDeckRemaining: ['hs_x'] },
+    };
+    const leakPost = await fetch(`${BASE}/ingest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(leakEv) });
+    ok(leakPost.status === 200, 'POST /ingest 接收含隐藏字段的事件（默认掩码）');
+
+    const leakReplay = await fetch(`${BASE}/api/replay/${leakGame}`);
+    const leakJson = await leakReplay.json();
+    const leakText = JSON.stringify(leakJson.lines);
+    const forbidden = ['火球术', 'hs_ex1_619', '寒冰箭', 'hs_ex1_277', '寒冰屏障', 'hs_ex1_289', '奥术智慧', 'hs_ex1_304', '任务：成长', 'hs_new1', 'opponentDeck', 'opponentHand', 'opponentDeckRemaining'];
+    ok(!forbidden.some((s) => leakText.includes(s)), '回放/持久化事件中不含对手手牌/牌库/奥秘身份/英雄牌/任务或 truth');
+    const leakEnemy = leakJson.lines.map((l) => l.snapshot?.players?.enemy).filter(Boolean)[0];
+    ok(leakEnemy && leakEnemy.handCount === 1 && Array.isArray(leakEnemy.hand) && leakEnemy.hand.length === 0, '对手手牌只保留张数（hand 为空）');
+    ok(leakEnemy.deckCount === 1 && !('deck' in leakEnemy), '对手牌库只保留张数（无牌库内容）');
+    ok(leakEnemy.secretCount === 1 && (!leakEnemy.secrets || leakEnemy.secrets.length === 0), '对手奥秘只保留数量（无身份）');
+
+    // 6) 上帝视角开关：显式 godView=true 才允许出现对手完整手牌
+    const godGame = 'test-god-001';
+    const godEv = {
+      kind: 'snapshot', gameId: godGame, godView: true,
+      snapshot: {
+        turn: 1, active: 'player', players: {
+          player: { heroName: '战士' },
+          enemy: { heroName: '法师', hand: [{ cardId: 'hs_at_001', name: '炎枪术', cost: 1, text: '造成2点伤害' }] },
+        },
+      },
+    };
+    const godPost = await fetch(`${BASE}/ingest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(godEv) });
+    ok(godPost.status === 200, 'POST /ingest 接收 godView 事件');
+    const godReplay = await fetch(`${BASE}/api/replay/${godGame}`);
+    const godJson = await godReplay.json();
+    const godText = JSON.stringify(godJson.lines);
+    ok(godText.includes('hs_at_001') && godText.includes('炎枪术'), 'godView=true 时回放保留对手完整手牌（显式开关生效）');
+
+    // 7) 权重元信息与卡面静态托管
+    const weights = await fetch(`${BASE}/api/weights`);
+    const weightsJson = await weights.json();
+    ok(weights.status === 200 && weightsJson && typeof weightsJson.available === 'boolean', '/api/weights 返回权重元信息结构');
+
+    const art = await fetch(`${BASE}/v5/cardart-hd/hs_at_001.webp`);
+    ok(art.status === 200 && (art.headers.get('content-type') || '').includes('webp'), '卡面 HD 资源可访问（回退 128 目录）');
+    const artMiss = await fetch(`${BASE}/v5/cardart-hd/hs_nonexistent_card.webp`);
+    ok(artMiss.status === 200 && (artMiss.headers.get('content-type') || '').includes('svg'), '缺失卡面返回 SVG 占位图');
+
+    // 8) 404 兜底
     const miss = await fetch(`${BASE}/nope-404`);
     ok(miss.status === 404, '未知静态路径返回 404');
   } finally {

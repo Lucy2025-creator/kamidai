@@ -16,6 +16,8 @@
       </div>
     </div>
     <div class="topbar-controls">
+      <span id="sourceBadge" class="badge">来源：-</span>
+      <span id="weightsChip" class="badge">权重 -</span>
       <label class="switch">
         <input type="checkbox" id="godView" />
         <span>上帝视角（调试，默认关闭）</span>
@@ -56,6 +58,7 @@
           <div class="weapon" id="enemyWeapon" hidden></div>
           <div class="secrets" id="enemySecrets"></div>
           <div class="location" id="enemyLocation" hidden></div>
+          <div class="counts" id="enemyCounts"></div>
         </div>
       </div>
 
@@ -81,6 +84,7 @@
           <div class="weapon" id="playerWeapon" hidden></div>
           <div class="secrets" id="playerSecrets"></div>
           <div class="location" id="playerLocation" hidden></div>
+          <div class="counts" id="playerCounts"></div>
         </div>
       </div>
 
@@ -89,7 +93,7 @@
         <div class="hand" id="playerHand"></div>
       </div>
       <div class="hand-row">
-        <div class="hand-label">对手手牌（隐藏信息）</div>
+        <div class="hand-label">对手手牌（仅可见张数）</div>
         <div class="hand hand-back" id="enemyHand"></div>
       </div>
 
@@ -105,15 +109,16 @@
       <div class="decision-summary" id="decisionSummary">
         <p class="muted">等待对局事件……</p>
       </div>
+      <div id="chosenCard" class="chosen-card"></div>
 
       <h3 class="subhead">候选动作评估</h3>
       <div class="cand-table" id="candTable">
         <div class="cand-row head">
-          <span>动作</span><span>静态胜率</span><span>推演胜率</span><span>综合价值</span><span>波动</span>
+          <span>动作</span><span>静态胜率</span><span>推演胜率</span><span>综合价值</span><span>深度/耗时</span>
         </div>
       </div>
 
-      <h3 class="subhead">对手卡组推断后验</h3>
+      <h3 class="subhead">对手卡组推断后验（仅公开信息）</h3>
       <div class="intel-box" id="intelBox">
         <p class="muted">无已见牌信息。</p>
       </div>
@@ -147,6 +152,15 @@
       </div>
     </section>
   </main>
+
+  <!-- 卡牌详情弹窗 -->
+  <div id="cardModal" class="modal" hidden>
+    <div class="modal-card">
+      <img id="modalArt" alt="卡面" />
+      <div id="modalBody" class="modal-body"></div>
+      <button id="modalClose" type="button">关闭</button>
+    </div>
+  </div>
 
   <footer class="footer">
     <span>KAMIDAI monitor · 端口 5190 · 事件通道 SSE <code>/events</code></span>

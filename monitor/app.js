@@ -1,5 +1,6 @@
 /* KAMIDAI 实时监控面板（纯静态，零依赖）
- * 数据通道：SSE /events + REST /api/status /api/replays /api/replay/:id
+ * 数据通道：SSE /events + REST /api/status /api/replays /api/replay/:id /api/weights
+ * 隐私：事件已在服务端按公开信息掩码；本面板只渲染公开信息，不展示对手真实手牌/牌库/奥秘身份。
  */
 (() => {
   'use strict';
@@ -15,8 +16,9 @@
     intel: null,
     liveMetrics: null,
     status: null,
+    source: null,
     log: [],
-    replay: null,       // { meta, events: [...] }
+    replay: null,
     replayIndex: 0,
     replayTimer: null,
     replays: [],
@@ -26,19 +28,25 @@
   const fmt = (n, d = 2) => (n == null || Number.isNaN(n) ? '-' : Number(n).toFixed(d));
   const pct = (n) => (n == null ? '-' : Math.round(n * 100) + '%');
   const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sideLabel = (side) => (side === 'player' ? '我方' : '敌方');
 
-  function sideLabel(side) { return side === 'player' ? '我方' : '敌方'; }
+  const KW_LABEL = {
+    taunt: '嘲讽', divineShield: '圣盾', rush: '突袭', charge: '冲锋', stealth: '潜行',
+    frozen: '冻结', windfury: '风怒', lifesteal: '吸血', rebirth: '复生', poisonous: '剧毒',
+  };
+  const kwList = (kw) => Array.isArray(kw) ? kw : (kw && typeof kw === 'object') ? Object.keys(kw).filter((k) => kw[k]) : [];
+  const kwChips = (kw) => kwList(kw).map((k) => `<span class="kw">${escapeHtml(KW_LABEL[k] || k)}</span>`).join('');
 
-  // ---------- 渲染：棋盘 ----------
   function cardShort(c) {
     if (!c) return null;
-    const kw = Array.isArray(c.kw) ? c.kw : (c.kw && typeof c.kw === 'object') ? Object.keys(c.kw).filter((k) => c.kw[k]) : [];
     return {
-      cardId: c.cardId, name: c.name || c.cardId, cost: c.cost, type: c.type,
-      atk: c.atk, hp: c.hp, maxHp: c.maxHp ?? c.hp, dur: c.dur, kw, race: c.race || null, text: c.text || '',
+      cardId: c.cardId, name: c.name || c.cardId, cost: c.cost ?? 0, type: c.type,
+      atk: c.atk ?? 0, hp: c.hp ?? c.hp, maxHp: c.maxHp ?? c.hp, dur: c.dur ?? c.durability,
+      kw: kwList(c.kw), race: c.race || null, text: c.text || '', art: c.art || null,
     };
   }
 
+  // ---------- 渲染：英雄 / 场面 ----------
   function renderHero(side, p) {
     const prefix = side === 'player' ? 'player' : 'enemy';
     $(prefix + 'Name').textContent = p.heroName || sideLabel(side);
@@ -51,25 +59,41 @@
     const weaponEl = $(prefix + 'Weapon');
     if (p.weapon) {
       weaponEl.hidden = false;
-      weaponEl.textContent = `⚔ ${p.weapon.name} ${p.weapon.atk}/${p.weapon.dur ?? p.weapon.maxDur}`;
+      weaponEl.textContent = `⚔ ${p.weapon.name} ${p.weapon.atk}/${p.weapon.dur ?? p.weapon.maxDur ?? '?'}`;
     } else { weaponEl.hidden = true; }
 
     const locEl = $(prefix + 'Location');
-    if (p.location) {
+    const locs = p.locations || (p.location ? [p.location.name] : []);
+    if (locs.length) {
       locEl.hidden = false;
-      locEl.textContent = `📍 ${p.location.name}（耐久 ${p.location.dur ?? '?'}）`;
+      locEl.textContent = `📍 ${locs.map((l) => typeof l === 'string' ? l : l.name).join('、')}`;
     } else { locEl.hidden = true; }
 
     const secEl = $(prefix + 'Secrets');
-    secEl.innerHTML = (p.secrets || []).map((s) => `<span class="secret" title="${escapeHtml(s.name || '奥秘')}">?</span>`).join('');
+    const secCount = p.secretCount ?? (p.secrets || []).length;
+    secEl.innerHTML = Array.from({ length: secCount }, () => '<span class="secret" title="奥秘（身份隐藏）">?</span>').join('');
+
+    $(prefix + 'Counts').innerHTML =
+      `<span>手牌 ${p.handCount ?? (p.hand || []).length}</span><span>牌库 ${p.deckCount ?? 0}</span><span>疲劳 ${p.fatigue || 0}</span>`;
   }
 
   function minionHtml(c, side) {
-    const kw = (c.kw || []).join(' · ');
-    return `<div class="minion side-${side}">
-      <div class="m-name">${escapeHtml(c.name)}</div>
-      <div class="m-kw">${escapeHtml(kw)}</div>
-      <div class="m-stat"><span class="m-atk">${c.atk ?? 0}</span><span class="m-hp">${c.hp ?? 0}</span></div>
+    const cc = cardShort(c);
+    const attackable = !cc.frozen && cc.atk > 0;
+    return `<div class="minion side-${side} ${attackable ? 'can-attack' : 'restrained'}" data-card='${escapeHtml(JSON.stringify(cc))}'>
+      <img class="m-art" src="${cc.art || ''}" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />
+      <div class="m-name">${escapeHtml(cc.name)}</div>
+      <div class="m-kw">${kwChips(cc.kw)}</div>
+      <div class="m-stat"><span class="m-atk">${cc.atk}</span><span class="m-hp">${cc.hp}/${cc.maxHp}</span></div>
+    </div>`;
+  }
+
+  function handCardHtml(c) {
+    const cc = cardShort(c);
+    return `<div class="hand-card" data-card='${escapeHtml(JSON.stringify(cc))}'>
+      <span class="h-cost">${cc.cost}</span>
+      <img class="h-art" src="${cc.art || ''}" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />
+      <span class="h-name">${escapeHtml(cc.name)}</span>
     </div>`;
   }
 
@@ -79,25 +103,20 @@
     renderHero('player', P);
     renderHero('enemy', E);
 
-    $('playerBoard').innerHTML = (P.board || []).map((c) => minionHtml(cardShort(c), 'player')).join('');
-    $('enemyBoard').innerHTML = (E.board || []).map((c) => minionHtml(cardShort(c), 'enemy')).join('');
+    $('playerBoard').innerHTML = (P.board || []).map((c) => minionHtml(c, 'player')).join('');
+    $('enemyBoard').innerHTML = (E.board || []).map((c) => minionHtml(c, 'enemy')).join('');
 
-    // 手牌
-    $('playerHand').innerHTML = (P.hand || []).map((c) => {
-      const cc = cardShort(c);
-      return `<div class="hand-card"><span class="h-cost">${cc.cost ?? 0}</span><span class="h-name">${escapeHtml(cc.name)}</span></div>`;
-    }).join('');
+    $('playerHand').innerHTML = (P.hand || []).map(handCardHtml).join('');
 
+    // 对手手牌：默认只渲染张数（卡背），不携带任何牌名/费用/描述
     const enemyHand = $('enemyHand');
-    if (state.godView) {
+    const enemyCount = E.handCount ?? (E.hand || []).length;
+    if (state.godView && (E.hand || []).length) {
       enemyHand.classList.remove('back');
-      enemyHand.innerHTML = (E.hand || []).map((c) => {
-        const cc = cardShort(c);
-        return `<div class="hand-card"><span class="h-cost">${cc.cost ?? 0}</span><span class="h-name">${escapeHtml(cc.name)}</span></div>`;
-      }).join('');
+      enemyHand.innerHTML = (E.hand || []).map(handCardHtml).join('');
     } else {
       enemyHand.classList.add('back');
-      enemyHand.innerHTML = (E.hand || []).map(() => `<div class="hand-card back"></div>`).join('');
+      enemyHand.innerHTML = Array.from({ length: enemyCount }, () => '<div class="hand-card back"></div>').join('');
     }
 
     $('turnBadge').textContent = `回合 ${snap.turn ?? '-'}`;
@@ -116,11 +135,22 @@
     if (dec) {
       state.decision = dec;
       const summary = $('decisionSummary');
-      const reason = dec.summary || (dec.lethal ? '存在本回合斩杀线，直接执行。' : '按当前胜率最高的动作执行。');
+      const reason = dec.reason || (dec.lethal ? '存在本回合斩杀线，直接执行。' : '按当前胜率最高的动作执行。');
+      const metaLine = [
+        dec.winrate != null ? `推演胜率 ${pct(dec.winrate)}` : null,
+        dec.depth != null ? `推演深度/样本 ${dec.depth}` : null,
+        dec.elapsedMs != null ? `耗时 ${dec.elapsedMs}ms` : null,
+        dec.lethal ? '斩杀线' : null,
+        dec.desperation ? '孤注一掷' : null,
+      ].filter(Boolean).join(' · ');
       summary.innerHTML = `
         <div class="chosen">${escapeHtml(dec.bestText || '结束回合')}</div>
         <div class="reason">${escapeHtml(reason)}</div>
-        <div class="reason">静态胜率 ${pct(dec.staticWinrate ?? dec.baseProb)} · 推演胜率 ${pct(dec.winrate)} · 推演权重 α=${fmt(dec.alpha)} · 耗时 ${dec.elapsedMs ?? 0}ms${dec.lethal ? ' · 斩杀线' : ''}${dec.desperation ? ' · 孤注一掷' : ''}</div>`;
+        ${metaLine ? `<div class="reason">${escapeHtml(metaLine)}</div>` : ''}
+        ${dec.note ? `<div class="reason note">${escapeHtml(dec.note)}</div>` : ''}`;
+
+      const cc = dec.bestCard ? cardShort(dec.bestCard) : null;
+      $('chosenCard').innerHTML = cc ? handCardHtml(cc) : '';
 
       const tbl = $('candTable');
       const rows = (dec.candidates || []).map((c, i) => `
@@ -129,9 +159,10 @@
           <span class="num">${fmt(c.stat)}</span>
           <span class="num">${fmt(c.rollout)}</span>
           <span class="num">${fmt(c.value)}</span>
-          <span class="num stoch">${fmt(c.stochastic, 1)}</span>
+          <span class="num stoch">${c.depth != null ? `深度${c.depth}` : '-'}${c.elapsedMs != null ? ` · ${c.elapsedMs}ms` : ''}</span>
         </div>`).join('');
-      tbl.innerHTML = `<div class="cand-row head"><span>动作</span><span>静态胜率</span><span>推演胜率</span><span>综合价值</span><span>波动</span></div>` + rows;
+      tbl.innerHTML = `<div class="cand-row head"><span>动作</span><span>静态胜率</span><span>推演胜率</span><span>综合价值</span><span>深度/耗时</span></div>` +
+        (rows || '<div class="cand-row muted"><span>当前策略未输出候选评分</span><span></span><span></span><span></span><span></span></div>');
     }
 
     if (intel) {
@@ -143,15 +174,18 @@
       } else {
         const rows = cands.map((c) => `
           <div class="intel-row">
-            <span class="i-name">${escapeHtml(c.name || c.id)}</span>
+            <span class="i-name">${escapeHtml(c.name || c.deckId || c.id)}<em class="i-arche">${escapeHtml(c.archetype || '')}</em></span>
             <span class="intel-bar"><i style="width:${Math.max(2, (c.probability || 0) * 100)}%"></i></span>
             <span>${pct(c.probability)}</span>
           </div>`).join('');
         const threats = (intel.keyThreats || []).slice(0, 4).map((t) => escapeHtml(t.name || t.cardId || String(t))).join('、');
+        const mix = intel.archetypeMix ? Object.entries(intel.archetypeMix)
+          .filter(([, v]) => v > 0.05).map(([k, v]) => `${k} ${pct(v)}`).join(' · ') : '';
         box.innerHTML = `
           <div class="muted">${escapeHtml(intel.summary || '')}</div>
           ${rows}
           ${intel.unknownMass > 0.01 ? `<div class="muted">未匹配牌组概率质量：${pct(intel.unknownMass)}</div>` : ''}
+          ${mix ? `<div class="muted">流派混合：${escapeHtml(mix)}</div>` : ''}
           ${threats ? `<div class="intel-threats">关键威胁：${threats}</div>` : ''}`;
       }
     }
@@ -163,23 +197,25 @@
     const rl = status?.rl || {};
     const report = status?.report || {};
     const ss = status?.solostone || {};
+    const w = live?.weights || status?.weights || {};
 
     const liveGames = live?.games ?? rl.cumGames ?? report.rlGames ?? 0;
     const liveSamples = live?.samples ?? rl.cumSamples ?? report.rlSamplesGenerated ?? 0;
-    const iter = live?.iteration ?? rl.iterations ?? report.rlIterations ?? '-';
+    const iter = live?.iterations ?? live?.iteration ?? rl.iterations ?? report.rlIterations ?? '-';
+    const sourceLabel = live?.source || status?.source || '未知来源';
 
+    metrics.push({ label: '数据来源', value: sourceLabel, foot: 'SoloStone 对局 / 自对弈' });
     metrics.push({ label: '已跑局数', value: Number(liveGames).toLocaleString(), foot: '累计对局' });
-    metrics.push({ label: '样本数', value: Number(liveSamples).toLocaleString(), foot: '局面/决策样本' });
+    metrics.push({ label: '决策样本', value: Number(live?.decisions ?? liveSamples).toLocaleString(), foot: '局面/决策样本' });
     metrics.push({ label: '迭代 / 世代', value: String(iter), foot: '训练轮次' });
-    metrics.push({ label: '局 / 秒吞吐', value: live?.gamesPerSec != null ? fmt(live.gamesPerSec, 0) : '-', foot: live?.gamesPerSec ? '实时速率' : '来自历史账本' });
+    metrics.push({ label: '局 / 秒吞吐', value: live?.decisionsPerSec != null ? fmt(live.decisionsPerSec, 2) : (live?.gamesPerSec != null ? fmt(live.gamesPerSec, 2) : '-'), foot: '实时速率' });
 
     const lastHist = (rl.history || []).slice(-1)[0] || {};
-    metrics.push({ label: '胜率 vs 启发式', value: pct(lastHist.winrateVsQuick ?? report.finalWinrateVsQuick), foot: '快速策略基线' });
+    metrics.push({ label: '胜率 vs 启发式', value: pct(live?.winrate ?? lastHist.winrateVsQuick ?? report.finalWinrateVsQuick), foot: '快速策略基线' });
     metrics.push({ label: '胜率 vs 上一代', value: pct(lastHist.winrateVsPrev ?? report.finalWinrateVsPrev), foot: '前一代模型' });
-    metrics.push({ label: '平均回报', value: fmt(lastHist.avgReturn ?? report.finalAvgReturn), foot: 'reward 均值' });
-    metrics.push({ label: '价值 logloss', value: fmt(lastHist.valueLoglossAfter ?? report.finalValueLogloss, 4), foot: '拟合损失' });
+    metrics.push({ label: '平均回报', value: fmt(live?.reward ?? lastHist.avgReturn ?? report.finalAvgReturn), foot: 'reward 均值' });
+    metrics.push({ label: '价值 logloss', value: fmt(live?.loss ?? lastHist.valueLoglossAfter ?? report.finalValueLogloss, 4), foot: '拟合损失' });
     metrics.push({ label: 'SoloStone 对局', value: Number(ss.games ?? report.soloStoneGames ?? 0).toLocaleString(), foot: ss.decisionSamples ? `决策样本 ${Number(ss.decisionSamples).toLocaleString()}` : '真实对战闭环' });
-    metrics.push({ label: 'parity 覆盖', value: status?.parityCoverage != null ? pct(status.parityCoverage) : '-', foot: '效果对齐审计' });
 
     $('metricsGrid').innerHTML = metrics.map((m) => `
       <div class="metric">
@@ -187,6 +223,18 @@
         <div class="m-value">${escapeHtml(m.value)}</div>
         <div class="m-foot">${escapeHtml(m.foot)}</div>
       </div>`).join('');
+
+    // 权重信息条
+    const chip = $('weightsChip');
+    if (w?.available) {
+      chip.textContent = `权重 ${w.version || '?'} · ${w.trainedAt ? String(w.trainedAt).slice(0, 10) : '未知日期'} · 未知牌组胜率 ${pct(w.unseenWinrate)}`;
+    } else {
+      chip.textContent = '权重 -';
+    }
+
+    const srcBadge = $('sourceBadge');
+    srcBadge.textContent = `来源：${sourceLabel === 'solostone' ? 'SoloStone 对局' : sourceLabel === 'kamidai-engine' ? 'KAMIDAI 自对弈' : sourceLabel}`;
+    $('metricsBadge').textContent = live?.games != null ? `对局 ${live.games}` : '--';
 
     drawCharts(rl.history || []);
   }
@@ -241,20 +289,24 @@
     $('actionLog').innerHTML = state.log.map((l) =>
       `<div class="log-line"><span class="log-side-${l.side === 'player' ? 'player' : 'enemy'}">${sideLabel(l.side)}</span>：${escapeHtml(l.text)}</div>`
     ).join('');
-    const el = $('actionLog');
-    el.scrollTop = el.scrollHeight;
+    $('actionLog').scrollTop = $('actionLog').scrollHeight;
   }
 
   // ---------- 事件处理 ----------
   function applyEvent(ev) {
-    if (!ev || ev.kind === 'status') { if (ev?.metrics) state.liveMetrics = ev.metrics; return; }
+    if (!ev) return;
+    if (ev.kind === 'status') { if (ev.metrics) state.liveMetrics = ev.metrics; return; }
+    if (ev.source) state.source = ev.source;
+
     if (ev.kind === 'snapshot') {
       state.snapshot = ev.snapshot;
       renderBoard(ev.snapshot);
       if (ev.decision || ev.intel) renderDecision(ev.decision, ev.intel);
-      if (ev.side) pushLog(ev.side, ev.decision?.bestText || ev.actionText || '行动');
+      const acting = ev.side || ev.decision?.acting;
+      if (acting) pushLog(acting, ev.decision?.bestText || ev.actionText || '行动');
     } else if (ev.kind === 'decision') {
-      renderDecision(ev.decision, state.intel);
+      renderDecision(ev, state.intel);
+      if (ev.acting) pushLog(ev.acting, ev.bestText || '行动');
     } else if (ev.kind === 'intel') {
       renderDecision(state.decision, ev.intel);
     } else if (ev.kind === 'gameend') {
@@ -269,7 +321,7 @@
       const res = await fetch('/api/status');
       state.status = await res.json();
       renderMetrics(state.status, state.liveMetrics);
-    } catch (e) { /* 服务未就绪时保持空白 */ }
+    } catch { /* 服务未就绪时保持空白 */ }
   }
 
   async function loadReplayList() {
@@ -277,8 +329,8 @@
       const res = await fetch('/api/replays');
       state.replays = await res.json();
       const sel = $('replaySelect');
-      sel.innerHTML = state.replays.map((r, i) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.label || r.id)}</option>`).join('');
-    } catch (e) { state.replays = []; }
+      sel.innerHTML = state.replays.map((r) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.label || r.id)}</option>`).join('');
+    } catch { state.replays = []; }
   }
 
   function connectSSE() {
@@ -304,13 +356,12 @@
       $('replaySlider').max = Math.max(0, state.replay.events.length - 1);
       $('replaySlider').value = 0;
       renderReplayFrame();
-    } catch (e) { state.replay = null; }
+    } catch { state.replay = null; }
   }
 
   function renderReplayFrame() {
     if (!state.replay) return;
     const evs = state.replay.events.slice(0, state.replayIndex + 1);
-    // 重放累计到当前帧
     state.snapshot = null; state.decision = null; state.intel = null; state.log = [];
     for (const ev of evs) applyEvent(ev);
     $('replayPos').textContent = `${state.replayIndex + 1} / ${state.replay.events.length}`;
@@ -337,6 +388,29 @@
       stepReplay(1);
     }, 600);
   }
+
+  // ---------- 卡牌详情弹窗 ----------
+  function openCardModal(c) {
+    if (!c) return;
+    $('modalArt').src = c.art || '';
+    const kw = kwChips(c.kw);
+    $('modalBody').innerHTML = `
+      <div class="m-title">${escapeHtml(c.name)}</div>
+      <div class="m-sub">费用 ${c.cost} · ${escapeHtml(c.type || '')}${c.atk != null ? ` · 攻 ${c.atk}` : ''}${c.hp != null ? ` · 血 ${c.hp}` : ''}</div>
+      ${kw ? `<div class="m-kw">${kw}</div>` : ''}
+      <div class="m-text">${escapeHtml(c.text || '（无描述文本）')}</div>`;
+    $('cardModal').hidden = false;
+  }
+  function closeCardModal() { $('cardModal').hidden = true; }
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-card]');
+    if (el) {
+      try { openCardModal(JSON.parse(el.dataset.card)); } catch { /* ignore */ }
+    }
+  });
+  $('modalClose').addEventListener('click', closeCardModal);
+  $('cardModal').addEventListener('click', (e) => { if (e.target === $('cardModal')) closeCardModal(); });
 
   // ---------- 事件绑定 ----------
   $('godView').addEventListener('change', (e) => {

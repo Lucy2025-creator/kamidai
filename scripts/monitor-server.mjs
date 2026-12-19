@@ -12,9 +12,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
+import { sanitizeEvent, readWeightsMeta, MAIN_ROOT } from './monitor-common.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_DIR = path.join(ROOT, 'monitor');
+const PUBLIC_DIR = path.join(MAIN_ROOT, 'public', 'v5');
 
 function argValue(name, fallback) {
   const i = process.argv.indexOf(name);
@@ -95,12 +97,17 @@ function collectStatus() {
     checkpoints = fs.readdirSync(path.join(ROOT, 'training', 'rl')).filter((f) => /^checkpoint-iter-\d+\.json$/.test(f)).length;
   } catch { checkpoints = 0; }
 
+  let weights = null;
+  try { weights = readWeightsMeta(); } catch { weights = { available: false }; }
+
   return {
     live: latestMetrics,
+    source: latestMetrics?.source || null,
     rl,
     report: report?.headline || null,
     solostone: ss,
     parityCoverage,
+    weights,
     files: {
       summary: !!summary,
       report: !!report,
@@ -195,11 +202,15 @@ function handleIngest(req, res) {
     if (body.length > 1024 * 1024) req.destroy();
   });
   req.on('end', () => {
-    let ev;
-    try { ev = JSON.parse(body || '{}'); } catch { res.writeHead(400); return res.end('bad json'); }
-    if (!ev.kind) { res.writeHead(400); return res.end('missing kind'); }
-    ev.id = ev.id || crypto.randomUUID();
-    ev.ts = ev.ts || new Date().toISOString();
+    let raw;
+    try { raw = JSON.parse(body || '{}'); } catch { res.writeHead(400); return res.end('bad json'); }
+    if (!raw.kind) { res.writeHead(400); return res.end('missing kind'); }
+    // 字段级掩码：默认剔除对手手牌/牌库/奥秘身份/英雄牌/任务与一切 truth；godView 仅显式开启时保留完整手牌。
+    const godView = raw.godView === true;
+    let ev = sanitizeEvent(raw, { godView });
+    ev.id = raw.id || crypto.randomUUID();
+    ev.ts = raw.ts || new Date().toISOString();
+    ev.godView = godView;
 
     const gameId = ev.gameId ? safeId(ev.gameId) : null;
     if (gameId) {
@@ -217,7 +228,8 @@ function handleIngest(req, res) {
 
     if (ev.kind === 'snapshot') lastSnapshot = ev;
     if (ev.metrics) latestMetrics = ev.metrics;
-    if (ev.kind === 'gameend' && gameId) flushReplay(gameId);
+    // 事件即写即落盘：持久化文件始终只含掩码后的公开事件（gameend 仅用于元信息收尾）
+    if (gameId) flushReplay(gameId);
 
     broadcast(ev);
     res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -235,6 +247,35 @@ const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
 };
+
+function placeholderCard() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="360" viewBox="0 0 256 360">
+    <rect x="8" y="8" width="240" height="344" rx="22" fill="#22304a" stroke="#6b7fa3" stroke-width="4"/>
+    <rect x="28" y="70" width="200" height="180" rx="14" fill="#162033"/>
+    <text x="128" y="170" font-size="28" fill="#8fa3c7" text-anchor="middle" font-family="sans-serif">?</text>
+  </svg>`;
+  return Buffer.from(svg, 'utf8');
+}
+
+function serveCardArt(req, res, urlPath) {
+  const m = urlPath.match(/^\/v5\/(cardart-hd|cardart)\/([a-z0-9_.-]+\.webp)$/i);
+  if (!m) { res.writeHead(404); return res.end('not found'); }
+  const sub = m[1], file = m[2].toLowerCase();
+  const candidate = path.join(PUBLIC_DIR, sub, file);
+  if (fs.existsSync(candidate)) {
+    res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'no-cache' });
+    return fs.createReadStream(candidate).pipe(res);
+  }
+  if (sub === 'cardart-hd') {
+    const fallback = path.join(PUBLIC_DIR, 'cardart', file);
+    if (fs.existsSync(fallback)) {
+      res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'no-cache' });
+      return fs.createReadStream(fallback).pipe(res);
+    }
+  }
+  res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-cache' });
+  res.end(placeholderCard());
+}
 
 function serveStatic(req, res, urlPath) {
   let rel;
@@ -271,6 +312,13 @@ const server = http.createServer((req, res) => {
     if (!data) { res.writeHead(404); return res.end('replay not found'); }
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
     return res.end(JSON.stringify(data));
+  }
+  if (req.method === 'GET' && p === '/api/weights') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
+    return res.end(JSON.stringify(readWeightsMeta()));
+  }
+  if (req.method === 'GET' && (p.startsWith('/v5/cardart-hd/') || p.startsWith('/v5/cardart/'))) {
+    return serveCardArt(req, res, p);
   }
   if (req.method === 'GET' && (p === '/healthz' || p === '/health')) {
     res.writeHead(200, { 'Content-Type': 'application/json' });

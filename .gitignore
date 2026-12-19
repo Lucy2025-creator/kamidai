@@ -43,6 +43,9 @@ training/rl/ablation-*/state.json
 training/solostone/round*/ss-*.jsonl
 # monitor 运行时回放数据（由 monitor-server / monitor-play 生成，不入库）
 monitor-data/
+# monitor 常驻进程 pid 文件（运行时生成，不入库）
+.monitor.pid
+.monitor-ss.pid
 
 # training/ 下的关键训练日志保留入库（不受上方 *.log 忽略影响）
 !training/rl/*.log
