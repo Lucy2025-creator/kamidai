@@ -94,6 +94,7 @@ function handCardView(c) {
  */
 export function publicSide(side, opts = {}) {
   const god = !!opts.godView;
+  const showHand = god || !!opts.ownHand;
   return {
     heroId: side.heroId || side.heroClass || 'unknown',
     heroName: side.heroName || side.heroClass || '未知英雄',
@@ -116,7 +117,7 @@ export function publicSide(side, opts = {}) {
     board: (side.board || []).map(minionView).filter(Boolean),
     quests: god ? (side.quests || []).map((q) => ({ cardId: q.cardId || q.id, name: q.name, modern: !!q.modern })) : [],
     locations: (side.locations || (side.location ? [side.location.name] : [])),
-    hand: god ? (side.hand || []).map(handCardView).filter(Boolean) : [],
+    hand: showHand ? (side.hand || []).map(handCardView).filter(Boolean) : [],
   };
 }
 
@@ -144,7 +145,7 @@ export function mapSsObsToSnapshot(obs, opts = {}) {
   if (!obs) return null;
   const o = obs.obs || obs;
   const self = o.self || {}, opp = o.opponent || {};
-  const acting = obs.playerSide === 'enemy' ? 'enemy' : 'player';
+  const acting = (obs.playerSide === 'enemy' || obs.playerSide === 'opponent') ? 'enemy' : 'player';
   const playerSide = acting === 'player' ? self : opp;
   const enemySide = acting === 'player' ? opp : self;
   return {
@@ -154,8 +155,8 @@ export function mapSsObsToSnapshot(obs, opts = {}) {
     seed: obs.gameId || o.gameId || null,
     source: 'solostone',
     players: {
-      player: publicSide(playerSide, opts),
-      enemy: publicSide(enemySide, { ...opts, godView: false }),
+      player: publicSide(playerSide, { ...opts, ownHand: acting === 'player', godView: false }),
+      enemy: publicSide(enemySide, { ...opts, godView: false, ownHand: false }),
     },
   };
 }
@@ -170,9 +171,9 @@ export function sanitizeEvent(ev, opts = {}) {
   if (clean.snapshot?.players) {
     const P = clean.snapshot.players.player;
     const E = clean.snapshot.players.enemy;
-    if (P) clean.snapshot.players.player = publicSide(P, opts);
-    // 对手侧默认强制掩码；仅显式 godView=true 时保留完整手牌（调试用途）
-    if (E) clean.snapshot.players.enemy = publicSide(E, { ...opts, godView: !!opts.godView });
+    // 己方（player）手牌可见（公开信息）；对手手牌始终默认强制掩码，仅显式 godView=true 保留（调试）。
+    if (P) clean.snapshot.players.player = publicSide(P, { ...opts, ownHand: true });
+    if (E) clean.snapshot.players.enemy = publicSide(E, { ...opts, godView: !!opts.godView, ownHand: false });
   }
   return clean;
 }
@@ -193,6 +194,45 @@ function parseLiteralObject(text, key) {
     try { return new Function(`return (${literal});`)(); } catch { return null; }
   }
   return null;
+}
+
+/** 读取主仓库最新权重文件（EXPERT_MODEL + EXPERT_META）。
+ *  每局/每请求都重新解析文件文本，不缓存模块导出，运行中替换权重后立即生效。 */
+export function readExpertModel() {
+  const candidates = [
+    path.join(MAIN_ROOT, 'src', 'v5', 'expert-weights.js'),
+    path.join(ROOT, 'src', 'v5', 'expert-weights.js'),
+  ];
+  let model = null, meta = null, source = null;
+  for (const f of candidates) {
+    try {
+      if (fs.existsSync(f)) {
+        const text = fs.readFileSync(f, 'utf8');
+        model = parseLiteralObject(text, 'EXPERT_MODEL') || model;
+        meta = parseLiteralObject(text, 'EXPERT_META') || meta;
+        if (model || meta) { source = f; break; }
+      }
+    } catch { /* 跳过 */ }
+  }
+  const unseen = meta?.unknownOpponentEval?.trueSkillUnseenWinrate
+    ?? meta?.unknownOpponentEval?.vsQuickUnseen?.winrate ?? null;
+  return {
+    model,
+    meta,
+    source,
+    weightsVersion: meta?.version || 'unknown',
+    metaView: meta ? {
+      available: true,
+      version: meta.version || 'unknown',
+      trainedAt: meta.trainedAt || null,
+      tag: meta.tag || null,
+      generations: meta.generations ?? null,
+      games: meta.games ?? null,
+      samples: meta.samples ?? null,
+      finalLogloss: meta.finalLogloss ?? null,
+      unseenWinrate: unseen,
+    } : { available: false },
+  };
 }
 
 /** 读取最新专家权重元信息（version / trainedAt / 未知牌组胜率 / 世代 / 样本） */

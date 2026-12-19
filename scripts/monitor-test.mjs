@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { scoreRequest } from './monitor-model.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 5191;
@@ -91,13 +92,16 @@ async function main() {
     const post1 = await fetch(`${BASE}/ingest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ev1) });
     ok(post1.status === 200, 'POST /ingest 接收 snapshot 事件');
 
-    const evEnd = { kind: 'gameend', gameId, winner: 'player', turn: 5, steps: 8, metrics: { games: 1, samples: 8, iteration: 1, gamesPerSec: 3 } };
+    const evEnd = { kind: 'gameend', gameId, winner: 'player', turn: 5, steps: 8, decisions: 8, seed: 12345, gameIndex: 0, playerDeck: 'mage', enemyDeck: 'warrior', metrics: { games: 1, samples: 8, iteration: 1, gamesPerSec: 3 } };
     const post2 = await fetch(`${BASE}/ingest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(evEnd) });
     ok(post2.status === 200, 'POST /ingest 接收 gameend 事件并落盘回放');
 
     const replays = await fetch(`${BASE}/api/replays`);
     const replayList = await replays.json();
     ok(Array.isArray(replayList) && replayList.some((r) => r.id === gameId), '/api/replays 列出刚结束的对局');
+    const endedMeta = replayList.find((r) => r.id === gameId) || {};
+    ok(endedMeta.winner === 'player' && endedMeta.seed === 12345 && endedMeta.playerDeck === 'mage' && endedMeta.enemyDeck === 'warrior', '回放列表元信息含胜负 / seed / 双方牌组');
+    ok(String(endedMeta.label || '').includes('seed 12345') && String(endedMeta.label || '').includes('我方胜'), '回放标签展示牌组、seed 与胜负');
 
     const replay = await fetch(`${BASE}/api/replay/${gameId}`);
     const replayJson = await replay.json();
@@ -172,6 +176,32 @@ async function main() {
     // 8) 404 兜底
     const miss = await fetch(`${BASE}/nope-404`);
     ok(miss.status === 404, '未知静态路径返回 404');
+
+    // 9) SoloStone 模型决策桥接：真实候选动作 / 评分 / 胜率 / 深度 / 宽度 / 推演数 / 耗时 / 理由
+    const bridgeReq = {
+      acting: 'player',
+      turn: 3,
+      step: 4,
+      obs: {
+        self: {
+          heroClass: 'MAGE', hp: 28, armor: 0, mana: 3, baseMana: 3, handCount: 2, deckCount: 25, secretCount: 0,
+          board: [], hand: [{ id: 'CS2_179', name: "Sen'jin Shieldmasta", cost: 4, type: 'MINION', atk: 3, health: 5 }],
+        },
+        opponent: {
+          heroClass: 'WARRIOR', hp: 30, armor: 0, mana: 0, baseMana: 0, handCount: 4, deckCount: 26, secretCount: 0, board: [],
+        },
+      },
+      legal: [
+        { type: 'PLAY_CARD', sourceId: 'CS2_179', sourceName: "Sen'jin Shieldmasta", targetId: null, targetName: null },
+        { type: 'END_TURN', sourceId: null, sourceName: null, targetId: null, targetName: null },
+      ],
+    };
+    const bridge = scoreRequest(bridgeReq);
+    const bd = bridge.decision;
+    ok(Number.isInteger(bridge.index) && bridge.index >= 0 && bridge.index < 2, '模型桥接返回合法动作下标');
+    ok(bd.candidates.length === 2 && bd.width === 2 && bd.depth === 1 && bd.rollouts === 2 && bd.elapsedMs >= 1, '决策含真实宽度 / 深度 / 推演数 / 耗时');
+    ok(bd.candidates.every((c) => typeof c.score === 'number' && c.winrate >= 0 && c.winrate <= 1 && c.rollouts >= 1 && c.action), '每个候选含动作类型 / 评分 / 胜率 / 推演数');
+    ok(typeof bd.reason === 'string' && bd.reason.length > 0 && typeof bd.weightsVersion === 'string' && bd.candidates[0].score >= bd.candidates[1].score, '决策含理由、权重版本且候选按评分降序');
   } finally {
     child.kill();
     await sleep(200);

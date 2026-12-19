@@ -107,8 +107,10 @@ async function main() {
   } finally {
     try { ws?.close(); } catch { /* ignore */ }
     edge.kill();
-    await sleep(200);
-    fs.rmSync(profile, { recursive: true, force: true });
+    await sleep(400);
+    for (let i = 0; i < 3; i++) {
+      try { fs.rmSync(profile, { recursive: true, force: true }); break; } catch { await sleep(400); }
+    }
   }
 }
 

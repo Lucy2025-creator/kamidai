@@ -137,9 +137,16 @@
       const summary = $('decisionSummary');
       const reason = dec.reason || (dec.lethal ? '存在本回合斩杀线，直接执行。' : '按当前胜率最高的动作执行。');
       const metaLine = [
-        dec.winrate != null ? `推演胜率 ${pct(dec.winrate)}` : null,
-        dec.depth != null ? `推演深度/样本 ${dec.depth}` : null,
+        dec.winrate != null ? `模型胜率 ${pct(dec.winrate)}` : null,
+        dec.depth != null ? `搜索深度 ${dec.depth}` : null,
+        dec.width != null ? `候选宽度 ${dec.width}` : null,
+        dec.rollouts != null ? `推演数 ${dec.rollouts}` : null,
         dec.elapsedMs != null ? `耗时 ${dec.elapsedMs}ms` : null,
+        dec.weightsVersion ? `权重 ${dec.weightsVersion}` : null,
+        dec.acting ? `行动方 ${sideLabel(dec.acting)}` : null,
+        dec.gameIndex != null ? `第 ${dec.gameIndex + 1} 局` : null,
+        dec.seed != null ? `seed ${dec.seed}` : null,
+        dec.playerDeck && dec.enemyDeck ? `${dec.playerDeck} vs ${dec.enemyDeck}` : null,
         dec.lethal ? '斩杀线' : null,
         dec.desperation ? '孤注一掷' : null,
       ].filter(Boolean).join(' · ');
@@ -155,13 +162,13 @@
       const tbl = $('candTable');
       const rows = (dec.candidates || []).map((c, i) => `
         <div class="cand-row ${i === 0 ? 'best' : ''}">
-          <span class="c-text">${escapeHtml(c.text || '动作')}</span>
-          <span class="num">${fmt(c.stat)}</span>
-          <span class="num">${fmt(c.rollout)}</span>
-          <span class="num">${fmt(c.value)}</span>
-          <span class="num stoch">${c.depth != null ? `深度${c.depth}` : '-'}${c.elapsedMs != null ? ` · ${c.elapsedMs}ms` : ''}</span>
+          <span class="c-text">${escapeHtml(c.text || '动作')}${c.target ? ` → ${escapeHtml(String(c.target))}` : ''}</span>
+          <span class="num">${fmt(c.score ?? c.value)}</span>
+          <span class="num">${pct(c.winrate ?? c.stat)}</span>
+          <span class="num">${c.rollouts != null ? `${c.rollouts} 次` : '-'}</span>
+          <span class="num stoch">${c.elapsedMs != null ? `${c.elapsedMs}ms` : '-'}</span>
         </div>`).join('');
-      tbl.innerHTML = `<div class="cand-row head"><span>动作</span><span>静态胜率</span><span>推演胜率</span><span>综合价值</span><span>深度/耗时</span></div>` +
+      tbl.innerHTML = `<div class="cand-row head"><span>候选动作</span><span>评分</span><span>胜率</span><span>推演数</span><span>耗时</span></div>` +
         (rows || '<div class="cand-row muted"><span>当前策略未输出候选评分</span><span></span><span></span><span></span><span></span></div>');
     }
 
@@ -205,13 +212,19 @@
     const sourceLabel = live?.source || status?.source || '未知来源';
 
     metrics.push({ label: '数据来源', value: sourceLabel, foot: 'SoloStone 对局 / 自对弈' });
-    metrics.push({ label: '已跑局数', value: Number(liveGames).toLocaleString(), foot: '累计对局' });
-    metrics.push({ label: '决策样本', value: Number(live?.decisions ?? liveSamples).toLocaleString(), foot: '局面/决策样本' });
+    metrics.push({ label: '已跑局数', value: Number(liveGames).toLocaleString(), foot: live?.gameIndex != null ? `当前第 ${live.gameIndex + 1} 局` : '累计对局' });
+    metrics.push({ label: '累计决策样本', value: Number(live?.samples ?? liveSamples).toLocaleString(), foot: live?.decisions != null ? `本局 ${live.decisions} 步` : '局面/决策样本' });
     metrics.push({ label: '迭代 / 世代', value: String(iter), foot: '训练轮次' });
-    metrics.push({ label: '局 / 秒吞吐', value: live?.decisionsPerSec != null ? fmt(live.decisionsPerSec, 2) : (live?.gamesPerSec != null ? fmt(live.gamesPerSec, 2) : '-'), foot: '实时速率' });
+    metrics.push({ label: '决策 / 秒', value: live?.decisionsPerSec != null ? fmt(live.decisionsPerSec, 2) : (live?.gamesPerSec != null ? fmt(live.gamesPerSec, 2) : '-'), foot: '实时吞吐' });
 
     const lastHist = (rl.history || []).slice(-1)[0] || {};
-    metrics.push({ label: '胜率 vs 启发式', value: pct(live?.winrate ?? lastHist.winrateVsQuick ?? report.finalWinrateVsQuick), foot: '快速策略基线' });
+    const liveWin = live?.source === 'solostone' && live?.winrate != null
+      ? { label: '我方对局胜率', value: pct(live.winrate), foot: `我方 ${live.playerWins ?? 0} 胜 · 敌方 ${live.enemyWins ?? 0} 胜` }
+      : { label: '胜率 vs 启发式', value: pct(lastHist.winrateVsQuick ?? report.finalWinrateVsQuick), foot: '快速策略基线' };
+    metrics.push(liveWin);
+    if (live?.source === 'solostone') {
+      metrics.push({ label: '当前牌组', value: live.playerDeck && live.enemyDeck ? `${live.playerDeck} vs ${live.enemyDeck}` : '-', foot: `seed ${live.seed ?? '-'} · ${live.winner ? (live.winner === 'player' ? '我方胜' : live.winner === 'enemy' ? '敌方胜' : '平局') : '进行中'}` });
+    }
     metrics.push({ label: '胜率 vs 上一代', value: pct(lastHist.winrateVsPrev ?? report.finalWinrateVsPrev), foot: '前一代模型' });
     metrics.push({ label: '平均回报', value: fmt(live?.reward ?? lastHist.avgReturn ?? report.finalAvgReturn), foot: 'reward 均值' });
     metrics.push({ label: '价值 logloss', value: fmt(live?.loss ?? lastHist.valueLoglossAfter ?? report.finalValueLogloss, 4), foot: '拟合损失' });
@@ -324,13 +337,38 @@
     } catch { /* 服务未就绪时保持空白 */ }
   }
 
+  function renderReplayHistory() {
+    const box = $('replayHistory');
+    if (!box) return;
+    if (!state.replays.length) { box.innerHTML = '<p class="muted">暂无历史对局。</p>'; return; }
+    const cur = state.replay?.meta?.id || $('replaySelect').value;
+    box.innerHTML = state.replays.slice(0, 60).map((r) => `
+      <button type="button" class="replay-item ${r.id === cur ? 'active' : ''}" data-replay="${escapeHtml(r.id)}">
+        <span class="r-label">${escapeHtml(r.label || r.id)}</span>
+        <span class="r-meta">${r.endedAt ? escapeHtml(String(r.endedAt).slice(11, 19)) : '进行中'}</span>
+      </button>`).join('');
+  }
+
+  function enterReplay(id) {
+    state.mode = 'replay';
+    $('modeSwitch').value = 'replay';
+    $('replaySelect').hidden = false;
+    $('replayControls').hidden = false;
+    $('replaySelect').value = id;
+    openReplay(id);
+    renderReplayHistory();
+  }
+
   async function loadReplayList() {
     try {
       const res = await fetch('/api/replays');
       state.replays = await res.json();
       const sel = $('replaySelect');
+      const prev = sel.value;
       sel.innerHTML = state.replays.map((r) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.label || r.id)}</option>`).join('');
-    } catch { state.replays = []; }
+      if (prev && state.replays.some((r) => r.id === prev)) sel.value = prev;
+      renderReplayHistory();
+    } catch { state.replays = []; renderReplayHistory(); }
   }
 
   function connectSSE() {
@@ -338,9 +376,10 @@
     es.onmessage = (msg) => {
       let ev;
       try { ev = JSON.parse(msg.data); } catch { return; }
-      if (ev.type === 'replays') { state.replays = ev.data || []; return; }
+      if (ev.type === 'replays') { state.replays = ev.data || []; const sel = $('replaySelect'); if (sel) sel.innerHTML = state.replays.map((r) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.label || r.id)}</option>`).join(''); renderReplayHistory(); return; }
       if (ev.type === 'status') { state.liveMetrics = ev.data; renderMetrics(state.status, state.liveMetrics); return; }
       if (state.mode === 'live' && state.followLive) applyEvent(ev);
+      if (ev.kind === 'gameend') loadReplayList();
     };
     es.onerror = () => { /* 自动重连由浏览器处理 */ };
   }
@@ -427,7 +466,11 @@
       if (state.replays.length) openReplay(state.replays[0].id);
     } else { stopReplay(); }
   });
-  $('replaySelect').addEventListener('change', (e) => openReplay(e.target.value));
+  $('replaySelect').addEventListener('change', (e) => { openReplay(e.target.value); renderReplayHistory(); });
+  $('replayHistory').addEventListener('click', (e) => {
+    const item = e.target.closest('[data-replay]');
+    if (item) enterReplay(item.dataset.replay);
+  });
   $('btnPrev').addEventListener('click', () => stepReplay(-1));
   $('btnNext').addEventListener('click', () => stepReplay(1));
   $('btnPlay').addEventListener('click', toggleReplayPlay);

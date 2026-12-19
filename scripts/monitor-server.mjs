@@ -148,13 +148,27 @@ function loadReplaysFromDisk() {
         meta.endedAt = last.ts || null;
         meta.actions = lines.length;
         meta.winner = last.winner || last.snapshot?.winner || null;
+        meta.decisions = last.decisions ?? null;
+        meta.seed = last.seed ?? null;
+        meta.gameIndex = last.gameIndex ?? null;
+        meta.playerDeck = last.playerDeck || null;
+        meta.enemyDeck = last.enemyDeck || null;
         meta.playerHero = first.snapshot?.players?.player?.heroName || first.playerHero || null;
         meta.enemyHero = first.snapshot?.players?.enemy?.heroName || first.enemyHero || null;
-        meta.label = `${meta.playerHero || 'P'} vs ${meta.enemyHero || 'E'} · ${meta.actions} 步`;
+        meta.label = replayLabel(meta);
       }
     } catch { /* 损坏文件跳过 */ }
     gameMeta.set(id, meta);
   }
+}
+
+function replayLabel(meta) {
+  if (!meta) return '';
+  const p = meta.playerDeck || meta.playerHero || 'P';
+  const e = meta.enemyDeck || meta.enemyHero || 'E';
+  const win = meta.winner === 'player' ? '我方胜' : meta.winner === 'enemy' ? '敌方胜' : meta.winner === 'draw' ? '平局' : '进行中';
+  const steps = meta.decisions ?? meta.actions ?? 0;
+  return `${p} vs ${e} · seed ${meta.seed ?? '-'} · ${win} · ${steps} 步`;
 }
 
 function replayMetaList() {
@@ -218,12 +232,23 @@ function handleIngest(req, res) {
       list.push(ev);
       if (list.length > 2000) list.shift();
       gameEvents.set(gameId, list);
-      const meta = gameMeta.get(gameId) || { id: gameId, label: gameId };
+      const meta = gameMeta.get(gameId) || { id: gameId, label: gameId, startedAt: null, endedAt: null, actions: 0, winner: null };
       if (ev.meta) Object.assign(meta, ev.meta);
       if (ev.snapshot?.players?.player?.heroName) meta.playerHero = ev.snapshot.players.player.heroName;
       if (ev.snapshot?.players?.enemy?.heroName) meta.enemyHero = ev.snapshot.players.enemy.heroName;
+      if (ev.seed != null) meta.seed = ev.seed;
+      if (ev.gameIndex != null) meta.gameIndex = ev.gameIndex;
+      if (ev.playerDeck) meta.playerDeck = ev.playerDeck;
+      if (ev.enemyDeck) meta.enemyDeck = ev.enemyDeck;
+      if (ev.decisions != null) meta.decisions = ev.decisions;
+      if (ev.kind === 'gameend') {
+        meta.winner = ev.winner ?? meta.winner ?? null;
+        meta.endedAt = ev.ts;
+      }
       meta.startedAt = meta.startedAt || ev.ts;
+      meta.label = replayLabel(meta);
       gameMeta.set(gameId, meta);
+      meta._dirty = true;
     }
 
     if (ev.kind === 'snapshot') lastSnapshot = ev;
