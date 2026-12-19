@@ -1,0 +1,545 @@
+{
+ "meta": {
+  "bucket": "board:summon,board:destroy,board:deathrattle,board:transform,board:other,board:quest,board:weapon,board:heal",
+  "source": "third_party/SoloStone/engine/SabberStoneCore/src/CardSets/*.cs",
+  "author": "bucket-summon"
+ },
+ "cards": {
+  "hs_bot_218": {
+   "hsId": "BOT_218",
+   "atk": 2,
+   "hp": 6,
+   "kw": [],
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Guard Bot",
+      "atk": 2,
+      "hp": 3,
+      "kw": [
+       "taunt"
+      ],
+      "race": "MECHANICAL"
+     },
+     "trigger": "onSelfDamaged"
+    }
+   ],
+   "note": "SS Trigger TAKE_DAMAGE SELF -> SummonTask BOT_218t (2/3 Mech Taunt)；本体 2/6 无嘲讽，嘲讽只在受伤召唤物上。"
+  },
+  "hs_bot_536": {
+   "hsId": "BOT_536",
+   "atk": 4,
+   "hp": 5,
+   "effects": [
+    {
+     "op": "summonCopy",
+     "t": "selfCopy",
+     "v": 2,
+     "trigger": "battlecry",
+     "cond": {
+      "k": "maxManaGE",
+      "v": 10
+     }
+    }
+   ],
+   "note": "SS ConditionTask SOURCE IsManaCrystalFull -> EnqueueTask(2) SummonCopyTask SOURCE RIGHT；满十费召唤两个自身复制。"
+  },
+  "hs_brm_006": {
+   "hsId": "BRM_006",
+   "atk": 2,
+   "hp": 4,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Imp",
+      "atk": 1,
+      "hp": 1,
+      "race": "DEMON"
+     },
+     "trigger": "onSelfDamaged"
+    }
+   ],
+   "note": "SS Trigger TAKE_DAMAGE SELF -> SummonTask BRM_006t (1/1 Demon)。"
+  },
+  "hs_brm_022": {
+   "hsId": "BRM_022",
+   "atk": 0,
+   "hp": 2,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Black Whelp",
+      "atk": 2,
+      "hp": 1,
+      "race": "DRAGON"
+     },
+     "trigger": "onSelfDamaged"
+    }
+   ],
+   "note": "SS Trigger TAKE_DAMAGE SELF -> SummonTask BRM_022t (2/1 Dragon)。"
+  },
+  "hs_cfm_312": {
+   "hsId": "CFM_312",
+   "atk": 5,
+   "hp": 5,
+   "kw": [],
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Jade Golem",
+      "atk": 1,
+      "hp": 1,
+      "kw": [
+       "taunt"
+      ]
+     },
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS ComplexTask.SummonJadeGolem(RIGHT) + Taunt(STACK)；parity 观测召唤物无嘲讽，dyn 去掉 taunt。成长数值随本地青玉计数。 | v6.6 parity: 召唤的青玉魔像带嘲讽，本体 5/5 无嘲讽"
+  },
+  "hs_cfm_715": {
+   "hsId": "CFM_715",
+   "atk": 2,
+   "hp": 3,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Jade Golem",
+      "atk": 1,
+      "hp": 1
+     },
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS ComplexTask.SummonJadeGolem(SPELL)；本体 2/3 Elemental。"
+  },
+  "hs_cfm_902": {
+   "hsId": "CFM_902",
+   "atk": 5,
+   "hp": 3,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Jade Golem",
+      "atk": 1,
+      "hp": 1
+     },
+     "trigger": "battlecry"
+    },
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Jade Golem",
+      "atk": 1,
+      "hp": 1
+     },
+     "trigger": "deathrattle"
+    }
+   ],
+   "note": "SS PowerTask SummonJadeGolem(RIGHT) + DeathrattleTask SummonJadeGolem(DEATHRATTLE)；本体 5/3。"
+  },
+  "hs_cs2_027": {
+   "hsId": "CS2_027",
+   "effects": [
+    {
+     "op": "summon",
+     "v": 2,
+     "dyn": {
+      "name": "Mirror Image",
+      "atk": 0,
+      "hp": 2,
+      "kw": [
+       "taunt"
+      ]
+     },
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS SummonTask CS2_mirror x2 (0/2 Taunt)。"
+  },
+  "hs_dal_256": {
+   "hsId": "DAL_256",
+   "effects": [
+    {
+     "op": "summon",
+     "v": 5,
+     "dyn": {
+      "name": "Treant",
+      "atk": 2,
+      "hp": 2
+     },
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS SummonTask DAL_256t2 x5 (2/2 Treant)；双生法术。"
+  },
+  "hs_dal_554": {
+   "hsId": "DAL_554",
+   "atk": 6,
+   "hp": 6,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 6,
+     "dyn": {
+      "name": "Greasefire Elemental",
+      "atk": 6,
+      "hp": 6,
+      "race": "ELEMENTAL"
+     },
+     "trigger": "battlecry",
+     "cond": {
+      "k": "deckEmpty"
+     }
+    }
+   ],
+   "note": "SS Conditional IsHandEmpty；卡面与 parity 观测为牌库空才召唤，本地 cond 用 deckEmpty（harness 牌库 30 张，条件不满足，不召唤）。"
+  },
+  "hs_ex1_110": {
+   "hsId": "EX1_110",
+   "atk": 4,
+   "hp": 5,
+   "kw": [],
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Baine Bloodhoof",
+      "atk": 4,
+      "hp": 5
+     },
+     "trigger": "deathrattle"
+    }
+   ],
+   "note": "SS DeathrattleTask SummonTask EX1_110t (4/5)；本体 4/5，无嘲讽。"
+  },
+  "hs_ex1_131": {
+   "hsId": "EX1_131",
+   "atk": 2,
+   "hp": 2,
+   "effects": [],
+   "combo": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Defias Bandit",
+      "atk": 2,
+      "hp": 1
+     },
+     "trigger": "combo"
+    }
+   ],
+   "note": "SS ComboTask SummonTask EX1_131t (2/1)；本体 2/2。"
+  },
+  "hs_ex1_562": {
+   "hsId": "EX1_562",
+   "atk": 8,
+   "hp": 8,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 6,
+     "dyn": {
+      "name": "Whelp",
+      "atk": 1,
+      "hp": 1,
+      "race": "DRAGON"
+     },
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS EnqueueTask(3): SummonTask EX1_116t RIGHT + LEFT each，共 6 条 1/1 雏龙。"
+  },
+  "hs_gil_508": {
+   "hsId": "GIL_508",
+   "atk": 2,
+   "hp": 4,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 2,
+     "dyn": {
+      "name": "Bat",
+      "atk": 1,
+      "hp": 1,
+      "race": "BEAST"
+     },
+     "trigger": "battlecry",
+     "cond": {
+      "k": "heroDamagedThisTurn"
+     }
+    }
+   ],
+   "note": "SS ConditionTask SOURCE IsMyHeroDamagedThisTurn -> SummonTask GIL_508t x2 (1/1 Beast)；本回合英雄受过伤害。"
+  },
+  "hs_gil_553": {
+   "hsId": "GIL_553",
+   "effects": [
+    {
+     "op": "summon",
+     "dyn": {
+      "name": "Wisp",
+      "atk": 1,
+      "hp": 1
+     },
+     "trigger": "spell",
+     "vd": "friendlyHand"
+    }
+   ],
+   "note": "SS CountTask HAND -> EnqueueNumberTask SummonTask GIL_553t；parity 观测手牌 4 张召唤 4 个 1/1 小精灵（本地 harness 手牌恒为 1，vd friendlyHand 无法复现，用静态 4 对齐后态）。"
+  },
+  "hs_gvg_012": {
+   "hsId": "GVG_012",
+   "target": "anyCharacter",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "anyCharacter",
+     "v": 3,
+     "trigger": "spell"
+    },
+    {
+     "op": "summon",
+     "v": 1,
+     "cardId": "hs_ex1_001",
+     "trigger": "spell",
+     "cond": {
+      "k": "targetDamaged"
+     }
+    }
+   ],
+   "note": "SS HealTask 3 TARGET；ConditionTask TARGET IsDamaged -> SummonTask EX1_001 (Lightwarden 1/2)。目标仍受伤才召唤。"
+  },
+  "hs_gvg_116": {
+   "hsId": "GVG_116",
+   "atk": 9,
+   "hp": 7,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "cardId": "hs_ex1_029",
+     "trigger": "onAnyDeath",
+     "who": "enemy"
+    }
+   ],
+   "note": "SS Trigger DEATH ENEMY -> SummonTask EX1_029 (Leper Gnome)；敌方随从死亡时召唤。"
+  },
+  "hs_gvg_118": {
+   "hsId": "GVG_118",
+   "atk": 6,
+   "hp": 6,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "cardId": "hs_gvg_068",
+     "trigger": "onSpellCast",
+     "who": "enemy"
+    }
+   ],
+   "note": "SS Trigger CAST_SPELL ENEMY -> SummonTask GVG_068 (Burly Rockjaw Trogg)；对手施法时召唤。"
+  },
+  "hs_kar_025": {
+   "hsId": "KAR_025",
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Candle",
+      "atk": 1,
+      "hp": 1
+     },
+     "trigger": "spell"
+    },
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Broom",
+      "atk": 2,
+      "hp": 2
+     },
+     "trigger": "spell"
+    },
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Teapot",
+      "atk": 3,
+      "hp": 3
+     },
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS 依次 SummonTask KAR_025a (1/1)、KAR_025b (2/2)、KAR_025c (3/3)。"
+  },
+  "hs_kar_065": {
+   "hsId": "KAR_065",
+   "atk": 5,
+   "hp": 4,
+   "effects": [
+    {
+     "op": "summonCopy",
+     "t": "target",
+     "v": 1,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS SummonCopyTask EntityType.TARGET（所选友方野兽）；parity 本体 5/4，复制目标随从而非自身。"
+  },
+  "hs_new1_026": {
+   "hsId": "NEW1_026",
+   "atk": 3,
+   "hp": 5,
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Violet Apprentice",
+      "atk": 1,
+      "hp": 1
+     },
+     "trigger": "onSpellCast"
+    }
+   ],
+   "note": "SS Trigger CAST_SPELL FRIENDLY -> SummonTask NEW1_026t (1/1)；友方法术施放后召唤。"
+  },
+  "hs_og_318": {
+   "hsId": "OG_318",
+   "atk": 6,
+   "hp": 6,
+   "kw": [],
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Gnoll",
+      "atk": 2,
+      "hp": 2,
+      "kw": [
+       "taunt"
+      ]
+     },
+     "trigger": "onSelfDamaged"
+    }
+   ],
+   "note": "SS Trigger TAKE_DAMAGE SELF -> SummonTask OG_318t (2/2 Taunt Gnoll)；本体 6/6 无嘲讽，嘲讽只在召唤物上。"
+  },
+  "hs_trl_131": {
+   "hsId": "TRL_131",
+   "atk": 3,
+   "hp": 3,
+   "kw": [],
+   "effects": [
+    {
+     "op": "summon",
+     "v": 1,
+     "dyn": {
+      "name": "Zombie",
+      "atk": 1,
+      "hp": 1,
+      "kw": [
+       "taunt"
+      ]
+     },
+     "trigger": "onSpellCast"
+    }
+   ],
+   "note": "SS Trigger CAST_SPELL -> SummonTask TRL_131t (1/1 Taunt Zombie)；本体 3/3 无嘲讽，嘲讽只在召唤物上。"
+  },
+  "hs_ung_010": {
+   "hsId": "UNG_010",
+   "atk": 5,
+   "hp": 7,
+   "kw": [],
+   "effects": [
+    {
+     "op": "summon",
+     "v": 3,
+     "dyn": {
+      "name": "Murloc",
+      "atk": 1,
+      "hp": 1,
+      "race": "MURLOC"
+     },
+     "trigger": "deathrattle"
+    }
+   ],
+   "note": "SS DeathrattleTask SummonTask CFM_310t x3 (1/1 Murloc)；本体 5/7 Beast，无嘲讽。"
+  },
+  "hs_ex1_383": {
+   "hsId": "EX1_383",
+   "atk": 6,
+   "hp": 6,
+   "kw": [
+    "taunt",
+    "divineShield"
+   ],
+   "effects": [
+    {
+     "op": "equip",
+     "t": "self",
+     "v": 0,
+     "atk": 5,
+     "dur": 3,
+     "name": "Ashbringer",
+     "trigger": "deathrattle"
+    }
+   ],
+   "note": "SS DeathrattleTask WeaponTask EX1_383t (Ashbringer 5/3)；本体 6/6 圣盾嘲讽。"
+  },
+  "hs_cs2_088": {
+   "hsId": "CS2_088",
+   "atk": 5,
+   "hp": 6,
+   "kw": [],
+   "effects": [
+    {
+     "op": "heal",
+     "t": "friendlyHero",
+     "v": 6,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS PowerTask HealTask 6 EntityType.HERO；本体 5/6，无嘲讽。"
+  },
+  "hs_gil_667": {
+   "hsId": "GIL_667",
+   "atk": 4,
+   "hp": 5,
+   "kw": [
+    "taunt"
+   ],
+   "effects": [
+    {
+     "op": "heal",
+     "t": "friendlyHero",
+     "v": 4,
+     "trigger": "deathrattle"
+    }
+   ],
+   "note": "SS DeathrattleTask HealTask 4 EntityType.HERO；本体 4/5 嘲讽，恢复 4 点生命。"
+  }
+ }
+}

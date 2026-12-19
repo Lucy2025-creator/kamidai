@@ -1,0 +1,343 @@
+{
+  "ops": [
+    {
+      "op": "condEventCardOverload",
+      "why": "触发条件需检视刚打出的牌是否为过载牌（SelfCondition.IsOverloadCard），本地 cond 仅有 overloaded（当前锁定/过载），无法检视事件牌。",
+      "cards": [
+        "hs_bot_407"
+      ],
+      "semantics": "Trigger AFTER_PLAY_CARD FRIENDLY, Condition IsOverloadCard -> SummonTask BOT_102t x2 ALTERNATE。"
+    },
+    {
+      "op": "condHealedThisGameGE",
+      "why": "需要本局累计恢复生命值达到阈值（CheckThreshold GEQ），本地没有累计治疗计数器。",
+      "cards": [
+        "hs_dal_799"
+      ],
+      "semantics": "Battlecry Conditional CheckThreshold(GEQ, 治疗5) -> SummonCopyTask SOURCE RIGHT。"
+    },
+    {
+      "op": "summonCountFromOpponentDeckById",
+      "why": "需要统计敌方牌库中指定牌（BOT_511t 炸弹）数量并按条件召唤；本地没有牌库区域计数/过滤任务。",
+      "cards": [
+        "hs_dal_064"
+      ],
+      "semantics": "IncludeTask OP_DECK + FilterStackTask IsCardId BOT_511t + CountTask + NumberConditionTask GEQ4 -> FuncNumberTask 3 -> SummonTask GVG_110t x2 ALTERNATE。"
+    },
+    {
+      "op": "resurrectAllFriendlyByRace",
+      "why": "需要复活所有本局死亡的友方指定种族随从；本地 resurrect 随机取单个并可能重复，不能全部复活。",
+      "cards": [
+        "hs_icc_831"
+      ],
+      "semantics": "IncludeTask GRAVEYARD + FilterStackTask IsRace DEMON/IsDead + SummonCopyTask STACK true。"
+    },
+    {
+      "op": "condBoardHasAllTotems",
+      "why": "需要判断场上同时持有四种基础图腾（CS2_050/051/052/NEW1_009），本地 boardHasRace 无法匹配具体卡牌 id。",
+      "cards": [
+        "hs_loot_518"
+      ],
+      "semantics": "ConditionTask SOURCE: BoardZone 含全部四个基础图腾 -> SummonTask NEW1_010 (Al'Akir)。"
+    },
+    {
+      "op": "summonHistoryCountSpellsCostGE",
+      "why": "需要统计本局施放过的法力≥5 的法术数量并召唤对应数量 5/5 龙；本地 dynValue spellsCastThisGame 无法按费用过滤。",
+      "cards": [
+        "hs_loot_535"
+      ],
+      "semantics": "CustomTask: PlayHistory 中 SPELL 且 Cost≥5 的数量（受空位上限），逐条 enqueue 5/5 龙。"
+    },
+    {
+      "op": "condCthunAttackGE",
+      "why": "需要判断克苏恩攻击力≥10（RitualTask + CthunAttackTen），本地无克苏恩攻击状态。",
+      "cards": [
+        "hs_og_131"
+      ],
+      "semantics": "RitualTask + ConditionTask SOURCE CthunAttackTen -> SummonTask OG_131 RIGHT（双子皇帝另一只）。"
+    },
+    {
+      "op": "resurrectAllFriendlyDeathrattles",
+      "why": "需要复活所有本局死亡的友方带亡语随从；本地无对应群体复活任务。",
+      "cards": [
+        "hs_og_133"
+      ],
+      "semantics": "ComplexTask.SummonFriendlyDeathrattles()；ConsumesHistory。"
+    },
+    {
+      "op": "summonAnimalCompanions",
+      "why": "需要依次召唤动物伙伴 Huffer/Leokk/Misha；Leokk 的光环（其他友方随从+1 攻击）无法用 dyn 表达，本地衍生物也缺失。",
+      "cards": [
+        "hs_og_211"
+      ],
+      "semantics": "SummonCompanionTask 2/1/0：Misha 4/4 嘲讽、Leokk 2/2 光环 +1 攻击、Huffer 4/4 冲锋。"
+    },
+    {
+      "op": "condOverkill",
+      "why": "需要超杀判定（造成的伤害超过目标剩余生命）作为分支条件；本地没有超杀检测。",
+      "cards": [
+        "hs_trl_012",
+        "hs_trl_347"
+      ],
+      "semantics": "DamageTask 后 OverkillTask：图腾重击随机基础图腾；诱饵射击 SummonTask TRL_347t 5/5 魔暴龙。"
+    },
+    {
+      "op": "summonAllHandMatching",
+      "why": "需要把手牌中所有符合条件的随从全部召唤上场；本地 summon filter 只随机取一个。",
+      "cards": [
+        "hs_trl_259"
+      ],
+      "semantics": "IncludeTask HAND + FilterStackTask IsMinion -> SummonStackTask true。"
+    },
+    {
+      "op": "condHeroPowerDamageGE",
+      "why": "需要判断英雄技能累计造成 8 点伤害（CheckThreshold EQ），本地无英雄技能伤害累计状态。",
+      "cards": [
+        "hs_trl_316"
+      ],
+      "semantics": "Battlecry Conditional CheckThreshold(EQ, 技能伤害8) -> SummonTask TRL_316t (Ragnaros)。"
+    },
+    {
+      "op": "condElementalPlayedLastTurn",
+      "why": "需要判断上一回合打过元素牌（ElementalPlayedLastTurn），本地无该回合状态。",
+      "cards": [
+        "hs_ung_208"
+      ],
+      "semantics": "ConditionTask SOURCE ElementalPlayedLastTurn -> SummonTask UNG_208t LEFT + RIGHT（2/3 嘲讽元素 x2）。"
+    },
+    {
+      "op": "condTargetAtkCompare",
+      "why": "消灭需要按目标攻击力过滤（≤2 / ≥5 / ≤1）；本地 checkCond 没有 targetAtk 比较条件。LOOT_111 为战吼单目标，REQ_TARGET_MAX_ATTACK=1，目标攻击力≤1 才消灭，否则不应击杀；当前本地 destroy 不看攻击力，会误杀 4/5 白板。",
+      "cards": [
+        "hs_gil_124",
+        "hs_icc_830",
+        "hs_og_100",
+        "hs_loot_111"
+      ],
+      "semantics": "群体：IncludeTask ALLMINIONS + FilterStackTask IsTagValue ATK 2 LEQ（苔藓恐魔/暗言术骇）或 5 GEQ（安度因）+ DestroyTask STACK。单目标：LOOT_111 DestroyTask TARGET，PlayReq REQ_TARGET_MAX_ATTACK=1（targetAtkLE 1）。"
+    },
+    {
+      "op": "destroyKeepHighestAttack",
+      "why": "需要每个玩家保留攻击力最高的一个随从、其余全部消灭（平票随机）；本地 destroy 无法按攻击力筛选。",
+      "cards": [
+        "hs_at_078"
+      ],
+      "semantics": "FuncNumberTask: 两侧 BoardZone 分别取 AttackDamage 最高者（平票随机），其余 RecordDestroy + Destroy。"
+    },
+    {
+      "op": "destroyAdjacentAbsorbStats",
+      "why": "需要消灭两侧相邻随从并获得其攻击力/生命值（附魔吸收）；本地无相邻消灭+属性吸收任务。",
+      "cards": [
+        "hs_ex1_304"
+      ],
+      "semantics": "CustomTask: GetAdjacentMinions ToBeDestroyed + AddEnchantmentBlock EX1_304e 按相邻随从攻击/生命加成。"
+    },
+    {
+      "op": "destroyTargetResurrectFull",
+      "why": "需要消灭目标非传说随从并以满血复活回场；本地 destroy 与 resurrect 未组合，也没有非传说门槛。",
+      "cards": [
+        "hs_fp1_025"
+      ],
+      "semantics": "CustomTask: 消灭目标（非传说）后复活并补满生命，HeraldRules/SoldierFactor 处理。"
+    },
+    {
+      "op": "triggerWeaponDamageDestroyFrozen",
+      "why": "需要武器造成伤害时触发，消灭被冻结的受伤目标；本地没有武器伤害触发器。",
+      "cards": [
+        "hs_icc_236"
+      ],
+      "semantics": "Trigger DEAL_DAMAGE HERO, Condition EventTarget FROZEN -> DestroyTask EVENT_TARGET。"
+    },
+    {
+      "op": "battlecryEnchantPerSecret",
+      "why": "需要摧毁敌方奥秘并按摧毁数量获得 +1/+1；本地 buff 为固定 +1/+1，不随奥秘数量缩放。",
+      "cards": [
+        "hs_og_254"
+      ],
+      "semantics": "CountTask OP_SECRETS + AddEnchantmentTask OG_254e SOURCE true + MoveToGraveYard OP_SECRETS。"
+    },
+    {
+      "op": "condDefenderKilledAfterAttack",
+      "why": "需要己方攻击后判断被攻击随从是否已死亡（IsDefenderDead）作为后续条件；本地 afterHeroAttack 触发器缺少阵亡判定。",
+      "cards": [
+        "hs_og_300",
+        "hs_og_308"
+      ],
+      "semantics": "Trigger AFTER_ATTACK SELF cond IsDefenderDead：波戈蒙斯塔 AddEnchantment OG_300e +2/+2；巨型沙虫 SetGameTag EXHAUSTED 0（额外攻击）。"
+    },
+    {
+      "op": "deathrattleRevealBounceByMana",
+      "why": "亡语需要揭示双方牌库随从牌并按费用比较，满足才把自身移回手牌；本地无揭示/费用比较/条件回手任务。",
+      "cards": [
+        "hs_at_128"
+      ],
+      "semantics": "DeathrattleTask RevealTask(CopyTask SOURCE Zone.HAND)；己方牌费用较大时回手骷髅骑士。"
+    },
+    {
+      "op": "dormantConditionalReborn",
+      "why": "亡语需要进入休眠并在满足条件（2 只友方野兽死亡 / 一回合打 4 张牌）后复活本体；本地 dormant 仅标记自身休眠，无条件复活条目。",
+      "cards": [
+        "hs_gvg_035",
+        "hs_ung_065"
+      ],
+      "semantics": "CustomTask SummonEntry 休眠单位 + DormantDefinition 条件（玛洛恩：2 友方野兽死亡；瑟拉金：回合内 4 张牌）。"
+    },
+    {
+      "op": "transformFriendlyTreants",
+      "why": "需要把己方树人全部变形为 5/5 古树；本地 transform 无法对场上现有随从按种族过滤。",
+      "cards": [
+        "hs_trl_341"
+      ],
+      "semantics": "IncludeTask MINIONS + FilterStackTask IsTreant + ChangeEntityTask TRL_341t STACK（5/5 Ancient）。"
+    },
+    {
+      "op": "doppelgangster",
+      "why": "魅影歹徒特有：召唤两个自身复制，其亡语再召唤两个 1/1 树人；本地 summonCopy 无法表达复制+衍生亡语链。",
+      "cards": [
+        "hs_cfm_668"
+      ],
+      "semantics": "SpecificTask.Doppelgangster：本体两个复制；衍生物亡语召唤 2 个 1/1 Treant。"
+    },
+    {
+      "op": "kindredCopy",
+      "why": "延系：同类随从打出后复制自身；本地 cond sameTypePlayed 存在，但延系翻倍/事件时机未完整接通。",
+      "cards": [
+        "hs_dino_435"
+      ],
+      "semantics": "PowerTask kindredCopy：本局打出同类（minion）后召唤自身复制。"
+    },
+    {
+      "op": "triggerFriendlyPlayExcludeSelf",
+      "why": "友方出牌/出随从触发器需要排除触发者自身（事件源 ≠ 自身）；本地 onPlayMinion/onCardPlayed 会在自身进场时触发一次，导致多出复制/衍生物。",
+      "cards": [
+        "hs_loot_329",
+        "hs_ex1_614"
+      ],
+      "semantics": "Trigger AFTER_PLAY_MINION / PLAY_CARD, TriggerSource.FRIENDLY，事件源不得是触发随从自身；LOOT_329 复制 EVENT_SOURCE，EX1_614 召唤 EX1_614t。"
+    },
+    {
+      "op": "destroyAllThenSummonPerSideCount",
+      "why": "先消灭全场随从，再按双方各自被消灭数量分别召唤等量树人；本地无法按区域计数并分组召唤。",
+      "cards": [
+        "hs_fp1_019"
+      ],
+      "semantics": "CountTask MINIONS / OP_MINIONS -> DestroyTask ALLMINIONS true -> 两侧各自 EnqueueNumberTask SummonTask FP1_019t（一侧为 0 不影响另一侧）。"
+    }
+  ],
+  "blocked": [
+    {
+      "hsKey": "hs_dal_256ts",
+      "hsId": "DAL_256ts",
+      "name": "森林的援助",
+      "reason": "本地卡表 hs-full-data.js 不存在该 hsId，ss-port 无法覆盖；双生法术衍生物待主控补卡。"
+    },
+    {
+      "hsKey": "hs_cfm_668t",
+      "hsId": "CFM_668t",
+      "name": "魅影歹徒",
+      "reason": "本地卡表不存在该 hsId，无法覆盖。"
+    },
+    {
+      "hsKey": "hs_cfm_668t2",
+      "hsId": "CFM_668t2",
+      "name": "魅影歹徒",
+      "reason": "本地卡表不存在该 hsId，无法覆盖。"
+    },
+    {
+      "hsKey": "hs_drg_056",
+      "hsId": "DRG_056",
+      "name": "空降歹徒",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_drg_104",
+      "hsId": "DRG_104",
+      "name": "齐恩瓦拉",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_drg_207",
+      "hsId": "DRG_207",
+      "name": "深渊召唤者",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_drg_209",
+      "hsId": "DRG_209",
+      "name": "扭曲巨龙泽拉库",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_drg_217",
+      "hsId": "DRG_217",
+      "name": "巨龙的兽群",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_ex1_112",
+      "hsId": "EX1_112",
+      "name": "格尔宾·梅卡托克",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_uld_137",
+      "hsId": "ULD_137",
+      "name": "园艺侏儒",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_uld_162",
+      "hsId": "ULD_162",
+      "name": "怪盗征募官",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_uld_705",
+      "hsId": "ULD_705",
+      "name": "魔古信徒",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_uld_713",
+      "hsId": "ULD_713",
+      "name": "飞蝗虫群",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_uld_269",
+      "hsId": "ULD_269",
+      "name": "卑劣的回收者",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_drg_076",
+      "hsId": "DRG_076",
+      "name": "无面腐蚀者",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_uld_720",
+      "hsId": "ULD_720",
+      "name": "血誓雇佣兵",
+      "reason": "SS Power/Trigger 为注释 TODO（null），无权威效果可移植。"
+    },
+    {
+      "hsKey": "hs_gil_801",
+      "hsId": "GIL_801",
+      "name": "急速冷冻",
+      "reason": "本地已实现：目标已冻结则消灭、否则冻结，与 SS ConditionTask IsFrozen 分支一致；剩余差异待主控复跑确认，未写覆盖。"
+    },
+    {
+      "hsKey": "hs_icc_832",
+      "hsId": "ICC_832",
+      "name": "污染者玛法里奥",
+      "reason": "SS CardDef() 未挂载 PowerTask（抉择分支未实现），无权威效果可移植；待 SoloStone 补全。"
+    },
+    {
+      "hsKey": "hs_drg_258",
+      "hsId": "DRG_258",
+      "name": "庇护",
+      "reason": "SS Power/Trigger 为注释 TODO（null），支线条件与奖励均未实现，无权威效果可移植。"
+    }
+  ]
+}

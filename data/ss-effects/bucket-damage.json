@@ -1,0 +1,507 @@
+{
+ "meta": {
+  "bucket": "damage-freeze-armor-heal-destroy-weapon-random",
+  "source": "third_party/SoloStone/engine/SabberStoneCore/src/CardSets/**",
+  "author": "bucket-damage"
+ },
+ "cards": {
+  "hs_at_003": {
+   "hsId": "AT_003",
+   "effects": [
+    {
+     "op": "powerBonus",
+     "t": "friendlyHero",
+     "v": 1,
+     "trigger": "battlecry"
+    }
+   ],
+   "target": null,
+   "note": "SS Aura(AuraType.HERO, HEROPOWER_DAMAGE ADD 1)；引擎以 powerBonus 战吼为英雄技能加伤（光环随随从死亡失效为引擎待补项）"
+  },
+  "hs_brm_015": {
+   "hsId": "BRM_015",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "allMinions",
+     "v": 3,
+     "trigger": "spell",
+     "cond": {
+      "k": "heroHpLE",
+      "who": "self",
+      "v": 12
+     }
+    },
+    {
+     "op": "damage",
+     "t": "allMinions",
+     "v": 1,
+     "trigger": "spell",
+     "cond": {
+      "k": "heroHpGT",
+      "who": "self",
+      "v": 12
+     }
+    }
+   ],
+   "note": "SS Conditional SelfCondition.IsHealth(12,LEQ): DamageTask(3, ALLMINIONS, true) 否则 DamageTask(1, ALLMINIONS, true)"
+  },
+  "hs_brm_016": {
+   "hsId": "BRM_016",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "enemyHero",
+     "v": 2,
+     "trigger": "onSelfDamaged"
+    }
+   ],
+   "note": "SS Trigger TAKE_DAMAGE SELF → DamageTask(2, OP_HERO)"
+  },
+  "hs_cs2_042": {
+   "hsId": "CS2_042",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 3,
+     "trigger": "battlecry"
+    }
+   ],
+   "target": "anyCharacter",
+   "note": "SS DamageTask(3, TARGET)"
+  },
+  "hs_drg_223": {
+   "hsId": "DRG_223",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 5,
+     "trigger": "battlecry",
+     "cond": {
+      "k": "overloaded"
+     }
+    }
+   ],
+   "target": "anyCharacter",
+   "note": "SS CumuloMaximus: HasOverloadedMana(OverloadLocked/Owed>0) 时对目标造成 5 点伤害"
+  },
+  "hs_gvg_009": {
+   "hsId": "GVG_009",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "bothHeroes",
+     "v": 3,
+     "trigger": "battlecry"
+    }
+   ],
+   "target": null,
+   "note": "SS DamageTask(3, HEROES) 对双方英雄造成 3 点伤害"
+  },
+  "hs_icc_314t8": {
+   "hsId": "ICC_314t8",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "allEnemies",
+     "v": 3,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(3, ENEMIES, true)"
+  },
+  "hs_loe_007": {
+   "hsId": "LOE_007",
+   "effects": [
+    {
+     "op": "addToHand",
+     "t": "self",
+     "cardId": "hs_loe_007t",
+     "to": "enemy",
+     "trigger": "spell"
+    }
+   ],
+   "target": null,
+   "note": "SS AddCardTo(LOE_007t, OP_HAND)；2 点伤害由衍生物 LOE_007t 在对手回合开始时触发，不在本卡效果内"
+  },
+  "hs_loot_132": {
+   "hsId": "LOOT_132",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 6,
+     "trigger": "battlecry",
+     "cond": {
+      "k": "targetRace",
+      "race": "dragon"
+     }
+    }
+   ],
+   "target": "anyMinion",
+   "note": "SS DamageTask(6, TARGET)，REQ_TARGET_WITH_RACE dragon"
+  },
+  "hs_ung_057t1": {
+   "hsId": "UNG_057t1",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "target": "anyCharacter",
+   "note": "SS DamageTask(1, TARGET, true)"
+  },
+  "hs_ung_087": {
+   "hsId": "UNG_087",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "friendlyHero",
+     "v": 3,
+     "trigger": "onSelfDamaged"
+    }
+   ],
+   "note": "SS Trigger TAKE_DAMAGE SELF → DamageTask(3, HERO) 对自身英雄造成 3 点伤害"
+  },
+  "hs_ung_803": {
+   "hsId": "UNG_803",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "bothHeroes",
+     "v": 1,
+     "trigger": "battlecry"
+    }
+   ],
+   "target": null,
+   "note": "SS DamageTask(1, HEROES)"
+  },
+  "hs_cfm_021": {
+   "hsId": "CFM_021",
+   "effects": [
+    {
+     "op": "freeze",
+     "t": "target",
+     "trigger": "spell"
+    }
+   ],
+   "target": "enemyCharacter",
+   "note": "SS ComplexTask.Freeze(TARGET)，REQ_ENEMY_TARGET"
+  },
+  "hs_dal_577": {
+   "hsId": "DAL_577",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 2,
+     "trigger": "spell",
+     "cond": {
+      "k": "targetFrozen"
+     }
+    },
+    {
+     "op": "freeze",
+     "t": "target",
+     "trigger": "spell"
+    }
+   ],
+   "target": "anyMinion",
+   "note": "SS 目标已冻结→DamageTask(2,TARGET,true)；否则 Freeze(TARGET)。先结算伤害判定再冻结，避免条件被前置冻结误触发"
+  },
+  "hs_dal_577ts": {
+   "hsId": "DAL_577ts",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 2,
+     "trigger": "spell",
+     "cond": {
+      "k": "targetFrozen"
+     }
+    },
+    {
+     "op": "freeze",
+     "t": "target",
+     "trigger": "spell"
+    }
+   ],
+   "target": "anyMinion",
+   "note": "双生法术衍生物，效果同 DAL_577"
+  },
+  "hs_icc_058": {
+   "hsId": "ICC_058",
+   "effects": [
+    {
+     "op": "freeze",
+     "t": "target",
+     "trigger": "battlecry"
+    }
+   ],
+   "target": "enemyCharacter",
+   "note": "SS ComplexTask.Freeze(TARGET)"
+  },
+  "hs_icc_855": {
+   "hsId": "ICC_855",
+   "effects": [
+    {
+     "op": "freeze",
+     "t": "otherFriendlyMinions",
+     "trigger": "battlecry"
+    }
+   ],
+   "target": null,
+   "note": "SS ComplexTask.Freeze(MINIONS_NOSOURCE) 冻结自己以外的友方随从"
+  },
+  "hs_ung_205": {
+   "hsId": "UNG_205",
+   "effects": [
+    {
+     "op": "freeze",
+     "t": "target",
+     "trigger": "battlecry"
+    }
+   ],
+   "target": "enemyCharacter",
+   "note": "SS ComplexTask.Freeze(TARGET)"
+  },
+  "hs_cfm_716": {
+   "hsId": "CFM_716",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "anyDamagedMinion",
+     "v": 3,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS Include ALLMINIONS → Filter IsDamaged → DamageTask(3, STACK, true)",
+   "target": null
+  },
+  "hs_cs1_130": {
+   "hsId": "CS1_130",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 2,
+     "trigger": "spell"
+    }
+   ],
+   "target": "anyMinion",
+   "note": "SS DamageTask(2, TARGET, true)"
+  },
+  "hs_dal_770": {
+   "hsId": "DAL_770",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 10,
+     "trigger": "battlecry",
+     "cond": {
+      "k": "maxManaGE",
+      "v": 10
+     }
+    }
+   ],
+   "target": "anyMinion",
+   "note": "SS Conditional IsManaCrystalFull → DamageTask(10, TARGET) | 备注：SS 探针沙箱中 Conditional(IsManaCrystalFull) 未触发（SS 后态未消灭目标），本地按真实规则保留 maxManaGE10 条件"
+  },
+  "hs_icc_055": {
+   "hsId": "ICC_055",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 2,
+     "trigger": "spell"
+    }
+   ],
+   "target": "anyMinion",
+   "kw": [
+    "lifesteal"
+   ],
+   "note": "SS DamageTask(2, TARGET, true)，吸血"
+  },
+  "hs_icc_238": {
+   "hsId": "ICC_238",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 1,
+     "trigger": "onPlayMinion"
+    }
+   ],
+   "note": "SS Trigger AFTER_PLAY_MINION FRIENDLY → DamageTask(1, EVENT_SOURCE)，对刚打出的友方随从造成 1 点伤害 | v6.6: onPlayMinion 排除自身（SS 探针后态 1/3）"
+  },
+  "hs_ung_084": {
+   "hsId": "UNG_084",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 2,
+     "trigger": "battlecry"
+    }
+   ],
+   "target": "anyCharacter",
+   "note": "SS DamageTask(2, TARGET)",
+   "hp": 3
+  },
+  "hs_bot_059": {
+   "hsId": "BOT_059",
+   "effects": [
+    {
+     "op": "armor",
+     "t": "friendlyHero",
+     "v": 2,
+     "trigger": "onSelfDamaged"
+    }
+   ],
+   "note": "SS Trigger TAKE_DAMAGE SELF → ArmorTask(2)"
+  },
+  "hs_ex1_402": {
+   "hsId": "EX1_402",
+   "effects": [
+    {
+     "op": "armor",
+     "t": "friendlyHero",
+     "v": 1,
+     "trigger": "onFriendlyDamaged"
+    }
+   ],
+   "note": "SS Trigger TAKE_DAMAGE MINIONS → ArmorTask(1)，友方随从受伤后获得 1 护甲"
+  },
+  "hs_ex1_410": {
+   "hsId": "EX1_410",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 0,
+     "vd": "heroArmor",
+     "trigger": "spell"
+    }
+   ],
+   "target": "anyMinion",
+   "note": "SS GetGameTag ARMOR HERO → DamageNumberTask(TARGET, true)，伤害=自身当前护甲值"
+  },
+  "hs_uld_272": {
+   "hsId": "ULD_272",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "allEnemies",
+     "v": 1,
+     "trigger": "spell"
+    },
+    {
+     "op": "heal",
+     "t": "allFriendlyCharacters",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(1, ENEMIES, true) + HealTask(1, FRIENDS)"
+  },
+  "hs_icc_314t6": {
+   "hsId": "ICC_314t6",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "friendlyHero",
+     "v": 0,
+     "vd": "targetHp",
+     "trigger": "spell"
+    },
+    {
+     "op": "destroy",
+     "t": "target",
+     "trigger": "spell"
+    }
+   ],
+   "target": "anyMinion",
+   "note": "SS 消灭目标，自身英雄受到目标当前生命值伤害；先取 targetHp 再 Destroy，避免消灭后生命值归零"
+  },
+  "hs_uld_165": {
+   "hsId": "ULD_165",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "friendlyHero",
+     "v": 0,
+     "vd": "targetHp",
+     "trigger": "battlecry"
+    },
+    {
+     "op": "destroy",
+     "t": "target",
+     "trigger": "battlecry"
+    }
+   ],
+   "target": "anyMinion",
+   "note": "SS Riftcleaver.Configure: Destroy 目标，DamageTask(Health, HERO)；先取 targetHp 再消灭"
+  },
+  "hs_cs2_037": {
+   "hsId": "CS2_037",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 1,
+     "trigger": "spell"
+    },
+    {
+     "op": "freeze",
+     "t": "target",
+     "trigger": "spell"
+    }
+   ],
+   "target": "enemyCharacter",
+   "note": "SS DamageTask(1, TARGET, true) + ComplexTask.Freeze(TARGET)"
+  },
+  "hs_ung_940t8": {
+   "hsId": "UNG_940t8",
+   "effects": [
+    {
+     "op": "setHeroHp",
+     "t": "friendlyHero",
+     "v": 40,
+     "trigger": "battlecry"
+    }
+   ],
+   "target": null,
+   "kw": [
+    "taunt"
+   ],
+   "note": "SS SetGameTag(HEALTH,40,HERO) + SetGameTag(DAMAGE,0,HERO)，将英雄生命值变为 40"
+  },
+  "hs_cs1_112": {
+   "hsId": "CS1_112",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "allEnemies",
+     "v": 2,
+     "trigger": "spell"
+    },
+    {
+     "op": "heal",
+     "t": "allFriendlyCharacters",
+     "v": 2,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(2, ENEMIES, true) + HealTask(2, FRIENDS)",
+   "cost": 5
+  }
+ }
+}

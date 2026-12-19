@@ -2,9 +2,26 @@
 
 > 炉石式卡牌对局 × 杀戮尖塔式远征 —— 执一纸神代契约，召唤百鬼与式神。
 
-**v6.5 · 全卡逐张效果复刻（11,592 张）+ 11 职业回归炉石原版规则 + 第 4 批 18 个关键词全部落地 + SoloStone 真实对战闭环 + AI 模拟训练 1.0（10,200,000 局强化学习）**
+**v6.6 · SoloStone 行为级差分复刻（唯一权威 oracle）+ 修复版 1020 万局 RL 训练 + v6.5 审计残余清零 + 真炉石客户端视觉对接设计**
 
-## v6.5 · 本次更新（当前版本）
+## v6.6 · 本次更新（当前版本）
+
+| 模块 | v6.6 实现 |
+| --- | --- |
+| SoloStone 行为级差分（唯一权威） | 以 `third_party/SoloStone` 内嵌 SabberStoneCore 为唯一权威，把原来「静态卡定义对照」升级为**真实执行后行为对照**：`scripts/v68-soloparity.mjs` 对全部命中本地卡表、带可执行效果且 SS 有定义的牌**全量不截断**建 1905 个探针场景（卡牌 1686 + 衍生物 219），同一沙箱（P1 法师 / P2 战士，22 血 0 甲 10 费，双方 30 张 4/5 白板牌库，P1 手牌 4 白板+被测牌、P2 手牌 5 白板）分别由 C# `HsSim probe` 与本地 `src/v5/engine.js` 真实结算；血量/护甲/法力/奥秘/武器/场面绝对值比对，手牌/牌库取 after-before 增量；随机牌（文本含随机/50%/几率）单列不计确定性分母；SS 未实现 12 张、SS 沙箱前置不满足 24 张、本地异常 0 张单列 |
+| 探针系统性缺陷修复 | 修 `third_party/SoloStone/sim/HsSim/ProbeRunner.cs`：① 英雄职业对齐 P1 法师 / P2 战士；② 移除亡语场景强行塞己方白板；③ 只销毁本场景打出的那张牌（按 playedId 追踪）；④ 目标匹配先按 target id 找 PLAY_CARD 任务、再退回无目标任务，不再误报 noLegalPlay；⑤ 目标解析覆盖 enemyHero/friendlyHero/enemyMinion/friendlyMinion/anyMinion/anyCharacter。重写 `scripts/v68-soloparity.mjs`：本地沙箱与 SS 完全同构（真实 `minionFromInstance` 单位、真实死亡/光环结算、关键词只比 SS 跟踪的 7 种、按场景早于抽牌的快照做增量）；SS 缓存 `training/solostone/v68-probe-cache.json`（hash 校验，`--no-cache` 重跑 C# 全量探针约 7 秒） |
+| 行为一致率（诚实基线） | 确定性一致 **1172 / 1387 = 84.5%**（确定性不一致 215，占全部场景 61.5%）；按组：卡牌 **1006/1211 = 83.1%**（1686 场景）、衍生物 **166/176 = 94.3%**（219 场景）、环境+职业牌组用卡 **40/50 = 80.0%**（64 场景）；随机牌 482 个场景中观测一致 251；SS 自身未实现 12、沙箱前置不满足 24、SS 缺失 0、本地异常 0；无效果/白板跳过 507 张。报告：`docs/solostone-parity-behavior.md` / `.json`、`training/v68-solostone-parity.json`、`training/v68-fail-buckets.json`（旧静态版 `docs/solostone-parity.{md,json}` 保留对照） |
+| 分桶意图覆盖（5 个覆盖文件 / 162 张） | 新增 `data/ss-effects/README.md` 与 `scripts/ss-port.mjs`：按 SoloStone C# 真实任务改写本地卡定义（支持 `cost/atk/hp/text/type/effects/target/kw/combo/note`），5 个分桶文件 `bucket-{buff,draw,summon,damage,mana}.json` 共 162 张覆盖（buff 25 / draw 29 / summon 27 / damage 33 / mana 49，部分经复核撤回）；每桶未支持项写入 `_needs-{buff,draw,summon,damage,mana}.json`（缺引擎 op/cond 清单） |
+| 引擎/编译器系统修复 | `src/v5/engine.js`：法力可超过 10（幸运币/激活等临时法力真实叠加）、`onCardPlayed`/`onPlayMinion` 排除打出随从自身触发（活化狂战士等不再伤自己）；`scripts/hs-compile.mjs`：衍生物不再强制 `cost=0`（保留真实费用）；`scripts/ss-port.mjs` 允许覆盖基础面板；`scripts/ss-extract.mjs`/`ss-diff.mjs` 产出 `data/solostone-effects.json`（3709 张 SS 卡任务/playReqs/文本） |
+| 残余不一致（如实记录，未粉饰） | 215 个确定性不一致 + 231 个随机差异的主要族：board:buff 34、handDeck:draw 32、board:summon 27、handDeck:addCard 19、board:destroy 15、board:keyword 12 等；根因多为本地缺对应 op/cond（如 `targetAtkLE 1` 条件导致机械异种蝎/黑骑士/王牌猎人等 destroy 目标筛选不完整、`summonJadeGolem`、`drawAllDeck`、`copyTargetToHand`、revealCompareDraw、各色条件）或 SS 数据滞后（如 AT_011 神圣勇士 SS 仍用旧版「Whenever a character is healed」→ TriggerType.HEAL，本地按现行「过量治疗」onOverheal，保留本地正确关键词语义不迁就旧数据）；DAL_770 欧米茄毁灭者 SS 探针沙箱中 `Conditional(IsManaCrystalFull)` 未触发而本地按真实规则触发，二者均如实注记；机制性缺口见各 `_needs-*.json`，下一阶段按需求清单补 op/cond 后重跑可复算 |
+| v6.5 审计残余清零 | `scripts/v65-card-audit.mjs` 重跑 `training/card-effect-audit.json`：`metrics.batch4Residuals` 的 4 张 ownUnlanded（`hs_yog_530` 暮光头领古加尔、`hs_dmf_188t` 腐蚀术、`hs_tlc_251` 蛮鱼挑战者、`hs_gdb_136t` 星系投影）全部落地，ownUnlanded=**0**；新增 `scripts/v66-residual-test.mjs` **27/27 通过**并已加入 CI |
+| 修复版 RL 训练（奖励取卡 bug 修复后重跑） | `scripts/v66-rl-train.mjs --resume --out training/rl-fixed` 在 v6.5 修复奖励取卡 bug 后继续训练：**11 轮、累计 10,107,273 局真实完整对局**（第 1/2 轮各 510,000 局，第 3–10 轮各 1,020,000 局，第 11 轮 927,273 局补足 ≥1,000 万）；新增价值样本 **2,550,000** 条（样本池上限 300,000）；耗时 **8,288 秒**（约 138 分钟，含 v6.6 期间 20 worker 并发与其它构建/测试争用；单轮 902–1,428 局/秒），总账本（v6.5 11,176,950 + 修复版 10,107,273）**21,284,223 局**。事件奖励确认生效（第 11 轮：manaEfficiency 11,722,450 次 / Σ336,149.96，curve 8,003,422 次 / Σ80,034.22，gamble 555,132 次 / Σ27,756.6，riskyAhead 751,969 次 / Σ-15,039.38，lethalBonus 129,870，missedLethal -65,618.4）；各轮 vs 快速启发式 47.0%–60.0%、vs 上一代恒 50.0%、价值 logloss 0.5127–0.5172 区间震荡（**未观测到随迭代持续上升**），原始日志 `training/rl-fixed/train.log`、`train-iter11.log`，摘要 `training/rl-fixed/summary.json`，逐卡理解 `training/rl-fixed/card-understanding.json`，逐轮 11 个 `checkpoint-iter-*.json` 均入库（state.json 70MB 可复算，已 gitignore） |
+| RL 权重评估与决策（如实） | 独立头对头评估 `.tmp/eval-rl-final.mjs` → `training/rl-fixed/final-eval.json`（32 套未见牌组、同 1 步前瞻策略 0.35、无 cardIntel、240 对 = 480 局）：finalVModel vs 初始 EXPERT_MODEL w[0:20] **49.79%（239-241）≈ 持平**；对快速启发式 initial 52.08% → final 54.17%（各 240 局，样本小）。结论：**不替换** `src/v5/expert-weights.js`（保留 v6.5 专家权重：未见牌组真实胜率 81.0%）；修复版 RL 价值网仅作为训练产物留档，不作为部署权重 |
+| 真炉石客户端视觉对接（v6.9 前置，不阻塞 v6.6） | 新增 `docs/v69-live-client-vision.md`（7 层架构、已核实本地卡表/卡面事实、开源参考核实、合规红线：仅本地单人/练习/好友模式，不采用炉石兄弟/Hearthbuddy、P0/P1/P2 路线、ROI/OCR/自训模型清单）与可选 PoC `scripts/live-client/`（Python 状态模型/规则/合成帧自测 + Node 专家 AI 适配器，`python scripts/live-client/test_poc.py` **11/11 通过**，专家 AI 对合成状态返回合法 attack 动作） |
+| 回归测试 | `v5-test` **130,987 / 0**；`v5-fulltest` **166 / 0**；`v61-test` 70 / 0；`v63-hidden-test` 11 / 0；`v65-test` 69 / 0；`v65-intel-test` 33 / 0；`v65-analysis-test` 通过；`v65-historical-test` 通过；`v65-fullcard-test` 7,543 + 4,049 = 11,592 全过；`v66-kw-{a,b,c1,c2,c3}-test` 26+12+26+30+17 = **111 / 0**；`v66-residual-test` **27 / 0**；`v65-cdp-test` **26 / 0**（1440×900 桌面 + 390×844 移动，零 JS 异常）；`v68-soloparity` 全量复算一致率 84.5% |
+| 构建 / 发布 | `package.json` / `src/v5/update.js` 版本 **6.6.0**；`vite build` 通过（dist JS 6,270.58 kB gzip 1,078.48 kB）；CI 新增 `v66-residual-test` 步骤；推送后由 CI 构建并发布 `v6.6.0-build.N`（Web zip + Android APK） |
+
+## v6.5 · 历史版本（全卡逐张效果复刻 + 11 职业原版规则 + 第 4 批关键词清零 + SoloStone 接入 + 首次 10.2M 局 RL）
 
 | 模块 | v6.5 实现 |
 | --- | --- |

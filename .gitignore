@@ -34,6 +34,13 @@ Thumbs.db
 # v6.2 高清卡面（由 scripts/fetch-hd-cardart.py 在本地 / CI 重新生成，不入库）
 public/v5/cardart-hd/
 
+# v6.6：修复版 RL 主训练的大体积中间状态（可复算，不入库；摘要/逐轮检查点/逐卡理解表入库）
+training/rl-fixed/state.json
+!training/rl-fixed/*.log
+!training/rl-fixed/**/*.log
+# v6.6：SoloStone 跨引擎探针原始输出（可由 scripts/v68-soloparity.mjs 复算）
+training/solostone/v68-probe-raw.json
+
 # v6.5 第 3 批：SoloStone 第三方源码（AGPL-3.0，约 74MB）不入库；仓库只保留补丁与说明文档
 third_party/SoloStone/
 # v6.7 AI 训练 1.0：RL 大体积中间状态（可复算，不入库；检查点 / 摘要 / 逐卡理解表入库）

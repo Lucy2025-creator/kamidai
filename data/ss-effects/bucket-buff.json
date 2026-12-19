@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "bucket": "board:buff / board:addCard / handDeck:mana / handDeck:keyword / handDeck:heal",
+    "source": "third_party/SoloStone/engine/SabberStoneCore/src/CardSets/*.cs + Tasks/*.cs + facts/violet-hold-2026-09.json",
+    "author": "bucket-buff"
+  },
+  "cards": {
+    "hs_cfm_809": {
+      "hsId": "CFM_809",
+      "effects": [
+        {
+          "op": "addKw",
+          "t": "self",
+          "kw": "charge",
+          "trigger": "battlecry",
+          "cond": { "k": "handEmpty", "who": "enemy" }
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: PowerTask = ConditionTask(SOURCE, IsOpHandEmpty) -> FlagTask(true, Charge(SOURCE))"
+    },
+    "hs_cfm_810": {
+      "hsId": "CFM_810",
+      "effects": [
+        {
+          "op": "addKw",
+          "t": "self",
+          "kw": "charge",
+          "trigger": "battlecry",
+          "cond": { "k": "cardsInHandGE", "who": "enemy", "v": 6 }
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: ConditionTask(SOURCE, IsOpZoneCount(Zone.HAND, 6, GEQ)) -> FlagTask(true, Charge(SOURCE))"
+    },
+    "hs_cs2_122": {
+      "hsId": "CS2_122",
+      "hp": 2,
+      "effects": [
+        {
+          "op": "buff",
+          "t": "otherFriendlyMinions",
+          "v": 0,
+          "x": { "atk": 1, "hp": 0 },
+          "trigger": "aura"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: Aura(BOARD_EXCEPT_SOURCE, CS2_122e), enchant +1 Attack; probe 面板 2/2"
+    },
+    "hs_cs2_146": {
+      "hsId": "CS2_146",
+      "effects": [
+        {
+          "op": "addKw",
+          "t": "self",
+          "kw": "charge",
+          "trigger": "aura",
+          "cond": { "k": "hasWeapon" }
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: AdaptiveEffect(IsWeaponEquiped, GameTag.CHARGE) — has Charge while a weapon is equipped"
+    },
+    "hs_cs2_222": {
+      "hsId": "CS2_222",
+      "atk": 6,
+      "hp": 6,
+      "effects": [
+        {
+          "op": "buff",
+          "t": "otherFriendlyMinions",
+          "v": 0,
+          "x": { "atk": 1, "hp": 1 },
+          "trigger": "aura"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: Aura(BOARD_EXCEPT_SOURCE, CS2_222o), enchant +1/+1; probe 面板 6/6"
+    },
+    "hs_drg_030": {
+      "hsId": "DRG_030",
+      "effects": [
+        {
+          "op": "buff",
+          "t": "anyMinion",
+          "v": 0,
+          "x": { "atk": 1, "hp": 0 },
+          "trigger": "spell"
+        }
+      ],
+      "target": "anyMinion",
+      "kw": [],
+      "note": "SoloStone: InfoCardId DRG_030e; facts text 'Give a minion +1 Attack.' Invoke Galakrond."
+    },
+    "hs_drg_063": {
+      "hsId": "DRG_063",
+      "effects": [
+        {
+          "op": "buff",
+          "t": "self",
+          "v": 0,
+          "x": { "atk": 4, "hp": 4 },
+          "trigger": "battlecry",
+          "cond": { "k": "boardHasRace", "who": "enemy", "race": "dragon" }
+        },
+        {
+          "op": "addKw",
+          "t": "self",
+          "kw": "rush",
+          "trigger": "battlecry",
+          "cond": { "k": "boardHasRace", "who": "enemy", "race": "dragon" }
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: InfoCardId DRG_063e; facts 'If your opponent controls a Dragon, gain +4/+4 and Rush.' Enchant DRG_063e = +4/+4 and Rush."
+    },
+    "hs_drg_215": {
+      "hsId": "DRG_215",
+      "effects": [
+        {
+          "op": "buff",
+          "t": "allFriendlyMinions",
+          "v": 0,
+          "x": { "atk": 1, "hp": 1 },
+          "trigger": "spell"
+        }
+      ],
+      "target": null,
+      "kw": ["overload"],
+      "note": "SoloStone: enchant DRG_215e +1/+1; Overload 1 (card.overload=1 already present)"
+    },
+    "hs_drg_233": {
+      "hsId": "DRG_233",
+      "effects": [
+        {
+          "op": "buff",
+          "t": "target",
+          "v": 0,
+          "x": { "atk": 1, "hp": 2 },
+          "trigger": "spell"
+        },
+        {
+          "op": "addKw",
+          "t": "target",
+          "kw": "divineShield",
+          "trigger": "spell",
+          "cond": { "k": "handHasRace", "race": "dragon" }
+        }
+      ],
+      "target": "anyMinion",
+      "kw": [],
+      "note": "SoloStone: enchant DRG_233e +1/+2; facts 'Give it Divine Shield if you're holding a Dragon.'"
+    },
+    "hs_drg_250": {
+      "hsId": "DRG_250",
+      "effects": [
+        {
+          "op": "buff",
+          "t": "allFriendlyMinions",
+          "v": 0,
+          "x": { "atk": 1, "hp": 0 },
+          "trigger": "spell"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: enchant DRG_250e +1 Attack; Invoke Galakrond."
+    },
+    "hs_ex1_044": {
+      "hsId": "EX1_044",
+      "effects": [
+        {
+          "op": "buff",
+          "t": "self",
+          "v": 0,
+          "x": { "atk": 1, "hp": 1 },
+          "trigger": "onCardPlayed"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: Trigger PLAY_CARD (friendly), AddEnchantmentTask EX1_044e = Ongoing AttackHealth_N(1)"
+    },
+    "hs_ex1_058": {
+      "hsId": "EX1_058",
+      "effects": [
+        {
+          "op": "addKw",
+          "t": "adjacent",
+          "kw": "taunt",
+          "trigger": "battlecry"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: IncludeAdjacentTask(SOURCE) + ComplexTask.Taunt(STACK)；自身不带嘲讽"
+    },
+    "hs_ex1_187": {
+      "hsId": "EX1_187",
+      "atk": 5,
+      "hp": 5,
+      "effects": [
+        {
+          "op": "buff",
+          "t": "self",
+          "v": 0,
+          "x": { "atk": 2, "hp": 2 },
+          "trigger": "onSpellCast"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: Trigger CAST_SPELL friendly, enchant EX1_187e = Ongoing AttackHealth_N(2); probe 面板 5/5"
+    },
+    "hs_ex1_399": {
+      "hsId": "EX1_399",
+      "hp": 7,
+      "effects": [
+        {
+          "op": "buff",
+          "t": "self",
+          "v": 0,
+          "x": { "atk": 3, "hp": 0 },
+          "trigger": "onSelfDamaged"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: Trigger TAKE_DAMAGE self, enchant EX1_399e = Ongoing Attack_N(3); base 2/7 per facts"
+    },
+    "hs_gil_565": {
+      "hsId": "GIL_565",
+      "effects": [
+        {
+          "op": "addKw",
+          "t": "self",
+          "kw": "lifesteal",
+          "trigger": "battlecry",
+          "cond": { "k": "heroDamagedThisTurn" }
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: ConditionTask(SOURCE, IsMyHeroDamagedThisTurn) -> SetGameTagTask(LIFESTEAL, 1, SOURCE)"
+    },
+    "hs_gil_650": {
+      "hsId": "GIL_650",
+      "effects": [
+        {
+          "op": "addKw",
+          "t": "otherFriendlyMinions",
+          "kw": "rush",
+          "trigger": "aura"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: Aura(BOARD_EXCEPT_SOURCE, GIL_650e), enchant grants Rush"
+    },
+    "hs_kar_037": {
+      "hsId": "KAR_037",
+      "effects": [
+        {
+          "op": "buff",
+          "t": "self",
+          "v": 0,
+          "x": { "atk": 1, "hp": 1 },
+          "trigger": "battlecry",
+          "cond": { "k": "boardHasType", "who": "self", "type": "secret" }
+        },
+        {
+          "op": "addKw",
+          "t": "self",
+          "kw": "taunt",
+          "trigger": "battlecry",
+          "cond": { "k": "boardHasType", "who": "self", "type": "secret" }
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: ConditionTask(SOURCE, IsControllingSecret) -> AddEnchantmentTask KAR_037t(SOURCE) + Taunt(SOURCE); KAR_037t = +1/+1 and Taunt"
+    },
+    "hs_tt_004": {
+      "hsId": "tt_004",
+      "atk": 2,
+      "effects": [
+        {
+          "op": "buff",
+          "t": "self",
+          "v": 0,
+          "x": { "atk": 1, "hp": 0 },
+          "trigger": "onAnyDeath"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: Trigger DEATH ALL_MINIONS, enchant tt_004o = Ongoing Attack_N(1); base 2/3 per facts"
+    },
+    "hs_uld_143": {
+      "hsId": "ULD_143",
+      "effects": [
+        {
+          "op": "buff",
+          "t": "target",
+          "v": 0,
+          "x": { "atk": 4, "hp": 4 },
+          "trigger": "spell"
+        },
+        {
+          "op": "addKw",
+          "t": "target",
+          "kw": "divineShield",
+          "trigger": "spell"
+        },
+        {
+          "op": "addKw",
+          "t": "target",
+          "kw": "taunt",
+          "trigger": "spell"
+        }
+      ],
+      "target": "anyMinion",
+      "kw": [],
+      "note": "SoloStone: enchant ULD_143e = +4/+4, Divine Shield, and Taunt (facts text)"
+    },
+    "hs_uld_173": {
+      "hsId": "ULD_173",
+      "effects": [
+        {
+          "op": "buff",
+          "t": "otherFriendlyMinions",
+          "v": 0,
+          "x": { "atk": 2, "hp": 0 },
+          "trigger": "aura",
+          "cond": { "k": "overloaded" }
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: enchant ULD_173e +2 Attack; facts 'While you're Overloaded, your other minions have +2 Attack.'"
+    },
+    "hs_ung_801": {
+      "hsId": "UNG_801",
+      "effects": [
+        {
+          "op": "addKw",
+          "t": "self",
+          "kw": "taunt",
+          "trigger": "battlecry",
+          "cond": { "k": "boardCountGE", "v": 3 }
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: ConditionTask(SOURCE, IsBoardCount(3, GEQ)) -> FlagTask(true, Taunt(SOURCE))"
+    },
+    "hs_loe_012": {
+      "hsId": "LOE_012",
+      "atk": 5,
+      "effects": [
+        {
+          "op": "addToHand",
+          "cardId": "hs_game_005",
+          "v": 1,
+          "trigger": "deathrattle"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: DeathrattleTask = AddCardTo(GAME_005, EntityType.HAND); base 5/4 per facts"
+    },
+    "hs_ung_845": {
+      "hsId": "UNG_845",
+      "atk": 2,
+      "effects": [
+        {
+          "op": "addToHand",
+          "cardId": "hs_ung_809t1",
+          "v": 2,
+          "trigger": "deathrattle"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: DeathrattleTask = AddCardTo(UNG_809t1, EntityType.HAND, 2); base 2/3 per facts"
+    },
+    "hs_cfm_616": {
+      "hsId": "CFM_616",
+      "effects": [
+        {
+          "op": "addToHand",
+          "cardId": "hs_cs2_013t",
+          "v": 1,
+          "trigger": "spell",
+          "cond": { "k": "maxManaGE", "v": 10 }
+        },
+        {
+          "op": "manaMax",
+          "t": "self",
+          "vd": "friendlyMinions",
+          "empty": true,
+          "trigger": "spell"
+        }
+      ],
+      "target": null,
+      "kw": [],
+      "note": "SoloStone: ComplexTask.ExcessManaCheck（BaseMana==MAXRESOURCES 时 AddCardTo CS2_013t 法力过剩入手牌）+ CountTask(MINIONS) -> ManaCrystalEmptyTask(0,false,true)，每个友方随从一个空满水晶"
+    },
+    "hs_trl_551": {
+      "hsId": "TRL_551",
+      "effects": [
+        {
+          "op": "discard",
+          "t": "lowestCost",
+          "v": 1,
+          "trigger": "battlecry"
+        }
+      ],
+      "target": null,
+      "kw": ["taunt"],
+      "note": "SoloStone: ComplexTask.DiscardLowestCostCard — discard the lowest Cost card in hand"
+    }
+  }
+}

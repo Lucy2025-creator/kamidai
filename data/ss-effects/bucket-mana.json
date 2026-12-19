@@ -1,0 +1,812 @@
+{
+ "meta": {
+  "bucket": "mana-weapon-legality",
+  "source": "third_party/SoloStone/engine/SabberStoneCore/src/CardSets/*.cs",
+  "author": "bucket-mana"
+ },
+ "cards": {
+  "hs_cs2_094": {
+   "hsId": "CS2_094",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 3,
+     "trigger": "spell"
+    },
+    {
+     "op": "draw",
+     "t": "self",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(3, TARGET, true) + DrawTask()；CoreCardsGen.cs",
+   "target": "anyCharacter",
+   "cost": 4
+  },
+  "hs_ex1_095": {
+   "hsId": "EX1_095",
+   "effects": [
+    {
+     "op": "draw",
+     "t": "self",
+     "v": 1,
+     "trigger": "onSpellCast"
+    }
+   ],
+   "note": "SS Trigger CAST_SPELL → DrawTask()；Expert1CardsGen.cs（本地误写为战吼抽牌）",
+   "cost": 6
+  },
+  "hs_ex1_129": {
+   "hsId": "EX1_129",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "allEnemyMinions",
+     "v": 1,
+     "trigger": "spell"
+    },
+    {
+     "op": "draw",
+     "t": "self",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(1, OP_MINIONS, true) + DrawTask()；CoreCardsGen.cs",
+   "cost": 3
+  },
+  "hs_ex1_354": {
+   "hsId": "EX1_354",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 8,
+     "trigger": "spell"
+    },
+    {
+     "op": "draw",
+     "t": "self",
+     "v": 3,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS HealTask(8, TARGET) + DrawTask(3)；Expert1CardsGen.cs",
+   "target": "anyCharacter",
+   "cost": 8
+  },
+  "hs_ex1_606": {
+   "hsId": "EX1_606",
+   "effects": [
+    {
+     "op": "armor",
+     "t": "friendlyHero",
+     "v": 5,
+     "trigger": "spell"
+    },
+    {
+     "op": "draw",
+     "t": "self",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS ArmorTask(5) + DrawTask()；CoreCardsGen.cs",
+   "cost": 3
+  },
+  "hs_kar_061": {
+   "hsId": "KAR_061",
+   "effects": [
+    {
+     "op": "draw",
+     "t": "self",
+     "v": 1,
+     "filter": {
+      "race": "beast",
+      "type": "minion"
+     },
+     "trigger": "battlecry"
+    },
+    {
+     "op": "draw",
+     "t": "self",
+     "v": 1,
+     "filter": {
+      "race": "dragon",
+      "type": "minion"
+     },
+     "trigger": "battlecry"
+    },
+    {
+     "op": "draw",
+     "t": "self",
+     "v": 1,
+     "filter": {
+      "race": "murloc",
+      "type": "minion"
+     },
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS DrawFromDeck(BEAST) + DrawFromDeck(DRAGON) + DrawFromDeck(MURLOC) 各1；KaraCardsGen.cs",
+   "cost": 7,
+   "kw": [
+    "taunt"
+   ]
+  },
+  "hs_cfm_310": {
+   "hsId": "CFM_310",
+   "effects": [
+    {
+     "op": "summon",
+     "v": 4,
+     "cardId": "hs_cfm_310t",
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS SummonTask(CFM_310t, 4)；GangsCardsGen.cs",
+   "cost": 4
+  },
+  "hs_og_273": {
+   "hsId": "OG_273",
+   "effects": [
+    {
+     "op": "summon",
+     "v": 5,
+     "cardId": "hs_cs2_101t",
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS EnqueueTask(5, SummonTask(CS2_101t))；OgCardsGen.cs（本地误写为1个）",
+   "cost": 5
+  },
+  "hs_ung_834": {
+   "hsId": "UNG_834",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 3,
+     "trigger": "spell"
+    },
+    {
+     "op": "summon",
+     "v": 3,
+     "cardId": "hs_ung_834t1",
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(3, TARGET, true) + SummonTask(UNG_834t1, 3)；UngoroCardsGen.cs",
+   "target": "anyMinion",
+   "cost": 5
+  },
+  "hs_ung_950": {
+   "hsId": "UNG_950",
+   "effects": [
+    {
+     "op": "summon",
+     "v": 2,
+     "cardId": "hs_cs2_101t",
+     "trigger": "afterHeroAttack"
+    }
+   ],
+   "note": "SS Trigger AFTER_ATTACK(TriggerSource.HERO) → SummonTask(CS2_101t, 2)；UngoroCardsGen.cs",
+   "cost": 7
+  },
+  "hs_at_011": {
+   "hsId": "AT_011",
+   "effects": [
+    {
+     "op": "buff",
+     "t": "self",
+     "v": 0,
+     "x": {
+      "atk": 2,
+      "hp": 0
+     },
+     "trigger": "onOverheal"
+    }
+   ],
+   "note": "过量治疗：+2攻击（本地 v66 关键词用 onOverheal；SoloStone 仍用旧版 TGT 文本 Whenever a character is healed → TriggerType.HEAL，属 SS 数据滞后）",
+   "cost": 4,
+   "atk": 3,
+   "hp": 5
+  },
+  "hs_new1_012": {
+   "hsId": "NEW1_012",
+   "effects": [
+    {
+     "op": "buff",
+     "t": "self",
+     "v": 0,
+     "x": {
+      "atk": 1,
+      "hp": 0
+     },
+     "trigger": "onSpellCast"
+    }
+   ],
+   "note": "SS Trigger CAST_SPELL → AddEnchantmentTask(NEW1_012o, SOURCE)（+1攻击）；Expert1CardsGen.cs",
+   "cost": 2
+  },
+  "hs_ex1_002": {
+   "hsId": "EX1_002",
+   "effects": [
+    {
+     "op": "destroy",
+     "t": "enemyMinion",
+     "v": 1,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry DestroyTask(TARGET)，REQ_MUST_TARGET_TAUNTER/ENEMY；Expert1CardsGen.cs",
+   "target": "enemyMinion",
+   "cost": 6,
+   "hp": 5,
+   "kw": [
+    "tradeable"
+   ]
+  },
+  "hs_ex1_005": {
+   "hsId": "EX1_005",
+   "effects": [
+    {
+     "op": "destroy",
+     "t": "anyMinion",
+     "v": 1,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry DestroyTask(TARGET)，REQ_TARGET_MIN_ATTACK=7；Expert1CardsGen.cs",
+   "target": "anyMinion",
+   "cost": 5,
+   "kw": [
+    "tradeable"
+   ]
+  },
+  "hs_loot_417": {
+   "hsId": "LOOT_417",
+   "effects": [
+    {
+     "op": "destroy",
+     "t": "allMinions",
+     "v": 1,
+     "trigger": "spell"
+    },
+    {
+     "op": "discard",
+     "t": "allHand",
+     "v": 2,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DestroyTask(ALLMINIONS) + DiscardTask(HAND)（弃掉全部手牌）；LootapaloozaCardsGen.cs",
+   "cost": 4
+  },
+  "hs_cs2_093": {
+   "hsId": "CS2_093",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "allEnemies",
+     "v": 2,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(2, ENEMIES, true)；CoreCardsGen.cs",
+   "cost": 4
+  },
+  "hs_dal_373": {
+   "hsId": "DAL_373",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(1, TARGET, true)；DalaranCardsGen.cs（本地伤害误写为2、费用误写为2）",
+   "target": "anyCharacter",
+   "cost": 1,
+   "kw": [
+    "twinspell"
+   ]
+  },
+  "hs_dal_373ts": {
+   "hsId": "DAL_373ts",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(1, TARGET, true) 双生法术副本；DalaranCardsGen.cs（本地伤害误写为2、费用误写为2）",
+   "target": "anyCharacter",
+   "cost": 1
+  },
+  "hs_dal_716": {
+   "hsId": "DAL_716",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 4,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(4, TARGET, true) + AdaptiveCostEffect(0)（手牌中有另一职业卡牌时费用0，沙箱内按 SS 取 0）；DalaranCardsGen.cs",
+   "target": "anyMinion",
+   "cost": 0
+  },
+  "hs_cs2_013": {
+   "hsId": "CS2_013",
+   "effects": [
+    {
+     "op": "manaMax",
+     "t": "self",
+     "v": 1,
+     "empty": true,
+     "trigger": "spell"
+    },
+    {
+     "op": "addToHand",
+     "v": 1,
+     "cardId": "hs_cs2_013t",
+     "trigger": "spell",
+     "cond": {
+      "k": "maxManaGE",
+      "v": 10
+     }
+    }
+   ],
+   "note": "SS ManaCrystalEmptyTask(1) 获得空法力水晶；CoreCardsGen.cs | v6.6 parity: 满 10 费时改给一张 溢出的法力（CS2_013t）入手",
+   "cost": 3
+  },
+  "hs_cfm_630": {
+   "hsId": "CFM_630",
+   "effects": [
+    {
+     "op": "mana",
+     "t": "self",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS TempManaTask(1) 本回合+1法力（可超10）；GangsCardsGen.cs"
+  },
+  "hs_ex1_169": {
+   "hsId": "EX1_169",
+   "effects": [
+    {
+     "op": "mana",
+     "t": "self",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS TempManaTask(1) 本回合+1法力（可超10）；CoreCardsGen.cs"
+  },
+  "hs_game_005": {
+   "hsId": "GAME_005",
+   "effects": [
+    {
+     "op": "mana",
+     "t": "self",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS TempManaTask(1) 幸运币（可超10）；CoreCardsGen.cs"
+  },
+  "hs_gvg_028t": {
+   "hsId": "GVG_028t",
+   "effects": [
+    {
+     "op": "mana",
+     "t": "self",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS TempManaTask(1) 加里维克斯的幸运币（可超10）；GvgCardsGen.cs"
+  },
+  "hs_cs1_113": {
+   "hsId": "CS1_113",
+   "effects": [
+    {
+     "op": "takeControl",
+     "t": "enemyMinion",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS ControlTask(TARGET) 夺取敌方随从控制权；CoreCardsGen.cs",
+   "target": "enemyMinion",
+   "cost": 10
+  },
+  "hs_at_043": {
+   "hsId": "AT_043",
+   "effects": [
+    {
+     "op": "discard",
+     "t": "allHand",
+     "v": 9,
+     "trigger": "spell"
+    },
+    {
+     "op": "setMaxMana",
+     "t": "self",
+     "v": 10,
+     "trigger": "spell"
+    },
+    {
+     "op": "addToHand",
+     "v": 1,
+     "cardId": "hs_cs2_013t",
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DiscardTask(HAND) + CustomTask(MAXRESOURCES=10) + AddCardTo(CS2_013t, HAND)；TgtCardsGen.cs"
+  },
+  "hs_gil_663": {
+   "hsId": "GIL_663",
+   "effects": [
+    {
+     "op": "addToHand",
+     "v": 3,
+     "cardId": "hs_gil_663t",
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS AddCardTo(GIL_663t, HAND, 3) 三张2/2树人；GilneasCardsGen.cs",
+   "cost": 2
+  },
+  "hs_cfm_061": {
+   "hsId": "CFM_061",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 6,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry HealTask(TARGET, 6)，REQ_TARGET_TO_PLAY，过载1；GangsCardsGen.cs",
+   "target": "anyCharacter",
+   "kw": [
+    "overload"
+   ]
+  },
+  "hs_cfm_659": {
+   "hsId": "CFM_659",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 2,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry HealTask(TARGET, 2)，REQ_TARGET_IF_AVAILABLE；GangsCardsGen.cs",
+   "target": "anyCharacter"
+  },
+  "hs_cs2_089": {
+   "hsId": "CS2_089",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 6,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS HealTask(TARGET, 6)，REQ_TARGET_TO_PLAY；CoreCardsGen.cs（本地误写为友方英雄8点）",
+   "target": "anyCharacter"
+  },
+  "hs_cs2_117": {
+   "hsId": "CS2_117",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 3,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry HealTask(TARGET, 3)，REQ_TARGET_IF_AVAILABLE；Expert1CardsGen.cs",
+   "target": "anyCharacter"
+  },
+  "hs_dal_078": {
+   "hsId": "DAL_078",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 3,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry HealTask(TARGET, 3)，圣盾；DalaranCardsGen.cs",
+   "target": "anyCharacter",
+   "kw": [
+    "divineShield"
+   ]
+  },
+  "hs_ex1_011": {
+   "hsId": "EX1_011",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 2,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry HealTask(TARGET, 2)，REQ_TARGET_IF_AVAILABLE；CoreCardsGen.cs",
+   "target": "anyCharacter"
+  },
+  "hs_gil_835": {
+   "hsId": "GIL_835",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 2,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry HealTask(TARGET, 2)，REQ_TARGET_TO_PLAY，回响；GilneasCardsGen.cs",
+   "target": "anyCharacter",
+   "kw": [
+    "echo"
+   ]
+  },
+  "hs_loot_291": {
+   "hsId": "LOOT_291",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 4,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry HealTask(TARGET, 4)，REQ_TARGET_IF_AVAILABLE；LootapaloozaCardsGen.cs",
+   "target": "anyCharacter"
+  },
+  "hs_og_234": {
+   "hsId": "OG_234",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 5,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry HealTask(TARGET, 5)，REQ_NONSELF_TARGET；OgCardsGen.cs",
+   "target": "anyCharacter",
+   "atk": 4
+  },
+  "hs_ung_030": {
+   "hsId": "UNG_030",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 5,
+     "trigger": "spell"
+    },
+    {
+     "op": "heal",
+     "t": "friendlyHero",
+     "v": 5,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS HealTask(TARGET, 5) + HealTask(HERO, 5)；UngoroCardsGen.cs",
+   "target": "anyMinion"
+  },
+  "hs_ung_938": {
+   "hsId": "UNG_938",
+   "effects": [
+    {
+     "op": "heal",
+     "t": "target",
+     "v": 3,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry HealTask(TARGET, 3)，嘲讽；UngoroCardsGen.cs",
+   "target": "anyCharacter",
+   "kw": [
+    "taunt"
+   ]
+  },
+  "hs_dal_065": {
+   "hsId": "DAL_065",
+   "effects": [
+    {
+     "op": "silence",
+     "t": "target",
+     "trigger": "spell"
+    },
+    {
+     "op": "summonCopy",
+     "t": "target",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS SilenceTask(TARGET) + SummonCopyTask(TARGET)，REQ_FRIENDLY/MINION；DalaranCardsGen.cs",
+   "target": "friendlyMinion"
+  },
+  "hs_loot_064": {
+   "hsId": "LOOT_064",
+   "effects": [
+    {
+     "op": "summonCopy",
+     "t": "target",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS SummonCopyTask(TARGET)，REQ_FRIENDLY/MINION；LootapaloozaCardsGen.cs",
+   "target": "friendlyMinion"
+  },
+  "hs_loot_064t1": {
+   "hsId": "LOOT_064t1",
+   "effects": [
+    {
+     "op": "summonCopy",
+     "t": "target",
+     "v": 2,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS EnqueueTask(TARGET, 2) + SummonCopyTask(TARGET)，两个复制；LootapaloozaCardsGen.cs",
+   "target": "friendlyMinion"
+  },
+  "hs_loot_064t2": {
+   "hsId": "LOOT_064t2",
+   "effects": [
+    {
+     "op": "summonCopy",
+     "t": "target",
+     "v": 3,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS EnqueueTask(TARGET, 3) + SummonCopyTask(TARGET)，三个复制；LootapaloozaCardsGen.cs",
+   "target": "friendlyMinion"
+  },
+  "hs_ung_948": {
+   "hsId": "UNG_948",
+   "effects": [
+    {
+     "op": "summonCopy",
+     "t": "target",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS SummonCopyTask(TARGET)，REQ_FRIENDLY/MINION；UngoroCardsGen.cs",
+   "target": "friendlyMinion"
+  },
+  "hs_bot_222": {
+   "hsId": "BOT_222",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 4,
+     "trigger": "spell"
+    },
+    {
+     "op": "damage",
+     "t": "friendlyHero",
+     "v": 4,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(STACK, 4)，STACK=TARGET+HERO；BoomsdayCardsGen.cs",
+   "target": "anyMinion"
+  },
+  "hs_cfm_667": {
+   "hsId": "CFM_667",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "enemyMinion",
+     "v": 5,
+     "trigger": "battlecry"
+    },
+    {
+     "op": "damage",
+     "t": "friendlyHero",
+     "v": 5,
+     "trigger": "deathrattle"
+    }
+   ],
+   "note": "SS Battlecry DamageTask(TARGET, 5) + Deathrattle DamageTask(HERO, 5)；REQ_TARGET_IF_AVAILABLE（无敌方随从也可打出）；GangsCardsGen.cs",
+   "target": null
+  },
+  "hs_gvg_073": {
+   "hsId": "GVG_073",
+   "effects": [
+    {
+     "op": "damage",
+     "t": "target",
+     "v": 3,
+     "trigger": "spell"
+    },
+    {
+     "op": "damage",
+     "t": "enemyHero",
+     "v": 3,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS DamageTask(TARGET, 3) + DamageTask(OP_HERO, 3)；GvgCardsGen.cs",
+   "target": "anyMinion",
+   "cost": 5
+  },
+  "hs_ex1_362": {
+   "hsId": "EX1_362",
+   "effects": [
+    {
+     "op": "addKw",
+     "t": "target",
+     "v": 1,
+     "kw": "divineShield",
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS Battlecry DivineShield(TARGET)，REQ_FRIENDLY/NONSELF；Expert1CardsGen.cs",
+   "target": "friendlyMinion",
+   "atk": 2
+  },
+  "hs_kar_013": {
+   "hsId": "KAR_013",
+   "effects": [
+    {
+     "op": "silence",
+     "t": "target",
+     "trigger": "spell"
+    },
+    {
+     "op": "draw",
+     "t": "self",
+     "v": 1,
+     "trigger": "spell"
+    }
+   ],
+   "note": "SS SilenceTask(TARGET) + DrawTask()，REQ_FRIENDLY/MINION；KaraCardsGen.cs",
+   "target": "friendlyMinion"
+  },
+  "hs_new1_030": {
+   "hsId": "NEW1_030",
+   "effects": [
+    {
+     "op": "destroy",
+     "t": "otherMinions",
+     "v": 1,
+     "trigger": "battlecry"
+    },
+    {
+     "op": "discard",
+     "t": "allHand",
+     "v": 10,
+     "trigger": "battlecry"
+    }
+   ],
+   "note": "SS DestroyTask(ALLMINIONS_NOSOURCE) + DiscardTask(HAND)，无目标需求；Expert1CardsGen.cs",
+   "target": null
+  }
+ }
+}

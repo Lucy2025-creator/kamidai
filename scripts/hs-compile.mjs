@@ -51,6 +51,18 @@ function parseKwList(str) {
 }
 const KW_NAME_CN = { 嘲讽: 'taunt', 圣盾: 'divineShield', 突袭: 'rush', 冲锋: 'charge', 风怒: 'windfury', 吸血: 'lifesteal', 剧毒: 'poisonous', 潜行: 'stealth', 复生: 'reborn', 扰魔: 'elusive', 免疫: 'immune', 无法攻击: 'cantAttack' };
 
+// v6.6 残余清理：逐卡显式落地规则（引擎已有/新增 op；语义对齐 SoloStone，不另造冲突机制）
+//  - YOG_530 暮光头领古加尔：嘲讽/吸血已在 kw；startOfGame 50% 随机畸变腐蚀本局
+//  - DMF_188t 腐蚀术：腐蚀你手牌中的所有卡牌
+//  - TLC_251 蛮鱼挑战者：战吼：下一个延系效果触发两次
+//  - GDB_136t 星系投影：地标法术迸发：吸收法术能量（按所施法术法力值获得护甲）
+const CARD_OVERRIDES = {
+  YOG_530: { effects: [{ op: 'matchCorrupt', trigger: 'startOfGame' }] },
+  DMF_188t: { effects: [{ op: 'corruptAllHand', trigger: 'spell' }] },
+  TLC_251: { effects: [{ op: 'doubleNextKindred', trigger: 'battlecry' }] },
+  GDB_136t: { locationFx: [{ op: 'spellburstAbsorb', trigger: 'spellburst' }] },
+};
+
 function parseFilter(desc) {
   const f = {};
   if (/随从牌|一个随从|任一随从/.test(desc)) f.type = 'minion';
@@ -1636,6 +1648,15 @@ function compileCard(c, stats, tokens) {
   }
   // 关键词机制（灌注/休眠/注能/腐蚀/锻造/星舰/微缩/快枪/法力渴求/压轴/同类/兆示/赠礼/巨型/过量治疗）
   applyCardMechanics(c, text, buckets, cardCtx, stats, out);
+  // v6.6 逐卡显式落地覆盖（残余 ownUnlanded 四张）
+  const ov = CARD_OVERRIDES[c.id];
+  if (ov) {
+    if (ov.effects) out.effects = [...(out.effects || []), ...ov.effects];
+    if (ov.locationFx) {
+      out.location = out.location || { cost: out.cost, dur: out.dur || 2, fx: [], target: null, text };
+      out.location.fx = [...(out.location.fx || []), ...ov.locationFx];
+    }
+  }
   // 过滤掉空效果 + 去重
   out.effects = (out.effects || []).filter((e) => e && e.op);
   {
@@ -1704,7 +1725,8 @@ function main() {
       if (!def) continue;
       def.token = true;
       def.cls = 'token';
-      def.cost = 0;
+      // v6.6：保留衍生物真实法力值消耗（此前一律清零，导致手牌/牌库里的 token 与实际规则不符）
+      def.cost = Math.max(0, Math.min(30, c.cost ?? 0));
       if (hasRealFx(def)) tokensWithFx += 1;
       HS_TOKENS[def.id] = def;
       tcount += 1;

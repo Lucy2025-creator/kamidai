@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "bucket": "handDeck:draw, handDeck:addCard, handDeck:other, handDeck:destroy, handDeck:damage, handDeck:summon, board:draw, hpArmor:draw",
+    "source": "third_party/SoloStone/engine/SabberStoneCore/src/CardSets/*.cs",
+    "author": "bucket-draw",
+    "note": "以 SabberStoneCore C# 卡定义/任务为唯一权威；仅使用 src/v5/engine.js 已有 op，缺失项见 _needs-draw.json"
+  },
+  "cards": {
+    "hs_cs2_077": {
+      "hsId": "CS2_077",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 4, "trigger": "spell" }
+      ],
+      "target": null,
+      "note": "CoreCardsGen.cs: PowerTask = new DrawTask(count: 4)；本地误写 v=1"
+    },
+    "hs_bot_404": {
+      "hsId": "BOT_404",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "spell", "filter": { "type": "minion", "costEq": 7 } },
+        { "op": "draw", "t": "self", "v": 1, "trigger": "spell", "filter": { "type": "minion", "costEq": 8 } },
+        { "op": "draw", "t": "self", "v": 1, "trigger": "spell", "filter": { "type": "minion", "costEq": 9 } }
+      ],
+      "target": null,
+      "note": "BoomsdayCardsGen.cs: ComplexTask.Create(DrawFromDeck(1, IsCost(7)), DrawFromDeck(1, IsCost(8)), DrawFromDeck(1, IsCost(9)))；SS 定义只含 7/8/9 费"
+    },
+    "hs_bot_291": {
+      "hsId": "BOT_291",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "battlecry", "filter": { "type": "spell", "costMin": 5 } }
+      ],
+      "target": null,
+      "note": "BoomsdayCardsGen.cs: DrawFromDeck(1, IsTagValue(COST, 5, GEQ))"
+    },
+    "hs_cfm_905": {
+      "hsId": "CFM_905",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 3, "trigger": "spell", "filter": { "type": "minion", "costEq": 1 } }
+      ],
+      "target": null,
+      "note": "GangsCardsGen.cs: DrawFromDeck(3, IsBaseTagValue(COST, 1), IsMinion)"
+    },
+    "hs_ex1_317": {
+      "hsId": "EX1_317",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 2, "trigger": "spell", "filter": { "race": "demon" } }
+      ],
+      "target": null,
+      "note": "Expert1CardsGen.cs: 两个 DrawFromDeck(1, IsRace(DEMON))"
+    },
+    "hs_gil_580": {
+      "hsId": "GIL_580",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "battlecry", "filter": { "type": "minion", "kw": "rush" } }
+      ],
+      "target": null,
+      "note": "GilneasCardsGen.cs: DrawFromDeck(1, HasRush)"
+    },
+    "hs_gil_581": {
+      "hsId": "GIL_581",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "battlecry", "filter": { "race": "elemental" } }
+      ],
+      "target": null,
+      "note": "GilneasCardsGen.cs: DrawFromDeck(1, IsRace(ELEMENTAL))"
+    },
+    "hs_gil_645": {
+      "hsId": "GIL_645",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "battlecry", "cond": { "k": "sameRacePlayed", "race": "elemental" } }
+      ],
+      "target": null,
+      "note": "GilneasCardsGen.cs: ConditionTask(SOURCE, ElementalPlayedLastTurn) + DrawTask()"
+    },
+    "hs_icc_089": {
+      "hsId": "ICC_089",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 2, "trigger": "spell", "filter": { "race": "murloc" } }
+      ],
+      "target": null,
+      "note": "IcecrownCardsGen.cs: DrawFromDeck(2, IsRace(MURLOC))"
+    },
+    "hs_icc_281": {
+      "hsId": "ICC_281",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 2, "trigger": "spell", "filter": { "type": "weapon" } }
+      ],
+      "target": null,
+      "note": "IcecrownCardsGen.cs: DrawFromDeck(2, IsWeapon)"
+    },
+    "hs_icc_801": {
+      "hsId": "ICC_801",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "battlecry", "filter": { "type": "minion", "kw": "divineShield" } }
+      ],
+      "target": null,
+      "note": "IcecrownCardsGen.cs: DrawFromDeck(1, IsTagValue(DIVINE_SHIELD, 1), IsMinion)"
+    },
+    "hs_loot_033": {
+      "hsId": "LOOT_033",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "battlecry", "filter": { "type": "weapon" } }
+      ],
+      "target": null,
+      "note": "LootapaloozaCardsGen.cs: DrawFromDeck(1, IsWeapon)"
+    },
+    "hs_ung_020": {
+      "hsId": "UNG_020",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "battlecry", "filter": { "type": "spell", "mech": "SECRET" } }
+      ],
+      "target": null,
+      "note": "UngoroCardsGen.cs: DrawFromDeck(1, IsSecret)"
+    },
+    "hs_ung_913": {
+      "hsId": "UNG_913",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 2, "trigger": "battlecry", "filter": { "type": "minion", "costEq": 1 } }
+      ],
+      "target": null,
+      "note": "UngoroCardsGen.cs: DrawFromDeck(2, IsTagValue(COST, 1), IsMinion)"
+    },
+    "hs_uld_273": {
+      "hsId": "ULD_273",
+      "effects": [
+        { "op": "heal", "t": "allCharacters", "v": 5, "trigger": "spell" },
+        { "op": "draw", "t": "self", "v": 5, "trigger": "spell" }
+      ],
+      "target": null,
+      "note": "UldumCardsGen.cs: HealTask(5, ALL) + DrawTask(5)；本地 draw 误写 v=1"
+    },
+    "hs_icc_085": {
+      "hsId": "ICC_085",
+      "effects": [
+        { "op": "damage", "t": "anyCharacter", "v": 5, "trigger": "spell" },
+        { "op": "draw", "t": "self", "v": 5, "trigger": "spell" },
+        { "op": "armor", "t": "friendlyHero", "v": 5, "trigger": "spell" },
+        { "op": "summon", "v": 1, "dyn": { "cardId": "hs_icc_900t", "name": "食尸鬼", "atk": 5, "hp": 5, "kw": [], "race": "UNDEAD" }, "trigger": "spell" }
+      ],
+      "target": "anyCharacter",
+      "note": "IcecrownCardsGen.cs: DamageTask(5, TARGET) + DrawTask(5) + ArmorTask(5) + SummonTask(ICC_085t, SPELL)；本地 draw 误写 v=1"
+    },
+    "hs_cfm_604": {
+      "hsId": "CFM_604",
+      "effects": [
+        { "op": "heal", "t": "friendlyCharacter", "v": 12, "trigger": "spell" }
+      ],
+      "target": "friendlyCharacter",
+      "note": "GangsCardsGen.cs: 仅 HealTask(12, TARGET, FRIENDLY_TARGET)；SS 无抽牌，本地多余的 draw 移除"
+    },
+    "hs_brm_013": {
+      "hsId": "BRM_013",
+      "effects": [
+        { "op": "damage", "t": "anyCharacter", "v": 3, "trigger": "spell" },
+        { "op": "draw", "t": "self", "v": 1, "trigger": "spell", "cond": { "k": "handEmpty", "who": "self" } }
+      ],
+      "target": "anyCharacter",
+      "note": "BrmCardsGen.cs: DamageTask(3, TARGET) + ConditionTask(SOURCE, EmptyHand) + DrawTask()"
+    },
+    "hs_ex1_179": {
+      "hsId": "EX1_179",
+      "effects": [
+        { "op": "damage", "t": "anyMinion", "v": 2, "trigger": "spell" },
+        { "op": "draw", "t": "self", "v": 1, "trigger": "spell", "cond": { "k": "targetFrozen" } }
+      ],
+      "target": "anyMinion",
+      "note": "Expert1CardsGen.cs: DamageTask(2, TARGET) + ConditionTask(TARGET, IsFrozen) + DrawTask()"
+    },
+    "hs_trl_245": {
+      "hsId": "TRL_245",
+      "effects": [
+        { "op": "discard", "t": "lowestCost", "v": 1, "trigger": "spell" },
+        { "op": "damage", "t": "allMinions", "v": 2, "trigger": "spell" }
+      ],
+      "target": null,
+      "note": "TrollCardsGen.cs: DiscardLowestCostCard + DamageTask(2, ALLMINIONS, true)；本地缺少弃最低费"
+    },
+    "hs_dal_602": {
+      "hsId": "DAL_602",
+      "effects": [
+        { "op": "shuffleHand", "t": "self", "v": 1, "trigger": "spell" }
+      ],
+      "target": null,
+      "note": "DalaranCardsGen.cs: IncludeTask(HAND) + CountTask + MoveToDeck + DrawNumberTask；引擎 shuffleHand 等价实现"
+    },
+    "hs_ung_021": {
+      "hsId": "UNG_021",
+      "effects": [
+        { "op": "addToHand", "v": 1, "cardId": "hs_core_ung_018", "trigger": "battlecry", "cond": { "k": "sameRacePlayed", "race": "elemental" } }
+      ],
+      "target": null,
+      "note": "UngoroCardsGen.cs: ConditionTask(SOURCE, ElementalPlayedLastTurn) + AddCardTo(UNG_018, HAND)"
+    },
+    "hs_ex1_559": {
+      "hsId": "EX1_559",
+      "effects": [
+        { "op": "addToHand", "v": 1, "cardId": "hs_core_cs2_029", "trigger": "onSpellCast" }
+      ],
+      "target": null,
+      "note": "Expert1CardsGen.cs: Trigger(CAST_SPELL, FRIENDLY) + AddCardTo(CS2_029, HAND)"
+    },
+    "hs_cfm_669": {
+      "hsId": "CFM_669",
+      "effects": [
+        { "op": "addToHand", "v": 1, "cardId": "coin", "trigger": "onSpellCast", "who": "enemy" }
+      ],
+      "target": null,
+      "note": "GangsCardsGen.cs: Trigger(CAST_SPELL, ENEMY) + AddCardTo(GAME_005 幸运币, HAND)"
+    },
+    "hs_gil_807": {
+      "hsId": "GIL_807",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "onSpellCast", "filter": { "type": "minion" } }
+      ],
+      "target": null,
+      "note": "GilneasCardsGen.cs: Trigger(CAST_SPELL, FRIENDLY) + DrawFromDeck(1, IsMinion)"
+    },
+    "hs_ex1_007": {
+      "hsId": "EX1_007",
+      "hp": 3,
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "onSelfDamaged" }
+      ],
+      "target": null,
+      "note": "Expert1CardsGen.cs: CardDef 1/3；Trigger(TAKE_DAMAGE, SELF) + DrawTask()"
+    },
+    "hs_loot_093": {
+      "hsId": "LOOT_093",
+      "effects": [
+        { "op": "recruit", "t": "self", "v": 3, "trigger": "spell", "filter": { "type": "minion", "costMax": 2 } }
+      ],
+      "target": null,
+      "note": "LootapaloozaCardsGen.cs: RecruitTask(3, IsTagValue(COST, 2, LEQ))"
+    },
+    "hs_new1_030": {
+      "hsId": "NEW1_030",
+      "effects": [
+        { "op": "destroy", "t": "otherMinions", "v": 1, "trigger": "battlecry" },
+        { "op": "discard", "t": "allHand", "v": 10, "trigger": "battlecry" }
+      ],
+      "target": null,
+      "note": "Expert1CardsGen.cs: DestroyTask(ALLMINIONS_NOSOURCE) + DiscardTask(HAND)；无 PlayReq 目标，target=null"
+    },
+    "hs_gil_637": {
+      "hsId": "GIL_637",
+      "effects": [
+        { "op": "draw", "t": "self", "v": 1, "trigger": "spell" },
+        { "op": "armor", "t": "friendlyHero", "vd": "friendlyHand", "trigger": "spell" }
+      ],
+      "target": null,
+      "note": "GilneasCardsGen.cs: DrawTask() + CountTask(HAND) + ArmorTask()；护甲=手牌数量"
+    }
+  }
+}

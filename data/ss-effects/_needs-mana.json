@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "bucket": "mana-weapon-legality",
+    "source": "third_party/SoloStone/engine/SabberStoneCore/src/CardSets/*.cs",
+    "author": "bucket-mana"
+  },
+  "ops": [
+    {
+      "op": "ritualBuffCthun",
+      "why": "RitualTask(1)（使你的克苏恩 +1/+1，无论它在哪里）；本地无克苏恩仪式 buff 通道",
+      "cards": [
+        "hs_og_302",
+        "hs_og_321"
+      ],
+      "semantics": "友方随从死亡 / 自身受到伤害时，克苏恩获得+1/+1"
+    },
+    {
+      "op": "destroyDamagedMinionAnySide",
+      "why": "Trigger TAKE_DAMAGE，TriggerSource.ALL_MINIONS_EXCEPT_SELF → DestroyTask(TARGET)；本地触发器只区分友方/自身，无任意一方受伤随从触发",
+      "cards": [
+        "hs_at_063"
+      ],
+      "semantics": "每当另一个随从受到伤害，将其消灭（不区分敌我）"
+    },
+    {
+      "op": "destroyTargetIfAtkMana",
+      "why": "SpendAllManaTask(ATK, TARGET) + NumberConditionTask(ATK<=消耗法力) + DestroyTask(TARGET)；本地无消耗法力判定条件",
+      "cards": [
+        "hs_dal_723"
+      ],
+      "semantics": "消耗全部法力值；消灭一个攻击力小于或等于所消耗法力值的随从"
+    },
+    {
+      "op": "tempDrawnDiscardEndTurn",
+      "why": "FilterStackTask(Zone.HAND) + CustomTask(TemporaryRules.Make)；本地抽到的牌无临时牌回合结束弃掉机制",
+      "cards": [
+        "hs_bot_568"
+      ],
+      "semantics": "抽3张临时牌，回合结束时自动弃掉，不进入后续回合"
+    },
+    {
+      "op": "damageDrawnCardCost",
+      "why": "GetGameTagTask(COST, STACK) + DamageNumberTask(TARGET)（伤害=抽到牌的法力值消耗）",
+      "cards": [
+        "hs_ex1_365"
+      ],
+      "semantics": "先抽1张，对目标随从造成等同于该牌法力值消耗的伤害"
+    },
+    {
+      "op": "drawIfTargetAlive",
+      "why": "ConditionTask(TARGET, SelfCondition.I) + FlagTask + DrawTask（目标存活才抽牌）",
+      "cards": [
+        "hs_ex1_391"
+      ],
+      "semantics": "对一个随从造成2点伤害；若它依然存活，抽1张牌"
+    },
+    {
+      "op": "damageUndamagedEnemyMinions",
+      "why": "IncludeTask(OP_MINIONS) + FilterStackTask(SelfCondition.I 未受伤) + DamageTask(STACK, 2)；本地 damage 无按目标受伤状态过滤",
+      "cards": [
+        "hs_brm_008"
+      ],
+      "semantics": "战吼：对所有未受伤的敌方随从造成2点伤害"
+    },
+    {
+      "op": "summonJadeGolem",
+      "why": "SummonJadeGolem（青玉魔像随历史召唤次数递增 1/1→3/3…）",
+      "cards": [
+        "hs_cfm_707"
+      ],
+      "semantics": "造成4点伤害，并召唤一个按累计次数成长的青玉魔像"
+    },
+    {
+      "op": "summonFriendlyDiedThisTurn",
+      "why": "SummonAllFriendlyDiedThisTurn 复杂任务；本地墓地无“本回合死亡”标记",
+      "cards": [
+        "hs_ex1_190"
+      ],
+      "semantics": "战吼：召唤所有在本回合中死亡的友方随从"
+    },
+    {
+      "op": "spendAllManaSummon",
+      "why": "SpendAllManaTask + EnqueueNumberTask/SummonTask（消耗全部法力值，召唤等量1/1触须；衍生物 OG_114a 本地卡池缺失）",
+      "cards": [
+        "hs_og_114"
+      ],
+      "semantics": "消耗所有法力值，召唤相同数量的1/1触须"
+    },
+    {
+      "op": "spendAllManaDamage",
+      "why": "ComplexTask.SpendAllManaTask + DamageNumberTask(TARGET, true)（伤害=消耗掉的全部法力值）",
+      "cards": [
+        "hs_og_086"
+      ],
+      "semantics": "消耗你所有的法力值，对一个随从造成等同于所消耗法力值数量的伤害"
+    },
+    {
+      "op": "fillHandWithCard",
+      "why": "FuncNumberTask(HandZone.FreeSpace) + EnqueueNumberTask(AddCardTo(TRL_348t, HAND))（按手牌空位数量填充）",
+      "cards": [
+        "hs_trl_900"
+      ],
+      "semantics": "战吼：用1/1并具有突袭的山猫填满你的手牌"
+    },
+    {
+      "op": "opponentTurnAttackAura",
+      "why": "AdaptiveEffect(ATK, 4, 0)（仅在对手回合获得+4攻击力的条件光环）",
+      "cards": [
+        "hs_ung_838"
+      ],
+      "semantics": "嘲讽；在对手的回合拥有+4攻击力"
+    },
+    {
+      "op": "equipBothWeaponArmor",
+      "why": "WeaponTask(BOT_042t) + ArmorTask(6) 双方各一次；本地 equip/armor 只作用于己方",
+      "cards": [
+        "hs_bot_042"
+      ],
+      "semantics": "每个玩家装备一把2/3武器并获得6点护甲值"
+    },
+    {
+      "op": "weaponDurOnSecretRevealed",
+      "why": "Trigger SECRET_REVEALED(TriggerSource.WEAPON) → AddEnchantmentTask(EX1_536e, WEAPON)；本地触发器只扫描棋盘随从，不扫描武器",
+      "cards": [
+        "hs_ex1_536"
+      ],
+      "semantics": "每当一个友方奥秘被揭示，武器获得+1耐久度"
+    },
+    {
+      "op": "weaponDurOnOtherClassPlay",
+      "why": "Trigger PLAY_CARD(TriggerSource.SOURCE) 另一职业条件 → AddEnchantmentTask(GIL_672e, SOURCE)；本地无武器触发器且无“另一职业”条件",
+      "cards": [
+        "hs_gil_672"
+      ],
+      "semantics": "每当你使用一张另一职业的卡牌，武器获得+1耐久度"
+    },
+    {
+      "op": "spellCountSummonDragon",
+      "why": "MultiTrigger(AFTER_CAST) 回合内计数3 → FlagTask + SummonTask(LOOT_209t 5/5龙)；本地无法术计数多触发器",
+      "cards": [
+        "hs_loot_209"
+      ],
+      "semantics": "你在一回合中施放三个法术后，召唤一条5/5的龙"
+    },
+    {
+      "op": "weaponEndOfTurnDraw",
+      "why": "Trigger TURN_END(TriggerSource.WEAPON) → DrawTask(3)；本地触发器不扫描武器",
+      "cards": [
+        "hs_loot_108"
+      ],
+      "semantics": "在你的回合结束时，抽三张牌"
+    },
+    {
+      "op": "bounceReturnCostReduction",
+      "why": "ReturnHandTask(TARGET) + AddAuraEffect(TARGET, 2)（回手后的牌法力值消耗-2）；本地 bounce 无法给回手实例挂减费光环",
+      "cards": [
+        "hs_ex1_144"
+      ],
+      "semantics": "将一个友方随从移回你的手牌，它的法力值消耗减少（2）点"
+    },
+    {
+      "op": "transformCopyTarget",
+      "why": "TransformCopyTask（战吼自身变为目标随从的复制）；本地无“复制目标到自身”的 op",
+      "cards": [
+        "hs_ex1_564"
+      ],
+      "semantics": "战吼：选择一个随从，成为它的复制"
+    },
+    {
+      "op": "copyTargetToHand",
+      "why": "CopyTask(TARGET, Zone.HAND)（把选定随从的复制置入手牌）；本地 copyCard 只支持牌库/手牌/战场随机",
+      "cards": [
+        "hs_trl_097"
+      ],
+      "semantics": "选择一个随从，将一张它的复制置入你的手牌"
+    },
+    {
+      "op": "implosionImpPerDamage",
+      "why": "MathRandTask(2,4) + ImpLosionDamageTask + EnqueueNumberTask/SummonTask(GVG_045t)（每造成1点伤害召唤1个1/1小鬼）",
+      "cards": [
+        "hs_gvg_045"
+      ],
+      "semantics": "对一个随从造成2-4点伤害；每造成1点伤害，召唤一个1/1的小鬼"
+    }
+  ],
+  "skipped": [
+    {
+      "ssId": "AT_034",
+      "hsKey": "hs_at_034",
+      "reason": "SS CardDef 未实现（ssImplemented=false，无 PowerTask/Trigger），无可移植权威效果"
+    },
+    {
+      "ssId": "GVG_046",
+      "hsKey": "hs_gvg_046",
+      "reason": "SS CardDef 未实现（ssImplemented=false，无 PowerTask/Trigger），无可移植权威效果"
+    },
+    {
+      "ssId": "DRG_232",
+      "hsKey": "hs_drg_232",
+      "reason": "SS CardDef 未实现（ssImplemented=false），无可移植权威效果"
+    },
+    {
+      "ssId": "DRG_620t3",
+      "hsKey": "hs_drg_620t3",
+      "reason": "SS CardDef 未实现（PowerTask/Trigger 均为 null，TODO 桩），无可移植权威效果"
+    },
+    {
+      "ssId": "LOOT_044",
+      "hsKey": "hs_loot_044",
+      "reason": "SS CardDef 未实现（ssStub=true，攻击=护甲/无法攻击英雄为客户端规则）"
+    },
+    {
+      "ssId": "DRG_226",
+      "hsKey": "hs_drg_226",
+      "reason": "SS CardDef 未实现（ssImplemented=false），无可移植权威效果"
+    },
+    {
+      "ssId": "LOOT_285",
+      "hsKey": "hs_loot_285",
+      "reason": "本地已与 SS 对齐（ArmorTask(5)），无需覆盖"
+    }
+  ]
+}

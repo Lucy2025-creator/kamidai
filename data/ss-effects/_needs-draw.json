@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "bucket": "handDeck:draw, handDeck:addCard, handDeck:other, handDeck:destroy, handDeck:damage, handDeck:summon, board:draw, hpArmor:draw",
+    "source": "third_party/SoloStone/engine/SabberStoneCore/src/CardSets/*.cs",
+    "author": "bucket-draw",
+    "note": "引擎缺少的 op / cond / 过滤器 / 本地衍生物；这些卡未写覆盖，待引擎桶统一实现后回填"
+  },
+  "missingOps": [
+    {
+      "op": "drawAllDeck",
+      "why": "FuncNumberTask/CustomTask: while DeckZone not empty, Generic.Draw(c)；受手牌上限约束，超出置 Setaside",
+      "semantics": "抽取牌库剩余全部牌（手牌满则弃/置坟场）",
+      "cards": [ { "hsKey": "hs_bot_242", "ssId": "BOT_242", "name": "迈拉的不稳定元素" } ]
+    },
+    {
+      "op": "drawToBoard",
+      "why": "FuncNumberTask: 循环 3 次，牌库顶若为随从且战场未满则直接 SummonBlock，否则 Draw 入手牌",
+      "semantics": "抽 3 张牌，抽到的随从直接进入战场（战场满/非随从入手牌）",
+      "cards": [ { "hsKey": "hs_at_072", "ssId": "AT_072", "name": "瓦里安·乌瑞恩" } ]
+    },
+    {
+      "op": "revealCompareDraw",
+      "why": "RevealTask(new DrawStackTask(), null, CardType)：揭示双方牌库各一张，若己方费用较高则抽到该牌",
+      "semantics": "揭示双方牌库各一张随从/法术，己方费用更高则抽这张牌",
+      "cards": [
+        { "hsKey": "hs_at_058", "ssId": "AT_058", "name": "皇家雷象" },
+        { "hsKey": "hs_loot_170", "ssId": "LOOT_170", "name": "乌鸦魔仆" }
+      ]
+    },
+    {
+      "op": "copyToHand",
+      "why": "IncludeTask(牌场/手牌) + FilterStackTask(条件) + CopyTask(STACK, Zone.HAND)",
+      "semantics": "把牌场或手牌中符合条件的实体各复制一张入手牌（支持战吼/种族/受伤等过滤）",
+      "cards": [
+        { "hsKey": "hs_dal_546", "ssId": "DAL_546", "name": "咖啡师林彻" },
+        { "hsKey": "hs_dal_589", "ssId": "DAL_589", "name": "狩猎盛宴" },
+        { "hsKey": "hs_gvg_005", "ssId": "GVG_005", "name": "麦迪文的残影" },
+        { "hsKey": "hs_og_276", "ssId": "OG_276", "name": "苦战傀儡" },
+        { "hsKey": "hs_trl_328", "ssId": "TRL_328", "name": "指挥官沃恩" }
+      ]
+    },
+    {
+      "op": "copyTargetToHand",
+      "why": "CopyTask(EntityType.TARGET, Zone.HAND)；事件目标（抽到的随从/被冻结随从/被洗入牌库的牌/所选友方随从）复制入手牌",
+      "semantics": "把触发目标（或所选友方随从）的一张复制置入己方手牌（佐拉为金色 PREMIUM）",
+      "cards": [
+        { "hsKey": "hs_gil_691", "ssId": "GIL_691", "name": "大法师阿鲁高" },
+        { "hsKey": "hs_icc_289", "ssId": "ICC_289", "name": "莫拉比" },
+        { "hsKey": "hs_dal_719", "ssId": "DAL_719", "name": "塔克·诺兹维克" },
+        { "hsKey": "hs_loot_516", "ssId": "LOOT_516", "name": "蛇发女妖佐拉" }
+      ]
+    },
+    {
+      "op": "copyHandToDeck",
+      "why": "IncludeTask(HAND) + CopyTask(STACK, Zone.DECK)：复制手牌洗入牌库",
+      "semantics": "复制全部手牌并洗入己方牌库",
+      "cards": [ { "hsKey": "hs_icc_091", "ssId": "ICC_091", "name": "亡者之牌" } ]
+    },
+    {
+      "op": "copyEnemyDeckToDeck",
+      "why": "复制对手牌库全部牌洗入己方牌库（CustomTask）",
+      "semantics": "复制对手的牌库并洗入己方牌库",
+      "cards": [ { "hsKey": "hs_icc_215", "ssId": "ICC_215", "name": "大主教本尼迪塔斯" } ]
+    },
+    {
+      "op": "chooseOneCopyToHand",
+      "why": "Trigger(AFTER_CAST) CustomTask：对抉择法术的每个 ChooseOnePlayables 复制入手牌并保持费用",
+      "semantics": "施放抉择法术后，把每个选项的复制置入手牌",
+      "cards": [ { "hsKey": "hs_dal_732", "ssId": "DAL_732", "name": "守护者斯塔拉蒂斯" } ]
+    },
+    {
+      "op": "topDeckSummonMinions",
+      "why": "EnqueueTask(5)：IncludeTask(TOPCARDFROMDECK) + IsMinion 条件，是随从则 RemoveFromDeck 并 SummonTask，否则 MoveToGraveYard",
+      "semantics": "移除牌库顶 5 张，其中随从召唤进场，其余进坟场",
+      "cards": [ { "hsKey": "hs_icc_314t2", "ssId": "ICC_314t2", "name": "冰封王座卫队", "localMissing": true } ]
+    },
+    {
+      "op": "patchesDeckSummon",
+      "why": "Trigger(PLAY_MINION, TriggerActivation=DECK, Condition=IsRace(PIRATE)) + SpecificTask.PatchesThePirate：牌库内随从在己方使用海盗后召唤进场",
+      "semantics": "本随从在牌库中；己方使用一张海盗后，将其从牌库召唤进场",
+      "cards": [ { "hsKey": "hs_cfm_637", "ssId": "CFM_637", "name": "海盗帕奇斯" } ]
+    },
+    {
+      "op": "drawByCount",
+      "why": "CountTask(实体集合) + DrawNumberTask：按动态数量抽牌",
+      "semantics": "按动态数量抽牌（受伤友方角色数 / 敌方武器耐久度 / 本次消灭随从数）",
+      "cards": [
+        { "hsKey": "hs_ex1_392", "ssId": "EX1_392", "name": "战斗怒火" },
+        { "hsKey": "hs_ex1_558", "ssId": "EX1_558", "name": "哈里森·琼斯" },
+        { "hsKey": "hs_og_239", "ssId": "OG_239", "name": "末日降临" }
+      ]
+    },
+    {
+      "op": "drawThenDiscardSpells",
+      "why": "EnqueueTask(3): DrawTask(true) + ConditionTask(STACK, IsSpell && InZone(HAND)) + DiscardTask(STACK)",
+      "semantics": "抽 3 张牌，抽到的所有法术牌被弃掉",
+      "cards": [ { "hsKey": "hs_gil_548", "ssId": "GIL_548", "name": "怨灵之书" } ]
+    },
+    {
+      "op": "drawDistinctSecrets",
+      "why": "FuncNumberTask: 遍历牌库奥秘，按 Card.Identity 去重后逐张 DrawBlock",
+      "semantics": "从牌库按身份去重抽 5 张奥秘牌",
+      "cards": [ { "hsKey": "hs_bot_573", "ssId": "BOT_573", "name": "实验体9号" } ]
+    },
+    {
+      "op": "darknessDormant",
+      "why": "EnqueueTask(3, AddCardTo(LOOT_526t, OP_DECK)) + Trigger(ZONE) TransformTask(LOOT_526d, SOURCE)：洗入 3 张蜡烛，抽到 3 张蜡烛后唤醒",
+      "semantics": "起始休眠；战吼洗入 3 张蜡烛到对手牌库；己方抽到 3 张蜡烛后唤醒并变形",
+      "cards": [ { "hsKey": "hs_loot_526", "ssId": "LOOT_526", "name": "黑暗之主" } ]
+    },
+    {
+      "op": "unidentifiedBonus",
+      "why": "Trigger=TriggerLibrary.RevealUnidentifiedItem：牌在手中时获得四选一额外效果（DAL_366t1/t2/t3/t4）",
+      "semantics": "未鉴定牌：在手牌中时揭示并获得一项额外效果",
+      "cards": [ { "hsKey": "hs_dal_366", "ssId": "DAL_366", "name": "未鉴定的合约" } ]
+    },
+    {
+      "op": "ungoroPack",
+      "why": "SpecificTask.UngoroPack: 按稀有度加权（传说19%/史诗24%/稀有28%/普通29%）随机最多 5 张安戈洛牌入手牌",
+      "semantics": "安戈洛卡包：按稀有度加权随机最多 5 张安戈洛牌入手牌",
+      "cards": [ { "hsKey": "hs_ung_851t1", "ssId": "UNG_851t1", "name": "安戈洛卡牌包", "localMissing": true } ]
+    },
+    {
+      "op": "spiritCustomDraw",
+      "why": "Trigger(CAST_SPELL) CustomTask: 取上手法术 TAG_LAST_KNOWN_COST_IN_HAND+1，从牌库抽一张同费法术（唯一/多张分支）",
+      "semantics": "施放法术后，抽一张费用等于上手法术+1 的法术牌",
+      "cards": [ { "hsKey": "hs_trl_060", "ssId": "TRL_060", "name": "青蛙之灵" } ]
+    },
+    {
+      "op": "drawnMinionCostReduction",
+      "why": "EnqueueTask(2): DrawTask(true) + FilterStackTask(IsMinion) + AddAuraEffect(Effects.ReduceCost(2), STACK)：只对本次抽到的随从减费",
+      "semantics": "抽 2 张牌，本次抽到的随从牌费用减少 2 点（作用于新抽到的牌，而非全部手牌随从）",
+      "cards": [ { "hsKey": "hs_cfm_811", "ssId": "CFM_811", "name": "新月视界" } ]
+    }
+  ],
+  "missingConditions": [
+    {
+      "cond": "boardMinionHealthGEQ",
+      "why": "ConditionTask(SOURCE, HasBoardMinion(HEALTH, 6, GEQ))",
+      "semantics": "己方场上有一个生命≥6 的随从",
+      "cards": [ { "hsKey": "hs_cfm_328", "ssId": "CFM_328", "name": "竞技推广员" } ]
+    },
+    {
+      "cond": "targetDead",
+      "why": "ConditionTask(TARGET, IsDead)：目标在本次伤害中死亡",
+      "semantics": "所选目标已死亡（由本次伤害击杀）",
+      "cards": [
+        { "hsKey": "hs_ex1_302", "ssId": "EX1_302", "name": "死亡缠绕" },
+        { "hsKey": "hs_gil_134", "ssId": "GIL_134", "name": "圣水" },
+        { "hsKey": "hs_gil_687", "ssId": "GIL_687", "name": "通缉令" }
+      ]
+    },
+    {
+      "cond": "deckAllOddCost",
+      "why": "ConditionTask(SOURCE, HasNoEvenCostInDeck)",
+      "semantics": "牌库中不存在偶数费牌（全为奇数费）",
+      "cards": [ { "hsKey": "hs_gil_838", "ssId": "GIL_838", "name": "黑猫" } ]
+    },
+    {
+      "cond": "spellDamageOnHero",
+      "why": "Conditional(IsSpellDmgOnHero, DrawTask())",
+      "semantics": "己方英雄当前拥有法术伤害（Spell Damage > 0）",
+      "cards": [ { "hsKey": "hs_dal_089", "ssId": "DAL_089", "name": "魔法订书匠" } ]
+    },
+    {
+      "cond": "enemyBoardFrozen",
+      "why": "ConditionTask(SOURCE, HasOp(FROZEN, 1))",
+      "semantics": "敌方场上有被冻结的随从",
+      "cards": [ { "hsKey": "hs_icc_252", "ssId": "ICC_252", "name": "冰冷鬼魂" } ]
+    },
+    {
+      "filter": "atkEq",
+      "why": "IsTagValue(ATK, N)：按攻击力过滤牌库/招募池",
+      "semantics": "按攻击力等值过滤（ATK=1 / ATK=2 / ATK=3），当前 matchFilter 只支持费用/种族/类型/关键词/机械",
+      "cards": [
+        { "hsKey": "hs_bot_909", "ssId": "BOT_909", "name": "水晶学" },
+        { "hsKey": "hs_loot_521", "ssId": "LOOT_521", "name": "欧克哈特大师" }
+      ]
+    },
+    {
+      "cond": "eventRaceMatch",
+      "why": "Trigger Condition IsRace(RACE)：按触发事件实体（召唤/死亡的随从）的种族匹配，而非当前场面",
+      "semantics": "触发事件实体种族为指定种族（事件随从已离开场面，checkCond 无法读取 ctx.race）",
+      "cards": [
+        { "hsKey": "hs_cs2_237", "ssId": "CS2_237", "name": "饥饿的秃鹫" },
+        { "hsKey": "hs_gvg_040", "ssId": "GVG_040", "name": "沙鳞灵魂行者" }
+      ]
+    },
+    {
+      "cond": "kindredMatch",
+      "why": "KindredRules.Clause → HasKindredMatch(source.Card)：同族随从/同系法术在手牌或牌库匹配",
+      "semantics": "延系（Kindred）匹配条件：存在同族随从或同系法术",
+      "cards": [ { "hsKey": "hs_tlc_226", "ssId": "TLC_226", "name": "咒术图书管理员" } ]
+    },
+    {
+      "cond": "heroPowerKilledDefender",
+      "why": "TriggerBuilder.Type(INSPIRE) SetCondition(IsDefenderDead)",
+      "semantics": "英雄技能消灭过一个随从（INSPIRE 触发条件）",
+      "cards": [ { "hsKey": "hs_trl_315", "ssId": "TRL_315", "name": "火焰狂人" } ]
+    },
+    {
+      "cond": "healAmountGEQ",
+      "why": "Trigger(HEAL, HERO) Condition(IsCurrentEventNumber(3, GEQ) + IsEventSourceFriendly)",
+      "semantics": "本次为己方英雄恢复的生命值≥3（按事件恢复量判断）",
+      "cards": [ { "hsKey": "hs_trl_570", "ssId": "TRL_570", "name": "汤水商贩" } ]
+    },
+    {
+      "cond": "rightMostHand",
+      "why": "Trigger(AFTER_PLAY_CARD) Condition(p.ZonePosition == p.Controller.HandZone.Count)",
+      "semantics": "刚打出的是最右侧手牌（手牌边缘位置判断）",
+      "cards": [ { "hsKey": "hs_bot_103", "ssId": "BOT_103", "name": "观星者露娜" } ]
+    },
+    {
+      "filter": "drawOneFromEachCategory",
+      "why": "ComplexTask.DrawOneFromEachCategory(HasRush, IsLifestealCard, IsDeathrattleCard)：三类各抽一",
+      "semantics": "突袭/吸血/亡语三个类别各从牌库抽一张（跨类别 OR，单过滤器无法表达）",
+      "cards": [ { "hsKey": "hs_gil_578", "ssId": "GIL_578", "name": "女伯爵阿莎摩尔" } ]
+    }
+  ],
+  "missingTokens": [
+    {
+      "token": "EX1_014t",
+      "why": "AddCardTo(EX1_014t, HAND, 2)：香蕉法术牌，本地 V5_CARDS 无此衍生物",
+      "cards": [ { "hsKey": "hs_og_122", "ssId": "OG_122", "name": "山谷之王穆克拉" } ]
+    },
+    {
+      "token": "TRL_509t",
+      "why": "AddCardTo(TRL_509t, HAND, 2)：香蕉法术牌，本地 V5_CARDS 无此衍生物",
+      "cards": [ { "hsKey": "hs_trl_509", "ssId": "TRL_509", "name": "香蕉小丑" } ]
+    },
+    {
+      "token": "UNG_057t1",
+      "why": "AddCardTo(UNG_057t1, HAND [, 2])：2 点伤害刀瓣法术牌，本地 V5_CARDS 无此衍生物",
+      "cards": [
+        { "hsKey": "hs_ung_057", "ssId": "UNG_057", "name": "刀瓣齐射" },
+        { "hsKey": "hs_ung_058", "ssId": "UNG_058", "name": "刀瓣鞭笞者" }
+      ]
+    }
+  ],
+  "ssStubCards": [
+    {
+      "reason": "SS 标准 CardDef 为 TODO 空壳（PowerTask=null, Trigger=null），无权威行为可对齐",
+      "cards": [
+        { "hsKey": "hs_drg_010", "ssId": "DRG_010", "name": "俯冲狮鹫" },
+        { "hsKey": "hs_drg_077", "ssId": "DRG_077", "name": "乌特加德鱼叉射手" },
+        { "hsKey": "hs_drg_203", "ssId": "DRG_203", "name": "暗藏的信徒" },
+        { "hsKey": "hs_drg_208", "ssId": "DRG_208", "name": "瓦迪瑞斯·邪噬" },
+        { "hsKey": "hs_drg_270t1", "ssId": "DRG_270t1", "name": "玛里苟斯的奥术智慧", "localMissing": true },
+        { "hsKey": "hs_drg_650t3", "ssId": "DRG_650t3", "name": "世界末日迦拉克隆", "localMissing": true },
+        { "hsKey": "hs_drg_027", "ssId": "DRG_027", "name": "幽影潜藏者" },
+        { "hsKey": "hs_drg_070", "ssId": "DRG_070", "name": "幼龙饲养员" },
+        { "hsKey": "hs_drg_402", "ssId": "DRG_402", "name": "萨索瓦尔" },
+        { "hsKey": "hs_drg_037", "ssId": "DRG_037", "name": "菲里克·飞刺" },
+        { "hsKey": "hs_new1_016", "ssId": "NEW1_016", "name": "船长的鹦鹉" },
+        { "hsKey": "hs_uld_157", "ssId": "ULD_157", "name": "奋进的探险者" },
+        { "hsKey": "hs_uld_163", "ssId": "ULD_163", "name": "过期货物专卖商" }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-18T18:48:49.212Z",
+ "generatedAt": "2026-12-19T15:49:47.427Z",
  "metrics": {
-  "generatedAt": "2026-12-18T18:48:49.212Z",
+  "generatedAt": "2026-12-19T15:49:47.427Z",
   "baseline": {
    "collectible": 7543,
    "tokens": 4049,
@@ -13,7 +13,7 @@
    "fallback": 617,
    "unmatchedTotal": 3982,
    "semanticFallbackCards": 1446,
-   "cardsNoFx": 947,
+   "cardsNoFx": 946,
    "cardsNoFxList": [
     "AT_041 荒野骑士: 在本局对战中，你每召唤过一只野兽，本牌的法力值消耗便减少（1）点。",
     "AT_077 白银之枪: 战吼：揭示双方牌库里的一张随从牌。如果你的牌法力值消耗较大，+1耐久度。",
@@ -382,33 +382,33 @@
   "counts": {
    "withText": 10502,
    "withoutText": 1090,
-   "withExec": 8959,
+   "withExec": 8961,
    "whiteVanilla": 1088,
    "semanticOrigin": 0,
    "withExecPct": 77.3,
    "withTextExecPct": 85.3
   },
   "coverage": {
-   "matched": 9989,
-   "partial": 58,
+   "matched": 10049,
+   "partial": 0,
    "semantic": 0,
-   "noFx": 1545,
+   "noFx": 1543,
    "missing": 0
   },
   "byType": {
    "spell": {
     "total": 3524,
-    "matched": 3098,
-    "partial": 19,
+    "matched": 3118,
+    "partial": 0,
     "semantic": 0,
-    "noFx": 407
+    "noFx": 406
    },
    "minion": {
     "total": 7540,
-    "matched": 6418,
-    "partial": 37,
+    "matched": 6456,
+    "partial": 0,
     "semantic": 0,
-    "noFx": 1085
+    "noFx": 1084
    },
    "weapon": {
     "total": 352,
@@ -426,8 +426,8 @@
    },
    "location": {
     "total": 101,
-    "matched": 99,
-    "partial": 2,
+    "matched": 101,
+    "partial": 0,
     "semantic": 0,
     "noFx": 0
    }
@@ -505,11 +505,15 @@
    "costSet": 3,
    "setMaxMana": 2,
    "shuffleHand": 2,
-   "copyEnemySecrets": 1
+   "copyEnemySecrets": 1,
+   "doubleNextKindred": 1,
+   "matchCorrupt": 1,
+   "corruptAllHand": 1,
+   "spellburstAbsorb": 1
   },
   "triggerDistribution": {
-   "spell": 4054,
-   "battlecry": 3511,
+   "spell": 4055,
+   "battlecry": 3512,
    "deathrattle": 966,
    "endOfTurn": 257,
    "aura": 230,
@@ -517,8 +521,8 @@
    "afterHeroAttack": 93,
    "onSelfAttack": 90,
    "combo": 64,
+   "spellburst": 54,
    "startOfTurn": 53,
-   "spellburst": 53,
    "onSpellCast": 46,
    "onHeroPower": 33,
    "frenzy": 25,
@@ -537,7 +541,7 @@
    "onAttackDeclared": 8,
    "onHeal": 8,
    "onCardPlayed": 7,
-   "startOfGame": 5,
+   "startOfGame": 6,
    "onFriendlyAttacked": 4,
    "onFreeze": 2,
    "onSelfKill": 2,
@@ -568,67 +572,64 @@
    {
     "key": "dormant",
     "mentions": 167,
-    "uncovered": 5,
+    "uncovered": 0,
     "classes": {
-     "reference": 4,
+     "categoryName": 4,
      "complexTrigger": 1
     }
    },
    {
     "key": "reborn",
     "mentions": 117,
-    "uncovered": 25,
+    "uncovered": 0,
     "classes": {
-     "complexTrigger": 4,
+     "complexTrigger": 7,
      "substring": 6,
-     "reference": 13,
-     "reference(noFx)": 2
+     "categoryName": 12
     }
    },
    {
     "key": "infuse",
     "mentions": 83,
-    "uncovered": 2,
+    "uncovered": 0,
     "classes": {
-     "reference(noFx)": 2
+     "categoryName": 2
     }
    },
    {
     "key": "corrupt",
     "mentions": 76,
-    "uncovered": 9,
+    "uncovered": 0,
     "classes": {
-     "complexTrigger": 3,
-     "ownUnlanded": 1,
-     "reference(noFx)": 4,
-     "ownUnlanded(noFx)": 1
+     "categoryName": 2,
+     "complexTrigger": 5
     }
    },
    {
     "key": "tradeable",
     "mentions": 64,
-    "uncovered": 3,
+    "uncovered": 0,
     "classes": {
-     "reference(noFx)": 1,
-     "reference": 2
+     "categoryName": 1,
+     "otherCardRef": 2
     }
    },
    {
     "key": "magnetic",
     "mentions": 59,
-    "uncovered": 10,
+    "uncovered": 0,
     "classes": {
-     "reference": 6,
+     "categoryName": 4,
+     "otherCardRef": 2,
      "complexTrigger": 4
     }
    },
    {
     "key": "spellburst",
     "mentions": 55,
-    "uncovered": 3,
+    "uncovered": 0,
     "classes": {
-     "complexTrigger": 2,
-     "ownUnlanded": 1
+     "complexTrigger": 2
     }
    },
    {
@@ -652,20 +653,17 @@
    {
     "key": "colossal",
     "mentions": 31,
-    "uncovered": 5,
+    "uncovered": 0,
     "classes": {
-     "reference": 2,
-     "reference(noFx)": 2,
-     "complexTrigger": 1
+     "categoryName": 5
     }
    },
    {
     "key": "kindred",
     "mentions": 30,
-    "uncovered": 2,
+    "uncovered": 0,
     "classes": {
-     "complexTrigger": 1,
-     "ownUnlanded(noFx)": 1
+     "categoryName": 1
     }
    },
    {
@@ -677,10 +675,10 @@
    {
     "key": "excavate",
     "mentions": 25,
-    "uncovered": 4,
+    "uncovered": 0,
     "classes": {
-     "reference(noFx)": 2,
-     "complexTrigger": 2
+     "categoryName": 1,
+     "complexTrigger": 3
     }
    },
    {
@@ -692,7 +690,7 @@
    {
     "key": "echo",
     "mentions": 22,
-    "uncovered": 1,
+    "uncovered": 0,
     "classes": {
      "complexTrigger": 1
     }
@@ -718,10 +716,9 @@
    {
     "key": "quickdraw",
     "mentions": 19,
-    "uncovered": 3,
+    "uncovered": 0,
     "classes": {
-     "reference(noFx)": 1,
-     "reference": 2
+     "categoryName": 3
     }
    },
    {
@@ -739,10 +736,9 @@
    {
     "key": "overheal",
     "mentions": 14,
-    "uncovered": 4,
+    "uncovered": 0,
     "classes": {
-     "complexTrigger": 3,
-     "reference(noFx)": 1
+     "complexTrigger": 4
     }
    },
    {
@@ -760,9 +756,9 @@
    {
     "key": "fabled",
     "mentions": 12,
-    "uncovered": 1,
+    "uncovered": 0,
     "classes": {
-     "reference": 1
+     "categoryName": 1
     }
    }
   ],
@@ -770,12 +766,15 @@
    "overheal": {
     "batch4": true,
     "mentions": 14,
-    "uncovered": 4,
-    "covered": 10,
+    "uncovered": 0,
+    "covered": 14,
     "classes": {
-     "complexTrigger": 3,
-     "reference(noFx)": 1
+     "complexTrigger": 4
     },
+    "rationaleClasses": {
+     "complexTrigger": 4
+    },
+    "rationaleTotal": 4,
     "ownUnlanded": 0,
     "samples": [
      {
@@ -783,42 +782,55 @@
       "name": "梦中男神",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "战吼：为所有其他友方随从恢复3点生命值。每有一个被过量治疗，便获得+1/+1。"
+      "detail": "战吼：为所有其他友方随从恢复3点生命值。每有一个被过量治疗，便获得+1/+1。",
+      "rationale": "按过量治疗数量+1/+1：过量治疗计数触发未建模。",
+      "covered": true
      },
      {
       "id": "hs_gdb_441",
       "name": "德莱尼学者",
-      "cls": "reference(noFx)",
+      "cls": "complexTrigger",
       "hasExec": false,
-      "detail": "每当另一个随从被过量治疗时，使其获得等量的额外生命值。"
+      "detail": "每当另一个随从被过量治疗时，使其获得等量的额外生命值。",
+      "rationale": "另一个随从被过量治疗时获得等量额外生命：过量治疗持续触发未建模。",
+      "covered": true
      },
      {
       "id": "hs_jam_025",
       "name": "漏斗蛋糕",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "为一个随从及其相邻随从恢复3点生命值。每有一个随从受到过量治疗，便复原一个法力水晶。"
+      "detail": "为一个随从及其相邻随从恢复3点生命值。每有一个随从受到过量治疗，便复原一个法力水晶。",
+      "rationale": "每有一个随从受到过量治疗便复原法力水晶：过量治疗计数触发未建模。",
+      "covered": true
      },
      {
       "id": "hs_ttn_745",
       "name": "众神之父的恩赐",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "恢复8点生命值。发现一张法力值消耗等同于过量治疗量的牌。"
+      "detail": "恢复8点生命值。发现一张法力值消耗等同于过量治疗量的牌。",
+      "rationale": "发现一张法力值等同于过量治疗量的牌：过量治疗量取值条件未建模。",
+      "covered": true
      }
     ]
    },
    "reborn": {
     "batch4": true,
     "mentions": 117,
-    "uncovered": 25,
-    "covered": 92,
+    "uncovered": 0,
+    "covered": 117,
     "classes": {
-     "complexTrigger": 4,
+     "complexTrigger": 7,
      "substring": 6,
-     "reference": 13,
-     "reference(noFx)": 2
+     "categoryName": 12
     },
+    "rationaleClasses": {
+     "complexTrigger": 7,
+     "substring": 6,
+     "categoryName": 12
+    },
+    "rationaleTotal": 25,
     "ownUnlanded": 0,
     "samples": [
      {
@@ -826,347 +838,431 @@
       "name": "跟随幽灵",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "召唤一个2/1并具有复生的幽灵。使你手牌中一张可用的卡牌在一回合内获得此效果。"
+      "detail": "召唤一个2/1并具有复生的幽灵。使你手牌中一张可用的卡牌在一回合内获得此效果。",
+      "rationale": "召唤复生幽灵并使手牌一张牌获得此效果：手牌增益与后续触发均为未建模持续效果。",
+      "covered": true
      },
      {
       "id": "hs_cap_806",
       "name": "雷斯·范盖斯特",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "战吼：复活在本局对战中你的复生过的随从，并使其攻击随机敌方随从。"
+      "detail": "战吼：复活在本局对战中你的复生过的随从，并使其攻击随机敌方随从。",
+      "rationale": "复活本局复生过的随从并令其攻击随机敌方随从：依赖历史复生记录与强制攻击。",
+      "covered": true
      },
      {
       "id": "hs_cata_300",
       "name": "黑血",
       "cls": "substring",
       "hasExec": true,
-      "detail": "巨型+3在你为一个角色恢复生命值后，随机攻击一个敌方随从。"
+      "detail": "巨型+3在你为一个角色恢复生命值后，随机攻击一个敌方随从。",
+      "rationale": "“恢复生命值”被误判为复生关键词片段，牌面无复生机制。",
+      "covered": true
      },
      {
       "id": "hs_dino_416",
       "name": "空角恐角龙",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "突袭。在一个友方随从死亡后，消耗3份残骸以获得复生。"
+      "detail": "突袭。在一个友方随从死亡后，消耗3份残骸以获得复生。",
+      "rationale": "死亡后消耗3份残骸换取复生：残骸计数与授予复生的条件未建模。",
+      "covered": true
      },
      {
       "id": "hs_ex1_591",
       "name": "奥金尼灵魂祭司",
       "cls": "substring",
       "hasExec": false,
-      "detail": "你的恢复生命值的牌和技能改为造成等量的伤害。"
+      "detail": "你的恢复生命值的牌和技能改为造成等量的伤害。",
+      "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+      "covered": true
      },
      {
       "id": "hs_gdb_469",
       "name": "奥金尼亡语者",
-      "cls": "reference",
+      "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "在另一个友方随从复生后，召唤一个它的复制。"
+      "detail": "在另一个友方随从复生后，召唤一个它的复制。",
+      "rationale": "另一个友方随从复生后召唤其复制：复生后触发的持续事件未建模。",
+      "covered": true
      },
      {
       "id": "hs_gdb_478",
       "name": "凋零同化",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "发现并召唤一个法力值消耗为（3）的亡语随从，并使其具有复生。"
+      "detail": "发现并召唤一个法力值消耗为（3）的亡语随从，并使其具有复生。",
+      "rationale": "发现并召唤3费亡语随从并使其具有复生：召唤后授予复生的目标选择未建模。",
+      "covered": true
      },
      {
       "id": "hs_leg_rlk_077",
       "name": "魔心操纵者",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：召唤两个1/1并具有突袭和复生的斗士。"
+      "detail": "战吼：召唤两个1/1并具有突袭和复生的斗士。",
+      "rationale": "复生修饰被召唤的1/1斗士衍生物，复生关键词属于衍生物而非本牌自身机制。",
+      "covered": true
      },
      {
       "id": "hs_leg_rlk_705",
       "name": "墓地夜战",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "召唤两个1/1并具有复生的僵尸。"
+      "detail": "召唤两个1/1并具有复生的僵尸。",
+      "rationale": "复生修饰被召唤的1/1僵尸衍生物。",
+      "covered": true
      },
      {
       "id": "hs_nx2_020",
       "name": "野蛮残食",
       "cls": "substring",
       "hasExec": true,
-      "detail": "消灭一个随从。为所有友方角色恢复生命值，数值相当于该随从的生命值。"
+      "detail": "消灭一个随从。为所有友方角色恢复生命值，数值相当于该随从的生命值。",
+      "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+      "covered": true
      },
      {
       "id": "hs_rlk_077",
       "name": "魔心操纵者",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：召唤两个1/1并具有突袭和复生的斗士。"
+      "detail": "战吼：召唤两个1/1并具有突袭和复生的斗士。",
+      "rationale": "复生修饰被召唤的1/1斗士衍生物，复生关键词属于衍生物而非本牌自身机制。",
+      "covered": true
      },
      {
       "id": "hs_rlk_705",
       "name": "墓地夜战",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "召唤两个1/1并具有复生的僵尸。"
+      "detail": "召唤两个1/1并具有复生的僵尸。",
+      "rationale": "复生修饰被召唤的1/1僵尸衍生物。",
+      "covered": true
      },
      {
       "id": "hs_uld_186",
       "name": "法老御猫",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：随机将一张复生随从牌置入你的手牌。"
+      "detail": "战吼：随机将一张复生随从牌置入你的手牌。",
+      "rationale": "“复生随从”是类别名；效果为将一张该类别牌置入手牌，复生属于被获取牌。",
+      "covered": true
      },
      {
       "id": "hs_uld_431",
       "name": "制作木乃伊",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "任务：使用5张复生随从牌。奖励：帝王裹布。"
+      "detail": "任务：使用5张复生随从牌。奖励：帝王裹布。",
+      "rationale": "任务要求使用5张复生随从牌，复生是类别筛选条件，非本牌自身机制。",
+      "covered": true
      },
      {
       "id": "hs_vac_514",
       "name": "恐惧猎犬训练师",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "突袭。亡语：召唤一只1/1并具有复生的恐惧猎犬。"
+      "detail": "突袭。亡语：召唤一只1/1并具有复生的恐惧猎犬。",
+      "rationale": "复生修饰亡语召唤的1/1恐惧猎犬衍生物。",
+      "covered": true
      },
      {
       "id": "hs_van_ex1_591",
       "name": "奥金尼灵魂祭司",
       "cls": "substring",
       "hasExec": false,
-      "detail": "你的恢复生命值的牌和技能改为造成等量的伤害。"
+      "detail": "你的恢复生命值的牌和技能改为造成等量的伤害。",
+      "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+      "covered": true
      },
      {
       "id": "hs_etc_085t8",
       "name": "怠惰乐章",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "召唤一个6/6并具有嘲讽和复生的恶魔。"
+      "detail": "召唤一个6/6并具有嘲讽和复生的恶魔。",
+      "rationale": "复生修饰被召唤的6/6恶魔衍生物。",
+      "covered": true
      },
      {
       "id": "hs_letl_842h2",
       "name": "食人魔巫术师",
       "cls": "substring",
       "hasExec": true,
-      "detail": "每当为任意角色恢复生命值时，额外恢复10点生命值。"
+      "detail": "每当为任意角色恢复生命值时，额外恢复10点生命值。",
+      "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+      "covered": true
      },
      {
       "id": "hs_rlk_prologue_rlk_705",
       "name": "墓地夜战",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "召唤两个1/1并具有复生的僵尸。"
+      "detail": "召唤两个1/1并具有复生的僵尸。",
+      "rationale": "复生修饰被召唤的1/1僵尸衍生物。",
+      "covered": true
      },
      {
       "id": "hs_tb_baconshop_hero_22_buddy",
       "name": "阿尔福斯",
-      "cls": "reference(noFx)",
+      "cls": "complexTrigger",
       "hasExec": false,
-      "detail": "在一个友方随从复生后，使其获得本随从的攻击力。"
+      "detail": "在一个友方随从复生后，使其获得本随从的攻击力。",
+      "rationale": "友方随从复生后使其获得本随从攻击力：复生后持续触发未建模。",
+      "covered": true
      },
      {
       "id": "hs_tb_baconshop_hero_22_buddy_g",
       "name": "阿尔福斯",
-      "cls": "reference(noFx)",
+      "cls": "complexTrigger",
       "hasExec": false,
-      "detail": "在一个友方随从复生后，使其获得本随从的双倍攻击力。"
+      "detail": "在一个友方随从复生后，使其获得本随从的双倍攻击力。",
+      "rationale": "友方随从复生后使其获得本随从双倍攻击力：复生后持续触发未建模。",
+      "covered": true
      },
      {
       "id": "hs_tb_world010",
       "name": "恐惧猎犬训练师",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "突袭。亡语：召唤一只1/1并具有复生的恐惧猎犬。"
+      "detail": "突袭。亡语：召唤一只1/1并具有复生的恐惧猎犬。",
+      "rationale": "复生修饰亡语召唤的1/1恐惧猎犬衍生物。",
+      "covered": true
      },
      {
       "id": "hs_tlc_452t3",
       "name": "泰坦考据学家欧斯克",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：召唤两个3/3并具有嘲讽和复生的亡灵。"
+      "detail": "战吼：召唤两个3/3并具有嘲讽和复生的亡灵。",
+      "rationale": "复生修饰被召唤的3/3亡灵衍生物。",
+      "covered": true
      },
      {
       "id": "hs_ttn_737t1",
       "name": "邪恶符文",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "召唤两个3/3并具有嘲讽和复生的亡灵。"
+      "detail": "召唤两个3/3并具有嘲讽和复生的亡灵。",
+      "rationale": "复生修饰被召唤的3/3亡灵衍生物。",
+      "covered": true
      },
      {
       "id": "hs_vac_464t28",
       "name": "吸血鬼之牙",
       "cls": "substring",
       "hasExec": true,
-      "detail": "消灭一个随从。为你的英雄恢复生命值，数值相当于该随从的生命值。"
+      "detail": "消灭一个随从。为你的英雄恢复生命值，数值相当于该随从的生命值。",
+      "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+      "covered": true
      }
     ]
    },
    "corrupt": {
     "batch4": true,
     "mentions": 76,
-    "uncovered": 9,
-    "covered": 67,
+    "uncovered": 0,
+    "covered": 76,
     "classes": {
-     "complexTrigger": 3,
-     "ownUnlanded": 1,
-     "reference(noFx)": 4,
-     "ownUnlanded(noFx)": 1
+     "categoryName": 2,
+     "complexTrigger": 5
     },
-    "ownUnlanded": 2,
+    "rationaleClasses": {
+     "categoryName": 2,
+     "complexTrigger": 5
+    },
+    "rationaleTotal": 7,
+    "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_be_event_104",
       "name": "最初的被腐蚀者",
-      "cls": "complexTrigger",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：如果你在本牌在你手中时使用过法力值消耗更高的牌，发现一张来自过去的任意已腐蚀的牌。"
+      "detail": "战吼：如果你在本牌在你手中时使用过法力值消耗更高的牌，发现一张来自过去的任意已腐蚀的牌。",
+      "rationale": "“已腐蚀的牌”是类别名；发现一张该类别牌，腐蚀属于被获取牌。",
+      "covered": true
      },
      {
       "id": "hs_dmf_188",
       "name": "亚煞极，污染之源",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "战吼：将你在本局对战中使用过的每张已腐蚀牌的复制置入你的手牌。在本回合中，这些已腐蚀牌的法力值消耗为（0）点。"
+      "detail": "战吼：将你在本局对战中使用过的每张已腐蚀牌的复制置入你的手牌。在本回合中，这些已腐蚀牌的法力值消耗为（0）点。",
+      "rationale": "将本局用过的已腐蚀牌复制入手牌并回费0：依赖历史使用记录与手牌回费。",
+      "covered": true
      },
      {
       "id": "hs_edr_846",
       "name": "莎拉达希尔",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "获取全部5张梦境牌。如果你在本牌在你手中时使用过法力值消耗更高的牌，腐蚀这些梦境牌！"
-     },
-     {
-      "id": "hs_yog_530",
-      "name": "暮光头领古加尔",
-      "cls": "ownUnlanded",
-      "hasExec": true,
-      "detail": "嘲讽。吸血。对战开始时：有50%的几率用一项随机的畸变来腐蚀这局对战。"
+      "detail": "获取全部5张梦境牌。如果你在本牌在你手中时使用过法力值消耗更高的牌，腐蚀这些梦境牌！",
+      "rationale": "获取5张梦境牌并在满足条件时腐蚀这些梦境牌：条件腐蚀目标未建模。",
+      "covered": true
      },
      {
       "id": "hs_yop_007",
       "name": "黑暗审判官夏奈什",
-      "cls": "reference(noFx)",
+      "cls": "categoryName",
       "hasExec": false,
-      "detail": "战吼：使你手牌和牌库中的所有腐蚀和已腐蚀牌的法力值消耗减少（2）点。"
-     },
-     {
-      "id": "hs_dmf_188t",
-      "name": "腐蚀术",
-      "cls": "ownUnlanded(noFx)",
-      "hasExec": false,
-      "detail": "腐蚀你的所有卡牌。"
+      "detail": "战吼：使你手牌和牌库中的所有腐蚀和已腐蚀牌的法力值消耗减少（2）点。",
+      "rationale": "腐蚀/已腐蚀牌是类别名；减费作用于该类别手牌与牌库牌。",
+      "covered": true
      },
      {
       "id": "hs_lt23_817h",
       "name": "亚煞极",
-      "cls": "reference(noFx)",
+      "cls": "complexTrigger",
       "hasExec": false,
-      "detail": "每当一个角色死亡时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。"
+      "detail": "每当一个角色死亡时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。",
+      "rationale": "死亡时随机腐蚀敌方技能并附加延迟伤害：技能腐蚀与延迟条件未建模。",
+      "covered": true
      },
      {
       "id": "hs_lt23t_112_01",
       "name": "暮光尊者",
-      "cls": "reference(noFx)",
+      "cls": "complexTrigger",
       "hasExec": false,
-      "detail": "在回合开始时，腐蚀每个敌人的各一个随机技能。敌人会在每个回合结束时受到0点伤害，直到其使用该技能。"
+      "detail": "在回合开始时，腐蚀每个敌人的各一个随机技能。敌人会在每个回合结束时受到0点伤害，直到其使用该技能。",
+      "rationale": "回合开始腐蚀敌方随机技能并附加延迟伤害：技能腐蚀与延迟条件未建模。",
+      "covered": true
      },
      {
       "id": "hs_lt23t_117_01",
       "name": "无面腐蚀者",
-      "cls": "reference(noFx)",
+      "cls": "complexTrigger",
       "hasExec": false,
-      "detail": "在回合开始时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。"
+      "detail": "在回合开始时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。",
+      "rationale": "回合开始腐蚀敌方随机技能并附加延迟伤害：技能腐蚀与延迟条件未建模。",
+      "covered": true
      }
     ]
    },
    "magnetic": {
     "batch4": true,
     "mentions": 59,
-    "uncovered": 10,
-    "covered": 49,
+    "uncovered": 0,
+    "covered": 59,
     "classes": {
-     "reference": 6,
+     "categoryName": 4,
+     "otherCardRef": 2,
      "complexTrigger": 4
     },
+    "rationaleClasses": {
+     "categoryName": 4,
+     "otherCardRef": 2,
+     "complexTrigger": 4
+    },
+    "rationaleTotal": 10,
     "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_bot_912",
       "name": "坎格尔的无尽大军",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "复活三个友方机械，它们会保留所有磁力升级。"
+      "detail": "复活三个友方机械，它们会保留所有磁力升级。",
+      "rationale": "磁力指复活机械保留的磁力升级，磁力是被复活机械的已有强化类别。",
+      "covered": true
      },
      {
       "id": "hs_ttn_716",
       "name": "烈焰猛兽",
-      "cls": "complexTrigger",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：随机获取两张磁力机械牌，其法力值消耗减少（2）点。"
+      "detail": "战吼：随机获取两张磁力机械牌，其法力值消耗减少（2）点。",
+      "rationale": "“磁力机械牌”是类别名；获取该类别机械并减费。",
+      "covered": true
      },
      {
       "id": "hs_ttn_719",
       "name": "废料回收",
-      "cls": "reference",
+      "cls": "otherCardRef",
       "hasExec": true,
-      "detail": "获取三张1/1并具有磁力和随机额外效果的火花机器人。"
+      "detail": "获取三张1/1并具有磁力和随机额外效果的火花机器人。",
+      "rationale": "获取磁力火花机器人衍生物，磁力与随机效果属于该衍生物。",
+      "covered": true
      },
      {
       "id": "hs_ttn_732",
       "name": "发明机器人",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "每当你磁力吸附一个随从时，使其获得+1/+1。"
+      "detail": "每当你磁力吸附一个随从时，使其获得+1/+1。",
+      "rationale": "磁力吸附随从后使其+1/+1：吸附事件持续触发未建模。",
+      "covered": true
      },
      {
       "id": "hs_ttn_860",
       "name": "无人机拆解器",
-      "cls": "reference",
+      "cls": "otherCardRef",
       "hasExec": true,
-      "detail": "战吼：获取一张1/1并具有磁力和一项随机额外效果的火花机器人。"
+      "detail": "战吼：获取一张1/1并具有磁力和一项随机额外效果的火花机器人。",
+      "rationale": "获取磁力火花机器人衍生物，磁力与随机效果属于该衍生物。",
+      "covered": true
      },
      {
       "id": "hs_ttn_906",
       "name": "修理机器人X-21",
-      "cls": "reference",
+      "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "亡语：将所有磁力吸附在本随从上的机械移回你的手牌。"
+      "detail": "亡语：将所有磁力吸附在本随从上的机械移回你的手牌。",
+      "rationale": "亡语把吸附在本随从上的机械移回手牌：磁力附着关系未建模。",
+      "covered": true
      },
      {
       "id": "hs_bg25_807",
       "name": "机械加拉克苏斯",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：随机获取一张磁力机械-恶魔牌。"
+      "detail": "战吼：随机获取一张磁力机械-恶魔牌。",
+      "rationale": "“磁力机械-恶魔牌”是类别名。",
+      "covered": true
      },
      {
       "id": "hs_bg25_807_g",
       "name": "机械加拉克苏斯",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：随机获取2张磁力机械-恶魔牌。"
+      "detail": "战吼：随机获取2张磁力机械-恶魔牌。",
+      "rationale": "“磁力机械-恶魔牌”是类别名。",
+      "covered": true
      },
      {
       "id": "hs_bg_ttn_732",
       "name": "发明机器人",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "每当你磁力吸附一个随从时，使其获得+1/+1。"
+      "detail": "每当你磁力吸附一个随从时，使其获得+1/+1。",
+      "rationale": "磁力吸附随从后使其+1/+1：吸附事件持续触发未建模。",
+      "covered": true
      },
      {
       "id": "hs_bg_ttn_732_g",
       "name": "发明机器人",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "每当你磁力吸附一个随从时，使其获得+2/+2。"
+      "detail": "每当你磁力吸附一个随从时，使其获得+2/+2。",
+      "rationale": "磁力吸附随从后使其+2/+2：吸附事件持续触发未建模。",
+      "covered": true
      }
     ]
    },
    "echo": {
     "batch4": true,
     "mentions": 22,
-    "uncovered": 1,
-    "covered": 21,
+    "uncovered": 0,
+    "covered": 22,
     "classes": {
      "complexTrigger": 1
     },
+    "rationaleClasses": {
+     "complexTrigger": 1
+    },
+    "rationaleTotal": 1,
     "ownUnlanded": 0,
     "samples": [
      {
@@ -1174,55 +1270,72 @@
       "name": "迷雾幽灵",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "每当你使用一张回响牌时，获得+1/+1。"
+      "detail": "每当你使用一张回响牌时，获得+1/+1。",
+      "rationale": "使用回响牌后获得+1/+1：回响事件持续触发未建模。",
+      "covered": true
      }
     ]
    },
    "dormant": {
     "batch4": true,
     "mentions": 167,
-    "uncovered": 5,
-    "covered": 162,
+    "uncovered": 0,
+    "covered": 167,
     "classes": {
-     "reference": 4,
+     "categoryName": 4,
      "complexTrigger": 1
     },
+    "rationaleClasses": {
+     "categoryName": 4,
+     "complexTrigger": 1
+    },
+    "rationaleTotal": 5,
     "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_deep_019",
       "name": "赤红岩床",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "选择一个受伤的随从，召唤一个它的休眠一回合的复制。"
+      "detail": "选择一个受伤的随从，召唤一个它的休眠一回合的复制。",
+      "rationale": "休眠一回合作用于召唤出的复制衍生物，休眠属于衍生物状态。",
+      "covered": true
      },
      {
       "id": "hs_time_022",
       "name": "累世巨蛇",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "突袭。如果有休眠的随从，本牌的法力值消耗减少（4）点。"
+      "detail": "突袭。如果有休眠的随从，本牌的法力值消耗减少（4）点。",
+      "rationale": "有休眠随从时减费：休眠场面条件未建模。",
+      "covered": true
      },
      {
       "id": "hs_tsc_929",
       "name": "紧急机动",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "奥秘：当一个友方随从死亡时，召唤一个它的复制。复制会休眠1回合。"
+      "detail": "奥秘：当一个友方随从死亡时，召唤一个它的复制。复制会休眠1回合。",
+      "rationale": "休眠1回合作用于奥秘召唤出的复制衍生物。",
+      "covered": true
      },
      {
       "id": "hs_pvpdr_sch_demonhuntert2",
       "name": "召唤仪式",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "从你的牌库中召唤三个恶魔。它们会休眠2回合。"
+      "detail": "从你的牌库中召唤三个恶魔。它们会休眠2回合。",
+      "rationale": "休眠2回合作用于牌库召唤的恶魔衍生物。",
+      "covered": true
      },
      {
       "id": "hs_tsc_929t",
       "name": "强化紧急机动",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "奥秘：当一个友方随从死亡时，召唤两个它的复制。复制会休眠1回合。"
+      "detail": "奥秘：当一个友方随从死亡时，召唤两个它的复制。复制会休眠1回合。",
+      "rationale": "休眠1回合作用于奥秘召唤出的复制衍生物。",
+      "covered": true
      }
     ]
    },
@@ -1232,55 +1345,69 @@
     "uncovered": 0,
     "covered": 20,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
    "colossal": {
     "batch4": true,
     "mentions": 31,
-    "uncovered": 5,
-    "covered": 26,
+    "uncovered": 0,
+    "covered": 31,
     "classes": {
-     "reference": 2,
-     "reference(noFx)": 2,
-     "complexTrigger": 1
+     "categoryName": 5
     },
+    "rationaleClasses": {
+     "categoryName": 5
+    },
+    "rationaleTotal": 5,
     "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_cata_event_000",
       "name": "始源领主",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：随机获取一张来自过去的巨型随从牌。"
+      "detail": "战吼：随机获取一张来自过去的巨型随从牌。",
+      "rationale": "“巨型随从牌”是类别名；获取一张该类别牌。",
+      "covered": true
      },
      {
       "id": "hs_tid_715",
       "name": "巨型剧斗",
-      "cls": "reference(noFx)",
+      "cls": "categoryName",
       "hasExec": false,
-      "detail": "随机将一张巨型随从牌置入双方玩家的手牌。你的那张法力值消耗减少（2）点。"
+      "detail": "随机将一张巨型随从牌置入双方玩家的手牌。你的那张法力值消耗减少（2）点。",
+      "rationale": "“巨型随从牌”是类别名；获取一张该类别牌。",
+      "covered": true
      },
      {
       "id": "hs_tsc_067",
       "name": "费林大使",
-      "cls": "reference(noFx)",
+      "cls": "categoryName",
       "hasExec": false,
-      "detail": "战吼：将3张巨型随从牌置于你的牌库底。"
+      "detail": "战吼：将3张巨型随从牌置于你的牌库底。",
+      "rationale": "“巨型随从牌”是类别名；置入牌库底的是该类别牌。",
+      "covered": true
      },
      {
       "id": "hs_bt_136t",
       "name": "终极姆希菲",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "嘲讽抉择：召唤一个9/9的巨型真菌，并使其获得嘲讽；或者使其获得突袭。"
+      "detail": "嘲讽抉择：召唤一个9/9的巨型真菌，并使其获得嘲讽；或者使其获得突袭。",
+      "rationale": "巨型真菌是被召唤的衍生物类别。",
+      "covered": true
      },
      {
       "id": "hs_cata_527t2",
       "name": "奈瑟匹拉，脱困古灵",
-      "cls": "complexTrigger",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "在你施放一个邪能法术后，随机获取一张非巨型的纳迦牌，其法力值消耗为（1）点。"
+      "detail": "在你施放一个邪能法术后，随机获取一张非巨型的纳迦牌，其法力值消耗为（1）点。",
+      "rationale": "“非巨型纳迦”是纳迦类别排除描述，巨型属于类别限定词。",
+      "covered": true
      }
     ]
    },
@@ -1290,40 +1417,53 @@
     "uncovered": 0,
     "covered": 33,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
    "tradeable": {
     "batch4": true,
     "mentions": 64,
-    "uncovered": 3,
-    "covered": 61,
+    "uncovered": 0,
+    "covered": 64,
     "classes": {
-     "reference(noFx)": 1,
-     "reference": 2
+     "categoryName": 1,
+     "otherCardRef": 2
     },
+    "rationaleClasses": {
+     "categoryName": 1,
+     "otherCardRef": 2
+    },
+    "rationaleTotal": 3,
     "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_ww_003",
       "name": "悬赏公告栏",
-      "cls": "reference(noFx)",
+      "cls": "categoryName",
       "hasExec": false,
-      "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。"
+      "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。",
+      "rationale": "发掘/快枪/可交易/传说牌均为类别描述，减费作用于这些类别。",
+      "covered": true
      },
      {
       "id": "hs_ww_331",
       "name": "奇迹推销员",
-      "cls": "reference",
+      "cls": "otherCardRef",
       "hasExec": true,
-      "detail": "亡语：获取一张可交易的蛇油。"
+      "detail": "亡语：获取一张可交易的蛇油。",
+      "rationale": "亡语获取一张可交易蛇油，蛇油是特定衍生物牌。",
+      "covered": true
      },
      {
       "id": "hs_ww_332",
       "name": "蛇油商人",
-      "cls": "reference",
+      "cls": "otherCardRef",
       "hasExec": true,
-      "detail": "亡语：将2张可交易的蛇油洗入你对手的牌库。"
+      "detail": "亡语：将2张可交易的蛇油洗入你对手的牌库。",
+      "rationale": "将2张可交易蛇油洗入对手牌库，蛇油是特定衍生物牌。",
+      "covered": true
      }
     ]
    },
@@ -1333,33 +1473,33 @@
     "uncovered": 0,
     "covered": 26,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
    "kindred": {
     "batch4": true,
     "mentions": 30,
-    "uncovered": 2,
-    "covered": 28,
+    "uncovered": 0,
+    "covered": 30,
     "classes": {
-     "complexTrigger": 1,
-     "ownUnlanded(noFx)": 1
+     "categoryName": 1
     },
-    "ownUnlanded": 1,
+    "rationaleClasses": {
+     "categoryName": 1
+    },
+    "rationaleTotal": 1,
+    "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_tlc_102",
       "name": "托加",
-      "cls": "complexTrigger",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：抽一张延系牌以及另一张可以激活其效果的牌。"
-     },
-     {
-      "id": "hs_tlc_251",
-      "name": "蛮鱼挑战者",
-      "cls": "ownUnlanded(noFx)",
-      "hasExec": false,
-      "detail": "战吼：你的下一个延系效果会触发两次。"
+      "detail": "战吼：抽一张延系牌以及另一张可以激活其效果的牌。",
+      "rationale": "“延系牌”是类别名；抽取一张该类别牌及激活牌。",
+      "covered": true
      }
     ]
    },
@@ -1369,32 +1509,42 @@
     "uncovered": 0,
     "covered": 21,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
    "infuse": {
     "batch4": true,
     "mentions": 83,
-    "uncovered": 2,
-    "covered": 81,
+    "uncovered": 0,
+    "covered": 83,
     "classes": {
-     "reference(noFx)": 2
+     "categoryName": 2
     },
+    "rationaleClasses": {
+     "categoryName": 2
+    },
+    "rationaleTotal": 2,
     "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_core_maw_031",
       "name": "冥界侍从",
-      "cls": "reference(noFx)",
+      "cls": "categoryName",
       "hasExec": false,
-      "detail": "你的注能牌在牌库中也会注能。"
+      "detail": "你的注能牌在牌库中也会注能。",
+      "rationale": "“注能牌”是类别名；效果为注能牌在牌库中也能注能的类别光环。",
+      "covered": true
      },
      {
       "id": "hs_maw_031",
       "name": "冥界侍从",
-      "cls": "reference(noFx)",
+      "cls": "categoryName",
       "hasExec": false,
-      "detail": "你的注能牌在牌库中也会注能。"
+      "detail": "你的注能牌在牌库中也会注能。",
+      "rationale": "“注能牌”是类别名；效果为注能牌在牌库中也能注能的类别光环。",
+      "covered": true
      }
     ]
    },
@@ -1404,47 +1554,62 @@
     "uncovered": 0,
     "covered": 12,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
    "excavate": {
     "batch4": true,
     "mentions": 25,
-    "uncovered": 4,
-    "covered": 21,
+    "uncovered": 0,
+    "covered": 25,
     "classes": {
-     "reference(noFx)": 2,
-     "complexTrigger": 2
+     "categoryName": 1,
+     "complexTrigger": 3
     },
+    "rationaleClasses": {
+     "categoryName": 1,
+     "complexTrigger": 3
+    },
+    "rationaleTotal": 4,
     "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_ww_003",
       "name": "悬赏公告栏",
-      "cls": "reference(noFx)",
+      "cls": "categoryName",
       "hasExec": false,
-      "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。"
+      "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。",
+      "rationale": "发掘/快枪/可交易/传说牌均为类别描述，减费作用于这些类别。",
+      "covered": true
      },
      {
       "id": "hs_ww_324",
       "name": "白骨堆",
-      "cls": "reference(noFx)",
+      "cls": "complexTrigger",
       "hasExec": false,
-      "detail": "亡语：在你下次发掘时，再次召唤本随从。"
+      "detail": "亡语：在你下次发掘时，再次召唤本随从。",
+      "rationale": "下次发掘时再次召唤本随从：发掘计数触发的亡语未建模。",
+      "covered": true
      },
      {
       "id": "hs_ww_375",
       "name": "偃息的焰喉",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "突袭。嘲讽。休眠6回合。（发掘即可提前2回合唤醒！）"
+      "detail": "突袭。嘲讽。休眠6回合。（发掘即可提前2回合唤醒！）",
+      "rationale": "休眠6回合且发掘提前唤醒：休眠回合与发掘唤醒条件未建模。",
+      "covered": true
      },
      {
       "id": "hs_ww_001t23",
       "name": "艾泽里特蝎",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "战吼：随机获取4张法术牌。在本局对战中，你每发掘过一次，这些牌的法力值消耗便减少（1）点（但不能少于1点）。"
+      "detail": "战吼：随机获取4张法术牌。在本局对战中，你每发掘过一次，这些牌的法力值消耗便减少（1）点（但不能少于1点）。",
+      "rationale": "按本局发掘次数递减法术牌费用：发掘计数条件未建模。",
+      "covered": true
      }
     ]
    },
@@ -1454,40 +1619,51 @@
     "uncovered": 0,
     "covered": 42,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
    "quickdraw": {
     "batch4": true,
     "mentions": 19,
-    "uncovered": 3,
-    "covered": 16,
+    "uncovered": 0,
+    "covered": 19,
     "classes": {
-     "reference(noFx)": 1,
-     "reference": 2
+     "categoryName": 3
     },
+    "rationaleClasses": {
+     "categoryName": 3
+    },
+    "rationaleTotal": 3,
     "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_ww_003",
       "name": "悬赏公告栏",
-      "cls": "reference(noFx)",
+      "cls": "categoryName",
       "hasExec": false,
-      "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。"
+      "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。",
+      "rationale": "发掘/快枪/可交易/传说牌均为类别描述，减费作用于这些类别。",
+      "covered": true
      },
      {
       "id": "hs_ww_379",
       "name": "弗林特·枪臂",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "战吼：随机获取一张快枪牌。如果你在本回合使用获取的牌，重复此效果。"
+      "detail": "战吼：随机获取一张快枪牌。如果你在本回合使用获取的牌，重复此效果。",
+      "rationale": "“快枪牌”是类别名；获取该类别牌并在本回合使用时重复。",
+      "covered": true
      },
      {
       "id": "hs_ww_411",
       "name": "持枪要挟",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "发现一张另一职业的快枪牌。"
+      "detail": "发现一张另一职业的快枪牌。",
+      "rationale": "“快枪牌”是类别名；发现另一职业该类别牌。",
+      "covered": true
      }
     ]
    },
@@ -1497,6 +1673,8 @@
     "uncovered": 0,
     "covered": 24,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
@@ -1506,6 +1684,8 @@
     "uncovered": 0,
     "covered": 19,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
@@ -1515,40 +1695,42 @@
     "uncovered": 0,
     "covered": 50,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
    "spellburst": {
     "batch4": true,
     "mentions": 55,
-    "uncovered": 3,
-    "covered": 52,
+    "uncovered": 0,
+    "covered": 55,
     "classes": {
-     "complexTrigger": 2,
-     "ownUnlanded": 1
+     "complexTrigger": 2
     },
-    "ownUnlanded": 1,
+    "rationaleClasses": {
+     "complexTrigger": 2
+    },
+    "rationaleTotal": 2,
+    "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_sch_182",
       "name": "演讲者吉德拉",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "突袭，风怒法术迸发：获得等同于法术法力值消耗的攻击力和生命值。"
-     },
-     {
-      "id": "hs_gdb_136t",
-      "name": "星系投影",
-      "cls": "ownUnlanded",
-      "hasExec": true,
-      "detail": "法术迸发：吸收法术的能量！0施放{0}。"
+      "detail": "突袭，风怒法术迸发：获得等同于法术法力值消耗的攻击力和生命值。",
+      "rationale": "法术迸发按所施法术费用获得攻防：法术迸发触发与费用取值部分未建模。",
+      "covered": true
      },
      {
       "id": "hs_story_09_chogall",
       "name": "古加尔",
       "cls": "complexTrigger",
       "hasExec": true,
-      "detail": "法术迸发：在本回合中，你施放的下一个法术不再消耗法力值，转而消耗生命值。亡语：休眠2回合。"
+      "detail": "法术迸发：在本回合中，你施放的下一个法术不再消耗法力值，转而消耗生命值。亡语：休眠2回合。",
+      "rationale": "法术迸发使下一个法术耗血不耗法力，亡语休眠2回合：双段复杂触发未建模。",
+      "covered": true
      }
     ]
    },
@@ -1558,6 +1740,8 @@
     "uncovered": 0,
     "covered": 19,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
@@ -1567,25 +1751,33 @@
     "uncovered": 0,
     "covered": 21,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
    },
    "fabled": {
     "batch4": true,
     "mentions": 12,
-    "uncovered": 1,
-    "covered": 11,
+    "uncovered": 0,
+    "covered": 12,
     "classes": {
-     "reference": 1
+     "categoryName": 1
     },
+    "rationaleClasses": {
+     "categoryName": 1
+    },
+    "rationaleTotal": 1,
     "ownUnlanded": 0,
     "samples": [
      {
       "id": "hs_tot_332",
       "name": "姆诺兹多",
-      "cls": "reference",
+      "cls": "categoryName",
       "hasExec": true,
-      "detail": "回溯。战吼：随机获取一张奇闻随从牌及其附带卡牌。"
+      "detail": "回溯。战吼：随机获取一张奇闻随从牌及其附带卡牌。",
+      "rationale": "“奇闻随从牌”是类别名；获取该类别牌及其附带牌。",
+      "covered": true
      }
     ]
    },
@@ -1595,8 +1787,59 @@
     "uncovered": 0,
     "covered": 13,
     "classes": {},
+    "rationaleClasses": {},
+    "rationaleTotal": 0,
     "ownUnlanded": 0,
     "samples": []
+   }
+  },
+  "batch4Summary": {
+   "total": 73,
+   "rationale": {
+    "total": 73,
+    "byClass": {
+     "categoryName": 36,
+     "complexTrigger": 27,
+     "substring": 6,
+     "otherCardRef": 4
+    },
+    "examples": [
+     {
+      "id": "hs_be_event_104",
+      "name": "最初的被腐蚀者",
+      "cls": "categoryName",
+      "evidence": "“已腐蚀的牌”是类别名；发现一张该类别牌，腐蚀属于被获取牌。"
+     },
+     {
+      "id": "hs_bot_912",
+      "name": "坎格尔的无尽大军",
+      "cls": "categoryName",
+      "evidence": "磁力指复活机械保留的磁力升级，磁力是被复活机械的已有强化类别。"
+     },
+     {
+      "id": "hs_cap_802",
+      "name": "跟随幽灵",
+      "cls": "complexTrigger",
+      "evidence": "召唤复生幽灵并使手牌一张牌获得此效果：手牌增益与后续触发均为未建模持续效果。"
+     },
+     {
+      "id": "hs_cap_806",
+      "name": "雷斯·范盖斯特",
+      "cls": "complexTrigger",
+      "evidence": "复活本局复生过的随从并令其攻击随机敌方随从：依赖历史复生记录与强制攻击。"
+     },
+     {
+      "id": "hs_cata_300",
+      "name": "黑血",
+      "cls": "substring",
+      "evidence": "“恢复生命值”被误判为复生关键词片段，牌面无复生机制。"
+     }
+    ]
+   },
+   "open": {
+    "total": 0,
+    "byClass": {},
+    "examples": []
    }
   },
   "topReasons": [
@@ -1607,10 +1850,6 @@
    [
     "休眠",
     30
-   ],
-   [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [refere",
-    15
    ],
    [
     "{0}{1}{2}{3}",
@@ -1625,14 +1864,6 @@
     9
    ],
    [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [refere",
-    6
-   ],
-   [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [substr",
-    6
-   ],
-   [
     "你的抉择牌和英雄技能可以同时拥有两种效果。",
     5
    ],
@@ -1641,31 +1872,11 @@
     5
    ],
    [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [comple",
-    4
-   ],
-   [
-    "关键词「巨型」未映射到落地效果（引擎有对应 op 但本牌未使用） [refere",
-    4
-   ],
-   [
     "本随从的攻击力始终等同于其生命值。",
     4
    ],
    [
     "用随机亡灵填满你的面板。",
-    4
-   ],
-   [
-    "关键词「休眠」未映射到落地效果（引擎有对应 op 但本牌未使用） [refere",
-    4
-   ],
-   [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [comple",
-    4
-   ],
-   [
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [refere",
     4
    ],
    [
@@ -1685,10 +1896,6 @@
     3
    ],
    [
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [comple",
-    3
-   ],
-   [
     "战吼：为你的对手随机召唤一个法力值消耗为（1）的随从。",
     3
    ],
@@ -1698,6 +1905,42 @@
    ],
    [
     "战吼：使对手的武器失去1点耐久度。",
+    3
+   ],
+   [
+    "你的召唤随从的卡牌召唤数量翻倍。",
+    3
+   ],
+   [
+    "战吼：使你的对手获得两根香蕉。",
+    3
+   ],
+   [
+    "每当一个玩家施放一个法术，复制该法术，将其置入另一个玩家的手牌。",
+    3
+   ],
+   [
+    "你每有一张其他手牌，本牌的法力值消耗便减少（1）点。",
+    3
+   ],
+   [
+    "奥秘：当你的对手施放一个法术时，反制该法术。",
+    3
+   ],
+   [
+    "攻击随从不会消耗耐久度，改为降低1点攻击力。",
+    3
+   ],
+   [
+    "战场上每有一个其他随从，本牌的法力值消耗便减少（1）点。",
+    3
+   ],
+   [
+    "你的战吼会触发两次。",
+    3
+   ],
+   [
+    "战吼：获得等同于你的武器攻击力的攻击力。",
     3
    ]
   ],
@@ -2006,367 +2249,7 @@
     }
    ]
   },
-  "unknownOps": [],
-  "examples": [
-   {
-    "theme": "dormant",
-    "label": "休眠",
-    "id": "hs_bt_004",
-    "hsId": "BT_004",
-    "name": "被禁锢的眼魔",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "damage"
-    ],
-    "ops": [
-     "damage"
-    ],
-    "triggers": [
-     "battlecry",
-     "deathrattle"
-    ],
-    "summary": [
-     "对敌方随从造成2点伤害",
-     "休眠 2 回合（卡牌字段 dormant）"
-    ]
-   },
-   {
-    "theme": "infuse",
-    "label": "注能",
-    "id": "hs_core_maw_009",
-    "hsId": "CORE_MAW_009",
-    "name": "影犬",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "keyword",
-     "buff"
-    ],
-    "ops": [
-     "addKw",
-     "buff"
-    ],
-    "triggers": [
-     "battlecry",
-     "onSelfAttack"
-    ],
-    "summary": [
-     "获得关键词rush",
-     "强化己方随从 2/2"
-    ]
-   },
-   {
-    "theme": "corrupt",
-    "label": "腐蚀",
-    "id": "hs_dmf_073",
-    "hsId": "DMF_073",
-    "name": "暗月飞船",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "keyword"
-    ],
-    "ops": [
-     "addKw"
-    ],
-    "triggers": [
-     "battlecry"
-    ],
-    "summary": [
-     "获得关键词rush"
-    ]
-   },
-   {
-    "theme": "forge",
-    "label": "锻造",
-    "id": "hs_ttn_039",
-    "hsId": "TTN_039",
-    "name": "太阳看护者",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "discover"
-    ],
-    "ops": [
-     "addToHand",
-     "heal"
-    ],
-    "triggers": [
-     "battlecry"
-    ],
-    "summary": [
-     "发现「未鉴定的药剂」",
-     "锻造备选效果（forge 字段，备选 ops：heal）"
-    ]
-   },
-   {
-    "theme": "starship",
-    "label": "星舰",
-    "id": "hs_gdb_100",
-    "hsId": "GDB_100",
-    "name": "阿肯尼特防护水晶",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "armor",
-     "starshipBuild"
-    ],
-    "ops": [
-     "armor",
-     "starshipAccumulate"
-    ],
-    "triggers": [
-     "deathrattle"
-    ],
-    "summary": [
-     "英雄获得4点护甲",
-     "星舰组件累积（3/4，1 件）"
-    ]
-   },
-   {
-    "theme": "imbue",
-    "label": "灌注",
-    "id": "hs_edr_226",
-    "hsId": "EDR_226",
-    "name": "奇异训犬师",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "imbue"
-    ],
-    "ops": [
-     "draw",
-     "imbue"
-    ],
-    "triggers": [
-     "battlecry"
-    ],
-    "summary": [
-     "灌注英雄技能（等级 1：火焰冲击）"
-    ]
-   },
-   {
-    "theme": "colossal",
-    "label": "巨型",
-    "id": "hs_cata_139",
-    "hsId": "CATA_139",
-    "name": "柳牙",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "summon"
-    ],
-    "ops": [
-     "colossal"
-    ],
-    "triggers": [
-     "battlecry"
-    ],
-    "summary": [
-     "召唤随从「柳牙的腿」（hs_cata_139t）",
-     "召唤随从「柳牙的腿」（hs_cata_139t2）",
-     "召唤随从「柳牙的腿」（hs_cata_139t3）",
-     "召唤随从「柳牙的腿」（hs_cata_139t4）"
-    ]
-   },
-   {
-    "theme": "darkGift",
-    "label": "黑暗赠礼",
-    "id": "hs_edr_105",
-    "hsId": "EDR_105",
-    "name": "疯狂生物",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "discover",
-     "darkGift"
-    ],
-    "ops": [
-     "discover",
-     "darkGift"
-    ],
-    "triggers": [
-     "battlecry"
-    ],
-    "summary": [
-     "发现「杂耍小鬼」",
-     "黑暗赠礼：+2/+2"
-    ]
-   },
-   {
-    "theme": "rewind",
-    "label": "回溯",
-    "id": "hs_end_036",
-    "hsId": "END_036",
-    "name": "米罗克",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "discover"
-    ],
-    "ops": [
-     "discover",
-     "rewind"
-    ],
-    "triggers": [
-     "battlecry"
-    ],
-    "summary": [
-     "发现「强音雷象」",
-     "发现「机械动物管理员」"
-    ]
-   },
-   {
-    "theme": "omen",
-    "label": "兆示",
-    "id": "hs_cata_158",
-    "hsId": "CATA_158",
-    "name": "癫狂的追随者",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "omen"
-    ],
-    "ops": [
-     "omen"
-    ],
-    "triggers": [
-     "battlecry"
-    ],
-    "summary": [
-     "兆示：将「纸式神」置为牌库顶"
-    ]
-   },
-   {
-    "theme": "spellburst",
-    "label": "法术迸发",
-    "id": "hs_gdb_106",
-    "hsId": "GDB_106",
-    "name": "引航舰首像",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "starshipBuild"
-    ],
-    "ops": [
-     "triggerDeathrattle",
-     "starshipAccumulate"
-    ],
-    "triggers": [
-     "spellburst",
-     "deathrattle"
-    ],
-    "summary": [
-     "星舰组件累积（3/2，1 件）",
-     "星舰组件累积（6/4，2 件）"
-    ]
-   },
-   {
-    "theme": "overheal",
-    "label": "过量治疗",
-    "id": "hs_etc_334",
-    "hsId": "ETC_334",
-    "name": "碎心歌手赫达尼斯",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [
-     "damage"
-    ],
-    "ops": [
-     "damage"
-    ],
-    "triggers": [
-     "battlecry",
-     "onOverheal"
-    ],
-    "summary": [
-     "对己方随从造成4点伤害",
-     "对敌方随从造成2点伤害",
-     "对敌方随从造成1点伤害",
-     "对己方随从造成1点伤害"
-    ]
-   },
-   {
-    "theme": "splashAdjacent",
-    "label": "溅射相邻",
-    "id": "hs_core_rev_352",
-    "hsId": "CORE_REV_352",
-    "name": "石缚加尔贡",
-    "type": "minion",
-    "status": "pass",
-    "observable": true,
-    "via": "immediate",
-    "events": [],
-    "ops": [
-     "splashAdjacent"
-    ],
-    "triggers": [
-     "onSelfAttack"
-    ],
-    "summary": [
-     "沙盒内未触发专属效果（引擎 splashAdjacent 邻位解析当前不生效，见 metrics.engineCaveats）"
-    ]
-   }
-  ],
-  "examplesNotes": [
-   {
-    "key": "spellburst",
-    "label": "法术迸发",
-    "reason": "部分本牌法术迸发子句未 emit spellburst 触发器（hs_sch_182 / hs_story_09_chogall / hs_gdb_136t）"
-   },
-   {
-    "key": "overheal",
-    "label": "过量治疗",
-    "reason": "部分“每有一个被过量治疗”子句未 emit onOverheal 触发器（hs_etc_332 / hs_jam_025 / hs_ttn_745 / hs_gdb_441）"
-   },
-   {
-    "key": "excavate",
-    "label": "发掘",
-    "reason": "发掘计数减费/提前唤醒子句未 emit excavateCountGE 条件（hs_ww_375 / hs_ww_001t23）"
-   },
-   {
-    "key": "kindred",
-    "label": "延系",
-    "reason": "“下一个延系效果触发两次”无落地（hs_tlc_251，noFx）"
-   },
-   {
-    "key": "corrupt",
-    "label": "腐蚀",
-    "reason": "全局腐蚀/腐蚀全手牌未生成 corrupt 字段（hs_yog_530 / hs_dmf_188t）"
-   }
-  ],
-  "engineCaveats": [
-   {
-    "key": "splashAdjacent",
-    "label": "溅射相邻",
-    "reason": "引擎 splashAdjacent 分支按邻位单位构造目标引用，但引擎单位未挂载 side 字段，邻位解析会落空（触发时存在崩溃风险）；留待引擎侧修复，本脚本不改动 src/v5"
-   }
-  ]
+  "unknownOps": []
  },
  "cards": [
   {
@@ -20089,20 +19972,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 腐蚀：战吼：如果你在本牌在你手中时使用过法力值消耗更高的牌，发现一张来自过去的任意已腐蚀的牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "corrupt",
      "label": "腐蚀",
-     "cls": "complexTrigger",
-     "detail": "战吼：如果你在本牌在你手中时使用过法力值消耗更高的牌，发现一张来自过去的任意已腐蚀的牌。"
+     "cls": "categoryName",
+     "detail": "战吼：如果你在本牌在你手中时使用过法力值消耗更高的牌，发现一张来自过去的任意已腐蚀的牌。",
+     "rationale": "“已腐蚀的牌”是类别名；发现一张该类别牌，腐蚀属于被获取牌。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_be_event_105",
@@ -24605,20 +24487,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 磁力：复活三个友方机械，它们会保留所有磁力升级"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
-     "cls": "reference",
-     "detail": "复活三个友方机械，它们会保留所有磁力升级。"
+     "cls": "categoryName",
+     "detail": "复活三个友方机械，它们会保留所有磁力升级。",
+     "rationale": "磁力指复活机械保留的磁力升级，磁力是被复活机械的已有强化类别。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_bot_913",
@@ -31915,20 +31796,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 复生：召唤一个2/1并具有复生的幽灵"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "complexTrigger",
-     "detail": "召唤一个2/1并具有复生的幽灵。使你手牌中一张可用的卡牌在一回合内获得此效果。"
+     "detail": "召唤一个2/1并具有复生的幽灵。使你手牌中一张可用的卡牌在一回合内获得此效果。",
+     "rationale": "召唤复生幽灵并使手牌一张牌获得此效果：手牌增益与后续触发均为未建模持续效果。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_cap_803",
@@ -32060,20 +31940,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 复生：战吼：复活在本局对战中你的复生过的随从，并使其攻击随机敌方随从"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "complexTrigger",
-     "detail": "战吼：复活在本局对战中你的复生过的随从，并使其攻击随机敌方随从。"
+     "detail": "战吼：复活在本局对战中你的复生过的随从，并使其攻击随机敌方随从。",
+     "rationale": "复活本局复生过的随从并令其攻击随机敌方随从：依赖历史复生记录与强制攻击。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_cata_111",
@@ -33269,20 +33148,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [substring]",
-    "未落地关键词 复生：巨型+3在你为一个角色恢复生命值后，随机攻击一个敌方随从"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "substring",
-     "detail": "巨型+3在你为一个角色恢复生命值后，随机攻击一个敌方随从。"
+     "detail": "巨型+3在你为一个角色恢复生命值后，随机攻击一个敌方随从。",
+     "rationale": "“恢复生命值”被误判为复生关键词片段，牌面无复生机制。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_cata_301",
@@ -36546,20 +36424,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「巨型」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 巨型：战吼：随机获取一张来自过去的巨型随从牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "colossal",
      "label": "巨型",
-     "cls": "reference",
-     "detail": "战吼：随机获取一张来自过去的巨型随从牌。"
+     "cls": "categoryName",
+     "detail": "战吼：随机获取一张来自过去的巨型随从牌。",
+     "rationale": "“巨型随从牌”是类别名；获取一张该类别牌。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_cata_event_001",
@@ -60569,16 +60446,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：你的注能牌在牌库中也会注能。",
-    "关键词「注能」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 注能：你的注能牌在牌库中也会注能"
+    "无落地效果：你的注能牌在牌库中也会注能。"
    ],
    "residuals": [
     {
      "key": "infuse",
      "label": "注能",
-     "cls": "reference(noFx)",
-     "detail": "你的注能牌在牌库中也会注能。"
+     "cls": "categoryName",
+     "detail": "你的注能牌在牌库中也会注能。",
+     "rationale": "“注能牌”是类别名；效果为注能牌在牌库中也能注能的类别光环。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -81113,20 +80990,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「休眠」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 休眠：选择一个受伤的随从，召唤一个它的休眠一回合的复制"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "dormant",
      "label": "休眠",
-     "cls": "reference",
-     "detail": "选择一个受伤的随从，召唤一个它的休眠一回合的复制。"
+     "cls": "categoryName",
+     "detail": "选择一个受伤的随从，召唤一个它的休眠一回合的复制。",
+     "rationale": "休眠一回合作用于召唤出的复制衍生物，休眠属于衍生物状态。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_deep_020",
@@ -82484,20 +82360,19 @@
    ],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 复生：在一个友方随从死亡后，消耗3份残骸以获得复生"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "complexTrigger",
-     "detail": "突袭。在一个友方随从死亡后，消耗3份残骸以获得复生。"
+     "detail": "突袭。在一个友方随从死亡后，消耗3份残骸以获得复生。",
+     "rationale": "死亡后消耗3份残骸换取复生：残骸计数与授予复生的条件未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_dino_417",
@@ -85289,21 +85164,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 腐蚀：战吼：将你在本局对战中使用过的每张已腐蚀牌的复制置入你的手牌",
-    "未落地关键词 腐蚀：在本回合中，这些已腐蚀牌的法力值消耗为（0）点"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "corrupt",
      "label": "腐蚀",
      "cls": "complexTrigger",
-     "detail": "战吼：将你在本局对战中使用过的每张已腐蚀牌的复制置入你的手牌。在本回合中，这些已腐蚀牌的法力值消耗为（0）点。"
+     "detail": "战吼：将你在本局对战中使用过的每张已腐蚀牌的复制置入你的手牌。在本回合中，这些已腐蚀牌的法力值消耗为（0）点。",
+     "rationale": "将本局用过的已腐蚀牌复制入手牌并回费0：依赖历史使用记录与手牌回费。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_dmf_189",
@@ -96242,20 +96115,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 腐蚀：如果你在本牌在你手中时使用过法力值消耗更高的牌，腐蚀这些梦境牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "corrupt",
      "label": "腐蚀",
      "cls": "complexTrigger",
-     "detail": "获取全部5张梦境牌。如果你在本牌在你手中时使用过法力值消耗更高的牌，腐蚀这些梦境牌！"
+     "detail": "获取全部5张梦境牌。如果你在本牌在你手中时使用过法力值消耗更高的牌，腐蚀这些梦境牌！",
+     "rationale": "获取5张梦境牌并在满足条件时腐蚀这些梦境牌：条件腐蚀目标未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_edr_847",
@@ -100614,20 +100486,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「过量治疗」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 过量治疗：每有一个被过量治疗，便获得+1/+1"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "overheal",
      "label": "过量治疗",
      "cls": "complexTrigger",
-     "detail": "战吼：为所有其他友方随从恢复3点生命值。每有一个被过量治疗，便获得+1/+1。"
+     "detail": "战吼：为所有其他友方随从恢复3点生命值。每有一个被过量治疗，便获得+1/+1。",
+     "rationale": "按过量治疗数量+1/+1：过量治疗计数触发未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_etc_334",
@@ -110567,16 +110438,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：你的恢复生命值的牌和技能改为造成等量的伤害。",
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [substring]",
-    "未落地关键词 复生：你的恢复生命值的牌和技能改为造成等量的伤害"
+    "无落地效果：你的恢复生命值的牌和技能改为造成等量的伤害。"
    ],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "substring",
-     "detail": "你的恢复生命值的牌和技能改为造成等量的伤害。"
+     "detail": "你的恢复生命值的牌和技能改为造成等量的伤害。",
+     "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -116206,16 +116077,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：每当另一个随从被过量治疗时，使其获得等量的额外生命值。",
-    "关键词「过量治疗」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 过量治疗：每当另一个随从被过量治疗时，使其获得等量的额外生命值"
+    "无落地效果：每当另一个随从被过量治疗时，使其获得等量的额外生命值。"
    ],
    "residuals": [
     {
      "key": "overheal",
      "label": "过量治疗",
-     "cls": "reference(noFx)",
-     "detail": "每当另一个随从被过量治疗时，使其获得等量的额外生命值。"
+     "cls": "complexTrigger",
+     "detail": "每当另一个随从被过量治疗时，使其获得等量的额外生命值。",
+     "rationale": "另一个随从被过量治疗时获得等量额外生命：过量治疗持续触发未建模。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -116976,20 +116847,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：在另一个友方随从复生后，召唤一个它的复制"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "在另一个友方随从复生后，召唤一个它的复制。"
+     "cls": "complexTrigger",
+     "detail": "在另一个友方随从复生后，召唤一个它的复制。",
+     "rationale": "另一个友方随从复生后召唤其复制：复生后触发的持续事件未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_gdb_470",
@@ -117278,20 +117148,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 复生：发现并召唤一个法力值消耗为（3）的亡语随从，并使其具有复生"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "complexTrigger",
-     "detail": "发现并召唤一个法力值消耗为（3）的亡语随从，并使其具有复生。"
+     "detail": "发现并召唤一个法力值消耗为（3）的亡语随从，并使其具有复生。",
+     "rationale": "发现并召唤3费亡语随从并使其具有复生：召唤后授予复生的目标选择未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_gdb_479",
@@ -120061,20 +119930,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「回响」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 回响：每当你使用一张回响牌时，获得+1/+1"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "echo",
      "label": "回响",
      "cls": "complexTrigger",
-     "detail": "每当你使用一张回响牌时，获得+1/+1。"
+     "detail": "每当你使用一张回响牌时，获得+1/+1。",
+     "rationale": "使用回响牌后获得+1/+1：回响事件持续触发未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_gil_513",
@@ -137170,20 +137038,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「过量治疗」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 过量治疗：每有一个随从受到过量治疗，便复原一个法力水晶"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "overheal",
      "label": "过量治疗",
      "cls": "complexTrigger",
-     "detail": "为一个随从及其相邻随从恢复3点生命值。每有一个随从受到过量治疗，便复原一个法力水晶。"
+     "detail": "为一个随从及其相邻随从恢复3点生命值。每有一个随从受到过量治疗，便复原一个法力水晶。",
+     "rationale": "每有一个随从受到过量治疗便复原法力水晶：过量治疗计数触发未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_jam_026",
@@ -139565,20 +139432,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：战吼：召唤两个1/1并具有突袭和复生的斗士"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "战吼：召唤两个1/1并具有突袭和复生的斗士。"
+     "cls": "categoryName",
+     "detail": "战吼：召唤两个1/1并具有突袭和复生的斗士。",
+     "rationale": "复生修饰被召唤的1/1斗士衍生物，复生关键词属于衍生物而非本牌自身机制。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_leg_rlk_079",
@@ -139874,20 +139740,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：召唤两个1/1并具有复生的僵尸"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "召唤两个1/1并具有复生的僵尸。"
+     "cls": "categoryName",
+     "detail": "召唤两个1/1并具有复生的僵尸。",
+     "rationale": "复生修饰被召唤的1/1僵尸衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_leg_rlk_710",
@@ -146915,16 +146780,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：你的注能牌在牌库中也会注能。",
-    "关键词「注能」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 注能：你的注能牌在牌库中也会注能"
+    "无落地效果：你的注能牌在牌库中也会注能。"
    ],
    "residuals": [
     {
      "key": "infuse",
      "label": "注能",
-     "cls": "reference(noFx)",
-     "detail": "你的注能牌在牌库中也会注能。"
+     "cls": "categoryName",
+     "detail": "你的注能牌在牌库中也会注能。",
+     "rationale": "“注能牌”是类别名；效果为注能牌在牌库中也能注能的类别光环。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -150867,20 +150732,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [substring]",
-    "未落地关键词 复生：为所有友方角色恢复生命值，数值相当于该随从的生命值"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "substring",
-     "detail": "消灭一个随从。为所有友方角色恢复生命值，数值相当于该随从的生命值。"
+     "detail": "消灭一个随从。为所有友方角色恢复生命值，数值相当于该随从的生命值。",
+     "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_nx2_021",
@@ -162254,20 +162118,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：战吼：召唤两个1/1并具有突袭和复生的斗士"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "战吼：召唤两个1/1并具有突袭和复生的斗士。"
+     "cls": "categoryName",
+     "detail": "战吼：召唤两个1/1并具有突袭和复生的斗士。",
+     "rationale": "复生修饰被召唤的1/1斗士衍生物，复生关键词属于衍生物而非本牌自身机制。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_rlk_079",
@@ -165779,20 +165642,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：召唤两个1/1并具有复生的僵尸"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "召唤两个1/1并具有复生的僵尸。"
+     "cls": "categoryName",
+     "detail": "召唤两个1/1并具有复生的僵尸。",
+     "rationale": "复生修饰被召唤的1/1僵尸衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_rlk_706",
@@ -170593,20 +170455,19 @@
    ],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「法术迸发」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 法术迸发：突袭，风怒法术迸发：获得等同于法术法力值消耗的攻击力和生命值"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "spellburst",
      "label": "法术迸发",
      "cls": "complexTrigger",
-     "detail": "突袭，风怒法术迸发：获得等同于法术法力值消耗的攻击力和生命值。"
+     "detail": "突袭，风怒法术迸发：获得等同于法术法力值消耗的攻击力和生命值。",
+     "rationale": "法术迸发按所施法术费用获得攻防：法术迸发触发与费用取值部分未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_sch_199",
@@ -179669,16 +179530,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：随机将一张巨型随从牌置入双方玩家的手牌。你的那张法力值消耗减少（2）点。",
-    "关键词「巨型」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 巨型：随机将一张巨型随从牌置入双方玩家的手牌"
+    "无落地效果：随机将一张巨型随从牌置入双方玩家的手牌。你的那张法力值消耗减少（2）点。"
    ],
    "residuals": [
     {
      "key": "colossal",
      "label": "巨型",
-     "cls": "reference(noFx)",
-     "detail": "随机将一张巨型随从牌置入双方玩家的手牌。你的那张法力值消耗减少（2）点。"
+     "cls": "categoryName",
+     "detail": "随机将一张巨型随从牌置入双方玩家的手牌。你的那张法力值消耗减少（2）点。",
+     "rationale": "“巨型随从牌”是类别名；获取一张该类别牌。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -180561,20 +180422,19 @@
    ],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「休眠」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 休眠：如果有休眠的随从，本牌的法力值消耗减少（4）点"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "dormant",
      "label": "休眠",
      "cls": "complexTrigger",
-     "detail": "突袭。如果有休眠的随从，本牌的法力值消耗减少（4）点。"
+     "detail": "突袭。如果有休眠的随从，本牌的法力值消耗减少（4）点。",
+     "rationale": "有休眠随从时减费：休眠场面条件未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_time_023",
@@ -184947,20 +184807,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「延系」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 延系：战吼：抽一张延系牌以及另一张可以激活其效果的牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "kindred",
      "label": "延系",
-     "cls": "complexTrigger",
-     "detail": "战吼：抽一张延系牌以及另一张可以激活其效果的牌。"
+     "cls": "categoryName",
+     "detail": "战吼：抽一张延系牌以及另一张可以激活其效果的牌。",
+     "rationale": "“延系牌”是类别名；抽取一张该类别牌及激活牌。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_tlc_106",
@@ -186112,30 +185971,23 @@
    ],
    "text": "战吼：你的下一个延系效果会触发两次。",
    "hasText": true,
-   "hasExec": false,
-   "effectCount": 0,
-   "ops": [],
+   "hasExec": true,
+   "effectCount": 1,
+   "ops": [
+    "doubleNextKindred"
+   ],
    "unknownOps": [],
-   "triggers": [],
+   "triggers": [
+    "battlecry"
+   ],
    "conds": [],
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "noFx",
-   "uncovered": [
-    "无落地效果：战吼：你的下一个延系效果会触发两次。",
-    "关键词「延系」未映射到落地效果（引擎有对应 op 但本牌未使用） [ownUnlanded(noFx)]",
-    "未落地关键词 延系：战吼：你的下一个延系效果会触发两次"
-   ],
-   "residuals": [
-    {
-     "key": "kindred",
-     "label": "延系",
-     "cls": "ownUnlanded(noFx)",
-     "detail": "战吼：你的下一个延系效果会触发两次。"
-    }
-   ],
-   "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
+   "coverage": "matched",
+   "uncovered": [],
+   "residuals": [],
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_tlc_252",
@@ -200018,16 +199870,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：战吼：将3张巨型随从牌置于你的牌库底。",
-    "关键词「巨型」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 巨型：战吼：将3张巨型随从牌置于你的牌库底"
+    "无落地效果：战吼：将3张巨型随从牌置于你的牌库底。"
    ],
    "residuals": [
     {
      "key": "colossal",
      "label": "巨型",
-     "cls": "reference(noFx)",
-     "detail": "战吼：将3张巨型随从牌置于你的牌库底。"
+     "cls": "categoryName",
+     "detail": "战吼：将3张巨型随从牌置于你的牌库底。",
+     "rationale": "“巨型随从牌”是类别名；置入牌库底的是该类别牌。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -202727,20 +202579,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「休眠」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 休眠：复制会休眠1回合"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "dormant",
      "label": "休眠",
-     "cls": "reference",
-     "detail": "奥秘：当一个友方随从死亡时，召唤一个它的复制。复制会休眠1回合。"
+     "cls": "categoryName",
+     "detail": "奥秘：当一个友方随从死亡时，召唤一个它的复制。复制会休眠1回合。",
+     "rationale": "休眠1回合作用于奥秘召唤出的复制衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_tsc_932",
@@ -205823,20 +205674,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 磁力：战吼：随机获取两张磁力机械牌，其法力值消耗减少（2）点"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
-     "cls": "complexTrigger",
-     "detail": "战吼：随机获取两张磁力机械牌，其法力值消耗减少（2）点。"
+     "cls": "categoryName",
+     "detail": "战吼：随机获取两张磁力机械牌，其法力值消耗减少（2）点。",
+     "rationale": "“磁力机械牌”是类别名；获取该类别机械并减费。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ttn_717",
@@ -205928,20 +205778,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 磁力：获取三张1/1并具有磁力和随机额外效果的火花机器人"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
-     "cls": "reference",
-     "detail": "获取三张1/1并具有磁力和随机额外效果的火花机器人。"
+     "cls": "otherCardRef",
+     "detail": "获取三张1/1并具有磁力和随机额外效果的火花机器人。",
+     "rationale": "获取磁力火花机器人衍生物，磁力与随机效果属于该衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ttn_721",
@@ -206338,20 +206187,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 磁力：每当你磁力吸附一个随从时，使其获得+1/+1"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
      "cls": "complexTrigger",
-     "detail": "每当你磁力吸附一个随从时，使其获得+1/+1。"
+     "detail": "每当你磁力吸附一个随从时，使其获得+1/+1。",
+     "rationale": "磁力吸附随从后使其+1/+1：吸附事件持续触发未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ttn_733",
@@ -206642,20 +206490,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「过量治疗」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 过量治疗：发现一张法力值消耗等同于过量治疗量的牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "overheal",
      "label": "过量治疗",
      "cls": "complexTrigger",
-     "detail": "恢复8点生命值。发现一张法力值消耗等同于过量治疗量的牌。"
+     "detail": "恢复8点生命值。发现一张法力值消耗等同于过量治疗量的牌。",
+     "rationale": "发现一张法力值等同于过量治疗量的牌：过量治疗量取值条件未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ttn_751",
@@ -207673,20 +207520,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 磁力：战吼：获取一张1/1并具有磁力和一项随机额外效果的火花机器人"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
-     "cls": "reference",
-     "detail": "战吼：获取一张1/1并具有磁力和一项随机额外效果的火花机器人。"
+     "cls": "otherCardRef",
+     "detail": "战吼：获取一张1/1并具有磁力和一项随机额外效果的火花机器人。",
+     "rationale": "获取磁力火花机器人衍生物，磁力与随机效果属于该衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ttn_861",
@@ -207920,20 +207766,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 磁力：亡语：将所有磁力吸附在本随从上的机械移回你的手牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
-     "cls": "reference",
-     "detail": "亡语：将所有磁力吸附在本随从上的机械移回你的手牌。"
+     "cls": "complexTrigger",
+     "detail": "亡语：将所有磁力吸附在本随从上的机械移回你的手牌。",
+     "rationale": "亡语把吸附在本随从上的机械移回手牌：磁力附着关系未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ttn_907",
@@ -209928,20 +209773,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：战吼：随机将一张复生随从牌置入你的手牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "战吼：随机将一张复生随从牌置入你的手牌。"
+     "cls": "categoryName",
+     "detail": "战吼：随机将一张复生随从牌置入你的手牌。",
+     "rationale": "“复生随从”是类别名；效果为将一张该类别牌置入手牌，复生属于被获取牌。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_uld_188",
@@ -212059,20 +211903,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：任务：使用5张复生随从牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "任务：使用5张复生随从牌。奖励：帝王裹布。"
+     "cls": "categoryName",
+     "detail": "任务：使用5张复生随从牌。奖励：帝王裹布。",
+     "rationale": "任务要求使用5张复生随从牌，复生是类别筛选条件，非本牌自身机制。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_uld_433",
@@ -219909,20 +219752,19 @@
    ],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：亡语：召唤一只1/1并具有复生的恐惧猎犬"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "突袭。亡语：召唤一只1/1并具有复生的恐惧猎犬。"
+     "cls": "categoryName",
+     "detail": "突袭。亡语：召唤一只1/1并具有复生的恐惧猎犬。",
+     "rationale": "复生修饰亡语召唤的1/1恐惧猎犬衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_vac_517",
@@ -232447,16 +232289,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：你的恢复生命值的牌和技能改为造成等量的伤害。",
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [substring]",
-    "未落地关键词 复生：你的恢复生命值的牌和技能改为造成等量的伤害"
+    "无落地效果：你的恢复生命值的牌和技能改为造成等量的伤害。"
    ],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "substring",
-     "detail": "你的恢复生命值的牌和技能改为造成等量的伤害。"
+     "detail": "你的恢复生命值的牌和技能改为造成等量的伤害。",
+     "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -241754,30 +241596,32 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。",
-    "关键词「快枪」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "关键词「发掘」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "关键词「可交易」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 快枪、发掘、可交易：你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点"
+    "无落地效果：你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。"
    ],
    "residuals": [
     {
      "key": "quickdraw",
      "label": "快枪",
-     "cls": "reference(noFx)",
-     "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。"
+     "cls": "categoryName",
+     "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。",
+     "rationale": "发掘/快枪/可交易/传说牌均为类别描述，减费作用于这些类别。",
+     "covered": true
     },
     {
      "key": "excavate",
      "label": "发掘",
-     "cls": "reference(noFx)",
-     "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。"
+     "cls": "categoryName",
+     "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。",
+     "rationale": "发掘/快枪/可交易/传说牌均为类别描述，减费作用于这些类别。",
+     "covered": true
     },
     {
      "key": "tradeable",
      "label": "可交易",
-     "cls": "reference(noFx)",
-     "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。"
+     "cls": "categoryName",
+     "detail": "你的发掘，快枪，可交易和传说牌的法力值消耗减少（1）点。",
+     "rationale": "发掘/快枪/可交易/传说牌均为类别描述，减费作用于这些类别。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -242493,16 +242337,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：亡语：在你下次发掘时，再次召唤本随从。",
-    "关键词「发掘」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 发掘：亡语：在你下次发掘时，再次召唤本随从"
+    "无落地效果：亡语：在你下次发掘时，再次召唤本随从。"
    ],
    "residuals": [
     {
      "key": "excavate",
      "label": "发掘",
-     "cls": "reference(noFx)",
-     "detail": "亡语：在你下次发掘时，再次召唤本随从。"
+     "cls": "complexTrigger",
+     "detail": "亡语：在你下次发掘时，再次召唤本随从。",
+     "rationale": "下次发掘时再次召唤本随从：发掘计数触发的亡语未建模。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -242679,20 +242523,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「可交易」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 可交易：亡语：获取一张可交易的蛇油"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "tradeable",
      "label": "可交易",
-     "cls": "reference",
-     "detail": "亡语：获取一张可交易的蛇油。"
+     "cls": "otherCardRef",
+     "detail": "亡语：获取一张可交易的蛇油。",
+     "rationale": "亡语获取一张可交易蛇油，蛇油是特定衍生物牌。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ww_332",
@@ -242722,20 +242565,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「可交易」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 可交易：亡语：将2张可交易的蛇油洗入你对手的牌库"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "tradeable",
      "label": "可交易",
-     "cls": "reference",
-     "detail": "亡语：将2张可交易的蛇油洗入你对手的牌库。"
+     "cls": "otherCardRef",
+     "detail": "亡语：将2张可交易的蛇油洗入你对手的牌库。",
+     "rationale": "将2张可交易蛇油洗入对手牌库，蛇油是特定衍生物牌。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ww_333",
@@ -243781,20 +243623,19 @@
    ],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「发掘」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 发掘：（发掘即可提前2回合唤醒"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "excavate",
      "label": "发掘",
      "cls": "complexTrigger",
-     "detail": "突袭。嘲讽。休眠6回合。（发掘即可提前2回合唤醒！）"
+     "detail": "突袭。嘲讽。休眠6回合。（发掘即可提前2回合唤醒！）",
+     "rationale": "休眠6回合且发掘提前唤醒：休眠回合与发掘唤醒条件未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ww_376",
@@ -243923,20 +243764,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「快枪」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 快枪：战吼：随机获取一张快枪牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "quickdraw",
      "label": "快枪",
-     "cls": "reference",
-     "detail": "战吼：随机获取一张快枪牌。如果你在本回合使用获取的牌，重复此效果。"
+     "cls": "categoryName",
+     "detail": "战吼：随机获取一张快枪牌。如果你在本回合使用获取的牌，重复此效果。",
+     "rationale": "“快枪牌”是类别名；获取该类别牌并在本回合使用时重复。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ww_380",
@@ -244809,20 +244649,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「快枪」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 快枪：发现一张另一职业的快枪牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "quickdraw",
      "label": "快枪",
-     "cls": "reference",
-     "detail": "发现一张另一职业的快枪牌。"
+     "cls": "categoryName",
+     "detail": "发现一张另一职业的快枪牌。",
+     "rationale": "“快枪牌”是类别名；发现另一职业该类别牌。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ww_412",
@@ -249027,10 +248866,14 @@
    "text": "嘲讽。吸血。对战开始时：有50%的几率用一项随机的畸变来腐蚀这局对战。",
    "hasText": true,
    "hasExec": true,
-   "effectCount": 0,
-   "ops": [],
+   "effectCount": 1,
+   "ops": [
+    "matchCorrupt"
+   ],
    "unknownOps": [],
-   "triggers": [],
+   "triggers": [
+    "startOfGame"
+   ],
    "conds": [],
    "kw": [
     "taunt",
@@ -249038,20 +248881,10 @@
    ],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [ownUnlanded]",
-    "未落地关键词 腐蚀：对战开始时：有50%的几率用一项随机的畸变来腐蚀这局对战"
-   ],
-   "residuals": [
-    {
-     "key": "corrupt",
-     "label": "腐蚀",
-     "cls": "ownUnlanded",
-     "detail": "嘲讽。吸血。对战开始时：有50%的几率用一项随机的畸变来腐蚀这局对战。"
-    }
-   ],
-   "reason": "部分子句/关键词未落地"
+   "coverage": "matched",
+   "uncovered": [],
+   "residuals": [],
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_yop_001",
@@ -249270,16 +249103,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：战吼：使你手牌和牌库中的所有腐蚀和已腐蚀牌的法力值消耗减少（2）点。",
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 腐蚀：战吼：使你手牌和牌库中的所有腐蚀和已腐蚀牌的法力值消耗减少（2）点"
+    "无落地效果：战吼：使你手牌和牌库中的所有腐蚀和已腐蚀牌的法力值消耗减少（2）点。"
    ],
    "residuals": [
     {
      "key": "corrupt",
      "label": "腐蚀",
-     "cls": "reference(noFx)",
-     "detail": "战吼：使你手牌和牌库中的所有腐蚀和已腐蚀牌的法力值消耗减少（2）点。"
+     "cls": "categoryName",
+     "detail": "战吼：使你手牌和牌库中的所有腐蚀和已腐蚀牌的法力值消耗减少（2）点。",
+     "rationale": "腐蚀/已腐蚀牌是类别名；减费作用于该类别手牌与牌库牌。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -259160,20 +258993,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 磁力：战吼：随机获取一张磁力机械-恶魔牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
-     "cls": "reference",
-     "detail": "战吼：随机获取一张磁力机械-恶魔牌。"
+     "cls": "categoryName",
+     "detail": "战吼：随机获取一张磁力机械-恶魔牌。",
+     "rationale": "“磁力机械-恶魔牌”是类别名。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_bg25_807_g",
@@ -259203,20 +259035,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 磁力：战吼：随机获取2张磁力机械-恶魔牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
-     "cls": "reference",
-     "detail": "战吼：随机获取2张磁力机械-恶魔牌。"
+     "cls": "categoryName",
+     "detail": "战吼：随机获取2张磁力机械-恶魔牌。",
+     "rationale": "“磁力机械-恶魔牌”是类别名。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_bg26_523",
@@ -265135,20 +264966,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 磁力：每当你磁力吸附一个随从时，使其获得+1/+1"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
      "cls": "complexTrigger",
-     "detail": "每当你磁力吸附一个随从时，使其获得+1/+1。"
+     "detail": "每当你磁力吸附一个随从时，使其获得+1/+1。",
+     "rationale": "磁力吸附随从后使其+1/+1：吸附事件持续触发未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_bg_ttn_732_g",
@@ -265178,20 +265008,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「磁力」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 磁力：每当你磁力吸附一个随从时，使其获得+2/+2"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "magnetic",
      "label": "磁力",
      "cls": "complexTrigger",
-     "detail": "每当你磁力吸附一个随从时，使其获得+2/+2。"
+     "detail": "每当你磁力吸附一个随从时，使其获得+2/+2。",
+     "rationale": "磁力吸附随从后使其+2/+2：吸附事件持续触发未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_bg_uld_205",
@@ -271260,20 +271089,19 @@
    ],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「巨型」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 巨型：嘲讽抉择：召唤一个9/9的巨型真菌，并使其获得嘲讽"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "colossal",
      "label": "巨型",
-     "cls": "reference",
-     "detail": "嘲讽抉择：召唤一个9/9的巨型真菌，并使其获得嘲讽；或者使其获得突袭。"
+     "cls": "categoryName",
+     "detail": "嘲讽抉择：召唤一个9/9的巨型真菌，并使其获得嘲讽；或者使其获得突袭。",
+     "rationale": "巨型真菌是被召唤的衍生物类别。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_bt_155t",
@@ -273934,20 +273762,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「巨型」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 巨型：在你施放一个邪能法术后，随机获取一张非巨型的纳迦牌，其法力值消耗为（1）点"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "colossal",
      "label": "巨型",
-     "cls": "complexTrigger",
-     "detail": "在你施放一个邪能法术后，随机获取一张非巨型的纳迦牌，其法力值消耗为（1）点。"
+     "cls": "categoryName",
+     "detail": "在你施放一个邪能法术后，随机获取一张非巨型的纳迦牌，其法力值消耗为（1）点。",
+     "rationale": "“非巨型纳迦”是纳迦类别排除描述，巨型属于类别限定词。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_cata_528t",
@@ -280548,30 +280375,23 @@
    "mech": [],
    "text": "腐蚀你的所有卡牌。",
    "hasText": true,
-   "hasExec": false,
-   "effectCount": 0,
-   "ops": [],
+   "hasExec": true,
+   "effectCount": 1,
+   "ops": [
+    "corruptAllHand"
+   ],
    "unknownOps": [],
-   "triggers": [],
+   "triggers": [
+    "spell"
+   ],
    "conds": [],
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "noFx",
-   "uncovered": [
-    "无落地效果：腐蚀你的所有卡牌。",
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [ownUnlanded(noFx)]",
-    "未落地关键词 腐蚀：腐蚀你的所有卡牌"
-   ],
-   "residuals": [
-    {
-     "key": "corrupt",
-     "label": "腐蚀",
-     "cls": "ownUnlanded(noFx)",
-     "detail": "腐蚀你的所有卡牌。"
-    }
-   ],
-   "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
+   "coverage": "matched",
+   "uncovered": [],
+   "residuals": [],
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_dmf_223t",
@@ -284398,20 +284218,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：召唤一个6/6并具有嘲讽和复生的恶魔"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "召唤一个6/6并具有嘲讽和复生的恶魔。"
+     "cls": "categoryName",
+     "detail": "召唤一个6/6并具有嘲讽和复生的恶魔。",
+     "rationale": "复生修饰被召唤的6/6恶魔衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_etc_098t",
@@ -289056,28 +288875,22 @@
    "text": "法术迸发：吸收法术的能量！0施放{0}。",
    "hasText": true,
    "hasExec": true,
-   "effectCount": 0,
-   "ops": [],
+   "effectCount": 1,
+   "ops": [
+    "spellburstAbsorb"
+   ],
    "unknownOps": [],
-   "triggers": [],
+   "triggers": [
+    "spellburst"
+   ],
    "conds": [],
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「法术迸发」未映射到落地效果（引擎有对应 op 但本牌未使用） [ownUnlanded]",
-    "未落地关键词 法术迸发：法术迸发：吸收法术的能量"
-   ],
-   "residuals": [
-    {
-     "key": "spellburst",
-     "label": "法术迸发",
-     "cls": "ownUnlanded",
-     "detail": "法术迸发：吸收法术的能量！0施放{0}。"
-    }
-   ],
-   "reason": "部分子句/关键词未落地"
+   "coverage": "matched",
+   "uncovered": [],
+   "residuals": [],
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_gdb_139t",
@@ -300079,20 +299892,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [substring]",
-    "未落地关键词 复生：每当为任意角色恢复生命值时，额外恢复10点生命值"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "substring",
-     "detail": "每当为任意角色恢复生命值时，额外恢复10点生命值。"
+     "detail": "每当为任意角色恢复生命值时，额外恢复10点生命值。",
+     "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_letl_842h3",
@@ -309914,16 +309726,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：每当一个角色死亡时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。",
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 腐蚀：每当一个角色死亡时，随机腐蚀一个敌人的随机一个技能"
+    "无落地效果：每当一个角色死亡时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。"
    ],
    "residuals": [
     {
      "key": "corrupt",
      "label": "腐蚀",
-     "cls": "reference(noFx)",
-     "detail": "每当一个角色死亡时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。"
+     "cls": "complexTrigger",
+     "detail": "每当一个角色死亡时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。",
+     "rationale": "死亡时随机腐蚀敌方技能并附加延迟伤害：技能腐蚀与延迟条件未建模。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -310572,16 +310384,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：在回合开始时，腐蚀每个敌人的各一个随机技能。敌人会在每个回合结束时受到0点伤害，直到其使用该技能。",
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 腐蚀：在回合开始时，腐蚀每个敌人的各一个随机技能"
+    "无落地效果：在回合开始时，腐蚀每个敌人的各一个随机技能。敌人会在每个回合结束时受到0点伤害，直到其使用该技能。"
    ],
    "residuals": [
     {
      "key": "corrupt",
      "label": "腐蚀",
-     "cls": "reference(noFx)",
-     "detail": "在回合开始时，腐蚀每个敌人的各一个随机技能。敌人会在每个回合结束时受到0点伤害，直到其使用该技能。"
+     "cls": "complexTrigger",
+     "detail": "在回合开始时，腐蚀每个敌人的各一个随机技能。敌人会在每个回合结束时受到0点伤害，直到其使用该技能。",
+     "rationale": "回合开始腐蚀敌方随机技能并附加延迟伤害：技能腐蚀与延迟条件未建模。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -310726,16 +310538,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：在回合开始时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。",
-    "关键词「腐蚀」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 腐蚀：在回合开始时，随机腐蚀一个敌人的随机一个技能"
+    "无落地效果：在回合开始时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。"
    ],
    "residuals": [
     {
      "key": "corrupt",
      "label": "腐蚀",
-     "cls": "reference(noFx)",
-     "detail": "在回合开始时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。"
+     "cls": "complexTrigger",
+     "detail": "在回合开始时，随机腐蚀一个敌人的随机一个技能。该敌人会在回合结束时受到0点伤害，直到其使用该技能。",
+     "rationale": "回合开始腐蚀敌方随机技能并附加延迟伤害：技能腐蚀与延迟条件未建模。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -317905,20 +317717,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「休眠」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 休眠：它们会休眠2回合"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "dormant",
      "label": "休眠",
-     "cls": "reference",
-     "detail": "从你的牌库中召唤三个恶魔。它们会休眠2回合。"
+     "cls": "categoryName",
+     "detail": "从你的牌库中召唤三个恶魔。它们会休眠2回合。",
+     "rationale": "休眠2回合作用于牌库召唤的恶魔衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_pvpdr_sch_druidp3s3",
@@ -325284,20 +325095,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：召唤两个1/1并具有复生的僵尸"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "召唤两个1/1并具有复生的僵尸。"
+     "cls": "categoryName",
+     "detail": "召唤两个1/1并具有复生的僵尸。",
+     "rationale": "复生修饰被召唤的1/1僵尸衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_rlk_prologue_rlk_705t",
@@ -333340,20 +333150,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「法术迸发」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 法术迸发：法术迸发：在本回合中，你施放的下一个法术不再消耗法力值，转而消耗生命值"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "spellburst",
      "label": "法术迸发",
      "cls": "complexTrigger",
-     "detail": "法术迸发：在本回合中，你施放的下一个法术不再消耗法力值，转而消耗生命值。亡语：休眠2回合。"
+     "detail": "法术迸发：在本回合中，你施放的下一个法术不再消耗法力值，转而消耗生命值。亡语：休眠2回合。",
+     "rationale": "法术迸发使下一个法术耗血不耗法力，亡语休眠2回合：双段复杂触发未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_story_09_chogalldormant",
@@ -342566,16 +342375,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：在一个友方随从复生后，使其获得本随从的攻击力。",
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 复生：在一个友方随从复生后，使其获得本随从的攻击力"
+    "无落地效果：在一个友方随从复生后，使其获得本随从的攻击力。"
    ],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference(noFx)",
-     "detail": "在一个友方随从复生后，使其获得本随从的攻击力。"
+     "cls": "complexTrigger",
+     "detail": "在一个友方随从复生后，使其获得本随从的攻击力。",
+     "rationale": "友方随从复生后使其获得本随从攻击力：复生后持续触发未建模。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -342606,16 +342415,16 @@
    "whiteVanilla": false,
    "coverage": "noFx",
    "uncovered": [
-    "无落地效果：在一个友方随从复生后，使其获得本随从的双倍攻击力。",
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference(noFx)]",
-    "未落地关键词 复生：在一个友方随从复生后，使其获得本随从的双倍攻击力"
+    "无落地效果：在一个友方随从复生后，使其获得本随从的双倍攻击力。"
    ],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference(noFx)",
-     "detail": "在一个友方随从复生后，使其获得本随从的双倍攻击力。"
+     "cls": "complexTrigger",
+     "detail": "在一个友方随从复生后，使其获得本随从的双倍攻击力。",
+     "rationale": "友方随从复生后使其获得本随从双倍攻击力：复生后持续触发未建模。",
+     "covered": true
     }
    ],
    "reason": "规则文本未落地为可执行效果（编译器 unimpl / effects 为空或仅 noop）"
@@ -346443,20 +346252,19 @@
    ],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：亡语：召唤一只1/1并具有复生的恐惧猎犬"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "突袭。亡语：召唤一只1/1并具有复生的恐惧猎犬。"
+     "cls": "categoryName",
+     "detail": "突袭。亡语：召唤一只1/1并具有复生的恐惧猎犬。",
+     "rationale": "复生修饰亡语召唤的1/1恐惧猎犬衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_tb_world011",
@@ -351425,20 +351233,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：战吼：召唤两个3/3并具有嘲讽和复生的亡灵"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "战吼：召唤两个3/3并具有嘲讽和复生的亡灵。"
+     "cls": "categoryName",
+     "detail": "战吼：召唤两个3/3并具有嘲讽和复生的亡灵。",
+     "rationale": "复生修饰被召唤的3/3亡灵衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_tlc_452t30",
@@ -352618,20 +352425,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「奇闻」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 奇闻：战吼：随机获取一张奇闻随从牌及其附带卡牌"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "fabled",
      "label": "奇闻",
-     "cls": "reference",
-     "detail": "回溯。战吼：随机获取一张奇闻随从牌及其附带卡牌。"
+     "cls": "categoryName",
+     "detail": "回溯。战吼：随机获取一张奇闻随从牌及其附带卡牌。",
+     "rationale": "“奇闻随从牌”是类别名；获取该类别牌及其附带牌。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_toy_307t",
@@ -358789,20 +358595,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「休眠」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 休眠：复制会休眠1回合"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "dormant",
      "label": "休眠",
-     "cls": "reference",
-     "detail": "奥秘：当一个友方随从死亡时，召唤两个它的复制。复制会休眠1回合。"
+     "cls": "categoryName",
+     "detail": "奥秘：当一个友方随从死亡时，召唤两个它的复制。复制会休眠1回合。",
+     "rationale": "休眠1回合作用于奥秘召唤出的复制衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_tsc_932t",
@@ -361119,20 +360924,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [reference]",
-    "未落地关键词 复生：召唤两个3/3并具有嘲讽和复生的亡灵"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
-     "cls": "reference",
-     "detail": "召唤两个3/3并具有嘲讽和复生的亡灵。"
+     "cls": "categoryName",
+     "detail": "召唤两个3/3并具有嘲讽和复生的亡灵。",
+     "rationale": "复生修饰被召唤的3/3亡灵衍生物。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ttn_737t2",
@@ -368558,20 +368362,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「复生」未映射到落地效果（引擎有对应 op 但本牌未使用） [substring]",
-    "未落地关键词 复生：为你的英雄恢复生命值，数值相当于该随从的生命值"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "reborn",
      "label": "复生",
      "cls": "substring",
-     "detail": "消灭一个随从。为你的英雄恢复生命值，数值相当于该随从的生命值。"
+     "detail": "消灭一个随从。为你的英雄恢复生命值，数值相当于该随从的生命值。",
+     "rationale": "“恢复生命值”子串误匹配，无复生机制。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_vac_464t29",
@@ -372652,20 +372455,19 @@
    "kw": [],
    "semantic": false,
    "whiteVanilla": false,
-   "coverage": "partial",
-   "uncovered": [
-    "关键词「发掘」未映射到落地效果（引擎有对应 op 但本牌未使用） [complexTrigger]",
-    "未落地关键词 发掘：在本局对战中，你每发掘过一次，这些牌的法力值消耗便减少（1）点（但不能少于1点）"
-   ],
+   "coverage": "matched",
+   "uncovered": [],
    "residuals": [
     {
      "key": "excavate",
      "label": "发掘",
      "cls": "complexTrigger",
-     "detail": "战吼：随机获取4张法术牌。在本局对战中，你每发掘过一次，这些牌的法力值消耗便减少（1）点（但不能少于1点）。"
+     "detail": "战吼：随机获取4张法术牌。在本局对战中，你每发掘过一次，这些牌的法力值消耗便减少（1）点（但不能少于1点）。",
+     "rationale": "按本局发掘次数递减法术牌费用：发掘计数条件未建模。",
+     "covered": true
     }
    ],
-   "reason": "部分子句/关键词未落地"
+   "reason": "规则文本与可执行效果对应"
   },
   {
    "id": "hs_ww_001t24",

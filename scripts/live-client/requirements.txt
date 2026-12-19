@@ -1,0 +1,12 @@
+# KAMIDAI v69 live-client PoC 依赖
+# 核心依赖（PoC 自测必需）
+numpy>=1.24
+opencv-python-headless>=4.8
+pillow>=10.0
+
+# 以下为执行 / 采集 / 识别增强依赖，PoC 骨架不强制安装，按阶段按需开启：
+# mss>=9.0            # 高速屏幕截图（首选采集通道）
+# pyautogui>=0.9.54  # 鼠标点击 / 拖拽执行
+# pywin32>=306       # Windows 底层鼠标控制（备选执行通道）
+# pytesseract>=0.3.10 # 经典 OCR 备选（需另装 Tesseract 引擎）
+# paddleocr>=2.7     # 通用 OCR 首选（体积较大，P1 阶段安装）

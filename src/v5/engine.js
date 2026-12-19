@@ -168,6 +168,7 @@ export function createBattle(opts = {}) {
       deathsThisGame: 0, deathsThisTurn: 0, spellsThisTurn: 0, heroDamagedThisTurn: 0, extraAttacks: 0, _spellDepth: 0,
       imbueLevel: 0, starship: { atk: 0, hp: 0, built: false }, lastPlayedType: null, lastPlayedRace: null,
       corpses: 0, powerCharges: 1, powerBonus: 0, powerUsedCount: 0, excavateCount: 0, forgedCount: 0,
+      lastSpellCost: 0, kindredDouble: false, matchCorrupted: false,
     };
     state.players[side] = p;
   }
@@ -760,6 +761,7 @@ function dynValue(state, ctx, vd) {
     case 'targetMaxHp': { const u = ctx.target && findUnit(state, ctx.target); return u ? u.maxHp : 0; }
     case 'triggerAmount': return Math.max(0, ctx.amount || 0);
     case 'heroDamagedThisTurn': return me.heroDamagedThisTurn || 0;
+    case 'spellCost': return me.lastSpellCost || 0;
     default: return 0;
   }
 }
@@ -833,6 +835,12 @@ export function resolveEffect(state, e, ctx) {
   const side = ctx.side;
   const times = Math.max(1, Math.min(12, e.times || 1));
   for (let ti = 0; ti < times; ti++) resolveOnce(state, e, { ...ctx, events }, side);
+  // 延系翻倍：下一个延系（同类/同种族）效果触发两次，触发后消耗标记
+  const p = state.players[side];
+  if (p && p.kindredDouble && e.cond && (e.cond.k === 'sameTypePlayed' || e.cond.k === 'sameRacePlayed')) {
+    p.kindredDouble = false;
+    resolveOnce(state, e, { ...ctx, events }, side);
+  }
 }
 function resolveOnce(state, e, ctx, side) {
   const events = ctx.events || null;
@@ -1266,7 +1274,8 @@ function resolveOnce(state, e, ctx, side) {
       break;
     }
     case 'mana': {
-      me.mana = Math.min(Math.max(10, me.maxMana) + (me.extraMana || 0), me.mana + v); // 炉石：幸运币/激活可暂时超过已有法力上限（至多 10）
+      me.mana = me.mana + v; // 炉石：幸运币/激活可暂时超过 10 上限（如 10 费时幸运币 → 11 费），回合结束/下回合重置
+      if (me.mana > 10 && me.maxMana <= 10 && events) events.push({ type: 'tempMana', side, amount: me.mana - 10 });
       if (events) events.push({ type: 'mana', side, amount: v });
       break;
     }
@@ -1545,6 +1554,53 @@ function resolveOnce(state, e, ctx, side) {
       }
       break;
     }
+    // ---- 腐蚀术：腐蚀你手牌中的所有卡牌（有腐蚀定义的升级，其余标记为已腐蚀）
+    case 'corruptAllHand': {
+      for (const inst of me.hand.slice()) {
+        if (inst.corrupt && !inst.corrupted) {
+          if (inst.corruptId && V5_CARDS[inst.corruptId]) {
+            const ci = makeCardInstance(state, inst.corruptId, false);
+            const idx = me.hand.findIndex((x) => x.uid === inst.uid);
+            if (idx >= 0) me.hand[idx] = ci;
+          } else if (inst.corruptFx) {
+            inst.effects = [...(inst.effects || []), ...inst.corruptFx];
+            if (inst.corruptAtk) inst._buffAtk = (inst._buffAtk || 0) + inst.corruptAtk;
+            if (inst.corruptHp) inst._buffHp = (inst._buffHp || 0) + inst.corruptHp;
+            inst.corrupted = true;
+          }
+        }
+        inst.corrupted = true;
+        if (events) events.push({ type: 'corruptAllHand', side, name: inst.name });
+      }
+      break;
+    }
+    // ---- 暮光头领古加尔：对战开始时 50% 几率用随机畸变腐蚀本局对战
+    case 'matchCorrupt': {
+      const roll = rand(state);
+      if (roll >= 0.5) { if (events) events.push({ type: 'matchCorruptMiss', side, roll: +roll.toFixed(4) }); break; }
+      me.matchCorrupted = true;
+      const gifts = ['buff', 'shield', 'armor', 'draw'];
+      const g = gifts[Math.floor(rand(state) * gifts.length)];
+      if (g === 'buff' && me.board.length) { const u = pickRand(state, me.board); u.buffAtk = (u.buffAtk || 0) + 2; u.buffHp = (u.buffHp || 0) + 2; recomputeUnit(u); }
+      else if (g === 'shield' && me.board.length) { const u = pickRand(state, me.board); u.kw = { ...u.kw, divineShield: true }; u._baseKw = { ...(u._baseKw || u.kw), divineShield: true }; }
+      else if (g === 'armor') { me.armor += 4; if (events) events.push({ type: 'armor', side, amount: 4, total: me.armor }); }
+      else drawCards(state, side, 1, events);
+      if (events) events.push({ type: 'matchCorrupt', side, gift: g });
+      break;
+    }
+    // ---- 蛮鱼挑战者：你的下一个延系效果会触发两次
+    case 'doubleNextKindred': {
+      me.kindredDouble = true;
+      if (events) events.push({ type: 'kindredDouble', side });
+      break;
+    }
+    // ---- 星系投影（法术迸发）：吸收法术能量，按所施法术法力值获得护甲
+    case 'spellburstAbsorb': {
+      const amt = Math.max(1, me.lastSpellCost || 1);
+      me.armor += amt;
+      if (events) events.push({ type: 'spellburstAbsorb', side, amount: amt });
+      break;
+    }
     // ---- 兆示：揭示牌库顶并择优（近似为探底）
     case 'omen': {
       const n = Math.min(3, me.deck.length);
@@ -1656,6 +1712,7 @@ function minionTriggers(state, trigger, ctx, events, opts = {}) {
         }
         if (trigger === 'onHeroHeal' && ctx.side !== sd) continue;
         if (trigger === 'onHeroDamaged' && ctx.side !== sd) continue;
+        if ((trigger === 'onCardPlayed' || trigger === 'onPlayMinion') && ctx.playedUid && u.uid === ctx.playedUid) continue; // 打出的随从自身不触发自己的“使用/打出随从后”
         if (trigger === 'onSummon' && ctx.side !== sd) continue;
         if (trigger === 'onDraw' && ctx.side !== sd) continue;
         if (trigger === 'onDiscard' && ctx.side !== sd) continue;
@@ -1821,7 +1878,7 @@ function playCard(state, side, action, events) {
   // 流放：从手牌最左或最右打出
   const outcastActive = handLenBefore === 1 || handIdx === 0 || handIdx === handLenBefore - 1;
   p.cardsPlayedThisTurn = (p.cardsPlayedThisTurn || 0) + 1;
-  if (inst.type === 'spell') p.spellsThisTurn = (p.spellsThisTurn || 0) + 1;
+  if (inst.type === 'spell') { p.spellsThisTurn = (p.spellsThisTurn || 0) + 1; p.lastSpellCost = inst.cost || 0; }
   if (inst.type === 'spell') p.spellsCast.push(inst.cardId);
   if (inst.overload) p.overload = (p.overload || 0) + inst.overload;
   events.push({ type: 'play', side, cardId: inst.cardId, name: inst.name, upgraded: inst.upgraded, type2: inst.type, uid: inst.uid, combo: !!comboActive });
@@ -1846,6 +1903,7 @@ function playCard(state, side, action, events) {
       }
     }
     const u = minionFromInstance(inst, true);
+    inst._playedUid = u.uid; // v6.6：用于 onCardPlayed 排除“打出自己触发自己”
     if (inst._buffAtk || inst._buffHp) { u.baseAtk += inst._buffAtk || 0; u.baseHp = Math.max(1, u.baseHp + (inst._buffHp || 0)); u.maxHp = u.baseHp; u.hp = u.maxHp; }
     const pos = Math.max(0, Math.min(p.board.length, action.pos == null ? p.board.length : action.pos));
     p.board.splice(pos, 0, u);
@@ -1859,7 +1917,7 @@ function playCard(state, side, action, events) {
     if (inst.titan?.length && action.option != null) resolveChoose(state, inst, { ...action, option: action.option }, side, events, u);
     if (outcastActive) for (const e of (inst.effects || []).filter((x) => x.trigger === 'outcast')) resolveEffect(state, e, { side, source: u, target: tgt, events });
     checkDeaths(state, events);
-    fireTriggers(state, 'onPlayMinion', { side, cardId: inst.cardId, target: minionRef(u, side), race: inst.race || null }, events);
+    fireTriggers(state, 'onPlayMinion', { side, cardId: inst.cardId, target: minionRef(u, side), race: inst.race || null, playedUid: u.uid }, events);
   } else if (inst.type === 'spell') {
     if (inst.secret) {
       (p.secrets || (p.secrets = [])).push({ cardId: inst.cardId, name: inst.name, when: inst.effects[0]?.when || null, effects: (inst.effects || []).filter((x) => x.trigger === 'secret' || x.trigger === 'spell').map((x) => ({ ...x, trigger: undefined })) });
@@ -1881,6 +1939,14 @@ function playCard(state, side, action, events) {
           if (sd === side && !u._spellburstUsed && (u.effects || []).some((e) => e.trigger === 'spellburst')) {
             u._spellburstUsed = true;
             for (const e of u.effects.filter((x) => x.trigger === 'spellburst')) resolveEffect(state, e, { side: sd, source: u, target: null, events });
+          }
+        }
+        // 地标法术迸发：己方主动地标在施法后触发其法术迸发效果（一次性）
+        if (sd === side) {
+          const loc = state.players[sd].location;
+          if (loc && !loc._spellburstUsed && (loc.fx || []).some((x) => x.trigger === 'spellburst')) {
+            loc._spellburstUsed = true;
+            for (const e of loc.fx.filter((x) => x.trigger === 'spellburst')) resolveEffect(state, e, { side: sd, source: null, target: null, events });
           }
         }
       }
@@ -1931,7 +1997,7 @@ function playCard(state, side, action, events) {
     events.push({ type: 'quest', side, name: inst.name });
   }
   if (inst.type === 'spell' || inst.type === 'minion' || inst.type === 'weapon' || inst.type === 'hero') {
-    fireTriggers(state, 'onCardPlayed', { side, cardId: inst.cardId, name: inst.name, cardType: inst.type }, events);
+    fireTriggers(state, 'onCardPlayed', { side, cardId: inst.cardId, name: inst.name, cardType: inst.type, playedUid: inst._playedUid || null }, events);
   }
   // 腐蚀：打出更高费牌后，升级手中的腐蚀牌
   resolveEffect(state, { op: 'corruptCheck' }, { side, source: null, target: null, events });

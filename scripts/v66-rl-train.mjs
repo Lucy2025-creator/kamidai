@@ -117,6 +117,7 @@ if (!isMainThread) {
 
   const rng = mkRng(wd.seedBase);
   let gamesDone = 0, totalSteps = 0, totalTurns = 0, rewardSum = 0, winP = 0, winE = 0, draws = 0, errors = 0, lethalHit = 0, missed = 0, gambleActs = 0;
+  let evMana = 0, evCurve = 0, evGamble = 0, evRisky = 0, evLethal = 0, evMissed = 0, evGambleActs = 0, evRiskyActs = 0, evManaActs = 0, evCurveActs = 0;
   const sampleF = []; const sampleY = [];
   const sampleEvery = wd.sampleEvery || 3;
   const maxSamplesPerWorker = wd.maxSamples || 2500;
@@ -151,17 +152,25 @@ if (!isMainThread) {
         let a; try { a = useRL ? rlPolicy(st, now, grng, lookP, true) : quickPolicyAction(st, now, grng); } catch (e) { a = { type: 'end' }; }
         const manaBefore = st.players[now].mana || 0;
         const actCard = cardOfAction(st, now, a); // 必须在 applyAction 之前从手牌 handIndex 取卡（出牌后手牌会变）
-        if (actCard && cardIsStochastic(actCard)) { gambleActs++; const behind = st.players[now].hp < st.players[foe].hp; retP += now === 'player' ? (behind ? ev.gamble : ev.riskyAhead) : 0; }
+        if (actCard && cardIsStochastic(actCard)) {
+          gambleActs++;
+          if (now === 'player') {
+            // 按配置语义：估值 V < behindV(0.35) 才视为逆风孤注一掷（+gamble）；V > aheadV(0.65) 才是顺风乱赌（riskyAhead −0.02）；中间区间不加不减
+            const vB = vOf(st, 'player', vModel, cardIntel).v;
+            if (vB < cfg.thresholds.behindV) { evGamble += ev.gamble; evGambleActs++; retP += ev.gamble; }
+            else if (vB > cfg.thresholds.aheadV) { evRisky += ev.riskyAhead; evRiskyActs++; retP += ev.riskyAhead; }
+          }
+        }
         evs.length = 0;
         try { applyAction(st, now, a, evs); } catch (e) { try { applyAction(st, now, { type: 'end' }, []); } catch (e2) { st.winner = st.winner || 'draw'; } break; }
         for (let i = 0; i < evs.length; i++) { const e = evs[i]; if (e.type === 'play') played[e.side]?.push([e.cardId, st.turn]); else if (e.type === 'draw' && e.cardId) drawn[e.side]?.push(e.cardId); }
         if (now === 'player') {
           if (actCard) {
             const cost = Number(actCard.cost) || 0;
-            if (cost > 0 && ev.manaEfficiency) retP += ev.manaEfficiency * Math.min(1.6, cost / Math.max(1, manaBefore));
-            if (ev.curve && cost >= 1 && cost <= 3) retP += ev.curve;
+            if (cost > 0 && ev.manaEfficiency) { const dm = ev.manaEfficiency * Math.min(1.6, cost / Math.max(1, manaBefore)); retP += dm; evMana += dm; evManaActs++; }
+            if (ev.curve && cost >= 1 && cost <= 3) { retP += ev.curve; evCurve += ev.curve; evCurveActs++; }
           }
-          if (st.winner === 'player' && ev.lethalBonus) retP += ev.lethalBonus;
+          if (st.winner === 'player' && ev.lethalBonus) { retP += ev.lethalBonus; evLethal += ev.lethalBonus; }
         }
         const phiP2 = rlPotential(st, 'player', cfg);
         retP += cfg.gamma * phiP2 - phiP; phiP = phiP2;
@@ -169,7 +178,7 @@ if (!isMainThread) {
       }
       if (!st.winner && st.active === now && st.turn === t0) { try { applyAction(st, now, { type: 'end' }, evs); } catch (e) { st.winner = st.winner || 'draw'; break; } }
       if (st.winner === now) endedWithWin = true;
-      if (hadLethal && !endedWithWin && !st.winner) { missed++; if (now === 'player') retP += ev.missedLethal; }
+      if (hadLethal && !endedWithWin && !st.winner) { missed++; if (now === 'player') { retP += ev.missedLethal; evMissed += ev.missedLethal; } }
       if (st.winner === now && hadLethal) lethalHit++;
       if (st.active === now && st.turn === t0 && !st.winner) break;
     }
@@ -194,7 +203,7 @@ if (!isMainThread) {
   }
 
   const f32 = Float32Array.from(sampleF), y32 = Float32Array.from(sampleY);
-  parentPort.postMessage({ workerId: wd.workerId, games: gamesDone, steps: totalSteps, turns: totalTurns, rewardSum, winP, winE, draws, errors, lethalHit, missed, gambleActs, cardStats: cs, sampleF: f32, sampleY: y32 });
+  parentPort.postMessage({ workerId: wd.workerId, games: gamesDone, steps: totalSteps, turns: totalTurns, rewardSum, winP, winE, draws, errors, lethalHit, missed, gambleActs, evMana, evCurve, evGamble, evRisky, evLethal, evMissed, evGambleActs, evRiskyActs, evManaActs, evCurveActs, cardStats: cs, sampleF: f32, sampleY: y32 });
   process.exit(0);
 }
 
@@ -379,7 +388,7 @@ function buildCardUnderstanding(cs, totalGames) {
 function runStageWorkers(stageIdx, gamesTotal, vModel, cardIntel) {
   return new Promise((resolve, reject) => {
     const per = Math.ceil(gamesTotal / WORKERS);
-    let remaining = WORKERS; const acc = { games: 0, steps: 0, turns: 0, rewardSum: 0, winP: 0, winE: 0, draws: 0, errors: 0, lethalHit: 0, missed: 0, gambleActs: 0, cardStats: {}, sF: [], sY: [] };
+    let remaining = WORKERS; const acc = { games: 0, steps: 0, turns: 0, rewardSum: 0, winP: 0, winE: 0, draws: 0, errors: 0, lethalHit: 0, missed: 0, gambleActs: 0, evMana: 0, evCurve: 0, evGamble: 0, evRisky: 0, evLethal: 0, evMissed: 0, evGambleActs: 0, evRiskyActs: 0, evManaActs: 0, evCurveActs: 0, cardStats: {}, sF: [], sY: [] };
     let failCount = 0;
     const finish = () => { if (failCount >= WORKERS) reject(new Error('all workers failed')); else resolve(acc); };
     for (let w = 0; w < WORKERS; w++) {
@@ -389,6 +398,8 @@ function runStageWorkers(stageIdx, gamesTotal, vModel, cardIntel) {
       worker.on('message', (m) => {
         if (m && m.games !== undefined) {
           acc.games += m.games; acc.steps += m.steps; acc.turns += m.turns; acc.rewardSum += m.rewardSum; acc.winP += m.winP; acc.winE += m.winE; acc.draws += m.draws; acc.errors += m.errors; acc.lethalHit += m.lethalHit; acc.missed += m.missed; acc.gambleActs += m.gambleActs;
+          acc.evMana += m.evMana || 0; acc.evCurve += m.evCurve || 0; acc.evGamble += m.evGamble || 0; acc.evRisky += m.evRisky || 0; acc.evLethal += m.evLethal || 0; acc.evMissed += m.evMissed || 0;
+          acc.evGambleActs += m.evGambleActs || 0; acc.evRiskyActs += m.evRiskyActs || 0; acc.evManaActs += m.evManaActs || 0; acc.evCurveActs += m.evCurveActs || 0;
           for (let i = 0; i < m.sampleF.length; i++) acc.sF.push(m.sampleF[i]);
           for (let i = 0; i < m.sampleY.length; i++) acc.sY.push(m.sampleY[i]);
           for (const [id, arr] of Object.entries(m.cardStats || {})) { let a = acc.cardStats[id]; if (!a) a = acc.cardStats[id] = [0, 0, 0, 0, 0, 0, 0, 0, 0]; for (let i = 0; i < 9; i++) a[i] += arr[i]; }
@@ -452,6 +463,12 @@ for (let it = state.iter + 1; it <= ITERATIONS; it++) {
     firstPlayerWinrate: +((res.winP + res.draws * 0.5) / Math.max(1, res.winP + res.winE + res.draws)).toFixed(3),
     avgSteps: res.games ? +(res.steps / res.games).toFixed(1) : 0, avgTurns: res.games ? +(res.turns / res.games).toFixed(1) : 0,
     errors: res.errors, lethalHits: res.lethalHit, missedLethal: res.missed, gambleActs: res.gambleActs,
+    // v6.6：修复后各事件奖励的实际触发次数与累计值（验证 manaEfficiency / curve / gamble / riskyAhead 真的生效）
+    ev: {
+      manaEfficiency: { acts: res.evManaActs, sum: +res.evMana.toFixed(2) }, curve: { acts: res.evCurveActs, sum: +res.evCurve.toFixed(2) },
+      gamble: { acts: res.evGambleActs, sum: +res.evGamble.toFixed(2) }, riskyAhead: { acts: res.evRiskyActs, sum: +res.evRisky.toFixed(2) },
+      lethalBonus: { sum: +res.evLethal.toFixed(2) }, missedLethal: { sum: +res.evMissed.toFixed(2) },
+    },
     valueLoglossBefore: llBefore, valueLoglossAfter: llAfter, elapsedSec: Math.round(iterSec), throughput: res.games ? Math.round(res.games / iterSec) : 0,
     vModel: newModel, evalDecks: evalDecks.length, cfgMode: ABLATION || 'full',
   };
@@ -459,6 +476,7 @@ for (let it = state.iter + 1; it <= ITERATIONS; it++) {
   fs.writeFileSync(path.join(OUT_DIR, `checkpoint-iter-${it}.json`), JSON.stringify({ iter: it, vModel: newModel, cardIntel: newIntel, stage: { ...stage, vModel: undefined }, cfg: CFG, cumGames: state.cumGames, savedAt: new Date().toISOString() }, null, 2));
   saveState();
   log(`[iter ${it}] ${res.games} 局 / +${res.sY.length} 新价值样本 (池 ${sampleN}) / 平均回报 ${avgReward} / 先手加权胜率 ${(stage.firstPlayerWinrate * 100).toFixed(1)}% / vs 快速启发式 ${(vsQuick.winrate * 100).toFixed(1)}%${vsPrev ? ` / vs 上一代 ${(vsPrev.winrate * 100).toFixed(1)}%` : ''} / 价值 logloss ${llBefore}→${llAfter} / ${iterSec.toFixed(0)}s (${stage.throughput} 局/秒) / 累计 ${state.cumGames} 局`);
+  log(`   [事件奖励触发] manaEfficiency ${res.evManaActs} 次(Σ${stage.ev.manaEfficiency.sum}) / curve ${res.evCurveActs} 次(Σ${stage.ev.curve.sum}) / gamble ${res.evGambleActs} 次(Σ${stage.ev.gamble.sum}) / riskyAhead ${res.evRiskyActs} 次(Σ${stage.ev.riskyAhead.sum}) / lethalBonus ${stage.ev.lethalBonus.sum} / missedLethal ${stage.ev.missedLethal.sum}`);
 }
 
 const cardUnderstanding = buildCardUnderstanding(state.cardStats, state.cumGames);

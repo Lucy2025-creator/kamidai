@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "bucket": "board:buff / board:addCard / handDeck:mana / handDeck:keyword / handDeck:heal",
+    "source": "third_party/SoloStone/engine/SabberStoneCore/src/CardSets/*.cs + Tasks/*.cs",
+    "author": "bucket-buff",
+    "note": "下列卡无法用 src/v5/engine.js 现有 op / trigger / cond 忠实表达，未在 bucket-buff.json 写覆盖；待引擎补齐后回填。"
+  },
+  "ops": [
+    {
+      "op": "onEquipWeapon",
+      "kind": "trigger",
+      "why": "TriggerType.EQUIP_WEAPON（装备武器到己方）事件在引擎里没有对应触发器，现有 buffWeapon 也没有挂载点",
+      "cards": ["hs_at_029"],
+      "semantics": "每当你装备一把武器，使该武器获得 +1 攻击力（AddEnchantmentTask AT_029e, EntityType.WEAPON, Attack_N(1)）。"
+    },
+    {
+      "op": "cond:friendlySilverHandRecruit",
+      "kind": "condition",
+      "why": "光环目标需要按白银之手新兵（CS2_101 / Silver Hand Recruit）身份过滤，现有 cond 只能按种族/类型过滤，无法按卡牌身份过滤",
+      "cards": ["hs_at_075"],
+      "semantics": "光环：除自身外的友方白银之手新兵获得 +1 攻击力（Aura BOARD_EXCEPT_SOURCE, condition IsSilverHandRecruit, AT_075e +1 Attack）。"
+    },
+    {
+      "op": "revealDeckCostCompare",
+      "kind": "op",
+      "why": "RevealTask：从双方牌库各揭示一张随从，比较费用大小后再决定施加战吼效果；引擎没有揭示牌库/比较费用的机制，cond 列表也无对应项",
+      "cards": ["hs_at_108", "hs_at_112"],
+      "semantics": "战吼：揭示双方牌库各一张随从；若你的牌法力值消耗较大，AT_108 获得冲锋，AT_112 获得嘲讽和圣盾（RevealTask(ComplexTask.Charge/Taunt+DivineShield(SOURCE))）。"
+    },
+    {
+      "op": "cond:playedCardHasBattlecry",
+      "kind": "condition",
+      "why": "SelfCondition.IsBattleCryCard 按刚打出的牌是否带战吼过滤；现有 sameTypePlayed 只按 type/race 判断，无法判断战吼标签",
+      "cards": ["hs_at_121"],
+      "semantics": "每当你使用一张具有战吼的牌，本随从获得 +1/+1（Trigger PLAY_CARD, cond IsBattleCryCard, AddEnchantmentTask AT_121e +1/+1）。"
+    },
+    {
+      "op": "handZoneOnSummon",
+      "kind": "trigger",
+      "why": "TriggerActivation.HAND：效果在手牌区触发（随从召唤时作用于手牌中的自身），引擎触发器只作用于场面随从，没有手牌区触发通道",
+      "cards": ["hs_cfm_064"],
+      "semantics": "当你召唤一个具有战吼的随从时，若本牌仍在你手牌中，获得 +1/+1（Trigger AFTER_SUMMON, activation HAND, cond IsBattlecryMinion, AddEnchantmentTask CFM_064e +1/+1）。"
+    },
+    {
+      "op": "cond:enemyBoardHasTaunt",
+      "kind": "condition",
+      "why": "SelfCondition.HasOpBoardMinion(GameTag.TAUNT, 1) 判断敌方场面是否有嘲讽随从；现有 boardHasRace/boardHasType 均不能按嘲讽关键字判断场面",
+      "cards": ["hs_cfm_688"],
+      "semantics": "战吼：如果有敌方随从拥有嘲讽，获得冲锋（ConditionTask SOURCE HasOpBoardMinion(TAUNT) -> Charge(SOURCE)）。"
+    },
+    {
+      "op": "cond:noOtherFriendlyMinion",
+      "kind": "condition",
+      "why": "AdaptiveEffect 按己方场面数量==1（只有自身）条件给攻击力，现有 boardEmpty 统计己方 board 含自身，无法表达‘没有其他友方随从’",
+      "cards": ["hs_dal_551"],
+      "semantics": "光环：当你没有其他随从时，自身获得 +2 攻击力（AdaptiveEffect ATK ADD, BoardZone.Count==1 ? 2 : 0，自身；基础带嘲讽）。"
+    },
+    {
+      "op": "summonCopyOnDraw",
+      "kind": "op",
+      "why": "抽牌触发召唤复制（CopyTask 到 stack），复制带突袭并在回合结束死亡；引擎 summonCopy 只能以自身为复制源，diesAtEnd 标记也无法由效果设置",
+      "cards": ["hs_dal_607"],
+      "semantics": "每当你抽到一张随从牌，召唤一个它的复制，该复制具有突袭并在回合结束时死亡（Trigger DRAW cond IsMinion, CopyTask(TARGET, PLAY) + enchant DAL_607e Rush + TURN_END Destroy）。"
+    },
+    {
+      "op": "oneTurnStealthAura",
+      "kind": "op",
+      "why": "直到下个回合的一次性潜行光环（OneTurnStealthEnchantmentPower），作用于其他友方机械；引擎只有常驻 auraKw，没有持续到下个回合的一次性关键字光环",
+      "cards": ["hs_drg_074"],
+      "semantics": "战吼：直到你的下个回合，使你的其他机械获得潜行（OneTurnStealthEnchantmentPower, EntityType other friendly Mech）。"
+    },
+    {
+      "op": "cond:playedSecret",
+      "kind": "condition",
+      "why": "SelfCondition.IsSecret 判断刚施放的牌是否为奥秘；现有 boardHasType secret 检查场面秘密区，不判断刚打出的牌",
+      "cards": ["hs_ex1_080"],
+      "semantics": "每当有一张奥秘牌被使用时，本随从获得 +1/+1（Trigger CAST_SPELL cond IsSecret, AddEnchantmentTask EX1_080o +1/+1）。"
+    },
+    {
+      "op": "cond:playedCardHasOverload",
+      "kind": "condition",
+      "why": "SelfCondition.IsOverloadCard 按刚打出的牌是否带过载过滤；现有 cond 无法判断过载标签",
+      "cards": ["hs_ex1_258"],
+      "semantics": "在你使用一张具有过载的牌后，本随从获得 +1/+1（Trigger PLAY_CARD cond IsOverloadCard, EX1_258e +1/+1）。"
+    },
+    {
+      "op": "cond:eventTargetRace",
+      "kind": "condition",
+      "why": "召唤/死亡触发器需要按事件随从的种族过滤（ctx.race）；现有 cond 的 race 判断只看目标或场面，不读取事件随从种族",
+      "cards": ["hs_ex1_531", "hs_fp1_028", "hs_gvg_025", "hs_gvg_062", "hs_gvg_106"],
+      "semantics": "EX1_531：每当一个友方野兽死亡，获得 +2/+1；FP1_028：每当你召唤一个带亡语的随从，获得 +1/+1；GVG_025：每当你召唤一个海盗，获得潜行；GVG_062：每当你召唤一个机械，获得圣盾；GVG_106：每当一个友方机械死亡，获得 +2/+2。"
+    },
+    {
+      "op": "cond:playedCardHasEcho",
+      "kind": "condition",
+      "why": "SelfCondition.IsEchoCard 按刚打出的牌是否带回响过滤；现有 cond 无法判断回响标签",
+      "cards": ["hs_gil_510"],
+      "semantics": "每当你使用一张回响牌，本随从获得 +1/+1（Trigger PLAY_CARD cond IsEchoCard, GIL_510e +1/+1）。"
+    },
+    {
+      "op": "cond:selfAtkGE",
+      "kind": "condition",
+      "why": "AdaptiveEffect：自身攻击力>=3 时赋予嘲讽/吸血；现有 cond 有 selfDamaged/selfHealthy，没有自身攻击力阈值判断",
+      "cards": ["hs_gil_685"],
+      "semantics": "当本随从攻击力大于或等于3时，拥有嘲讽和吸血（MultiAura: AdaptiveEffect(ATK>=3, TAUNT) + AdaptiveEffect(ATK>=3, LIFESTEAL)）。"
+    },
+    {
+      "op": "onArmorGain",
+      "kind": "trigger",
+      "why": "TriggerType.ARMOR（己方获得护甲）事件在引擎里没有对应触发器，现有 armor 结算后未派发事件",
+      "cards": ["hs_gvg_086"],
+      "semantics": "每当你获得护甲值，本随从获得 +1 攻击力（Trigger ARMOR friendly, AddEnchantmentTask GVG_086e Attack_N(1)）。"
+    },
+    {
+      "op": "onOwnTurnHeroDamaged",
+      "kind": "trigger",
+      "why": "TriggerSource=HERO 且 cond IsMyTurn：己方英雄在自己回合受伤时触发；引擎 onHeroDamaged 不区分回合/来源英雄，且无法限定‘自己回合’",
+      "cards": ["hs_gvg_100"],
+      "semantics": "每当你的英雄在你的回合受到伤害，本随从获得 +2/+2（Trigger TAKE_DAMAGE source HERO cond IsMyTurn, GVG_100e +2/+2）。"
+    },
+    {
+      "op": "onWeaponDestroyed",
+      "kind": "trigger",
+      "why": "TriggerType.DEATH source WEAPON：己方武器被摧毁时触发；引擎没有武器死亡/摧毁事件",
+      "cards": ["hs_icc_097"],
+      "semantics": "每当你的武器被摧毁，本随从获得 +1/+1（Trigger DEATH source WEAPON, ICC_097e +1/+1）。"
+    },
+    {
+      "op": "cond:deckHasNoCostN",
+      "kind": "condition",
+      "why": "SelfCondition.HasNoSpecficCostCardsInDeck(4) 判断牌库是否没有某费用牌；现有 deckNoDuplicates/deckEmpty 不能按费用检查牌库",
+      "cards": ["hs_icc_853"],
+      "semantics": "战吼：如果你的牌库里没有法力值消耗为（4）的牌，获得吸血和嘲讽（ConditionTask SOURCE HasNoSpecficCostCardsInDeck(4) -> LIFESTEAL + TAUNT）。"
+    },
+    {
+      "op": "cond:deckHasMinionWithKeyword",
+      "kind": "condition",
+      "why": "SelfCondition.HasMinionInDeck(GameTag) 按牌库中是否存在带某关键字（嘲讽/圣盾/吸血/风怒）的随从判断；现有 cond 无法按牌库关键字检查",
+      "cards": ["hs_icc_912"],
+      "semantics": "战吼：如果牌库有嘲讽随从则获得嘲讽；依此法检定圣盾、吸血、风怒（四个独立 ConditionTask(SOURCE, HasMinionInDeck(tag)) -> 对应关键字）。"
+    },
+    {
+      "op": "adaptiveCostPerRace",
+      "kind": "op",
+      "why": "AdaptiveCostEffect：费用随己方某种族随从数量动态减少；引擎 reduceCost/costMod 只能写死数值，dynValue 也没有按种族计数的取值",
+      "cards": ["hs_loe_113"],
+      "semantics": "使你的所有随从获得 +2/+2；你每控制一个鱼人，本牌法力值消耗便减少（1）点（PowerTask AddEnchantmentTask LOE_113e 给友方随从 +2/+2；AdaptiveCostEffect 费用=鱼人数量）。"
+    },
+    {
+      "op": "unidentifiedEntourage",
+      "kind": "op",
+      "why": "未鉴定物品：在手中时从 t1~t4 四个衍生物中揭示一个作为附加效果；引擎没有 chooseOne/entourage 揭示机制，base +2/+2 之外的变体无法表达",
+      "cards": ["hs_loot_278"],
+      "semantics": "使一个随从获得 +2/+2；在手牌中时获得额外效果：t1 吸血 +2/+2，t2 圣盾 +2/+2，t3 +2/+2 并召唤一个 1/1 复制，t4 +2/+2 且亡语返回手牌。"
+    },
+    {
+      "op": "spellDamageHealTrigger",
+      "kind": "op",
+      "why": "TriggerType.DEAL_DAMAGE cond IsSpell，取事件伤害数值（GetEventNumberTask）治疗英雄；引擎 onSpellCast 不携带伤害量，onDamaged 也不记录来源法术",
+      "cards": ["hs_og_209"],
+      "semantics": "每当你的法术造成伤害，为你的英雄恢复等同于伤害量的生命（Trigger DEAL_DAMAGE friendly cond IsSpell, GetEventNumberTask -> HealNumberTask(HERO)）。"
+    },
+    {
+      "op": "buffCthun",
+      "kind": "op",
+      "why": "RitualTask 作用于克苏恩代理牌 OG_279 及手牌/场面中的 OG_280（无论在哪里），引擎没有克苏恩代理牌与全局仪式加成数据结构",
+      "cards": ["hs_og_281", "hs_og_283", "hs_og_293", "hs_og_339"],
+      "semantics": "战吼：使你的克苏恩获得加成（无论它在哪里）：OG_281 +2/+2，OG_283 +2/+2，OG_293 +3/+3，OG_339 +2/+2（RitualTask(amount)，OngoingEnchant 按 count 叠 Attack/Health）。"
+    },
+    {
+      "op": "chooseTwoKeywords",
+      "kind": "op",
+      "why": "战吼从突袭/嘲讽/圣盾/风怒中由玩家选择两项；引擎 chooseOne/选项机制未接入随从关键字战吼",
+      "cards": ["hs_uld_178"],
+      "semantics": "战吼：从突袭、嘲讽、圣盾或风怒中获得两种效果（由你选择；entourage ULD_178a/a2/a3/a4）。"
+    },
+    {
+      "op": "cond:friendlyTauntMinion",
+      "kind": "condition",
+      "why": "光环目标为己方带嘲讽的随从，现有 cond 不能按已有关键字（嘲讽）过滤场面目标",
+      "cards": ["hs_uld_179"],
+      "semantics": "你的嘲讽随从拥有 +2 攻击力（Aura BOARD_EXCEPT_SOURCE, ULD_179e +2 Attack, 目标为己方嘲讽随从）。"
+    },
+    {
+      "op": "echoGhostlyCopy",
+      "kind": "op",
+      "why": "施放后将本牌的幽灵（回响）复制置入手牌，本回合可重复使用；引擎没有 echo/ghostly 复制到手牌的 op",
+      "cards": ["hs_dal_432"],
+      "semantics": "恢复一个角色 4 点生命值；并在手牌中加入本牌的幽灵复制（本回合可重复使用）。HealTask(4, TARGET) + CustomTask 生成 GHOSTLY 复制入 HandZone。"
+    },
+    {
+      "op": "manaCrystalPerFriendlyMinion",
+      "kind": "op",
+      "why": "永久空法力水晶数量需等于己方场上随从数（CountTask(MINIONS) 计数），现有 manaMax/mana 只接受固定数值，没有按随从数计数再加水晶的语义",
+      "cards": ["hs_cfm_616"],
+      "semantics": "战吼/法术：每个友方随从获得一个永久空法力水晶（ComplexTask.ExcessManaCheck 满费补法力过剩；CountTask(EntityType.MINIONS) -> ManaCrystalEmptyTask(0, false, true)）。"
+    }
+  ]
+}

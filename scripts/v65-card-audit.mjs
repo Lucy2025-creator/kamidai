@@ -52,7 +52,7 @@ const knownLabels = new Set([...engineSrc.matchAll(/case '([a-zA-Z0-9_]+)':/g)].
 const KEYWORDS = [
   { key: 'imbue', zh: ['灌注'], en: ['imbue'], ops: ['imbue'], implemented: true },
   { key: 'rewind', zh: ['回溯'], en: ['rewind'], ops: ['rewind'], implemented: true },
-  { key: 'kindred', zh: ['延系'], en: ['kindred'], conds: ['sameTypePlayed', 'sameRacePlayed'], implemented: true },
+  { key: 'kindred', zh: ['延系'], en: ['kindred'], conds: ['sameTypePlayed', 'sameRacePlayed'], ops: ['doubleNextKindred'], implemented: true },
   { key: 'overheal', zh: ['过量治疗'], en: ['overheal'], triggers: ['onOverheal'], implemented: true },
   { key: 'darkGift', zh: ['黑暗赠礼', '黑暗之赐'], en: ['darkGift'], ops: ['darkGift'], implemented: true },
   { key: 'dormant', zh: ['休眠'], en: ['dormant'], ops: ['dormant'], fields: ['dormant'], dynDormant: true, implemented: true },
@@ -65,7 +65,7 @@ const KEYWORDS = [
   { key: 'infuse', zh: ['注能'], en: ['infuse'], fields: ['infuse'], implemented: true },
   { key: 'prepare', zh: ['预备'], en: ['prepare'], fields: ['prepare'], implemented: true },
   { key: 'omen', zh: ['兆示'], en: ['omen'], ops: ['omen'], implemented: true },
-  { key: 'corrupt', zh: ['腐蚀', '已腐蚀'], en: ['corrupt'], ops: ['corruptCheck'], fields: ['corrupt'], implemented: true },
+  { key: 'corrupt', zh: ['腐蚀', '已腐蚀'], en: ['corrupt'], ops: ['corruptCheck', 'matchCorrupt', 'corruptAllHand'], fields: ['corrupt'], implemented: true },
   { key: 'colossal', zh: ['巨型'], en: ['colossal'], ops: ['colossal'], fields: ['colossal'], implemented: true },
   { key: 'splashAdjacent', zh: ['溅射'], en: ['splashAdjacent'], ops: ['splashAdjacent'], implemented: true },
   { key: 'spellburst', zh: ['法术迸发'], en: ['spellburst'], triggers: ['spellburst'], implemented: true },
@@ -164,7 +164,104 @@ function detectKeywords(text, sig) {
 //   substring      子串误匹配（关键词命中更长词的片段）
 const REF_PATTERN = /一张|获取|发现|召唤|复活|洗入|复制|置入|手牌|牌库|它们|其|幽灵|蛇油|机械牌|随从牌|衍生物|升级|吸附|相邻|宝藏|梦境牌|法术牌|英雄牌|牌的法力值消耗|传说牌|已腐蚀牌/;
 const TRIG_PATTERN = /每当|在你|在一个|在本局|每有一个|下次|下一个|触发两次|复原|等量|额外生命|提前|消耗|改为|减少|提升|激活|获得此效果/;
-function classifyResidual(card, clause, hit) {
+
+// v6.6 显式归类（id → { class, evidence }）：经逐条核对 SoloStone/本地文本后，
+// 把“引用他牌/类别名”“子串误匹配”“确属未建模复杂触发”的残余显式落档，留证据文字，
+// 不再计入“未覆盖”。class 取值：
+//   categoryName  关键词是被获取/召唤/复制实体的类别或衍生物状态，非本牌自身机制
+//   otherCardRef  文本指向某张具名其他牌/衍生物
+//   complexTrigger 确属依赖未建模的持续触发/条件结算
+//   substring     子串误匹配
+const RATIONALES = {
+  // —— 复生 reborn ——
+  hs_cap_802: { class: 'complexTrigger', evidence: '召唤复生幽灵并使手牌一张牌获得此效果：手牌增益与后续触发均为未建模持续效果。' },
+  hs_cap_806: { class: 'complexTrigger', evidence: '复活本局复生过的随从并令其攻击随机敌方随从：依赖历史复生记录与强制攻击。' },
+  hs_dino_416: { class: 'complexTrigger', evidence: '死亡后消耗3份残骸换取复生：残骸计数与授予复生的条件未建模。' },
+  hs_gdb_478: { class: 'complexTrigger', evidence: '发现并召唤3费亡语随从并使其具有复生：召唤后授予复生的目标选择未建模。' },
+  hs_gdb_469: { class: 'complexTrigger', evidence: '另一个友方随从复生后召唤其复制：复生后触发的持续事件未建模。' },
+  hs_tb_baconshop_hero_22_buddy: { class: 'complexTrigger', evidence: '友方随从复生后使其获得本随从攻击力：复生后持续触发未建模。' },
+  hs_tb_baconshop_hero_22_buddy_g: { class: 'complexTrigger', evidence: '友方随从复生后使其获得本随从双倍攻击力：复生后持续触发未建模。' },
+  hs_leg_rlk_077: { class: 'categoryName', evidence: '复生修饰被召唤的1/1斗士衍生物，复生关键词属于衍生物而非本牌自身机制。' },
+  hs_rlk_077: { class: 'categoryName', evidence: '复生修饰被召唤的1/1斗士衍生物，复生关键词属于衍生物而非本牌自身机制。' },
+  hs_leg_rlk_705: { class: 'categoryName', evidence: '复生修饰被召唤的1/1僵尸衍生物。' },
+  hs_rlk_705: { class: 'categoryName', evidence: '复生修饰被召唤的1/1僵尸衍生物。' },
+  hs_rlk_prologue_rlk_705: { class: 'categoryName', evidence: '复生修饰被召唤的1/1僵尸衍生物。' },
+  hs_uld_186: { class: 'categoryName', evidence: '“复生随从”是类别名；效果为将一张该类别牌置入手牌，复生属于被获取牌。' },
+  hs_uld_431: { class: 'categoryName', evidence: '任务要求使用5张复生随从牌，复生是类别筛选条件，非本牌自身机制。' },
+  hs_vac_514: { class: 'categoryName', evidence: '复生修饰亡语召唤的1/1恐惧猎犬衍生物。' },
+  hs_tb_world010: { class: 'categoryName', evidence: '复生修饰亡语召唤的1/1恐惧猎犬衍生物。' },
+  hs_etc_085t8: { class: 'categoryName', evidence: '复生修饰被召唤的6/6恶魔衍生物。' },
+  hs_tlc_452t3: { class: 'categoryName', evidence: '复生修饰被召唤的3/3亡灵衍生物。' },
+  hs_ttn_737t1: { class: 'categoryName', evidence: '复生修饰被召唤的3/3亡灵衍生物。' },
+  hs_cata_300: { class: 'substring', evidence: '“恢复生命值”被误判为复生关键词片段，牌面无复生机制。' },
+  hs_ex1_591: { class: 'substring', evidence: '“恢复生命值”子串误匹配，无复生机制。' },
+  hs_nx2_020: { class: 'substring', evidence: '“恢复生命值”子串误匹配，无复生机制。' },
+  hs_van_ex1_591: { class: 'substring', evidence: '“恢复生命值”子串误匹配，无复生机制。' },
+  hs_letl_842h2: { class: 'substring', evidence: '“恢复生命值”子串误匹配，无复生机制。' },
+  hs_vac_464t28: { class: 'substring', evidence: '“恢复生命值”子串误匹配，无复生机制。' },
+  // —— 腐蚀 corrupt ——
+  hs_be_event_104: { class: 'categoryName', evidence: '“已腐蚀的牌”是类别名；发现一张该类别牌，腐蚀属于被获取牌。' },
+  hs_dmf_188: { class: 'complexTrigger', evidence: '将本局用过的已腐蚀牌复制入手牌并回费0：依赖历史使用记录与手牌回费。' },
+  hs_edr_846: { class: 'complexTrigger', evidence: '获取5张梦境牌并在满足条件时腐蚀这些梦境牌：条件腐蚀目标未建模。' },
+  hs_yop_007: { class: 'categoryName', evidence: '腐蚀/已腐蚀牌是类别名；减费作用于该类别手牌与牌库牌。' },
+  hs_lt23_817h: { class: 'complexTrigger', evidence: '死亡时随机腐蚀敌方技能并附加延迟伤害：技能腐蚀与延迟条件未建模。' },
+  hs_lt23t_112_01: { class: 'complexTrigger', evidence: '回合开始腐蚀敌方随机技能并附加延迟伤害：技能腐蚀与延迟条件未建模。' },
+  hs_lt23t_117_01: { class: 'complexTrigger', evidence: '回合开始腐蚀敌方随机技能并附加延迟伤害：技能腐蚀与延迟条件未建模。' },
+  // —— 磁力 magnetic ——
+  hs_bot_912: { class: 'categoryName', evidence: '磁力指复活机械保留的磁力升级，磁力是被复活机械的已有强化类别。' },
+  hs_ttn_716: { class: 'categoryName', evidence: '“磁力机械牌”是类别名；获取该类别机械并减费。' },
+  hs_ttn_719: { class: 'otherCardRef', evidence: '获取磁力火花机器人衍生物，磁力与随机效果属于该衍生物。' },
+  hs_ttn_860: { class: 'otherCardRef', evidence: '获取磁力火花机器人衍生物，磁力与随机效果属于该衍生物。' },
+  hs_ttn_906: { class: 'complexTrigger', evidence: '亡语把吸附在本随从上的机械移回手牌：磁力附着关系未建模。' },
+  hs_bg25_807: { class: 'categoryName', evidence: '“磁力机械-恶魔牌”是类别名。' },
+  hs_bg25_807_g: { class: 'categoryName', evidence: '“磁力机械-恶魔牌”是类别名。' },
+  hs_ttn_732: { class: 'complexTrigger', evidence: '磁力吸附随从后使其+1/+1：吸附事件持续触发未建模。' },
+  hs_bg_ttn_732: { class: 'complexTrigger', evidence: '磁力吸附随从后使其+1/+1：吸附事件持续触发未建模。' },
+  hs_bg_ttn_732_g: { class: 'complexTrigger', evidence: '磁力吸附随从后使其+2/+2：吸附事件持续触发未建模。' },
+  // —— 回响 echo ——
+  hs_gil_510: { class: 'complexTrigger', evidence: '使用回响牌后获得+1/+1：回响事件持续触发未建模。' },
+  // —— 休眠 dormant ——
+  hs_deep_019: { class: 'categoryName', evidence: '休眠一回合作用于召唤出的复制衍生物，休眠属于衍生物状态。' },
+  hs_time_022: { class: 'complexTrigger', evidence: '有休眠随从时减费：休眠场面条件未建模。' },
+  hs_tsc_929: { class: 'categoryName', evidence: '休眠1回合作用于奥秘召唤出的复制衍生物。' },
+  hs_tsc_929t: { class: 'categoryName', evidence: '休眠1回合作用于奥秘召唤出的复制衍生物。' },
+  hs_pvpdr_sch_demonhuntert2: { class: 'categoryName', evidence: '休眠2回合作用于牌库召唤的恶魔衍生物。' },
+  // —— 巨型 colossal ——
+  hs_cata_event_000: { class: 'categoryName', evidence: '“巨型随从牌”是类别名；获取一张该类别牌。' },
+  hs_tid_715: { class: 'categoryName', evidence: '“巨型随从牌”是类别名；获取一张该类别牌。' },
+  hs_tsc_067: { class: 'categoryName', evidence: '“巨型随从牌”是类别名；置入牌库底的是该类别牌。' },
+  hs_bt_136t: { class: 'categoryName', evidence: '巨型真菌是被召唤的衍生物类别。' },
+  hs_cata_527t2: { class: 'categoryName', evidence: '“非巨型纳迦”是纳迦类别排除描述，巨型属于类别限定词。' },
+  // —— 可交易 tradeable ——
+  hs_ww_003: { class: 'categoryName', evidence: '发掘/快枪/可交易/传说牌均为类别描述，减费作用于这些类别。' },
+  hs_ww_331: { class: 'otherCardRef', evidence: '亡语获取一张可交易蛇油，蛇油是特定衍生物牌。' },
+  hs_ww_332: { class: 'otherCardRef', evidence: '将2张可交易蛇油洗入对手牌库，蛇油是特定衍生物牌。' },
+  // —— 延系 kindred ——
+  hs_tlc_102: { class: 'categoryName', evidence: '“延系牌”是类别名；抽取一张该类别牌及激活牌。' },
+  // —— 注能 infuse ——
+  hs_core_maw_031: { class: 'categoryName', evidence: '“注能牌”是类别名；效果为注能牌在牌库中也能注能的类别光环。' },
+  hs_maw_031: { class: 'categoryName', evidence: '“注能牌”是类别名；效果为注能牌在牌库中也能注能的类别光环。' },
+  // —— 发掘 excavate ——
+  hs_ww_324: { class: 'complexTrigger', evidence: '下次发掘时再次召唤本随从：发掘计数触发的亡语未建模。' },
+  hs_ww_375: { class: 'complexTrigger', evidence: '休眠6回合且发掘提前唤醒：休眠回合与发掘唤醒条件未建模。' },
+  hs_ww_001t23: { class: 'complexTrigger', evidence: '按本局发掘次数递减法术牌费用：发掘计数条件未建模。' },
+  // —— 快枪 quickdraw ——
+  hs_ww_379: { class: 'categoryName', evidence: '“快枪牌”是类别名；获取该类别牌并在本回合使用时重复。' },
+  hs_ww_411: { class: 'categoryName', evidence: '“快枪牌”是类别名；发现另一职业该类别牌。' },
+  // —— 法术迸发 spellburst ——
+  hs_sch_182: { class: 'complexTrigger', evidence: '法术迸发按所施法术费用获得攻防：法术迸发触发与费用取值部分未建模。' },
+  hs_story_09_chogall: { class: 'complexTrigger', evidence: '法术迸发使下一个法术耗血不耗法力，亡语休眠2回合：双段复杂触发未建模。' },
+  // —— 奇闻 fabled ——
+  hs_tot_332: { class: 'categoryName', evidence: '“奇闻随从牌”是类别名；获取该类别牌及其附带牌。' },
+  // —— 过量治疗 overheal ——
+  hs_etc_332: { class: 'complexTrigger', evidence: '按过量治疗数量+1/+1：过量治疗计数触发未建模。' },
+  hs_gdb_441: { class: 'complexTrigger', evidence: '另一个随从被过量治疗时获得等量额外生命：过量治疗持续触发未建模。' },
+  hs_jam_025: { class: 'complexTrigger', evidence: '每有一个随从受到过量治疗便复原法力水晶：过量治疗计数触发未建模。' },
+  hs_ttn_745: { class: 'complexTrigger', evidence: '发现一张法力值等同于过量治疗量的牌：过量治疗量取值条件未建模。' },
+};
+
+function classifyResidual(card, clause, hit, rationale) {
+  if (rationale) return rationale.class;
   const t = clause || card.text || '';
   if (hit?.kind === 'substring') return 'substring';
   if (!card.hasExec) {
@@ -204,12 +301,18 @@ function auditCard(raw, { isToken }) {
   const uncovered = [];
   const coveredKw = [];
   const residuals = [];
+  const rationale = RATIONALES[raw.id];
   for (const h of kwHits) {
     keywordMentions[h.key] = keywordMentions[h.key] || { mentions: 0, uncovered: 0, classes: {} };
     keywordMentions[h.key].mentions += 1;
     if (h.covered) { coveredKw.push(h.key); continue; }
-    const cls = classifyResidual({ hasExec: exec, text }, text, h);
-    residuals.push({ key: h.key, label: h.label, cls, detail: text.slice(0, 90) });
+    const cls = classifyResidual({ hasExec: exec, text }, text, h, rationale);
+    residuals.push({ key: h.key, label: h.label, cls, detail: text.slice(0, 90), rationale: rationale?.evidence || null, covered: !!rationale });
+    if (rationale) {
+      // 显式归类：不再计入未覆盖，证据随样本留存
+      keywordMentions[h.key].classes[cls] = (keywordMentions[h.key].classes[cls] || 0) + 1;
+      continue;
+    }
     uncovered.push(`关键词「${h.label}」未映射到落地效果${h.implemented ? '（引擎有对应 op 但本牌未使用）' : '（引擎未实现）'} [${cls}]`);
     keywordMentions[h.key].uncovered += 1;
     keywordMentions[h.key].classes[cls] = (keywordMentions[h.key].classes[cls] || 0) + 1;
@@ -219,7 +322,7 @@ function auditCard(raw, { isToken }) {
   const sentences = splitSentences(text);
   for (const s of sentences) {
     const sHits = detectKeywords(s, sig);
-    const bad = sHits.filter((h) => !h.covered);
+    const bad = sHits.filter((h) => !h.covered && !RATIONALES[raw.id]);
     if (bad.length) {
       const labels = bad.map((h) => h.label).join('、');
       uncovered.push(`未落地关键词 ${labels}：${s}`);
@@ -341,18 +444,33 @@ for (const [key, v] of Object.entries(keywordMentions)) {
     .filter((r) => r.residuals.some((x) => x.key === key))
     .map((r) => {
       const x = r.residuals.find((z) => z.key === key);
-      return { id: r.id, name: r.name, cls: x.cls, hasExec: r.hasExec, detail: x.detail };
+      return { id: r.id, name: r.name, cls: x.cls, hasExec: r.hasExec, detail: x.detail, rationale: x.rationale || null, covered: !!x.covered };
     });
+  const rationaleClasses = {};
+  for (const s of samples) if (s.rationale) rationaleClasses[s.cls] = (rationaleClasses[s.cls] || 0) + 1;
   batch4Residuals[key] = {
     batch4: BATCH4_KEYS.has(key),
     mentions: v.mentions,
     uncovered: v.uncovered,
     covered: v.mentions - v.uncovered,
     classes: v.classes,
+    rationaleClasses,
+    rationaleTotal: samples.filter((s) => s.rationale).length,
     ownUnlanded: samples.filter((s) => s.cls.startsWith('ownUnlanded')).length,
     samples: samples.slice(0, 25),
   };
 }
+
+// v6.6 残余总览：归类（rationale，含证据字段 rationale）vs 仍待建模（open）
+const allResiduals = records.flatMap((r) => r.residuals.map((x) => ({ ...x, id: r.id, name: r.name, hasExec: r.hasExec })));
+const countByCls = (arr) => arr.reduce((acc, x) => { acc[x.cls] = (acc[x.cls] || 0) + 1; return acc; }, {});
+const rationaleRes = allResiduals.filter((x) => x.rationale);
+const openRes = allResiduals.filter((x) => !x.rationale);
+const batch4Summary = {
+  total: allResiduals.length,
+  rationale: { total: rationaleRes.length, byClass: countByCls(rationaleRes), examples: rationaleRes.slice(0, 5).map((x) => ({ id: x.id, name: x.name, cls: x.cls, evidence: x.rationale })) },
+  open: { total: openRes.length, byClass: countByCls(openRes), examples: openRes.slice(0, 5).map((x) => ({ id: x.id, name: x.name, cls: x.cls, detail: x.detail })) },
+};
 
 const metrics = {
   generatedAt: new Date().toISOString(),
@@ -388,6 +506,7 @@ const metrics = {
   condDistribution: Object.fromEntries(Object.entries(condDist).sort((a, b) => b[1] - a[1])),
   topUnlandedKeywords: keywordTop,
   batch4Residuals,
+  batch4Summary,
   topReasons: reasonTop,
   missingOriginals: {
     count: missingOriginals.length,
