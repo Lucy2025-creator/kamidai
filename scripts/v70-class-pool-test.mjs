@@ -87,16 +87,25 @@ const SOLOSTONE_FILES = [
   'third_party/SoloStone/plugin/LocalDecks.cs',
 ];
 
-check('SoloStone classic / hidden suite 不含自创职业', () => {
-  for (const rel of SOLOSTONE_FILES) {
-    const src = readScript(rel);
-    for (const h of SELF) {
-      assert.ok(!new RegExp(`['"]${h}['"]`).test(src), `${rel} 含自创职业 ${h}`);
+// 注：third_party/SoloStone 为 gitignore 的第三方源码（AGPL，不入库），
+// GitHub CI 工作区没有该目录；本地检出时执行严格静态扫描，缺失时明确跳过。
+const presentSoloStone = SOLOSTONE_FILES.filter((rel) => fs.existsSync(path.join(ROOT, rel)));
+if (presentSoloStone.length === 0) {
+  console.log('○ third_party/SoloStone 未检出（不入库），跳过 C# 职业池静态扫描');
+} else {
+  check('SoloStone classic / hidden suite 不含自创职业', () => {
+    for (const rel of presentSoloStone) {
+      const src = readScript(rel);
+      for (const h of SELF) {
+        assert.ok(!new RegExp(`['"]${h}['"]`).test(src), `${rel} 含自创职业 ${h}`);
+      }
     }
-  }
-  const sim = readScript(SOLOSTONE_FILES[0]);
-  assert.ok(/"classic"\s*=>\s*LocalDecks\.All/.test(sim), 'classic suite 未从 LocalDecks.All 派生');
-});
+    if (presentSoloStone.includes(SOLOSTONE_FILES[0])) {
+      const sim = readScript(SOLOSTONE_FILES[0]);
+      assert.ok(/"classic"\s*=>\s*LocalDecks\.All/.test(sim), 'classic suite 未从 LocalDecks.All 派生');
+    }
+  });
+}
 
 // ---------------------------------------------------------------------------
 // 4) 自定义卡组 / 评测脚本：MIXED_HEROES（或等效职业列表）成员必须 ⊆ 原版 11 职业。
