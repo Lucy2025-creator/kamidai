@@ -6,6 +6,7 @@
 import { createBattle, applyAction } from './engine.js';
 import { EXPERT_MODEL } from './expert-weights.js';
 import { stateFeatures, quickPolicyAction } from './expert.js';
+import { HS_HERO_IDS } from './cards.js';
 import { DECK_DB } from './deck-db.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -67,7 +68,7 @@ export function adaptToDeck(heroId, deck, opts = {}) {
   // 对手池：优先同职业以外的环境/职业/历史牌组，保证对局多样性
   let oppPool = Array.isArray(opts.opponents) && opts.opponents.length ? opts.opponents : null;
   if (!oppPool) {
-    const all = (DECK_DB || []).filter((d) => d && Array.isArray(d.cards) && d.cards.length >= 20);
+    const all = (DECK_DB || []).filter((d) => d && HS_HERO_IDS.includes(d.heroId) && Array.isArray(d.cards) && d.cards.length >= 20);
     const weightOf = (d) => (d.source === 'env' ? 3 : d.source === 'pro' ? 2.5 : d.source === 'historical' ? 1.2 : 0.5);
     const bag = [];
     for (const d of all) { const w = Math.max(1, Math.round(weightOf(d))); for (let i = 0; i < w; i++) bag.push(d); }

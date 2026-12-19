@@ -1,8 +1,8 @@
-diff --git "a/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/BatchRunner.cs" "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/BatchRunner.cs"
+diff --git b/sim/HsSim/BatchRunner.cs b/sim/HsSim/BatchRunner.cs
 new file mode 100644
 index 0000000..bd39586
 --- /dev/null
-+++ "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/BatchRunner.cs"
++++ b/sim/HsSim/BatchRunner.cs
 @@ -0,0 +1,151 @@
 +using System.Collections.Concurrent;
 +using System.Diagnostics;
@@ -155,12 +155,12 @@ index 0000000..bd39586
 +        return result;
 +    }
 +}
-diff --git "a/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/GreedyPolicy.cs" "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/GreedyPolicy.cs"
+diff --git b/sim/HsSim/GreedyPolicy.cs b/sim/HsSim/GreedyPolicy.cs
 new file mode 100644
-index 0000000..d96d107
+index 0000000..49e4a7c
 --- /dev/null
-+++ "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/GreedyPolicy.cs"
-@@ -0,0 +1,92 @@
++++ b/sim/HsSim/GreedyPolicy.cs
+@@ -0,0 +1,97 @@
 +using SabberStoneCore.Enums;
 +using SabberStoneCore.Model;
 +using SabberStoneCore.Model.Entities;
@@ -172,6 +172,11 @@ index 0000000..d96d107
 +// 优先级：致命斩杀（打脸可致死）→ 出牌（场面/价值）→ 有利交换 → 打脸 → 英雄技能 → 其他。
 +public static class GreedyPolicy
 +{
++    // 隐藏信息模式：与默认贪心同评分，但明确不读取对手手牌/牌库内容、不读取对手奥秘 cardId。
++    // 现有贪心本来就只访问对手英雄血量与场面（公开信息），此入口作为掩码策略的显式分支，
++    // 便于后续审查与信息集搜索扩展。
++    public static int ChooseHidden(Game game, List<PlayerTask> legal) => Choose(game, legal);
++
 +    public static int Choose(Game game, List<PlayerTask> legal)
 +    {
 +        Controller self = game.CurrentPlayer;
@@ -253,11 +258,972 @@ index 0000000..d96d107
 +        }
 +    }
 +}
-diff --git "a/D:\\DSH\\Future\\kamidai\\.tmp\\SoloStone-orig/sim/HsSim/Program.cs" "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/Program.cs"
-index 78fbc95..4b3af0e 100644
---- "a/D:\\DSH\\Future\\kamidai\\.tmp\\SoloStone-orig/sim/HsSim/Program.cs"
-+++ "b/D:\\DSH\\Future\\kamidai\\third_party\\SoloStone/sim/HsSim/Program.cs"
-@@ -158,6 +158,11 @@ public static class Program
+diff --git b/sim/HsSim/HiddenObserver.cs b/sim/HsSim/HiddenObserver.cs
+new file mode 100644
+index 0000000..456dee1
+--- /dev/null
++++ b/sim/HsSim/HiddenObserver.cs
+@@ -0,0 +1,215 @@
++using SabberStoneCore.Enums;
++using SabberStoneCore.Model;
++using SabberStoneCore.Model.Entities;
++
++namespace HsSim;
++
++// ─────────────────────────────────────────────────────────────────────────────
++// 隐藏信息观测器（v67）
++//
++// 公开观测（obs）只包含对局双方在炉石规则下可见的信息：
++//   · 己方手牌完整列出；对手手牌只给张数；
++//   · 对手牌库只给张数，绝不输出牌库内容/牌序；
++//   · 对手奥秘只给数量与触发计数，绝不输出奥秘 cardId；
++//   · 场面随从、血量/护甲/水晶/疲劳/武器/任务/地标等公开实体照常输出。
++//
++// truth 字段只供评测使用，与 obs 分离：策略与训练输入只能读 obs，不能读 truth。
++// ─────────────────────────────────────────────────────────────────────────────
++
++public sealed class ObsHandCard
++{
++    public string Id { get; set; }
++    public string Name { get; set; }
++    public int Cost { get; set; }
++    public string Type { get; set; }
++    public int Atk { get; set; }
++    public int Health { get; set; }
++}
++
++public sealed class ObsMinion
++{
++    public string Id { get; set; }
++    public string Name { get; set; }
++    public int Atk { get; set; }
++    public int Hp { get; set; }
++    public bool Frozen { get; set; }
++    public bool Taunt { get; set; }
++    public bool Charge { get; set; }
++    public bool Rush { get; set; }
++    public bool DivineShield { get; set; }
++    public bool Lifesteal { get; set; }
++    public bool Windfury { get; set; }
++    public bool Stealth { get; set; }
++}
++
++public sealed class ObsWeapon
++{
++    public int Atk { get; set; }
++    public int Durability { get; set; }
++}
++
++public sealed class ObsQuest
++{
++    public string Id { get; set; }
++    public string Name { get; set; }
++    public bool Modern { get; set; }
++}
++
++public sealed class ObsSide
++{
++    public string HeroClass { get; set; }
++    public string HeroName { get; set; }
++    public int Hp { get; set; }
++    public int Armor { get; set; }
++    public int Mana { get; set; }
++    public int BaseMana { get; set; }
++    public int Fatigue { get; set; }
++    public int HandCount { get; set; }
++    public int DeckCount { get; set; }
++    public int SecretCount { get; set; }
++    // 奥秘触发次数（不记录 cardId）。
++    public int SecretsFired { get; set; }
++    public ObsWeapon Weapon { get; set; }
++    public List<ObsMinion> Board { get; set; } = new();
++    // 任务/地标在场面公开可见，cardId 可公开。
++    public List<ObsQuest> Quests { get; set; } = new();
++    public List<string> Locations { get; set; } = new();
++    // 己方手牌完整列出；对手侧永远为空（只保留 HandCount）。
++    public List<ObsHandCard> Hand { get; set; }
++    // 本侧已打出牌的公开历史（按顺序）。
++    public List<string> Played { get; set; } = new();
++}
++
++public sealed class HiddenObservation
++{
++    public ObsSide Self { get; set; }
++    public ObsSide Opponent { get; set; }
++}
++
++public static class HiddenObserver
++{
++    public static HiddenObservation Build(Controller self,
++        Dictionary<int, List<string>> playedBySide,
++        Dictionary<int, int> secretsFiredBySide)
++    {
++        Controller opp = self.Opponent;
++        var obs = new HiddenObservation
++        {
++            Self = BuildSide(self, includeHand: true),
++            Opponent = BuildSide(opp, includeHand: false),
++        };
++
++        // 对手公开历史：已打出牌序列（不含手牌/牌库内容）。
++        obs.Opponent.Played = playedBySide.TryGetValue(opp.PlayerId, out var oppList) ? oppList : new List<string>();
++        obs.Self.Played = playedBySide.TryGetValue(self.PlayerId, out var selfList) ? selfList : new List<string>();
++        obs.Opponent.SecretsFired = secretsFiredBySide.TryGetValue(opp.PlayerId, out var fired) ? fired : 0;
++        obs.Self.SecretsFired = secretsFiredBySide.TryGetValue(self.PlayerId, out var selfFired) ? selfFired : 0;
++        return obs;
++    }
++
++    private static ObsSide BuildSide(Controller controller, bool includeHand)
++    {
++        var hero = controller.Hero;
++        var side = new ObsSide
++        {
++            HeroClass = controller.HeroClass.ToString(),
++            HeroName = controller.Name,
++            Hp = hero.Health,
++            Armor = hero.Armor,
++            Mana = controller.RemainingMana,
++            BaseMana = controller.BaseMana,
++            Fatigue = hero.Fatigue,
++            HandCount = controller.HandZone.Count,
++            DeckCount = controller.DeckZone.Count,
++            SecretCount = controller.SecretZone.Count,
++            Weapon = hero.Weapon == null ? null : new ObsWeapon
++            {
++                Atk = hero.Weapon.AttackDamage,
++                Durability = hero.Weapon.Durability,
++            },
++        };
++
++        foreach (var entity in controller.BoardZone.Slots)
++        {
++            if (entity is not Minion minion)
++            {
++                // 地标（BoardObject）留在场面，cardId 公开可见。
++                side.Locations.Add(entity.Card.Id);
++                continue;
++            }
++            var state = new ObsMinion
++            {
++                Id = minion.Card.Id,
++                Name = minion.Card.Name,
++                Atk = minion.AttackDamage,
++                Hp = minion.Health,
++                Frozen = minion.IsFrozen,
++                Taunt = minion.HasTaunt,
++                Charge = minion.HasCharge,
++                Rush = minion.IsRush,
++                DivineShield = minion.HasDivineShield,
++                Lifesteal = minion[GameTag.LIFESTEAL] == 1,
++                Windfury = minion[GameTag.WINDFURY] == 1,
++                Stealth = minion.HasStealth,
++            };
++            side.Board.Add(state);
++        }
++
++        // 任务（旧版 Quest + 现代任务）：场上实体，cardId 公开。
++        if (controller.SecretZone.Quest != null)
++            side.Quests.Add(new ObsQuest { Id = controller.SecretZone.Quest.Card.Id, Name = controller.SecretZone.Quest.Card.Name, Modern = false });
++        foreach (var quest in controller.SecretZone.ModernQuests)
++            side.Quests.Add(new ObsQuest { Id = quest.Card.Id, Name = quest.Card.Name, Modern = true });
++
++        if (includeHand)
++        {
++            // 己方手牌完整列出（公开信息）。
++            foreach (var card in controller.HandZone)
++            {
++                side.Hand ??= new List<ObsHandCard>();
++                side.Hand.Add(new ObsHandCard
++                {
++                    Id = card.Card.Id,
++                    Name = card.Card.Name,
++                    Cost = card.Card.Cost,
++                    Type = card.Card.Type.ToString(),
++                    Atk = card.Card.ATK,
++                    Health = card.Card.Health,
++                });
++            }
++        }
++        // 对手手牌：刻意不枚举 HandZone，只保留 HandCount（上方）。
++        return side;
++    }
++
++    // 评测用 truth（不参与策略/训练）：对手起始牌组、已打出序列、当前手牌、牌库剩余。
++    public static HiddenTruth BuildTruth(Controller opponent, IEnumerable<string> opponentDeck,
++        List<PlayEntry> opponentPlayed)
++    {
++        var hand = new List<string>();
++        foreach (var card in opponent.HandZone) hand.Add(card.Card.Id);
++        var deckRemaining = new List<string>();
++        foreach (var card in opponent.DeckZone) deckRemaining.Add(card.Card.Id);
++        return new HiddenTruth
++        {
++            OpponentDeck = opponentDeck.ToList(),
++            OpponentPlayed = opponentPlayed,
++            OpponentHand = hand,
++            OpponentDeckRemaining = deckRemaining,
++        };
++    }
++}
++
++public sealed class PlayEntry
++{
++    public int Turn { get; set; }
++    public string Id { get; set; }
++}
++
++public sealed class HiddenTruth
++{
++    public List<string> OpponentDeck { get; set; } = new();
++    public List<PlayEntry> OpponentPlayed { get; set; } = new();
++    public List<string> OpponentHand { get; set; } = new();
++    public List<string> OpponentDeckRemaining { get; set; } = new();
++}
+diff --git b/sim/HsSim/HiddenRunner.cs b/sim/HsSim/HiddenRunner.cs
+new file mode 100644
+index 0000000..4262db2
+--- /dev/null
++++ b/sim/HsSim/HiddenRunner.cs
+@@ -0,0 +1,359 @@
++using System.Collections.Concurrent;
++using System.Diagnostics;
++using System.Text;
++using System.Text.Json;
++using SabberStoneCore.Enums;
++using SabberStoneCore.Model;
++using SabberStoneCore.Model.Entities;
++using SabberStoneCore.Tasks.PlayerTasks;
++
++namespace HsSim;
++
++// ─────────────────────────────────────────────────────────────────────────────
++// v67 隐藏信息对局 runner。
++//
++// 与 batch 的区别：
++//   · 每个决策点先构造「公开观测」（obs），隐藏信息（对手手牌/牌库/奥秘 cardId）
++//     不进入 obs；评测真值走独立 truth 字段，仅供评测。
++//   · 策略在 hidden 模式下只基于公开信息 + 己方手牌决策（见 GreedyPolicy.ChooseHidden）。
++//   · 导出 obs JSONL：仅前 obsGames 局逐决策写出，控制体积。
++// ─────────────────────────────────────────────────────────────────────────────
++
++public sealed class HiddenOptions
++{
++    public string Suite { get; set; } = "classic";
++    public string[] Decks { get; set; }
++    public int Games { get; set; } = 1000;
++    public int SeedStart { get; set; } = 0;
++    public int SeedEnd { get; set; } = 0;
++    public string Policy { get; set; } = "greedy";
++    public int Workers { get; set; } = 4;
++    public string Out { get; set; }
++    public string ObsOut { get; set; }
++    public int ObsGames { get; set; } = 100;
++    public bool Light { get; set; }
++}
++
++public sealed class HiddenGameResult
++{
++    public string Id { get; set; }
++    public string Suite { get; set; }
++    public string Player { get; set; }
++    public string Opponent { get; set; }
++    public int Seed { get; set; }
++    public string Policy { get; set; }
++    public int Winner { get; set; }
++    public int Turns { get; set; }
++    public int Actions { get; set; }
++    public int PlayedCards { get; set; }
++    public string Failure { get; set; }
++}
++
++public sealed class HiddenRunOutput
++{
++    public List<HiddenGameResult> Results { get; set; } = new();
++    public List<string> ObsLines { get; set; } = new();
++    public long Decisions { get; set; }
++    public long Positions { get; set; }
++    public long WallMs { get; set; }
++    public int ObsLineCount { get; set; }
++}
++
++public static class HiddenRunner
++{
++    private sealed record Spec(string Suite, string Player, string Opponent, int Seed, string Policy, int Index);
++
++    public static HiddenRunOutput Run(HiddenOptions o)
++    {
++        string[] ids = o.Decks != null && o.Decks.Length > 0 ? o.Decks : Simulation.DeckIds(o.Suite);
++        var specs = new List<Spec>();
++        var random = new PolicyRandom(unchecked((ulong)o.SeedStart ^ 0x68494444454EL));
++        for (int i = 0; i < o.Games; i++)
++        {
++            string first = ids[random.Index(ids.Length)];
++            string second = ids[random.Index(ids.Length)];
++            int seed = unchecked((int)(o.SeedStart + i));
++            specs.Add(new Spec(o.Suite, first, second, seed, o.Policy, i));
++        }
++
++        var results = new ConcurrentBag<HiddenGameResult>();
++        var obsLines = new ConcurrentBag<string>();
++        long decisions = 0, positions = 0;
++        var watch = Stopwatch.StartNew();
++        var parallel = new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, o.Workers) };
++
++        Parallel.ForEach(specs, parallel, spec =>
++        {
++            HiddenGameResult result;
++            List<string> lines = null;
++            (result, lines, long dec) = RunOne(spec, o);
++            results.Add(result);
++            Interlocked.Add(ref decisions, dec);
++            Interlocked.Add(ref positions, result.Turns);
++            if (lines != null) foreach (string line in lines) obsLines.Add(line);
++        });
++
++        watch.Stop();
++        var output = new HiddenRunOutput
++        {
++            Results = results.OrderBy(r => r.Id).ToList(),
++            ObsLines = obsLines.ToList(),
++            Decisions = decisions,
++            Positions = positions,
++            WallMs = watch.ElapsedMilliseconds,
++            ObsLineCount = obsLines.Count,
++        };
++        return output;
++    }
++
++    private static (HiddenGameResult Result, List<string> Lines, long Decisions) RunOne(Spec spec, HiddenOptions o)
++    {
++        var record = new GameRecord
++        {
++            Id = $"{spec.Suite}-{spec.Player}-vs-{spec.Opponent}-s{spec.Seed}-{spec.Policy}-hidden",
++            Suite = spec.Suite, Player = spec.Player, Opponent = spec.Opponent,
++            Seed = spec.Seed, Policy = spec.Policy
++        };
++        var result = new HiddenGameResult
++        {
++            Id = record.Id, Suite = spec.Suite, Player = spec.Player, Opponent = spec.Opponent,
++            Seed = spec.Seed, Policy = spec.Policy
++        };
++        // 仅前 obsGames 局逐决策导出观测（spec.Index 按生成顺序）。
++        bool exportObs = spec.Index < o.ObsGames;
++        List<string> lines = exportObs ? new List<string>() : null;
++
++        Game game = null;
++        int step = 0;
++        long decisions = 0;
++        try
++        {
++            game = Simulation.Create(record, replay: false);
++
++            var playedBySide = new Dictionary<int, List<string>>();
++            var playedEntriesBySide = new Dictionary<int, List<PlayEntry>>();
++            var secretsFiredBySide = new Dictionary<int, int>();
++            var prevSecretCount = new Dictionary<int, int>();
++            foreach (Controller p in new[] { game.Player1, game.Player2 })
++            {
++                playedBySide[p.PlayerId] = new List<string>();
++                playedEntriesBySide[p.PlayerId] = new List<PlayEntry>();
++                secretsFiredBySide[p.PlayerId] = 0;
++                prevSecretCount[p.PlayerId] = p.SecretZone.Count;
++            }
++
++            var oppDeck = Simulation.Deck(record.Opponent).Cards;
++            var sideRandom = new PolicyRandom(unchecked((ulong)record.Seed) ^ 0x485353494DUL);
++
++            while (game.State != State.COMPLETE)
++            {
++                if (game.Turn > 200) throw new InvariantException("termination.turns", $"turn {game.Turn}");
++                if (step >= 20000) throw new InvariantException("termination.actions", "20000 actions");
++                List<PlayerTask> legal = Simulation.Legal(game);
++                if (legal.Count == 0) throw new InvariantException("legal.empty", $"action {step}, turn {game.Turn}");
++
++                Controller acting = game.CurrentPlayer;
++                string actingSide = acting == game.Player1 ? "player" : "opponent";
++
++                // 决策点：先构造公开观测（不含隐藏信息）。
++                var obs = HiddenObserver.Build(acting, playedBySide, secretsFiredBySide);
++                Controller opp = acting.Opponent;
++                var truth = HiddenObserver.BuildTruth(opp, oppDeck, playedEntriesBySide[opp.PlayerId]);
++                // 控制体积：truth 只保留评测所需的牌组列表 + 已打出序列；当前手牌/牌库剩余不逐行写出。
++                truth.OpponentHand = new List<string>();
++                truth.OpponentDeckRemaining = new List<string>();
++
++                JsonElement oracleDecision = default;
++                bool hasOracleDecision = false;
++
++                int index;
++                try
++                {
++                    if (spec.Policy == "oracle")
++                    {
++                        // 逐步桥接：stdout 写出公开观测 + 合法动作，stdin 回传模型选择与决策明细。
++                        (index, oracleDecision, hasOracleDecision) = OracleBridge.Decide(
++                            record.Id, step, game.Turn, actingSide, obs, legal);
++                    }
++                    else
++                    {
++                        index = spec.Policy switch
++                        {
++                            "first" => 0,
++                            "greedy" => GreedyPolicy.ChooseHidden(game, legal),
++                            _ => sideRandom.Index(legal.Count)
++                        };
++                    }
++                }
++                catch (Exception policyError)
++                {
++                    result.Failure = "policy: " + policyError.GetType().Name + ": " + policyError.Message;
++                    Console.Error.WriteLine($"[hidden] step={step} turn={game.Turn} side={actingSide} policy-error: {result.Failure}");
++                    index = 0;
++                }
++                if (index < 0 || index >= legal.Count) throw new InvariantException("replay.illegal", $"action {step}");
++                PlayerTask task = legal[index];
++
++                // 决策点：写出公开观测 + 模型决策明细（oracle 策略）。
++                if (lines != null)
++                {
++                    var line = new
++                    {
++                        gameId = record.Id,
++                        decisionIndex = step,
++                        turn = game.Turn,
++                        playerSide = actingSide,
++                        obs,
++                        truth,
++                        decision = hasOracleDecision ? oracleDecision : (object)null,
++                    };
++                    lines.Add(JsonSerializer.Serialize(line, Program.Json));
++                }
++
++                if (task.PlayerTaskType == PlayerTaskType.PLAY_CARD && task.Source?.Card != null)
++                {
++                    result.PlayedCards++;
++                    playedBySide[acting.PlayerId].Add(task.Source.Card.Id);
++                    playedEntriesBySide[acting.PlayerId].Add(new PlayEntry { Turn = game.Turn, Id = task.Source.Card.Id });
++                }
++
++                if (!Simulation.Process(game, task)) throw new InvariantException("legal.rejected", $"action {step}");
++
++                // 奥秘触发计数：本方奥秘区数量减少即记一次触发/移除（不读 cardId）。
++                foreach (Controller p in new[] { game.Player1, game.Player2 })
++                {
++                    int now = p.SecretZone.Count;
++                    if (now < prevSecretCount[p.PlayerId]) secretsFiredBySide[p.PlayerId] += prevSecretCount[p.PlayerId] - now;
++                    prevSecretCount[p.PlayerId] = now;
++                }
++
++                step++;
++                decisions++;
++            }
++            result.Turns = game.Turn;
++            result.Actions = step;
++            result.Winner = game.Player1.PlayState == PlayState.WON ? 1 : game.Player2.PlayState == PlayState.WON ? 2 : 0;
++        }
++        catch (Exception error)
++        {
++            result.Turns = game?.Turn ?? 0;
++            result.Actions = step;
++            string policyNote = result.Failure == null ? "" : result.Failure + "; ";
++            result.Failure = policyNote + error.ToString();
++        }
++        return (result, lines, decisions);
++    }
++
++    // 供 Program.cs 命令行入口聚合写出。
++    public static HiddenStats Summarize(HiddenOptions o, HiddenRunOutput output)
++    {
++        int games = output.Results.Count;
++        int failures = output.Results.Count(r => r.Failure != null);
++        int winner1 = output.Results.Count(r => r.Winner == 1);
++        int winner2 = output.Results.Count(r => r.Winner == 2);
++        int draw = output.Results.Count(r => r.Winner == 0);
++        double wallSeconds = output.WallMs / 1000.0;
++        return new HiddenStats
++        {
++            Masked = true,
++            Policy = o.Policy,
++            Suite = o.Suite,
++            Games = games,
++            Decisions = (int)output.Decisions,
++            PositionSamples = (int)output.Positions,
++            Winner1 = winner1,
++            Winner2 = winner2,
++            Draw = draw,
++            Failures = failures,
++            WallSeconds = Math.Round(wallSeconds, 3),
++            GamesPerSecond = wallSeconds > 0 ? Math.Round(games / wallSeconds, 3) : 0,
++            Workers = o.Workers,
++            ObsGames = Math.Min(o.ObsGames, games),
++            ObsLines = output.ObsLineCount,
++            PolicyRestriction = "hidden 策略只基于公开信息 + 己方手牌决策：不枚举对手手牌/牌库内容，不读取对手奥秘 cardId；obs 中对手手牌/牌库仅为张数，奥秘仅为数量与触发计数。",
++            Note = "truth 字段仅供评测，不参与策略或训练；样本口径：决策样本=每局 actions 之和，局面样本=每局 turns 之和。",
++        };
++    }
++}
++
++public sealed class HiddenStats
++{
++    public bool Masked { get; set; }
++    public string Policy { get; set; }
++    public string Suite { get; set; }
++    public int Games { get; set; }
++    public int Decisions { get; set; }
++    public int PositionSamples { get; set; }
++    public int Winner1 { get; set; }
++    public int Winner2 { get; set; }
++    public int Draw { get; set; }
++    public int Failures { get; set; }
++    public double WallSeconds { get; set; }
++    public double GamesPerSecond { get; set; }
++    public int Workers { get; set; }
++    public int ObsGames { get; set; }
++    public int ObsLines { get; set; }
++    public string PolicyRestriction { get; set; }
++    public string Note { get; set; }
++}
++
++// ─────────────────────────────────────────────────────────────────────────────
++// oracle/model 策略桥接：每步把公开观测 + 合法动作列表写到 stdout，
++// 从 stdin 读取我方模型回传的选择索引与决策明细。引擎仍由 SoloStone 推进。
++// ─────────────────────────────────────────────────────────────────────────────
++internal static class OracleBridge
++{
++    static OracleBridge()
++    {
++        // 桥接协议统一 UTF-8（无 BOM）：后台重定向 stdio 时默认控制台代码页为 GBK，
++        // 会把模型回传 JSON 中的中文/UTF-8 字节误解码导致 JsonException。
++        try
++        {
++            var utf8 = new UTF8Encoding(false);
++            Console.InputEncoding = utf8;
++            Console.OutputEncoding = utf8;
++        }
++        catch { /* 重定向场景忽略 */ }
++    }
++
++    public static (int Index, JsonElement Decision, bool HasDecision) Decide(
++        string gameId, int step, int turn, string side, HiddenObservation obs, List<PlayerTask> legal)
++    {
++        var request = new
++        {
++            phase = "decision",
++            gameId,
++            step,
++            turn,
++            side,
++            obs,
++            legal = legal.Select(LegalTask).ToList(),
++        };
++        lock (Console.Out)
++        {
++            Console.Out.WriteLine(JsonSerializer.Serialize(request, Program.Json));
++            Console.Out.Flush();
++        }
++        string answer = Console.In.ReadLine();
++        if (string.IsNullOrWhiteSpace(answer)) throw new InvariantException("oracle.empty", "bridge returned empty line");
++        var resp = JsonSerializer.Deserialize<JsonElement>(answer, Program.Json);
++        int index = resp.GetProperty("index").GetInt32();
++        JsonElement decision = resp.TryGetProperty("decision", out var d) ? d : default;
++        return (index, decision, true);
++    }
++
++    private static Dictionary<string, object> LegalTask(PlayerTask t)
++    {
++        var src = t.Source;
++        var target = t.ActionTarget ?? t.Target;
++        return new Dictionary<string, object>
++        {
++            ["type"] = t.PlayerTaskType.ToString(),
++            ["sourceId"] = src?.Card?.Id,
++            ["sourceName"] = src?.Card?.Name,
++            ["targetId"] = target?.Card?.Id,
++            ["targetName"] = target?.Card?.Name,
++            ["chooseOne"] = (t is PlayCardTask play) ? play.ChooseOne : null,
++        };
++    }
++}
+diff --git b/sim/HsSim/ProbeRunner.cs b/sim/HsSim/ProbeRunner.cs
+new file mode 100644
+index 0000000..72d2c94
+--- /dev/null
++++ b/sim/HsSim/ProbeRunner.cs
+@@ -0,0 +1,369 @@
++using SabberStoneCore.Actions;
++using SabberStoneCore.Config;
++using SabberStoneCore.Enums;
++using SabberStoneCore.Model;
++using SabberStoneCore.Model.Entities;
++using SabberStoneCore.Tasks.PlayerTasks;
++using System.Text.Json;
++
++namespace HsSim;
++
++// Shared models for the `probe` (one-card fixed-template play) and `scenario` (scripted action list) oracle commands.
++// Observations are normalized so the JS side can compare field-by-field without knowing SabberStone internals.
++
++public sealed class MinionState
++{
++    public string Id { get; set; }
++    public int Atk { get; set; }
++    public int Hp { get; set; }
++    public bool Frozen { get; set; }
++    public List<string> Kw { get; set; } = new();
++}
++
++public sealed class SideState
++{
++    public int Hp { get; set; }
++    public int Armor { get; set; }
++    public int Mana { get; set; }
++    public int Hand { get; set; }
++    public int Deck { get; set; }
++    public int Secrets { get; set; }
++    public int[] Weapon { get; set; }
++    public List<MinionState> Board { get; set; } = new();
++}
++
++public sealed class GameState
++{
++    public SideState P { get; set; }
++    public SideState E { get; set; }
++}
++
++public sealed class ProbeScenario
++{
++    public string Id { get; set; }
++    public string SsId { get; set; }
++    public string Name { get; set; }
++    public string Family { get; set; }
++    // Play target for the chosen PLAY_CARD task: null / enemyHero / enemyMinion / friendlyMinion / friendlyHero / anyMinion / anyCharacter.
++    public string Target { get; set; }
++    // Board template independent of the play target: none / enemyMinion / friendlyMinion / both.
++    public string Template { get; set; }
++    public int Seed { get; set; } = 1;
++}
++
++public sealed class ProbeResult
++{
++    public string Id { get; set; }
++    public string SsId { get; set; }
++    public string Name { get; set; }
++    public string Family { get; set; }
++    public string Target { get; set; }
++    public string Status { get; set; }
++    public string Error { get; set; }
++    public GameState Before { get; set; }
++    public GameState After { get; set; }
++}
++
++public sealed class ScenarioSide
++{
++    public string Hero { get; set; }
++    public int Mana { get; set; } = 10;
++    public List<string> Hand { get; set; } = new();
++    public List<string> Board { get; set; } = new();
++}
++
++public sealed class ScenarioAction
++{
++    public string Op { get; set; }
++    public int Hand { get; set; }
++    public int Minion { get; set; }
++    public string Target { get; set; }
++    public int ChooseOne { get; set; }
++}
++
++public sealed class ScenarioInput
++{
++    public int Seed { get; set; } = 1;
++    public ScenarioSide P { get; set; }
++    public ScenarioSide E { get; set; }
++    public List<ScenarioAction> Actions { get; set; } = new();
++}
++
++public sealed class ScenarioStep
++{
++    public string Op { get; set; }
++    public string Target { get; set; }
++    public GameState State { get; set; }
++}
++
++public sealed class ScenarioResult
++{
++    public GameState Initial { get; set; }
++    public List<ScenarioStep> Steps { get; set; } = new();
++    public GameState Final { get; set; }
++    public string Error { get; set; }
++}
++
++public static class ProbeRunner
++{
++    private const string Filler = "CS2_182";
++
++    public static List<ProbeResult> RunProbe(JsonElement input)
++    {
++        var scenarios = new List<ProbeScenario>();
++        if (input.TryGetProperty("scenarios", out var arr))
++            foreach (var item in arr.EnumerateArray()) scenarios.Add(JsonSerializer.Deserialize<ProbeScenario>(item.GetRawText(), Program.Json));
++        var results = new List<ProbeResult>();
++        int index = 0;
++        foreach (var scenario in scenarios)
++        {
++            var result = new ProbeResult
++            {
++                Id = scenario.Id,
++                SsId = scenario.SsId,
++                Name = scenario.Name,
++                Family = scenario.Family,
++                Target = scenario.Target,
++            };
++            try
++            {
++                var card = Cards.FromId(scenario.SsId);
++                if (card == null) { result.Status = "ssMissing"; results.Add(result); continue; }
++                if (!card.Implemented) { result.Status = "ssStub"; results.Add(result); continue; }
++                var game = BuildGame(scenario.Seed + index);
++                SetupTemplate(game, scenario.Template, scenario.Family);
++                result.Before = Dump(game);
++                bool played = PlayTarget(game, card, scenario.Target);
++                if (!played) { result.Status = "noLegalPlay"; result.After = Dump(game); results.Add(result); index++; continue; }
++                if (scenario.Family == "deathrattle") TriggerOwnDeathrattle(game, card.Id);
++                game.DeathProcessingAndAuraUpdate();
++                result.After = Dump(game);
++                result.Status = "played";
++            }
++            catch (Exception error)
++            {
++                result.Status = "exception";
++                result.Error = error.GetType().Name + ": " + error.Message;
++            }
++            results.Add(result);
++            index++;
++        }
++        return results;
++    }
++
++    public static ScenarioResult RunScenario(JsonElement input)
++    {
++        var scenario = JsonSerializer.Deserialize<ScenarioInput>(input.GetRawText(), Program.Json);
++        var result = new ScenarioResult();
++        try
++        {
++            var game = BuildGame(scenario.Seed);
++            LoadSide(game.Player1, scenario.P);
++            LoadSide(game.Player2, scenario.E);
++            game.DeathProcessingAndAuraUpdate();
++            result.Initial = Dump(game);
++            foreach (var action in scenario.Actions)
++            {
++                PerformAction(game, action);
++                game.DeathProcessingAndAuraUpdate();
++                result.Steps.Add(new ScenarioStep { Op = action.Op, Target = action.Target, State = Dump(game) });
++            }
++            result.Final = Dump(game);
++        }
++        catch (Exception error)
++        {
++            result.Error = error.GetType().Name + ": " + error.Message;
++        }
++        return result;
++    }
++
++    private static Game BuildGame(int seed)
++    {
++        var game = new Game(new GameConfig
++        {
++            Player1Name = "Player",
++            Player2Name = "Enemy",
++            Player1HeroClass = CardClass.MAGE,
++            Player2HeroClass = CardClass.WARRIOR,
++            Player1Deck = Enumerable.Repeat(Cards.FromId(Filler), 30).ToList(),
++            Player2Deck = Enumerable.Repeat(Cards.FromId(Filler), 30).ToList(),
++            FormatType = FormatType.FT_WILD,
++            StartPlayer = 1,
++            Shuffle = false,
++            SkipMulligan = true,
++            RandomSeed = seed,
++            History = true,
++            Logging = false,
++        });
++        game.StartGame();
++        foreach (var p in new[] { game.Player1, game.Player2 })
++        {
++            p.BaseMana = 10;
++            p.UsedMana = 0;
++            p.TemporaryMana = 0;
++            // Damaged baseline (22/30) so heal/armor effects are legal and observable on both engines.
++            p.Hero.Health = 22;
++            p.Hero.Armor = 0;
++        }
++        return game;
++    }
++
++    private static void SetupTemplate(Game game, string template, string family)
++    {
++        bool enemy = template is "enemyMinion" or "both";
++        bool friendly = template is "friendlyMinion" or "both";
++        if (enemy) Summon(game.Player2, Filler);
++        if (friendly) Summon(game.Player1, Filler);
++    }
++
++    private static void LoadSide(Controller player, ScenarioSide side)
++    {
++        if (side == null) return;
++        player.BaseMana = side.Mana;
++        player.UsedMana = 0;
++        player.TemporaryMana = 0;
++        player.Hero.Health = 22;
++        player.Hero.Armor = 0;
++        foreach (var id in side.Hand) Generic.DrawCard(player, Cards.FromId(id));
++        foreach (var id in side.Board) Summon(player, id);
++    }
++
++    private static Minion Summon(Controller player, string id)
++    {
++        var minion = (Minion)Entity.FromCard(player, Cards.FromId(id));
++        Generic.SummonBlock(player.Game, minion, -1, null);
++        player.Game.DeathProcessingAndAuraUpdate();
++        return minion;
++    }
++
++    private static bool PlayTarget(Game game, Card card, string target)
++    {
++        var source = Generic.DrawCard(game.Player1, card);
++        game.Player1.BaseMana = 10;
++        game.Player1.UsedMana = 0;
++        game.Player1.TemporaryMana = 0;
++        ICharacter resolved = ResolveTarget(game, target);
++        // 本地目标与 SS 目标要求不一致时（例如本地多给了目标/少给了目标），优先按目标匹配；
++        // 若不匹配则退回无目标出牌任务（无目标牌），都找不到才判定 noLegalPlay。
++        var tasks = game.Player1.Options().Where(t =>
++            t.PlayerTaskType == PlayerTaskType.PLAY_CARD && t.Source?.Id == source.Id).ToList();
++        var task = resolved != null ? tasks.FirstOrDefault(t => t.Target?.Id == resolved.Id) : null;
++        task ??= tasks.FirstOrDefault(t => t.Target == null);
++        if (task == null) return false;
++        return game.Process(task);
++    }
++
++    private static void TriggerOwnDeathrattle(Game game, string playedId)
++    {
++        // 只销毁本场景打出的那张牌（同模板的白板随从可能是牌表第一张，不能误杀）
++        var own = game.Player1.BoardZone.LastOrDefault(m => m.Card.Id == playedId);
++        if (own == null) return;
++        own.ToBeDestroyed = true;
++        game.DeathProcessingAndAuraUpdate();
++    }
++
++    private static void PerformAction(Game game, ScenarioAction action)
++    {
++        switch (action.Op)
++        {
++            case "play":
++            {
++                var hand = game.Player1.HandZone.ToList();
++                if (action.Hand < 0 || action.Hand >= hand.Count) throw new InvalidOperationException("hand index out of range");
++                var source = hand[action.Hand];
++                game.Player1.BaseMana = 10;
++                game.Player1.UsedMana = 0;
++                game.Player1.TemporaryMana = 0;
++                ICharacter resolved = ResolveTarget(game, action.Target);
++                var tasks = game.Player1.Options().Where(t =>
++                    t.PlayerTaskType == PlayerTaskType.PLAY_CARD && t.Source?.Id == source.Id).ToList();
++                var task = resolved != null ? tasks.FirstOrDefault(t => t.Target?.Id == resolved.Id) : null;
++                task ??= tasks.FirstOrDefault(t => t.Target == null);
++                if (task == null) throw new InvalidOperationException("no legal play for " + source.Card.Id);
++                if (!game.Process(task)) throw new InvalidOperationException("play rejected for " + source.Card.Id);
++                break;
++            }
++            case "attack":
++            {
++                var board = game.Player1.BoardZone.ToList();
++                if (action.Minion < 0 || action.Minion >= board.Count) throw new InvalidOperationException("minion index out of range");
++                var attacker = board[action.Minion];
++                ICharacter target = ResolveTarget(game, action.Target);
++                var task = game.Player1.Options().FirstOrDefault(t =>
++                    t.PlayerTaskType == PlayerTaskType.MINION_ATTACK && t.Source?.Id == attacker.Id &&
++                    (target == null || t.Target?.Id == target.Id));
++                if (task == null) throw new InvalidOperationException("no legal attack");
++                if (!game.Process(task)) throw new InvalidOperationException("attack rejected");
++                break;
++            }
++            case "heroPower":
++            {
++                ICharacter resolved = ResolveTarget(game, action.Target);
++                var task = game.Player1.Options().FirstOrDefault(t =>
++                    t.PlayerTaskType == PlayerTaskType.HERO_POWER && (resolved == null || t.Target?.Id == resolved.Id));
++                if (task == null) throw new InvalidOperationException("no legal hero power");
++                if (!game.Process(task)) throw new InvalidOperationException("hero power rejected");
++                break;
++            }
++            case "endTurn":
++                if (!game.Process(EndTurnTask.Any(game.CurrentPlayer))) throw new InvalidOperationException("end turn rejected");
++                break;
++            default:
++                throw new InvalidOperationException("unknown action: " + action.Op);
++        }
++    }
++
++    private static ICharacter ResolveTarget(Game game, string target)
++    {
++        return target switch
++        {
++            "enemyHero" => game.Player2.Hero,
++            "friendlyHero" => game.Player1.Hero,
++            "enemyMinion" => game.Player2.BoardZone.FirstOrDefault(),
++            "friendlyMinion" => game.Player1.BoardZone.FirstOrDefault(),
++            "anyMinion" => game.Player2.BoardZone.FirstOrDefault() ?? game.Player1.BoardZone.FirstOrDefault(),
++            "anyCharacter" => game.Player2.Hero,
++            _ => null,
++        };
++    }
++
++    public static GameState Dump(Game game)
++    {
++        return new GameState { P = DumpSide(game.Player1), E = DumpSide(game.Player2) };
++    }
++
++    private static SideState DumpSide(Controller player)
++    {
++        var hero = player.Hero;
++        var side = new SideState
++        {
++            Hp = hero.Health,
++            Armor = hero.Armor,
++            Mana = player.RemainingMana,
++            Hand = player.HandZone.Count,
++            Deck = player.DeckZone.Count,
++            Secrets = player.SecretZone.Count,
++            Weapon = hero.Weapon == null ? null : new[] { hero.Weapon.AttackDamage, hero.Weapon.Durability },
++        };
++        foreach (var minion in player.BoardZone)
++        {
++            var kw = new List<string>();
++            if (minion.HasTaunt) kw.Add("taunt");
++            if (minion.HasCharge) kw.Add("charge");
++            if (minion.IsRush) kw.Add("rush");
++            if (minion.HasDivineShield) kw.Add("divineShield");
++            if (minion[GameTag.LIFESTEAL] == 1) kw.Add("lifesteal");
++            if (minion[GameTag.WINDFURY] == 1) kw.Add("windfury");
++            if (minion.HasStealth) kw.Add("stealth");
++            side.Board.Add(new MinionState
++            {
++                Id = minion.Card.Id,
++                Atk = minion.AttackDamage,
++                Hp = minion.Health,
++                Frozen = minion.IsFrozen,
++                Kw = kw,
++            });
++        }
++        return side;
++    }
++}
+diff --git a/sim/HsSim/Program.cs b/sim/HsSim/Program.cs
+index 78fbc95..3c62f15 100644
+--- a/sim/HsSim/Program.cs
++++ b/sim/HsSim/Program.cs
+@@ -158,6 +158,39 @@ public static class Program
                  int seed = int.Parse(Get(options, "seed", "1"));
                  return Fuzz(games, seed, options.ContainsKey("clone-probes"));
              }
@@ -266,10 +1232,38 @@ index 78fbc95..4b3af0e 100644
 +                var options = Options(args[1..], "suite", "decks", "games", "seeds", "policy", "workers", "out", "light", "pairs");
 +                return Batch(options);
 +            }
++            if (args[0] == "hidden")
++            {
++                var options = Options(args[1..], "suite", "decks", "games", "seeds", "policy", "workers", "out", "obs-out", "obs-games", "light");
++                return Hidden(options);
++            }
++            if (args[0] == "probe")
++            {
++                if (args.Length < 2) throw new ArgumentException("probe <scenarios.json> [--out <file>]");
++                var options = Options(args[2..], "out");
++                var input = JsonSerializer.Deserialize<JsonElement>(File.ReadAllText(args[1]), Json);
++                var results = ProbeRunner.RunProbe(input);
++                string text = string.Join("\n", results.Select(r => JsonSerializer.Serialize(r, Json))) + "\n";
++                if (options.TryGetValue("out", out var probeOut)) SaveText(probeOut, text);
++                else Console.WriteLine(text.TrimEnd());
++                Console.Error.WriteLine($"probe: {results.Count} scenarios");
++                return 0;
++            }
++            if (args[0] == "scenario")
++            {
++                if (args.Length < 2) throw new ArgumentException("scenario <input.json> [--out <file>]");
++                var options = Options(args[2..], "out");
++                var input = JsonSerializer.Deserialize<JsonElement>(File.ReadAllText(args[1]), Json);
++                var result = ProbeRunner.RunScenario(input);
++                string text = JsonSerializer.Serialize(result, Json);
++                if (options.TryGetValue("out", out var scenarioOut)) SaveText(scenarioOut, text);
++                else Console.WriteLine(text);
++                return result.Error == null ? 0 : 1;
++            }
              throw new ArgumentException("unknown command: " + args[0]);
          }
          catch (UsageException error)
-@@ -434,7 +439,7 @@ public static class Program
+@@ -434,7 +467,7 @@ public static class Program
          {
              string key = args[i].StartsWith("--", StringComparison.Ordinal) ? args[i][2..] : "";
              if (!allowed.Contains(key) || values.ContainsKey(key)) throw new ArgumentException("unknown or duplicate option: " + args[i]);
@@ -278,7 +1272,7 @@ index 78fbc95..4b3af0e 100644
              else
              {
                  if (++i >= args.Length) throw new ArgumentException("missing option value: " + key);
-@@ -614,6 +619,64 @@ public static class Program
+@@ -614,6 +647,118 @@ public static class Program
          return failures.Count == 0 ? 0 : 1;
      }
  
@@ -338,6 +1332,60 @@ index 78fbc95..4b3af0e 100644
 +        string policy = Get(options, "policy", "greedy");
 +        if (policy is not ("random" or "first" or "greedy")) throw new ArgumentException("policy must be random, first or greedy");
 +        return policy;
++    }
++
++    // v67 隐藏信息对局：公开观测导出 + 独立 truth 字段。
++    private static int Hidden(Dictionary<string, string> options)
++    {
++        var seeds = Seeds(Get(options, "seeds", "0..0"));
++        string policy = Get(options, "policy", "greedy");
++        if (policy is "model") policy = "oracle";
++        if (policy is not ("random" or "first" or "greedy" or "oracle")) throw new ArgumentException("policy must be random, first, greedy, model or oracle");
++        int workers = Math.Max(1, int.Parse(Get(options, "workers", "4")));
++        // oracle/model 策略走 stdin/stdout 逐步桥接，必须单进程顺序回传。
++        if (policy == "oracle") workers = 1;
++        var hidden = new HiddenOptions
++        {
++            Suite = Get(options, "suite", "classic"),
++            Decks = options.ContainsKey("decks") ? Get(options, "decks", "").Split(',', StringSplitOptions.RemoveEmptyEntries) : null,
++            Games = Positive(Get(options, "games", "1000")),
++            SeedStart = seeds.Start,
++            SeedEnd = seeds.End,
++            Policy = policy,
++            Workers = workers,
++            Out = options.GetValueOrDefault("out", null),
++            ObsOut = options.GetValueOrDefault("obs-out", null),
++            ObsGames = Math.Max(0, int.Parse(Get(options, "obs-games", "100"))),
++            Light = options.ContainsKey("light"),
++        };
++        var output = HiddenRunner.Run(hidden);
++        var stats = HiddenRunner.Summarize(hidden, output);
++        if (hidden.Out != null) SaveText(hidden.Out, JsonSerializer.Serialize(stats, Json) + "\n");
++        if (hidden.ObsOut != null && output.ObsLines.Count > 0)
++        {
++            string full = Path.GetFullPath(hidden.ObsOut);
++            string dir = Path.GetDirectoryName(full);
++            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
++            File.WriteAllText(full, string.Join("\n", output.ObsLines) + "\n");
++        }
++        var summary = new
++        {
++            masked = true,
++            games = stats.Games,
++            decisions = stats.Decisions,
++            positionSamples = stats.PositionSamples,
++            winner1 = stats.Winner1,
++            winner2 = stats.Winner2,
++            draw = stats.Draw,
++            failures = stats.Failures,
++            wallSeconds = stats.WallSeconds,
++            gamesPerSecond = stats.GamesPerSecond,
++            policy = stats.Policy,
++            obsGames = stats.ObsGames,
++            obsLines = stats.ObsLines,
++        };
++        Console.Error.WriteLine("hidden: " + JsonSerializer.Serialize(summary, Json));
++        return stats.Failures == 0 ? 0 : 1;
 +    }
 +
      private static void Diagnostics(string id, Exception error)

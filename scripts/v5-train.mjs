@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { AI_WEIGHTS } from '../src/v5/ai-weights.js';
 import { chooseAction, buildDeck, deckStrengthOf } from '../src/v5/ai.js';
 import { createBattle, applyAction } from '../src/v5/engine.js';
-import { CLASSES, STARTER_DECKS } from '../src/v5/cards.js';
+import { HS_HERO_IDS } from '../src/v5/cards.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -34,14 +34,14 @@ const setW = (w) => { for (const k of KEYS) AI_WEIGHTS[k] = w[k]; };
 function makeMatchups(seedBase, count) {
   const rng = mulberry(seedBase);
   const decks = [];
-  for (const h of CLASSES) {
+  for (const h of HS_HERO_IDS) {
     for (let k = 0; k < 3; k++) decks.push(buildDeck(h, seedBase + decks.length * 31 + k * 7, 22 + (k % 3) * 3));
   }
   const out = [];
   for (let i = 0; i < count; i++) {
     const a = decks[Math.floor(rng() * decks.length)];
     const b = decks[Math.floor(rng() * decks.length)];
-    const ha = CLASSES[Math.floor(rng() * CLASSES.length)], hb = CLASSES[Math.floor(rng() * CLASSES.length)];
+    const ha = HS_HERO_IDS[Math.floor(rng() * HS_HERO_IDS.length)], hb = HS_HERO_IDS[Math.floor(rng() * HS_HERO_IDS.length)];
     out.push({ ha, hb, da: a, db: b, seed: (seedBase * 13 + i * 977 + 5) >>> 0 });
   }
   return out;

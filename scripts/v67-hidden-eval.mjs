@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { createBattle, applyAction, enumerateActions, cloneState } from '../src/v5/engine.js';
 import { stateFeatures, quickPolicyAction } from '../src/v5/expert.js';
 import { EXPERT_MODEL } from '../src/v5/expert-weights.js';
+import { HS_HERO_IDS } from '../src/v5/cards.js';
 import { DECK_DB } from '../src/v5/deck-db.js';
 import { rlSigmoid } from '../src/v5/rl-reward.js';
 
@@ -59,7 +60,7 @@ const initialModel = { bias: Number(EXPERT_MODEL?.bias) || 0, w: iw };
 const cfg = { gamma: 0.97, exploration: { candidateK: 3 } };
 
 function fnv(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; }
-const allDecks = (DECK_DB || []).filter((d) => d && d.heroId && Array.isArray(d.cards) && d.cards.length >= 20);
+const allDecks = (DECK_DB || []).filter((d) => d && d.heroId && HS_HERO_IDS.includes(d.heroId) && Array.isArray(d.cards) && d.cards.length >= 20);
 const holdout = allDecks.filter((d) => fnv(d.heroId + ':' + d.cards.slice().sort().join(',')) % 5 === 0);
 const evalDecks = holdout.length >= 6 ? holdout : allDecks.slice(0, 24);
 

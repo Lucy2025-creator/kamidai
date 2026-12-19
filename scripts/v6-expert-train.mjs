@@ -6,14 +6,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createBattle, applyAction, enumerateActions } from '../src/v5/engine.js';
-import { STARTER_DECKS, CLASSES, V5_CARDS } from '../src/v5/cards.js';
+import { STARTER_DECKS, HS_HERO_IDS, V5_CARDS } from '../src/v5/cards.js';
 import { chooseAction } from '../src/v5/ai.js';
 import { stateFeatures, quickPolicyAction } from '../src/v5/expert.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const env = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/v5/hs/env.json'), 'utf8'));
 const envDecks = (env.decks || []).filter((d) => Array.isArray(d.deck) && d.deck.length >= 20).map((d) => ({ heroId: d.heroId, deck: d.deck, name: d.name }));
-const starters = CLASSES.map((h) => ({ heroId: h, deck: STARTER_DECKS[h], name: 'starter:' + h }));
+const starters = HS_HERO_IDS.map((h) => ({ heroId: h, deck: STARTER_DECKS[h], name: 'starter:' + h }));
 const allDecks = [...envDecks, ...starters];
 
 function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }

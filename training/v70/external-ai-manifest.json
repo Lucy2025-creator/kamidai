@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20",
+  "note": "v7.0 外部开源炉石 AI 调研清单。external-ai/ 已在 .gitignore 排除，不入库；AGPL-3.0 项目仅离线研究/陪练引用，不并入发布代码。",
+  "repositories": [
+    {
+      "name": "adockhorn-HearthstoneAICompetition",
+      "url": "https://github.com/ADockhorn/HearthstoneAICompetition",
+      "commit": "c73d7a732279f78e1c22ce87fd1ec7e79c2f1c41",
+      "license": "AGPL-3.0",
+      "language": "C#",
+      "model": "无训练模型；SabberStone BasicAI 规则/搜索 bot（Score 聚合、BeamSearch、DynamicLookahead）",
+      "fetched": true,
+      "buildableLocal": false,
+      "modelAvailable": false,
+      "reason": "工程目标 netcoreapp2.1；本机仅缓存 .NET 10 SDK，无 2.1 SDK，离线不可编译。源码作为 score/启发式策略参考。"
+    },
+    {
+      "name": "peter1591-hearthstone-ai",
+      "url": "https://github.com/peter1591/hearthstone-ai",
+      "commit": "c868b2a532c23ec4ff77b4f88f2ae37208416e8a",
+      "license": "无 LICENSE 文件（仓库默认保留全部权利）",
+      "language": "C++（header-only 引擎）+ TensorFlow 训练脚本 + C# LogWatcher(VS2017)",
+      "model": "无内置冻结模型；tiny-dnn 子模块未拉取；需 TensorFlow 训练并 freeze 后挂给 MCTS agent",
+      "fetched": true,
+      "buildableLocal": false,
+      "modelAvailable": false,
+      "reason": "本机 PATH 无 g++/cl/gcc；子模块空；引擎为独立 C++ 实现，与 SoloStone/SabberStoneCore 不兼容；本轮对接成本过高，记录不可行原因。"
+    },
+    {
+      "name": "amazingambundance-HearthPilot",
+      "url": "https://github.com/AmazingAmbudance/HearthPilot",
+      "commit": "f41724321d590a845d2ec5fd2947a273582f3d6f",
+      "license": "AGPL-3.0",
+      "language": "C#（.NET 10 FasterStone 离线模拟器）+ Python PyTorch 策略-估值网络",
+      "model": "Release V6 提供 3 个 .pt 检查点（各约 52MB）+ card_text_emb_256.json(25.6MB) + SHA256SUMS；仓库源码不含权重",
+      "releaseAssets": [
+        "hearthpilot-r12-eotv3-18k.pt",
+        "hearthpilot-r12a-eotv3-mild-18k.pt",
+        "hearthpilot-v6-3722-baseline.pt",
+        "card_text_emb_256.json",
+        "SHA256SUMS.txt"
+      ],
+      "fetched": true,
+      "buildableLocal": false,
+      "modelAvailable": true,
+      "reason": "引擎为自带 FasterStone 树，未接入 SoloStone；推理需 PyTorch 服务（CPU/CUDA/MPS）。本轮未移植，AGPL-3.0 仅离线研究引用，不并入发布代码。"
+    },
+    {
+      "name": "xingbofeng-HearthStoneHelm",
+      "url": "https://github.com/xingbofeng/HearthStoneHelm",
+      "commit": "34f8dfe10e7de6dd001435b9e17e59f1d87bb8d6",
+      "license": "AGPL-3.0",
+      "language": "TypeScript/Electron 34 + Ant Design 5；Python；HearthPilot 为 git 子模块（depth 1 未拉取），hslegend-arriver 为盒子 DOM/OCR 操作层",
+      "model": "桌面客户端内置训练中心；Release 为安装包；不提供独立仿真 AI 权重",
+      "fetched": true,
+      "buildableLocal": false,
+      "modelAvailable": false,
+      "reason": "桌面自动化工程（Power.log/Decks.log 解析 + DOM/OCR + 区域校验），非模拟器对手；与 SoloStone 离线评测链路不兼容。"
+    },
+    {
+      "name": "arhow-SabberStoneCoreAi",
+      "url": "https://github.com/arhow/SabberStoneCoreAi",
+      "commit": "0e0979086a90451840e4e196970064ecdf2854b9",
+      "license": "无 LICENSE 文件（仓库默认保留全部权利）",
+      "language": "C#",
+      "model": "Score（Aggro/Control/MidRange/Fatigue/Ramp）、MCTSAgent 骨架、UCTHunter 参考实现；无训练权重",
+      "fetched": true,
+      "buildableLocal": false,
+      "modelAvailable": false,
+      "reason": "旧 netcoreapp2.x 框架，本机 SDK 不可用。代码已作为 HsBench score/mcts 策略移植参考。"
+    },
+    {
+      "name": "hwulfmeyer-HearthstoneAICompetition2018",
+      "url": "https://github.com/hwulfmeyer/HearthstoneAICompetition2018",
+      "commit": "502c86b226b41079325a1a73c134ef552107340a",
+      "license": "AGPL-3.0",
+      "language": "C#（2018 SabberStone fork + SabberStoneCoreAi 扩展）",
+      "model": "比赛 bot 源码；无训练权重",
+      "fetched": true,
+      "buildableLocal": false,
+      "modelAvailable": false,
+      "reason": "netcoreapp2.0；本机 SDK 不可编译；源码参考归档。"
+    },
+    {
+      "name": "hearthstoneai-site",
+      "url": "https://github.com/HearthstoneAI/HearthstoneAI.github.io",
+      "commit": "c1ba7a162193c38a599d918c4119ba74272e943b",
+      "license": "CC-BY-3.0",
+      "language": "静态站点 + 历届比赛 bot 提交 zip 归档",
+      "model": "2018–2020 提交包（MCTS/UCT/AlphaBeta/BeamSearch 等）；无训练权重",
+      "fetched": true,
+      "buildableLocal": false,
+      "modelAvailable": false,
+      "reason": "提交包为旧 .NET 工程，本机不可编译；作为参考归档检索。"
+    },
+    {
+      "name": "HearthSim/SabberStone",
+      "url": "https://github.com/HearthSim/SabberStone",
+      "commit": null,
+      "license": "—",
+      "language": "—",
+      "model": "—",
+      "fetched": false,
+      "buildableLocal": false,
+      "modelAvailable": false,
+      "reason": "GitHub API 404（仓库已移除/改名）；本机 engine 树（third_party/SoloStone/engine）已存在，无需外部获取。"
+    }
+  ],
+  "toolchainLocal": {
+    "dotnetSDK": ".tmp/dotnet-sdk (NET 10.0.x)",
+    "nugetCache": ".tmp/hssim/nuget, .tmp/nuget-packages",
+    "cppCompiler": "本机 PATH 无 g++/cl/gcc",
+    "python": "C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+  }
+}

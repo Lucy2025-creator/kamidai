@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createBattle, applyAction, enumerateActions, cloneState } from '../src/v5/engine.js';
-import { STARTER_DECKS, CLASSES, HS_HERO_IDS, V5_CARDS, poolFor } from '../src/v5/cards.js';
+import { STARTER_DECKS, HS_HERO_IDS, V5_CARDS, poolFor } from '../src/v5/cards.js';
 import { evalState, cardRating } from '../src/v5/ai.js';
 import { stateFeatures, quickPolicyAction, searchBestAction, staticWinProb, findLethalLine, recommendMulligan, cardIsStochastic, expertChooseAction } from '../src/v5/expert.js';
 import { DECK_DB } from '../src/v5/deck-db.js';
@@ -29,7 +29,7 @@ function fnv1a(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) {
 
 // ---------------------------------------------------------------- 牌库：统一卡组库（天梯/职业/历史/起始） + 随机合成牌组
 const SRC_WEIGHT = { env: 2.0, pro: 3.0, historical: 1.2, starter: 0.6 };
-const uniqueDecks = (DECK_DB || []).filter((d) => d && d.heroId && Array.isArray(d.cards) && d.cards.length >= 20)
+const uniqueDecks = (DECK_DB || []).filter((d) => d && d.heroId && Array.isArray(d.cards) && d.cards.length >= 20 && HS_HERO_IDS.includes(d.heroId))
   .map((d) => ({ heroId: d.heroId, deck: d.cards, name: d.name || d.id, kind: d.source || 'deck', id: d.id, weight: SRC_WEIGHT[d.source] || 1.0 }));
 
 // 留出集：按哈希每 5 套取 1 套（训练中任何一方都不可见 → 真正“未知对手卡组”）
@@ -43,7 +43,8 @@ for (const d of uniqueDecks) {
 // 随机合成牌组：从未在任何训练中出现过的 30 张构筑（按职业牌池 + 典型费用曲线采样）
 function makeSyntheticDecks(n, seed) {
   const rng = mkRng(seed), out = [];
-  const heroes = [...HS_HERO_IDS, ...CLASSES.filter((c) => !HS_HERO_IDS.includes(c))];
+  // 合成牌组只按炉石原版 11 职业采样；自创主将（blade/shrine/oni/onmyo/shinobi）不进入训练/评测池
+  const heroes = HS_HERO_IDS.slice();
   const pools = new Map();
   for (const h of heroes) {
     const ids = (poolFor(h) || []).filter((id) => { const c = V5_CARDS[id]; return c && !c.token && c.type !== 'hero'; });

@@ -3,7 +3,7 @@
 // · chooseAction：快速贪心（fast）/ 多步束搜索 + 斩杀搜索（normal，界面与排位使用）
 // · analyzeDeck：任意数量（1~40+ 张）自定义卡组的胜率、曲线、联动 combo 分析
 // · deckStrengthOf / buildAdaptiveDeck：评估玩家卡组强度并生成略弱的对手卡组
-import { V5_CARDS, CLASSES, NEUTRAL_IDS, poolFor, HEROES, KW_NAME } from './cards.js';
+import { V5_CARDS, CLASSES, NEUTRAL_IDS, poolFor, HEROES, KW_NAME, HS_HERO_IDS } from './cards.js';
 import { createBattle, enumerateActions, applyAction, cloneState, other, spellPowerOf } from './engine.js';
 import { AI_WEIGHTS } from './ai-weights.js';
 import { searchBestAction } from './expert.js';
@@ -392,7 +392,7 @@ export function analyzeDeck(heroId, deckList, opts = {}) {
       }
     } else {
       for (let i = 0; i < games; i++) {
-        const enemyHero = CLASSES[(i + (opts.seed || 1)) % CLASSES.length];
+        const enemyHero = HS_HERO_IDS[(i + (opts.seed || 1)) % HS_HERO_IDS.length];
         const enemyDeck = buildDeck(enemyHero, (opts.seed || 1) * 131 + i * 7 + 3);
         const state = createBattle({
           heroId: heroId || 'blade', enemyHeroId: enemyHero, seed: (opts.seed || 1) * 977 + i * 53 + 11,

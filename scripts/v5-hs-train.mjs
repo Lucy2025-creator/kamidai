@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { AI_WEIGHTS } from '../src/v5/ai-weights.js';
 import { chooseAction, simulateMatchup, autoPlayBattle } from '../src/v5/ai.js';
 import { createBattle, applyAction } from '../src/v5/engine.js';
-import { CLASSES, STARTER_DECKS, HEROES } from '../src/v5/cards.js';
+import { HS_HERO_IDS, STARTER_DECKS, HEROES } from '../src/v5/cards.js';
 import { registerHsEnv } from '../src/v5/hs-registry.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,7 +34,7 @@ const BOUNDS = {
 };
 const setW = (w) => { for (const k of KEYS) AI_WEIGHTS[k] = w[k]; };
 
-const starterPool = CLASSES.map((h) => ({ heroId: h, deck: (STARTER_DECKS[h] || []).map((id) => ({ cardId: id, upgraded: false })), name: `KAMIDAI·${HEROES[h]?.short || h}`, format: 'kamidai' }));
+const starterPool = HS_HERO_IDS.map((h) => ({ heroId: h, deck: (STARTER_DECKS[h] || []).map((id) => ({ cardId: id, upgraded: false })), name: `KAMIDAI·${HEROES[h]?.short || h}`, format: 'hs' }));
 
 // 混合对局池：环境卡组（标准/狂野/各期）为主 + KAMIDAI 五职业起始牌组
 function makeMatchups(seedBase, count, mode = 'train') {

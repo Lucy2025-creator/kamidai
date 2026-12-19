@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createBattle, applyAction, enumerateActions, cloneState, cardCost } from '../src/v5/engine.js';
-import { STARTER_DECKS, CLASSES, V5_CARDS } from '../src/v5/cards.js';
+import { STARTER_DECKS, HS_HERO_IDS, V5_CARDS } from '../src/v5/cards.js';
 import { evalState, cardRating } from '../src/v5/ai.js';
 import { stateFeatures, quickPolicyAction } from '../src/v5/expert.js';
 import { decodeDeck } from '../src/v5/deckcode.js';
@@ -24,7 +24,7 @@ const GEN_TAG = process.env.KAMIDAI_GEN_TAG || `v61-${Date.now().toString(36)}`;
 const env = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/v5/hs/env.json'), 'utf8'));
 const envDecks = (env.decks || []).filter((d) => Array.isArray(d.deck) && d.deck.length >= 20)
   .map((d) => ({ heroId: d.heroId, deck: d.deck, name: d.name, kind: 'env', weight: 2.0 }));
-const starterDecks = CLASSES.map((h) => ({ heroId: h, deck: STARTER_DECKS[h], name: 'starter:' + h, kind: 'starter', weight: 1.0 }));
+const starterDecks = HS_HERO_IDS.map((h) => ({ heroId: h, deck: STARTER_DECKS[h], name: 'starter:' + h, kind: 'starter', weight: 1.0 }));
 
 let proDecks = [];
 try {

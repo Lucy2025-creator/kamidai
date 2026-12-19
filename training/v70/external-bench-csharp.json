@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-19T20:03:50.227Z",
+  "engine": "third_party/SoloStone/engine/SabberStoneCore",
+  "modelPolicy": {
+    "requested": false,
+    "available": false,
+    "note": "HsSim model 策略尚未接入；C# HsBench --our-policy model 入口预留，当前回退 score，待主控合并后重跑。"
+  },
+  "benches": [
+    {
+      "ourPolicy": "score",
+      "opponent": "greedy",
+      "games": 128,
+      "wins": 107,
+      "losses": 21,
+      "draws": 0,
+      "winrate": 0.8359,
+      "ci95": {
+        "lower": 0.7622,
+        "upper": 0.8901
+      },
+      "avgTurns": 17.38,
+      "avgDecisionMs": 1.459,
+      "failures": 0,
+      "wallSeconds": 3.605,
+      "source": "training/v70/hsbench-score-greedy.json"
+    },
+    {
+      "ourPolicy": "score",
+      "opponent": "random",
+      "games": 128,
+      "wins": 128,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1,
+      "ci95": {
+        "lower": 0.9709,
+        "upper": 1
+      },
+      "avgTurns": 16.12,
+      "avgDecisionMs": 1.558,
+      "failures": 0,
+      "wallSeconds": 3.272,
+      "source": "training/v70/hsbench-score-random.json"
+    },
+    {
+      "ourPolicy": "greedy",
+      "opponent": "random",
+      "games": 128,
+      "wins": 112,
+      "losses": 16,
+      "draws": 0,
+      "winrate": 0.875,
+      "ci95": {
+        "lower": 0.8066,
+        "upper": 0.9216
+      },
+      "avgTurns": 17.42,
+      "avgDecisionMs": 0.001,
+      "failures": 0,
+      "wallSeconds": 0.699,
+      "source": "training/v70/hsbench-greedy-random.json"
+    },
+    {
+      "ourPolicy": "mcts",
+      "opponent": "random",
+      "games": 128,
+      "wins": 120,
+      "losses": 8,
+      "draws": 0,
+      "winrate": 0.9375,
+      "ci95": {
+        "lower": 0.8815,
+        "upper": 0.968
+      },
+      "avgTurns": 25.95,
+      "avgDecisionMs": 7.84,
+      "failures": 0,
+      "wallSeconds": 21.476,
+      "source": "training/v70/hsbench-mcts-random.json"
+    }
+  ]
+}

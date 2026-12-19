@@ -21,7 +21,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 if (!isMainThread) {
   const { createBattle, applyAction, enumerateActions, cloneState } = await import('../src/v5/engine.js');
   const { stateFeatures, quickPolicyAction, cardIsStochastic } = await import('../src/v5/expert.js');
-  const { V5_CARDS } = await import('../src/v5/cards.js');
+  const { V5_CARDS, HS_HERO_IDS } = await import('../src/v5/cards.js');
   const { DECK_DB } = await import('../src/v5/deck-db.js');
   const { RL_REWARD_CONFIG, rlPotential, rlOpeningQuality, rlLethalAvailable, rlTerminalReward, rlSigmoid } = await import('../src/v5/rl-reward.js');
 
@@ -33,10 +33,13 @@ if (!isMainThread) {
 
   function mkRng(seed) { let s = seed >>> 0 || 1; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-  // 牌库：DECK_DB 全量（env/pro/historical/starter），按来源加权
+  // 牌库：DECK_DB 全量（env/pro/historical/starter），按来源加权；仅保留炉石原版 11 职业
+  const HERO_SET = new Set(HS_HERO_IDS);
   const decks = [];
   for (const d of DECK_DB || []) {
     if (!d || !d.heroId || !Array.isArray(d.cards) || d.cards.length < 20) continue;
+    // 防御：训练池只收炉石原版 11 职业，自创主将（blade/shrine/oni/onmyo/shinobi）不得进入自对弈/强化学习样本
+    if (!HERO_SET.has(d.heroId)) continue;
     const w = weights ? (weights[d.source] || 1) : ({ env: 2.0, pro: 3.0, historical: 1.2, starter: 0.6 }[d.source] || 1.0);
     decks.push({ heroId: d.heroId, cards: d.cards, w });
   }
@@ -213,9 +216,11 @@ if (!isMainThread) {
 const { RL_REWARD_CONFIG, rlSigmoid } = await import('../src/v5/rl-reward.js');
 const { createBattle, applyAction, enumerateActions, cloneState } = await import('../src/v5/engine.js');
 const { stateFeatures, quickPolicyAction } = await import('../src/v5/expert.js');
-const { V5_CARDS } = await import('../src/v5/cards.js');
+const { V5_CARDS, HS_HERO_IDS } = await import('../src/v5/cards.js');
 const { DECK_DB } = await import('../src/v5/deck-db.js');
 const EXPERT_MOD = await import('../src/v5/expert-weights.js').catch(() => null);
+// 炉石原版 11 职业；自创职业（blade/shrine/oni/onmyo/shinobi）不进入训练/评测牌池
+const HERO_SET = new Set(HS_HERO_IDS);
 
 function parseArgs(argv) {
   const out = {};
@@ -259,7 +264,7 @@ function initialVModel() {
 }
 function fnv(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; }
 
-const allDecks = (DECK_DB || []).filter((d) => d && d.heroId && Array.isArray(d.cards) && d.cards.length >= 20);
+const allDecks = (DECK_DB || []).filter((d) => d && HERO_SET.has(d.heroId) && Array.isArray(d.cards) && d.cards.length >= 20);
 const holdout = allDecks.filter((d) => fnv(d.heroId + ':' + d.cards.slice().sort().join(',')) % 5 === 0);
 const evalDecks = holdout.length >= 6 ? holdout : allDecks.slice(0, 24);
 

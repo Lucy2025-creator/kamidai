@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createBattle, cloneState, applyAction, enumerateActions, makeCardInstance, other } from '../src/v5/engine.js';
-import { V5_CARDS, V5_CARD_LIST, STARTER_DECKS, CLASSES } from '../src/v5/cards.js';
+import { V5_CARDS, V5_CARD_LIST, STARTER_DECKS, HS_HERO_IDS, KAMIDAI_CLASSES } from '../src/v5/cards.js';
 import {
   stateFeatures, determinizeHidden, expertChooseAction, strongChooseAction, analyzeBestMove, findLethalLine,
   recommendMulligan, estimateWinrate, staticWinProb, STRONG_AI_PROFILE, cardIsStochastic, cardFaceDamage,
@@ -44,7 +44,8 @@ console.log('■ 1. 统一卡组数据库（历史流派扩展）');
   const hist = DECK_DB.filter((d) => d.source === 'historical');
   ok(hist.length >= 80, `历史流派牌组 >= 80 套（实际 ${hist.length}）`);
   const heroes = new Set(DECK_DB.map((d) => d.heroId));
-  ok(CLASSES.every((h) => heroes.has(h)), '全部 16 个职业（含 11 个炉石职业）都有可用牌组');
+  ok(HS_HERO_IDS.every((h) => heroes.has(h)), 'DECK_DB 覆盖原版 11 职业');
+  ok(!KAMIDAI_CLASSES.some((h) => heroes.has(h)), 'DECK_DB 不含自创职业（自创主将仅保留在 UI 玩法层）');
   let badCards = 0, badLen = 0;
   for (const d of DECK_DB) { if (!Array.isArray(d.cards) || d.cards.length < 20) badLen++; for (const id of d.cards || []) if (!V5_CARDS[id]) badCards++; }
   ok(badCards === 0 && badLen === 0, `DECK_DB 所有卡牌 ID 合法、张数 >= 20（坏牌 ${badCards}，坏牌组 ${badLen}）`);

@@ -206,14 +206,14 @@ totalMs = Date.now() - t0;
 
 console.log('\n== 辅助函数直接校验 ==');
 {
-  const sample = STARTER_DECKS.onmyo || [];
+  const sample = STARTER_DECKS.mage || [];
   const rnd = analyzeRandomness(sample);
   if (typeof rnd.score !== 'number') fail('analyzeRandomness.score 非数字');
   const br = burnReach(sample);
   if (typeof br.damage !== 'number') fail('burnReach.damage 非数字');
-  const wc = detectWinConditions('onmyo', sample, {});
-  const fl = detectFatalFlaws('onmyo', sample, {});
-  const mg = buildMulliganGuide('onmyo', sample, {});
+  const wc = detectWinConditions('mage', sample, {});
+  const fl = detectFatalFlaws('mage', sample, {});
+  const mg = buildMulliganGuide('mage', sample, {});
   if (!wc.length || !fl.length) fail('detect 函数返回空');
   if (!mg.vsAggro.keep || !mg.vsControl.keep) fail('mulligan 分组缺失');
   ok('辅助函数 analyzeRandomness / burnReach / detect* / buildMulliganGuide 均可独立调用');

@@ -124,7 +124,7 @@ function randomFill(st, side) {
 // 评测数据集生成
 // ---------------------------------------------------------------------------
 function pickDecks(i) {
-  const list = DECK_DB.filter((d) => d && Array.isArray(d.cards) && d.cards.length >= 20);
+  const list = DECK_DB.filter((d) => d && HS_HERO_IDS.includes(d.heroId) && Array.isArray(d.cards) && d.cards.length >= 20);
   const a = list[(i * 3 + 1) % list.length];
   let b = list[(i * 7 + 5) % list.length];
   if (b === a) b = list[(i * 7 + 6) % list.length];

@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { V5_CARDS, CLASSES, HS_HERO_IDS } from '../src/v5/cards.js';
+import { V5_CARDS, HS_HERO_IDS } from '../src/v5/cards.js';
 import { DECK_DB } from '../src/v5/deck-db.js';
 import {
   deepAnalyzeDeck,
@@ -185,7 +185,7 @@ function analyzeOne(label, heroId, deck) {
 const rng = mulberry32(20261220);
 const decks = [];
 
-const MIXED_HEROES = ['warrior', 'mage', 'priest', 'rogue', 'hunter', 'druid', 'warlock', 'shaman', 'blade', 'onmyo'];
+const MIXED_HEROES = ['warrior', 'mage', 'priest', 'rogue', 'hunter', 'druid', 'warlock', 'shaman', 'paladin', 'demonhunter'];
 for (const h of MIXED_HEROES) {
   decks.push({ label: `mixed:${h}`, heroId: h, deck: randomDeck(rng, h, { size: 30 }) });
 }
@@ -241,7 +241,7 @@ const report = {
     passed: results.filter((r) => r.fieldsOk).length,
     failed: results.filter((r) => !r.fieldsOk).length,
     elapsedMs: results.reduce((a, r) => a + r.elapsedMs, 0),
-    heroes: CLASSES,
+    heroes: HS_HERO_IDS,
     hsHeroes: HS_HERO_IDS,
   },
   decks: results.map((r) => ({

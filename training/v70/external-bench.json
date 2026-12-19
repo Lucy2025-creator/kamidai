@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-19T20:06:38.840Z",
+  "protocol": "隐藏信息：策略只读己方手牌 + 双方公开场面；不枚举对手手牌/牌库/奥秘身份。双向换边消除先后手偏差；牌池仅炉石原版 11 职业。",
+  "ourModel": {
+    "source": "training/v70/rl-expanded/summary.json#finalVModel",
+    "cumGames": 14187273,
+    "cumSamples": 3750000,
+    "iterations": 15,
+    "note": "v70 强化学习最终价值模型",
+    "bias": 0.0626,
+    "wLen": 20
+  },
+  "opponents": [
+    {
+      "name": "random",
+      "source": "js-bot",
+      "type": "random",
+      "license": "internal KAMIDAI 实现；未并入外部开源代码（AGPL 外部项目仅离线研究引用）",
+      "available": true,
+      "games": 200,
+      "wins": 182,
+      "losses": 18,
+      "draws": 0,
+      "winrate": 0.91,
+      "ci95": {
+        "lower": 0.8622,
+        "upper": 0.9423
+      },
+      "avgTurns": 16.23,
+      "avgDecisionMs": 0.002,
+      "failures": 0,
+      "notes": "公开信息启发式/随机基线。"
+    },
+    {
+      "name": "greedy",
+      "source": "js-bot",
+      "type": "greedy",
+      "license": "internal KAMIDAI 实现；未并入外部开源代码（AGPL 外部项目仅离线研究引用）",
+      "available": true,
+      "games": 200,
+      "wins": 108,
+      "losses": 92,
+      "draws": 0,
+      "winrate": 0.54,
+      "ci95": {
+        "lower": 0.4708,
+        "upper": 0.6077
+      },
+      "avgTurns": 18.34,
+      "avgDecisionMs": 0.001,
+      "failures": 0,
+      "notes": "公开信息启发式/随机基线。"
+    },
+    {
+      "name": "score",
+      "source": "js-bot",
+      "type": "score",
+      "license": "internal KAMIDAI 实现；未并入外部开源代码（AGPL 外部项目仅离线研究引用）",
+      "available": true,
+      "games": 200,
+      "wins": 71,
+      "losses": 128,
+      "draws": 1,
+      "winrate": 0.3575,
+      "ci95": {
+        "lower": 0.2943,
+        "upper": 0.426
+      },
+      "avgTurns": 18.27,
+      "avgDecisionMs": 0.005,
+      "failures": 0,
+      "notes": "1-ply 盘面评分 bot，克隆每个合法动作按公开信息估值。"
+    },
+    {
+      "name": "mcts",
+      "source": "js-bot",
+      "type": "mcts",
+      "license": "internal KAMIDAI 实现；未并入外部开源代码（AGPL 外部项目仅离线研究引用）",
+      "available": true,
+      "games": 200,
+      "wins": 141,
+      "losses": 59,
+      "draws": 0,
+      "winrate": 0.705,
+      "ci95": {
+        "lower": 0.6384,
+        "upper": 0.7639
+      },
+      "avgTurns": 18.07,
+      "avgDecisionMs": 0.035,
+      "failures": 0,
+      "notes": "简化 MCTS：预算 8 playout/决策，公开启发式 rollout；未实现后验确定化与节点共享。"
+    }
+  ],
+  "jsTraining": {
+    "performed": true,
+    "episodes": 160,
+    "epochs": 4,
+    "lr": 0.05,
+    "samples": 160,
+    "model": {
+      "bias": 0.19573,
+      "wLen": 20
+    },
+    "modelFile": "training/v70/candidate-value-model.json",
+    "baselineWinrate": {
+      "random": 0.91,
+      "greedy": 0.54,
+      "score": 0.3575,
+      "mcts": 0.705
+    },
+    "candidateWinrate": {
+      "random": 0.92,
+      "greedy": 0.46,
+      "score": 0.22,
+      "mcts": 0.695
+    },
+    "delta": {
+      "random": 0.01,
+      "greedy": -0.08,
+      "score": -0.1375,
+      "mcts": -0.01
+    },
+    "note": "小规模自对弈 + 陪练混合采样拟合的逻辑回归价值模型；样本量小、陪练池偏弱，delta 不构成统计显著结论。"
+  },
+  "limitations": [
+    "JS 陪练池为启发式/简化搜索，强度远低于完整职业 AI；胜率仅作内部相对参照，不代表天梯水平。",
+    "mcts 为公开信息简化版：固定 playout 预算、贪心 rollout，未实现后验确定化、信念采样加权与跨局面节点共享。",
+    "对抗训练样本规模有限（见 jsTraining.episodes/samples），未做显著性检验；候选模型前后 delta 可能在噪声范围内。",
+    "外部开源项目（AGPL-3.0 / 无许可 C++）未并入发布代码：HearthPilot 检查点需 PyTorch 推理服务 + 自带 FasterStone 引擎；peter1591 为独立 C++ 引擎且本机无 g++/MSVC；2018/2020 SabberStone 工程目标 netcoreapp2.0/2.1，本机 SDK 不可用。详见 docs/v70-external-ai.md。",
+    "HsSim model 策略尚未接入：C# HsBench 的 --our-policy model 入口预留，当前回退 score；待主控合并 HsSim model 后重跑 C# 侧评测。"
+  ],
+  "elapsedSec": 90
+}

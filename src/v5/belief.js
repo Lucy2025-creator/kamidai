@@ -2,7 +2,7 @@
 // 纯同步、无 DOM / Node 依赖；只 import cards.js / deck-db.js / engine.js。
 // 推断只使用公开信息：对手职业、已公开打出的牌（含衍生物）、场上明牌、手牌/牌库/奥秘张数、回合/水晶/疲劳。
 // 绝不读取 foe.hand / foe.deck / foe.heroCard / foe.secrets[i].cardId 等隐藏字段。
-import { V5_CARDS, V5_CARD_LIST } from './cards.js';
+import { V5_CARDS, V5_CARD_LIST, HS_HERO_IDS } from './cards.js';
 import { DECK_DB } from './deck-db.js';
 import { other } from './engine.js';
 
@@ -28,6 +28,8 @@ export function prepareIndex() {
   const byHero = new Map();
   for (const d of DECK_DB) {
     if (!d || !d.heroId || !Array.isArray(d.cards)) continue;
+    // 推断/分析数据池只收炉石原版 11 职业；自创主将仅保留在 UI 玩法层
+    if (!HS_HERO_IDS.includes(d.heroId)) continue;
     const count = new Map();
     const unique = [];
     for (const id of d.cards) {

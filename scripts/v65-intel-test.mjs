@@ -148,7 +148,7 @@ console.log('\n[6] 奥秘采样');
   ok(secrets.every((x) => x && typeof x.cardId === 'string' && typeof x.name === 'string' && Array.isArray(x.effects)),
     '奥秘结构 {cardId,name,when,effects} 合法');
   ok(secrets.every((x) => V5_CARDS[x.cardId]?.secret), '采样结果确为奥秘牌');
-  const empty = sampleOpponentSecrets('blade', [], rng, 0);
+  const empty = sampleOpponentSecrets('mage', [], rng, 0);
   ok(Array.isArray(empty) && empty.length === 0, 'count=0 返回空数组');
 }
 

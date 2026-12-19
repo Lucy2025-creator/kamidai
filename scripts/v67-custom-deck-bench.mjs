@@ -16,7 +16,7 @@ const OUT_FILE = path.join(OUT_DIR, 'custom-deck-bench.json');
 const rng = mulberry32(20261220);
 const plans = [];
 
-const MIXED_HEROES = ['warrior', 'mage', 'priest', 'rogue', 'hunter', 'druid', 'warlock', 'shaman', 'paladin', 'blade', 'onmyo', 'shinobi'];
+const MIXED_HEROES = ['warrior', 'mage', 'priest', 'rogue', 'hunter', 'druid', 'warlock', 'shaman', 'paladin', 'demonhunter'];
 for (const h of MIXED_HEROES) {
   plans.push({ label: `mixed:${h}`, heroId: h, deck: randomDeck(rng, h, { size: 30 }) });
 }

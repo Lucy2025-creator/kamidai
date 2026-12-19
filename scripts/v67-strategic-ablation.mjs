@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createBattle, applyAction, enumerateActions, cloneState } from '../src/v5/engine.js';
+import { HS_HERO_IDS } from '../src/v5/cards.js';
 import { DECK_DB } from '../src/v5/deck-db.js';
 import { expertChooseAction, strongChooseAction, quickPolicyAction } from '../src/v5/expert.js';
 import { twoLevelChooseAction } from '../src/v5/strategic.js';
@@ -29,7 +30,7 @@ function mkRng(seed) { let s = seed >>> 0 || 1; return () => { s = (s + 0x6D2B79
 function fnv1a(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; }
 
 // ---------------------------------------------------------------- 牌库切分（与 v65-mastery-train 同协议）
-const uniqueDecks = (DECK_DB || []).filter((d) => d && d.heroId && Array.isArray(d.cards) && d.cards.length >= 20)
+const uniqueDecks = (DECK_DB || []).filter((d) => d && d.heroId && HS_HERO_IDS.includes(d.heroId) && Array.isArray(d.cards) && d.cards.length >= 20)
   .map((d) => ({ heroId: d.heroId, deck: d.cards, name: d.name || d.id, id: d.id, source: d.source }));
 const holdoutDecks = [], trainDecks = [];
 for (const d of uniqueDecks) {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T18:47:37.746Z",
+  "generatedAt": "2026-12-19T20:03:52.356Z",
   "sampleDefinition": {
     "decisionSample": "每局 actions 数之和（每次选定一个合法任务）—— SoloStone 引擎口径",
     "positionSample": "每局 turns 数之和（每个回合一个局面）—— SoloStone 引擎口径",
@@ -92,61 +92,93 @@
         "rlExpanded": 600000
       },
       "notes": "SoloStone 隐藏信息对局由 greedy 策略驱动，样本回流仅作牌组先验/校准，未逐决策驱动 JS 价值网；全局-局部消融 360 局与自定义卡组基准 192 局均为评测局数，计入 evalGames。"
+    },
+    "v70": {
+      "version": "v7.0",
+      "sources": [
+        "training/v70/rl-expanded/summary.json",
+        "training/v70/unseen-hidden-eval.json",
+        "training/v70/external-bench.json"
+      ],
+      "trainingGames": {
+        "rlExpanded": 2040000,
+        "jsSparringPostTrain": 160
+      },
+      "ablationGames": 0,
+      "evalGames": {
+        "hiddenUnseenHeadToHead": 2400,
+        "externalBenchmark": 800,
+        "externalBenchmarkCsharpBaseline": 512
+      },
+      "decisionSamples": null,
+      "positionSamples": null,
+      "valueSamples": {
+        "rlExpanded": 600000,
+        "jsSparringPostTrain": 160
+      },
+      "notes": "未发现 training/v70/ss-model-stats.json：SoloStone 隐藏信息对局仍为 v6.7 的 32,000 局 greedy（已计入 v67 分节），本批无模型策略新增局数。 JS 陪练混合微调 160 episodes / 4 epochs / 160 样本；样本量小、陪练池偏弱，delta 不构成统计显著结论（见 external-bench.json jsTraining.note）。"
     }
   },
   "totals": {
-    "trainingGamesTotal": 22456223,
+    "trainingGamesTotal": 24496383,
     "ablationGamesTotal": 900000,
-    "evalGamesTotal": 8792,
-    "cumulativeGames": 23365015,
+    "evalGamesTotal": 12504,
+    "cumulativeGames": 25408887,
     "decisionSamplesTotal": 3048952,
     "positionSamplesTotal": 843453,
-    "valueSamplesTotal": 4824478,
+    "valueSamplesTotal": 5424638,
     "breakdown": {
       "training": {
         "rl": 20307273,
         "solostoneLoop": 28800,
         "expertSelfPlay": 48150,
-        "total": 22456223,
-        "rlExpanded": 2040000,
+        "rlExpanded": 4080000,
         "solostoneHiddenA": 2000,
-        "solostoneHiddenExpanded": 30000
+        "solostoneHiddenExpanded": 30000,
+        "jsSparringPostTrain": 160,
+        "total": 24496383
       },
       "eval": {
         "solostoneHeldOut": 1800,
         "expertUnseen": 400,
         "ablationFinal": 600,
-        "total": 8792,
         "finalHeadToHead": 960,
         "evalBase": 100,
         "perIterEvals": 2100,
         "globalLocalAblation": 360,
         "customDeckBench": 192,
         "intelRevealEval": 120,
-        "hiddenUnseenHeadToHead": 2160
+        "hiddenUnseenHeadToHead": 4560,
+        "externalBenchmark": 800,
+        "externalBenchmarkCsharpBaseline": 512,
+        "total": 12504
       },
       "decisionSamples": {
         "solostoneLoop": 1185141,
-        "total": 3048952,
         "solostoneHiddenA": 115764,
-        "solostoneHiddenExpanded": 1748047
+        "solostoneHiddenExpanded": 1748047,
+        "total": 3048952
       },
       "positionSamples": {
         "solostoneLoop": 306392,
-        "total": 843453,
         "solostoneHiddenA": 33353,
-        "solostoneHiddenExpanded": 503708
+        "solostoneHiddenExpanded": 503708,
+        "total": 843453
       },
       "valueSamples": {
         "rl": 3350000,
         "expertSelfPlay": 874478,
-        "total": 4824478,
-        "rlExpanded": 600000
+        "rlExpanded": 1200000,
+        "jsSparringPostTrain": 160,
+        "total": 5424638
       }
     }
   },
   "notes": [
     "数字全部来自 training/ 下实际产物；缺失口径在对应字段置 null 并说明，未做估算编造。",
-    "旧 v6.5 账本把消融 900,000 局并入总局数；本账本将 ablationGames 单列，cumulativeGames = training + ablation + eval 三类合计。"
+    "旧 v6.5 账本把消融 900,000 局并入总局数；本账本将 ablationGames 单列，cumulativeGames = training + ablation + eval 三类合计。",
+    "v70 分节由 scripts/v70-training-report.mjs 追加；SoloStone 模型策略局数仅在 ss-model-stats.json 存在时计入。",
+    "v70 分节由 scripts/v70-training-report.mjs 追加；SoloStone 模型策略局数仅在 ss-model-stats.json 存在时计入。",
+    "v70 分节由 scripts/v70-training-report.mjs 追加；SoloStone 模型策略局数仅在 ss-model-stats.json 存在时计入。"
   ]
 }

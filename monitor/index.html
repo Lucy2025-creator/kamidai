@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KAMIDAI 实时对局 / 训练监控</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⛨</span>
+      <div>
+        <h1>KAMIDAI 实时监控面板</h1>
+        <span class="sub">AI 对局直播 · 决策解释 · 训练指标 · 单局回放</span>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <span id="sourceBadge" class="badge">来源：-</span>
+      <span id="weightsChip" class="badge">权重 -</span>
+      <label class="switch">
+        <input type="checkbox" id="godView" />
+        <span>上帝视角（调试，默认关闭）</span>
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="followLive" checked />
+        <span>跟随直播</span>
+      </label>
+      <select id="modeSwitch" title="训练流 / 单局回放">
+        <option value="live">训练流（实时事件）</option>
+        <option value="replay">单局回放</option>
+      </select>
+      <select id="replaySelect" title="选择回放对局" hidden></select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 对局直播区 -->
+    <section class="panel board-panel">
+      <div class="panel-head">
+        <h2>对局棋盘</h2>
+        <span id="turnBadge" class="badge">回合 -</span>
+      </div>
+
+      <div class="hero-row enemy" id="enemyHero">
+        <div class="hero-card">
+          <div class="hero-portrait" id="enemyPortrait">?</div>
+          <div class="hero-meta">
+            <div class="hero-name" id="enemyName">敌方英雄</div>
+            <div class="hero-hp">
+              <span class="hp" id="enemyHp">30</span>
+              <span class="armor" id="enemyArmor" hidden>🛡 0</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="mana" id="enemyMana">0/0</div>
+          <div class="weapon" id="enemyWeapon" hidden></div>
+          <div class="secrets" id="enemySecrets"></div>
+          <div class="location" id="enemyLocation" hidden></div>
+          <div class="counts" id="enemyCounts"></div>
+        </div>
+      </div>
+
+      <div class="board" id="enemyBoard"></div>
+
+      <div class="board-divider"><span id="activeBadge">当前回合：-</span></div>
+
+      <div class="board" id="playerBoard"></div>
+
+      <div class="hero-row player" id="playerHero">
+        <div class="hero-card">
+          <div class="hero-portrait" id="playerPortrait">?</div>
+          <div class="hero-meta">
+            <div class="hero-name" id="playerName">我方英雄</div>
+            <div class="hero-hp">
+              <span class="hp" id="playerHp">30</span>
+              <span class="armor" id="playerArmor" hidden>🛡 0</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="mana" id="playerMana">0/0</div>
+          <div class="weapon" id="playerWeapon" hidden></div>
+          <div class="secrets" id="playerSecrets"></div>
+          <div class="location" id="playerLocation" hidden></div>
+          <div class="counts" id="playerCounts"></div>
+        </div>
+      </div>
+
+      <div class="hand-row">
+        <div class="hand-label">我方手牌</div>
+        <div class="hand" id="playerHand"></div>
+      </div>
+      <div class="hand-row">
+        <div class="hand-label">对手手牌（仅可见张数）</div>
+        <div class="hand hand-back" id="enemyHand"></div>
+      </div>
+
+      <div class="action-log" id="actionLog" aria-live="polite"></div>
+    </section>
+
+    <!-- AI 决策解释区 -->
+    <section class="panel decision-panel">
+      <div class="panel-head">
+        <h2>AI 决策解释</h2>
+        <span class="badge" id="decisionBadge">待命中</span>
+      </div>
+      <div class="decision-summary" id="decisionSummary">
+        <p class="muted">等待对局事件……</p>
+      </div>
+      <div id="chosenCard" class="chosen-card"></div>
+
+      <h3 class="subhead">候选动作评估</h3>
+      <div class="cand-table" id="candTable">
+        <div class="cand-row head">
+          <span>候选动作</span><span>评分</span><span>胜率</span><span>推演数</span><span>耗时</span>
+        </div>
+      </div>
+
+      <h3 class="subhead">对手卡组推断后验（仅公开信息）</h3>
+      <div class="intel-box" id="intelBox">
+        <p class="muted">无已见牌信息。</p>
+      </div>
+    </section>
+
+    <!-- 监控数据区 -->
+    <section class="panel metrics-panel">
+      <div class="panel-head">
+        <h2>训练 / 对局监控数据</h2>
+        <span class="badge" id="metricsBadge">--</span>
+      </div>
+      <div class="metrics-grid" id="metricsGrid"></div>
+
+      <div class="charts">
+        <div class="chart-card">
+          <h3>胜率曲线（对快速启发式 / 对上一代）</h3>
+          <canvas id="winrateChart" width="640" height="220"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>奖励 / 损失曲线（平均回报 · 价值 logloss）</h3>
+          <canvas id="rewardChart" width="640" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="replay-controls" id="replayControls" hidden>
+        <button id="btnPrev" type="button">◀ 上一步</button>
+        <input type="range" id="replaySlider" min="0" max="0" value="0" />
+        <button id="btnNext" type="button">下一步 ▶</button>
+        <button id="btnPlay" type="button">自动播放</button>
+        <span id="replayPos">0 / 0</span>
+      </div>
+
+      <h3 class="subhead">历史对局（点击查看回放）</h3>
+      <div class="replay-history" id="replayHistory"><p class="muted">暂无历史对局。</p></div>
+    </section>
+  </main>
+
+  <!-- 卡牌详情弹窗 -->
+  <div id="cardModal" class="modal" hidden>
+    <div class="modal-card">
+      <img id="modalArt" alt="卡面" />
+      <div id="modalBody" class="modal-body"></div>
+      <button id="modalClose" type="button">关闭</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>KAMIDAI monitor · 端口 5190 · 事件通道 SSE <code>/events</code></span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

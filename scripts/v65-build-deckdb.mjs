@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STARTER_DECKS, CLASSES, V5_CARDS } from '../src/v5/cards.js';
+import { STARTER_DECKS, HS_HERO_IDS, V5_CARDS } from '../src/v5/cards.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const norm = (id) => String(id || '').replace(/\+$/, '');
@@ -23,6 +23,8 @@ const out = [];
 const seen = new Set();
 function pushDeck(d) {
   if (!d || !d.heroId || !Array.isArray(d.cards)) return;
+  // 训练/评测/推断/分析数据池只收炉石原版 11 职业；自创主将（blade/shrine/oni/onmyo/shinobi）仅保留在游戏 UI 玩法层
+  if (!HS_HERO_IDS.includes(d.heroId)) return;
   const cards = d.cards.map(norm).filter(valid);
   if (cards.length < 20) return;
   const key = d.heroId + ':' + cards.slice().sort().join(',');
@@ -89,7 +91,7 @@ console.log('[deck-db] historical +', out.length - beforeHist);
 
 // 4) 职业起始牌组（兜底低权重）
 const beforeStarter = out.length;
-for (const h of CLASSES) {
+for (const h of HS_HERO_IDS) {
   const deck = STARTER_DECKS[h] || [];
   if (deck.length >= 10) pushDeck({ id: 'starter_' + h, name: '起始:' + h, heroId: h, archetype: 'midrange', era: 'starter', format: 'starter', year: 0, source: 'starter', cards: deck });
 }

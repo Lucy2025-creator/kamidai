@@ -1,0 +1,440 @@
+{
+  "generatedAt": "2026-12-19T20:03:52.356Z",
+  "version": "v7.0 RL 阶段报告（续跑扩容 + 隐藏信息重评）",
+  "rlExpanded": {
+    "source": "training/v70/rl-expanded/summary.json",
+    "resumedFrom": "training/v67/rl-expanded/state.json（iter=13, cumGames=12,147,273）",
+    "targetGames": 15300000,
+    "iterations": 15,
+    "workers": 20,
+    "elapsedSec": 11859,
+    "cumGames": 14187273,
+    "cumSamples": 3750000,
+    "addedGames": 2040000,
+    "addedValueSamples": 600000,
+    "history": [
+      {
+        "iter": 14,
+        "games": 1020000,
+        "cumGames": 13167273,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.7048,
+        "winrateVsQuick": 0.56,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5134,
+        "valueLoglossAfter": 0.5132,
+        "elapsedSec": 819,
+        "throughput": 1245,
+        "firstPlayerWinrate": 0.542
+      },
+      {
+        "iter": 15,
+        "games": 1020000,
+        "cumGames": 14187273,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.7027,
+        "winrateVsQuick": 0.56,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.514,
+        "valueLoglossAfter": 0.5139,
+        "elapsedSec": 849,
+        "throughput": 1202,
+        "firstPlayerWinrate": 0.541
+      }
+    ]
+  },
+  "deckPool": {
+    "note": "训练/评测牌池仅保留炉石原版 11 职业（warrior,mage,paladin,hunter,druid,rogue,shaman,warlock,priest,demonhunter,deathknight）；本批过滤掉 5 套自创职业 starter：blade、shrine、oni、onmyo、shinobi。",
+    "dropped": [
+      "blade",
+      "shrine",
+      "oni",
+      "onmyo",
+      "shinobi"
+    ],
+    "retainedDecks": 199
+  },
+  "solostoneModel": {
+    "available": false,
+    "note": "未发现 ss-model-stats.json；SoloStone 隐藏信息训练仍为 v6.7 greedy 32,000 局。"
+  },
+  "externalBench": {
+    "available": true,
+    "rows": [
+      {
+        "opponent": "random",
+        "games": 200,
+        "candWins": 182,
+        "baseWins": 18,
+        "draws": 0,
+        "winrate": 0.91,
+        "ci95Lower": 0.8622,
+        "ci95Upper": 0.9423,
+        "policy": "random"
+      },
+      {
+        "opponent": "greedy",
+        "games": 200,
+        "candWins": 108,
+        "baseWins": 92,
+        "draws": 0,
+        "winrate": 0.54,
+        "ci95Lower": 0.4708,
+        "ci95Upper": 0.6077,
+        "policy": "greedy"
+      },
+      {
+        "opponent": "score",
+        "games": 200,
+        "candWins": 71,
+        "baseWins": 128,
+        "draws": 1,
+        "winrate": 0.3575,
+        "ci95Lower": 0.2943,
+        "ci95Upper": 0.426,
+        "policy": "score"
+      },
+      {
+        "opponent": "mcts",
+        "games": 200,
+        "candWins": 141,
+        "baseWins": 59,
+        "draws": 0,
+        "winrate": 0.705,
+        "ci95Lower": 0.6384,
+        "ci95Upper": 0.7639,
+        "policy": "mcts"
+      }
+    ],
+    "totalGames": 800,
+    "source": "training/v70/external-bench.json",
+    "note": null,
+    "ourModel": {
+      "source": "training/v70/rl-expanded/checkpoint-iter-14.json#vModel",
+      "cumGames": 13167273,
+      "cumSamples": null,
+      "iterations": 14,
+      "note": "v70 checkpoint 价值模型（summary 未落盘，回退 checkpoint）",
+      "bias": 0.06067,
+      "wLen": 20
+    },
+    "jsTraining": {
+      "performed": true,
+      "episodes": 160,
+      "epochs": 4,
+      "lr": 0.05,
+      "samples": 160,
+      "model": {
+        "bias": 0.18973,
+        "wLen": 20
+      },
+      "baselineWinrate": {
+        "random": 0.91,
+        "greedy": 0.54,
+        "score": 0.3575,
+        "mcts": 0.705
+      },
+      "candidateWinrate": {
+        "random": 0.915,
+        "greedy": 0.455,
+        "score": 0.22,
+        "mcts": 0.7
+      },
+      "delta": {
+        "random": 0.005,
+        "greedy": -0.085,
+        "score": -0.1375,
+        "mcts": -0.005
+      },
+      "note": "小规模自对弈 + 陪练混合采样拟合的逻辑回归价值模型；样本量小、陪练池偏弱，delta 不构成统计显著结论。"
+    },
+    "limitations": [
+      "JS 陪练池为启发式/简化搜索，强度远低于完整职业 AI；胜率仅作内部相对参照，不代表天梯水平。",
+      "mcts 为公开信息简化版：固定 playout 预算、贪心 rollout，未实现后验确定化、信念采样加权与跨局面节点共享。",
+      "对抗训练样本规模有限（见 jsTraining.episodes/samples），未做显著性检验；候选模型前后 delta 可能在噪声范围内。",
+      "外部开源项目（AGPL-3.0 / 无许可 C++）未并入发布代码：HearthPilot 检查点需 PyTorch 推理服务 + 自带 FasterStone 引擎；peter1591 为独立 C++ 引擎且本机无 g++/MSVC；2018/2020 SabberStone 工程目标 netcoreapp2.0/2.1，本机 SDK 不可用。详见 docs/v70-external-ai.md。",
+      "HsSim model 策略尚未接入：C# HsBench 的 --our-policy model 入口预留，当前回退 score；待主控合并 HsSim model 后重跑 C# 侧评测。"
+    ]
+  },
+  "externalBenchCsharp": {
+    "available": true,
+    "rows": [
+      {
+        "opponent": "score vs greedy",
+        "games": 128,
+        "candWins": 107,
+        "baseWins": 21,
+        "draws": 0,
+        "winrate": 0.8359,
+        "ci95Lower": 0.7622,
+        "ci95Upper": 0.8901,
+        "policy": "score"
+      },
+      {
+        "opponent": "score vs random",
+        "games": 128,
+        "candWins": 128,
+        "baseWins": 0,
+        "draws": 0,
+        "winrate": 1,
+        "ci95Lower": 0.9709,
+        "ci95Upper": 1,
+        "policy": "score"
+      },
+      {
+        "opponent": "greedy vs random",
+        "games": 128,
+        "candWins": 112,
+        "baseWins": 16,
+        "draws": 0,
+        "winrate": 0.875,
+        "ci95Lower": 0.8066,
+        "ci95Upper": 0.9216,
+        "policy": "greedy"
+      },
+      {
+        "opponent": "mcts vs random",
+        "games": 128,
+        "candWins": 120,
+        "baseWins": 8,
+        "draws": 0,
+        "winrate": 0.9375,
+        "ci95Lower": 0.8815,
+        "ci95Upper": 0.968,
+        "policy": "mcts"
+      }
+    ],
+    "modelPolicyAvailable": false,
+    "note": "HsSim model 策略尚未接入；C# HsBench --our-policy model 入口预留，当前回退 score，待主控合并后重跑。",
+    "totalGames": 512
+  },
+  "jsTraining": {
+    "episodes": 160,
+    "epochs": 4,
+    "lr": 0.05,
+    "samples": 160,
+    "baselineWinrate": {
+      "random": 0.91,
+      "greedy": 0.54,
+      "score": 0.3575,
+      "mcts": 0.705
+    },
+    "candidateWinrate": {
+      "random": 0.915,
+      "greedy": 0.455,
+      "score": 0.22,
+      "mcts": 0.7
+    },
+    "delta": {
+      "random": 0.005,
+      "greedy": -0.085,
+      "score": -0.1375,
+      "mcts": -0.005
+    },
+    "note": "小规模自对弈 + 陪练混合采样拟合的逻辑回归价值模型；样本量小、陪练池偏弱，delta 不构成统计显著结论。"
+  },
+  "unseenHiddenEval": {
+    "pairs": 240,
+    "evalDecks": 32,
+    "matchups": {
+      "candVsInitial": {
+        "games": 480,
+        "candWins": 240,
+        "baseWins": 240,
+        "draws": 0,
+        "winrate": 0.5,
+        "ci95HalfWidth": 0.0447,
+        "ci95Lower": 0.4553,
+        "ci95Upper": 0.5447,
+        "seedBase": 9001001
+      },
+      "candVsFixed": {
+        "games": 480,
+        "candWins": 239,
+        "baseWins": 241,
+        "draws": 0,
+        "winrate": 0.4979,
+        "ci95HalfWidth": 0.0447,
+        "ci95Lower": 0.4532,
+        "ci95Upper": 0.5426,
+        "seedBase": 9001002
+      },
+      "candVsV67": {
+        "games": 480,
+        "candWins": 239,
+        "baseWins": 241,
+        "draws": 0,
+        "winrate": 0.4979,
+        "ci95HalfWidth": 0.0447,
+        "ci95Lower": 0.4532,
+        "ci95Upper": 0.5426,
+        "seedBase": 9001003
+      },
+      "candVsQuick": {
+        "games": 240,
+        "candWins": 130,
+        "baseWins": 110,
+        "draws": 0,
+        "winrate": 0.5417,
+        "ci95HalfWidth": 0.063,
+        "ci95Lower": 0.4787,
+        "ci95Upper": 0.6047,
+        "seedBase": 9001004
+      },
+      "v67VsQuick": {
+        "games": 240,
+        "candWins": 128,
+        "baseWins": 112,
+        "draws": 0,
+        "winrate": 0.5333,
+        "ci95HalfWidth": 0.0631,
+        "ci95Lower": 0.4702,
+        "ci95Upper": 0.5964,
+        "seedBase": 9001005
+      },
+      "fixedVsQuick": {
+        "games": 240,
+        "candWins": 129,
+        "baseWins": 111,
+        "draws": 0,
+        "winrate": 0.5375,
+        "ci95HalfWidth": 0.0631,
+        "ci95Lower": 0.4744,
+        "ci95Upper": 0.6006,
+        "seedBase": 9001006
+      },
+      "initialVsQuick": {
+        "games": 240,
+        "candWins": 142,
+        "baseWins": 98,
+        "draws": 0,
+        "winrate": 0.5917,
+        "ci95HalfWidth": 0.0622,
+        "ci95Lower": 0.5295,
+        "ci95Upper": 0.6539,
+        "seedBase": 9001007
+      }
+    },
+    "recommendation": {
+      "replaceExpertWeights": false,
+      "criterion": "v7.0 expanded 对当前部署 expert-weights.js 初始模型胜率 ≥55% 且 95% Wald 置信区间下界 >50%；否则保留原专家权重。",
+      "observed": {
+        "winrate": 0.5,
+        "ci95Lower": 0.4553,
+        "ci95Upper": 0.5447,
+        "games": 480
+      },
+      "rationale": "v7.0 expanded 相对当前专家权重未达到统计显著的胜率提升（胜率不足 55% 或 CI 下界未过 50%），建议保留 expert-weights.js，不做替换。",
+      "note": "本脚本仅做评估；未修改 src/v5/expert-weights.js 或任何 src/ 文件。"
+    }
+  },
+  "priorIntelReference": {
+    "source": "training/v67/intel-eval.json",
+    "final": {
+      "games": 120,
+      "top1": 0.2667,
+      "top5": 0.325,
+      "entropy": 3.0333,
+      "accuracy": 0.2667,
+      "recall": 0.3933,
+      "jaccard": 0.3443
+    },
+    "gap": {
+      "snapshots": 80,
+      "rollouts": 2,
+      "beliefWinrate": 0.65,
+      "oracleWinrate": 0.7813,
+      "randomWinrate": 0.5875,
+      "gapOracleBelief": 0.1313,
+      "inferenceValue": 0.0625,
+      "note": "贪心静态策略推演到终局的小样本胜率；oracle 为真实牌表对填的上界，belief 为公开后验确定化，random 为职业回退池随机。gap 为推断质量代理指标，不等同天梯真实胜率。"
+    },
+    "note": "v6.7 推断指标沿用，未在本批重跑。"
+  },
+  "recommendation": {
+    "replaceExpertWeights": false,
+    "status": "external-below-threshold",
+    "localEval": {
+      "replaceExpertWeights": false,
+      "criterion": "v7.0 expanded 对当前部署 expert-weights.js 初始模型胜率 ≥55% 且 95% Wald 置信区间下界 >50%；否则保留原专家权重。",
+      "observed": {
+        "winrate": 0.5,
+        "ci95Lower": 0.4553,
+        "ci95Upper": 0.5447,
+        "games": 480
+      },
+      "rationale": "v7.0 expanded 相对当前专家权重未达到统计显著的胜率提升（胜率不足 55% 或 CI 下界未过 50%），建议保留 expert-weights.js，不做替换。",
+      "note": "本脚本仅做评估；未修改 src/v5/expert-weights.js 或任何 src/ 文件。"
+    },
+    "externalBenchAvailable": true,
+    "externalPass": false,
+    "criterion": "同时满足：① 隐藏信息未见牌组对当前部署 expert-weights 胜率 ≥55% 且 95%CI 下界 >50%；② 外部开源 AI 对手池（random/greedy/Score/MCTS 等）每对手 ≥200 局且分项 CI 通过。",
+    "rationale": "外部对手池评测未全部达到判据，保留当前专家权重。"
+  },
+  "ledger": {
+    "trainingGamesTotal": 24496383,
+    "ablationGamesTotal": 900000,
+    "evalGamesTotal": 12504,
+    "cumulativeGames": 25408887,
+    "decisionSamplesTotal": 3048952,
+    "positionSamplesTotal": 843453,
+    "valueSamplesTotal": 5424638,
+    "breakdown": {
+      "training": {
+        "rl": 20307273,
+        "solostoneLoop": 28800,
+        "expertSelfPlay": 48150,
+        "rlExpanded": 4080000,
+        "solostoneHiddenA": 2000,
+        "solostoneHiddenExpanded": 30000,
+        "jsSparringPostTrain": 160,
+        "total": 24496383
+      },
+      "eval": {
+        "solostoneHeldOut": 1800,
+        "expertUnseen": 400,
+        "ablationFinal": 600,
+        "finalHeadToHead": 960,
+        "evalBase": 100,
+        "perIterEvals": 2100,
+        "globalLocalAblation": 360,
+        "customDeckBench": 192,
+        "intelRevealEval": 120,
+        "hiddenUnseenHeadToHead": 4560,
+        "externalBenchmark": 800,
+        "externalBenchmarkCsharpBaseline": 512,
+        "total": 12504
+      },
+      "decisionSamples": {
+        "solostoneLoop": 1185141,
+        "solostoneHiddenA": 115764,
+        "solostoneHiddenExpanded": 1748047,
+        "total": 3048952
+      },
+      "positionSamples": {
+        "solostoneLoop": 306392,
+        "solostoneHiddenA": 33353,
+        "solostoneHiddenExpanded": 503708,
+        "total": 843453
+      },
+      "valueSamples": {
+        "rl": 3350000,
+        "expertSelfPlay": 874478,
+        "rlExpanded": 1200000,
+        "jsSparringPostTrain": 160,
+        "total": 5424638
+      }
+    }
+  },
+  "limitations": [
+    "小样本置信区间：头对头每组 240 对（480 局）量级，95% Wald 半宽约 ±4.5pp；差值 ±10pp 内不应过度解读。",
+    "贪心 rollout：前瞻仅 1 步、候选 K=3，中盘决策推演质量有限，胜率存在系统性偏差。",
+    "推断 gap 口径：gapOracleBelief = oracle 全知推演胜率 − 公开后验推演胜率，是推断质量代理指标，不等同天梯真实胜率。",
+    "SoloStone policy 若仍为 greedy 则无信息集搜索/多世界线采样；样本未逐决策驱动 JS 价值网。",
+    "RL 价值网存在平台期：v6.6/v6.7 各轮 vs 上一代基本 50.0%，扩容后未见统计显著棋力跃迁时不应伪造提升。",
+    "特征不含对手手牌内容（隐藏信息协议），面对手牌 Combo/斩杀只能靠公开场面威胁估算。",
+    "外部开源 AI（Score/MCTS/开源 bot）陪练对局尚未混入本批 RL 主循环；当前对手池仅为 quick/greedy 与本地模型互搏，下一步需在外部评测产出后做对抗微调并复测。"
+  ]
+}

@@ -1,7 +1,7 @@
 // KAMIDAI v5 · 卡组深度分析纯函数模块
 // 不依赖 ai.js / expert.js（避免循环依赖）；cardRating 由调用方经 ctx.cardRating 传入，缺失时用本地简化估算。
 // 入参 cards 支持 [{cardId, upgraded}] 或卡 id 字符串数组；对 1~40 张乃至空卡组都返回安全结构。
-import { V5_CARDS } from './cards.js';
+import { V5_CARDS, HS_HERO_IDS } from './cards.js';
 import { DECK_DB } from './deck-db.js';
 import {
   normalizeCards,
@@ -762,7 +762,7 @@ export function detectCombos(heroId, cards, ctx = {}) {
 
 function similarMetaDecks(heroId, cards) {
   const own = new Set(normalize(cards).counts.keys());
-  const pool = (DECK_DB || []).filter((d) => d.heroId === heroId);
+  const pool = (DECK_DB || []).filter((d) => d.heroId === heroId && HS_HERO_IDS.includes(d.heroId));
   const scored = pool.map((d) => {
     const theirs = new Set(d.cards || []);
     const inter = [...own].filter((x) => theirs.has(x)).length;

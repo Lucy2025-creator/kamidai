@@ -27,6 +27,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import HS_FULL_DATA from '../src/v5/hs-full-data.js';
+import { HS_HERO_IDS } from '../src/v5/cards.js';
 import { DECK_DB } from '../src/v5/deck-db.js';
 import {
   createBattle, applyAction, enumerateActions, makeCardInstance, applyEffects,
@@ -64,7 +65,7 @@ if (PARITY?.cards) {
 // 标准/环境牌组用到的本地卡（env 41 套 + pro 15 套并集）
 const ENV_DECK_CARDS = new Set();
 for (const d of DECK_DB || []) {
-  if (!d || (d.source !== 'env' && d.source !== 'pro')) continue;
+  if (!d || !HS_HERO_IDS.includes(d.heroId) || (d.source !== 'env' && d.source !== 'pro')) continue;
   for (const c of d.cards || []) ENV_DECK_CARDS.add(typeof c === 'string' ? c : (c?.id || c?.cardId));
 }
 

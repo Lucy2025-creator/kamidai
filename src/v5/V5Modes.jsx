@@ -612,8 +612,8 @@ function HsPanel() {
 
 // ================================================================ 构筑 / AI 分析
 function BuilderPanel({ profile, patch, toast }) {
-  const [heroId, setHeroId] = useState('blade');
-  const [cards, setCards] = useState([...STARTER_DECKS.blade]);
+  const [heroId, setHeroId] = useState('mage');
+  const [cards, setCards] = useState([...STARTER_DECKS.mage]);
   const [name, setName] = useState('我的构筑');
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');

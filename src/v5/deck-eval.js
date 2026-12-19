@@ -3,7 +3,7 @@
 // 本模块依赖 engine.js / expert.js / deck-intel.js；deck-analysis.js 只调用本模块导出的纯函数，不反向依赖，避免循环引用。
 // 所有对外返回值保证可 JSON 序列化：NaN/undefined 一律兜底为安全数字或空数组。
 
-import { V5_CARDS, poolFor } from './cards.js';
+import { V5_CARDS, poolFor, HS_HERO_IDS } from './cards.js';
 import { DECK_DB } from './deck-db.js';
 import { createBattle } from './engine.js';
 import { rolloutState } from './expert.js';
@@ -189,7 +189,7 @@ function archNote(arch) {
 
 export function selectEnvOpponents(heroId, opts = {}) {
   const maxN = Math.max(2, Math.min(8, safeNum(opts.opponentCount, 6) || 6));
-  const env = (DECK_DB || []).filter((d) => d && d.source === 'env' && Array.isArray(d.cards) && d.cards.length);
+  const env = (DECK_DB || []).filter((d) => d && d.source === 'env' && HS_HERO_IDS.includes(d.heroId) && Array.isArray(d.cards) && d.cards.length);
   if (!env.length) return [];
   const same = env.filter((d) => d.heroId === heroId);
   const pool = same.length >= maxN ? same : env;

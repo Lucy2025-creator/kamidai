@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createBattle, applyAction, enumerateActions, cloneState, cardCost } from '../src/v5/engine.js';
-import { STARTER_DECKS, CLASSES, HS_HERO_IDS, V5_CARDS, poolFor } from '../src/v5/cards.js';
+import { STARTER_DECKS, HS_HERO_IDS, V5_CARDS, poolFor } from '../src/v5/cards.js';
 import { evalState, cardRating } from '../src/v5/ai.js';
 import { stateFeatures, quickPolicyAction, classPriorRating } from '../src/v5/expert.js';
 import { decodeDeck } from '../src/v5/deckcode.js';
@@ -30,7 +30,7 @@ function fnv1a(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) {
 const env = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/v5/hs/env.json'), 'utf8'));
 const envDecks = (env.decks || []).filter((d) => Array.isArray(d.deck) && d.deck.length >= 20)
   .map((d) => ({ heroId: d.heroId, deck: d.deck, name: d.name, kind: 'env', weight: 2.0 }));
-const starterDecks = CLASSES.map((h) => ({ heroId: h, deck: STARTER_DECKS[h], name: 'starter:' + h, kind: 'starter', weight: 1.0 }));
+const starterDecks = HS_HERO_IDS.map((h) => ({ heroId: h, deck: STARTER_DECKS[h], name: 'starter:' + h, kind: 'starter', weight: 1.0 }));
 
 let proDecks = [];
 try {
@@ -68,7 +68,7 @@ for (const d of uniqueDecks) {
 // 随机合成牌组：从未在任何训练中出现过的 30 张构筑（按职业牌池 + 典型费用曲线采样）
 function makeSyntheticDecks(n, seed) {
   const rng = mkRng(seed), out = [];
-  const heroes = [...HS_HERO_IDS, ...CLASSES.filter((c) => !HS_HERO_IDS.includes(c))];
+  const heroes = HS_HERO_IDS.slice();
   const pools = new Map();
   for (const h of heroes) {
     const ids = (poolFor(h) || []).filter((id) => { const c = V5_CARDS[id]; return c && !c.token && c.type !== 'hero'; });
