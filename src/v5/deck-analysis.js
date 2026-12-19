@@ -3,6 +3,13 @@
 // 入参 cards 支持 [{cardId, upgraded}] 或卡 id 字符串数组；对 1~40 张乃至空卡组都返回安全结构。
 import { V5_CARDS } from './cards.js';
 import { DECK_DB } from './deck-db.js';
+import {
+  normalizeCards,
+  featureSignature,
+  estimateDeckWinrate,
+  analyzeArchetypeRobustness,
+  recommendReplacements,
+} from './deck-eval.js';
 
 // ---------------------------------------------------------------------------
 // 基础归一化与工具
@@ -137,7 +144,17 @@ export function analyzeRandomness(cards) {
       ? '存在一定随机性，关键对局中可利用发现定向找解，但不能把纯随机结果当作制胜保障。'
       : '随机性低，胜负主要取决于稳定构筑与节奏，随机牌只是锦上添花。';
 
-  return { total, discoverCount, randomCount, variance, score, cards: cardRows, assessment, gambleOuts: gambleOuts.slice(0, 3) };
+  const dependencyNote = score >= 66
+    ? '随机性/发现依赖度高：对局结果波动大，需保留稳定站场与解牌作为下限。'
+    : score >= 33
+      ? '存在一定随机性依赖：关键回合可借发现定向补牌，纯随机结果不宜作为制胜保障。'
+      : '随机性依赖度低：胜负主要由稳定构筑、曲线与场面交换决定。';
+
+  return {
+    total, discoverCount, randomCount, variance, score,
+    dependencyScore: score, dependencyNote,
+    cards: cardRows, assessment, gambleOuts: gambleOuts.slice(0, 3),
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -605,6 +622,141 @@ export function buildMulliganGuide(heroId, cards, ctx = {}) {
 }
 
 // ---------------------------------------------------------------------------
+// 卡组内 Combo / 配合识别
+// ---------------------------------------------------------------------------
+
+/**
+ * 识别卡组内明确的 combo 对/三卡配合、费用曲线峰值与爆发组合。
+ * 返回按 strength 降序、最多 6 条；每条含 members（角色定位）、description、evidence。
+ */
+export function detectCombos(heroId, cards, ctx = {}) {
+  const f = extract(cards);
+  const combos = Array.isArray(ctx.combos) ? ctx.combos : [];
+  const out = [];
+  const memberOf = (e, role) => ({
+    id: e.id, name: e.card.name, cost: Number(e.card.cost) || 0,
+    role, count: f.counts.get(e.id) || 1,
+  });
+
+  // 1. 法术伤害随从 + 直伤/解场法术
+  const spellDmg = f.list.filter((e) => (e.card.kw || []).includes('spellDamage'));
+  const burnSpells = f.list.filter((e) => fxOf(e.card).some((x) => x.op === 'damage' && BURN_TARGETS.has(x.t)));
+  if (spellDmg.length && burnSpells.length) {
+    out.push({
+      title: '法术伤害联动：法伤随从配合直伤法术打爆发',
+      type: 'spell-burst',
+      strength: clamp(3 + Math.min(2, spellDmg.length), 1, 5),
+      description: '法术伤害光环放大直伤/解场法术的命中伤害，凑齐随从与法术的回合可一波压低血线或返场；注意光环随从被解后法术伤害回落。',
+      evidence: [`法术伤害牌 ${spellDmg.length} 张`, `直伤法术 ${burnSpells.length} 张`, `卡组直伤合计 ${f.burn} 点`],
+      members: [
+        ...spellDmg.slice(0, 2).map((e) => memberOf(e, '法伤光环')),
+        ...burnSpells.slice(0, 2).map((e) => memberOf(e, '直伤法术')),
+      ],
+    });
+  }
+
+  // 2. 武器 + 冲锋/突袭随从（节奏压制 combo）
+  const weapons = f.list.filter((e) => e.card.type === 'weapon');
+  const charge = f.list.filter((e) => (e.card.kw || []).includes('charge') || (e.card.kw || []).includes('rush'));
+  if (weapons.length && charge.length) {
+    out.push({
+      title: '武器与冲锋随从：前期节奏抢血组合',
+      type: 'tempo',
+      strength: clamp(2 + Math.min(2, weapons.length) + (charge.length >= 2 ? 1 : 0), 1, 5),
+      description: '武器持续走脸，冲锋/突袭随从当回合压场，配合交换把对手血量快速逼进斩杀区间；注意嘲讽与解牌会切断节奏。',
+      evidence: [`武器 ${weapons.length} 把`, `冲锋/突袭 ${charge.length} 张`],
+      members: [
+        ...weapons.slice(0, 2).map((e) => memberOf(e, '武器')),
+        ...charge.slice(0, 2).map((e) => memberOf(e, '冲锋/突袭')),
+      ],
+    });
+  }
+
+  // 3. 连击（combo）机制牌 + 其他手牌
+  const comboMech = f.list.filter((e) => (e.card.combo || []).length || (e.card.mech || []).includes('COMBO'));
+  const otherCards = f.list.filter((e) => !comboMech.includes(e));
+  if (comboMech.length && otherCards.length) {
+    out.push({
+      title: '连击配合：先出铺垫牌触发连击增益',
+      type: 'combo',
+      strength: clamp(2 + Math.min(2, comboMech.length), 1, 5),
+      description: '连击牌需要本回合先使用其他牌才能解锁增益效果，起手与出牌顺序要预留铺垫；凑齐连击组件时可打出额外伤害/站场价值。',
+      evidence: [`连击机制牌 ${comboMech.length} 张`, `可铺垫手牌 ${otherCards.length} 张`],
+      members: [
+        ...comboMech.slice(0, 2).map((e) => memberOf(e, '连击核心')),
+        ...otherCards.slice(0, 1).map((e) => memberOf(e, '铺垫牌')),
+      ],
+    });
+  }
+
+  // 4. 爆发直伤簇：直伤牌 ≥3 且合计 ≥8
+  if (burnSpells.length >= 3 && f.burn >= 8) {
+    out.push({
+      title: `爆发直伤簇：${f.burn} 点法术伤害集中收尾`,
+      type: 'burst',
+      strength: clamp(2 + Math.round(f.burn / 6), 1, 5),
+      description: '卡组携带多张可直接打脸的伤害牌，中期可保留直伤一波斩杀；注意对面回血/护甲会吃掉部分斩杀线。',
+      evidence: [`直伤合计 ${f.burn} 点`, `直伤牌 ${burnSpells.length} 张`],
+      members: burnSpells.slice(0, 4).map((e) => memberOf(e, '直伤来源')),
+    });
+  }
+
+  // 5. 召唤/铺场 + 嘲讽站场（资源 combo）
+  const summoners = f.list.filter((e) => fxOf(e.card).some((x) => ['summon', 'summonCopy', 'recruit'].includes(x.op)));
+  const taunts = f.list.filter((e) => (e.card.kw || []).includes('taunt'));
+  if (summoners.length && taunts.length) {
+    out.push({
+      title: '铺场与嘲讽：召唤衍生物配合墙随从稳住场面',
+      type: 'board',
+      strength: clamp(2 + Math.min(2, summoners.length), 1, 5),
+      description: '召唤牌持续补场面，嘲讽随从挡住对面冲锋/抢血，形成站场压制；注意群体清场会同时清除衍生物与墙。',
+      evidence: [`召唤效果 ${f.summon} 次`, `嘲讽 ${taunts.length} 张`],
+      members: [
+        ...summoners.slice(0, 2).map((e) => memberOf(e, '召唤')),
+        ...taunts.slice(0, 2).map((e) => memberOf(e, '嘲讽')),
+      ],
+    });
+  }
+
+  // 6. ctx.combos 显式声明
+  for (const cb of combos.slice(0, 3)) {
+    const members = [];
+    for (const id of [cb.a, cb.b, cb.c]) {
+      if (!id) continue;
+      const entry = f.list.find((e) => e.id === id);
+      members.push(entry
+        ? memberOf(entry, 'combo 组件')
+        : { id, name: V5_CARDS[id]?.name || id, cost: Number(V5_CARDS[id]?.cost) || 0, role: 'combo 组件', count: f.counts.get(id) || 1 });
+    }
+    out.push({
+      title: cb.title || '声明 Combo：指定组件联动',
+      type: 'declared',
+      strength: 3,
+      description: cb.description || '卡组配置中显式声明的联动组合，凑齐组件时打出。',
+      evidence: [`声明组件 ${members.length} 张`],
+      members,
+    });
+  }
+
+  // 7. 曲线峰值说明
+  const peakIdx = f.curve.indexOf(Math.max(...f.curve));
+  if (f.total >= 6 && f.curve[peakIdx] >= 4) {
+    const avgCost = f.curve.reduce((a, n, i) => a + n * i, 0) / f.total;
+    out.push({
+      title: `曲线峰值：${peakIdx} 费密集（${f.curve[peakIdx]} 张）`,
+      type: 'curve',
+      strength: 2,
+      description: `卡组在 ${peakIdx} 费档位最集中，对局节奏围绕该费用段展开；留意该档位手牌的上手率与上下限衔接。`,
+      evidence: [`${peakIdx} 费 ${f.curve[peakIdx]} 张`, `平均费用 ${avgCost.toFixed(1)}`],
+      members: [],
+    });
+  }
+
+  out.sort((a, b) => b.strength - a.strength);
+  return out.slice(0, 6);
+}
+
+// ---------------------------------------------------------------------------
 // 相似环境牌组（与 DECK_DB 同职业按卡表重叠度取前 3）
 // ---------------------------------------------------------------------------
 
@@ -658,6 +810,36 @@ export function deepAnalyzeDeck(heroId, cards, ctx = {}) {
   const randomness = analyzeRandomness(cards);
   const mulligan = buildMulliganGuide(heroId, cards, c);
   const similarMetaDecksList = similarMetaDecks(heroId, cards);
+  const combosDetected = detectCombos(heroId, cards, c);
+  const recommendations = recommendReplacements(heroId, cards, fatalFlaws, f);
+  const archetypeRobustness = analyzeArchetypeRobustness(heroId, cards);
+
+  // 输入归一化记录：请求张数 / 有效张数 / 无效 id / 合法性告警
+  const norm = normalizeCards(cards);
+  const duplicatedLegendary = [];
+  for (const [id, n] of norm.counts) {
+    const cc = V5_CARDS[id];
+    if (cc && cc.rarity === 'legendary' && n > 1) duplicatedLegendary.push({ id, name: cc.name, copies: n });
+  }
+  const normalization = {
+    requestedCount: Array.isArray(cards) ? cards.length : 0,
+    validCount: norm.total,
+    invalidIds: norm.invalidIds,
+    duplicatedLegendary,
+    warnings: norm.warnings,
+  };
+
+  // 胜率粗评（可用 ctx.simulation 调参；ctx.skipWinrate=true 时跳过引擎对局，返回空安全结构）
+  let winrateEstimate;
+  if (c.skipWinrate) {
+    winrateEstimate = {
+      games: 0, wins: 0, draws: 0, losses: 0, rate: null,
+      opponents: [], confidence: { lo: null, hi: null, method: '已跳过对局估算' },
+      sampleNote: '本次分析按配置跳过了引擎自对弈胜率估算。', elapsedMs: 0, warnings: norm.warnings,
+    };
+  } else {
+    winrateEstimate = estimateDeckWinrate(heroId, cards, c.simulation || {});
+  }
 
   // 关键牌整理：按角色挑出代表牌
   const keyCards = [];
@@ -735,6 +917,11 @@ export function deepAnalyzeDeck(heroId, cards, ctx = {}) {
     winConditions,
     fatalFlaws,
     randomness,
+    combos: combosDetected,
+    recommendations,
+    archetypeRobustness,
+    winrateEstimate,
+    normalization,
     keyCards: keyCardsDedup,
     mulligan,
     similarMetaDecks: similarMetaDecksList,

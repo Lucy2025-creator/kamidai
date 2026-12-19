@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-12-19T18:46:41.192Z",
+  "protocol": "hidden-info: 特征不含对手手牌/牌库/英雄牌/奥秘身份；确定性 seed；双向换边；1 步前瞻策略；无 cardIntel。",
+  "pairs": 240,
+  "evalDecks": 32,
+  "modelSources": {
+    "exp": {
+      "source": "training/v67/rl-expanded/summary.json#finalVModel",
+      "cumGames": 12147273,
+      "cumSamples": 3150000,
+      "iterations": 13,
+      "model": {
+        "bias": 0.05897,
+        "w": [
+          0.50378,
+          0.43252,
+          0.11292,
+          0.50177,
+          0.2325,
+          0.1075,
+          0.03843,
+          0.14157,
+          0.16049,
+          0.27549,
+          0.05845,
+          0.06093,
+          0.46505,
+          0.20662,
+          0.05795,
+          0.19082,
+          0.43802,
+          0.04032,
+          0.34978,
+          0.17492
+        ]
+      }
+    },
+    "fixed": {
+      "source": "training/rl-fixed/summary.json#finalVModel",
+      "cumGames": 10107273,
+      "cumSamples": 2550000,
+      "model": {
+        "bias": 0.05559,
+        "w": [
+          0.50278,
+          0.42478,
+          0.11563,
+          0.49688,
+          0.22766,
+          0.10831,
+          0.03787,
+          0.14406,
+          0.1615,
+          0.26846,
+          0.05803,
+          0.06174,
+          0.44524,
+          0.20164,
+          0.05797,
+          0.18725,
+          0.43379,
+          0.04579,
+          0.345,
+          0.17322
+        ]
+      }
+    },
+    "initial": {
+      "source": "src/v5/expert-weights.js#EXPERT_MODEL w[0:20]",
+      "model": {
+        "bias": 0.0423,
+        "w": [
+          0.467,
+          0.4063,
+          0.1088,
+          0.4469,
+          0.2067,
+          0.1115,
+          0.0381,
+          0.1591,
+          0.1552,
+          0.2366,
+          0.0566,
+          0.0653,
+          0.3566,
+          0.1685,
+          0.0572,
+          0.1596,
+          0.4177,
+          0.069,
+          0.3323,
+          0.1578
+        ]
+      }
+    }
+  },
+  "matchups": {
+    "expVsFixed": {
+      "games": 480,
+      "candWins": 243,
+      "baseWins": 237,
+      "draws": 0,
+      "winrate": 0.5062,
+      "ci95HalfWidth": 0.0447,
+      "ci95Lower": 0.4615,
+      "ci95Upper": 0.5509,
+      "seedBase": 8801001
+    },
+    "expVsInitial": {
+      "games": 480,
+      "candWins": 237,
+      "baseWins": 243,
+      "draws": 0,
+      "winrate": 0.4938,
+      "ci95HalfWidth": 0.0447,
+      "ci95Lower": 0.4491,
+      "ci95Upper": 0.5385,
+      "seedBase": 8801002
+    },
+    "fixedVsInitial": {
+      "games": 480,
+      "candWins": 238,
+      "baseWins": 242,
+      "draws": 0,
+      "winrate": 0.4958,
+      "ci95HalfWidth": 0.0447,
+      "ci95Lower": 0.4511,
+      "ci95Upper": 0.5405,
+      "seedBase": 8801003
+    },
+    "expVsQuick": {
+      "games": 240,
+      "candWins": 136,
+      "baseWins": 104,
+      "draws": 0,
+      "winrate": 0.5667,
+      "ci95HalfWidth": 0.0627,
+      "ci95Lower": 0.504,
+      "ci95Upper": 0.6294,
+      "seedBase": 8801004
+    },
+    "fixedVsQuick": {
+      "games": 240,
+      "candWins": 127,
+      "baseWins": 113,
+      "draws": 0,
+      "winrate": 0.5292,
+      "ci95HalfWidth": 0.0632,
+      "ci95Lower": 0.466,
+      "ci95Upper": 0.5924,
+      "seedBase": 8801005
+    },
+    "initialVsQuick": {
+      "games": 240,
+      "candWins": 130,
+      "baseWins": 110,
+      "draws": 0,
+      "winrate": 0.5417,
+      "ci95HalfWidth": 0.063,
+      "ci95Lower": 0.4787,
+      "ci95Upper": 0.6047,
+      "seedBase": 8801006
+    }
+  },
+  "recommendation": {
+    "replaceExpertWeights": false,
+    "criterion": "v6.7 expanded 对 v6.6 修复版胜率 ≥55% 且 95% Wald 置信区间下界 >50%；否则保留原 v6.5 专家权重。",
+    "observed": {
+      "winrate": 0.5062,
+      "ci95Lower": 0.4615,
+      "ci95Upper": 0.5509,
+      "games": 480
+    },
+    "rationale": "v6.7 expanded 相对 v6.6 修复版未达到统计显著的胜率提升（胜率不足 55% 或 CI 下界未过 50%），建议保留原 v6.5 专家权重 expert-weights.js，不做替换。",
+    "note": "本脚本仅做评估；未修改 src/v5/expert-weights.js 或任何 src/ 文件。"
+  },
+  "elapsedSec": 19
+}

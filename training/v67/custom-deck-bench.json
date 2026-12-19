@@ -1,0 +1,2889 @@
+{
+  "meta": {
+    "time": "2026-12-19T18:01:24.607Z",
+    "node": "v22.23.2",
+    "total": 16,
+    "totalMs": 1364,
+    "avgMs": 85,
+    "neutralPoolSize": 2225,
+    "note": "胜率为小规模快速自对弈粗评（quickPolicyAction 级策略），样本量小，仅作量级参考，不代表天梯真实强度。"
+  },
+  "decks": [
+    {
+      "label": "mixed:warrior",
+      "heroId": "warrior",
+      "size": 30,
+      "elapsedMs": 150,
+      "error": null,
+      "winrate": {
+        "rate": 0.833,
+        "games": 12,
+        "wins": 10,
+        "draws": 0,
+        "losses": 2,
+        "confidence": {
+          "lo": 0.552,
+          "hi": 0.953,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "loss"
+          }
+        ]
+      },
+      "topArchetype": "control",
+      "archetypeMix": {
+        "aggro": 0.256,
+        "midrange": 0.291,
+        "control": 0.414,
+        "combo": 0.04
+      },
+      "misjudgmentRisk": {
+        "score": 0.586,
+        "level": "中",
+        "explanation": "公开信息最像 control，但仍有 59% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "spell-burst",
+          "title": "法术伤害联动：法伤随从配合直伤法术打爆发",
+          "strength": 4,
+          "members": [
+            "碧蓝幼龙",
+            "麻风侏儒",
+            "爆破龟"
+          ]
+        },
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "炸弹牛仔",
+            "玛鲁特·缚石",
+            "卑劣的脏鼠",
+            "爆破龟"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：3 费密集（5 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_core_rev_906",
+          "name": "德纳修斯大帝",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「德纳修斯大帝」。"
+        },
+        {
+          "id": "hs_core_yop_034",
+          "name": "窜逃的黑翼龙",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「窜逃的黑翼龙」。"
+        },
+        {
+          "id": "hs_time_063",
+          "name": "时光之主诺兹多姆",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「时光之主诺兹多姆」费用 3。"
+        },
+        {
+          "id": "hs_time_046",
+          "name": "赛博格族长",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「赛博格族长」费用 3。"
+        },
+        {
+          "id": "hs_ded_521",
+          "name": "最疯狂的爆破者",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「最疯狂的爆破者」。"
+        },
+        {
+          "id": "hs_etc_086",
+          "name": "强音雷象",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「强音雷象」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "random"
+      ],
+      "flaws": [
+        {
+          "title": "高费牌过多：6+ 费占比 33%",
+          "severity": "严重"
+        },
+        {
+          "title": "缺少解牌：面对铺场场面无解",
+          "severity": "严重"
+        }
+      ]
+    },
+    {
+      "label": "mixed:mage",
+      "heroId": "mage",
+      "size": 30,
+      "elapsedMs": 102,
+      "error": null,
+      "winrate": {
+        "rate": 0.917,
+        "games": 12,
+        "wins": 11,
+        "draws": 0,
+        "losses": 1,
+        "confidence": {
+          "lo": 0.646,
+          "hi": 0.985,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "aggro",
+      "archetypeMix": {
+        "aggro": 0.455,
+        "midrange": 0.204,
+        "control": 0.246,
+        "combo": 0.094
+      },
+      "misjudgmentRisk": {
+        "score": 0.545,
+        "level": "中",
+        "explanation": "公开信息最像 aggro，但仍有 55% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "spell-burst",
+          "title": "法术伤害联动：法伤随从配合直伤法术打爆发",
+          "strength": 4,
+          "members": [
+            "键盘独演者",
+            "骑士队长"
+          ]
+        },
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "白银之手教官",
+            "键盘独演者",
+            "远古之树",
+            "石头穴居人"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：3 费密集（8 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_at_001",
+          "name": "炎枪术",
+          "cost": 5,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「炎枪术」。"
+        },
+        {
+          "id": "hs_core_rev_906",
+          "name": "德纳修斯大帝",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「德纳修斯大帝」。"
+        },
+        {
+          "id": "hs_core_yop_034",
+          "name": "窜逃的黑翼龙",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「窜逃的黑翼龙」。"
+        },
+        {
+          "id": "hs_time_063",
+          "name": "时光之主诺兹多姆",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「时光之主诺兹多姆」费用 3。"
+        },
+        {
+          "id": "hs_time_046",
+          "name": "赛博格族长",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「赛博格族长」费用 3。"
+        },
+        {
+          "id": "hs_ung_955",
+          "name": "陨石术",
+          "cost": 6,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「陨石术」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "value",
+        "combo",
+        "random"
+      ],
+      "flaws": [
+        {
+          "title": "高费牌过多：6+ 费占比 27%",
+          "severity": "严重"
+        },
+        {
+          "title": "缺少 AOE：面对铺场只能逐个解",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "mixed:priest",
+      "heroId": "priest",
+      "size": 30,
+      "elapsedMs": 72,
+      "error": null,
+      "winrate": {
+        "rate": 0.75,
+        "games": 12,
+        "wins": 9,
+        "draws": 0,
+        "losses": 3,
+        "confidence": {
+          "lo": 0.468,
+          "hi": 0.911,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "loss"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "control",
+      "archetypeMix": {
+        "aggro": 0.182,
+        "midrange": 0.23,
+        "control": 0.545,
+        "combo": 0.043
+      },
+      "misjudgmentRisk": {
+        "score": 0.455,
+        "level": "中",
+        "explanation": "公开信息最像 control，但仍有 46% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "spell-burst",
+          "title": "法术伤害联动：法伤随从配合直伤法术打爆发",
+          "strength": 4,
+          "members": [
+            "幻术士",
+            "恩佐斯的触须",
+            "狂野炎术师"
+          ]
+        },
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "超脱",
+            "恩佐斯",
+            "焦油爬行者",
+            "莫什奥格执行者"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：3 费密集（12 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_loot_526",
+          "name": "黑暗之主",
+          "cost": 4,
+          "role": "mid",
+          "reason": "补强 3~4 费中坚曲线，衔接前期与中期节奏；候选「黑暗之主」。"
+        },
+        {
+          "id": "hs_tlc_248",
+          "name": "超巨摩天龙",
+          "cost": 11,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「超巨摩天龙」。"
+        },
+        {
+          "id": "hs_bt_850",
+          "name": "玛瑟里顿",
+          "cost": 4,
+          "role": "mid",
+          "reason": "补强 3~4 费中坚曲线，衔接前期与中期节奏；候选「玛瑟里顿」。"
+        },
+        {
+          "id": "hs_bt_734",
+          "name": "渊狱至尊",
+          "cost": 8,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「渊狱至尊」。"
+        },
+        {
+          "id": "hs_vac_934",
+          "name": "搁浅巨鲸",
+          "cost": 7,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「搁浅巨鲸」。"
+        },
+        {
+          "id": "hs_be_013",
+          "name": "克苏恩，帝国之眼",
+          "cost": 10,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「克苏恩，帝国之眼」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "control",
+        "combo",
+        "random",
+        "value"
+      ],
+      "flaws": [
+        {
+          "title": "整体均衡：可按环境继续微调",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "mixed:rogue",
+      "heroId": "rogue",
+      "size": 30,
+      "elapsedMs": 112,
+      "error": null,
+      "winrate": {
+        "rate": 0.917,
+        "games": 12,
+        "wins": 11,
+        "draws": 0,
+        "losses": 1,
+        "confidence": {
+          "lo": 0.646,
+          "hi": 0.985,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "loss"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "midrange",
+      "archetypeMix": {
+        "aggro": 0.367,
+        "midrange": 0.406,
+        "control": 0.14,
+        "combo": 0.087
+      },
+      "misjudgmentRisk": {
+        "score": 0.594,
+        "level": "中",
+        "explanation": "公开信息最像 midrange，但仍有 59% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "burst",
+          "title": "爆发直伤簇：11 点法术伤害集中收尾",
+          "strength": 4,
+          "members": [
+            "深坑鳄鱼",
+            "黑翼腐蚀者",
+            "铁炉堡火枪手"
+          ]
+        },
+        {
+          "type": "combo",
+          "title": "连击配合：先出铺垫牌触发连击增益",
+          "strength": 3,
+          "members": [
+            "尼斐塞特武器匠",
+            "八爪巨怪"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：1 费密集（6 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_core_rev_906",
+          "name": "德纳修斯大帝",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「德纳修斯大帝」。"
+        },
+        {
+          "id": "hs_core_yop_034",
+          "name": "窜逃的黑翼龙",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「窜逃的黑翼龙」。"
+        },
+        {
+          "id": "hs_ded_521",
+          "name": "最疯狂的爆破者",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「最疯狂的爆破者」。"
+        },
+        {
+          "id": "hs_etc_086",
+          "name": "强音雷象",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「强音雷象」。"
+        },
+        {
+          "id": "hs_be_994",
+          "name": "石头穴居人",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「石头穴居人」。"
+        },
+        {
+          "id": "hs_ded_525",
+          "name": "哥利亚，斯尼德的杰作",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「哥利亚，斯尼德的杰作」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "burn",
+        "tempo",
+        "value",
+        "random"
+      ],
+      "flaws": [
+        {
+          "title": "缺少 AOE：面对铺场只能逐个解",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "mixed:hunter",
+      "heroId": "hunter",
+      "size": 30,
+      "elapsedMs": 77,
+      "error": null,
+      "winrate": {
+        "rate": 1,
+        "games": 12,
+        "wins": 12,
+        "draws": 0,
+        "losses": 0,
+        "confidence": {
+          "lo": 0.757,
+          "hi": 1,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "aggro",
+      "archetypeMix": {
+        "aggro": 0.503,
+        "midrange": 0.377,
+        "control": 0.06,
+        "combo": 0.06
+      },
+      "misjudgmentRisk": {
+        "score": 0.497,
+        "level": "中",
+        "explanation": "公开信息最像 aggro，但仍有 50% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "spell-burst",
+          "title": "法术伤害联动：法伤随从配合直伤法术打爆发",
+          "strength": 4,
+          "members": [
+            "食人魔法师",
+            "捣蛋林精",
+            "雄鹿冲锋"
+          ]
+        },
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "跳虫",
+            "摇摆的俾格米",
+            "机械拷问者",
+            "贪睡巨龙"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：3 费密集（9 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_loot_526",
+          "name": "黑暗之主",
+          "cost": 4,
+          "role": "mid",
+          "reason": "补强 3~4 费中坚曲线，衔接前期与中期节奏；候选「黑暗之主」。"
+        },
+        {
+          "id": "hs_tlc_248",
+          "name": "超巨摩天龙",
+          "cost": 11,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「超巨摩天龙」。"
+        },
+        {
+          "id": "hs_gdb_842",
+          "name": "吞世巨虫戈姆",
+          "cost": 3,
+          "role": "mid",
+          "reason": "补强 3~4 费中坚曲线，衔接前期与中期节奏；候选「吞世巨虫戈姆」。"
+        },
+        {
+          "id": "hs_bt_850",
+          "name": "玛瑟里顿",
+          "cost": 4,
+          "role": "mid",
+          "reason": "补强 3~4 费中坚曲线，衔接前期与中期节奏；候选「玛瑟里顿」。"
+        },
+        {
+          "id": "hs_bt_734",
+          "name": "渊狱至尊",
+          "cost": 8,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「渊狱至尊」。"
+        },
+        {
+          "id": "hs_vac_934",
+          "name": "搁浅巨鲸",
+          "cost": 7,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「搁浅巨鲸」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "burn",
+        "tempo",
+        "combo",
+        "random"
+      ],
+      "flaws": [
+        {
+          "title": "过牌偏少：续航不足",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "mixed:druid",
+      "heroId": "druid",
+      "size": 30,
+      "elapsedMs": 59,
+      "error": null,
+      "winrate": {
+        "rate": 0.917,
+        "games": 12,
+        "wins": 11,
+        "draws": 0,
+        "losses": 1,
+        "confidence": {
+          "lo": 0.646,
+          "hi": 0.985,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "midrange",
+      "archetypeMix": {
+        "aggro": 0.144,
+        "midrange": 0.456,
+        "control": 0.331,
+        "combo": 0.068
+      },
+      "misjudgmentRisk": {
+        "score": 0.544,
+        "level": "中",
+        "explanation": "公开信息最像 midrange，但仍有 54% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "spell-burst",
+          "title": "法术伤害联动：法伤随从配合直伤法术打爆发",
+          "strength": 4,
+          "members": [
+            "年迈的法师",
+            "刀锋女王凯瑞甘"
+          ]
+        },
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "沼泽兽",
+            "刀锋女王凯瑞甘",
+            "沼泽兽",
+            "赛博格族长"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：3 费密集（7 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_time_063",
+          "name": "时光之主诺兹多姆",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「时光之主诺兹多姆」费用 3。"
+        },
+        {
+          "id": "hs_time_046",
+          "name": "赛博格族长",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「赛博格族长」费用 3。"
+        },
+        {
+          "id": "hs_mend_040",
+          "name": "灰烬虫",
+          "cost": 1,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「灰烬虫」费用 1。"
+        },
+        {
+          "id": "hs_time_060",
+          "name": "量子反稳定机",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「量子反稳定机」费用 3。"
+        },
+        {
+          "id": "hs_core_ung_844",
+          "name": "巨齿刀叶",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「巨齿刀叶」费用 3。"
+        },
+        {
+          "id": "hs_core_ex1_014",
+          "name": "穆克拉",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「穆克拉」费用 3。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "tempo",
+        "value",
+        "quest"
+      ],
+      "flaws": [
+        {
+          "title": "高费牌过多：6+ 费占比 30%",
+          "severity": "严重"
+        }
+      ]
+    },
+    {
+      "label": "mixed:warlock",
+      "heroId": "warlock",
+      "size": 30,
+      "elapsedMs": 116,
+      "error": null,
+      "winrate": {
+        "rate": 0.75,
+        "games": 12,
+        "wins": 9,
+        "draws": 0,
+        "losses": 3,
+        "confidence": {
+          "lo": 0.468,
+          "hi": 0.911,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "loss"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "loss"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "control",
+      "archetypeMix": {
+        "aggro": 0.177,
+        "midrange": 0.351,
+        "control": 0.438,
+        "combo": 0.034
+      },
+      "misjudgmentRisk": {
+        "score": 0.562,
+        "level": "中",
+        "explanation": "公开信息最像 control，但仍有 56% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "满意的奴隶主",
+            "人偶大师多里安",
+            "马戏团融合怪",
+            "巨怪塔迪乌斯"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：4 费密集（8 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_core_rev_906",
+          "name": "德纳修斯大帝",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「德纳修斯大帝」。"
+        },
+        {
+          "id": "hs_core_yop_034",
+          "name": "窜逃的黑翼龙",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「窜逃的黑翼龙」。"
+        },
+        {
+          "id": "hs_dino_132",
+          "name": "绝息剑龙",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「绝息剑龙」。"
+        },
+        {
+          "id": "hs_ded_521",
+          "name": "最疯狂的爆破者",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「最疯狂的爆破者」。"
+        },
+        {
+          "id": "hs_etc_086",
+          "name": "强音雷象",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「强音雷象」。"
+        },
+        {
+          "id": "hs_be_994",
+          "name": "石头穴居人",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「石头穴居人」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "burn",
+        "random",
+        "value"
+      ],
+      "flaws": [
+        {
+          "title": "缺少 AOE：面对铺场只能逐个解",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "mixed:shaman",
+      "heroId": "shaman",
+      "size": 30,
+      "elapsedMs": 75,
+      "error": null,
+      "winrate": {
+        "rate": 0.833,
+        "games": 12,
+        "wins": 10,
+        "draws": 0,
+        "losses": 2,
+        "confidence": {
+          "lo": 0.552,
+          "hi": 0.953,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "偶数萨满",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "偶数萨满",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "loss"
+          },
+          {
+            "name": "沙德沃克萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "沙德沃克萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "学者使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "学者使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "midrange",
+      "archetypeMix": {
+        "aggro": 0.124,
+        "midrange": 0.728,
+        "control": 0.148,
+        "combo": 0
+      },
+      "misjudgmentRisk": {
+        "score": 0.272,
+        "level": "低",
+        "explanation": "公开信息最像 midrange，但仍有 27% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "升腾",
+            "霍格",
+            "倔强的蜗牛",
+            "无敌"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：2 费密集（7 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_at_048",
+          "name": "治疗波",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「治疗波」费用 3。"
+        },
+        {
+          "id": "hs_time_063",
+          "name": "时光之主诺兹多姆",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「时光之主诺兹多姆」费用 3。"
+        },
+        {
+          "id": "hs_time_046",
+          "name": "赛博格族长",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「赛博格族长」费用 3。"
+        },
+        {
+          "id": "hs_time_060",
+          "name": "量子反稳定机",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「量子反稳定机」费用 3。"
+        },
+        {
+          "id": "hs_core_ung_844",
+          "name": "巨齿刀叶",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「巨齿刀叶」费用 3。"
+        },
+        {
+          "id": "hs_core_ex1_014",
+          "name": "穆克拉",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「穆克拉」费用 3。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "control",
+        "burn",
+        "value"
+      ],
+      "flaws": [
+        {
+          "title": "高费牌过多：6+ 费占比 27%",
+          "severity": "严重"
+        }
+      ]
+    },
+    {
+      "label": "mixed:paladin",
+      "heroId": "paladin",
+      "size": 30,
+      "elapsedMs": 92,
+      "error": null,
+      "winrate": {
+        "rate": 0.75,
+        "games": 12,
+        "wins": 9,
+        "draws": 0,
+        "losses": 3,
+        "confidence": {
+          "lo": 0.468,
+          "hi": 0.911,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "loss"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "loss"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "aggro",
+      "archetypeMix": {
+        "aggro": 0.398,
+        "midrange": 0.298,
+        "control": 0.304,
+        "combo": 0
+      },
+      "misjudgmentRisk": {
+        "score": 0.602,
+        "level": "高",
+        "explanation": "公开信息最像 aggro，但仍有 60% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "舍己为人",
+            "奇利亚斯豪华版3000型",
+            "分赃专员",
+            "维伦，流亡者领袖"
+          ]
+        },
+        {
+          "type": "tempo",
+          "title": "武器与冲锋随从：前期节奏抢血组合",
+          "strength": 3,
+          "members": [
+            "感知宝珠",
+            "绒绒虎"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：3 费密集（10 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_core_rev_906",
+          "name": "德纳修斯大帝",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「德纳修斯大帝」。"
+        },
+        {
+          "id": "hs_core_yop_034",
+          "name": "窜逃的黑翼龙",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「窜逃的黑翼龙」。"
+        },
+        {
+          "id": "hs_ded_521",
+          "name": "最疯狂的爆破者",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「最疯狂的爆破者」。"
+        },
+        {
+          "id": "hs_etc_086",
+          "name": "强音雷象",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「强音雷象」。"
+        },
+        {
+          "id": "hs_be_994",
+          "name": "石头穴居人",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「石头穴居人」。"
+        },
+        {
+          "id": "hs_ded_525",
+          "name": "哥利亚，斯尼德的杰作",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「哥利亚，斯尼德的杰作」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "tempo",
+        "value"
+      ],
+      "flaws": [
+        {
+          "title": "缺少 AOE：面对铺场只能逐个解",
+          "severity": "一般"
+        },
+        {
+          "title": "过牌偏少：续航不足",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "mixed:blade",
+      "heroId": "blade",
+      "size": 30,
+      "elapsedMs": 62,
+      "error": null,
+      "winrate": {
+        "rate": 0.667,
+        "games": 12,
+        "wins": 8,
+        "draws": 0,
+        "losses": 4,
+        "confidence": {
+          "lo": 0.391,
+          "hi": 0.862,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "loss"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "loss"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "loss"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "midrange",
+      "archetypeMix": {
+        "aggro": 0,
+        "midrange": 1,
+        "control": 0,
+        "combo": 0
+      },
+      "misjudgmentRisk": {
+        "score": 0,
+        "level": "低",
+        "explanation": "公开信息最像 midrange，但仍有 0% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "spell-burst",
+          "title": "法术伤害联动：法伤随从配合直伤法术打爆发",
+          "strength": 5,
+          "members": [
+            "大法师",
+            "咒术织者",
+            "唤雷",
+            "剑刃风暴"
+          ]
+        },
+        {
+          "type": "tempo",
+          "title": "武器与冲锋随从：前期节奏抢血组合",
+          "strength": 4,
+          "members": [
+            "绯月长刀",
+            "赤月浪人",
+            "假面狂欢者"
+          ]
+        },
+        {
+          "type": "combo",
+          "title": "连击配合：先出铺垫牌触发连击增益",
+          "strength": 4,
+          "members": [
+            "狙击",
+            "狙击",
+            "血色十字军战士"
+          ]
+        },
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "武士团",
+            "摇摆的俾格米",
+            "老兵",
+            "月守大将"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：3 费密集（10 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "n_giant",
+          "name": "巨人僧",
+          "cost": 8,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「巨人僧」。"
+        },
+        {
+          "id": "n_guardian",
+          "name": "守庭石像",
+          "cost": 6,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「守庭石像」。"
+        },
+        {
+          "id": "n_kitsune_queen",
+          "name": "九尾狐后",
+          "cost": 9,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「九尾狐后」。"
+        },
+        {
+          "id": "n_wall",
+          "name": "城墙",
+          "cost": 5,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「城墙」。"
+        },
+        {
+          "id": "n_bear",
+          "name": "熊武者",
+          "cost": 5,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「熊武者」。"
+        },
+        {
+          "id": "n_tengu_king",
+          "name": "天狗大将",
+          "cost": 7,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「天狗大将」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "tempo",
+        "control",
+        "burn",
+        "combo"
+      ],
+      "flaws": [
+        {
+          "title": "整体均衡：可按环境继续微调",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "mixed:onmyo",
+      "heroId": "onmyo",
+      "size": 30,
+      "elapsedMs": 54,
+      "error": null,
+      "winrate": {
+        "rate": 0.75,
+        "games": 12,
+        "wins": 8,
+        "draws": 2,
+        "losses": 2,
+        "confidence": {
+          "lo": 0.468,
+          "hi": 0.911,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "draw"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "draw"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "loss"
+          }
+        ]
+      },
+      "topArchetype": "midrange",
+      "archetypeMix": {
+        "aggro": 0,
+        "midrange": 1,
+        "control": 0,
+        "combo": 0
+      },
+      "misjudgmentRisk": {
+        "score": 0,
+        "level": "低",
+        "explanation": "公开信息最像 midrange，但仍有 0% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "burst",
+          "title": "爆发直伤簇：20 点法术伤害集中收尾",
+          "strength": 5,
+          "members": [
+            "精灵弓箭手",
+            "天雷",
+            "唤雷",
+            "不死鸟"
+          ]
+        },
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 3,
+          "members": [
+            "影分身术",
+            "熊武者",
+            "符阵守卫"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：1 费密集（7 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "y_kirin",
+          "name": "麒麟",
+          "cost": 8,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「麒麟」。"
+        },
+        {
+          "id": "n_giant",
+          "name": "巨人僧",
+          "cost": 8,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「巨人僧」。"
+        },
+        {
+          "id": "n_guardian",
+          "name": "守庭石像",
+          "cost": 6,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「守庭石像」。"
+        },
+        {
+          "id": "n_kitsune_queen",
+          "name": "九尾狐后",
+          "cost": 9,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「九尾狐后」。"
+        },
+        {
+          "id": "n_wall",
+          "name": "城墙",
+          "cost": 5,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「城墙」。"
+        },
+        {
+          "id": "n_bear",
+          "name": "熊武者",
+          "cost": 5,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「熊武者」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "burn",
+        "board",
+        "control",
+        "random"
+      ],
+      "flaws": [
+        {
+          "title": "整体均衡：可按环境继续微调",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "mixed:shinobi",
+      "heroId": "shinobi",
+      "size": 30,
+      "elapsedMs": 40,
+      "error": null,
+      "winrate": {
+        "rate": 0.833,
+        "games": 12,
+        "wins": 10,
+        "draws": 0,
+        "losses": 2,
+        "confidence": {
+          "lo": 0.552,
+          "hi": 0.953,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "loss"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "midrange",
+      "archetypeMix": {
+        "aggro": 0,
+        "midrange": 1,
+        "control": 0,
+        "combo": 0
+      },
+      "misjudgmentRisk": {
+        "score": 0,
+        "level": "低",
+        "explanation": "公开信息最像 midrange，但仍有 0% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "burst",
+          "title": "爆发直伤簇：14 点法术伤害集中收尾",
+          "strength": 4,
+          "members": [
+            "抛石鱼人",
+            "克苏恩",
+            "炽烈烬火",
+            "刃舞"
+          ]
+        },
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 3,
+          "members": [
+            "河童",
+            "熊武者",
+            "熊武者"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：2 费密集（7 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "n_giant",
+          "name": "巨人僧",
+          "cost": 8,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「巨人僧」。"
+        },
+        {
+          "id": "n_guardian",
+          "name": "守庭石像",
+          "cost": 6,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「守庭石像」。"
+        },
+        {
+          "id": "n_kitsune_queen",
+          "name": "九尾狐后",
+          "cost": 9,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「九尾狐后」。"
+        },
+        {
+          "id": "n_wall",
+          "name": "城墙",
+          "cost": 5,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「城墙」。"
+        },
+        {
+          "id": "k_oniblade",
+          "name": "鬼刃忍者",
+          "cost": 5,
+          "role": "value",
+          "reason": "按曲线与功能缺口候选「鬼刃忍者」。"
+        },
+        {
+          "id": "n_monk",
+          "name": "云游僧",
+          "cost": 4,
+          "role": "mid",
+          "reason": "补强 3~4 费中坚曲线，衔接前期与中期节奏；候选「云游僧」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "burn",
+        "control",
+        "tempo",
+        "random"
+      ],
+      "flaws": [
+        {
+          "title": "整体均衡：可按环境继续微调",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "edge:neutral-only",
+      "heroId": "mage",
+      "size": 30,
+      "elapsedMs": 94,
+      "error": null,
+      "winrate": {
+        "rate": 0.792,
+        "games": 12,
+        "wins": 9,
+        "draws": 1,
+        "losses": 2,
+        "confidence": {
+          "lo": 0.509,
+          "hi": 0.933,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "loss"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "draw"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "loss"
+          }
+        ]
+      },
+      "topArchetype": "aggro",
+      "archetypeMix": {
+        "aggro": 0.455,
+        "midrange": 0.204,
+        "control": 0.246,
+        "combo": 0.094
+      },
+      "misjudgmentRisk": {
+        "score": 0.545,
+        "level": "中",
+        "explanation": "公开信息最像 aggro，但仍有 55% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "奇利亚斯豪华版3000型",
+            "奥妮克希亚",
+            "焦油爬行者",
+            "艾瑞达蛮兵"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：3 费密集（7 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_at_001",
+          "name": "炎枪术",
+          "cost": 5,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「炎枪术」。"
+        },
+        {
+          "id": "hs_core_rev_906",
+          "name": "德纳修斯大帝",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「德纳修斯大帝」。"
+        },
+        {
+          "id": "hs_core_yop_034",
+          "name": "窜逃的黑翼龙",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「窜逃的黑翼龙」。"
+        },
+        {
+          "id": "hs_time_063",
+          "name": "时光之主诺兹多姆",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「时光之主诺兹多姆」费用 3。"
+        },
+        {
+          "id": "hs_time_046",
+          "name": "赛博格族长",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「赛博格族长」费用 3。"
+        },
+        {
+          "id": "hs_ung_955",
+          "name": "陨石术",
+          "cost": 6,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「陨石术」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "burn",
+        "random"
+      ],
+      "flaws": [
+        {
+          "title": "高费牌过多：6+ 费占比 37%",
+          "severity": "严重"
+        },
+        {
+          "title": "缺少 AOE：面对铺场只能逐个解",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "edge:short-24",
+      "heroId": "rogue",
+      "size": 24,
+      "elapsedMs": 85,
+      "error": null,
+      "winrate": {
+        "rate": 1,
+        "games": 12,
+        "wins": 12,
+        "draws": 0,
+        "losses": 0,
+        "confidence": {
+          "lo": 0.757,
+          "hi": 1,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "midrange",
+      "archetypeMix": {
+        "aggro": 0.09,
+        "midrange": 0.806,
+        "control": 0.083,
+        "combo": 0.021
+      },
+      "misjudgmentRisk": {
+        "score": 0.194,
+        "level": "低",
+        "explanation": "公开信息最像 midrange，但仍有 19% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "spell-burst",
+          "title": "法术伤害联动：法伤随从配合直伤法术打爆发",
+          "strength": 4,
+          "members": [
+            "精明的奥术师",
+            "燃灯元素"
+          ]
+        },
+        {
+          "type": "combo",
+          "title": "连击配合：先出铺垫牌触发连击增益",
+          "strength": 4,
+          "members": [
+            "梦魇供能",
+            "潜踪大师奥普",
+            "摩洛克·福尔摩斯"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：1 费密集（5 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_core_rev_906",
+          "name": "德纳修斯大帝",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「德纳修斯大帝」。"
+        },
+        {
+          "id": "hs_core_yop_034",
+          "name": "窜逃的黑翼龙",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「窜逃的黑翼龙」。"
+        },
+        {
+          "id": "hs_ded_521",
+          "name": "最疯狂的爆破者",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「最疯狂的爆破者」。"
+        },
+        {
+          "id": "hs_etc_086",
+          "name": "强音雷象",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「强音雷象」。"
+        },
+        {
+          "id": "hs_be_994",
+          "name": "石头穴居人",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「石头穴居人」。"
+        },
+        {
+          "id": "hs_ded_525",
+          "name": "哥利亚，斯尼德的杰作",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「哥利亚，斯尼德的杰作」。"
+        }
+      ],
+      "warnings": [
+        "卡组 24 张，偏离标准 30 张"
+      ],
+      "winConditions": [
+        "board",
+        "random"
+      ],
+      "flaws": [
+        {
+          "title": "缺少 AOE：面对铺场只能逐个解",
+          "severity": "一般"
+        },
+        {
+          "title": "构筑张数异常：当前 24 张（标准 30 张）",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "edge:dup-legendary",
+      "heroId": "paladin",
+      "size": 30,
+      "elapsedMs": 90,
+      "error": null,
+      "winrate": {
+        "rate": 0.833,
+        "games": 12,
+        "wins": 10,
+        "draws": 0,
+        "losses": 2,
+        "confidence": {
+          "lo": 0.552,
+          "hi": 0.953,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          }
+        ]
+      },
+      "topArchetype": "aggro",
+      "archetypeMix": {
+        "aggro": 0.398,
+        "midrange": 0.298,
+        "control": 0.304,
+        "combo": 0
+      },
+      "misjudgmentRisk": {
+        "score": 0.602,
+        "level": "高",
+        "explanation": "公开信息最像 aggro，但仍有 60% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "board",
+          "title": "铺场与嘲讽：召唤衍生物配合墙随从稳住场面",
+          "strength": 4,
+          "members": [
+            "恐怖的奴隶主",
+            "怒鳍猎潮者",
+            "幻影绿翼龙",
+            "馆长"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：6 费密集（5 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_time_063",
+          "name": "时光之主诺兹多姆",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「时光之主诺兹多姆」费用 3。"
+        },
+        {
+          "id": "hs_time_046",
+          "name": "赛博格族长",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「赛博格族长」费用 3。"
+        },
+        {
+          "id": "hs_time_060",
+          "name": "量子反稳定机",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「量子反稳定机」费用 3。"
+        },
+        {
+          "id": "hs_core_ung_844",
+          "name": "巨齿刀叶",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「巨齿刀叶」费用 3。"
+        },
+        {
+          "id": "hs_core_ex1_014",
+          "name": "穆克拉",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「穆克拉」费用 3。"
+        },
+        {
+          "id": "hs_dal_434",
+          "name": "奥术守望者",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「奥术守望者」费用 3。"
+        }
+      ],
+      "warnings": [
+        "卡组 27 张，偏离标准 30 张"
+      ],
+      "winConditions": [
+        "board",
+        "control",
+        "burn",
+        "tempo",
+        "value"
+      ],
+      "flaws": [
+        {
+          "title": "高费牌过多：6+ 费占比 41%",
+          "severity": "严重"
+        },
+        {
+          "title": "构筑张数异常：当前 27 张（标准 30 张）",
+          "severity": "一般"
+        }
+      ]
+    },
+    {
+      "label": "control:env",
+      "heroId": "druid",
+      "size": 30,
+      "elapsedMs": 84,
+      "error": null,
+      "winrate": {
+        "rate": 0.75,
+        "games": 12,
+        "wins": 9,
+        "draws": 0,
+        "losses": 3,
+        "confidence": {
+          "lo": 0.468,
+          "hi": 0.911,
+          "method": "Wilson 区间（小样本粗评）"
+        },
+        "sampleNote": "小样本粗评：12 局快速自对弈（6 套环境牌组，换边），样本量小，胜率仅作量级参考，不代表天梯真实强度。",
+        "opponents": [
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "跳费克苏恩德鲁伊",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "野兽大厨德鲁伊",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "克苏恩使者萨满",
+            "archetype": "midrange",
+            "result": "loss"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "馆长使者萨满",
+            "archetype": "control",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "win"
+          },
+          {
+            "name": "火焰海盗战士",
+            "archetype": "aggro",
+            "result": "loss"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "win"
+          },
+          {
+            "name": "妖术酒杯萨满",
+            "archetype": "midrange",
+            "result": "loss"
+          }
+        ]
+      },
+      "topArchetype": "midrange",
+      "archetypeMix": {
+        "aggro": 0.009,
+        "midrange": 0.556,
+        "control": 0.436,
+        "combo": 0
+      },
+      "misjudgmentRisk": {
+        "score": 0.444,
+        "level": "中",
+        "explanation": "公开信息最像 midrange，但仍有 44% 的概率质量会被误判为其他 archetype；前期揭示牌越少，误判风险越高。"
+      },
+      "combos": [
+        {
+          "type": "burst",
+          "title": "爆发直伤簇：8 点法术伤害集中收尾",
+          "strength": 3,
+          "members": [
+            "潮起潮落",
+            "潮起潮落",
+            "发挥优势",
+            "发挥优势"
+          ]
+        },
+        {
+          "type": "curve",
+          "title": "曲线峰值：2 费密集（8 张）",
+          "strength": 2,
+          "members": []
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "hs_core_rev_906",
+          "name": "德纳修斯大帝",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「德纳修斯大帝」。"
+        },
+        {
+          "id": "hs_core_yop_034",
+          "name": "窜逃的黑翼龙",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「窜逃的黑翼龙」。"
+        },
+        {
+          "id": "hs_time_063",
+          "name": "时光之主诺兹多姆",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「时光之主诺兹多姆」费用 3。"
+        },
+        {
+          "id": "hs_time_046",
+          "name": "赛博格族长",
+          "cost": 3,
+          "role": "cheap",
+          "reason": "削减高费占比，换成更平滑的低费/价值牌；候选「赛博格族长」费用 3。"
+        },
+        {
+          "id": "hs_ded_521",
+          "name": "最疯狂的爆破者",
+          "cost": 8,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「最疯狂的爆破者」。"
+        },
+        {
+          "id": "hs_etc_086",
+          "name": "强音雷象",
+          "cost": 10,
+          "role": "removal",
+          "reason": "补足单体解场/群体清场，应对铺场场面；候选「强音雷象」。"
+        }
+      ],
+      "warnings": [],
+      "winConditions": [
+        "board",
+        "burn",
+        "value",
+        "random"
+      ],
+      "flaws": [
+        {
+          "title": "高费牌过多：6+ 费占比 30%",
+          "severity": "严重"
+        },
+        {
+          "title": "缺少 AOE：面对铺场只能逐个解",
+          "severity": "一般"
+        }
+      ]
+    }
+  ]
+}

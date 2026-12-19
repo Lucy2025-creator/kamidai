@@ -1,0 +1,152 @@
+{
+  "generatedAt": "2026-12-19T18:47:37.746Z",
+  "sampleDefinition": {
+    "decisionSample": "每局 actions 数之和（每次选定一个合法任务）—— SoloStone 引擎口径",
+    "positionSample": "每局 turns 数之和（每个回合一个局面）—— SoloStone 引擎口径",
+    "valueSample": "RL/专家训练器写入价值网络的局面样本（JS 训练器口径），与 SoloStone 样本分列不混算"
+  },
+  "perVersion": {
+    "v65": {
+      "version": "v6.5",
+      "sources": [
+        "training/v67-rl-report.json",
+        "training/solostone/loop-summary.json"
+      ],
+      "trainingGames": {
+        "rl": 10200000,
+        "solostoneLoop": 28800,
+        "expertSelfPlay": 48150
+      },
+      "ablationGames": 900000,
+      "evalGames": {
+        "solostoneHeldOut": 1800,
+        "expertUnseen": 400,
+        "ablationFinal": 600
+      },
+      "decisionSamples": {
+        "solostoneLoop": 1185141
+      },
+      "positionSamples": {
+        "solostoneLoop": 306392
+      },
+      "valueSamples": {
+        "rl": 800000,
+        "expertSelfPlay": 874478
+      },
+      "notes": "v6.5 RL 主训练曾存在事件奖励代码 bug（见旧报告 caveats）；消融 900,000 局为奖励项消融实验，单独列 ablationGames，不计入 shipped 模型训练局数。"
+    },
+    "v66Fixed": {
+      "version": "v6.6-fixed",
+      "sources": [
+        "training/rl-fixed/summary.json",
+        "training/rl-fixed/final-eval.json"
+      ],
+      "trainingGames": {
+        "rl": 10107273
+      },
+      "ablationGames": 0,
+      "evalGames": {
+        "finalHeadToHead": 960,
+        "evalBase": 100,
+        "perIterEvals": 2100
+      },
+      "decisionSamples": null,
+      "positionSamples": null,
+      "valueSamples": {
+        "rl": 2550000
+      },
+      "notes": "RL 训练器不记录 SoloStone 口径的决策/局面样本；记录样本为价值网络局面样本（cumSamples）。"
+    },
+    "v67": {
+      "version": "v6.7",
+      "sources": [
+        "training/v67/rl-expanded/summary.json",
+        "training/v67/ss-hidden-stats.json",
+        "training/v67/ss-hidden-expanded-stats.json",
+        "training/v67/global-local-ablation.json",
+        "training/v67/custom-deck-bench.json",
+        "training/v67/intel-eval.json",
+        "training/v67/unseen-hidden-eval.json"
+      ],
+      "trainingGames": {
+        "rlExpanded": 2040000,
+        "solostoneHiddenA": 2000,
+        "solostoneHiddenExpanded": 30000
+      },
+      "ablationGames": 0,
+      "evalGames": {
+        "globalLocalAblation": 360,
+        "customDeckBench": 192,
+        "intelRevealEval": 120,
+        "hiddenUnseenHeadToHead": 2160
+      },
+      "decisionSamples": {
+        "solostoneHiddenA": 115764,
+        "solostoneHiddenExpanded": 1748047
+      },
+      "positionSamples": {
+        "solostoneHiddenA": 33353,
+        "solostoneHiddenExpanded": 503708
+      },
+      "valueSamples": {
+        "rlExpanded": 600000
+      },
+      "notes": "SoloStone 隐藏信息对局由 greedy 策略驱动，样本回流仅作牌组先验/校准，未逐决策驱动 JS 价值网；全局-局部消融 360 局与自定义卡组基准 192 局均为评测局数，计入 evalGames。"
+    }
+  },
+  "totals": {
+    "trainingGamesTotal": 22456223,
+    "ablationGamesTotal": 900000,
+    "evalGamesTotal": 8792,
+    "cumulativeGames": 23365015,
+    "decisionSamplesTotal": 3048952,
+    "positionSamplesTotal": 843453,
+    "valueSamplesTotal": 4824478,
+    "breakdown": {
+      "training": {
+        "rl": 20307273,
+        "solostoneLoop": 28800,
+        "expertSelfPlay": 48150,
+        "total": 22456223,
+        "rlExpanded": 2040000,
+        "solostoneHiddenA": 2000,
+        "solostoneHiddenExpanded": 30000
+      },
+      "eval": {
+        "solostoneHeldOut": 1800,
+        "expertUnseen": 400,
+        "ablationFinal": 600,
+        "total": 8792,
+        "finalHeadToHead": 960,
+        "evalBase": 100,
+        "perIterEvals": 2100,
+        "globalLocalAblation": 360,
+        "customDeckBench": 192,
+        "intelRevealEval": 120,
+        "hiddenUnseenHeadToHead": 2160
+      },
+      "decisionSamples": {
+        "solostoneLoop": 1185141,
+        "total": 3048952,
+        "solostoneHiddenA": 115764,
+        "solostoneHiddenExpanded": 1748047
+      },
+      "positionSamples": {
+        "solostoneLoop": 306392,
+        "total": 843453,
+        "solostoneHiddenA": 33353,
+        "solostoneHiddenExpanded": 503708
+      },
+      "valueSamples": {
+        "rl": 3350000,
+        "expertSelfPlay": 874478,
+        "total": 4824478,
+        "rlExpanded": 600000
+      }
+    }
+  },
+  "notes": [
+    "数字全部来自 training/ 下实际产物；缺失口径在对应字段置 null 并说明，未做估算编造。",
+    "旧 v6.5 账本把消融 900,000 局并入总局数；本账本将 ablationGames 单列，cumulativeGames = training + ablation + eval 三类合计。"
+  ]
+}

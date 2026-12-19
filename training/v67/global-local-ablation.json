@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-19T18:09:13.534Z",
+    "version": "v6.7-strategic",
+    "protocol": "hidden-info: 只读公开信息+己方信息；rollout 前 determinizeHidden 按 deck-intel 后验信念采样；双向换边抵消先手优势",
+    "decks": {
+      "library": 204,
+      "holdout": 32,
+      "train": 172,
+      "eval": 32
+    },
+    "nPairs": 20,
+    "gamesPerConfig": 40,
+    "seedBase": 810001
+  },
+  "sanity": {
+    "baselineVsBaseline": {
+      "games": 20,
+      "candWins": 10,
+      "baseWins": 10,
+      "draws": 0,
+      "winrate": 0.5,
+      "ci95HalfWidth": 0.219,
+      "elapsedMs": 7064,
+      "gamesPerSec": 2.83
+    }
+  },
+  "results": [
+    {
+      "kind": "two",
+      "name": "baseline · 局部-only (λ=0, d1, r1)",
+      "lambda": 0,
+      "depth": 1,
+      "rollouts": 1,
+      "games": 40,
+      "candWins": 20,
+      "baseWins": 20,
+      "draws": 0,
+      "winrate": 0.5,
+      "ci95HalfWidth": 0.155,
+      "elapsedMs": 23774,
+      "gamesPerSec": 1.68,
+      "diffVsLocalOnly": 0
+    },
+    {
+      "kind": "two",
+      "name": "λ=0.25, d2, r2",
+      "lambda": 0.25,
+      "depth": 2,
+      "rollouts": 2,
+      "games": 40,
+      "candWins": 24,
+      "baseWins": 16,
+      "draws": 0,
+      "winrate": 0.6,
+      "ci95HalfWidth": 0.152,
+      "elapsedMs": 24122,
+      "gamesPerSec": 1.66,
+      "diffVsLocalOnly": 0.1
+    },
+    {
+      "kind": "two",
+      "name": "λ=0.5, d2, r2",
+      "lambda": 0.5,
+      "depth": 2,
+      "rollouts": 2,
+      "games": 40,
+      "candWins": 28,
+      "baseWins": 12,
+      "draws": 0,
+      "winrate": 0.7,
+      "ci95HalfWidth": 0.142,
+      "elapsedMs": 27436,
+      "gamesPerSec": 1.46,
+      "diffVsLocalOnly": 0.2
+    },
+    {
+      "kind": "two",
+      "name": "λ=0.75, d2, r2",
+      "lambda": 0.75,
+      "depth": 2,
+      "rollouts": 2,
+      "games": 40,
+      "candWins": 24,
+      "baseWins": 16,
+      "draws": 0,
+      "winrate": 0.6,
+      "ci95HalfWidth": 0.152,
+      "elapsedMs": 38606,
+      "gamesPerSec": 1.04,
+      "diffVsLocalOnly": 0.1
+    },
+    {
+      "kind": "two",
+      "name": "λ=1.0, d2, r2",
+      "lambda": 1,
+      "depth": 2,
+      "rollouts": 2,
+      "games": 40,
+      "candWins": 24,
+      "baseWins": 16,
+      "draws": 0,
+      "winrate": 0.6,
+      "ci95HalfWidth": 0.152,
+      "elapsedMs": 34750,
+      "gamesPerSec": 1.15,
+      "diffVsLocalOnly": 0.1
+    },
+    {
+      "kind": "two",
+      "name": "λ=0.5, d1, r1",
+      "lambda": 0.5,
+      "depth": 1,
+      "rollouts": 1,
+      "games": 40,
+      "candWins": 24,
+      "baseWins": 16,
+      "draws": 0,
+      "winrate": 0.6,
+      "ci95HalfWidth": 0.152,
+      "elapsedMs": 23891,
+      "gamesPerSec": 1.67,
+      "diffVsLocalOnly": 0.1
+    },
+    {
+      "kind": "two",
+      "name": "λ=0.5, d1, r3",
+      "lambda": 0.5,
+      "depth": 1,
+      "rollouts": 3,
+      "games": 40,
+      "candWins": 24,
+      "baseWins": 16,
+      "draws": 0,
+      "winrate": 0.6,
+      "ci95HalfWidth": 0.152,
+      "elapsedMs": 26647,
+      "gamesPerSec": 1.5,
+      "diffVsLocalOnly": 0.1
+    },
+    {
+      "kind": "expert",
+      "name": "对照 · expertChooseAction",
+      "games": 40,
+      "candWins": 21,
+      "baseWins": 19,
+      "draws": 0,
+      "winrate": 0.525,
+      "ci95HalfWidth": 0.155,
+      "elapsedMs": 33456,
+      "gamesPerSec": 1.2,
+      "diffVsLocalOnly": 0.025
+    },
+    {
+      "kind": "strong",
+      "name": "对照 · strongChooseAction",
+      "games": 40,
+      "candWins": 24,
+      "baseWins": 16,
+      "draws": 0,
+      "winrate": 0.6,
+      "ci95HalfWidth": 0.152,
+      "elapsedMs": 32490,
+      "gamesPerSec": 1.23,
+      "diffVsLocalOnly": 0.1
+    }
+  ],
+  "conclusion": {
+    "bestConfig": "λ=0.5, d2, r2",
+    "bestWinrate": 0.7,
+    "globalVsLocalDiff": 0.2,
+    "lambdaTrend": [
+      {
+        "lambda": 0,
+        "winrate": 0.5,
+        "games": 40
+      },
+      {
+        "lambda": 0.25,
+        "winrate": 0.6,
+        "games": 40
+      },
+      {
+        "lambda": 0.5,
+        "winrate": 0.7,
+        "games": 40
+      },
+      {
+        "lambda": 0.75,
+        "winrate": 0.6,
+        "games": 40
+      },
+      {
+        "lambda": 1,
+        "winrate": 0.6,
+        "games": 40
+      }
+    ],
+    "statement": "全局层占比 λ=0.5（depth=2, rollouts=2）对纯局部贪心胜率 70.0%，差值 +20.0pp；λ 趋势见 lambdaTrend。",
+    "balanceNote": "局部层负责本回合斩杀/交换/出牌顺序的即时最优；全局层用确定化 rollout + 价值网评估跨回合胜率。融合权重 λ 决定两者话语权：纯局部易短视（场面交换亏节奏、错过翻盘路线），纯全局在 rollout 方差大/样本少时会牺牲本回合确定性收益。"
+  },
+  "limitations": [
+    "样本量小：每组局数有限，95% 置信半宽见各结果；差值在 ±10pp 以内时不应过度解读。",
+    "rollout 用快速策略落子，对手/己方中盘决策质量有限，推演胜率存在系统性偏差。",
+    "确定化只采样对手未知区域；己方牌序已洗牌，多世界线之间仍有相关性，方差未被完全消除。",
+    "计算成本随 candidateLimit × rollouts × depth 增长；当前默认预算 120ms/步，移动端需进一步压缩。",
+    "价值网特征不含对手手牌内容（隐藏信息协议），面对手牌Combo/斩杀时只能靠公开场面威胁估算。"
+  ]
+}

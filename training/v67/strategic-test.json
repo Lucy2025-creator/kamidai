@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-12-19T18:12:39.173Z",
+  "version": "v6.7-strategic",
+  "pass": 21,
+  "fail": 0,
+  "checks": [
+    {
+      "name": "返回决策对象",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "含 action 字段",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "score/localScore/globalScore/winrate 均为有限数",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "候选列表非空",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "候选含 action/local/global/winrate/reason",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "debug 含耗时与种子",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "构造出本回合确定斩杀线",
+      "pass": true,
+      "detail": "line=1"
+    },
+    {
+      "name": "决策标记为斩杀",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "首选动作是攻击敌方英雄",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "执行斩杀线后获胜",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "λ=0：最终分等于局部分",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "λ=1：最终分等于全局分",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "λ=0 仍计算全局胜率（供报告/监控）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "λ=0 与 λ=1 动作或候选排序存在差异",
+      "pass": true,
+      "detail": "actionDiff=false, rankingDiff=true"
+    },
+    {
+      "name": "删除对手手牌/牌库/奥秘/英雄牌后不崩溃",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Proxy 毒化对手隐藏区域后不崩溃",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "同种子动作一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "同种子分数一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "换种子正常运行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "中位耗时 ≤150ms（实际 33ms）",
+      "pass": true,
+      "detail": "p95=55ms, max=55ms"
+    },
+    {
+      "name": "p95 耗时 ≤300ms（实际 55ms）",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "performance": {
+    "samples": [
+      17,
+      27,
+      37,
+      33,
+      32,
+      35,
+      40,
+      31,
+      12,
+      55
+    ],
+    "medianMs": 33,
+    "p95Ms": 55,
+    "maxMs": 55
+  }
+}

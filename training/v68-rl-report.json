@@ -1,0 +1,643 @@
+{
+  "generatedAt": "2026-12-19T18:47:37.746Z",
+  "version": "v6.7 → v6.8 RL 阶段报告（子任务 E：扩容训练 + 隐藏信息重评）",
+  "rlExpanded": {
+    "source": "training/v67/rl-expanded/summary.json",
+    "resumedFrom": "training/rl-fixed/state.json（iter=11, cumGames=10,107,273）",
+    "targetGames": 13260000,
+    "iterations": 13,
+    "workers": 20,
+    "elapsedSec": 10183,
+    "cumGames": 12147273,
+    "cumSamples": 3150000,
+    "addedGames": 2040000,
+    "addedValueSamples": 600000,
+    "history": [
+      {
+        "iter": 1,
+        "isExpansion": false,
+        "games": 510000,
+        "cumGames": 510000,
+        "samples": 50000,
+        "iterSamples": 50000,
+        "avgReturn": 0.6926,
+        "winrateVsQuick": 0.53,
+        "winrateVsPrev": null,
+        "valueLoglossBefore": 0.5158,
+        "valueLoglossAfter": 0.5157,
+        "elapsedSec": 552,
+        "throughput": 923,
+        "firstPlayerWinrate": 0.541
+      },
+      {
+        "iter": 2,
+        "isExpansion": false,
+        "games": 510000,
+        "cumGames": 1020000,
+        "samples": 100000,
+        "iterSamples": 50000,
+        "avgReturn": 0.6916,
+        "winrateVsQuick": 0.61,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5169,
+        "valueLoglossAfter": 0.5167,
+        "elapsedSec": 542,
+        "throughput": 941,
+        "firstPlayerWinrate": 0.54
+      },
+      {
+        "iter": 3,
+        "isExpansion": false,
+        "games": 1020000,
+        "cumGames": 2040000,
+        "samples": 150000,
+        "iterSamples": 50000,
+        "avgReturn": 0.6936,
+        "winrateVsQuick": 0.55,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5142,
+        "valueLoglossAfter": 0.5139,
+        "elapsedSec": 791,
+        "throughput": 1289,
+        "firstPlayerWinrate": 0.541
+      },
+      {
+        "iter": 4,
+        "isExpansion": false,
+        "games": 1020000,
+        "cumGames": 3060000,
+        "samples": 200000,
+        "iterSamples": 50000,
+        "avgReturn": 0.6999,
+        "winrateVsQuick": 0.54,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5138,
+        "valueLoglossAfter": 0.5134,
+        "elapsedSec": 738,
+        "throughput": 1382,
+        "firstPlayerWinrate": 0.541
+      },
+      {
+        "iter": 5,
+        "isExpansion": false,
+        "games": 1020000,
+        "cumGames": 4080000,
+        "samples": 250000,
+        "iterSamples": 50000,
+        "avgReturn": 0.6976,
+        "winrateVsQuick": 0.52,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5131,
+        "valueLoglossAfter": 0.5127,
+        "elapsedSec": 714,
+        "throughput": 1428,
+        "firstPlayerWinrate": 0.54
+      },
+      {
+        "iter": 6,
+        "isExpansion": false,
+        "games": 1020000,
+        "cumGames": 5100000,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.6979,
+        "winrateVsQuick": 0.5,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5156,
+        "valueLoglossAfter": 0.5152,
+        "elapsedSec": 718,
+        "throughput": 1421,
+        "firstPlayerWinrate": 0.54
+      },
+      {
+        "iter": 7,
+        "isExpansion": false,
+        "games": 1020000,
+        "cumGames": 6120000,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.7019,
+        "winrateVsQuick": 0.54,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5146,
+        "valueLoglossAfter": 0.5143,
+        "elapsedSec": 758,
+        "throughput": 1346,
+        "firstPlayerWinrate": 0.541
+      },
+      {
+        "iter": 8,
+        "isExpansion": false,
+        "games": 1020000,
+        "cumGames": 7140000,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.7034,
+        "winrateVsQuick": 0.495,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5149,
+        "valueLoglossAfter": 0.5147,
+        "elapsedSec": 743,
+        "throughput": 1372,
+        "firstPlayerWinrate": 0.541
+      },
+      {
+        "iter": 9,
+        "isExpansion": false,
+        "games": 1020000,
+        "cumGames": 8160000,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.7015,
+        "winrateVsQuick": 0.56,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5159,
+        "valueLoglossAfter": 0.5156,
+        "elapsedSec": 827,
+        "throughput": 1234,
+        "firstPlayerWinrate": 0.54
+      },
+      {
+        "iter": 10,
+        "isExpansion": false,
+        "games": 1020000,
+        "cumGames": 9180000,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.7029,
+        "winrateVsQuick": 0.47,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5164,
+        "valueLoglossAfter": 0.5161,
+        "elapsedSec": 1130,
+        "throughput": 902,
+        "firstPlayerWinrate": 0.541
+      },
+      {
+        "iter": 11,
+        "isExpansion": false,
+        "games": 927273,
+        "cumGames": 10107273,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.7024,
+        "winrateVsQuick": 0.6,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5175,
+        "valueLoglossAfter": 0.5172,
+        "elapsedSec": 743,
+        "throughput": 1248,
+        "firstPlayerWinrate": 0.541
+      },
+      {
+        "iter": 12,
+        "isExpansion": true,
+        "games": 1020000,
+        "cumGames": 11127273,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.7027,
+        "winrateVsQuick": 0.545,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5142,
+        "valueLoglossAfter": 0.5139,
+        "elapsedSec": 940,
+        "throughput": 1085,
+        "firstPlayerWinrate": 0.541
+      },
+      {
+        "iter": 13,
+        "isExpansion": true,
+        "games": 1020000,
+        "cumGames": 12147273,
+        "samples": 300000,
+        "iterSamples": 50000,
+        "avgReturn": 0.7033,
+        "winrateVsQuick": 0.51,
+        "winrateVsPrev": 0.5,
+        "valueLoglossBefore": 0.5146,
+        "valueLoglossAfter": 0.5144,
+        "elapsedSec": 949,
+        "throughput": 1075,
+        "firstPlayerWinrate": 0.541
+      }
+    ]
+  },
+  "rlFixedReference": {
+    "cumGames": 10107273,
+    "cumSamples": 2550000,
+    "iterations": 11,
+    "elapsedSec": 8288,
+    "evalBase": {
+      "games": 100,
+      "candWins": 61,
+      "baseWins": 39,
+      "draws": 0,
+      "winrate": 0.61
+    },
+    "finalVsQuick": {
+      "games": 240,
+      "candWins": 130,
+      "baseWins": 110,
+      "draws": 0,
+      "winrate": 0.5417
+    },
+    "finalVsInitial": {
+      "games": 480,
+      "candWins": 239,
+      "baseWins": 241,
+      "draws": 0,
+      "winrate": 0.4979
+    }
+  },
+  "solostoneHidden": {
+    "batchA": {
+      "games": 2000,
+      "decisions": 115764,
+      "positionSamples": 33353,
+      "winner1": 1119,
+      "winner2": 881,
+      "draw": 0,
+      "failures": 0,
+      "wallSeconds": 4.63,
+      "gamesPerSecond": 431.965,
+      "masked": true
+    },
+    "batchExpanded": {
+      "games": 30000,
+      "decisions": 1748047,
+      "positionSamples": 503708,
+      "winner1": 16490,
+      "winner2": 13500,
+      "draw": 10,
+      "failures": 0,
+      "wallSeconds": 70.952,
+      "gamesPerSecond": 422.821,
+      "masked": true
+    }
+  },
+  "intelEvaluation": {
+    "games": 120,
+    "final": {
+      "games": 120,
+      "top1": 0.2667,
+      "top5": 0.325,
+      "entropy": 3.0333,
+      "accuracy": 0.2667,
+      "recall": 0.3933,
+      "jaccard": 0.3443
+    },
+    "bySource": {
+      "obs": {
+        "N=1": {
+          "games": 80,
+          "top1": 0,
+          "top5": 0,
+          "entropy": 4.0104,
+          "accuracy": 0,
+          "recall": 0.0059,
+          "jaccard": 0.0024
+        },
+        "N=3": {
+          "games": 80,
+          "top1": 0,
+          "top5": 0,
+          "entropy": 4.0148,
+          "accuracy": 0,
+          "recall": 0.0371,
+          "jaccard": 0.0149
+        },
+        "N=5": {
+          "games": 80,
+          "top1": 0,
+          "top5": 0,
+          "entropy": 4.0045,
+          "accuracy": 0,
+          "recall": 0.0488,
+          "jaccard": 0.0195
+        },
+        "N=8": {
+          "games": 80,
+          "top1": 0,
+          "top5": 0,
+          "entropy": 3.9874,
+          "accuracy": 0,
+          "recall": 0.0717,
+          "jaccard": 0.0289
+        },
+        "N=12": {
+          "games": 80,
+          "top1": 0,
+          "top5": 0,
+          "entropy": 3.9522,
+          "accuracy": 0,
+          "recall": 0.0987,
+          "jaccard": 0.0397
+        },
+        "all": {
+          "games": 80,
+          "top1": 0,
+          "top5": 0,
+          "entropy": 3.8919,
+          "accuracy": 0,
+          "recall": 0.1048,
+          "jaccard": 0.0419
+        }
+      },
+      "internal": {
+        "N=1": {
+          "games": 40,
+          "top1": 0.3,
+          "top5": 0.725,
+          "entropy": 3.9328,
+          "accuracy": 0.3,
+          "recall": 0.6257,
+          "jaccard": 0.5661
+        },
+        "N=3": {
+          "games": 40,
+          "top1": 0.575,
+          "top5": 0.875,
+          "entropy": 3.0476,
+          "accuracy": 0.575,
+          "recall": 0.8604,
+          "jaccard": 0.8165
+        },
+        "N=5": {
+          "games": 40,
+          "top1": 0.75,
+          "top5": 0.95,
+          "entropy": 2.1916,
+          "accuracy": 0.75,
+          "recall": 0.9589,
+          "jaccard": 0.9304
+        },
+        "N=8": {
+          "games": 40,
+          "top1": 0.8,
+          "top5": 0.975,
+          "entropy": 1.6521,
+          "accuracy": 0.8,
+          "recall": 0.9704,
+          "jaccard": 0.949
+        },
+        "N=12": {
+          "games": 40,
+          "top1": 0.8,
+          "top5": 0.975,
+          "entropy": 1.4511,
+          "accuracy": 0.8,
+          "recall": 0.9704,
+          "jaccard": 0.949
+        },
+        "all": {
+          "games": 40,
+          "top1": 0.8,
+          "top5": 0.975,
+          "entropy": 1.3161,
+          "accuracy": 0.8,
+          "recall": 0.9704,
+          "jaccard": 0.949
+        }
+      }
+    },
+    "gap": {
+      "snapshots": 80,
+      "rollouts": 2,
+      "beliefWinrate": 0.65,
+      "oracleWinrate": 0.7813,
+      "randomWinrate": 0.5875,
+      "gapOracleBelief": 0.1313,
+      "inferenceValue": 0.0625,
+      "note": "贪心静态策略推演到终局的小样本胜率；oracle 为真实牌表对填的上界，belief 为公开后验确定化，random 为职业回退池随机。gap 为推断质量代理指标，不等同天梯真实胜率。"
+    }
+  },
+  "globalLocalAblation": {
+    "meta": {
+      "generatedAt": "2026-12-19T18:09:13.534Z",
+      "version": "v6.7-strategic",
+      "protocol": "hidden-info: 只读公开信息+己方信息；rollout 前 determinizeHidden 按 deck-intel 后验信念采样；双向换边抵消先手优势",
+      "decks": {
+        "library": 204,
+        "holdout": 32,
+        "train": 172,
+        "eval": 32
+      },
+      "nPairs": 20,
+      "gamesPerConfig": 40,
+      "seedBase": 810001
+    },
+    "conclusion": {
+      "bestConfig": "λ=0.5, d2, r2",
+      "bestWinrate": 0.7,
+      "globalVsLocalDiff": 0.2,
+      "lambdaTrend": [
+        {
+          "lambda": 0,
+          "winrate": 0.5,
+          "games": 40
+        },
+        {
+          "lambda": 0.25,
+          "winrate": 0.6,
+          "games": 40
+        },
+        {
+          "lambda": 0.5,
+          "winrate": 0.7,
+          "games": 40
+        },
+        {
+          "lambda": 0.75,
+          "winrate": 0.6,
+          "games": 40
+        },
+        {
+          "lambda": 1,
+          "winrate": 0.6,
+          "games": 40
+        }
+      ],
+      "statement": "全局层占比 λ=0.5（depth=2, rollouts=2）对纯局部贪心胜率 70.0%，差值 +20.0pp；λ 趋势见 lambdaTrend。",
+      "balanceNote": "局部层负责本回合斩杀/交换/出牌顺序的即时最优；全局层用确定化 rollout + 价值网评估跨回合胜率。融合权重 λ 决定两者话语权：纯局部易短视（场面交换亏节奏、错过翻盘路线），纯全局在 rollout 方差大/样本少时会牺牲本回合确定性收益。"
+    },
+    "results": [
+      {
+        "name": "baseline · 局部-only (λ=0, d1, r1)",
+        "lambda": 0,
+        "depth": 1,
+        "rollouts": 1,
+        "games": 40,
+        "winrate": 0.5,
+        "ci95HalfWidth": 0.155
+      },
+      {
+        "name": "λ=0.25, d2, r2",
+        "lambda": 0.25,
+        "depth": 2,
+        "rollouts": 2,
+        "games": 40,
+        "winrate": 0.6,
+        "ci95HalfWidth": 0.152
+      },
+      {
+        "name": "λ=0.5, d2, r2",
+        "lambda": 0.5,
+        "depth": 2,
+        "rollouts": 2,
+        "games": 40,
+        "winrate": 0.7,
+        "ci95HalfWidth": 0.142
+      },
+      {
+        "name": "λ=0.75, d2, r2",
+        "lambda": 0.75,
+        "depth": 2,
+        "rollouts": 2,
+        "games": 40,
+        "winrate": 0.6,
+        "ci95HalfWidth": 0.152
+      },
+      {
+        "name": "λ=1.0, d2, r2",
+        "lambda": 1,
+        "depth": 2,
+        "rollouts": 2,
+        "games": 40,
+        "winrate": 0.6,
+        "ci95HalfWidth": 0.152
+      },
+      {
+        "name": "λ=0.5, d1, r1",
+        "lambda": 0.5,
+        "depth": 1,
+        "rollouts": 1,
+        "games": 40,
+        "winrate": 0.6,
+        "ci95HalfWidth": 0.152
+      },
+      {
+        "name": "λ=0.5, d1, r3",
+        "lambda": 0.5,
+        "depth": 1,
+        "rollouts": 3,
+        "games": 40,
+        "winrate": 0.6,
+        "ci95HalfWidth": 0.152
+      },
+      {
+        "name": "对照 · expertChooseAction",
+        "games": 40,
+        "winrate": 0.525,
+        "ci95HalfWidth": 0.155
+      },
+      {
+        "name": "对照 · strongChooseAction",
+        "games": 40,
+        "winrate": 0.6,
+        "ci95HalfWidth": 0.152
+      }
+    ]
+  },
+  "unseenHiddenEval": {
+    "pairs": 240,
+    "evalDecks": 32,
+    "matchups": {
+      "expVsFixed": {
+        "games": 480,
+        "candWins": 243,
+        "baseWins": 237,
+        "draws": 0,
+        "winrate": 0.5062,
+        "ci95HalfWidth": 0.0447,
+        "ci95Lower": 0.4615,
+        "ci95Upper": 0.5509,
+        "seedBase": 8801001
+      },
+      "expVsInitial": {
+        "games": 480,
+        "candWins": 237,
+        "baseWins": 243,
+        "draws": 0,
+        "winrate": 0.4938,
+        "ci95HalfWidth": 0.0447,
+        "ci95Lower": 0.4491,
+        "ci95Upper": 0.5385,
+        "seedBase": 8801002
+      },
+      "fixedVsInitial": {
+        "games": 480,
+        "candWins": 238,
+        "baseWins": 242,
+        "draws": 0,
+        "winrate": 0.4958,
+        "ci95HalfWidth": 0.0447,
+        "ci95Lower": 0.4511,
+        "ci95Upper": 0.5405,
+        "seedBase": 8801003
+      },
+      "expVsQuick": {
+        "games": 240,
+        "candWins": 136,
+        "baseWins": 104,
+        "draws": 0,
+        "winrate": 0.5667,
+        "ci95HalfWidth": 0.0627,
+        "ci95Lower": 0.504,
+        "ci95Upper": 0.6294,
+        "seedBase": 8801004
+      },
+      "fixedVsQuick": {
+        "games": 240,
+        "candWins": 127,
+        "baseWins": 113,
+        "draws": 0,
+        "winrate": 0.5292,
+        "ci95HalfWidth": 0.0632,
+        "ci95Lower": 0.466,
+        "ci95Upper": 0.5924,
+        "seedBase": 8801005
+      },
+      "initialVsQuick": {
+        "games": 240,
+        "candWins": 130,
+        "baseWins": 110,
+        "draws": 0,
+        "winrate": 0.5417,
+        "ci95HalfWidth": 0.063,
+        "ci95Lower": 0.4787,
+        "ci95Upper": 0.6047,
+        "seedBase": 8801006
+      }
+    },
+    "recommendation": {
+      "replaceExpertWeights": false,
+      "criterion": "v6.7 expanded 对 v6.6 修复版胜率 ≥55% 且 95% Wald 置信区间下界 >50%；否则保留原 v6.5 专家权重。",
+      "observed": {
+        "winrate": 0.5062,
+        "ci95Lower": 0.4615,
+        "ci95Upper": 0.5509,
+        "games": 480
+      },
+      "rationale": "v6.7 expanded 相对 v6.6 修复版未达到统计显著的胜率提升（胜率不足 55% 或 CI 下界未过 50%），建议保留原 v6.5 专家权重 expert-weights.js，不做替换。",
+      "note": "本脚本仅做评估；未修改 src/v5/expert-weights.js 或任何 src/ 文件。"
+    }
+  },
+  "ledger": {
+    "trainingGamesTotal": 22456223,
+    "ablationGamesTotal": 900000,
+    "evalGamesTotal": 8792,
+    "cumulativeGames": 23365015,
+    "decisionSamplesTotal": 3048952,
+    "positionSamplesTotal": 843453,
+    "valueSamplesTotal": 4824478
+  },
+  "limitations": [
+    "小样本置信区间：头对头评测每组 240 对（480 局）量级，95% Wald 半宽约 ±4.5pp；差值在 ±10pp 内不应过度解读。",
+    "贪心 rollout：前瞻仅 1 步、候选 K=3，推演对手/己方中盘决策质量有限，胜率存在系统性偏差。",
+    "推断 gap 口径：gapOracleBelief = oracle 全知推演胜率 − 公开后验推演胜率，是推断质量代理指标，不等同天梯真实胜率。",
+    "SoloStone policy 仍为贪心（greedy），无信息集搜索/多世界线采样；其样本未逐决策驱动 JS 价值网。",
+    "RL 价值网提升不显著：v6.6 修复版各轮 vs 上一代基本为 50.0%，扩容后未见统计显著的棋力跃迁（详见未见牌组重评）。",
+    "特征不含对手手牌内容（隐藏信息协议），面对手牌 Combo/斩杀只能靠公开场面威胁估算。"
+  ]
+}

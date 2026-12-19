@@ -1,195 +1,27 @@
 // KAMIDAI v5 · 对手卡组推断模块（deck-intel）
-// 纯同步、无 DOM / Node 依赖；只 import cards.js / deck-db.js / engine.js（不引入 expert.js / ai.js，避免循环依赖）。
-// 推断只使用公开信息：对手职业、已公开打出的牌、场上随从/武器/地标/任务/英雄牌、奥秘数量（身份不可见）。
+// 纯同步、无 DOM / Node 依赖；贝叶斯后验、手牌分布、下回合威胁、后验确定化均在 belief.js。
+// 推断只使用公开信息：对手职业、已公开打出的牌（含衍生物）、场上明牌、手牌/牌库/奥秘张数、回合/水晶/疲劳。
 // 绝不读取 foe.hand / foe.deck / foe.secrets[i].cardId 等隐藏字段。
 import { V5_CARDS, V5_CARD_LIST } from './cards.js';
 import { DECK_DB } from './deck-db.js';
 import { other } from './engine.js';
+import {
+  bayesBelief, handDistribution, nextTurnThreats, beliefEntropy,
+  determinizeFromBelief, extractObserved, classPoolFallback,
+  prepareIndex, countOf, cardMeta,
+} from './belief.js';
 
-const SOURCE_WEIGHT = { env: 1.0, pro: 0.9, historical: 0.45, starter: 0.15 };
 const MAX_CACHE = 2048;
-const ARCH_TYPES = ['aggro', 'midrange', 'control', 'combo'];
-
-const RARITY_BONUS = { legendary: 0.55, epic: 0.38, rare: 0.25, common: 0.12 };
-const RARITY_PEN = { legendary: -1.5, epic: -1.1, rare: -0.8, common: -0.35 };
-const RARITY_SCORE = { legendary: 3, epic: 2, rare: 1, common: 0 };
-
-let deckIndex = null; // { byHero: Map<heroId, preparedDeck[]> }
-const classPoolCache = new Map();
 const beliefCache = new Map();
 
-function buildIndex() {
-  if (deckIndex) return deckIndex;
-  const byHero = new Map();
-  for (const d of DECK_DB) {
-    if (!d || !d.heroId || !Array.isArray(d.cards)) continue;
-    const count = new Map();
-    const unique = [];
-    for (const id of d.cards) {
-      const n = count.get(id) || 0;
-      if (!n) unique.push(id);
-      count.set(id, n + 1);
-    }
-    const prepared = {
-      deckId: d.id,
-      name: d.name,
-      heroId: d.heroId,
-      archetype: d.archetype || 'midrange',
-      era: d.era || '',
-      source: d.source || 'starter',
-      cards: d.cards.slice(),
-      count,
-      unique,
-      keyCards: Array.isArray(d.keyCards) ? d.keyCards : [],
-    };
-    if (!byHero.has(d.heroId)) byHero.set(d.heroId, []);
-    byHero.get(d.heroId).push(prepared);
-  }
-  deckIndex = { byHero };
-  return deckIndex;
-}
-
-function uniformMix() {
-  return { aggro: 0.25, midrange: 0.25, control: 0.25, combo: 0.25 };
-}
-
-function cardMeta(id) {
-  const c = V5_CARDS[id];
-  if (!c) return null;
-  const rarity = c.rarity || 'common';
-  const isClass = !!c.cls && c.cls !== 'neutral' && c.cls !== 'token';
-  const discoverable = !!c.token
-    || (c.cls === 'neutral' && rarity === 'common')
-    || (c.effects || []).some((e) => e.op === 'discover' || e.op === 'random' || e.op === 'generate');
-  return { c, rarity, isClass, discoverable };
-}
-
-function countOf(ids) {
-  const m = new Map();
-  for (const id of ids || []) {
-    if (!id || id === 'coin') continue;
-    m.set(id, (m.get(id) || 0) + 1);
-  }
-  return m;
-}
-
-function buildMissing(deck, observed) {
-  const seen = new Set(observed);
-  const miss = deck.keyCards.filter((k) => k && !seen.has(k));
-  if (!miss.length) {
-    for (const id of deck.unique) if (!seen.has(id)) miss.push(id);
-  }
-  return miss.slice(0, 10);
-}
-
-function secretShape(c) {
-  return {
-    cardId: c.id,
-    name: c.name,
-    when: c.effects?.[0]?.when || null,
-    effects: (c.effects || [])
-      .filter((x) => x.trigger === 'secret' || x.trigger === 'spell')
-      .map((x) => { const y = { ...x }; delete y.trigger; return y; }),
-  };
-}
-
-function computeBelief(heroId, playedIds) {
-  buildIndex();
-  const seenCount = countOf(playedIds);
-  const observed = [];
-  for (const id of playedIds || []) {
-    if (!id || id === 'coin') continue;
-    if (!observed.includes(id)) observed.push(id);
-  }
-
-  const decks = deckIndex.byHero.get(heroId) || [];
-  if (!decks.length) {
-    return {
-      heroId, observed, candidates: [], archetype: 'midrange',
-      archetypeMix: uniformMix(), unknownMass: 1, weights: [],
-    };
-  }
-
-  const results = [];
-  let anyObservedAnywhere = false;
-
-  for (const d of decks) {
-    let s = 0;
-    let excluded = false;
-    const matched = [];
-    for (const id of observed) {
-      const meta = cardMeta(id);
-      const inDeck = d.count.get(id) || 0;
-      const n = seenCount.get(id) || 1;
-      if (inDeck > 0) {
-        matched.push(id);
-        const bonus = (RARITY_BONUS[meta?.rarity] ?? 0.12) + (meta?.isClass ? 0.15 : 0);
-        s += bonus * Math.min(n, inDeck);
-        if (n > inDeck) {
-          if (inDeck === 1) { excluded = true; break; } // 传说牌打出第二份 → 近似排除
-          s -= 1.5 * (n - inDeck);
-        }
-      } else if (meta) {
-        let pen = RARITY_PEN[meta.rarity] ?? -0.35;
-        if (meta.isClass) pen -= 0.5;
-        if (meta.discoverable) pen *= 0.5;
-        s += pen;
-      } else {
-        s -= 0.2; // 库中未知的牌
-      }
-    }
-    if (excluded) continue;
-
-    if (observed.some((id) => d.count.has(id))) anyObservedAnywhere = true;
-    const priorW = SOURCE_WEIGHT[d.source] ?? 0.3;
-    const clipped = Math.max(-20, Math.min(20, s));
-    results.push({ d, w: priorW * Math.exp(clipped), matched });
-  }
-
-  let total = results.reduce((a, r) => a + r.w, 0);
-  if (!total || !isFinite(total)) {
-    for (const r of results) r.w = 1;
-    total = results.length || 1;
-  }
-
-  const all = results.map((r) => {
-    const prob = r.w / total;
-    return {
-      deckId: r.d.deckId,
-      name: r.d.name,
-      heroId: r.d.heroId,
-      archetype: r.d.archetype,
-      era: r.d.era,
-      source: r.d.source,
-      probability: prob,
-      matched: r.matched,
-      missing: buildMissing(r.d, observed),
-      deck: r.d.cards,
-    };
-  });
-
-  //  archetype 混合基于完整后验（不只前 8）
-  const mix = { aggro: 0, midrange: 0, control: 0, combo: 0 };
-  for (const c of all) mix[c.archetype] = (mix[c.archetype] || 0) + c.probability;
-  const mixSum = mix.aggro + mix.midrange + mix.control + mix.combo || 1;
-  for (const k of ARCH_TYPES) mix[k] /= mixSum;
-  const archetype = ARCH_TYPES.slice().sort((a, b) => mix[b] - mix[a])[0];
-
-  const unknownMass = Math.min(0.85, Math.max(0.05,
-    observed.length && !anyObservedAnywhere ? 0.5 : (observed.length ? 0.12 : 0.2)));
-
-  const candidates = all
-    .slice()
-    .sort((a, b) => b.probability - a.probability)
-    .slice(0, 8);
-
-  const weights = all.map((c) => ({ deckId: c.deckId, weight: c.probability }));
-
-  return { heroId, observed, candidates, archetype, archetypeMix: mix, unknownMass, weights };
-}
+// 重新导出 v6.7 增强 API（旧导出保持不变）
+export {
+  bayesBelief, handDistribution, nextTurnThreats, beliefEntropy,
+  determinizeFromBelief, classPoolFallback,
+};
 
 /**
- * 给定职业 + 已见卡 ID 列表，返回缓存的信念分布。高频调用，缓存命中应极快。
+ * 给定职业 + 已见卡 ID 列表，返回缓存的信念分布（v6.5 兼容形状）。
  * 无 DECK_DB 数据时返回安全默认（空候选、unknownMass=1）。
  */
 export function beliefFor(heroId, playedIds) {
@@ -197,7 +29,17 @@ export function beliefFor(heroId, playedIds) {
   const key = heroId + '|' + [...new Set(ids)].sort().join(',');
   const hit = beliefCache.get(key);
   if (hit) return hit;
-  const belief = computeBelief(heroId, playedIds);
+  const b = bayesBelief(heroId, playedIds, { topK: 8 });
+  const belief = {
+    heroId: b.heroId,
+    observed: b.observed,
+    candidates: b.decks.map((d) => ({ ...d, deck: d.cards.slice() })),
+    archetype: b.archetype,
+    archetypeMix: b.archetypeMix,
+    unknownMass: b.unknownMass,
+    weights: b.weights,
+    allDecks: b.allDecks,
+  };
   if (beliefCache.size >= MAX_CACHE) {
     beliefCache.delete(beliefCache.keys().next().value);
   }
@@ -207,17 +49,6 @@ export function beliefFor(heroId, playedIds) {
 
 export function clearIntelCache() {
   beliefCache.clear();
-  classPoolCache.clear();
-}
-
-/** 该职业非衍生物卡池（透明可复用，带缓存）。 */
-export function classPoolFallback(heroId) {
-  if (classPoolCache.has(heroId)) return classPoolCache.get(heroId);
-  const ids = V5_CARD_LIST
-    .filter((c) => c && !c.token && (c.cls === heroId || c.cls === 'neutral'))
-    .map((c) => c.id);
-  classPoolCache.set(heroId, ids);
-  return ids;
 }
 
 /** 从后验候选牌组中按概率加权抽一套，返回扣除已见牌份数后的剩余多重集（长度 >=1）。 */
@@ -236,7 +67,7 @@ export function sampleOpponentPool(heroId, playedIds, rng) {
     return belief.candidates[belief.candidates.length - 1];
   };
 
-  const deckIndexNow = buildIndex();
+  const deckIndexNow = prepareIndex();
   const buildPool = (cand) => {
     const deck = (deckIndexNow.byHero.get(heroId) || []).find((d) => d.deckId === cand.deckId);
     if (!deck) return [];
@@ -270,12 +101,19 @@ export function sampleOpponentSecrets(heroId, playedIds, rng, count) {
   const n = Math.max(0, count | 0);
   if (!n) return [];
   const belief = beliefFor(heroId, playedIds);
-  const deckIndexNow = buildIndex();
+  const deckIndexNow = prepareIndex();
   const byId = new Map();
   const addSecret = (id) => {
     const c = V5_CARDS[id];
     if (!c || !c.secret || c.token || byId.has(id)) return;
-    byId.set(id, secretShape(c));
+    byId.set(id, {
+      cardId: c.id,
+      name: c.name,
+      when: c.effects?.[0]?.when || null,
+      effects: (c.effects || [])
+        .filter((x) => x.trigger === 'secret' || x.trigger === 'spell')
+        .map((x) => { const y = { ...x }; delete y.trigger; return y; }),
+    });
   };
 
   for (const c of belief.candidates) {
@@ -287,7 +125,7 @@ export function sampleOpponentSecrets(heroId, playedIds, rng, count) {
   if (!pool.length) {
     pool = V5_CARD_LIST
       .filter((c) => c && c.secret && !c.token && (c.cls === heroId || c.cls === 'neutral'))
-      .map(secretShape);
+      .map((c) => ({ cardId: c.id, name: c.name, when: c.effects?.[0]?.when || null, effects: [] }));
   }
   if (!pool.length) return [];
 
@@ -301,27 +139,8 @@ export function sampleOpponentSecrets(heroId, playedIds, rng, count) {
   return out;
 }
 
-function extractObserved(foe) {
-  const ids = [];
-  const push = (id) => { if (id && id !== 'coin') ids.push(id); };
-  for (const c of foe.cardsPlayed || []) push(typeof c === 'string' ? c : c && c.cardId);
-  if (Array.isArray(foe.cardsPlayedThisGame)) {
-    for (const c of foe.cardsPlayedThisGame) push(typeof c === 'string' ? c : c && c.cardId);
-  }
-  for (const u of foe.board || []) {
-    if (!u) continue;
-    const id = u.cardId;
-    if (id && !V5_CARDS[id]?.token) push(id);
-  }
-  if (foe.weapon?.cardId) push(foe.weapon.cardId);
-  if (foe.location?.cardId) push(foe.location.cardId);
-  if (foe.quest?.cardId) push(foe.quest.cardId);
-  // 对手英雄牌身份属于隐藏信息，不读取（仅在信念需要时由采样侧处理）。
-  return ids;
-}
-
 function buildKeyThreats(cand, observed) {
-  const deckIndexNow = buildIndex();
+  const deckIndexNow = prepareIndex();
   const deck = (deckIndexNow.byHero.get(cand.heroId) || []).find((d) => d.deckId === cand.deckId);
   if (!deck) return [];
   const seenCount = countOf(observed);
@@ -334,7 +153,7 @@ function buildKeyThreats(cand, observed) {
     const deckCopies = deck.count.get(id) || 0;
     const copies = deckCopies - Math.min(seenCount.get(id) || 0, deckCopies);
     if (copies <= 0) continue;
-    const score = (RARITY_SCORE[meta.rarity] || 0) + (meta.c.cost || 0) * 0.05;
+    const score = (meta.rarity ? ({ legendary: 3, epic: 2, rare: 1, common: 0 })[meta.rarity] || 0 : 0) + (meta.c.cost || 0) * 0.05;
     out.push({ cardId: id, name: meta.c.name, copies, _score: score });
   }
   out.sort((a, b) => b._score - a._score);
@@ -344,15 +163,21 @@ function buildKeyThreats(cand, observed) {
 /**
  * 以 viewerSide 视角推断对手（other(viewerSide)）可能的卡组。
  * 只使用公开信息；隐藏区域（手牌/牌库/奥秘身份）修改后结果逐位一致。
+ * v6.7 附加：topDecks（可配 K）、handDistribution、nextTurnThreats、entropy(bits)。
  */
 export function inferOpponentDeck(state, viewerSide = 'player', opts = {}) {
   try {
     const foe = state.players[other(viewerSide)];
     const heroId = foe.heroId;
     const observed = extractObserved(foe);
-    const belief = beliefFor(heroId, observed);
+    const belief = bayesBelief(heroId, observed, { topK: opts.topK || 8 });
+    const all = belief.allDecks;
 
-    const candidates = belief.candidates.map((c) => ({ ...c }));
+    const candidates = all
+      .slice()
+      .sort((a, b) => b.probability - a.probability)
+      .slice(0, opts.topK || 8)
+      .map((c) => ({ ...c, deck: c.cards.slice() }));
     const top = candidates[0] || null;
     const confidence = top ? top.probability : 0;
 
@@ -368,9 +193,20 @@ export function inferOpponentDeck(state, viewerSide = 'player', opts = {}) {
     }
 
     const keyThreats = top ? buildKeyThreats(top, belief.observed) : [];
-    // 候选只展示置信度最高的 8 套；未进入候选的其余牌组概率质量并入 unknownMass，保证「候选概率和 + unknownMass = 1」的不变量
+    // 候选只展示置信度最高的 K 套；未进入候选的其余牌组概率质量并入 unknownMass
     const candMass = candidates.reduce((a, c) => a + (c.probability || 0), 0);
     const unknownMass = candidates.length ? Math.max(0, Math.min(1, +(1 - candMass).toFixed(6))) : belief.unknownMass;
+
+    // v6.7 增强输出（全部基于公开信息）
+    const handSize = Array.isArray(foe.hand) ? foe.hand.length : 0;
+    const deckSize = Array.isArray(foe.deck) ? foe.deck.length : 0;
+    const handDist = handDistribution(belief, { handSize, deckSize, topN: opts.handTopN || 12 });
+    const threats = nextTurnThreats(belief, {
+      handSize, deckSize,
+      maxMana: foe.maxMana || 0, mana: foe.mana || 0,
+      boardSize: (foe.board || []).length,
+    });
+    const entropy = beliefEntropy(all);
 
     return {
       heroId,
@@ -383,14 +219,25 @@ export function inferOpponentDeck(state, viewerSide = 'player', opts = {}) {
       unknownMass,
       summary,
       keyThreats,
+      // ---- v6.7 新增 ----
+      topDecks: candidates.map((c) => ({
+        deckId: c.deckId, name: c.name, archetype: c.archetype,
+        probability: c.probability, era: c.era, source: c.source, matched: c.matched,
+      })),
+      handDistribution: handDist,
+      nextTurnThreats: threats,
+      entropy,
     };
   } catch (e) {
     const heroId = state?.players?.[other(viewerSide)]?.heroId || 'unknown';
     return {
       heroId, observed: [], candidates: [], top: null,
-      archetype: 'midrange', archetypeMix: uniformMix(),
+      archetype: 'midrange', archetypeMix: { aggro: 0.25, midrange: 0.25, control: 0.25, combo: 0.25 },
       confidence: 0, unknownMass: 1,
       summary: '对手卡组推断：无法解析', keyThreats: [],
+      topDecks: [], handDistribution: { summary: {}, cards: [] },
+      nextTurnThreats: { threatLevel: 'low', directDamage: {}, aoe: {}, secrets: {}, boardSwing: {} },
+      entropy: 0,
     };
   }
 }

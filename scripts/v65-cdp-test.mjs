@@ -23,7 +23,7 @@ for (const [w, h, dpr, mobile, label] of [[1440, 900, 1, false, 'desktop-1440'],
   await cdp.viewport(w, h, dpr, mobile);
   await cdp.goto('http://127.0.0.1:5178/', 3500);
   const home = await txt();
-  if (label === 'desktop-1440') ok(/v6\.(5|6)\.0/.test(home), '主页显示 v6.5/v6.6 版本号');
+  if (label === 'desktop-1440') ok(/v6\.(5|6|7)\.0/.test(home), '主页显示 v6.5/v6.6 版本号');
   else ok(home.includes('神代牌战') && home.includes('对战模式'), '移动端主页正常渲染（版本页脚在移动端隐藏）');
   ok(/对战模式/.test(home), '主页含「对战模式」入口');
   await cdp.screenshot(`D:/DSH/Future/kamidai/.tmp/cdp-home-${w}.jpg`, 82);
@@ -70,7 +70,7 @@ await cdp.goto('http://127.0.0.1:5178/', 3500);
 await cdp.clickText('牌组构筑'); await cdp.wait(2200);
 let deckTxt = await txt();
 ok(/开始 AI 分析/.test(deckTxt), '牌组构筑页含「开始 AI 分析」按钮');
-await cdp.clickText('开始 AI 分析'); await cdp.wait(3500);
+await cdp.clickText('开始 AI 分析'); await cdp.wait(9000);
 deckTxt = await txt();
 ok(/制胜点/.test(deckTxt) && /致命缺陷/.test(deckTxt) && /随机性/.test(deckTxt), 'AI 深度分析输出：制胜点 / 致命缺陷 / 随机性评估');
 ok(/深度推断/.test(deckTxt) && /快速自对弈适配/.test(deckTxt), '深度推断 + 任意卡组快速自对弈适配已展示（v6.5）');
