@@ -38,14 +38,22 @@ ok(illegal === 0, `全库无未知牌/token/超限副本（违规 ${illegal}）`
 const heroCovered = new Set(DECK_DB.map((d) => d.heroId));
 ok(heroCovered.size === 11 && HS_HERO_IDS.every((h) => heroCovered.has(h)), `覆盖原版 11 职业（实际 ${heroCovered.size}）`);
 
-// 2) 双口径匹配：solo truth 牌组命中新库、不命中旧 433 签名库
+// 2) 双口径匹配：solo 真实牌组命中新库、不命中旧 433 签名库
+// CI 无本地动态 obs-stream/deck-truth（已 gitignore），因此固定用已入库的 8 套 solo 模板做断言；
+// 若本地有真实观测样本，再追加检查（不把 CI 结果绑在本地动态文件上）。
+const matchedNew = solo.filter((d) => matchDeckNew(d.cards) === d.id);
+ok(matchedNew.length === solo.length, `solo 模板牌组全部命中新库（${matchedNew.length}/${solo.length}）`);
+const matchedOrig = solo.filter((d) => matchDeckOriginal(d.cards) !== null);
+ok(matchedOrig.length === 0, `solo 模板牌组不在旧 433 签名库（旧口径 OOD 成立，命中 ${matchedOrig.length}）`);
 const soloSamples = loadSoloSamples();
-const matchedNew = soloSamples.filter((s) => s.trueDeckId);
-ok(matchedNew.length > 0, `solo 样本可命中新库（${matchedNew.length}/${soloSamples.length}）`);
-const matchedOrig = soloSamples.filter((s) => s.trueDeckIdOriginal);
-ok(matchedOrig.length === 0, `solo truth 牌组不在旧 433 签名库（旧口径 OOD 成立，命中 ${matchedOrig.length}）`);
-ok(matchedNew.every((s) => matchDeckNew(s.trueCards) === s.trueDeckId), 'matchDeckNew 多重集匹配一致');
-ok(soloSamples.every((s) => matchDeckOriginal(s.trueCards) === null), 'matchDeckOriginal 对 solo 样本返回 null');
+if (soloSamples.length) {
+  ok(soloSamples.filter((s) => s.trueDeckId).length > 0, `本地 solo 样本可命中新库（${soloSamples.filter((s) => s.trueDeckId).length}/${soloSamples.length}）`);
+  ok(soloSamples.filter((s) => s.trueDeckIdOriginal).length === 0, '本地 solo 样本 truth 牌组不在旧 433 签名库');
+  ok(soloSamples.every((s) => matchDeckNew(s.trueCards) === s.trueDeckId), '本地 solo 样本 matchDeckNew 多重集匹配一致');
+  ok(soloSamples.every((s) => matchDeckOriginal(s.trueCards) === null), '本地 solo 样本 matchDeckOriginal 返回 null');
+} else {
+  console.log('  info  本地无 deck-obs/deck-truth 动态样本，已用 8 套 solo 模板完成双口径断言');
+}
 
 // 3) 旧口径候选池不含新入库 solo 牌组；旧留出/非留出划分一致
 const soloIds = new Set(solo.map((d) => d.id));
