@@ -1,0 +1,281 @@
+{
+ "schema": "v77-curriculum/1",
+ "generatedAt": "2026-12-20T21:24:35.645725+00:00",
+ "source": "training/v77/open-eval/summary.json; training/strength/elo-round-2.json",
+ "sampleNote": {
+  "gamesPerMatchup": 192,
+  "targetPerMatchup": 1000,
+  "sampleSufficient": false,
+  "note": "每对手 192 局（16 套牌 × 6 局/牌组 × 双向换边），未达 1000 局目标；CI 跨 0.5 的对位只判持平，不做显著强弱判定。CPU 紧张本轮未扩样。"
+ },
+ "opponentPool": [
+  {
+   "id": "random",
+   "kind": "random",
+   "source": "scripts/v75-common.mjs getPolicy 注册表（内建实现，非第三方开源权重模型）",
+   "verified": true,
+   "eloRound2": 1000,
+   "sampleGamesPerSubject": 192,
+   "verdict14m": {
+    "winrate": 0.8359,
+    "wilson95": {
+     "winrate": 0.8359,
+     "lower": 0.7771,
+     "upper": 0.8816,
+     "n": 192,
+     "wins": 160.5
+    },
+    "first": 0.8594,
+    "second": 0.8125
+   },
+   "verdictV65": {
+    "winrate": 0.8281,
+    "wilson95": {
+     "winrate": 0.8281,
+     "lower": 0.7685,
+     "upper": 0.8749,
+     "n": 192,
+     "wins": 159
+    }
+   }
+  },
+  {
+   "id": "greedy",
+   "kind": "heuristic",
+   "source": "scripts/v75-common.mjs getPolicy 注册表（内建实现，非第三方开源权重模型）",
+   "verified": true,
+   "eloRound2": 1275,
+   "sampleGamesPerSubject": 192,
+   "verdict14m": {
+    "winrate": 0.474,
+    "wilson95": {
+     "winrate": 0.474,
+     "lower": 0.4045,
+     "upper": 0.5444,
+     "n": 192,
+     "wins": 91
+    },
+    "first": 0.4896,
+    "second": 0.4583
+   },
+   "verdictV65": {
+    "winrate": 0.5391,
+    "wilson95": {
+     "winrate": 0.5391,
+     "lower": 0.4685,
+     "upper": 0.6081,
+     "n": 192,
+     "wins": 103.5
+    }
+   }
+  },
+  {
+   "id": "score",
+   "kind": "heuristic-score",
+   "source": "scripts/v75-common.mjs getPolicy 注册表（内建实现，非第三方开源权重模型）",
+   "verified": true,
+   "eloRound2": 1306,
+   "sampleGamesPerSubject": 192,
+   "verdict14m": {
+    "winrate": 0.4167,
+    "wilson95": {
+     "winrate": 0.4167,
+     "lower": 0.3492,
+     "upper": 0.4874,
+     "n": 192,
+     "wins": 80
+    },
+    "first": 0.5052,
+    "second": 0.3281
+   },
+   "verdictV65": {
+    "winrate": 0.5078,
+    "wilson95": {
+     "winrate": 0.5078,
+     "lower": 0.4376,
+     "upper": 0.5777,
+     "n": 192,
+     "wins": 97.5
+    }
+   }
+  },
+  {
+   "id": "mcts",
+   "kind": "search",
+   "source": "scripts/v75-common.mjs getPolicy 注册表（内建实现，非第三方开源权重模型）",
+   "verified": true,
+   "eloRound2": 1189,
+   "sampleGamesPerSubject": 192,
+   "verdict14m": {
+    "winrate": 0.5964,
+    "wilson95": {
+     "winrate": 0.5964,
+     "lower": 0.5257,
+     "upper": 0.6632,
+     "n": 192,
+     "wins": 114.5
+    },
+    "first": 0.625,
+    "second": 0.5677
+   },
+   "verdictV65": {
+    "winrate": 0.6563,
+    "wilson95": {
+     "winrate": 0.6563,
+     "lower": 0.5866,
+     "upper": 0.7198,
+     "n": 192,
+     "wins": 126
+    }
+   }
+  },
+  {
+   "id": "lookahead",
+   "kind": "strong-search",
+   "source": "scripts/v75-common.mjs getPolicy 注册表（内建实现，非第三方开源权重模型）",
+   "verified": true,
+   "eloRound2": 1194,
+   "sampleGamesPerSubject": 192,
+   "verdict14m": {
+    "winrate": 0.6042,
+    "wilson95": {
+     "winrate": 0.6042,
+     "lower": 0.5336,
+     "upper": 0.6706,
+     "n": 192,
+     "wins": 116
+    },
+    "first": 0.6771,
+    "second": 0.5313
+   },
+   "verdictV65": {
+    "winrate": 0.6354,
+    "wilson95": {
+     "winrate": 0.6354,
+     "lower": 0.5653,
+     "upper": 0.7002,
+     "n": 192,
+     "wins": 122
+    }
+   }
+  },
+  {
+   "id": "uct-strong",
+   "kind": "strong-search",
+   "source": "scripts/v75-common.mjs getPolicy 注册表（内建实现，非第三方开源权重模型）",
+   "verified": true,
+   "eloRound2": 1265,
+   "sampleGamesPerSubject": 192,
+   "verdict14m": {
+    "winrate": 0.4974,
+    "wilson95": {
+     "winrate": 0.4974,
+     "lower": 0.4274,
+     "upper": 0.5675,
+     "n": 192,
+     "wins": 95.5
+    },
+    "first": 0.5313,
+    "second": 0.4635
+   },
+   "verdictV65": {
+    "winrate": 0.5417,
+    "wilson95": {
+     "winrate": 0.5417,
+     "lower": 0.4711,
+     "upper": 0.6106,
+     "n": 192,
+     "wins": 104
+    }
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "A-基础期",
+   "goal": "规则/场面基础，建立合法动作与交换直觉",
+   "mix": {
+    "random": 0.25,
+    "greedy": 0.5,
+    "score": 0.25
+   },
+   "excluded": [
+    "mcts",
+    "lookahead",
+    "uct-strong"
+   ],
+   "note": "冷启动阶段不启用强搜索；random 仅用于早期兜底。"
+  },
+  {
+   "id": "B-中期",
+   "goal": "引入外部强对手与自对弈，提升局面判断",
+   "mix": {
+    "selfPlay": 0.3,
+    "greedy": 0.2,
+    "score": 0.2,
+    "mcts": 0.15,
+    "lookahead": 0.125,
+    "uct-strong": 0.125
+   },
+   "excluded": [
+    "random"
+   ],
+   "note": "random 占比 0；自对弈与外部挑战并行，弱项牌组定向加权。"
+  },
+  {
+   "id": "C-后期",
+   "goal": "对外挑战为主，压测稳健性与终局处理",
+   "mix": {
+    "selfPlay": 0.5,
+    "external": {
+     "greedy": 0.15,
+     "score": 0.2,
+     "mcts": 0.2,
+     "lookahead": 0.225,
+     "uct-strong": 0.225
+    }
+   },
+   "excluded": [
+    "random"
+   ],
+   "note": "50% 自对弈 + 50% 外部对手；random=0；外部对手按本批 Elo 与弱项覆盖度加权。"
+  }
+ ],
+ "inclusionRule": "对手须通过保真验证（合法动作/隐藏信息/结算一致）并在本评测有对局记录后纳入课程；未验证候选不进配比。",
+ "blockedCandidates": [
+  {
+   "id": "SabberStone-Modern",
+   "url": "https://github.com/SabOrg228/SabberStone-Modern",
+   "commit": "60d3d0ba38f1e3aedc92ae9f2aa4263c2ddb2b0f",
+   "license": "AGPL-3.0",
+   "status": "blocked-connector-gap",
+   "entry": "Releases v1.0 便携控制台 SabberStone-Modern-v1.0-win-x64.exe（95.4MB）已下载；本机 --help 与 --headless --seed 42 均可运行、对局退出码 0；策略仅 random/basic-aggro/silverfish，无随仓 NN 权重。",
+   "gaps": [
+    "Modern CLI 无 oracle/stdin 逐决策桥接：无法把 KAMIDAI 模型决策喂入该引擎，需补局面/动作适配层。",
+    "需在 Modern 引擎与 SoloStone/HsSim 之间逐张校准触发规则（奥秘/亡语/buff/复制/光环）。",
+    "AGPL 隔离：克隆/编译产物仅留 .tmp，不并入 Web/APK 发布树。"
+   ],
+   "evidence": "本批浅克隆 .tmp/opensource-v77/SabberStone-Modern（1527 文件）；便携 exe 本机跑通 --help 与 headless random（exit 0）；Releases API 返回 exe 与 SHA256SUMS；仓库无 .pt/.onnx/.h5 权重。"
+  },
+  {
+   "id": "TavernLab-HSsim",
+   "url": "https://github.com/Hanqi-b/TavernLab-HSsim",
+   "commit": "d6ca7dcc6554c143858a9dba4c01592e55a317fa",
+   "license": "AGPL-3.0-or-later",
+   "status": "blocked-connector-gap",
+   "entry": "fireplace/ 内置 heuristic_agent / mcts_agent / radical_agent / codex_agent / agent_factory / agent_api；无随仓 NN 权重。",
+   "gaps": [
+    "需建隔离 venv 安装 setup.py 依赖并跑通自有引擎对局；再做 Fireplace 局面/动作 ↔ SoloStone 公开观测适配。",
+    "两套规则覆盖需抽样核对（奥秘/亡语/buff/复制/光环），差异未校准前不能作为 KAMIDAI 跨引擎对手。"
+   ],
+   "evidence": "本批浅克隆 .tmp/opensource-v77/TavernLab-HSsim；fireplace 目录含上述 agent 模块；无 .pt/.onnx/.h5/.pkl 训练产物。"
+  }
+ ],
+ "unmetItems": [
+  "每对手样本 192 局 < 1000 局，所有 matchup sampleSufficient=false；需在 CPU 空闲后按同一口径补样。",
+  "对局在自研 JS 引擎内；与 HsSim(SabberStone) 规则口径差未消除，胜率不与原生对照直接相减。",
+  "第三方开源权重模型未接入：SabberStone-Modern 便携 exe 已本机跑通但缺 stdin/oracle 桥接；TavernLab-HSsim 缺隔离 venv 安装与规则适配。",
+  "未跑对手-对手全矩阵；heuristic-heuristic 仅经 H2H 间接进入 Elo。",
+  "14m v3-best 为在途训练快照；acceptedRef 更新后须按本配置重跑 12 个 matchup 并追加 Elo 榜。"
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "schema": "v77-native-eval/1",
+ "weights": {
+  "file": "D:\\DSH\\Future\\kamidai\\training\\v75\\scaling\\weights-14m-full-best.pt",
+  "device": "cpu"
+ },
+ "protocol": {
+  "engine": "HsSim / SabberStoneCore native (third_party/SoloStone/sim/HsSim)",
+  "hiddenInfo": true,
+  "sideSwap": "偶数局模型 player / 奇数局模型 opponent",
+  "seedBase": 761101,
+  "baseline": "本地复刻 GreedyPolicy（公开观测启发式）",
+  "bridge": "oracle stdio 逐决策，引擎 workers=1"
+ },
+ "modelVsGreedy": {
+  "games": {
+   "valid": 3,
+   "wins": 0,
+   "losses": 3,
+   "draws": 0,
+   "failures": 0,
+   "decisions": 155,
+   "modelDecisions": 77
+  },
+  "winrate": 0.0,
+  "winrateOverAll": 0.0,
+  "wilson95": {
+   "winrate": 0.0,
+   "lower": 0.0,
+   "upper": 0.5615,
+   "n": 3,
+   "wins": 0
+  },
+  "bootstrap95": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 3,
+   "B": 2000
+  },
+  "sideSplit": {
+   "player": {
+    "n": 2,
+    "score": 0,
+    "winrate": 0.0
+   },
+   "opponent": {
+    "n": 1,
+    "score": 0,
+    "winrate": 0.0
+   }
+  },
+  "byHero": {
+   "paladin": {
+    "n": 1,
+    "score": 0,
+    "winrate": 0.0
+   },
+   "priest": {
+    "n": 2,
+    "score": 0,
+    "winrate": 0.0
+   }
+  },
+  "byDeck": [
+   {
+    "id": "paladin-control",
+    "heroId": "paladin",
+    "n": 1,
+    "score": 0,
+    "winrate": 0.0
+   },
+   {
+    "id": "priest-combo",
+    "heroId": "priest",
+    "n": 2,
+    "score": 0,
+    "winrate": 0.0
+   }
+  ],
+  "actionTypeDistribution": {
+   "CHOOSE": 4,
+   "END_TURN": 21,
+   "HERO_POWER": 7,
+   "PLAY_CARD": 25,
+   "MINION_ATTACK": 20
+  },
+  "typeAgreement": {
+   "agree": 76,
+   "modelDecisions": 77,
+   "agreeRate": 0.987
+  },
+  "topConfusions": [
+   {
+    "greedyType": "MINION_ATTACK",
+    "modelType": "PLAY_CARD",
+    "count": 1
+   }
+  ],
+  "turnBands": {
+   "early(1-4)": {
+    "n": 16,
+    "winrate": 0.0
+   },
+   "mid(5-8)": {
+    "n": 19,
+    "winrate": 0.0
+   },
+   "late(9+)": {
+    "n": 42,
+    "winrate": 0.0
+   }
+  },
+  "calibration": {
+   "bins": {
+    "[0,.25)": {
+     "n": 35,
+     "empiricalWinrate": 0.0
+    },
+    "[.25,.5)": {
+     "n": 25,
+     "empiricalWinrate": 0.0
+    },
+    "[.5,.75)": {
+     "n": 14,
+     "empiricalWinrate": 0.0
+    },
+    "[.75,1]": {
+     "n": 3,
+     "empiricalWinrate": 0.0
+    }
+   },
+   "brier": 0.1457,
+   "n": 77
+  },
+  "gameRecords": [
+   {
+    "idx": 0,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 50
+   },
+   {
+    "idx": 1,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 11,
+    "actions": 34
+   },
+   {
+    "idx": 2,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 18,
+    "actions": 71
+   }
+  ]
+ },
+ "timing": {
+  "wallSec": 45.716,
+  "modelDecisions": 77,
+  "avgModelMs": 554.781,
+  "maxModelMs": 1193.492,
+  "chunks": [
+   {
+    "chunk": 0,
+    "requested": 2,
+    "completed": 2,
+    "final": {
+     "ok": true,
+     "games": 2,
+     "decisions": 84,
+     "positions": 25,
+     "failures": 0,
+     "winner1": 1,
+     "winner2": 1,
+     "draw": 0,
+     "gameLines": 2,
+     "wallSeconds": 20.887,
+     "gamesPerSecond": 0.096,
+     "profile": "{}"
+    }
+   },
+   {
+    "chunk": 1,
+    "requested": 1,
+    "completed": 1,
+    "final": {
+     "ok": true,
+     "games": 1,
+     "decisions": 71,
+     "positions": 18,
+     "failures": 0,
+     "winner1": 0,
+     "winner2": 1,
+     "draw": 0,
+     "gameLines": 1,
+     "wallSeconds": 22.924,
+     "gamesPerSecond": 0.044,
+     "profile": "{}"
+    }
+   }
+  ],
+  "stderrTail": []
+ },
+ "controlGreedyVsGreedy": {
+  "games": {
+   "valid": 2,
+   "wins": 1,
+   "losses": 1,
+   "draws": 0,
+   "failures": 0,
+   "decisions": 0,
+   "modelDecisions": 0
+  },
+  "winrate": 0.5,
+  "winrateOverAll": 0.5,
+  "wilson95": {
+   "winrate": 0.5,
+   "lower": 0.0945,
+   "upper": 0.9055,
+   "n": 2,
+   "wins": 1
+  },
+  "bootstrap95": {
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ],
+   "n": 2,
+   "B": 2000
+  },
+  "sideSplit": {
+   "player": {
+    "n": 1,
+    "score": 0,
+    "winrate": 0.0
+   },
+   "opponent": {
+    "n": 1,
+    "score": 1,
+    "winrate": 1.0
+   }
+  },
+  "byHero": {
+   "mage": {
+    "n": 2,
+    "score": 1,
+    "winrate": 0.5
+   }
+  },
+  "byDeck": [
+   {
+    "id": "mage",
+    "heroId": "mage",
+    "n": 2,
+    "score": 1,
+    "winrate": 0.5
+   }
+  ],
+  "actionTypeDistribution": {},
+  "typeAgreement": {
+   "agree": 0,
+   "modelDecisions": 0,
+   "agreeRate": 0.0
+  },
+  "topConfusions": [],
+  "turnBands": {
+   "early(1-4)": {
+    "n": 0,
+    "winrate": 0.0
+   },
+   "mid(5-8)": {
+    "n": 0,
+    "winrate": 0.0
+   },
+   "late(9+)": {
+    "n": 0,
+    "winrate": 0.0
+   }
+  },
+  "calibration": {
+   "bins": {
+    "[0,.25)": {
+     "n": 0,
+     "empiricalWinrate": 0.0
+    },
+    "[.25,.5)": {
+     "n": 0,
+     "empiricalWinrate": 0.0
+    },
+    "[.5,.75)": {
+     "n": 0,
+     "empiricalWinrate": 0.0
+    },
+    "[.75,1]": {
+     "n": 0,
+     "empiricalWinrate": 0.0
+    }
+   },
+   "brier": null,
+   "n": 0
+  },
+  "gameRecords": [
+   {
+    "idx": 0,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 12,
+    "actions": 38
+   },
+   {
+    "idx": 1,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 14,
+    "actions": 52
+   }
+  ]
+ },
+ "controlFinal": {
+  "ok": true,
+  "games": 2,
+  "decisions": 90,
+  "positions": 26,
+  "failures": 0,
+  "winner1": 0,
+  "winner2": 2,
+  "draw": 0,
+  "gameLines": 2,
+  "wallSeconds": 0.101,
+  "gamesPerSecond": 19.802,
+  "profile": "{}"
+ }
+}

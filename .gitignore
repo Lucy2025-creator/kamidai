@@ -128,3 +128,25 @@ scripts/*.pid
 training/v75/scaling/result-debug*.json
 training/v75/scaling/train-14m-full-v2.err.log
 
+
+# v7.7：HP 离线蒸馏大体积产物（AGPL 仅离线研究，不并入发布代码/权重；可由脚本复算）
+training/v77/hp-train/data/
+training/v77/hp-train/checkpoints/
+# v7.7：表征/教师/闭环大体积数据、权重、运行日志与调试轨迹（本地保留；摘要/脚本/文档入库）
+training/v77/data-v2/
+training/v77/data-teacher/*.npz
+training/v77/data-teacher/raw/
+training/v77/loop/checkpoints/
+training/v77/loop/trajectory/
+training/v77/l1-root/native-diag-*.jsonl
+training/v77/l1-root/native-games-out-*.truth.jsonl
+training/v77/*.pt
+training/v77/*.pid
+training/v77/*.log
+training/v77/*.err
+training/v77/__pycache__/
+training/v77/tests/__pycache__/
+scripts/__pycache__/
+training/v77/reanalysis-validate/*.log
+training/v77/reanalysis-validate/*.err
+training/v77/train-v77-full.launched

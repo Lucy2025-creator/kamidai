@@ -1,0 +1,161 @@
+{
+ "tag": "v77-hp-r1",
+ "params": 11115620,
+ "examples": 1247,
+ "trainExamples": 971,
+ "valExamples": 276,
+ "epochs": 3,
+ "startEpoch": 2,
+ "batch": 32,
+ "lr": 0.0002,
+ "klWeight": 0.5,
+ "valueWeight": 0.5,
+ "hpValueWeight": 0.2,
+ "deckWeight": 0.2,
+ "bagWeight": 0.1,
+ "upsample": 1,
+ "device": "cpu",
+ "curve": [
+  {
+   "epoch": 1,
+   "sec": 119.4,
+   "samplesSeen": 960,
+   "trainLoss": 2.1412,
+   "trainNLL": 1.3776,
+   "trainKL": 0.3061,
+   "trainValueLoss": 0.4968,
+   "val": {
+    "n": 276,
+    "CE": 1.0915,
+    "top1": 0.7029,
+    "KL": 0.2956,
+    "valueLogloss": 0.1209,
+    "deckAcc": 0.942,
+    "bagBCE": 0.3627,
+    "perDeck": {
+     "hist_053": {
+      "rows": 38,
+      "top1": 0.6053
+     },
+     "ladder_wild_quest-druid": {
+      "rows": 59,
+      "top1": 0.8644
+     },
+     "solo_7": {
+      "rows": 84,
+      "top1": 0.7143
+     },
+     "starter_demonhunter": {
+      "rows": 95,
+      "top1": 0.6316
+     }
+    }
+   }
+  },
+  {
+   "epoch": 2,
+   "sec": 102.5,
+   "samplesSeen": 960,
+   "trainLoss": 1.3458,
+   "trainNLL": 0.972,
+   "trainKL": 0.2868,
+   "trainValueLoss": 0.2865,
+   "val": {
+    "n": 276,
+    "CE": 1.0034,
+    "top1": 0.7065,
+    "KL": 0.305,
+    "valueLogloss": 0.0141,
+    "deckAcc": 0.971,
+    "bagBCE": 0.1354,
+    "perDeck": {
+     "hist_053": {
+      "rows": 38,
+      "top1": 0.5789
+     },
+     "ladder_wild_quest-druid": {
+      "rows": 59,
+      "top1": 0.8305
+     },
+     "solo_7": {
+      "rows": 84,
+      "top1": 0.7738
+     },
+     "starter_demonhunter": {
+      "rows": 95,
+      "top1": 0.6211
+     }
+    }
+   }
+  },
+  {
+   "epoch": 3,
+   "sec": 106.3,
+   "samplesSeen": 960,
+   "trainLoss": 1.19,
+   "trainNLL": 0.9115,
+   "trainKL": 0.2909,
+   "trainValueLoss": 0.1643,
+   "val": {
+    "n": 276,
+    "CE": 0.8942,
+    "top1": 0.7609,
+    "KL": 0.2153,
+    "valueLogloss": 0.0021,
+    "deckAcc": 1.0,
+    "bagBCE": 0.0493,
+    "perDeck": {
+     "hist_053": {
+      "rows": 38,
+      "top1": 0.7105
+     },
+     "ladder_wild_quest-druid": {
+      "rows": 59,
+      "top1": 0.8644
+     },
+     "solo_7": {
+      "rows": 84,
+      "top1": 0.8095
+     },
+     "starter_demonhunter": {
+      "rows": 95,
+      "top1": 0.6737
+     }
+    }
+   }
+  }
+ ],
+ "best": {
+  "epoch": 3,
+  "score": 1.0029,
+  "n": 276,
+  "CE": 0.8942,
+  "top1": 0.7609,
+  "KL": 0.2153,
+  "valueLogloss": 0.0021,
+  "deckAcc": 1.0,
+  "bagBCE": 0.0493,
+  "perDeck": {
+   "hist_053": {
+    "rows": 38,
+    "top1": 0.7105
+   },
+   "ladder_wild_quest-druid": {
+    "rows": 59,
+    "top1": 0.8644
+   },
+   "solo_7": {
+    "rows": 84,
+    "top1": 0.8095
+   },
+   "starter_demonhunter": {
+    "rows": 95,
+    "top1": 0.6737
+   }
+  }
+ },
+ "note": "HP 教师离线蒸馏；输入仅公开 obs（己方手牌+双方公开场面+合法动作+胜负），不含对手隐藏手牌/牌库/奥秘/truth。HP 第三方 AGPL 源码/权重不并入发布产物。",
+ "done": true,
+ "updatedAt": "2026-12-21 04:46:50",
+ "totalSec": 219.0
+}

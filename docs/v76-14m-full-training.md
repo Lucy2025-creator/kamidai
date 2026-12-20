@@ -3,9 +3,9 @@
 > **当前状态**：
 > - **v1（tag=`14m-full`，6.03M 决策 / 69 分片）已完成**，早停于 ep3，best=ep1（score 0.6132）；ep3 策略 CE 爆炸属过拟合/过置信。
 > - **v2（tag=`14m-full-v2`，10.23M 决策 / 117 分片）在 ep1 step~8000 后发散（trainLoss 0.873@6800 → 0.922@8000 → 4.57@9600 → 39.45@12000 → 112.47@14400），于 ep1 完成前中止**；日志归档 `train-14m-full-v2.diverged.log`，结构化证据 `v2-divergence.json`；无 val/checkpoint。
-> - **v3（tag=`14m-full-v3`）运行中**：10.23M 决策 / 117 分片，lr 5e-5、wd 0.05、policySmooth 0.1、zLoss 1e-4、6 epoch；02:57 左右 fresh 启动 ep1，尚无 val 数字，不计入达标；见 `result-14m-full-v3.json` 与 `train-14m-full-v3.log`。
+> - **v3（tag=`14m-full-v3`）已完成全部 6 epoch（总 11,988s，PID 12256 已退出）**：10.23M 决策 / 117 分片，lr 5e-5、wd 0.05、policySmooth 0.1、zLoss 1e-4；**best=ep5（score 0.60485，val CE 0.3874 / Top-1 99.38% / typeCE 0.0399 / typeTop1 99.83% / vLL 0.4349）**；ep6 CE 0.3880 / Top-1 99.40% / vLL 0.4348，composite 未超 ep5。完整 6 轮曲线见 `result-14m-full-v3.json` 与 `docs/v75-training-dashboard.md`。V77 表征训练已于 06:44 自动接续 GPU 启动。
 >
-> 状态以 `training/v75/scaling/dashboard.json` 与对应 `result-14m-full*.json` 为准；v2 段落保留为历史记录，实时状态以 v3 为准。
+> 状态以 `training/v75/scaling/dashboard.json` 与对应 `result-14m-full*.json` 为准；v2 段落保留为历史记录，v3 最终结果见 v7.7 报告 `training/v77-report.md`。
 > 约束：本阶段只做离线监督（行为克隆 + 价值回归），未启动第二个 GPU 训练，未停止后台 fast pipeline / 监控 / 桌面助手。v3 前为抑制发散，`train14m_full.py` 增加了可选 `--z-loss`（默认 0，不影响旧结果）。
 
 ## 0. v1 前夜中断记录（历史事故，已被 v1 完成覆盖）
@@ -63,13 +63,35 @@
 | 辅助权重 | value 0.4 / deck 0.05 / bag 0.02 | 0.5/0.2/0.1 → 0.4/0.05/0.02（辅助头大幅降权） |
 | 早停 | patience 2，best=`CE+0.5×vLL` | 不变 |
 
-### v2 每轮指标（进行中，待落盘）
+### v2 每轮指标（已中止 · 发散，无 val/checkpoint）
 
 | epoch | samples/s | trainLoss | trainNLL | trainValueLoss | val CE | val Top-1 | val typeCE | val typeTop1 | val valueLL | GPU 均值% | 显存峰值 MB |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| — | — | — | — | — | 尚未完成任何 epoch | — | — | — | — | — | — |
+| — | — | — | — | — | ep1 未完成即发散，未触发 epoch 末评测，无 val 数字 | — | — | — | — | — | — |
 
-实时进度（最近一次同步）见 `dashboard.json` 的 `runs.v2.live`（epoch / step / loss / nll / valueLoss / samplesPerSec / gpuPct / elapsedSec）。
+发散轨迹（`v2-divergence.json`）：trainLoss step7200 0.8774 → step8000 0.9218 → step8400 1.2223 → step9600 4.5746 → step12000 39.4525 → step14400 112.4663（NLL 112.1682）；last checkpoint 未保存。
+
+## 2B. v3 训练配置（tag=`14m-full-v3`，运行中 · ep1 val 已落盘，尚不计入达标）
+
+> 03:22 fresh 重启（pid 12256，前一进程短暂退出后由侧方重启；日志已重置，从头开始）；ep1 步序见 `dashboard.json` 的 `runs.v3.live`。v3 相对 v2 进一步收紧：lr 5e-5、wd 0.05、policySmooth 0.1、zLoss 1e-4，其余沿用 v2 强正则。
+
+| 项 | 值 | 相对 v2 的改动 |
+| --- | --- | --- |
+| 训练样本 | ~10,227,843 决策 / ~175,500 局（117 分片） | 不变 |
+| 验证划分 | 6 个分片 `[0, 23, 46, 70, 93, 116]`，`gidh%5==0` 整局 holdout | 不变 |
+| epochs / batch | 6 / 512 | 不变 |
+| 学习率 | **5e-5** | 1.5e-4 → 5e-5（进一步压 lr 防发散） |
+| 权重衰减 | **0.05** | 0.02 → 0.05 |
+| dropout | 主干 0.15；价值头 dropout 0.2 | 不变 |
+| 标签平滑 | policy 0.1、value 0.05；zLoss 1e-4 | policySmooth 0.05→0.1，新增 zLoss 1e-4 |
+| 辅助权重 | value 0.4 / deck 0.05 / bag 0.02 | 不变 |
+| 早停 | patience 2，best=`CE+0.5×vLL` | 不变 |
+
+### v3 每轮指标（运行中，后续轮次待落盘）
+
+| epoch | samples/s | trainLoss | trainNLL | trainValueLoss | val CE | val Top-1 | val typeCE | val typeTop1 | val valueLL | GPU 均值% | 显存峰值 MB |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ep1 | — | — | — | — | 0.4260 | 0.9756 | 0.0514 | 0.9925 | 0.4553 | — | — |
 
 ## 3. 对照基线（不同 holdout / 口径，仅作量级参照）
 
@@ -84,6 +106,18 @@
 - v1/v2 的 val 是整局 holdout，14M-1M-e1 的 val 是 20k 随机子集，**两者不是同一划分**，CE/valueLL 不能直接画等号。
 - 类型粒度（16 动作槽）与动作粒度（最多 64 个具体合法动作）不可直接比较；上表 CE 为动作粒度，typeCE/typeTop1 为类型粒度。
 
+## 3A. L1 对局门禁结果（候选 vs v6.5 锚点，1104 局/轮）
+
+| 权重 | 局数 | 胜/负 | 胜率 | Wilson 95% CI | 配对 bootstrap Δ (CI95) | 判定 | 归因 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 14m-1m-e1 | 1104 | 473/631 | 42.84% | [0.3995, 0.4578] | -0.1431 [-0.2011, -0.0833] | reject | 胜率 < 0.5（门槛 0.55 / Wilson 下界 0.5） |
+| 14m-full-best | 1104 | 477/627 | 43.21% | [0.4031, 0.4615] | -0.1359 [-0.1920, -0.0779] | reject | 胜率 < 0.5；符号检验 477 胜 / 627 负 |
+
+- 两轮均未过门禁：配对 bootstrap 均值差为负且 CI 不含 0，候选相对锚点落后；全量 best 较 1M 首轮仅小幅提升（42.84%→43.21%），未达门槛。
+- **L2（多局胜率/搜索门禁）**：未开展，阻塞原因——L1 尚未通过，无候选权重进入 L2 评估。
+- **L3（线上梯度）**：未开展，需先通过 L1/L2 门禁。
+- 数据源：`training/v75/eval/l1/curve.json`、`l1-summary.json`；后续 `training/v77/l1-root/` 若存在将并入监控。
+
 ## 4. GPU 与吞吐证据
 
 - 设备：NVIDIA GeForce RTX 5080 Laptop（16GB）；torch 2.10.0+cu128。
@@ -93,11 +127,11 @@
 
 ## 5. 局限（如实标注）
 
-1. **仍是离线 L0**：当前结果只反映 greedy 教师行为克隆 + 终局回报价值回归；**L1（对局自评/强策略对照）、L2（搜索/多局胜率门禁）、L3（线上梯度）均未开展**，不能据此宣称在线强度。
+1. **仍是离线 L0 + L1 未过**：当前离线数字只反映 greedy 教师行为克隆 + 终局回报价值回归；L1 两轮对局均 reject（见 3A），**L2（搜索/多局胜率门禁）、L3（线上梯度）均未开展**，不能据此宣称在线强度。
 2. **教师强度有限**：轨迹来自 greedy 自对弈，未接入 score / v74 强策略蒸馏；模型上限受教师约束。
 3. **价值监督噪声**：终局胜负回报稀疏且含 greedy 轨迹偏差；价值头与策略头共享 Transformer 状态表示，策略拟合可能稀释价值回归（v1 ep2 价值恶化、v7.5 6.87M 价值头弱于基线均印证）。
 4. **辅助头覆盖窄**：卡组后验只覆盖本数据 24 个 ID；文本为哈希袋 + 属性嵌入，未用预训练语言模型。
-5. **样本规模**：v2 为 10.23M 决策 / 17.55 万局，距离 1.0 目标（1000w 局级）仍差约一个数量级；本训练未做 on-policy 强化。
+5. **样本规模**：v3 为 10.23M 决策 / 17.55 万局；100M 常驻训练（`training/v71/solo/status.json`）累计约 72.19M 局、约 533 g/s，距 1.0 目标（1000w 局级）仍差约一个数量级；本训练未做 on-policy 强化。
 6. **未做概率校准**：策略分布直接来自指针头 softmax，价值为 sigmoid 输出，未拟合温度/校准曲线。
 
 ## 6. 下一步调参建议（按 v1 暴露的症状）

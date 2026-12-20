@@ -88,12 +88,17 @@ def main():
     model = V75PlusNet(vocab, len(DECK_NAMES), dropout=a.dropout).to(dev); npar = count_params(model)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd)
     res_path = SC / f'result-{a.tag}.json'; best_path = SC / f'weights-{a.tag}-best.pt'; latest_path = SC / f'weights-{a.tag}.pt'
-    start_epoch = 1; curve = []; best = None; no_imp = 0
+    start_epoch = 1; curve = []; best = None; no_imp = 0; mid = None
     if a.resume and latest_path.exists():
         ck = torch.load(latest_path, map_location=dev, weights_only=False)
         model.load_state_dict(ck['stateDict']); opt.load_state_dict(ck['opt']) if ck.get('opt') else None
-        start_epoch = int(ck.get('epoch', 0)) + 1; curve = ck.get('curve', []); best = ck.get('best'); no_imp = int(ck.get('noImp', 0))
-        print(f'[14m-full] resumed from epoch {start_epoch-1}, best={best}', flush=True)
+        curve = ck.get('curve', []); best = ck.get('best'); no_imp = int(ck.get('noImp', 0))
+        if ck.get('midEpoch'):
+            # 中途断点：从同一 epoch 的下一个分片继续（按分片边界保存，避免整 epoch 重跑）
+            start_epoch = int(ck.get('epoch', 1)); mid = ck
+        else:
+            start_epoch = int(ck.get('epoch', 0)) + 1
+        print(f'[14m-full] resumed from epoch {start_epoch} shardPos={ck.get("shardPos", 0) if ck.get("midEpoch") else 0}, best={best}', flush=True)
     # 统计全量样本/整局数
     total_ex = 0; n_games = 0
     for f in files:
@@ -117,8 +122,16 @@ def main():
         else: ep_lr = a.lr
         order = np.arange(nf); rng = np.random.default_rng(a.seed + ep * 101); rng.shuffle(order)
         sampler = GpuSampler(2.0); sampler.start(); te = time.time(); step = 0; lsum = 0.0; nll_sum = 0.0; v_sum = 0.0; n_s = 0
-        tce_s = 0.0; ttop_s = 0.0; tce_n = 0
-        for fi in order:
+        tce_s = 0.0; ttop_s = 0.0; tce_n = 0; skip_pos = 0
+        if mid and int(mid.get('epoch', 0)) == ep:
+            skip_pos = int(mid.get('shardPos', 0)); step = int(mid.get('step', 0))
+            cum = mid.get('cum', {}) or {}
+            lsum = float(cum.get('lsum', 0.0)); nll_sum = float(cum.get('nll_sum', 0.0)); v_sum = float(cum.get('v_sum', 0.0)); n_s = int(cum.get('n_s', 0))
+            tce_s = float(cum.get('tce_s', 0.0)); ttop_s = float(cum.get('ttop_s', 0.0)); tce_n = int(cum.get('tce_n', 0))
+            mid = None
+            print(f'[14m-full] mid-epoch resume ep{ep}: skip {skip_pos}/{nf} shards, step={step}', flush=True)
+        for oi, fi in enumerate(order):
+            if oi < skip_pos: continue
             arr = load_shard(files[fi]); idx_all = np.where((arr['gidh'] % 5) != 0)[0]
             if len(idx_all) == 0: continue
             # 按行随机打乱：shard 内先按固定随机打乱；epoch 间由 shard 顺序和每批 sel 随机化保证覆盖
@@ -153,6 +166,12 @@ def main():
                     el = time.time() - te; gpu_now = sampler.samples[-1][0] if sampler.samples else -1
                     print(f'[14m-full] ep{ep} step{step}/{steps_per_epoch} loss={lsum/max(1,step):.4f} nll={nll_sum/max(1,step):.4f} v={v_sum/max(1,step):.4f} {n_s/max(0.001,el):.0f} smp/s gpu={gpu_now:.0f}% elapsed={el:.0f}s', flush=True)
             del arr, data; gc.collect()
+            # 分片边界中途断点（每 8 个分片/epoch 末尾），进程异常退出后可 `--resume 1` 从下一个分片继续
+            if ((oi + 1) % 8 == 0 or oi == len(order) - 1) and ep >= start_epoch:
+                torch.save({'stateDict': model.state_dict(), 'opt': opt.state_dict(), 'epoch': ep, 'midEpoch': True, 'shardPos': oi + 1,
+                            'step': step, 'cum': {'lsum': lsum, 'nll_sum': nll_sum, 'v_sum': v_sum, 'n_s': n_s, 'tce_s': tce_s, 'ttop_s': ttop_s, 'tce_n': tce_n},
+                            'curve': curve, 'best': best, 'noImp': no_imp, 'meta': {'tag': a.tag}}, latest_path)
+                print(f'[14m-full] mid-checkpoint ep{ep} shard {oi+1}/{len(order)} step={step} loss={lsum/max(1,step):.4f}', flush=True)
         sampler.stop(); torch.cuda.synchronize(); sec = time.time() - te
         vm = eval_all(model, files, val_shards, V)
         gpu_stats = sampler.stop()

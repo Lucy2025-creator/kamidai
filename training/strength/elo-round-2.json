@@ -1,0 +1,294 @@
+{
+ "schema": "v77-elo/1",
+ "round": 2,
+ "archivedAt": "2026-12-20T21:23:33.762462+00:00",
+ "note": "v7.7 开源/内建策略对照榜；anchor=random 1000；样本小，Elo 仅作相对强弱参考。",
+ "anchor": {
+  "node": "random",
+  "elo": 1000,
+  "method": "迭代 K=32 后以 random 为锚平移"
+ },
+ "source": "training/v77/open-eval/summary.json",
+ "nodes": [
+  {
+   "id": "14m-v3best",
+   "label": "14m-v3best",
+   "elo": 1261,
+   "games": 1152,
+   "kind": "subject"
+  },
+  {
+   "id": "greedy",
+   "label": "greedy",
+   "elo": 1275,
+   "games": 384,
+   "kind": "heuristic"
+  },
+  {
+   "id": "lookahead",
+   "label": "lookahead",
+   "elo": 1194,
+   "games": 384,
+   "kind": "heuristic"
+  },
+  {
+   "id": "mcts",
+   "label": "mcts",
+   "elo": 1189,
+   "games": 384,
+   "kind": "heuristic"
+  },
+  {
+   "id": "random",
+   "label": "random",
+   "elo": 1000,
+   "games": 384,
+   "kind": "heuristic"
+  },
+  {
+   "id": "score",
+   "label": "score",
+   "elo": 1306,
+   "games": 384,
+   "kind": "heuristic"
+  },
+  {
+   "id": "uct-strong",
+   "label": "uct-strong",
+   "elo": 1265,
+   "games": 384,
+   "kind": "heuristic"
+  },
+  {
+   "id": "v65-anchor",
+   "label": "v65-anchor",
+   "elo": 1297,
+   "games": 1152,
+   "kind": "subject"
+  }
+ ],
+ "h2h": {
+  "random": {
+   "opponent": "random",
+   "perspective": "14m-v3best",
+   "games": 192,
+   "wins": 160,
+   "losses": 31,
+   "draws": 1,
+   "failures": 0,
+   "winrate": 0.8359,
+   "wilsonCi": {
+    "lower": 0.7762,
+    "upper": 0.8825
+   },
+   "first": {
+    "n": 96,
+    "wins": 82,
+    "draws": 1,
+    "winrate": 0.8594
+   },
+   "second": {
+    "n": 96,
+    "wins": 78,
+    "draws": 0,
+    "winrate": 0.8125
+   },
+   "sampleSufficient": false
+  },
+  "greedy": {
+   "opponent": "greedy",
+   "perspective": "14m-v3best",
+   "games": 192,
+   "wins": 91,
+   "losses": 101,
+   "draws": 0,
+   "failures": 0,
+   "winrate": 0.474,
+   "wilsonCi": {
+    "lower": 0.4039,
+    "upper": 0.5451
+   },
+   "first": {
+    "n": 96,
+    "wins": 47,
+    "draws": 0,
+    "winrate": 0.4896
+   },
+   "second": {
+    "n": 96,
+    "wins": 44,
+    "draws": 0,
+    "winrate": 0.4583
+   },
+   "sampleSufficient": false
+  },
+  "score": {
+   "opponent": "score",
+   "perspective": "14m-v3best",
+   "games": 192,
+   "wins": 79,
+   "losses": 111,
+   "draws": 2,
+   "failures": 0,
+   "winrate": 0.4167,
+   "wilsonCi": {
+    "lower": 0.3486,
+    "upper": 0.488
+   },
+   "first": {
+    "n": 96,
+    "wins": 48,
+    "draws": 1,
+    "winrate": 0.5052
+   },
+   "second": {
+    "n": 96,
+    "wins": 31,
+    "draws": 1,
+    "winrate": 0.3281
+   },
+   "sampleSufficient": false
+  },
+  "mcts": {
+   "opponent": "mcts",
+   "perspective": "14m-v3best",
+   "games": 192,
+   "wins": 114,
+   "losses": 77,
+   "draws": 1,
+   "failures": 0,
+   "winrate": 0.5964,
+   "wilsonCi": {
+    "lower": 0.5251,
+    "upper": 0.6639
+   },
+   "first": {
+    "n": 96,
+    "wins": 60,
+    "draws": 0,
+    "winrate": 0.625
+   },
+   "second": {
+    "n": 96,
+    "wins": 54,
+    "draws": 1,
+    "winrate": 0.5677
+   },
+   "sampleSufficient": false
+  },
+  "lookahead": {
+   "opponent": "lookahead",
+   "perspective": "14m-v3best",
+   "games": 192,
+   "wins": 116,
+   "losses": 76,
+   "draws": 0,
+   "failures": 0,
+   "winrate": 0.6042,
+   "wilsonCi": {
+    "lower": 0.5329,
+    "upper": 0.6713
+   },
+   "first": {
+    "n": 96,
+    "wins": 65,
+    "draws": 0,
+    "winrate": 0.6771
+   },
+   "second": {
+    "n": 96,
+    "wins": 51,
+    "draws": 0,
+    "winrate": 0.5313
+   },
+   "sampleSufficient": false
+  },
+  "uct-strong": {
+   "opponent": "uct-strong",
+   "perspective": "14m-v3best",
+   "games": 192,
+   "wins": 95,
+   "losses": 96,
+   "draws": 1,
+   "failures": 0,
+   "winrate": 0.4974,
+   "wilsonCi": {
+    "lower": 0.4268,
+    "upper": 0.5681
+   },
+   "first": {
+    "n": 96,
+    "wins": 51,
+    "draws": 0,
+    "winrate": 0.5313
+   },
+   "second": {
+    "n": 96,
+    "wins": 44,
+    "draws": 1,
+    "winrate": 0.4635
+   },
+   "sampleSufficient": false
+  }
+ },
+ "protocol": {
+  "hiddenInfo": true,
+  "sideSwap": "每牌组 g1 受测方先手 / g2 受测方后手（同种子）",
+  "seedBase": 771101,
+  "gamesPerPair": 6,
+  "decks": 16,
+  "deckPoolSource": "training/v74/ladder/meta-decks.json",
+  "opponents": [
+   "random",
+   "greedy",
+   "score",
+   "mcts",
+   "lookahead",
+   "uct-strong"
+  ],
+  "subjects": [
+   "v65-anchor",
+   "14m-v3best"
+  ],
+  "mctsPlayouts": 16,
+  "device": "cuda",
+  "vramFrac": 0.22
+ },
+ "openSourceCandidates": [
+  {
+   "id": "SabberStone-Modern",
+   "url": "https://github.com/SabOrg228/SabberStone-Modern",
+   "commit": "60d3d0ba38f1e3aedc92ae9f2aa4263c2ddb2b0f",
+   "license": "AGPL-3.0",
+   "status": "blocked-connector-gap",
+   "entry": "Releases v1.0 便携控制台 SabberStone-Modern-v1.0-win-x64.exe（95.4MB）已下载；本机 --help 与 --headless --seed 42 均可运行、对局退出码 0；策略仅 random/basic-aggro/silverfish，无随仓 NN 权重。",
+   "gaps": [
+    "Modern CLI 无 oracle/stdin 逐决策桥接：无法把 KAMIDAI 模型决策喂入该引擎，需补局面/动作适配层。",
+    "需在 Modern 引擎与 SoloStone/HsSim 之间逐张校准触发规则（奥秘/亡语/buff/复制/光环）。",
+    "AGPL 隔离：克隆/编译产物仅留 .tmp，不并入 Web/APK 发布树。"
+   ],
+   "evidence": "本批浅克隆 .tmp/opensource-v77/SabberStone-Modern（1527 文件）；便携 exe 本机跑通 --help 与 headless random（exit 0）；Releases API 返回 exe 与 SHA256SUMS；仓库无 .pt/.onnx/.h5 权重。"
+  },
+  {
+   "id": "TavernLab-HSsim",
+   "url": "https://github.com/Hanqi-b/TavernLab-HSsim",
+   "commit": "d6ca7dcc6554c143858a9dba4c01592e55a317fa",
+   "license": "AGPL-3.0-or-later",
+   "status": "blocked-connector-gap",
+   "entry": "fireplace/ 内置 heuristic_agent / mcts_agent / radical_agent / codex_agent / agent_factory / agent_api；无随仓 NN 权重。",
+   "gaps": [
+    "需建隔离 venv 安装 setup.py 依赖并跑通自有引擎对局；再做 Fireplace 局面/动作 ↔ SoloStone 公开观测适配。",
+    "两套规则覆盖需抽样核对（奥秘/亡语/buff/复制/光环），差异未校准前不能作为 KAMIDAI 跨引擎对手。"
+   ],
+   "evidence": "本批浅克隆 .tmp/opensource-v77/TavernLab-HSsim；fireplace 目录含上述 agent 模块；无 .pt/.onnx/.h5/.pkl 训练产物。"
+  }
+ ],
+ "limitations": [
+  "本批对局在自研 JS 引擎内进行；规则实现与 HsSim(SabberStone) 存在口径差，胜率只反映本桥接工程口径。",
+  "对局样本量以命令行参数为准；未达 1000 局的对手已在 matchups.sampleSufficient 标 false，不做显著压制结论。",
+  "对手池为内建启发式/搜索策略，非第三方开源权重模型；第三方候选见 openSourceCandidates（未上桌）。",
+  "隐藏信息合规：对手手牌仅张数，不传手牌内容/牌库顺序/奥秘 cardId。",
+  "未跑对手-对手全矩阵（heuristic-heuristic 仅经 H2H 间接进入 Elo）；控制批公平性未单独验证。",
+  "v3 训练、fast pipeline、monitor 未停未改；侧车只推理不训练。"
+ ]
+}

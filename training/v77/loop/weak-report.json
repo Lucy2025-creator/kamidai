@@ -1,0 +1,934 @@
+{
+  "producedAt": "2026-12-20T20:29:46.113Z",
+  "weakDecks": [
+    {
+      "id": "hist_053",
+      "label": "快攻暗牧",
+      "heroId": "priest",
+      "archetype": "aggro",
+      "games": 30,
+      "wins": 11,
+      "draws": 0,
+      "decisions": 237,
+      "winrate": 0.3667
+    },
+    {
+      "id": "solo_7",
+      "heroId": "mage",
+      "archetype": "solo",
+      "games": 35,
+      "wins": 10,
+      "draws": 0,
+      "decisions": 286,
+      "winrate": 0.2857
+    },
+    {
+      "id": "starter_demonhunter",
+      "label": "起始:demonhunter",
+      "heroId": "demonhunter",
+      "archetype": "midrange",
+      "games": 31,
+      "wins": 6,
+      "draws": 0,
+      "decisions": 279,
+      "winrate": 0.1935
+    },
+    {
+      "id": "ladder_wild_quest-warlock",
+      "heroId": "warlock",
+      "archetype": "quest",
+      "games": 54,
+      "wins": 4,
+      "draws": 0,
+      "decisions": 518,
+      "winrate": 0.0741
+    },
+    {
+      "id": "ext_npc_npc-warrior-egg",
+      "heroId": "warrior",
+      "archetype": "egg",
+      "games": 41,
+      "wins": 18,
+      "draws": 0,
+      "decisions": 356,
+      "winrate": 0.439
+    },
+    {
+      "id": "ladder_wild_quest-druid",
+      "heroId": "druid",
+      "archetype": "quest",
+      "games": 54,
+      "wins": 23,
+      "draws": 0,
+      "decisions": 373,
+      "winrate": 0.4259
+    }
+  ],
+  "byHero": [
+    {
+      "heroId": "priest",
+      "games": 63,
+      "wins": 15,
+      "draws": 0,
+      "winrate": 0.2381
+    },
+    {
+      "heroId": "mage",
+      "games": 68,
+      "wins": 13,
+      "draws": 0,
+      "winrate": 0.1912
+    },
+    {
+      "heroId": "demonhunter",
+      "games": 56,
+      "wins": 12,
+      "draws": 0,
+      "winrate": 0.2143
+    },
+    {
+      "heroId": "warlock",
+      "games": 87,
+      "wins": 5,
+      "draws": 0,
+      "winrate": 0.0575
+    },
+    {
+      "heroId": "druid",
+      "games": 81,
+      "wins": 25,
+      "draws": 0,
+      "winrate": 0.3086
+    },
+    {
+      "heroId": "hunter",
+      "games": 38,
+      "wins": 1,
+      "draws": 0,
+      "winrate": 0.0263
+    },
+    {
+      "heroId": "warrior",
+      "games": 75,
+      "wins": 24,
+      "draws": 0,
+      "winrate": 0.32
+    },
+    {
+      "heroId": "paladin",
+      "games": 36,
+      "wins": 3,
+      "draws": 0,
+      "winrate": 0.0833
+    },
+    {
+      "heroId": "rogue",
+      "games": 32,
+      "wins": 2,
+      "draws": 0,
+      "winrate": 0.0625
+    },
+    {
+      "heroId": "shaman",
+      "games": 32,
+      "wins": 1,
+      "draws": 0,
+      "winrate": 0.0313
+    },
+    {
+      "heroId": "deathknight",
+      "games": 32,
+      "wins": 3,
+      "draws": 1,
+      "winrate": 0.0938
+    }
+  ],
+  "evalByBaseline": {
+    "greedy": {
+      "games": 240,
+      "winrate": 0.2833,
+      "wilson95": {
+        "winrate": 0.2833,
+        "lower": 0.2301,
+        "upper": 0.3434,
+        "n": 240,
+        "wins": 68
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.4333,
+        "ci95": [
+          -0.55,
+          -0.3167
+        ],
+        "n": 240,
+        "B": 1000
+      },
+      "byDeck": [
+        {
+          "id": "ladder_wild_quest-druid",
+          "label": "任务德鲁伊",
+          "heroId": "druid",
+          "archetype": "control",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_ramp-cthun-druid-2",
+          "label": "跳费克苏恩德鲁伊",
+          "heroId": "druid",
+          "archetype": "control",
+          "games": 10,
+          "wins": 1,
+          "draws": 0,
+          "winrate": 0.1
+        },
+        {
+          "id": "ladder_standard_nzoth-mech-hunter",
+          "label": "恩佐斯机械猎人",
+          "heroId": "hunter",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 3,
+          "draws": 0,
+          "winrate": 0.3
+        },
+        {
+          "id": "ladder_wild_small-beast-hunter",
+          "label": "小野兽猎人",
+          "heroId": "hunter",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 3,
+          "draws": 0,
+          "winrate": 0.3
+        },
+        {
+          "id": "solo_7",
+          "label": "SoloStone mage midrange",
+          "heroId": "mage",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 1,
+          "draws": 0,
+          "winrate": 0.1
+        },
+        {
+          "id": "ladder_standard_kalec-burn-mage",
+          "label": "卡雷火冲法师",
+          "heroId": "mage",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_amitut-holy-paladin-2",
+          "label": "阿米图特神圣圣骑士",
+          "heroId": "paladin",
+          "archetype": "control",
+          "games": 10,
+          "wins": 7,
+          "draws": 0,
+          "winrate": 0.7
+        },
+        {
+          "id": "ladder_standard_eot-aura-pure-paladin",
+          "label": "光环纯净圣骑士",
+          "heroId": "paladin",
+          "archetype": "control",
+          "games": 10,
+          "wins": 3,
+          "draws": 0,
+          "winrate": 0.3
+        },
+        {
+          "id": "hist_053",
+          "label": "快攻暗牧",
+          "heroId": "priest",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 10,
+          "draws": 0,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_standard_fraudless-quest-priest",
+          "label": "任务牧师",
+          "heroId": "priest",
+          "archetype": "control",
+          "games": 10,
+          "wins": 1,
+          "draws": 0,
+          "winrate": 0.1
+        },
+        {
+          "id": "ladder_standard_yogg-ayaya-rogue-2",
+          "label": "尤格潜行者",
+          "heroId": "rogue",
+          "archetype": "control",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_wild_kingsbane-rogue-8",
+          "label": "弑君潜行者",
+          "heroId": "rogue",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 1,
+          "draws": 0,
+          "winrate": 0.1
+        },
+        {
+          "id": "ladder_standard_cthun-herald-zee-shaman",
+          "label": "克苏恩使者萨满",
+          "heroId": "shaman",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 1,
+          "draws": 0,
+          "winrate": 0.1
+        },
+        {
+          "id": "ladder_standard_curator-herald-zee-shaman",
+          "label": "馆长使者萨满",
+          "heroId": "shaman",
+          "archetype": "control",
+          "games": 10,
+          "wins": 4,
+          "draws": 0,
+          "winrate": 0.4
+        },
+        {
+          "id": "ladder_wild_quest-warlock",
+          "label": "任务术士",
+          "heroId": "warlock",
+          "archetype": "control",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_ritual-zoo-warlock-2",
+          "label": "仪式动物园术士",
+          "heroId": "warlock",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 2,
+          "draws": 0,
+          "winrate": 0.2
+        },
+        {
+          "id": "ext_npc_npc-warrior-egg",
+          "label": "Khelos Egg Warrior",
+          "heroId": "warrior",
+          "archetype": "combo",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_yogg-hybrid-warrior",
+          "label": "尤格混合战士",
+          "heroId": "warrior",
+          "archetype": "control",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        },
+        {
+          "id": "ladder_standard_ghuun-blood-death-knight",
+          "label": "戈霍恩鲜血死亡骑士",
+          "heroId": "deathknight",
+          "archetype": "control",
+          "games": 10,
+          "wins": 2,
+          "draws": 0,
+          "winrate": 0.2
+        },
+        {
+          "id": "pro_005",
+          "label": "职业:OTGxhh·BUUエッグデスナイト",
+          "heroId": "deathknight",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 2,
+          "draws": 0,
+          "winrate": 0.2
+        },
+        {
+          "id": "starter_demonhunter",
+          "label": "起始:demonhunter",
+          "heroId": "demonhunter",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 3,
+          "draws": 0,
+          "winrate": 0.3
+        },
+        {
+          "id": "ladder_standard_irida-cthun-demon-hunter-2",
+          "label": "伊莉达克苏恩恶魔猎手",
+          "heroId": "demonhunter",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 9,
+          "draws": 0,
+          "winrate": 0.9
+        },
+        {
+          "id": "ladder_standard_beast-chef-druid-2",
+          "label": "野兽大厨德鲁伊",
+          "heroId": "druid",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 10,
+          "draws": 0,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_wild_tony-druid",
+          "label": "托尼德鲁伊",
+          "heroId": "druid",
+          "archetype": "control",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        }
+      ]
+    },
+    "score": {
+      "games": 240,
+      "winrate": 0.2813,
+      "wilson95": {
+        "winrate": 0.2708,
+        "lower": 0.2185,
+        "upper": 0.3303,
+        "n": 240,
+        "wins": 65
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.4375,
+        "ci95": [
+          -0.5375,
+          -0.3292
+        ],
+        "n": 240,
+        "B": 1000
+      },
+      "byDeck": [
+        {
+          "id": "ladder_wild_quest-druid",
+          "label": "任务德鲁伊",
+          "heroId": "druid",
+          "archetype": "control",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_ramp-cthun-druid-2",
+          "label": "跳费克苏恩德鲁伊",
+          "heroId": "druid",
+          "archetype": "control",
+          "games": 10,
+          "wins": 1,
+          "draws": 0,
+          "winrate": 0.1
+        },
+        {
+          "id": "ladder_standard_nzoth-mech-hunter",
+          "label": "恩佐斯机械猎人",
+          "heroId": "hunter",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 7,
+          "draws": 0,
+          "winrate": 0.7
+        },
+        {
+          "id": "ladder_wild_small-beast-hunter",
+          "label": "小野兽猎人",
+          "heroId": "hunter",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 1,
+          "draws": 0,
+          "winrate": 0.1
+        },
+        {
+          "id": "solo_7",
+          "label": "SoloStone mage midrange",
+          "heroId": "mage",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_kalec-burn-mage",
+          "label": "卡雷火冲法师",
+          "heroId": "mage",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_amitut-holy-paladin-2",
+          "label": "阿米图特神圣圣骑士",
+          "heroId": "paladin",
+          "archetype": "control",
+          "games": 10,
+          "wins": 9,
+          "draws": 0,
+          "winrate": 0.9
+        },
+        {
+          "id": "ladder_standard_eot-aura-pure-paladin",
+          "label": "光环纯净圣骑士",
+          "heroId": "paladin",
+          "archetype": "control",
+          "games": 10,
+          "wins": 2,
+          "draws": 0,
+          "winrate": 0.2
+        },
+        {
+          "id": "hist_053",
+          "label": "快攻暗牧",
+          "heroId": "priest",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 8,
+          "draws": 0,
+          "winrate": 0.8
+        },
+        {
+          "id": "ladder_standard_fraudless-quest-priest",
+          "label": "任务牧师",
+          "heroId": "priest",
+          "archetype": "control",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_yogg-ayaya-rogue-2",
+          "label": "尤格潜行者",
+          "heroId": "rogue",
+          "archetype": "control",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_wild_kingsbane-rogue-8",
+          "label": "弑君潜行者",
+          "heroId": "rogue",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_cthun-herald-zee-shaman",
+          "label": "克苏恩使者萨满",
+          "heroId": "shaman",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_curator-herald-zee-shaman",
+          "label": "馆长使者萨满",
+          "heroId": "shaman",
+          "archetype": "control",
+          "games": 10,
+          "wins": 7,
+          "draws": 0,
+          "winrate": 0.7
+        },
+        {
+          "id": "ladder_wild_quest-warlock",
+          "label": "任务术士",
+          "heroId": "warlock",
+          "archetype": "control",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_ritual-zoo-warlock-2",
+          "label": "仪式动物园术士",
+          "heroId": "warlock",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 3,
+          "draws": 0,
+          "winrate": 0.3
+        },
+        {
+          "id": "ext_npc_npc-warrior-egg",
+          "label": "Khelos Egg Warrior",
+          "heroId": "warrior",
+          "archetype": "combo",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_yogg-hybrid-warrior",
+          "label": "尤格混合战士",
+          "heroId": "warrior",
+          "archetype": "control",
+          "games": 10,
+          "wins": 5,
+          "draws": 1,
+          "winrate": 0.5
+        },
+        {
+          "id": "ladder_standard_ghuun-blood-death-knight",
+          "label": "戈霍恩鲜血死亡骑士",
+          "heroId": "deathknight",
+          "archetype": "control",
+          "games": 10,
+          "wins": 1,
+          "draws": 0,
+          "winrate": 0.1
+        },
+        {
+          "id": "pro_005",
+          "label": "职业:OTGxhh·BUUエッグデスナイト",
+          "heroId": "deathknight",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "starter_demonhunter",
+          "label": "起始:demonhunter",
+          "heroId": "demonhunter",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        },
+        {
+          "id": "ladder_standard_irida-cthun-demon-hunter-2",
+          "label": "伊莉达克苏恩恶魔猎手",
+          "heroId": "demonhunter",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 5,
+          "draws": 1,
+          "winrate": 0.5
+        },
+        {
+          "id": "ladder_standard_beast-chef-druid-2",
+          "label": "野兽大厨德鲁伊",
+          "heroId": "druid",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 10,
+          "draws": 0,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_wild_tony-druid",
+          "label": "托尼德鲁伊",
+          "heroId": "druid",
+          "archetype": "control",
+          "games": 10,
+          "wins": 1,
+          "draws": 3,
+          "winrate": 0.1
+        }
+      ]
+    },
+    "prev": {
+      "games": 240,
+      "winrate": 0.5229,
+      "wilson95": {
+        "winrate": 0.5167,
+        "lower": 0.4537,
+        "upper": 0.5791,
+        "n": 240,
+        "wins": 124
+      },
+      "pairedBootstrap95": {
+        "meanDelta": 0.0458,
+        "ci95": [
+          -0.0833,
+          0.1667
+        ],
+        "n": 240,
+        "B": 1000
+      },
+      "byDeck": [
+        {
+          "id": "ladder_wild_quest-druid",
+          "label": "任务德鲁伊",
+          "heroId": "druid",
+          "archetype": "control",
+          "games": 10,
+          "wins": 2,
+          "draws": 0,
+          "winrate": 0.2
+        },
+        {
+          "id": "ladder_standard_ramp-cthun-druid-2",
+          "label": "跳费克苏恩德鲁伊",
+          "heroId": "druid",
+          "archetype": "control",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        },
+        {
+          "id": "ladder_standard_nzoth-mech-hunter",
+          "label": "恩佐斯机械猎人",
+          "heroId": "hunter",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 6,
+          "draws": 0,
+          "winrate": 0.6
+        },
+        {
+          "id": "ladder_wild_small-beast-hunter",
+          "label": "小野兽猎人",
+          "heroId": "hunter",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        },
+        {
+          "id": "solo_7",
+          "label": "SoloStone mage midrange",
+          "heroId": "mage",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        },
+        {
+          "id": "ladder_standard_kalec-burn-mage",
+          "label": "卡雷火冲法师",
+          "heroId": "mage",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_amitut-holy-paladin-2",
+          "label": "阿米图特神圣圣骑士",
+          "heroId": "paladin",
+          "archetype": "control",
+          "games": 10,
+          "wins": 9,
+          "draws": 0,
+          "winrate": 0.9
+        },
+        {
+          "id": "ladder_standard_eot-aura-pure-paladin",
+          "label": "光环纯净圣骑士",
+          "heroId": "paladin",
+          "archetype": "control",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        },
+        {
+          "id": "hist_053",
+          "label": "快攻暗牧",
+          "heroId": "priest",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 10,
+          "draws": 0,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_standard_fraudless-quest-priest",
+          "label": "任务牧师",
+          "heroId": "priest",
+          "archetype": "control",
+          "games": 10,
+          "wins": 4,
+          "draws": 0,
+          "winrate": 0.4
+        },
+        {
+          "id": "ladder_standard_yogg-ayaya-rogue-2",
+          "label": "尤格潜行者",
+          "heroId": "rogue",
+          "archetype": "control",
+          "games": 10,
+          "wins": 6,
+          "draws": 0,
+          "winrate": 0.6
+        },
+        {
+          "id": "ladder_wild_kingsbane-rogue-8",
+          "label": "弑君潜行者",
+          "heroId": "rogue",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        },
+        {
+          "id": "ladder_standard_cthun-herald-zee-shaman",
+          "label": "克苏恩使者萨满",
+          "heroId": "shaman",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 5,
+          "draws": 2,
+          "winrate": 0.5
+        },
+        {
+          "id": "ladder_standard_curator-herald-zee-shaman",
+          "label": "馆长使者萨满",
+          "heroId": "shaman",
+          "archetype": "control",
+          "games": 10,
+          "wins": 9,
+          "draws": 0,
+          "winrate": 0.9
+        },
+        {
+          "id": "ladder_wild_quest-warlock",
+          "label": "任务术士",
+          "heroId": "warlock",
+          "archetype": "control",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_ritual-zoo-warlock-2",
+          "label": "仪式动物园术士",
+          "heroId": "warlock",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        },
+        {
+          "id": "ext_npc_npc-warrior-egg",
+          "label": "Khelos Egg Warrior",
+          "heroId": "warrior",
+          "archetype": "combo",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_yogg-hybrid-warrior",
+          "label": "尤格混合战士",
+          "heroId": "warrior",
+          "archetype": "control",
+          "games": 10,
+          "wins": 10,
+          "draws": 0,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_standard_ghuun-blood-death-knight",
+          "label": "戈霍恩鲜血死亡骑士",
+          "heroId": "deathknight",
+          "archetype": "control",
+          "games": 10,
+          "wins": 3,
+          "draws": 1,
+          "winrate": 0.3
+        },
+        {
+          "id": "pro_005",
+          "label": "职业:OTGxhh·BUUエッグデスナイト",
+          "heroId": "deathknight",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        },
+        {
+          "id": "starter_demonhunter",
+          "label": "起始:demonhunter",
+          "heroId": "demonhunter",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 7,
+          "draws": 0,
+          "winrate": 0.7
+        },
+        {
+          "id": "ladder_standard_irida-cthun-demon-hunter-2",
+          "label": "伊莉达克苏恩恶魔猎手",
+          "heroId": "demonhunter",
+          "archetype": "midrange",
+          "games": 10,
+          "wins": 3,
+          "draws": 0,
+          "winrate": 0.3
+        },
+        {
+          "id": "ladder_standard_beast-chef-druid-2",
+          "label": "野兽大厨德鲁伊",
+          "heroId": "druid",
+          "archetype": "aggro",
+          "games": 10,
+          "wins": 10,
+          "draws": 0,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_wild_tony-druid",
+          "label": "托尼德鲁伊",
+          "heroId": "druid",
+          "archetype": "control",
+          "games": 10,
+          "wins": 5,
+          "draws": 0,
+          "winrate": 0.5
+        }
+      ]
+    }
+  }
+}

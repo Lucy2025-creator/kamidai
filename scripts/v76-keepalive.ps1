@@ -29,7 +29,7 @@ while ($true) {
       if ($ftail -notmatch '\[v74-fast\] DONE') {
         Add-Content $wdlog "$(Get-Date -Format s) fast pipeline not alive -> restart"
         if (Test-Path '.tmp\v74-fast\run-v76.out.log') { Copy-Item '.tmp\v74-fast\run-v76.out.log' '.tmp\v74-fast\run-v76.prev.log' -Force -ErrorAction SilentlyContinue }
-        $p2 = Start-Process -FilePath $node -ArgumentList 'scripts\v74-fast-pipeline.mjs','--procs','4','--threads','4','--batch','16000','--durationSec','86400' -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput '.tmp\v74-fast\run-v76.out.log' -RedirectStandardError '.tmp\v74-fast\run-v76.err.log' -PassThru
+        $p2 = Start-Process -FilePath $node -ArgumentList 'scripts\v74-fast-pipeline.mjs','--procs','5','--threads','4','--batch','16000','--durationSec','86400' -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput '.tmp\v74-fast\run-v76.out.log' -RedirectStandardError '.tmp\v74-fast\run-v76.err.log' -PassThru
         $p2.Id | Set-Content '.tmp\v74-fast\pipeline.pid'
         Start-Sleep -Seconds 5
       }

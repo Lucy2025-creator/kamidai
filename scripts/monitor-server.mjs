@@ -298,10 +298,168 @@ function buildLivePolicy(limit = 100) {
     },
     files,
     v76: buildV76Training(),
+    l1: buildL1Gates(),
+    training100m: buildTraining100M(),
+    hpFidelity: buildHpFidelity(),
+    hpTraining: buildHpTraining(),
+    openAi: buildOpenAi(),
     generatedAt: new Date().toISOString(),
   };
   livePolicyCache = { at: Date.now(), payload, sig };
   return payload;
+}
+
+function readLiveLog(tag) {
+  const p = path.join(ROOT, 'training', 'v75', 'scaling', `train-${tag}.log`);
+  const live = { lastEpoch: null, lastStep: null, stepsPerEpoch: null, loss: null, nll: null, valueLoss: null, samplesPerSec: null, gpuPct: null, elapsedSec: null, done: false };
+  let raw = '';
+  try { raw = fs.readFileSync(p, 'utf8'); } catch { return live; }
+  const stepRe = /ep(\d+) step(\d+)\/(\d+) loss=([\d.]+) nll=([\d.]+) v=([\d.]+) ([\d.]+) smp\/s gpu=([\d.-]+)% elapsed=(\d+)s/;
+  for (const line of raw.split('\n')) {
+    const m = stepRe.exec(line);
+    if (m) {
+      live.lastEpoch = Number(m[1]); live.lastStep = Number(m[2]); live.stepsPerEpoch = Number(m[3]);
+      live.loss = Number(m[4]); live.nll = Number(m[5]); live.valueLoss = Number(m[6]);
+      live.samplesPerSec = Number(m[7]); live.gpuPct = Number(m[8]); live.elapsedSec = Number(m[9]);
+      continue;
+    }
+    if (line.includes('DONE') || line.includes('early stop')) live.done = true;
+  }
+  return live;
+}
+
+function pidAlive(pid) {
+  if (!pid || !Number.isFinite(pid)) return false;
+  try { process.kill(pid, 0); return true; } catch { return false; }
+}
+
+function buildL1Gates() {
+  const l1Dir = path.join(ROOT, 'training', 'v75', 'eval', 'l1');
+  const rootDir = path.join(ROOT, 'training', 'v77', 'l1-root');
+  const curve = readJsonSafe(path.join(l1Dir, 'curve.json')) || [];
+  const summary = readJsonSafe(path.join(l1Dir, 'l1-summary.json'));
+  const rounds = (Array.isArray(curve) ? curve : []).map((r) => ({
+    weights: r.weights ?? null, at: r.at ?? null,
+    valid: numOrNull(r.valid), wins: numOrNull(r.wins), losses: numOrNull(r.losses),
+    draws: numOrNull(r.draws), failures: numOrNull(r.failures),
+    winrate: numOrNull(r.winrate),
+    gate: r.gate ? { decision: r.gate.decision ?? null, reason: r.gate.reason ?? null, thresholds: r.gate.thresholds ?? null } : null,
+    wilson95: r.wilson95 ?? null,
+    pairedBootstrap95: r.pairedBootstrap95 ?? null,
+    signTest: r.signTest ?? null,
+    avgDecisionMs: numOrNull(r.avgDecisionMs), note: r.note ?? null,
+  }));
+  const latest = summary?.latest || (rounds.length ? rounds[rounds.length - 1] : null);
+  const latestRound = rounds.length ? rounds[rounds.length - 1] : null;
+  const l1Status = !rounds.length ? 'not-run' : (latest?.gate?.decision === 'pass' ? 'pass' : 'reject');
+  const levels = {
+    L1: { label: '候选 vs v6.5 锚点', status: l1Status, rounds: rounds.length,
+          reason: latestRound?.gate?.reason ?? latest?.gate?.reason ?? null,
+          source: path.relative(ROOT, path.join(l1Dir, 'curve.json')) },
+    L2: { label: '满血 HP 对局门禁', status: l1Status === 'reject' ? 'blocked' : 'not-started',
+          reason: 'L2（满血 HP 对局）未跑：L1 尚未通过，无候选权重进入 HP 对局评估。' },
+    L3: { label: '理解力 vs HP', status: 'not-started',
+          reason: 'L3（理解力 vs HP）未跑：需先通过 L1/L2 门禁。' },
+  };
+  return {
+    rounds, latest, levels,
+    rootDirExists: fs.existsSync(rootDir),
+    sources: [path.relative(ROOT, path.join(l1Dir, 'curve.json')), path.relative(ROOT, path.join(l1Dir, 'l1-summary.json'))],
+  };
+}
+
+// HP 保真等级 / HP 训练 / 开源 AI 对战胜率：容错读取，文件缺失一律 not-available，不伪造
+function buildHpFidelity() {
+  const p = path.join(ROOT, 'training', 'v77', 'hp-fidelity', 'summary.json');
+  const s = readJsonSafe(p);
+  if (!s) {
+    return { available: false, source: path.relative(ROOT, p), grade: null, replayConsistency: null, fixtures: null, failures: null, updatedAt: null };
+  }
+  const agg = (s.aggregate && typeof s.aggregate === 'object') ? s.aggregate : {};
+  const fx = Array.isArray(s.fixtures) ? s.fixtures : [];
+  const failSum = fx.reduce((a, f) => a + (Number.isFinite(Number(f?.failures)) ? Number(f.failures) : 0), 0);
+  return {
+    available: true, source: path.relative(ROOT, p),
+    grade: s.fidelity_grade ?? s.grade ?? null,
+    replayConsistency: numOrNull(s.replayConsistency)
+      ?? numOrNull(agg.replay_top1_agreement_pct) ?? numOrNull(s.consistency) ?? null,
+    fixtures: numOrNull(s.fixture_count) ?? fx.length ?? null,
+    failures: numOrNull(s.failures) ?? failSum,
+    steps: numOrNull(agg.steps), actions: numOrNull(agg.actions),
+    scoreMAE: numOrNull(agg.score_mae), rankCorrelation: numOrNull(agg.rank_correlation_mean),
+    tokenSetReconciled: typeof agg.token_set_reconciled === 'boolean' ? agg.token_set_reconciled : null,
+    blockers: Array.isArray(s.blockers_to_higher) ? s.blockers_to_higher : [],
+    updatedAt: s.updatedAt ?? s.generated_at ?? s.generatedAt ?? null,
+  };
+}
+
+function buildHpTraining() {
+  const p = path.join(ROOT, 'training', 'v77', 'hp-train', 'summary.json');
+  const s = readJsonSafe(p);
+  if (!s) {
+    return { available: false, source: path.relative(ROOT, p), trajectories: null, weakDecks: [], latestVsHp: null };
+  }
+  const weakRaw = Array.isArray(s.weakDecks) ? s.weakDecks
+    : (Array.isArray(s.weakDeckList) ? s.weakDeckList : (Array.isArray(s.weak) ? s.weak : []));
+  return {
+    available: true, source: path.relative(ROOT, p),
+    trajectories: numOrNull(s.trajectories) ?? numOrNull(s.trajectoryCount),
+    weakDecks: weakRaw.map((d) => ({
+      id: d.id ?? d.deck ?? null, winrate: numOrNull(d.winrate),
+      games: numOrNull(d.games), wins: numOrNull(d.wins),
+    })),
+    latestVsHp: s.latestVsHp ?? s.latest ?? null,
+  };
+}
+
+function buildOpenAi() {
+  const p = path.join(ROOT, 'training', 'v77', 'open-eval', 'summary.json');
+  const s = readJsonSafe(p);
+  if (!s) {
+    return { available: false, source: path.relative(ROOT, p), opponents: [] };
+  }
+  const oppRaw = Array.isArray(s.opponents) ? s.opponents
+    : Object.entries(s.opponents || {}).map(([k, v]) => ({ id: k, ...v }));
+  // v7.7 open-eval 实际 schema 是 matchups[]（subject × opponent）；取最新受测方（14m-v3best）展示
+  let rows = oppRaw;
+  let subject = null;
+  if (!rows.length && Array.isArray(s.matchups)) {
+    const subjects = Array.isArray(s.protocol?.subjects) ? s.protocol.subjects : [];
+    subject = subjects.length ? subjects[subjects.length - 1] : (s.matchups[s.matchups.length - 1]?.subject ?? null);
+    rows = s.matchups.filter((m) => m.subject === subject);
+    if (!rows.length) rows = s.matchups;
+  }
+  const eloMap = (s.elo && (s.elo.anchored || s.elo.raw)) || {};
+  return {
+    available: true, source: path.relative(ROOT, p), subject,
+    opponents: rows.map((o) => ({
+      id: o.id ?? o.opponent ?? o.name ?? null,
+      subject: o.subject ?? subject ?? null,
+      wins: numOrNull(o.wins), games: numOrNull(o.games),
+      winrate: numOrNull(o.winrate),
+      wilsonCI: o.wilsonCI ?? o.wilson95 ?? o.ci95 ?? null,
+      elo: numOrNull(o.elo) ?? numOrNull(eloMap[o.id ?? o.opponent ?? o.name]),
+      failures: numOrNull(o.failures),
+    })),
+    elo: s.elo ?? null,
+    curriculum: s.curriculum ?? null,
+    limitations: Array.isArray(s.limitations) ? s.limitations : [],
+  };
+}
+
+function buildTraining100M() {
+  const st = readJsonSafe(path.join(ROOT, 'training', 'v71', 'solo', 'status.json'));
+  const TARGET = 100_000_000;
+  const total = numOrNull(st?.totalGames) ?? numOrNull(st?.cumGames);
+  const rolling = numOrNull(st?.rollingGamesPerSec) ?? numOrNull(st?.gamesPerSec);
+  const remaining = total != null ? Math.max(0, TARGET - total) : null;
+  const etaSec = remaining != null && rolling && rolling > 0 ? Number((remaining / rolling).toFixed(1)) : null;
+  return {
+    targetGames: TARGET, totalGames: total, remainingGames: remaining,
+    rollingGamesPerSec: rolling, sessionGamesPerSec: numOrNull(st?.sessionGamesPerSec),
+    etaSec, running: !!st?.running, workers: numOrNull(st?.workers), processes: numOrNull(st?.processes),
+    updatedAt: st?.updatedAt ?? null, source: 'training/v71/solo/status.json（100M 常驻训练）',
+  };
 }
 
 function buildV76Training() {
@@ -316,16 +474,25 @@ function buildV76Training() {
       trainValueLoss: c.trainValueLoss ?? null, trainTypeCE: c.trainTypeCE ?? null, trainTypeTop1: c.trainTypeTop1 ?? null,
       val: c.val || null, gpu: c.gpu || null, peakAllocMB: c.peakAllocMB ?? null,
     })) : [];
+    let pid = 0;
+    try { pid = parseInt(fs.readFileSync(path.join(ROOT, 'training/v75/scaling', `train-${fallbackTag}.pid`), 'utf8').trim(), 10) || 0; } catch { /* 无 pid 文件 */ }
+    const alive = pidAlive(pid);
+    let status = res.done === true ? 'completed' : alive ? 'running'
+      : (curve.length ? 'stopped-after-epoch' : 'stopped-before-epoch');
     return {
       schema: 'v76-14m-training/1', source: rel,
       tag: res.tag || fallbackTag, params: res.params ?? null, files: res.files ?? null, totalExamplesApprox: res.totalExamplesApprox ?? null,
       gamesApprox: res.gamesApprox ?? null, epochs: res.epochs ?? null, batch: res.batch ?? null, lr: res.lr ?? null,
-      best: res.best || null, noImp: res.noImp ?? null, updatedAt: res.updatedAt || null, done: res.done === true, curve,
+      best: res.best || null, noImp: res.noImp ?? null, updatedAt: res.updatedAt || null, done: res.done === true,
+      pid, alive, status, curve,
     };
   };
   const v1 = snap('training/v75/scaling/result-14m-full.json', '14m-full');
   const v2 = snap('training/v75/scaling/result-14m-full-v2.json', '14m-full-v2');
   const v3 = snap('training/v75/scaling/result-14m-full-v3.json', '14m-full-v3');
+  for (const r of [v1, v2, v3]) { if (r) r.live = readLiveLog(r.tag); }
+  const div = read('training/v75/scaling/v2-divergence.json');
+  if (v2 && div) { v2.divergence = div; v2.status = 'aborted-diverged'; }
   if (!v1 && !v2 && !v3) return null;
   // 顶层镜像当前活跃 run（有 v3 用 v3，其次 v2，否则 v1）；runs 保留各代曲线，看板逐代展示
   const active = v3 || v2 || v1;

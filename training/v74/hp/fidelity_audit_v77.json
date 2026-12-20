@@ -1,0 +1,105 @@
+{
+  "fixture": "D:\\DSH\\Future\\kamidai\\.tmp\\hp-out\\selfplay-smoke.jsonl",
+  "checkpoint": "D:\\DSH\\Future\\kamidai\\.tmp\\hp-checkpoints\\hearthpilot-r12-eotv3-18k.pt",
+  "steps": 22,
+  "steps_with_actions": 20,
+  "metrics": {
+    "replay_top1_agreement_pct": 70.0,
+    "score_mae": 3.85202,
+    "rank_correlation_mean": 0.50536,
+    "value_bias_mean": -0.23287,
+    "dense_mae": 0.17045,
+    "dense_slot_diff_top": [
+      {
+        "slot": 36,
+        "meanAbsDiff": 52.92
+      },
+      {
+        "slot": 2,
+        "meanAbsDiff": 52.92
+      },
+      {
+        "slot": 37,
+        "meanAbsDiff": 51.84
+      },
+      {
+        "slot": 3,
+        "meanAbsDiff": 51.84
+      },
+      {
+        "slot": 22,
+        "meanAbsDiff": 32.86667
+      },
+      {
+        "slot": 21,
+        "meanAbsDiff": 31.4
+      },
+      {
+        "slot": 38,
+        "meanAbsDiff": 20.0
+      },
+      {
+        "slot": 5,
+        "meanAbsDiff": 18.24
+      },
+      {
+        "slot": 4,
+        "meanAbsDiff": 18.12
+      },
+      {
+        "slot": 65,
+        "meanAbsDiff": 16.4
+      },
+      {
+        "slot": 86,
+        "meanAbsDiff": 16.25
+      },
+      {
+        "slot": 64,
+        "meanAbsDiff": 15.8
+      },
+      {
+        "slot": 58,
+        "meanAbsDiff": 14.0
+      },
+      {
+        "slot": 52,
+        "meanAbsDiff": 14.0
+      },
+      {
+        "slot": 30,
+        "meanAbsDiff": 10.28
+      }
+    ],
+    "dense_nz_mismatch_bridge_zero": 211,
+    "dense_nz_mismatch_oracle_zero": 67,
+    "token_count_match_pct": 0.0,
+    "token_attr_mae": 0.02756,
+    "unmatched_oracle_tokens": 122,
+    "unmatched_bridge_tokens": 284
+  },
+  "action_space": {
+    "actions_total": 75,
+    "type_agreement_pct": 100.0,
+    "source_ptr_agreement_pct": 100.0,
+    "target_ptr_agreement_pct": 93.33,
+    "flag_agreement_pct": {
+      "HasTarget": 100.0,
+      "TargetIsOwnHero": 100.0,
+      "TargetIsEnemyHero": 100.0,
+      "IsMinionPlayWithBoard": 100.0
+    },
+    "position_agreement_pct": 100.0,
+    "choose_one_agreement_pct": 100.0
+  },
+  "masked_channels": [
+    "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)",
+    "event history stream beyond public PlayHistory sequence; aura/progress event deltas",
+    "enemy hand content / enemy deck remaining identities (hidden, intentionally omitted)",
+    "reward entity chain for active quest; aura provenance of temporary stats",
+    "effect-atom aura/public-tag internals (zone6/7 Val1/Val2 partially reconstructed)",
+    "dense temporal slots 84–95 (intra-turn event history; not reconstructable from public obs)",
+    "dense AutoProgress counters without engine tag exposure (CthunPop/Herald/Imbue/DrSummons half, PendingRewards/HeroPortal where Controller tags absent)"
+  ],
+  "fidelity_grade": "B"
+}

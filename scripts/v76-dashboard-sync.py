@@ -49,6 +49,12 @@ RUNS = [
         "label": "14M 全量 v2（10.23M 决策 / 117 分片）",
         "weightsBest": "weights-14m-full-v2-best.pt",
     },
+    {
+        "key": "v3",
+        "tag": "14m-full-v3",
+        "label": "14M 全量 v3（10.23M 决策 / 117 分片）",
+        "weightsBest": "weights-14m-full-v3-best.pt",
+    },
 ]
 
 
@@ -140,7 +146,9 @@ def collect_baselines() -> dict:
     return out
 
 
-def status_of(res: dict | None, live: dict, alive: bool) -> str:
+def status_of(res: dict | None, live: dict, alive: bool, div: dict | None) -> str:
+    if div and div.get("status"):
+        return div["status"]
     if (res and res.get("done")) or live["done"]:
         return "completed"
     if alive:
@@ -157,6 +165,7 @@ def build_run(cfg: dict) -> dict:
     pid_p = SC / f"train-{cfg['tag']}.pid"
     pid = int(pid_p.read_text().strip()) if pid_p.exists() else 0
     alive = pid_alive(pid)
+    div = _read_json(SC / "v2-divergence.json") if cfg["tag"] == "14m-full-v2" else None
 
     err_p = SC / f"train-{cfg['tag']}.err.log"
     err_lines = [x for x in err_p.read_text(encoding="utf-8").splitlines() if x.strip()] \
@@ -178,9 +187,10 @@ def build_run(cfg: dict) -> dict:
         "key": cfg["key"],
         "tag": cfg["tag"],
         "label": cfg["label"],
-        "status": status_of(res, live, alive),
+        "status": status_of(res, live, alive, div),
         "process": {"pid": pid, "alive": alive},
         "failureReason": " | ".join(err_lines[-3:]),
+        "divergence": div,
         "config": config,
         "curve": res.get("curve", []),
         "best": res.get("best"),
@@ -218,6 +228,7 @@ def fmt(v, nd=4):
 STATUS_CN = {
     "running": "训练进行中 · 未完成，不计入达标",
     "completed": "训练已完成",
+    "aborted-diverged": "已中止 · 发散（无 val 数字，不计入达标）",
     "stopped-before-epoch": "已中断 · 未完成任何 epoch，不计入达标",
     "stopped-after-epoch": "已中断 · 部分 epoch 已落盘",
     "pending": "尚未开始",
@@ -252,6 +263,15 @@ def render_run(run: dict) -> list[str]:
         f"辅助权重 value {cfg['auxWeights']['value']} / deck {cfg['auxWeights']['deck']} / bag {cfg['auxWeights']['bag']}。")
     if run["failureReason"]:
         lines.append(f"- 最近 stderr：`{run['failureReason']}`")
+    div = run.get("divergence")
+    if div:
+        obs = div.get("observed", {})
+        lines.append(
+            f"- 发散归因（{div.get('detectedAt', '—')}）：trainLoss step7200 {fmt(obs.get('step7200_trainLoss'))} → "
+            f"step9600 {fmt(obs.get('step9600_trainLoss'))} → step14400 {fmt(obs.get('step14400_trainLoss'))}"
+            f"（NLL {fmt(obs.get('step14400_trainNLL'))}）；{obs.get('note', 'ep1 未完成即发散，无 val 数字。')}")
+        if div.get("decision"):
+            lines.append(f"- 处置：{div['decision']}")
 
     live = run["live"]
     if run["status"] == "running" and live["lastStep"] is not None:
@@ -305,7 +325,7 @@ def render_md(dash: dict) -> str:
         f"| 旧 20 维 MLP baseline20 | {b20.get('n', '—')} | — | — | {fmt(b20.get('typeCE'))} | {fmt(b20.get('typeTop1'))} | {fmt(b20.get('valueLogloss'))} |",
         f"| v7.5 6.87M `V75Net` | 24,192 / 409 局 | {fmt(v75.get('actionCE'))} | {fmt(v75.get('actionTop1'))} | {fmt(v75.get('typeCE'))} | {fmt(v75.get('typeTop1'))} | {fmt(v75.get('valueLogloss'))} |",
         "",
-        "> 口径提醒：v7.6 v1/v2 的 val 与 14M-1M-e1 的 20k 子集 val 不是同一划分；动作粒度（≤64 具体合法动作）与类型粒度（16 槽）不可直接比较；L1/L2/L3 对局门禁尚未开展，当前任何离线数字都只是 L0 行为克隆水平。",
+        "> 口径提醒：v7.6 v1/v2/v3 的 val 与 14M-1M-e1 的 20k 子集 val 不是同一划分；动作粒度（≤64 具体合法动作）与类型粒度（16 槽）不可直接比较；L1 两轮均 reject，L2/L3 门禁尚未开展，当前任何离线数字都只是 L0 行为克隆水平。",
         MARK_END,
     ]
     return "\n".join(out)

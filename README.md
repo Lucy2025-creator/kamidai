@@ -2,9 +2,25 @@
 
 > 炉石式卡牌对局 × 杀戮尖塔式远征 —— 执一纸神代契约，召唤百鬼与式神。
 
-**v7.6 · 14M 全量多 epoch 训练（v1 6.03M 早停 best ep1 CE 0.3761/Top-1 97.35%；v2 10.23M 正则化在 ep1 step~8000 后发散 nll 112 已中止；v3 降 lr 5e-5+wd 0.05+z-loss 1e-4 续跑中）+ 10,227,843 决策/175,500 局扩产达标 + L1 两轮 42.84%/43.21% 均未过 + reanalysis 价值修复（0.632→0.729→0.814 → 0.530/0.522/0.522）+ 在线闭环真 PPO 1,500 局 + 100M 续跑至 71M+**
+**v7.7 · HP 桥接保真修到 B 级 86.21% + HP 满血轨迹 19,263 决策/0 泄漏蒸馏 + 开源 AI 12 组合 2,304 局/Elo 重锚/A-B-C 课程 + 14M v3 6 epoch 完成（best ep5 CE 0.3874/Top-1 99.38%/vLL 0.4349）+ V77 11.1M 模型全量 10,227,843 决策 GPU 开训 + 教师数据合计 14.65M + PPO 同构动作头 12/12**
 
-## v7.6 · 本次更新（当前版本，训练持续中）
+## v7.7 · 本次更新（当前版本，后台训练持续中）
+
+> 完整阶段报告：`training/v77-report.md`；专项文档：`docs/v77-{hp-fidelity,hp-train,open-ai-eval,representation,teacher-data,online-loop,dashboard}.md`；看板 `http://127.0.0.1:5190/`。后台常驻：V77 全量 GPU 训练（`training/v77/train-v77-full.pid` / `train-v77-full.launched`）、100M fast pipeline（`.tmp/v74-fast/pipeline.pid`），HP 采集/评估已收尾，不干扰常驻训练。
+
+| 模块 | v7.7 实现与真实结果 |
+| --- | --- |
+| HP 桥接保真（`training/v77/hp-fidelity/`） | 修复 sentinel/1-based 实体映射/zone6-8/效果原子 attrs/奥秘 dense[83]/PlayHistory t9-t10 后：2 夹具 4,936 步 / 42,950 动作，**0 失败 / 0 fallback，token 集 100% 对齐，动作字段命中 100%**；replay top1 **86.21%**（smoke 89.83%、50 局 86.16%），score MAE 0.64590、排序相关 0.90924。**等级 B，未到 A（≥90%）/S（≥95%+协议一致）**：S 与隐藏信息协议内在冲突（t0–t4 对手手牌 age/mulligan、t11 deck 后验不可重建，禁私有数据伪造）；t5–t8 需 host 上一回合快照；非 temporal 残余 5,074 格；100–200 局全量重放与 C# 载荷编译未验证。旧 74.58%@118 仅是自身确定性对照。 |
+| HP 满血轨迹与蒸馏（`training/v77/hp-train/`） | 6 弱项镜像双向采集 **19,263 决策 / 0 泄漏 / 软标签覆盖 99.86% / 桥接失败 27**；剔除 27 失败 + **15,665 条分数动作错位**（编码器升级后过滤子集映射未暴露）后干净集 **3,571 例 / 444 局**。r3 CPU 3 epoch：val（683）CE 1.1682 / top1 63.25% / KL 0.2069 / vLL 0.4344；全量离线（3,571）CE 1.1126 / top1 68.19%，分牌组 solo_7 81.96%、hist_053 80.14%、quest-druid 66.67%、quest-warlock 66.07%、egg 63.59%、DH 55.71%（r2 为 26 局小样本不同划分，不严格对比）。`policy_server.py` 已接入宿主，r2/r3 各 1 局 smoke 0 失败；**6 套模型完整闭环未跑**；24 局 83.33% 为 Node 专家 sanity（每套 n=4，不作结论）；未达 57 套×400 或 >65.23%/>75–80%；AGPL 隔离 `.tmp`/third_party 未入发布。 |
+| 开源 AI 评测/课程/Elo（`training/v77/open-eval/`） | 12 matchups / 2,304 局 / 0 失败（每对手 192 局，全部 sampleSufficient=false）。14m-v3best：random 83.59%、greedy 47.40%、**score 41.67%** [34.92,48.74]、mcts 59.64%、lookahead 60.42%、uct-strong 49.74%；v65-anchor：82.81%/53.91%/50.78%/65.63%/63.54%/54.17%。Elo round-2：score 1306 > v65-anchor 1297 > greedy 1275 > uct 1265 > 14m-v3best 1261 > lookahead 1194 > mcts 1189 > random 1000。课程 A/B/C 已落盘（C：self .50 + external greedy .15/score .20/mcts .20/lookahead .225/uct .225，random 0）；SabberStone-Modern 缺桥接、TavernLab 缺环境，blocked。 |
+| 14M v3 全量完成（`training/v75/scaling/`） | 6 epoch 全部跑完（总 11,988s）：ep1 CE 0.4260/Top1 97.56%/vLL 0.4553 → ep2 0.4019/98.94%/0.4466 → ep3 0.3970/99.04%/0.4437 → ep4 0.3891/99.29%/0.4416 → **ep5 best 0.3874/99.38%/typeCE 0.0399/typeTop1 99.83%/vLL 0.4349** → ep6 0.3880/99.40%/0.4348（composite 未超 ep5）。10,227,843 决策/175,500 局/117 分片/val 103,804；吞吐 3,777–4,595 smp/s。仅离线模仿指标，未做在线 L1 验收。 |
+| V77 表征 GPU 放量（`training/v77/`） | `V77Net` **11,115,620 参数**（dim288、3 层 Transformer 8 头、动作维 64、V=8405）；数据 234 分片 / **10,227,843 决策 / 175,500 局**（3 worker 流式，0 泄漏，38 单测）。watcher 在 v3 退出后 06:44 自动启动全量 GPU 训练（3 epoch、batch512、lr2e-4、val 6 分片、patience2）；06:48 首个日志 ep1 step200 loss 1.1848/nll 0.7424/v 0.6325/**841 smp/s**，推算约 3.4h/epoch；**尚无完整 epoch/val，不宣称效果**。 |
+| 教师数据与 Reanalysis（`scripts/v77-*`） | 教师分片 finalize：**34 npz / 4,423,063 examples / 57,004 局 / failed=0 / clean=true hits=0**（score 36,000 局/2,496,632 例/软标签 1.0；mcts 21,000 局/1,926,204 例/软标签 0；lookahead 2 局/101；uct 2 局/126；greedy 0）。visit 软标签不可导出（exe 字符串扫描 0，JS n/q 未暴露）。加 scaling 合计 **14,650,906 ≈ 14.65M**，距 20M 缺口 **5.35M**。Reanalysis 5000 样本：R1/R2/R3 vLL 1.1634/1.8272/2.3937，Top1 .5090/.4940/.5030，CE 1.5681/1.7834/1.8992；口径受限不可直比 v76 基线，10M 全量/Top-1 找回 sweep 未做。 |
+| PPO 同构动作头（`training/v77/loop/`） | `ppo_train.py` 重构 IsoActorCritic（stateFeatures 20/actionFeatures 16/HIDDEN 32，schema v77-ppo/2），Python↔JS 回灌一致：`v77-iso-test` **12/12**（argmax 12/12，logit max diff 5.73e-8，prob 2.21e-8，value 4.29e-8）。pilot round-001 600 局/11,317 决策/0 失败：val CE 1.5276/Top1 33.13%；对 greedy 28.33%、score 28.13%、prev-gen 52.29% → **reject，acceptedRef=null，未回灌 `expert-weights.js`**。弱项 warlock 7.41%、DH 19.35%。需更大轮次/弱项过采样。 |
+| 100M/监控/发布 | 100M 到 **79,071,370 局**（gps ~559，剩余 ~20.9M）。5190 已重启为更新版（PID 34496），`/api/live-policy` 实测暴露 hpFidelity(B/86.21/0 失败)、hpTraining(19,263/6 弱项/专家 sanity 标识)、openAi(6 对手/Elo/课程)、l1.levels、training100m(79.07M)；`monitor-test` 96/96。回归：v5-test 130,987/0、v65-test 70/0、v75-eval --with-ppo 42/0、v77-iso 12/0；build 7.7.0 成功（JS 6,519.74kB/gzip 1,114.13kB）；CDP 双视口 26/26。 |
+| 诚实局限 | ① HP 保真 B 未到 A/S，S 与隐藏协议冲突，残余 5,074 格；② HP 训练 15,665 错位剔除、干净集仅 3,571 例，模型闭环未跑，24 局是专家 sanity 非权重战绩；③ 开源 AI 每对手仅 192 局，全部样本不足，对 score 41.67%；④ V77 刚开训无 val，约 841 smp/s；⑤ 数据 14.65M 缺口 5.35M；⑥ PPO 仍 reject 未回灌；⑦ 14M v3 无在线 L1 验收；⑧ 100M 未完成，gps 未达 750–800。 |
+
+## v7.6 · 历史版本（14M 全量多 epoch 训练进行中 + 10,227,843 决策/175,500 局扩产达标 + L1 两轮 42.84%/43.21% 未过 + reanalysis 价值修复 + 在线闭环 PPO 1,500 局 + 100M 续跑至 71M+）
 
 > 完整阶段报告：`training/v76-report.md`；看板：`docs/v75-training-dashboard.md`、`docs/v76-14m-full-training.md`；L1：`docs/v76-l1-eval.md`；reanalysis：`docs/v76-reanalysis-value-fix.md`；在线闭环：`docs/v76-online-loop.md`。后台常驻：14M v3 训练（`train-14m-full-v3.pid`）与 fast pipeline（`.tmp/v74-fast/pipeline.pid`），watchdog `scripts/v76-keepalive.ps1` 守护。
 

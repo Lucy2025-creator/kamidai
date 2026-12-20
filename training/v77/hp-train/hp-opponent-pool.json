@@ -1,0 +1,51 @@
+{
+  "schema": "v77-hp-opponent-pool-1",
+  "generatedAt": "2026-12-21",
+  "opponent": {
+    "id": "hearthpilot-r12-eotv3-18k",
+    "role": "满血主陪练 / 教师策略（蒸馏软标签来源）",
+    "source": "third_party/external-ai/amazingambundance-HearthPilot（AGPL-3.0）",
+    "checkpoint": ".tmp/hp-checkpoints/hearthpilot-r12-eotv3-18k.pt",
+    "bridge": "scripts/v73-hearthpilot-bridge.py（只读引用，另一个 agent 正在升级编码器/桥接，本侧不改动）",
+    "encoder": "scripts/v73-hearthpilot-encoder.py（只读引用）",
+    "license": "AGPL-3.0",
+    "usage": "仅离线研究；第三方源码与权重不并入 Web/APK 发布代码、权重或安装包；本侧产物隔离在 .tmp/hp-v77-out 与 training/v77/hp-train。"
+  },
+  "curriculum": {
+    "note": "HP 纳入中期/后期课程与在线闭环对手池；弱项牌组定向加权。纳入前提：通过隐藏信息审计、合法动作一致、有对局记录。",
+    "stages": [
+      {
+        "id": "B-中期",
+        "mix": { "selfPlay": 0.25, "greedy": 0.15, "score": 0.15, "hp": 0.25, "search": 0.2 },
+        "note": "HP 作为强教师进入中期；弱项牌组对局权重上浮。"
+      },
+      {
+        "id": "C-后期",
+        "mix": { "selfPlay": 0.4, "hp": 0.3, "external": 0.3 },
+        "note": "HP 用于终局压测；其决策同时作为离线蒸馏软标签来源。"
+      }
+    ],
+    "weakDeckFocus": [
+      { "id": "ladder_wild_quest-druid", "baselineWinrate": 0.4075, "baselineGames": 400 },
+      { "id": "ladder_wild_quest-warlock", "baselineWinrate": 0.44, "baselineGames": 400 },
+      { "id": "ext_npc_npc-warrior-egg", "baselineWinrate": 0.5025, "baselineGames": 400 },
+      { "id": "hist_053", "baselineWinrate": 0.54, "baselineGames": 400 },
+      { "id": "solo_7", "baselineWinrate": 0.5475, "baselineGames": 400 },
+      { "id": "starter_demonhunter", "baselineWinrate": 0.545, "baselineGames": 400 }
+    ],
+    "baselineSource": "training/v74/hp/summary-57x200.json（B+ 口径 57 套 ×400 局 = 22,800 局，整体胜率 65.23%）"
+  },
+  "closedLoop": {
+    "host": ".tmp/hp-v77-host/bin/Release/net10.0/HpBridgeHostV77.exe",
+    "protocol": "镜像对局 + 双向换边（seat1 A=KAMIDAI/B=HP，seat2 A=HP/B=KAMIDAI）",
+    "observer": "BenchObserver 掩码：对手手牌内容/牌库身份/奥秘 cardId 不输出；HP 侧只收公开观测",
+    "bridgePolicy": "KAMIDAI 侧可走 ModelBridge（Node 长驻子进程）或 Python 侧车 policy_server.py（加载蒸馏 .pt）；HP 侧经 Python 长驻桥接",
+    "status": "第二轮：专家策略闭环 sanity 24 局（6 弱项×2 局双向换边），HP 0 失败，总胜率 0.8333，样本不足未做显著结论；蒸馏 .pt 侧车协议已实现并通过 2 局 smoke，r3 权重完整 6 套闭环待下一轮跑（见 docs/v77-hp-train.md 缺口）"
+  },
+  "compliance": {
+    "hiddenInfo": "0 泄漏；逐条审计见 results/audit-leak.json",
+    "agplIsolation": "AGPL 第三方源码/权重/编译产物仅留 .tmp 与 third_party，不复制进发布树",
+    "noThirdPartyInRelease": true,
+    "untouchedRunning": "未停改 v3 训练、5 个 fast HsSim、monitor；采集并发 ≤2，单桥接线程上限 2"
+  }
+}

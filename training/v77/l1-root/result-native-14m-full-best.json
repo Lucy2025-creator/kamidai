@@ -1,0 +1,6313 @@
+{
+ "schema": "v77-native-result/1",
+ "weights": {
+  "file": "D:\\DSH\\Future\\kamidai\\training\\v75\\scaling\\weights-14m-full-best.pt",
+  "tag": "14m-full-best (ep1)"
+ },
+ "protocol": {
+  "engine": "HsSim / SabberStoneCore native (third_party/SoloStone/sim/HsSim)",
+  "hiddenInfo": true,
+  "sideSwap": "偶数局模型 player / 奇数局模型 opponent",
+  "seedBase": 761101,
+  "baseline": "本地复刻 GreedyPolicy（公开观测启发式，非 v6.5 锚点）",
+  "bridge": "oracle stdio 逐决策，引擎 workers=1",
+  "completedChunks": [
+   {
+    "chunk": 0,
+    "games": 200,
+    "decisions": 11329
+   },
+   {
+    "chunk": 1,
+    "games": 200,
+    "decisions": 10871
+   },
+   {
+    "chunk": 2,
+    "games": 200,
+    "decisions": 11400
+   }
+  ]
+ },
+ "modelVsGreedy": {
+  "games": {
+   "valid": 600,
+   "wins": 308,
+   "losses": 291,
+   "draws": 1,
+   "failures": 0,
+   "decisions": 33600,
+   "modelDecisions": 17185
+  },
+  "winrate": 0.5142,
+  "winrateOverAll": 0.5133,
+  "wilson95": {
+   "winrate": 0.5133,
+   "lower": 0.4734,
+   "upper": 0.5531,
+   "n": 600,
+   "wins": 308
+  },
+  "bootstrap95": {
+   "mean": 0.5142,
+   "ci95": [
+    0.4733,
+    0.5542
+   ],
+   "n": 600,
+   "B": 2000
+  },
+  "sideSplit": {
+   "player": {
+    "n": 300,
+    "score": 184,
+    "winrate": 0.6133
+   },
+   "opponent": {
+    "n": 300,
+    "score": 124,
+    "winrate": 0.4133
+   }
+  },
+  "byHero": {
+   "paladin": {
+    "n": 160,
+    "score": 58,
+    "winrate": 0.3625
+   },
+   "priest": {
+    "n": 155,
+    "score": 89,
+    "winrate": 0.5742
+   },
+   "warrior": {
+    "n": 130,
+    "score": 83,
+    "winrate": 0.6385
+   },
+   "mage": {
+    "n": 155,
+    "score": 78,
+    "winrate": 0.5032
+   }
+  },
+  "byDeck": [
+   {
+    "id": "paladin-control",
+    "heroId": "paladin",
+    "n": 79,
+    "score": 25,
+    "winrate": 0.3165
+   },
+   {
+    "id": "paladin",
+    "heroId": "paladin",
+    "n": 81,
+    "score": 33,
+    "winrate": 0.4074
+   },
+   {
+    "id": "priest-combo",
+    "heroId": "priest",
+    "n": 66,
+    "score": 28,
+    "winrate": 0.4242
+   },
+   {
+    "id": "mage-frost",
+    "heroId": "mage",
+    "n": 92,
+    "score": 41,
+    "winrate": 0.4457
+   },
+   {
+    "id": "warrior-control",
+    "heroId": "warrior",
+    "n": 70,
+    "score": 39,
+    "winrate": 0.5571
+   },
+   {
+    "id": "mage",
+    "heroId": "mage",
+    "n": 63,
+    "score": 37,
+    "winrate": 0.5873
+   },
+   {
+    "id": "priest",
+    "heroId": "priest",
+    "n": 89,
+    "score": 61,
+    "winrate": 0.6854
+   },
+   {
+    "id": "warrior",
+    "heroId": "warrior",
+    "n": 60,
+    "score": 44,
+    "winrate": 0.7333
+   }
+  ],
+  "actionTypeDistribution": {
+   "CHOOSE": 600,
+   "END_TURN": 4555,
+   "HERO_POWER": 754,
+   "PLAY_CARD": 5677,
+   "MINION_ATTACK": 4942,
+   "HERO_ATTACK": 657
+  },
+  "typeAgreement": {
+   "agree": 16438,
+   "modelDecisions": 17185,
+   "agreeRate": 0.9565
+  },
+  "topConfusions": [
+   {
+    "greedyType": "HERO_ATTACK",
+    "modelType": "MINION_ATTACK",
+    "count": 254
+   },
+   {
+    "greedyType": "MINION_ATTACK",
+    "modelType": "PLAY_CARD",
+    "count": 178
+   },
+   {
+    "greedyType": "PLAY_CARD",
+    "modelType": "MINION_ATTACK",
+    "count": 151
+   },
+   {
+    "greedyType": "HERO_ATTACK",
+    "modelType": "PLAY_CARD",
+    "count": 114
+   },
+   {
+    "greedyType": "MINION_ATTACK",
+    "modelType": "HERO_POWER",
+    "count": 17
+   },
+   {
+    "greedyType": "MINION_ATTACK",
+    "modelType": "HERO_ATTACK",
+    "count": 12
+   },
+   {
+    "greedyType": "HERO_ATTACK",
+    "modelType": "HERO_POWER",
+    "count": 11
+   },
+   {
+    "greedyType": "PLAY_CARD",
+    "modelType": "HERO_ATTACK",
+    "count": 8
+   },
+   {
+    "greedyType": "HERO_POWER",
+    "modelType": "MINION_ATTACK",
+    "count": 2
+   }
+  ],
+  "turnBands": {
+   "early(1-4)": {
+    "n": 3313,
+    "winrate": 0.5125
+   },
+   "mid(5-8)": {
+    "n": 3859,
+    "winrate": 0.5251
+   },
+   "late(9+)": {
+    "n": 10013,
+    "winrate": 0.5609
+   }
+  },
+  "calibration": {
+   "bins": {
+    "[0,.25)": {
+     "n": 4487,
+     "empiricalWinrate": 0.1643
+    },
+    "[.25,.5)": {
+     "n": 2967,
+     "empiricalWinrate": 0.3987
+    },
+    "[.5,.75)": {
+     "n": 3497,
+     "empiricalWinrate": 0.5785
+    },
+    "[.75,1]": {
+     "n": 6234,
+     "empiricalWinrate": 0.8658
+    }
+   },
+   "brier": 0.1661,
+   "n": 17185
+  },
+  "gameRecords": [
+   {
+    "idx": 0,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 56
+   },
+   {
+    "idx": 1,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 11,
+    "actions": 34
+   },
+   {
+    "idx": 2,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 26,
+    "actions": 92
+   },
+   {
+    "idx": 3,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 55
+   },
+   {
+    "idx": 4,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 21,
+    "actions": 69
+   },
+   {
+    "idx": 5,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 20,
+    "actions": 78
+   },
+   {
+    "idx": 6,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 21,
+    "actions": 65
+   },
+   {
+    "idx": 7,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 70
+   },
+   {
+    "idx": 8,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 9,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 18,
+    "actions": 62
+   },
+   {
+    "idx": 10,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 17,
+    "actions": 65
+   },
+   {
+    "idx": 11,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 12,
+    "actions": 44
+   },
+   {
+    "idx": 12,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 17,
+    "actions": 57
+   },
+   {
+    "idx": 13,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 22,
+    "actions": 78
+   },
+   {
+    "idx": 14,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 60
+   },
+   {
+    "idx": 15,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 51
+   },
+   {
+    "idx": 16,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 18,
+    "actions": 70
+   },
+   {
+    "idx": 17,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 21,
+    "actions": 74
+   },
+   {
+    "idx": 18,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 19,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 19,
+    "actions": 79
+   },
+   {
+    "idx": 20,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 21,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 48
+   },
+   {
+    "idx": 22,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 41
+   },
+   {
+    "idx": 23,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 17,
+    "actions": 62
+   },
+   {
+    "idx": 24,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 11,
+    "actions": 33
+   },
+   {
+    "idx": 25,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 12,
+    "actions": 37
+   },
+   {
+    "idx": 26,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 57
+   },
+   {
+    "idx": 27,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 14,
+    "actions": 48
+   },
+   {
+    "idx": 28,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 41
+   },
+   {
+    "idx": 29,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 50
+   },
+   {
+    "idx": 30,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 31,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 32,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 16,
+    "actions": 61
+   },
+   {
+    "idx": 33,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 12,
+    "actions": 39
+   },
+   {
+    "idx": 34,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 22,
+    "actions": 76
+   },
+   {
+    "idx": 35,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 61
+   },
+   {
+    "idx": 36,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 11,
+    "actions": 37
+   },
+   {
+    "idx": 37,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 38,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 14,
+    "actions": 52
+   },
+   {
+    "idx": 39,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 40,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 12,
+    "actions": 42
+   },
+   {
+    "idx": 41,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 42,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 58
+   },
+   {
+    "idx": 43,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 44,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 16,
+    "actions": 57
+   },
+   {
+    "idx": 45,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 46
+   },
+   {
+    "idx": 46,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 61
+   },
+   {
+    "idx": 47,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 64
+   },
+   {
+    "idx": 48,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 58
+   },
+   {
+    "idx": 49,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 19,
+    "actions": 60
+   },
+   {
+    "idx": 50,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 51,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 41
+   },
+   {
+    "idx": 52,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 17,
+    "actions": 61
+   },
+   {
+    "idx": 53,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 54,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 51
+   },
+   {
+    "idx": 55,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 48
+   },
+   {
+    "idx": 56,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 21,
+    "actions": 82
+   },
+   {
+    "idx": 57,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 19,
+    "actions": 67
+   },
+   {
+    "idx": 58,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 17,
+    "actions": 57
+   },
+   {
+    "idx": 59,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 52
+   },
+   {
+    "idx": 60,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 56
+   },
+   {
+    "idx": 61,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 14,
+    "actions": 56
+   },
+   {
+    "idx": 62,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 63,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 16,
+    "actions": 48
+   },
+   {
+    "idx": 64,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 54
+   },
+   {
+    "idx": 65,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 20,
+    "actions": 68
+   },
+   {
+    "idx": 66,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 47
+   },
+   {
+    "idx": 67,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 68,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 19,
+    "actions": 61
+   },
+   {
+    "idx": 69,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 54
+   },
+   {
+    "idx": 70,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 24,
+    "actions": 75
+   },
+   {
+    "idx": 71,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 14,
+    "actions": 47
+   },
+   {
+    "idx": 72,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 14,
+    "actions": 45
+   },
+   {
+    "idx": 73,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 17,
+    "actions": 54
+   },
+   {
+    "idx": 74,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 75,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 19,
+    "actions": 66
+   },
+   {
+    "idx": 76,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 77,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 78,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 22,
+    "actions": 72
+   },
+   {
+    "idx": 79,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 15,
+    "actions": 50
+   },
+   {
+    "idx": 80,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 27,
+    "actions": 108
+   },
+   {
+    "idx": 81,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 16,
+    "actions": 47
+   },
+   {
+    "idx": 82,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 14,
+    "actions": 53
+   },
+   {
+    "idx": 83,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 20,
+    "actions": 78
+   },
+   {
+    "idx": 84,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 17,
+    "actions": 68
+   },
+   {
+    "idx": 85,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 56
+   },
+   {
+    "idx": 86,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 47
+   },
+   {
+    "idx": 87,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 27,
+    "actions": 113
+   },
+   {
+    "idx": 88,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 20,
+    "actions": 80
+   },
+   {
+    "idx": 89,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 14,
+    "actions": 39
+   },
+   {
+    "idx": 90,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 10,
+    "actions": 33
+   },
+   {
+    "idx": 91,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 47
+   },
+   {
+    "idx": 92,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 52
+   },
+   {
+    "idx": 93,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 20,
+    "actions": 71
+   },
+   {
+    "idx": 94,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 54
+   },
+   {
+    "idx": 95,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 14,
+    "actions": 50
+   },
+   {
+    "idx": 96,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 97,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 47
+   },
+   {
+    "idx": 98,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 19,
+    "actions": 62
+   },
+   {
+    "idx": 99,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 100,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 21,
+    "actions": 78
+   },
+   {
+    "idx": 101,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 42
+   },
+   {
+    "idx": 102,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 60
+   },
+   {
+    "idx": 103,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 24,
+    "actions": 108
+   },
+   {
+    "idx": 104,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 54
+   },
+   {
+    "idx": 105,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 17,
+    "actions": 60
+   },
+   {
+    "idx": 106,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 17,
+    "actions": 56
+   },
+   {
+    "idx": 107,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 16,
+    "actions": 60
+   },
+   {
+    "idx": 108,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 55
+   },
+   {
+    "idx": 109,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 64
+   },
+   {
+    "idx": 110,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 14,
+    "actions": 45
+   },
+   {
+    "idx": 111,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 20,
+    "actions": 69
+   },
+   {
+    "idx": 112,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 54
+   },
+   {
+    "idx": 113,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 13,
+    "actions": 39
+   },
+   {
+    "idx": 114,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 49
+   },
+   {
+    "idx": 115,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 116,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 52
+   },
+   {
+    "idx": 117,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 10,
+    "actions": 31
+   },
+   {
+    "idx": 118,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 25,
+    "actions": 88
+   },
+   {
+    "idx": 119,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 9,
+    "actions": 30
+   },
+   {
+    "idx": 120,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 121,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 122,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 55
+   },
+   {
+    "idx": 123,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 22,
+    "actions": 100
+   },
+   {
+    "idx": 124,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 125,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 126,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 50
+   },
+   {
+    "idx": 127,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 128,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 47
+   },
+   {
+    "idx": 129,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 13,
+    "actions": 46
+   },
+   {
+    "idx": 130,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 131,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 41
+   },
+   {
+    "idx": 132,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 19,
+    "actions": 73
+   },
+   {
+    "idx": 133,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 54
+   },
+   {
+    "idx": 134,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 58
+   },
+   {
+    "idx": 135,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 21,
+    "actions": 83
+   },
+   {
+    "idx": 136,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 137,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 138,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 55
+   },
+   {
+    "idx": 139,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 18,
+    "actions": 58
+   },
+   {
+    "idx": 140,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 14,
+    "actions": 49
+   },
+   {
+    "idx": 141,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 68
+   },
+   {
+    "idx": 142,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 17,
+    "actions": 57
+   },
+   {
+    "idx": 143,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 144,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 10,
+    "actions": 34
+   },
+   {
+    "idx": 145,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 17,
+    "actions": 62
+   },
+   {
+    "idx": 146,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 24,
+    "actions": 72
+   },
+   {
+    "idx": 147,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 57
+   },
+   {
+    "idx": 148,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 25,
+    "actions": 104
+   },
+   {
+    "idx": 149,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 11,
+    "actions": 41
+   },
+   {
+    "idx": 150,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 50
+   },
+   {
+    "idx": 151,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 65
+   },
+   {
+    "idx": 152,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 23,
+    "actions": 73
+   },
+   {
+    "idx": 153,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 154,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 16,
+    "actions": 50
+   },
+   {
+    "idx": 155,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 16,
+    "actions": 51
+   },
+   {
+    "idx": 156,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 51
+   },
+   {
+    "idx": 157,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 15,
+    "actions": 55
+   },
+   {
+    "idx": 158,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 159,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 12,
+    "actions": 40
+   },
+   {
+    "idx": 160,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 161,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 16,
+    "actions": 58
+   },
+   {
+    "idx": 162,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 40
+   },
+   {
+    "idx": 163,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 22,
+    "actions": 80
+   },
+   {
+    "idx": 164,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 60
+   },
+   {
+    "idx": 165,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 79
+   },
+   {
+    "idx": 166,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 167,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 168,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 46
+   },
+   {
+    "idx": 169,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 170,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 21,
+    "actions": 74
+   },
+   {
+    "idx": 171,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 20,
+    "actions": 77
+   },
+   {
+    "idx": 172,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 15,
+    "actions": 50
+   },
+   {
+    "idx": 173,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 32,
+    "actions": 122
+   },
+   {
+    "idx": 174,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 70
+   },
+   {
+    "idx": 175,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 11,
+    "actions": 35
+   },
+   {
+    "idx": 176,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 47
+   },
+   {
+    "idx": 177,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 19,
+    "actions": 52
+   },
+   {
+    "idx": 178,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 17,
+    "actions": 57
+   },
+   {
+    "idx": 179,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 14,
+    "actions": 46
+   },
+   {
+    "idx": 180,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 41
+   },
+   {
+    "idx": 181,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 64
+   },
+   {
+    "idx": 182,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 19,
+    "actions": 79
+   },
+   {
+    "idx": 183,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 23,
+    "actions": 86
+   },
+   {
+    "idx": 184,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 11,
+    "actions": 41
+   },
+   {
+    "idx": 185,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 17,
+    "actions": 60
+   },
+   {
+    "idx": 186,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 18,
+    "actions": 60
+   },
+   {
+    "idx": 187,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 188,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 41
+   },
+   {
+    "idx": 189,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 58
+   },
+   {
+    "idx": 190,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 58
+   },
+   {
+    "idx": 191,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 16,
+    "actions": 59
+   },
+   {
+    "idx": 192,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 14,
+    "actions": 46
+   },
+   {
+    "idx": 193,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 194,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 49
+   },
+   {
+    "idx": 195,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 196,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 197,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 18,
+    "actions": 57
+   },
+   {
+    "idx": 198,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 18,
+    "actions": 72
+   },
+   {
+    "idx": 199,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 26,
+    "actions": 89
+   },
+   {
+    "idx": 200,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 14,
+    "actions": 47
+   },
+   {
+    "idx": 201,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 17,
+    "actions": 64
+   },
+   {
+    "idx": 202,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 58
+   },
+   {
+    "idx": 203,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 204,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 205,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 206,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 65
+   },
+   {
+    "idx": 207,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 208,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 19,
+    "actions": 73
+   },
+   {
+    "idx": 209,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 14,
+    "actions": 53
+   },
+   {
+    "idx": 210,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 54
+   },
+   {
+    "idx": 211,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 212,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 20,
+    "actions": 71
+   },
+   {
+    "idx": 213,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 22,
+    "actions": 87
+   },
+   {
+    "idx": 214,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 17,
+    "actions": 53
+   },
+   {
+    "idx": 215,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 216,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 49
+   },
+   {
+    "idx": 217,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 17,
+    "actions": 65
+   },
+   {
+    "idx": 218,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 63
+   },
+   {
+    "idx": 219,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 16,
+    "actions": 60
+   },
+   {
+    "idx": 220,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 50
+   },
+   {
+    "idx": 221,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 41
+   },
+   {
+    "idx": 222,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 12,
+    "actions": 42
+   },
+   {
+    "idx": 223,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 20,
+    "actions": 68
+   },
+   {
+    "idx": 224,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 225,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 51
+   },
+   {
+    "idx": 226,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 20,
+    "actions": 71
+   },
+   {
+    "idx": 227,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 18,
+    "actions": 61
+   },
+   {
+    "idx": 228,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 229,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 46
+   },
+   {
+    "idx": 230,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 70
+   },
+   {
+    "idx": 231,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 43
+   },
+   {
+    "idx": 232,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 60
+   },
+   {
+    "idx": 233,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 64
+   },
+   {
+    "idx": 234,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 235,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 236,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 14,
+    "actions": 45
+   },
+   {
+    "idx": 237,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 10,
+    "actions": 30
+   },
+   {
+    "idx": 238,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 239,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 50
+   },
+   {
+    "idx": 240,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 75
+   },
+   {
+    "idx": 241,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 15,
+    "actions": 46
+   },
+   {
+    "idx": 242,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 57
+   },
+   {
+    "idx": 243,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 18,
+    "actions": 65
+   },
+   {
+    "idx": 244,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 41
+   },
+   {
+    "idx": 245,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 49
+   },
+   {
+    "idx": 246,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 17,
+    "actions": 52
+   },
+   {
+    "idx": 247,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 18,
+    "actions": 67
+   },
+   {
+    "idx": 248,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 50
+   },
+   {
+    "idx": 249,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 49
+   },
+   {
+    "idx": 250,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 19,
+    "actions": 57
+   },
+   {
+    "idx": 251,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 11,
+    "actions": 39
+   },
+   {
+    "idx": 252,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 38
+   },
+   {
+    "idx": 253,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 16,
+    "actions": 52
+   },
+   {
+    "idx": 254,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 54
+   },
+   {
+    "idx": 255,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 55
+   },
+   {
+    "idx": 256,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 257,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 17,
+    "actions": 59
+   },
+   {
+    "idx": 258,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 40
+   },
+   {
+    "idx": 259,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 260,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 12,
+    "actions": 44
+   },
+   {
+    "idx": 261,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 18,
+    "actions": 68
+   },
+   {
+    "idx": 262,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 19,
+    "actions": 62
+   },
+   {
+    "idx": 263,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 77
+   },
+   {
+    "idx": 264,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 16,
+    "actions": 53
+   },
+   {
+    "idx": 265,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 25,
+    "actions": 101
+   },
+   {
+    "idx": 266,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 11,
+    "actions": 35
+   },
+   {
+    "idx": 267,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 16,
+    "actions": 57
+   },
+   {
+    "idx": 268,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 47
+   },
+   {
+    "idx": 269,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 270,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 271,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 63
+   },
+   {
+    "idx": 272,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 63
+   },
+   {
+    "idx": 273,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 12,
+    "actions": 40
+   },
+   {
+    "idx": 274,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 75
+   },
+   {
+    "idx": 275,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 17,
+    "actions": 66
+   },
+   {
+    "idx": 276,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 12,
+    "actions": 40
+   },
+   {
+    "idx": 277,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 278,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 17,
+    "actions": 63
+   },
+   {
+    "idx": 279,
+    "modelSide": "opponent",
+    "winner": 0,
+    "modelWin": 0.5,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 16,
+    "actions": 48
+   },
+   {
+    "idx": 280,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 17,
+    "actions": 58
+   },
+   {
+    "idx": 281,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 11,
+    "actions": 38
+   },
+   {
+    "idx": 282,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 283,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 18,
+    "actions": 75
+   },
+   {
+    "idx": 284,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 21,
+    "actions": 83
+   },
+   {
+    "idx": 285,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 11,
+    "actions": 36
+   },
+   {
+    "idx": 286,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 24,
+    "actions": 93
+   },
+   {
+    "idx": 287,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 14,
+    "actions": 41
+   },
+   {
+    "idx": 288,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 19,
+    "actions": 66
+   },
+   {
+    "idx": 289,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 27,
+    "actions": 100
+   },
+   {
+    "idx": 290,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 75
+   },
+   {
+    "idx": 291,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 10,
+    "actions": 36
+   },
+   {
+    "idx": 292,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 12,
+    "actions": 41
+   },
+   {
+    "idx": 293,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 16,
+    "actions": 48
+   },
+   {
+    "idx": 294,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 295,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 17,
+    "actions": 57
+   },
+   {
+    "idx": 296,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 11,
+    "actions": 42
+   },
+   {
+    "idx": 297,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 298,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 18,
+    "actions": 69
+   },
+   {
+    "idx": 299,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 300,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 57
+   },
+   {
+    "idx": 301,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 55
+   },
+   {
+    "idx": 302,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 12,
+    "actions": 35
+   },
+   {
+    "idx": 303,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 73
+   },
+   {
+    "idx": 304,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 58
+   },
+   {
+    "idx": 305,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 74
+   },
+   {
+    "idx": 306,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 59
+   },
+   {
+    "idx": 307,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 18,
+    "actions": 65
+   },
+   {
+    "idx": 308,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 52
+   },
+   {
+    "idx": 309,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 18,
+    "actions": 72
+   },
+   {
+    "idx": 310,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 11,
+    "actions": 38
+   },
+   {
+    "idx": 311,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 17,
+    "actions": 58
+   },
+   {
+    "idx": 312,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 14,
+    "actions": 50
+   },
+   {
+    "idx": 313,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 12,
+    "actions": 41
+   },
+   {
+    "idx": 314,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 53
+   },
+   {
+    "idx": 315,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 52
+   },
+   {
+    "idx": 316,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 11,
+    "actions": 38
+   },
+   {
+    "idx": 317,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 13,
+    "actions": 47
+   },
+   {
+    "idx": 318,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 319,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 320,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 321,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 18,
+    "actions": 56
+   },
+   {
+    "idx": 322,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 39
+   },
+   {
+    "idx": 323,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 51
+   },
+   {
+    "idx": 324,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 18,
+    "actions": 55
+   },
+   {
+    "idx": 325,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 19,
+    "actions": 73
+   },
+   {
+    "idx": 326,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 56
+   },
+   {
+    "idx": 327,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 18,
+    "actions": 67
+   },
+   {
+    "idx": 328,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 19,
+    "actions": 58
+   },
+   {
+    "idx": 329,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 330,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 19,
+    "actions": 72
+   },
+   {
+    "idx": 331,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 16,
+    "actions": 57
+   },
+   {
+    "idx": 332,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 333,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 48
+   },
+   {
+    "idx": 334,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 60
+   },
+   {
+    "idx": 335,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 45
+   },
+   {
+    "idx": 336,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 19,
+    "actions": 66
+   },
+   {
+    "idx": 337,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 41
+   },
+   {
+    "idx": 338,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 52
+   },
+   {
+    "idx": 339,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 16,
+    "actions": 53
+   },
+   {
+    "idx": 340,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 49
+   },
+   {
+    "idx": 341,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 19,
+    "actions": 67
+   },
+   {
+    "idx": 342,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 14,
+    "actions": 43
+   },
+   {
+    "idx": 343,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 42
+   },
+   {
+    "idx": 344,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 19,
+    "actions": 63
+   },
+   {
+    "idx": 345,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 13,
+    "actions": 47
+   },
+   {
+    "idx": 346,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 14,
+    "actions": 48
+   },
+   {
+    "idx": 347,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 63
+   },
+   {
+    "idx": 348,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 14,
+    "actions": 49
+   },
+   {
+    "idx": 349,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 350,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 351,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 39
+   },
+   {
+    "idx": 352,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 19,
+    "actions": 70
+   },
+   {
+    "idx": 353,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 52
+   },
+   {
+    "idx": 354,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 16,
+    "actions": 55
+   },
+   {
+    "idx": 355,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 16,
+    "actions": 46
+   },
+   {
+    "idx": 356,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 12,
+    "actions": 48
+   },
+   {
+    "idx": 357,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 49
+   },
+   {
+    "idx": 358,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 50
+   },
+   {
+    "idx": 359,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 21,
+    "actions": 69
+   },
+   {
+    "idx": 360,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 13,
+    "actions": 41
+   },
+   {
+    "idx": 361,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 20,
+    "actions": 69
+   },
+   {
+    "idx": 362,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 46
+   },
+   {
+    "idx": 363,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 36
+   },
+   {
+    "idx": 364,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 55
+   },
+   {
+    "idx": 365,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 55
+   },
+   {
+    "idx": 366,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 52
+   },
+   {
+    "idx": 367,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 368,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 369,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 17,
+    "actions": 55
+   },
+   {
+    "idx": 370,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 17,
+    "actions": 60
+   },
+   {
+    "idx": 371,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 372,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 17,
+    "actions": 56
+   },
+   {
+    "idx": 373,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 17,
+    "actions": 53
+   },
+   {
+    "idx": 374,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 375,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 19,
+    "actions": 73
+   },
+   {
+    "idx": 376,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 55
+   },
+   {
+    "idx": 377,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 20,
+    "actions": 75
+   },
+   {
+    "idx": 378,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 55
+   },
+   {
+    "idx": 379,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 17,
+    "actions": 63
+   },
+   {
+    "idx": 380,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 46
+   },
+   {
+    "idx": 381,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 52
+   },
+   {
+    "idx": 382,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 11,
+    "actions": 37
+   },
+   {
+    "idx": 383,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 22,
+    "actions": 77
+   },
+   {
+    "idx": 384,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 385,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 9,
+    "actions": 33
+   },
+   {
+    "idx": 386,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 14,
+    "actions": 50
+   },
+   {
+    "idx": 387,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 58
+   },
+   {
+    "idx": 388,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 17,
+    "actions": 59
+   },
+   {
+    "idx": 389,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 44
+   },
+   {
+    "idx": 390,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 54
+   },
+   {
+    "idx": 391,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 65
+   },
+   {
+    "idx": 392,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 23,
+    "actions": 81
+   },
+   {
+    "idx": 393,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 16,
+    "actions": 69
+   },
+   {
+    "idx": 394,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 395,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 12,
+    "actions": 37
+   },
+   {
+    "idx": 396,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 46
+   },
+   {
+    "idx": 397,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 46
+   },
+   {
+    "idx": 398,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 21,
+    "actions": 78
+   },
+   {
+    "idx": 399,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 400,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 55
+   },
+   {
+    "idx": 401,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 73
+   },
+   {
+    "idx": 402,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 403,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 36,
+    "actions": 130
+   },
+   {
+    "idx": 404,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 12,
+    "actions": 44
+   },
+   {
+    "idx": 405,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 52
+   },
+   {
+    "idx": 406,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 18,
+    "actions": 63
+   },
+   {
+    "idx": 407,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 408,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 22,
+    "actions": 67
+   },
+   {
+    "idx": 409,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 18,
+    "actions": 69
+   },
+   {
+    "idx": 410,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 47
+   },
+   {
+    "idx": 411,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 22,
+    "actions": 73
+   },
+   {
+    "idx": 412,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 18,
+    "actions": 73
+   },
+   {
+    "idx": 413,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 11,
+    "actions": 34
+   },
+   {
+    "idx": 414,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 47
+   },
+   {
+    "idx": 415,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 17,
+    "actions": 63
+   },
+   {
+    "idx": 416,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 45
+   },
+   {
+    "idx": 417,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 17,
+    "actions": 58
+   },
+   {
+    "idx": 418,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 21,
+    "actions": 60
+   },
+   {
+    "idx": 419,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 20,
+    "actions": 68
+   },
+   {
+    "idx": 420,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 20,
+    "actions": 59
+   },
+   {
+    "idx": 421,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 11,
+    "actions": 41
+   },
+   {
+    "idx": 422,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 49
+   },
+   {
+    "idx": 423,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 424,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 18,
+    "actions": 70
+   },
+   {
+    "idx": 425,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 11,
+    "actions": 41
+   },
+   {
+    "idx": 426,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 68
+   },
+   {
+    "idx": 427,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 23,
+    "actions": 79
+   },
+   {
+    "idx": 428,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 47
+   },
+   {
+    "idx": 429,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 18,
+    "actions": 57
+   },
+   {
+    "idx": 430,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 62
+   },
+   {
+    "idx": 431,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 20,
+    "actions": 68
+   },
+   {
+    "idx": 432,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 23,
+    "actions": 77
+   },
+   {
+    "idx": 433,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 20,
+    "actions": 70
+   },
+   {
+    "idx": 434,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 19,
+    "actions": 70
+   },
+   {
+    "idx": 435,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 20,
+    "actions": 69
+   },
+   {
+    "idx": 436,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 41
+   },
+   {
+    "idx": 437,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 51
+   },
+   {
+    "idx": 438,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 11,
+    "actions": 33
+   },
+   {
+    "idx": 439,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 440,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 39
+   },
+   {
+    "idx": 441,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 17,
+    "actions": 54
+   },
+   {
+    "idx": 442,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 22,
+    "actions": 71
+   },
+   {
+    "idx": 443,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 45
+   },
+   {
+    "idx": 444,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 18,
+    "actions": 57
+   },
+   {
+    "idx": 445,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 12,
+    "actions": 44
+   },
+   {
+    "idx": 446,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 447,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 62
+   },
+   {
+    "idx": 448,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 449,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 56
+   },
+   {
+    "idx": 450,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 18,
+    "actions": 61
+   },
+   {
+    "idx": 451,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 48
+   },
+   {
+    "idx": 452,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 16,
+    "actions": 60
+   },
+   {
+    "idx": 453,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 18,
+    "actions": 73
+   },
+   {
+    "idx": 454,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 17,
+    "actions": 60
+   },
+   {
+    "idx": 455,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 19,
+    "actions": 63
+   },
+   {
+    "idx": 456,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 52
+   },
+   {
+    "idx": 457,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 18,
+    "actions": 58
+   },
+   {
+    "idx": 458,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 12,
+    "actions": 39
+   },
+   {
+    "idx": 459,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 17,
+    "actions": 66
+   },
+   {
+    "idx": 460,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 61
+   },
+   {
+    "idx": 461,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 18,
+    "actions": 64
+   },
+   {
+    "idx": 462,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 21,
+    "actions": 71
+   },
+   {
+    "idx": 463,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 14,
+    "actions": 50
+   },
+   {
+    "idx": 464,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 465,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 63
+   },
+   {
+    "idx": 466,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 12,
+    "actions": 42
+   },
+   {
+    "idx": 467,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 13,
+    "actions": 46
+   },
+   {
+    "idx": 468,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 469,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 63
+   },
+   {
+    "idx": 470,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 20,
+    "actions": 77
+   },
+   {
+    "idx": 471,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 56
+   },
+   {
+    "idx": 472,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 17,
+    "actions": 64
+   },
+   {
+    "idx": 473,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 16,
+    "actions": 58
+   },
+   {
+    "idx": 474,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 50
+   },
+   {
+    "idx": 475,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 57
+   },
+   {
+    "idx": 476,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 47
+   },
+   {
+    "idx": 477,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 20,
+    "actions": 77
+   },
+   {
+    "idx": 478,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 17,
+    "actions": 63
+   },
+   {
+    "idx": 479,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 480,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 19,
+    "actions": 69
+   },
+   {
+    "idx": 481,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 35
+   },
+   {
+    "idx": 482,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 483,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 40
+   },
+   {
+    "idx": 484,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 14,
+    "actions": 49
+   },
+   {
+    "idx": 485,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 64
+   },
+   {
+    "idx": 486,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 63
+   },
+   {
+    "idx": 487,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 68
+   },
+   {
+    "idx": 488,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 14,
+    "actions": 53
+   },
+   {
+    "idx": 489,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 16,
+    "actions": 54
+   },
+   {
+    "idx": 490,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 54
+   },
+   {
+    "idx": 491,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 16,
+    "actions": 69
+   },
+   {
+    "idx": 492,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 19,
+    "actions": 59
+   },
+   {
+    "idx": 493,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 59
+   },
+   {
+    "idx": 494,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 26,
+    "actions": 94
+   },
+   {
+    "idx": 495,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 496,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 497,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 57
+   },
+   {
+    "idx": 498,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 55
+   },
+   {
+    "idx": 499,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 22,
+    "actions": 78
+   },
+   {
+    "idx": 500,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 20,
+    "actions": 67
+   },
+   {
+    "idx": 501,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 11,
+    "actions": 38
+   },
+   {
+    "idx": 502,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 17,
+    "actions": 52
+   },
+   {
+    "idx": 503,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 20,
+    "actions": 64
+   },
+   {
+    "idx": 504,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 14,
+    "actions": 53
+   },
+   {
+    "idx": 505,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 18,
+    "actions": 54
+   },
+   {
+    "idx": 506,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 14,
+    "actions": 48
+   },
+   {
+    "idx": 507,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 508,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 16,
+    "actions": 60
+   },
+   {
+    "idx": 509,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 19,
+    "actions": 75
+   },
+   {
+    "idx": 510,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 18,
+    "actions": 63
+   },
+   {
+    "idx": 511,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 24,
+    "actions": 100
+   },
+   {
+    "idx": 512,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 16,
+    "actions": 55
+   },
+   {
+    "idx": 513,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 16,
+    "actions": 52
+   },
+   {
+    "idx": 514,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 15,
+    "actions": 43
+   },
+   {
+    "idx": 515,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 20,
+    "actions": 68
+   },
+   {
+    "idx": 516,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 517,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 11,
+    "actions": 36
+   },
+   {
+    "idx": 518,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 14,
+    "actions": 45
+   },
+   {
+    "idx": 519,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 56
+   },
+   {
+    "idx": 520,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 18,
+    "actions": 63
+   },
+   {
+    "idx": 521,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 522,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 57
+   },
+   {
+    "idx": 523,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 19,
+    "actions": 70
+   },
+   {
+    "idx": 524,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 525,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 18,
+    "actions": 61
+   },
+   {
+    "idx": 526,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 47
+   },
+   {
+    "idx": 527,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 11,
+    "actions": 35
+   },
+   {
+    "idx": 528,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 55
+   },
+   {
+    "idx": 529,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 17,
+    "actions": 58
+   },
+   {
+    "idx": 530,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 20,
+    "actions": 77
+   },
+   {
+    "idx": 531,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 50
+   },
+   {
+    "idx": 532,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 533,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 56
+   },
+   {
+    "idx": 534,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 17,
+    "actions": 60
+   },
+   {
+    "idx": 535,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 17,
+    "actions": 59
+   },
+   {
+    "idx": 536,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 14,
+    "actions": 59
+   },
+   {
+    "idx": 537,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 63
+   },
+   {
+    "idx": 538,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 13,
+    "actions": 48
+   },
+   {
+    "idx": 539,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 15,
+    "actions": 50
+   },
+   {
+    "idx": 540,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 12,
+    "actions": 42
+   },
+   {
+    "idx": 541,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 14,
+    "actions": 45
+   },
+   {
+    "idx": 542,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 22,
+    "actions": 84
+   },
+   {
+    "idx": 543,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 13,
+    "actions": 43
+   },
+   {
+    "idx": 544,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 62
+   },
+   {
+    "idx": 545,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 15,
+    "actions": 63
+   },
+   {
+    "idx": 546,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 10,
+    "actions": 32
+   },
+   {
+    "idx": 547,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 64
+   },
+   {
+    "idx": 548,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 17,
+    "actions": 63
+   },
+   {
+    "idx": 549,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 550,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 44
+   },
+   {
+    "idx": 551,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 41
+   },
+   {
+    "idx": 552,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 553,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 17,
+    "actions": 62
+   },
+   {
+    "idx": 554,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 59
+   },
+   {
+    "idx": 555,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 556,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 16,
+    "actions": 52
+   },
+   {
+    "idx": 557,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 44
+   },
+   {
+    "idx": 558,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 559,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 68
+   },
+   {
+    "idx": 560,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 22,
+    "actions": 80
+   },
+   {
+    "idx": 561,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 16,
+    "actions": 53
+   },
+   {
+    "idx": 562,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 17,
+    "actions": 68
+   },
+   {
+    "idx": 563,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 10,
+    "actions": 37
+   },
+   {
+    "idx": 564,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 12,
+    "actions": 45
+   },
+   {
+    "idx": 565,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 55
+   },
+   {
+    "idx": 566,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 60
+   },
+   {
+    "idx": 567,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 51
+   },
+   {
+    "idx": 568,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 49
+   },
+   {
+    "idx": 569,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 18,
+    "actions": 74
+   },
+   {
+    "idx": 570,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 14,
+    "actions": 50
+   },
+   {
+    "idx": 571,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 19,
+    "actions": 74
+   },
+   {
+    "idx": 572,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 15,
+    "actions": 56
+   },
+   {
+    "idx": 573,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 48
+   },
+   {
+    "idx": 574,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 16,
+    "actions": 50
+   },
+   {
+    "idx": 575,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 14,
+    "actions": 39
+   },
+   {
+    "idx": 576,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 19,
+    "actions": 58
+   },
+   {
+    "idx": 577,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 17,
+    "actions": 59
+   },
+   {
+    "idx": 578,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 69
+   },
+   {
+    "idx": 579,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 16,
+    "actions": 57
+   },
+   {
+    "idx": 580,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 19,
+    "actions": 68
+   },
+   {
+    "idx": 581,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 19,
+    "actions": 63
+   },
+   {
+    "idx": 582,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 19,
+    "actions": 69
+   },
+   {
+    "idx": 583,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 14,
+    "actions": 44
+   },
+   {
+    "idx": 584,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest",
+    "turns": 15,
+    "actions": 53
+   },
+   {
+    "idx": 585,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 15,
+    "actions": 52
+   },
+   {
+    "idx": 586,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 18,
+    "actions": 55
+   },
+   {
+    "idx": 587,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 14,
+    "actions": 52
+   },
+   {
+    "idx": 588,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 20,
+    "actions": 73
+   },
+   {
+    "idx": 589,
+    "modelSide": "opponent",
+    "winner": 2,
+    "modelWin": 1.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 20,
+    "actions": 60
+   },
+   {
+    "idx": 590,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 58
+   },
+   {
+    "idx": 591,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 13,
+    "actions": 45
+   },
+   {
+    "idx": 592,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 19,
+    "actions": 57
+   },
+   {
+    "idx": 593,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 17,
+    "actions": 58
+   },
+   {
+    "idx": 594,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 13,
+    "actions": 51
+   },
+   {
+    "idx": 595,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin",
+    "turns": 17,
+    "actions": 60
+   },
+   {
+    "idx": 596,
+    "modelSide": "player",
+    "winner": 1,
+    "modelWin": 1.0,
+    "hero": "warrior",
+    "deck": "warrior",
+    "turns": 17,
+    "actions": 59
+   },
+   {
+    "idx": 597,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 13,
+    "actions": 44
+   },
+   {
+    "idx": 598,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage-frost",
+    "turns": 24,
+    "actions": 88
+   },
+   {
+    "idx": 599,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "mage",
+    "deck": "mage",
+    "turns": 13,
+    "actions": 49
+   }
+  ]
+ },
+ "jsComparison": {
+  "note": "JS 引擎对手为 v6.5 锚点专家；原生对手为复刻贪心，对手强度与牌池不同，胜率不可直接相减。",
+  "jsL1Best": {
+   "winrate": 0.4321,
+   "wilson95": {
+    "winrate": 0.4321,
+    "lower": 0.4031,
+    "upper": 0.4615,
+    "n": 1104,
+    "wins": 477
+   },
+   "pairedBootstrap95": {
+    "meanDelta": -0.1359,
+    "ci95": [
+     -0.192,
+     -0.0779
+    ],
+    "n": 1104,
+    "B": 2000
+   },
+   "games": {
+    "valid": 1104,
+    "wins": 477,
+    "losses": 627,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 69810,
+    "netFirst": 552,
+    "netSecond": 552
+   }
+  },
+  "jsL1e1": {
+   "winrate": 0.4284,
+   "wilson95": {
+    "winrate": 0.4284,
+    "lower": 0.3995,
+    "upper": 0.4578,
+    "n": 1104,
+    "wins": 473
+   },
+   "pairedBootstrap95": {
+    "meanDelta": -0.1431,
+    "ci95": [
+     -0.2011,
+     -0.0833
+    ],
+    "n": 1104,
+    "B": 2000
+   }
+  }
+ },
+ "controlGreedyVsGreedy": {
+  "status": "not-run",
+  "note": "本轮未跑成 greedy-vs-greedy 公平性对照；桥接公平性未直接验证。"
+ },
+ "limitations": [
+  "原生对照 600 局（未达 1000 目标）；CI 跨 0.5，属持平/略优区间，不是显著压制。",
+  "对手为本地复刻贪心，非 JS 链路的 v6.5 锚点专家；两套牌池/职业不同。",
+  "未跑成 greedy-vs-greedy 控制批；不能排除桥接侧系统性偏差。",
+  "隐藏信息合规：对手手牌仅张数，不传手牌内容/牌库顺序/奥秘 cardId。",
+  "离线 val 指标（Top-1 97.35%）不替代 L1 对局结论。"
+ ]
+}

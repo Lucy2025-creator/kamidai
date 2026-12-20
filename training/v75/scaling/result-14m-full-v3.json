@@ -24,7 +24,200 @@
  "labelSmooth": 0.05,
  "policySmooth": 0.1,
  "zLoss": 0.0001,
- "curve": [],
- "best": null,
- "note": "流式训练；val 为均匀抽取分片的 gidh%5==0 整局 holdout；greedy 教师公开观测 0 泄漏；14M=V75PlusNet（value head dropout 0.2）。"
+ "curve": [
+  {
+   "epoch": 1,
+   "epochLr": 5e-05,
+   "sec": 2052.7,
+   "samplesSeen": 8162304,
+   "samplesPerSec": 3976.4,
+   "trainLoss": 0.9548,
+   "trainNLL": 0.7161,
+   "trainValueLoss": 0.4882,
+   "trainTypeCE": 0.0766,
+   "trainTypeTop1": 0.983,
+   "val": {
+    "n": 103804,
+    "CE": 0.426,
+    "top1": 0.9756,
+    "typeCE": 0.0514,
+    "typeTop1": 0.9925,
+    "valueLogloss": 0.4553
+   },
+   "gpu": {
+    "n": 967,
+    "utilMean": 67.68,
+    "utilP50": 72.0,
+    "utilP95": 85.0,
+    "utilMax": 93.0,
+    "vramMeanMB": 8188.0,
+    "vramMaxMB": 14403.0
+   },
+   "peakAllocMB": 2460.0
+  },
+  {
+   "epoch": 2,
+   "epochLr": 4.6e-05,
+   "sec": 1776.2,
+   "samplesSeen": 8162304,
+   "samplesPerSec": 4595.3,
+   "trainLoss": 0.8593,
+   "trainNLL": 0.6414,
+   "trainValueLoss": 0.4594,
+   "trainTypeCE": 0.0479,
+   "trainTypeTop1": 0.9953,
+   "val": {
+    "n": 103804,
+    "CE": 0.4019,
+    "top1": 0.9894,
+    "typeCE": 0.0445,
+    "typeTop1": 0.9966,
+    "valueLogloss": 0.4466
+   },
+   "gpu": {
+    "n": 843,
+    "utilMean": 66.89,
+    "utilP50": 69.0,
+    "utilP95": 80.0,
+    "utilMax": 86.0,
+    "vramMeanMB": 4541.3,
+    "vramMaxMB": 5277.0
+   },
+   "peakAllocMB": 2460.0
+  },
+  {
+   "epoch": 3,
+   "epochLr": 3.4e-05,
+   "sec": 2161.3,
+   "samplesSeen": 8162304,
+   "samplesPerSec": 3776.6,
+   "trainLoss": 0.8388,
+   "trainNLL": 0.6267,
+   "trainValueLoss": 0.4509,
+   "trainTypeCE": 0.0427,
+   "trainTypeTop1": 0.9975,
+   "val": {
+    "n": 103804,
+    "CE": 0.397,
+    "top1": 0.9904,
+    "typeCE": 0.0437,
+    "typeTop1": 0.9969,
+    "valueLogloss": 0.4437
+   },
+   "gpu": {
+    "n": 1009,
+    "utilMean": 58.43,
+    "utilP50": 61.0,
+    "utilP95": 81.0,
+    "utilMax": 87.0,
+    "vramMeanMB": 4743.6,
+    "vramMaxMB": 5029.0
+   },
+   "peakAllocMB": 2460.0
+  },
+  {
+   "epoch": 4,
+   "epochLr": 2.1e-05,
+   "sec": 2115.1,
+   "samplesSeen": 8162304,
+   "samplesPerSec": 3859.1,
+   "trainLoss": 0.8292,
+   "trainNLL": 0.6203,
+   "trainValueLoss": 0.4467,
+   "trainTypeCE": 0.0405,
+   "trainTypeTop1": 0.9981,
+   "val": {
+    "n": 103804,
+    "CE": 0.3891,
+    "top1": 0.9929,
+    "typeCE": 0.04,
+    "typeTop1": 0.9981,
+    "valueLogloss": 0.4416
+   },
+   "gpu": {
+    "n": 983,
+    "utilMean": 52.47,
+    "utilP50": 57.0,
+    "utilP95": 76.0,
+    "utilMax": 86.0,
+    "vramMeanMB": 4513.9,
+    "vramMaxMB": 5095.0
+   },
+   "peakAllocMB": 2460.0
+  },
+  {
+   "epoch": 5,
+   "epochLr": 9e-06,
+   "sec": 1888.3,
+   "samplesSeen": 8162304,
+   "samplesPerSec": 4322.6,
+   "trainLoss": 0.824,
+   "trainNLL": 0.6165,
+   "trainValueLoss": 0.4452,
+   "trainTypeCE": 0.0387,
+   "trainTypeTop1": 0.9989,
+   "val": {
+    "n": 103804,
+    "CE": 0.3874,
+    "top1": 0.9938,
+    "typeCE": 0.0399,
+    "typeTop1": 0.9983,
+    "valueLogloss": 0.4349
+   },
+   "gpu": {
+    "n": 893,
+    "utilMean": 55.92,
+    "utilP50": 60.0,
+    "utilP95": 73.0,
+    "utilMax": 80.0,
+    "vramMeanMB": 4285.6,
+    "vramMaxMB": 4714.0
+   },
+   "peakAllocMB": 2460.0
+  },
+  {
+   "epoch": 6,
+   "epochLr": 5e-06,
+   "sec": 1907.6,
+   "samplesSeen": 8162304,
+   "samplesPerSec": 4278.9,
+   "trainLoss": 0.8218,
+   "trainNLL": 0.6149,
+   "trainValueLoss": 0.4445,
+   "trainTypeCE": 0.0383,
+   "trainTypeTop1": 0.9992,
+   "val": {
+    "n": 103804,
+    "CE": 0.388,
+    "top1": 0.994,
+    "typeCE": 0.0398,
+    "typeTop1": 0.9987,
+    "valueLogloss": 0.4348
+   },
+   "gpu": {
+    "n": 903,
+    "utilMean": 52.19,
+    "utilP50": 57.0,
+    "utilP95": 70.0,
+    "utilMax": 83.0,
+    "vramMeanMB": 4333.4,
+    "vramMaxMB": 4755.0
+   },
+   "peakAllocMB": 2460.0
+  }
+ ],
+ "best": {
+  "epoch": 5,
+  "score": 0.60485,
+  "n": 103804,
+  "CE": 0.3874,
+  "top1": 0.9938,
+  "typeCE": 0.0399,
+  "typeTop1": 0.9983,
+  "valueLogloss": 0.4349
+ },
+ "note": "流式训练；val 为均匀抽取分片的 gidh%5==0 整局 holdout；greedy 教师公开观测 0 泄漏；14M=V75PlusNet（value head dropout 0.2）。",
+ "noImp": 1,
+ "done": true,
+ "updatedAt": "2026-12-21 06:42:02"
 }

@@ -1,0 +1,88 @@
+{
+ "tag": "v77-smoke",
+ "params": 11115620,
+ "files": 1,
+ "totalExamplesApprox": 800,
+ "gamesApprox": 16,
+ "valShards": [
+  0
+ ],
+ "epochs": 2,
+ "startEpoch": 1,
+ "batch": 64,
+ "lr": 0.0002,
+ "wd": 0.0001,
+ "dropout": 0.1,
+ "valueWeight": 0.5,
+ "deckWeight": 0.2,
+ "bagWeight": 0.1,
+ "labelSmooth": 0.0,
+ "gradClip": 1.0,
+ "device": "cpu",
+ "curve": [
+  {
+   "epoch": 1,
+   "epochLr": 0.0002,
+   "sec": 26.2,
+   "samplesSeen": 576,
+   "samplesPerSec": 22.0,
+   "trainLoss": 2.4133,
+   "trainNLL": 1.5018,
+   "trainValueLoss": 0.6955,
+   "trainTypeCE": 0.4324,
+   "trainTypeTop1": 0.8247,
+   "val": {
+    "n": 201,
+    "CE": 1.3882,
+    "top1": 0.5771,
+    "typeCE": 0.328,
+    "typeTop1": 0.8955,
+    "valueLogloss": 0.6937,
+    "deckAcc": 0.403,
+    "bagBCE": 0.6915
+   },
+   "peakAllocMB": 0.0,
+   "rssMB": 0.0
+  },
+  {
+   "epoch": 2,
+   "epochLr": 2e-05,
+   "sec": 34.5,
+   "samplesSeen": 576,
+   "samplesPerSec": 16.7,
+   "trainLoss": 2.141,
+   "trainNLL": 1.2636,
+   "trainValueLoss": 0.6913,
+   "trainTypeCE": 0.298,
+   "trainTypeTop1": 0.8854,
+   "val": {
+    "n": 201,
+    "CE": 1.2797,
+    "top1": 0.6169,
+    "typeCE": 0.2489,
+    "typeTop1": 0.9453,
+    "valueLogloss": 0.6911,
+    "deckAcc": 0.403,
+    "bagBCE": 0.6858
+   },
+   "peakAllocMB": 0.0,
+   "rssMB": 0.0
+  }
+ ],
+ "best": {
+  "epoch": 2,
+  "score": 1.62525,
+  "n": 201,
+  "CE": 1.2797,
+  "top1": 0.6169,
+  "typeCE": 0.2489,
+  "typeTop1": 0.9453,
+  "valueLogloss": 0.6911,
+  "deckAcc": 0.403,
+  "bagBCE": 0.6858
+ },
+ "note": "v7.7 v2 表征；val 按 gameId 哈希整局 holdout；输入仅公开 obs（己方手牌+双方公开场面+合法动作+胜负），不含对手隐藏手牌/牌库/奥秘/truth。",
+ "noImp": 0,
+ "done": true,
+ "updatedAt": "2026-12-21 03:30:39"
+}

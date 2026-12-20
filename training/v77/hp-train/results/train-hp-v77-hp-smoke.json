@@ -1,0 +1,89 @@
+{
+ "tag": "v77-hp-smoke",
+ "params": 11115620,
+ "examples": 93,
+ "trainExamples": 34,
+ "valExamples": 59,
+ "epochs": 2,
+ "startEpoch": 1,
+ "batch": 16,
+ "lr": 0.0002,
+ "klWeight": 0.5,
+ "valueWeight": 0.5,
+ "hpValueWeight": 0.2,
+ "deckWeight": 0.2,
+ "bagWeight": 0.1,
+ "upsample": 1,
+ "device": "cpu",
+ "curve": [
+  {
+   "epoch": 1,
+   "sec": 7.1,
+   "samplesSeen": 32,
+   "trainLoss": 3.0288,
+   "trainNLL": 1.9413,
+   "trainKL": 0.4457,
+   "trainValueLoss": 0.6672,
+   "val": {
+    "n": 59,
+    "CE": 1.9329,
+    "top1": 0.5424,
+    "KL": 0.3211,
+    "valueLogloss": 0.5946,
+    "deckAcc": 1.0,
+    "bagBCE": 0.6918,
+    "perDeck": {
+     "solo_7": {
+      "rows": 59,
+      "top1": 0.5424
+     }
+    }
+   }
+  },
+  {
+   "epoch": 2,
+   "sec": 4.9,
+   "samplesSeen": 32,
+   "trainLoss": 1.8823,
+   "trainNLL": 1.1768,
+   "trainKL": 0.2446,
+   "trainValueLoss": 0.5446,
+   "val": {
+    "n": 59,
+    "CE": 1.449,
+    "top1": 0.678,
+    "KL": 0.3386,
+    "valueLogloss": 0.4048,
+    "deckAcc": 1.0,
+    "bagBCE": 0.6776,
+    "perDeck": {
+     "solo_7": {
+      "rows": 59,
+      "top1": 0.678
+     }
+    }
+   }
+  }
+ ],
+ "best": {
+  "epoch": 2,
+  "score": 1.8207,
+  "n": 59,
+  "CE": 1.449,
+  "top1": 0.678,
+  "KL": 0.3386,
+  "valueLogloss": 0.4048,
+  "deckAcc": 1.0,
+  "bagBCE": 0.6776,
+  "perDeck": {
+   "solo_7": {
+    "rows": 59,
+    "top1": 0.678
+   }
+  }
+ },
+ "note": "HP 教师离线蒸馏；输入仅公开 obs（己方手牌+双方公开场面+合法动作+胜负），不含对手隐藏手牌/牌库/奥秘/truth。HP 第三方 AGPL 源码/权重不并入发布产物。",
+ "done": true,
+ "updatedAt": "2026-12-21 04:33:31",
+ "totalSec": 17.9
+}

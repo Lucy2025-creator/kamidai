@@ -339,10 +339,16 @@
       return;
     }
     const section = (r, idx) => {
+      const div = r.divergence || null;
       const title = idx === 0 && runs.length > 1 ? 'v1（已早停）' : (r.tag || '14m-full');
-      const state = r.done ? '已完成' : (r.tag === '14m-full-v2' && !r.curve.length ? '已中止（发散，见 v2-divergence.json）' : (r.curve.length ? (r.tag === '14m-full-v3' ? '运行中' : '已完成') : '已启动，尚无完整 epoch'));
+      const STATUS_CN = { completed: '已完成', 'aborted-diverged': '已中止（发散，无 val 数字）', running: '运行中', 'stopped-after-epoch': '已中断 · 部分 epoch 落盘', 'stopped-before-epoch': '已中断 · 未完成 epoch' };
+      const state = STATUS_CN[r.status] || (div ? `已中止（发散，${div.detectedAt || '见 v2-divergence.json'}）` : (r.live?.lastStep != null ? '已启动，尚无完整 epoch' : '—'));
       const bestEp = r.best?.epoch ?? null;
       const last = r.curve.length ? r.curve[r.curve.length - 1] : null;
+      const lv = r.live || {};
+      const liveLine = lv.lastStep != null
+        ? `<div class="muted">实时进度：ep ${lv.lastEpoch} step ${lv.lastStep}/${lv.stepsPerEpoch}，trainLoss=${fmt(lv.loss, 3)}、NLL=${fmt(lv.nll, 3)}、valueLoss=${fmt(lv.valueLoss, 3)}、${num(lv.samplesPerSec)} s/s、GPU ${fmt(lv.gpuPct, 0)}%、已用 ${lv.elapsedSec}s。</div>`
+        : '';
       const chips = [
         lpChip('模型', `${r.tag || '14m-full'} · ${num(r.params)} 参数`),
         lpChip('全量样本', num(r.totalExamplesApprox)),
@@ -363,11 +369,110 @@
         ? `<div style="overflow-x:auto"><table class="lp-table"><thead><tr><th>ep</th><th>秒</th><th>样本/秒</th><th>train loss</th><th>train NLL</th><th>train type CE/Top1</th>` +
           `<th>val CE</th><th>val Top1</th><th>val type CE/Top1</th><th>val vLL</th><th>GPU 均值/P95</th><th>VRAM 均值/峰值 MB</th><th>峰值分配 MB</th></tr></thead><tbody>${rows}</tbody></table></div>`
         : '<p class="muted">该轮尚无完整 epoch 的 val 指标（训练进行中，不伪造）。</p>';
+      let divBlock = '';
+      if (div) {
+        const obs = div.observed || {};
+        divBlock = `<div class="ra-gate"><div class="ra-gate-head">发散证据与归因（v2 中止）</div>` +
+          `<div class="ra-gate-row"><span>检测时间</span><span>${esc(div.detectedAt || '—')}</span></div>` +
+          `<div class="ra-gate-row"><span>训练 loss 轨迹</span><span>step7200 ${fmt(obs.step7200_trainLoss, 3)} → step9600 ${fmt(obs.step9600_trainLoss, 3)} → step14400 ${fmt(obs.step14400_trainLoss, 3)}（NLL ${fmt(obs.step14400_trainNLL, 3)}）</span></div>` +
+          `<div class="ra-gate-row"><span>说明</span><span>${esc(obs.note || 'ep1 未完成即发散；last checkpoint 未保存，故无 val 数字。')}</span></div>` +
+          `<div class="ra-gate-row"><span>处置</span><span>${esc(div.decision || '—')}</span></div></div>`;
+      }
       return `<div class="lp-sub"><span class="badge">v7.6 · 14M V75PlusNet ${esc(title)} · ${esc(state)}</span>` +
         `<span class="muted">来源 ${esc(r.source || 'result-14m-full.json')} · 更新 ${esc(r.updatedAt || '—')} · 早停无提升 ${r.noImp ?? 0}</span></div>` +
-        `<div class="lp-summary">${chips.join('')}</div>${table}`;
+        `<div class="lp-summary">${chips.join('')}</div>${liveLine}${table}${divBlock}`;
     };
     box.innerHTML = runs.map(section).join('<hr style="border:0;border-top:1px solid var(--line,#2a2f3a);margin:10px 0">');
+  }
+
+  function renderL1Gates(l1, t100, hpFid, hpTrain, openAi) {
+    const box = $('v76Gates');
+    if (!box) return;
+    const rounds = l1?.rounds || [];
+    const levels = l1?.levels || {};
+    let html = '';
+
+    if (t100) {
+      const pct100 = t100.totalGames != null && t100.targetGames ? Math.min(100, t100.totalGames / t100.targetGames * 100) : null;
+      html += `<div class="dual-row"><div class="dual-head"><span>100M 常驻训练进度</span><b>${t100.totalGames == null ? '—' : num(t100.totalGames)} / ${num(t100.targetGames)}</b></div>` +
+        `<div class="progress-track"><i style="width:${pct100 == null ? 0 : pct100.toFixed(2)}%"></i></div>` +
+        `<div class="dual-pipe muted">吞吐 ${t100.rollingGamesPerSec == null ? '—' : fmt(t100.rollingGamesPerSec, 1) + ' g/s'}${t100.etaSec != null ? ` · 剩余约 ${fmt(t100.etaSec / 3600, 1)} h` : ''}${t100.running ? ' · 运行中' : ' · 未运行'}</div></div>`;
+    }
+
+    html += '<div class="ra-gate"><div class="ra-gate-head">L1 对局门禁（候选 vs v6.5 锚点，Wilson 95% CI）</div>';
+    if (!rounds.length) {
+      html += '<div class="ra-gate-row"><span>暂无 L1 对局记录。</span></div>';
+    } else {
+      html += rounds.map((r) => {
+        const g = r.gate || {};
+        const wr = r.winrate == null ? '—' : pct(r.winrate);
+        const ci = r.wilson95?.lower == null ? '—' : `${fmt(r.wilson95.lower)}–${fmt(r.wilson95.upper)}`;
+        const pb = r.pairedBootstrap95?.meanDelta == null ? '—' : `Δ ${fmt(r.pairedBootstrap95.meanDelta, 3)} [${fmt(r.pairedBootstrap95.ci95[0], 3)}, ${fmt(r.pairedBootstrap95.ci95[1], 3)}]`;
+        const st = r.signTest || {};
+        const stTxt = st.pos == null ? '—' : `${num(st.pos)} 胜 / ${num(st.neg)} 负`;
+        return `<div class="ra-gate-row">` +
+          `<span>${esc(r.weights || '—')}</span>` +
+          `<span>${num(r.valid)} 局 · ${wr} · CI ${ci}</span>` +
+          `<span>${pb}</span><span class="muted">符号检验 ${stTxt}</span>` +
+          `<span class="badge ${g.decision === 'pass' ? 'badge-ok' : 'badge-no'}">${esc(g.decision || '—')}</span>` +
+          `<span class="muted">${esc(g.reason || r.note || '')}</span></div>`;
+      }).join('');
+    }
+    html += '</div>';
+
+    const l2 = levels.L2 || {};
+    const l3 = levels.L3 || {};
+    html += '<div class="ra-gate"><div class="ra-gate-head">L2 / L3 门禁状态</div>' +
+      `<div class="ra-gate-row"><span>L1 · ${esc(levels.L1?.label || '候选 vs 锚点')}</span><span class="badge ${levels.L1?.status === 'pass' ? 'badge-ok' : 'badge-no'}">${esc(levels.L1?.status || '—')}</span><span class="muted">${esc(levels.L1?.reason || '')}</span></div>` +
+      `<div class="ra-gate-row"><span>L2 · ${esc(l2.label || '满血 HP 对局门禁')}</span><span class="badge badge-no">${esc(l2.status || 'blocked')}</span><span class="muted">${esc(l2.reason || '')}</span></div>` +
+      `<div class="ra-gate-row"><span>L3 · ${esc(l3.label || '理解力 vs HP')}</span><span class="badge badge-no">${esc(l3.status || 'not-started')}</span><span class="muted">${esc(l3.reason || '')}</span></div></div>`;
+
+    // HP 保真等级（replay 一致率）
+    html += '<div class="ra-gate"><div class="ra-gate-head">HP 保真等级 / 重放一致率</div>';
+    if (!hpFid?.available) {
+      html += `<div class="ra-gate-row"><span>未产出（not-available）</span><span class="muted">${esc(hpFid?.source || 'training/v77/hp-fidelity/summary.json')}</span></div>`;
+    } else {
+      const rc = hpFid.replayConsistency == null ? '—' : pct(hpFid.replayConsistency);
+      html += `<div class="ra-gate-row"><span>等级</span><span>${esc(hpFid.grade || '—')}</span></div>` +
+        `<div class="ra-gate-row"><span>重放一致率</span><span>${rc}</span></div>` +
+        `<div class="ra-gate-row"><span>夹具 / 失败</span><span>${num(hpFid.fixtures)} / ${num(hpFid.failures)}</span></div>` +
+        `<div class="ra-gate-row"><span>更新</span><span class="muted">${esc(hpFid.updatedAt || '—')}</span></div>`;
+    }
+    html += '</div>';
+
+    // HP 训练：轨迹数 / 弱项牌组 / 最新对 HP 胜率 CI
+    html += '<div class="ra-gate"><div class="ra-gate-head">HP 训练（轨迹 · 弱项牌组 · 对 HP 胜率）</div>';
+    if (!hpTrain?.available) {
+      html += `<div class="ra-gate-row"><span>未产出（not-available）</span><span class="muted">${esc(hpTrain?.source || 'training/v77/hp-train/summary.json')}</span></div>`;
+    } else {
+      html += `<div class="ra-gate-row"><span>轨迹数</span><span>${num(hpTrain.trajectories)}</span></div>`;
+      if (hpTrain.weakDecks?.length) {
+        html += '<div class="ra-gate-row"><span>弱项牌组</span><span>' + hpTrain.weakDecks.map((d) => `${esc(d.id || '—')} ${d.winrate == null ? '—' : pct(d.winrate)} (${num(d.games)} 局)`).join('；') + '</span></div>';
+      }
+      const lh = hpTrain.latestVsHp;
+      if (lh) {
+        const wr = lh.winrate == null ? '—' : pct(lh.winrate);
+        const ci = lh.wilson95?.lower == null ? '—' : `${fmt(lh.wilson95.lower)}–${fmt(lh.wilson95.upper)}`;
+        html += `<div class="ra-gate-row"><span>最新对 HP</span><span>${wr} · CI ${ci}</span></div>`;
+      }
+    }
+    html += '</div>';
+
+    // 开源 AI 对战胜率 / CI / elo
+    html += '<div class="ra-gate"><div class="ra-gate-head">开源 AI 对战胜率（Wilson 95% CI / Elo）</div>';
+    if (!openAi?.available || !openAi.opponents?.length) {
+      html += `<div class="ra-gate-row"><span>未产出（not-available）</span><span class="muted">${esc(openAi?.source || 'training/v77/open-eval/summary.json')}</span></div>`;
+    } else {
+      html += openAi.opponents.map((o) => {
+        const wr = o.winrate == null ? '—' : pct(o.winrate);
+        const ci = o.wilsonCI?.lower == null ? '—' : `${fmt(o.wilsonCI.lower)}–${fmt(o.wilsonCI.upper)}`;
+        const elo = o.elo == null ? '—' : fmt(o.elo, 1);
+        return `<div class="ra-gate-row"><span>${esc(o.id || '—')}</span><span>${num(o.wins)}/${num(o.games)} · ${wr} · CI ${ci}</span><span class="muted">Elo ${elo}</span></div>`;
+      }).join('');
+    }
+    html += '</div>';
+
+    box.innerHTML = html;
   }
 
   function renderLivePolicy(data) {
@@ -377,6 +482,7 @@
     $('lpBadge').textContent = badge.text;
     $('lpBadge').className = `badge ${badge.cls}`;
     renderV76(data?.v76 || null);
+    renderL1Gates(data?.l1 || null, data?.training100m || null, data?.hpFidelity || null, data?.hpTraining || null, data?.openAi || null);
 
     if (!st || (!st.games && !status)) {
       $('lpSummary').innerHTML = '<p class="muted">暂无在线策略训练数据（等待 policy-live 写入 events.jsonl / status.json）。</p>';
@@ -385,6 +491,8 @@
       renderLpGpu(data?.gpu || null);
       renderLpDual({ totalGames: 0 }, data?.reanalysis || null);
       renderLpReanalysis(data?.reanalysis || null);
+      renderV76(data?.v76 || null);
+      renderL1Gates(data?.l1 || null, data?.training100m || null, data?.hpFidelity || null, data?.hpTraining || null, data?.openAi || null);
       drawLpCharts([]);
       return;
     }

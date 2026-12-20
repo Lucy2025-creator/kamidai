@@ -1,0 +1,373 @@
+{
+ "version": "v7.7",
+ "stage": "14M 输入/动作表征升级（v2 状态/动作编码）",
+ "status": "3 个独立 worker 并行编码全量 data-v2（后台低优先级）；watcher 已监听 v3 结束后自动接续 GPU 放量；未启动重型 GPU 训练",
+ "generatedAt": "2026-12-21 04:35:00",
+ "constraintsHonored": {
+  "v75ScalingUntouched": true,
+  "v3FastPipelineMonitorNotStopped": true,
+  "noConcurrentHeavyGPUTraining": true,
+  "gitPush": false,
+  "readmeOrVersionChanged": false,
+  "monitorPpoHpFilesUntouched": true
+ },
+ "encoding": {
+  "globalDim": 16,
+  "globalFeats": [
+   "self_hp",
+   "self_armor",
+   "self_mana",
+   "self_baseMana",
+   "self_fatigue",
+   "self_handCount",
+   "self_deckCount",
+   "self_secretCount",
+   "self_secretsFired",
+   "foe_hp",
+   "foe_armor",
+   "foe_handCount",
+   "foe_deckCount",
+   "foe_secretCount",
+   "turn",
+   "side"
+  ],
+  "classEmbeddings": {
+   "selfClass": 32,
+   "foeClass": 32,
+   "nClasses": 13
+  },
+  "sets": [
+   {
+    "name": "selfBoard",
+    "cap": 14,
+    "featWidth": 10,
+    "fields": [
+     "cid",
+     "atk",
+     "hp",
+     "frozen",
+     "taunt",
+     "charge",
+     "rush",
+     "divineShield",
+     "lifesteal",
+     "windfury",
+     "stealth"
+    ]
+   },
+   {
+    "name": "foeBoard",
+    "cap": 14,
+    "featWidth": 10,
+    "fields": [
+     "cid",
+     "atk",
+     "hp",
+     "frozen",
+     "taunt",
+     "charge",
+     "rush",
+     "divineShield",
+     "lifesteal",
+     "windfury",
+     "stealth"
+    ]
+   },
+   {
+    "name": "selfHand",
+    "cap": 12,
+    "featWidth": 4,
+    "fields": [
+     "cid",
+     "cost",
+     "isMinion",
+     "atk",
+     "hp"
+    ]
+   },
+   {
+    "name": "selfPlayed",
+    "cap": 24,
+    "featWidth": 0,
+    "fields": [
+     "cid"
+    ]
+   },
+   {
+    "name": "foePlayed",
+    "cap": 24,
+    "featWidth": 0,
+    "fields": [
+     "cid"
+    ]
+   }
+  ],
+  "action": {
+   "maxActions": 64,
+   "fields": [
+    "act_type",
+    "act_src",
+    "act_tgt",
+    "act_src_side",
+    "act_tgt_side",
+    "act_mask"
+   ],
+   "srcSideCodes": {
+    "none": 0,
+    "hand": 1,
+    "board": 2,
+    "hero": 3
+   },
+   "tgtSideCodes": {
+    "none": 0,
+    "selfBoard": 1,
+    "foeBoard": 2,
+    "hero": 3
+   }
+  },
+  "vocabV": 8405,
+  "bagMultiLabel": "稀疏 bag_idx(<=64)/bag_len 存储；批次内 scatter_ 重建 [B,V] 多标签，不写 dense [V] 大向量",
+  "storage": {
+   "cid/class": "int16",
+   "actIdx/bagLen/value": "uint8",
+   "feat/mask/global": "float16",
+   "bag": "sparse bag_idx/bag_len"
+  },
+  "coverage": {
+   "cardIdEmbedding": [
+    "selfHand",
+    "selfBoard",
+    "foeBoard",
+    "selfPlayed",
+    "foePlayed",
+    "actionSource",
+    "actionTarget"
+   ],
+   "targetId": [
+    "actionSourceCard",
+    "actionTargetCard"
+   ],
+   "positionRelation": [
+    "集合内位置嵌入",
+    "集合掩码"
+   ],
+   "setEmbedding": [
+    "hand",
+    "selfBoard",
+    "foeBoard",
+    "selfPlayed",
+    "foePlayed"
+   ],
+   "manaCurve": [
+    "currentMana",
+    "baseMana",
+    "handCost",
+    "handCount",
+    "deckCount"
+   ],
+   "classDeck": [
+    "selfClass",
+    "foeClass"
+   ],
+   "turnHeroResources": [
+    "turn",
+    "selfHp",
+    "selfArmor",
+    "foeHp",
+    "foeArmor",
+    "mana",
+    "fatigue",
+    "secretCount"
+   ]
+  },
+  "notEncoded": [
+   "opponentHandContent",
+   "opponentDeckList",
+   "opponentDeckRemaining",
+   "opponentHiddenSecrets",
+   "truth"
+  ]
+ },
+ "sourceInventory": {
+  "obsFiles": 117,
+  "gameFiles": 117,
+  "games": 175500,
+  "decisions": 10227843,
+  "scalingDataScaleComparison": "与 training/v75/scaling/data-scale（117 npz / 10.23M 决策 / 175,500 局）完全对齐；未启用 scaling npz 转换器",
+  "rawObsGB": 30.1,
+  "rawGamesMB": 57.9
+ },
+ "leakageAudit": {
+  "note": "逐行审计结果以 data-v2/manifest.json 的 leakageAudit 为准（构建完成后落盘）",
+  "opponentHandContentRows": 0,
+  "issues": [],
+  "truthEncoded": false,
+  "forbiddenTruthFields": [
+   "opponentDeck",
+   "opponentHand",
+   "opponentDeckRemaining",
+   "opponentPlayed"
+  ],
+  "trainValSplit": "按 gameId CRC32 哈希整局 holdout，同局决策不跨 train/val（弃用进程盐随机的 Python hash()）",
+  "unitChecks": "手牌/双方场面/双方已打出编码 cid 全部来自公开 obs，不引用 truth 牌表"
+ },
+ "model": {
+  "name": "V77Net",
+  "params": 11115620,
+  "dim": 288,
+  "transformerLayers": 3,
+  "heads": 8,
+  "actionDim": 64,
+  "headsKept": [
+   "policy",
+   "value",
+   "foeClassPosterior",
+   "bagMultiLabel"
+  ],
+  "pooling": "注意力池化 + 均值池化 + 最大池化（三路 DeepSets）+ Transformer 编码；空集合最大池化置零"
+ },
+ "probe": {
+  "device": "cpu",
+  "batch": 64,
+  "iters": 15,
+  "secPerBatch": 3.0447,
+  "samplesPerSec": 21.0,
+  "peakAllocMB": 0.0,
+  "note": "CPU torch 2.15.0+cpu；GPU 峰值显存未测（v3 训练期间不抢占 GPU）"
+ },
+ "smokeTrain": {
+  "tag": "v77-smoke",
+  "note": "编码改造前的端到端冒烟记录，仅验证链路，不代表对局强度",
+  "examples": 800,
+  "games": 16,
+  "epochs": 2,
+  "batch": 64,
+  "lr": 0.0002,
+  "wd": 0.0001,
+  "dropout": 0.1,
+  "gradClip": 1.0,
+  "device": "cpu",
+  "curve": [
+   {
+    "epoch": 1,
+    "trainLoss": 2.4133,
+    "trainNLL": 1.5018,
+    "trainTypeCE": 0.4324,
+    "trainTypeTop1": 0.8247,
+    "val": {
+     "n": 201,
+     "CE": 1.3882,
+     "top1": 0.5771,
+     "typeCE": 0.328,
+     "typeTop1": 0.8955,
+     "valueLogloss": 0.6937,
+     "deckAcc": 0.403,
+     "bagBCE": 0.6915
+    }
+   },
+   {
+    "epoch": 2,
+    "trainLoss": 2.141,
+    "trainNLL": 1.2636,
+    "trainTypeCE": 0.298,
+    "trainTypeTop1": 0.8854,
+    "val": {
+     "n": 201,
+     "CE": 1.2797,
+     "top1": 0.6169,
+     "typeCE": 0.2489,
+     "typeTop1": 0.9453,
+     "valueLogloss": 0.6911,
+     "deckAcc": 0.403,
+     "bagBCE": 0.6858
+    }
+   }
+  ],
+  "best": {
+   "epoch": 2,
+   "score": 1.62525,
+   "CE": 1.2797,
+   "top1": 0.6169,
+   "typeCE": 0.2489,
+   "typeTop1": 0.9453,
+   "valueLogloss": 0.6911,
+   "deckAcc": 0.403,
+   "bagBCE": 0.6858
+  }
+ },
+ "fullBuild": {
+  "status": "running",
+  "architecture": "N 个独立 python worker（每 worker 一进程，规避 Windows multiprocessing spawn 不稳定）；协调器等待全部 worker 结束后 --merge 汇总 manifest",
+  "builderScript": "scripts/v77-rep-build-data.ps1",
+  "coordinatorPid": 8212,
+  "workerPids": [
+   13572,
+   15808,
+   23048
+  ],
+  "workers": 3,
+  "workerLogs": [
+   "training/v77/build-worker-0.log",
+   "training/v77/build-worker-1.log",
+   "training/v77/build-worker-2.log"
+  ],
+  "workerErrs": [
+   "training/v77/build-worker-0.err",
+   "training/v77/build-worker-1.err",
+   "training/v77/build-worker-2.err"
+  ],
+  "coordinatorPidFile": "training/v77/build-data-v2.pid",
+  "rowsPerShard": 50000,
+  "concurrency": 3,
+  "priority": "BelowNormal",
+  "manifest": "training/v77/data-v2/manifest.json",
+  "manifestStats": "构建完成后由 manifest 回填 shards/rows/games/leakageAudit",
+  "interimSnapshot": {
+   "shards": 40,
+   "rows": 1762939,
+   "games": 30225,
+   "provisionalReady": true,
+   "note": "后台编码进行中；provisional manifest 为当前快照，最终全量以 builder 完成后 merge 为准"
+  }
+ },
+ "retrainStatus": {
+  "gpuRetrainStarted": false,
+  "watcherScript": "scripts/v77-rep-auto-after-v3.ps1",
+  "watcherPid": 3400,
+  "watcherLog": "training/v77/watcher-v77-auto.log",
+  "watcherErr": "training/v77/watcher-v77-auto.err",
+  "launchMarker": "training/v77/train-v77-full.launched",
+  "gatingConditions": [
+   "v3 trainer 进程（命令行含 train14m_full.py）已退出",
+   "v3 训练完成：result-14m-full-v3.json done=true 或日志出现 EPOCH 6",
+   "provisional 就绪：已落盘完整分片 ≥1.5M 决策 且 ≥30 分片（半截 flush 文件自动跳过）"
+  ],
+  "provisionalPolicy": "不等全量构建：达到门槛即用当前快照生成 partial manifest 启动 GPU 训练；builder 继续补剩余分片，后续可 resume 全量",
+  "valShardsPolicy": "val-shards 取 min(6, 实际分片数)；分片数 < 6 时全部分片进 val，不会因 val-shards 6 > 实际分片崩",
+  "gpuCommand": "python -m training.v77.train_v77 --epochs 8 --batch 512 --lr 2e-4 --wd 1e-4 --dropout 0.1 --tag v77-full --device cuda --val-shards min(6,nf) --patience 2 --grad-clip 1.0",
+  "resumeCommand": "python -m training.v77.train_v77 --tag v77-full --device cuda --resume 1",
+  "venvPython": ".tmp/torch-cuda-venv/Scripts/python.exe (torch 2.10.0+cu128, cuda True)",
+  "note": "watcher 只启动一次；若已有 weights-v77-full.pt 自动带 --resume 1 断点续训；当前未在 v3 训练期间抢占 GPU",
+  "provisionalState": "provisionalReady=True；watcher 仅等待 v3 退出 + v3Done；达到门槛即启动 GPU 训练，builder 继续补全量"
+ },
+ "artifacts": {
+  "encoding": "training/v77/encoding.py",
+  "buildData": "training/v77/build_data_v2.py",
+  "model": "training/v77/model_v77.py",
+  "dataset": "training/v77/dataset.py",
+  "train": "training/v77/train_v77.py",
+  "probe": "training/v77/probe_v77.py",
+  "tests": "training/v77/tests/test_v77.py",
+  "dataDir": "training/v77/data-v2",
+  "manifest": "training/v77/data-v2/manifest.json",
+  "buildScript": "scripts/v77-rep-build-data.ps1",
+  "watcherScript": "scripts/v77-rep-auto-after-v3.ps1",
+  "probeResult": "training/v77/result-v77-probe.json",
+  "smokeResult": "training/v77/result-v77-smoke.json",
+  "smokeWeights": [
+   "training/v77/weights-v77-smoke.pt",
+   "training/v77/weights-v77-smoke-best.pt"
+  ],
+  "doc": "docs/v77-representation.md"
+ }
+}

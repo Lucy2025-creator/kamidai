@@ -434,6 +434,34 @@ async function main() {
     ok(ra.pipeline && ra.pipeline.switchGames === 66_153_000 && ra.pipeline.id === 'v74-on-policy', '管线切换点 66,153,000 局 · pipeline=v74-on-policy');
     ok(lp.files.gpu && lp.files.reanalysis, 'files 标注 gpu 与 reanalysis 数据文件路径/mtime');
 
+    // 15h) v7.6 三代训练 / L1 门禁 / 100M 进度聚合结构
+    const v76 = lp.v76;
+    ok(v76 && v76.runs && v76.runs.v1 && v76.runs.v2 && v76.runs.v3, 'v76 块含 v1/v2/v3 三代训练 run');
+    ok(Array.isArray(v76.runs.v1.curve) && Array.isArray(v76.runs.v2.curve) && Array.isArray(v76.runs.v3.curve), '三代 run 均带 curve 数组（缺失降级为空）');
+    const l1 = lp.l1;
+    ok(l1 && Array.isArray(l1.rounds) && l1.levels && l1.levels.L1 && l1.levels.L2 && l1.levels.L3, 'l1 块含 rounds 与 L1/L2/L3 门禁状态');
+    ok(l1.levels.L2.status === 'blocked' && l1.levels.L3.status === 'not-started', 'L2 标注 blocked、L3 标注 not-started');
+    const t100 = lp.training100m;
+    ok(t100 && t100.targetGames === 100_000_000 && typeof t100.totalGames === 'number' && (t100.rollingGamesPerSec == null || typeof t100.rollingGamesPerSec === 'number'), 'training100m 含 100M 目标/累计局数/吞吐（缺失降级 null）');
+
+    // 15i) HP 保真 / HP 训练 / 开源 AI 对战：容错结构，缺失不伪造
+    const hpFid = lp.hpFidelity;
+    ok(hpFid && typeof hpFid.available === 'boolean' && typeof hpFid.source === 'string' &&
+      ('grade' in hpFid) && ('replayConsistency' in hpFid) && ('fixtures' in hpFid) && ('failures' in hpFid) && ('updatedAt' in hpFid),
+      'hpFidelity 含 grade/replayConsistency/fixtures/failures/updatedAt 字段（缺失降级 null）');
+    const hpTrain = lp.hpTraining;
+    ok(hpTrain && typeof hpTrain.available === 'boolean' && Array.isArray(hpTrain.weakDecks) &&
+      ('trajectories' in hpTrain) && ('latestVsHp' in hpTrain), 'hpTraining 含 trajectories/weakDecks/latestVsHp（缺失降级空数组）');
+    const openAi = lp.openAi;
+    ok(openAi && typeof openAi.available === 'boolean' && Array.isArray(openAi.opponents), 'openAi 含 opponents 数组（缺失降级空数组）');
+    ok(openAi.opponents.every((o) => ('id' in o) && ('wins' in o) && ('games' in o) && ('winrate' in o) && ('wilsonCI' in o) && ('elo' in o)),
+      'openAi 对手字段 wins/games/winrate/wilsonCI/elo 齐全');
+    ok(l1.levels.L2.label && l1.levels.L3.label, 'L2/L3 带等级名称（满血 HP / 理解力 vs HP）');
+
+    const gatesPage = await fetch(`${BASE}/`);
+    const gatesPageText = await gatesPage.text();
+    ok(gatesPageText.includes('v76Gates') && gatesPageText.includes('v76Training'), '面板 DOM 含 v76 训练与门禁区块');
+
     // 16) 404 与旧接口不破坏
     const missSc = await fetch(`${BASE}/api/showcase/does-not-exist`);
     ok(missSc.status === 404, '未知精选回放返回 404');

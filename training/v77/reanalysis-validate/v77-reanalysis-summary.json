@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-12-20T20:52:45Z",
+  "dataset": {
+    "scaleTotal": 10227843,
+    "sampled": 5000,
+    "holdout": 1000,
+    "train": 4000,
+    "source": "training\\v75\\scaling\\data-scale\\manifest.json",
+    "note": "npz 紧凑张量重建 v76 小模型特征；动作类型映射存在损失，Top-1 绝对值需结合该限制解读"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "metrics": {
+        "n": 1000,
+        "policyTop1": 0.509,
+        "policyTop1CI95": [
+          0.477975,
+          0.54
+        ],
+        "policyCE": 1.5680854009091854,
+        "valueLogloss": 1.1634311098303296,
+        "valueLoglossCI95": [
+          1.0820766079643742,
+          1.2490343425609505
+        ],
+        "top1Agreement": 0.509
+      },
+      "v76Baseline": {
+        "round": 1,
+        "policyTop1": 0.5257,
+        "policyCE": 1.9886,
+        "valueLogloss": 0.5295,
+        "top1Agreement": 0.5183
+      },
+      "v75Baseline": {
+        "round": 1,
+        "policyTop1": 0.5502,
+        "valueLogloss": 0.6318
+      },
+      "deltaValueLoglossVsV76": 0.6339,
+      "deltaTop1VsV75": -0.0412
+    },
+    {
+      "round": 2,
+      "metrics": {
+        "n": 1000,
+        "policyTop1": 0.494,
+        "policyTop1CI95": [
+          0.464,
+          0.526
+        ],
+        "policyCE": 1.7833914908757433,
+        "valueLogloss": 1.827170311718539,
+        "valueLoglossCI95": [
+          1.6813628442141062,
+          1.970793795325613
+        ],
+        "top1Agreement": 0.494
+      },
+      "v76Baseline": {
+        "round": 2,
+        "policyTop1": 0.4677,
+        "policyCE": 1.9281,
+        "valueLogloss": 0.5215,
+        "top1Agreement": 0.4659
+      },
+      "v75Baseline": {
+        "round": 2,
+        "policyTop1": 0.5117,
+        "valueLogloss": 0.728
+      },
+      "deltaValueLoglossVsV76": 1.3057,
+      "deltaTop1VsV75": -0.0177
+    },
+    {
+      "round": 3,
+      "metrics": {
+        "n": 1000,
+        "policyTop1": 0.503,
+        "policyTop1CI95": [
+          0.471,
+          0.534025
+        ],
+        "policyCE": 1.8992024178227003,
+        "valueLogloss": 2.3936892312353084,
+        "valueLoglossCI95": [
+          2.2086027465113633,
+          2.5818266771261333
+        ],
+        "top1Agreement": 0.503
+      },
+      "v76Baseline": {
+        "round": 3,
+        "policyTop1": 0.5528,
+        "policyCE": 1.8787,
+        "valueLogloss": 0.522,
+        "top1Agreement": 0.4662
+      },
+      "v75Baseline": {
+        "round": 3,
+        "policyTop1": 0.5737,
+        "valueLogloss": 0.8144
+      },
+      "deltaValueLoglossVsV76": 1.8717,
+      "deltaTop1VsV75": -0.0707
+    }
+  ],
+  "baseline": {
+    "v76": [
+      {
+        "round": 1,
+        "policyTop1": 0.5257,
+        "policyCE": 1.9886,
+        "valueLogloss": 0.5295,
+        "top1Agreement": 0.5183
+      },
+      {
+        "round": 2,
+        "policyTop1": 0.4677,
+        "policyCE": 1.9281,
+        "valueLogloss": 0.5215,
+        "top1Agreement": 0.4659
+      },
+      {
+        "round": 3,
+        "policyTop1": 0.5528,
+        "policyCE": 1.8787,
+        "valueLogloss": 0.522,
+        "top1Agreement": 0.4662
+      }
+    ],
+    "v75": [
+      {
+        "round": 1,
+        "policyTop1": 0.5502,
+        "valueLogloss": 0.6318
+      },
+      {
+        "round": 2,
+        "policyTop1": 0.5117,
+        "valueLogloss": 0.728
+      },
+      {
+        "round": 3,
+        "policyTop1": 0.5737,
+        "valueLogloss": 0.8144
+      }
+    ]
+  },
+  "sweep": {
+    "enabled": false,
+    "plan": "GPU 空闲时在 train_idx 上短训练：policy/value 损失权重 λ∈{1.0,1.5,2.0}，策略标签平滑 0.05，固定价值目标终局 y；比较 Top-1 是否向 v75 基线回升且 vLL 不回到 0.63+。本脚本未自动执行该训练。"
+  }
+}
