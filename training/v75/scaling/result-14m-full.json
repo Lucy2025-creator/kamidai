@@ -1,0 +1,123 @@
+{
+ "tag": "14m-full",
+ "params": 13745807,
+ "files": 69,
+ "totalExamplesApprox": 6029594,
+ "gamesApprox": 103500,
+ "valShards": [
+  0,
+  23,
+  45,
+  68
+ ],
+ "epochs": 8,
+ "startEpoch": 1,
+ "batch": 512,
+ "lr": 0.0002,
+ "curve": [
+  {
+   "epoch": 1,
+   "epochLr": 0.0002,
+   "sec": 1015.9,
+   "samplesSeen": 4800000,
+   "samplesPerSec": 4724.8,
+   "trainLoss": 0.8009,
+   "trainNLL": 0.4306,
+   "trainValueLoss": 0.4391,
+   "trainTypeCE": 0.0442,
+   "trainTypeTop1": 0.9841,
+   "val": {
+    "n": 68726,
+    "CE": 0.3761,
+    "top1": 0.9735,
+    "typeCE": 0.0247,
+    "typeTop1": 0.9911,
+    "valueLogloss": 0.4742
+   },
+   "gpu": {
+    "n": 483,
+    "utilMean": 58.85,
+    "utilP50": 61.0,
+    "utilP95": 76.0,
+    "utilMax": 82.0,
+    "vramMeanMB": 4439.1,
+    "vramMaxMB": 4734.0
+   },
+   "peakAllocMB": 2459.8
+  },
+  {
+   "epoch": 2,
+   "epochLr": 0.000191,
+   "sec": 988.0,
+   "samplesSeen": 4800000,
+   "samplesPerSec": 4858.5,
+   "trainLoss": 0.6586,
+   "trainNLL": 0.3577,
+   "trainValueLoss": 0.3582,
+   "trainTypeCE": 0.0168,
+   "trainTypeTop1": 0.9941,
+   "val": {
+    "n": 68726,
+    "CE": 0.353,
+    "top1": 0.9832,
+    "typeCE": 0.0195,
+    "typeTop1": 0.994,
+    "valueLogloss": 0.6982
+   },
+   "gpu": {
+    "n": 469,
+    "utilMean": 59.14,
+    "utilP50": 61.0,
+    "utilP95": 75.0,
+    "utilMax": 82.0,
+    "vramMeanMB": 4308.7,
+    "vramMaxMB": 5034.0
+   },
+   "peakAllocMB": 2459.8
+  },
+  {
+   "epoch": 3,
+   "epochLr": 0.000166,
+   "sec": 1186.2,
+   "samplesSeen": 4800000,
+   "samplesPerSec": 4046.4,
+   "trainLoss": 1.8159,
+   "trainNLL": 1.4788,
+   "trainValueLoss": 0.4037,
+   "trainTypeCE": 0.5719,
+   "trainTypeTop1": 0.9909,
+   "val": {
+    "n": 68726,
+    "CE": 7.1217,
+    "top1": 0.9639,
+    "typeCE": 2.9674,
+    "typeTop1": 0.9881,
+    "valueLogloss": 0.4776
+   },
+   "gpu": {
+    "n": 548,
+    "utilMean": 55.35,
+    "utilP50": 60.0,
+    "utilP95": 72.0,
+    "utilMax": 82.0,
+    "vramMeanMB": 4300.5,
+    "vramMaxMB": 4579.0
+   },
+   "peakAllocMB": 2459.8
+  }
+ ],
+ "best": {
+  "epoch": 1,
+  "score": 0.6132,
+  "n": 68726,
+  "CE": 0.3761,
+  "top1": 0.9735,
+  "typeCE": 0.0247,
+  "typeTop1": 0.9911,
+  "valueLogloss": 0.4742
+ },
+ "note": "全量 6.03M 流式训练；val 为 8 个分片的 gidh%5==0 整局 holdout；greedy 教师公开观测 0 泄漏；14M=V75PlusNet。",
+ "noImp": 2,
+ "done": true,
+ "updatedAt": "2026-12-21 02:20:30"
+}

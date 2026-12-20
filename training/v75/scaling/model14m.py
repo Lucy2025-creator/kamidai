@@ -71,6 +71,7 @@ class V75PlusNet(nn.Module):
         self.score_mlp = nn.Sequential(nn.Linear(3 * dim, dim), nn.GELU(), nn.Linear(dim, 1))
         # 价值与辅助头
         self.value_head = nn.Sequential(nn.Linear(dim, 512), nn.GELU(), nn.Linear(512, 1))
+        self.value_drop = nn.Dropout(0.2)   # v7.6: 价值头正则，抑制全量训练后 vLL 过拟合
         self.deck_head = nn.Linear(dim, n_decks)
         self.bag_head = nn.Linear(dim, self.V)
         self.act_norm = nn.LayerNorm(dim)
@@ -110,7 +111,7 @@ class V75PlusNet(nn.Module):
         s = self.state_q(state).unsqueeze(1).expand(-1, ar.shape[1], -1)
         logits = (s * ar).sum(-1) / D ** 0.5 + self.score_mlp(torch.cat([s, ar, s * ar], dim=-1)).squeeze(-1)
         logits = logits.masked_fill(b['actMask'] == 0, -1e9)
-        vl = self.value_head(state).squeeze(-1)
+        vl = self.value_head(self.value_drop(state)).squeeze(-1)
         return {'policyLogits': logits, 'valueLogits': vl, 'value': torch.sigmoid(vl),
                 'deckLogits': self.deck_head(state), 'bagLogits': self.bag_head(state), 'state': state}
 

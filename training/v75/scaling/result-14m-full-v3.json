@@ -1,0 +1,30 @@
+{
+ "tag": "14m-full-v3",
+ "params": 13745807,
+ "files": 117,
+ "totalExamplesApprox": 10227843,
+ "gamesApprox": 175500,
+ "valShards": [
+  0,
+  23,
+  46,
+  70,
+  93,
+  116
+ ],
+ "epochs": 6,
+ "startEpoch": 1,
+ "batch": 512,
+ "lr": 5e-05,
+ "wd": 0.05,
+ "dropout": 0.15,
+ "valueWeight": 0.4,
+ "deckWeight": 0.05,
+ "bagWeight": 0.02,
+ "labelSmooth": 0.05,
+ "policySmooth": 0.1,
+ "zLoss": 0.0001,
+ "curve": [],
+ "best": null,
+ "note": "流式训练；val 为均匀抽取分片的 gidh%5==0 整局 holdout；greedy 教师公开观测 0 泄漏；14M=V75PlusNet（value head dropout 0.2）。"
+}

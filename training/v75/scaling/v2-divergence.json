@@ -1,0 +1,41 @@
+{
+  "tag": "14m-full-v2",
+  "status": "aborted-diverged",
+  "detectedAt": "2026-12-21 02:54:35",
+  "config": {
+    "files": 117,
+    "totalExamplesApprox": 10227843,
+    "gamesApprox": 175500,
+    "valShards": [
+      0,
+      23,
+      46,
+      70,
+      93,
+      116
+    ],
+    "epochs": 6,
+    "batch": 512,
+    "lr": 0.00015,
+    "wd": 0.02,
+    "dropout": 0.15,
+    "valueDropout": 0.2,
+    "policySmooth": 0.05,
+    "labelSmooth": 0.05,
+    "valueWeight": 0.4,
+    "deckWeight": 0.05,
+    "bagWeight": 0.02
+  },
+  "observed": {
+    "step7200_trainLoss": 0.8774,
+    "step8000_trainLoss": 0.9218,
+    "step8400_trainLoss": 1.2223,
+    "step9600_trainLoss": 4.5746,
+    "step12000_trainLoss": 39.4525,
+    "step14400_trainLoss": 112.4663,
+    "step14400_trainNLL": 112.1682,
+    "note": "ep1 未完成即发散；last checkpoint 未保存，故无 val 数字；已中止。"
+  },
+  "evidence": "training/v75/scaling/train-14m-full-v2.diverged.log (本地，*.log gitignore)",
+  "decision": "停止 v2，立即以 v3 重启：lr 5e-5、wd 0.05、policySmooth 0.1、zLoss 1e-4、dropout 0.15、labelSmooth 0.05、valueWeight 0.4/deck 0.05/bag 0.02、6 epoch、117 分片、tag=14m-full-v3"
+}

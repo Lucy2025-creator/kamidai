@@ -330,12 +330,53 @@
     box.innerHTML = html;
   }
 
+  function renderV76(v) {
+    const box = $('v76Training');
+    if (!box) return;
+    const runs = v && v.runs && typeof v.runs === 'object' ? Object.values(v.runs).filter(Boolean) : (v ? [v] : []);
+    if (!runs.length || !runs.some((r) => Array.isArray(r.curve) && r.curve.length)) {
+      box.innerHTML = '<p class="muted">暂无 v7.6 14M 全量训练看板数据（等待 training/v75/scaling/result-14m-full*.json）。</p>';
+      return;
+    }
+    const section = (r, idx) => {
+      const title = idx === 0 && runs.length > 1 ? 'v1（已早停）' : (r.tag || '14m-full');
+      const state = r.done ? '已完成' : (r.tag === '14m-full-v2' && !r.curve.length ? '已中止（发散，见 v2-divergence.json）' : (r.curve.length ? (r.tag === '14m-full-v3' ? '运行中' : '已完成') : '已启动，尚无完整 epoch'));
+      const bestEp = r.best?.epoch ?? null;
+      const last = r.curve.length ? r.curve[r.curve.length - 1] : null;
+      const chips = [
+        lpChip('模型', `${r.tag || '14m-full'} · ${num(r.params)} 参数`),
+        lpChip('全量样本', num(r.totalExamplesApprox)),
+        lpChip('局数', num(r.gamesApprox)),
+        lpChip('进度', last ? `epoch ${last.epoch}/${r.epochs}` : `0/${r.epochs ?? '—'}`),
+        lpChip('当前/最佳 val CE', `${fmt(last?.val?.CE, 4)} / ${fmt(r.best?.CE, 4)}`),
+        lpChip('最佳 epoch', bestEp == null ? '—' : String(bestEp)),
+        lpChip('步批/学习率', `${num(r.batch)} / ${r.lr ?? '—'}`),
+      ];
+      const rows = (r.curve || []).map((c) => {
+        const g = c.gpu || {};
+        return `<tr${c.epoch === bestEp ? ' style="font-weight:600"' : ''}><td>${c.epoch}${c.epoch === bestEp ? ' ★' : ''}</td><td>${fmt(c.sec, 0)}</td><td>${num(c.samplesPerSec)}</td>` +
+          `<td>${fmt(c.trainLoss, 3)}</td><td>${fmt(c.trainNLL, 3)}</td><td>${fmt(c.trainTypeCE, 3)} / ${pct(c.trainTypeTop1)}</td>` +
+          `<td>${fmt(c.val?.CE, 4)}</td><td>${fmt(c.val?.top1, 4)}</td><td>${fmt(c.val?.typeCE, 4)} / ${pct(c.val?.typeTop1)}</td><td>${fmt(c.val?.valueLogloss, 4)}</td>` +
+          `<td>${fmt(g.utilMean, 1)}% / ${fmt(g.utilP95, 1)}%</td><td>${fmt(g.vramMeanMB, 0)} / ${fmt(g.vramMaxMB, 0)}</td><td>${fmt(c.peakAllocMB, 0)}</td></tr>`;
+      }).join('');
+      const table = rows
+        ? `<div style="overflow-x:auto"><table class="lp-table"><thead><tr><th>ep</th><th>秒</th><th>样本/秒</th><th>train loss</th><th>train NLL</th><th>train type CE/Top1</th>` +
+          `<th>val CE</th><th>val Top1</th><th>val type CE/Top1</th><th>val vLL</th><th>GPU 均值/P95</th><th>VRAM 均值/峰值 MB</th><th>峰值分配 MB</th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : '<p class="muted">该轮尚无完整 epoch 的 val 指标（训练进行中，不伪造）。</p>';
+      return `<div class="lp-sub"><span class="badge">v7.6 · 14M V75PlusNet ${esc(title)} · ${esc(state)}</span>` +
+        `<span class="muted">来源 ${esc(r.source || 'result-14m-full.json')} · 更新 ${esc(r.updatedAt || '—')} · 早停无提升 ${r.noImp ?? 0}</span></div>` +
+        `<div class="lp-summary">${chips.join('')}</div>${table}`;
+    };
+    box.innerHTML = runs.map(section).join('<hr style="border:0;border-top:1px solid var(--line,#2a2f3a);margin:10px 0">');
+  }
+
   function renderLivePolicy(data) {
     const st = data?.stats || null;
     const status = data?.status || null;
     const badge = lpBadge(status);
     $('lpBadge').textContent = badge.text;
     $('lpBadge').className = `badge ${badge.cls}`;
+    renderV76(data?.v76 || null);
 
     if (!st || (!st.games && !status)) {
       $('lpSummary').innerHTML = '<p class="muted">暂无在线策略训练数据（等待 policy-live 写入 events.jsonl / status.json）。</p>';

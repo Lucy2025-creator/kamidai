@@ -297,10 +297,44 @@ function buildLivePolicy(limit = 100) {
       eventsCount: events.length,
     },
     files,
+    v76: buildV76Training(),
     generatedAt: new Date().toISOString(),
   };
   livePolicyCache = { at: Date.now(), payload, sig };
   return payload;
+}
+
+function buildV76Training() {
+  const read = (rel) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch { return null; } };
+  const snap = (rel, fallbackTag) => {
+    const res = read(rel);
+    if (!res) return null;
+    // v7.6 14M 全量训练看板：直接读训练脚本每 epoch 落盘的 result JSON，不伪造
+    const curve = Array.isArray(res.curve) ? res.curve.map((c) => ({
+      epoch: c.epoch, epochLr: c.epochLr ?? null, sec: c.sec ?? null, samplesSeen: c.samplesSeen ?? null,
+      samplesPerSec: c.samplesPerSec ?? null, trainLoss: c.trainLoss ?? null, trainNLL: c.trainNLL ?? null,
+      trainValueLoss: c.trainValueLoss ?? null, trainTypeCE: c.trainTypeCE ?? null, trainTypeTop1: c.trainTypeTop1 ?? null,
+      val: c.val || null, gpu: c.gpu || null, peakAllocMB: c.peakAllocMB ?? null,
+    })) : [];
+    return {
+      schema: 'v76-14m-training/1', source: rel,
+      tag: res.tag || fallbackTag, params: res.params ?? null, files: res.files ?? null, totalExamplesApprox: res.totalExamplesApprox ?? null,
+      gamesApprox: res.gamesApprox ?? null, epochs: res.epochs ?? null, batch: res.batch ?? null, lr: res.lr ?? null,
+      best: res.best || null, noImp: res.noImp ?? null, updatedAt: res.updatedAt || null, done: res.done === true, curve,
+    };
+  };
+  const v1 = snap('training/v75/scaling/result-14m-full.json', '14m-full');
+  const v2 = snap('training/v75/scaling/result-14m-full-v2.json', '14m-full-v2');
+  const v3 = snap('training/v75/scaling/result-14m-full-v3.json', '14m-full-v3');
+  if (!v1 && !v2 && !v3) return null;
+  // 顶层镜像当前活跃 run（有 v3 用 v3，其次 v2，否则 v1）；runs 保留各代曲线，看板逐代展示
+  const active = v3 || v2 || v1;
+  return {
+    ...active,
+    schema: 'v76-14m-training/1',
+    runs: { v1, v2, v3 },
+    sources: [v1?.source, v2?.source, v3?.source].filter(Boolean),
+  };
 }
 
 function refreshLivePolicy() {

@@ -1,0 +1,335 @@
+{
+ "tag": "v7.6-14m-full",
+ "generatedAt": "2026-12-21 02:30:52",
+ "gpuSnapshot": {
+  "utilPct": 64.0,
+  "memUsedMB": 5294.0,
+  "memTotalMB": 16303.0
+ },
+ "runs": {
+  "v1": {
+   "key": "v1",
+   "tag": "14m-full",
+   "label": "14M 全量 v1（6.03M 决策 / 69 分片）",
+   "status": "completed",
+   "process": {
+    "pid": 32180,
+    "alive": false
+   },
+   "failureReason": "",
+   "config": {
+    "params": 13745807,
+    "files": 69,
+    "totalExamplesApprox": 6029594,
+    "gamesApprox": 103500,
+    "valShards": [
+     0,
+     23,
+     45,
+     68
+    ],
+    "epochs": 8,
+    "batch": 512,
+    "lr": 0.0002,
+    "auxWeights": {
+     "value": 0.5,
+     "deck": 0.2,
+     "bag": 0.1
+    },
+    "earlyStop": {
+     "patience": 2,
+     "bestScore": "CE + 0.5*valueLogloss"
+    }
+   },
+   "curve": [
+    {
+     "epoch": 1,
+     "epochLr": 0.0002,
+     "sec": 1015.9,
+     "samplesSeen": 4800000,
+     "samplesPerSec": 4724.8,
+     "trainLoss": 0.8009,
+     "trainNLL": 0.4306,
+     "trainValueLoss": 0.4391,
+     "trainTypeCE": 0.0442,
+     "trainTypeTop1": 0.9841,
+     "val": {
+      "n": 68726,
+      "CE": 0.3761,
+      "top1": 0.9735,
+      "typeCE": 0.0247,
+      "typeTop1": 0.9911,
+      "valueLogloss": 0.4742
+     },
+     "gpu": {
+      "n": 483,
+      "utilMean": 58.85,
+      "utilP50": 61.0,
+      "utilP95": 76.0,
+      "utilMax": 82.0,
+      "vramMeanMB": 4439.1,
+      "vramMaxMB": 4734.0
+     },
+     "peakAllocMB": 2459.8
+    },
+    {
+     "epoch": 2,
+     "epochLr": 0.000191,
+     "sec": 988.0,
+     "samplesSeen": 4800000,
+     "samplesPerSec": 4858.5,
+     "trainLoss": 0.6586,
+     "trainNLL": 0.3577,
+     "trainValueLoss": 0.3582,
+     "trainTypeCE": 0.0168,
+     "trainTypeTop1": 0.9941,
+     "val": {
+      "n": 68726,
+      "CE": 0.353,
+      "top1": 0.9832,
+      "typeCE": 0.0195,
+      "typeTop1": 0.994,
+      "valueLogloss": 0.6982
+     },
+     "gpu": {
+      "n": 469,
+      "utilMean": 59.14,
+      "utilP50": 61.0,
+      "utilP95": 75.0,
+      "utilMax": 82.0,
+      "vramMeanMB": 4308.7,
+      "vramMaxMB": 5034.0
+     },
+     "peakAllocMB": 2459.8
+    },
+    {
+     "epoch": 3,
+     "epochLr": 0.000166,
+     "sec": 1186.2,
+     "samplesSeen": 4800000,
+     "samplesPerSec": 4046.4,
+     "trainLoss": 1.8159,
+     "trainNLL": 1.4788,
+     "trainValueLoss": 0.4037,
+     "trainTypeCE": 0.5719,
+     "trainTypeTop1": 0.9909,
+     "val": {
+      "n": 68726,
+      "CE": 7.1217,
+      "top1": 0.9639,
+      "typeCE": 2.9674,
+      "typeTop1": 0.9881,
+      "valueLogloss": 0.4776
+     },
+     "gpu": {
+      "n": 548,
+      "utilMean": 55.35,
+      "utilP50": 60.0,
+      "utilP95": 72.0,
+      "utilMax": 82.0,
+      "vramMeanMB": 4300.5,
+      "vramMaxMB": 4579.0
+     },
+     "peakAllocMB": 2459.8
+    }
+   ],
+   "best": {
+    "epoch": 1,
+    "score": 0.6132,
+    "n": 68726,
+    "CE": 0.3761,
+    "top1": 0.9735,
+    "typeCE": 0.0247,
+    "typeTop1": 0.9911,
+    "valueLogloss": 0.4742
+   },
+   "noImp": 2,
+   "done": true,
+   "live": {
+    "lastEpoch": 3,
+    "lastStep": 9200,
+    "stepsPerEpoch": 9421,
+    "loss": 1.7168,
+    "nll": 1.3812,
+    "valueLoss": 0.4023,
+    "samplesPerSec": 4055.0,
+    "gpuPct": 31.0,
+    "elapsedSec": 1162,
+    "epochRecs": [
+     {
+      "epoch": 1,
+      "sec": 1015.9,
+      "samplesPerSec": 4725.0,
+      "trainLoss": 0.8009,
+      "val": {
+       "n": 68726,
+       "CE": 0.3761,
+       "top1": 0.9735,
+       "typeCE": 0.0247,
+       "typeTop1": 0.9911,
+       "valueLogloss": 0.4742
+      },
+      "bestEpoch": 1,
+      "noImp": 0,
+      "gpu": {
+       "n": 483,
+       "utilMean": 58.85,
+       "utilP50": 61.0,
+       "utilP95": 76.0,
+       "utilMax": 82.0,
+       "vramMeanMB": 4439.1,
+       "vramMaxMB": 4734.0
+      }
+     },
+     {
+      "epoch": 2,
+      "sec": 988.0,
+      "samplesPerSec": 4858.0,
+      "trainLoss": 0.6586,
+      "val": {
+       "n": 68726,
+       "CE": 0.353,
+       "top1": 0.9832,
+       "typeCE": 0.0195,
+       "typeTop1": 0.994,
+       "valueLogloss": 0.6982
+      },
+      "bestEpoch": 1,
+      "noImp": 1,
+      "gpu": {
+       "n": 469,
+       "utilMean": 59.14,
+       "utilP50": 61.0,
+       "utilP95": 75.0,
+       "utilMax": 82.0,
+       "vramMeanMB": 4308.7,
+       "vramMaxMB": 5034.0
+      }
+     },
+     {
+      "epoch": 3,
+      "sec": 1186.2,
+      "samplesPerSec": 4046.0,
+      "trainLoss": 1.8159,
+      "val": {
+       "n": 68726,
+       "CE": 7.1217,
+       "top1": 0.9639,
+       "typeCE": 2.9674,
+       "typeTop1": 0.9881,
+       "valueLogloss": 0.4776
+      },
+      "bestEpoch": 1,
+      "noImp": 2,
+      "gpu": {
+       "n": 548,
+       "utilMean": 55.35,
+       "utilP50": 60.0,
+       "utilP95": 72.0,
+       "utilMax": 82.0,
+       "vramMeanMB": 4300.5,
+       "vramMaxMB": 4579.0
+      }
+     }
+    ],
+    "done": true
+   },
+   "bestWeight": "D:\\DSH\\Future\\kamidai\\training\\v75\\scaling\\weights-14m-full-best.pt",
+   "bestWeightExists": true
+  },
+  "v2": {
+   "key": "v2",
+   "tag": "14m-full-v2",
+   "label": "14M 全量 v2（10.23M 决策 / 117 分片）",
+   "status": "running",
+   "process": {
+    "pid": 41656,
+    "alive": true
+   },
+   "failureReason": "",
+   "config": {
+    "params": 13745807,
+    "files": 117,
+    "totalExamplesApprox": 10227843,
+    "gamesApprox": 175500,
+    "valShards": [
+     0,
+     23,
+     46,
+     70,
+     93,
+     116
+    ],
+    "epochs": 6,
+    "batch": 512,
+    "lr": 0.00015,
+    "wd": 0.02,
+    "dropout": 0.15,
+    "valueWeight": 0.4,
+    "deckWeight": 0.05,
+    "bagWeight": 0.02,
+    "labelSmooth": 0.05,
+    "policySmooth": 0.05,
+    "auxWeights": {
+     "value": 0.4,
+     "deck": 0.05,
+     "bag": 0.02
+    },
+    "earlyStop": {
+     "patience": 2,
+     "bestScore": "CE + 0.5*valueLogloss"
+    }
+   },
+   "curve": [],
+   "best": null,
+   "noImp": null,
+   "done": false,
+   "live": {
+    "lastEpoch": 1,
+    "lastStep": 2800,
+    "stepsPerEpoch": 15981,
+    "loss": 0.9174,
+    "nll": 0.6609,
+    "valueLoss": 0.5096,
+    "samplesPerSec": 3747.0,
+    "gpuPct": 64.0,
+    "elapsedSec": 383,
+    "epochRecs": [],
+    "done": false
+   },
+   "bestWeight": "D:\\DSH\\Future\\kamidai\\training\\v75\\scaling\\weights-14m-full-v2-best.pt",
+   "bestWeightExists": false
+  }
+ },
+ "baselines": {
+  "14m-1m-e1": {
+   "n": 20000,
+   "CE": 0.4439,
+   "top1": 0.9462,
+   "typeCE": 0.0557,
+   "typeTop1": 0.9801,
+   "valueLogloss": 0.4714,
+   "note": "1M 样本 1 epoch，20k val 子集"
+  },
+  "baseline20": {
+   "n": 20000,
+   "typeCE": 0.2111,
+   "typeTop1": 0.9086,
+   "valueLogloss": 0.5511
+  },
+  "v75-6.87M": {
+   "actionCE": 0.7906580567359924,
+   "actionTop1": 0.8166031837463379,
+   "valueLogloss": 0.6019425392150879,
+   "typeCE": 0.1711493581533432,
+   "typeTop1": 0.9347734451293945,
+   "note": "24,192 决策 / 409 局，不同 holdout，仅作量级参照"
+  }
+ },
+ "diagnostics": {
+  "available": true,
+  "bestWeight": "D:\\DSH\\Future\\kamidai\\training\\v75\\scaling\\weights-14m-full-best.pt",
+  "dir": "D:\\DSH\\Future\\kamidai\\training\\v75\\scaling\\diagnostics",
+  "note": "v1 best 诊断已产出（value-bins/type-confusion/summary）；v2 best 落盘后需指定 --weight 重跑 diagnose.py。"
+ }
+}

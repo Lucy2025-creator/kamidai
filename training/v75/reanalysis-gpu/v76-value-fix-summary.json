@@ -1,0 +1,244 @@
+{
+  "generatedAt": "2026-12-20T17:16:41Z",
+  "fix": {
+    "valueTarget": "terminal actor-perspective y (win=1/lose=0/draw=0.5); 教师价值不混入模型自身预测",
+    "puctLeafFallback": "候选叶值缺失回退终局 y；根价值基线=y，无自举",
+    "regularization": "AdamW weight decay 1e-4；价值头 Dropout 0.2；留出集逐 epoch 评测"
+  },
+  "diagnostic": {
+    "total": 16809,
+    "actorWin": 9031,
+    "actorLose": 7389,
+    "draw": 389,
+    "playerSide": 9767,
+    "opponentSide": 7042,
+    "perspectiveCheck": "actor-perspective terminal value; winner<->winnerSide 一致率 16809/16809（raw 数据）"
+  },
+  "config": {
+    "rounds": 3,
+    "holdout": 0.2,
+    "epochs": 10,
+    "lr": 0.003,
+    "batch": 512,
+    "hidden": 128,
+    "seed": 20261221,
+    "stateDim": 32,
+    "actDim": 23
+  },
+  "dataset": {
+    "samples": 16809,
+    "skipped": 0,
+    "source": ".tmp\\v75-data\\dataset-v75.jsonl",
+    "train": 13448,
+    "holdout": 3361
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "config": {
+        "budget": 1,
+        "worlds": 1,
+        "temperature": 1.0,
+        "label": "R1-1ply"
+      },
+      "samples": {
+        "total": 16809,
+        "train": 13448,
+        "holdout": 3361
+      },
+      "elapsedMs": 214812.8,
+      "teacherAgreementVsPrev": null,
+      "metrics": {
+        "n": 3361,
+        "policyTop1": 0.525736387979768,
+        "policyTop1CI95": [
+          0.5099598333829217,
+          0.5424055340672419
+        ],
+        "policyCE": 1.9886179536589907,
+        "valueLogloss": 0.5295471406230515,
+        "valueLoglossCI95": [
+          0.5142000508785609,
+          0.5471026680634021
+        ],
+        "top1Agreement": 0.5182981255578697,
+        "epoch": 10,
+        "trainLoss": 2.507079389360216
+      },
+      "weightsPt": "training/v75/reanalysis-gpu/v76-value-fix-weights-round1.pt",
+      "weightsJson": "training/v75/reanalysis-gpu/v76-value-fix-weights-round1.json"
+    },
+    {
+      "round": 2,
+      "config": {
+        "budget": 16,
+        "worlds": 2,
+        "temperature": 0.8,
+        "label": "R2-puct16-w2"
+      },
+      "samples": {
+        "total": 16809,
+        "train": 13448,
+        "holdout": 3361
+      },
+      "elapsedMs": 251017.2,
+      "teacherAgreementVsPrev": 0.6685704087096198,
+      "metrics": {
+        "n": 3361,
+        "policyTop1": 0.46771794108896164,
+        "policyTop1CI95": [
+          0.45165129425766143,
+          0.4846771794108896
+        ],
+        "policyCE": 1.9281355206569508,
+        "valueLogloss": 0.5215259300984854,
+        "valueLoglossCI95": [
+          0.5051354356038241,
+          0.5396084734261176
+        ],
+        "top1Agreement": 0.465932758107706,
+        "epoch": 10,
+        "trainLoss": 2.4232457125628435
+      },
+      "weightsPt": "training/v75/reanalysis-gpu/v76-value-fix-weights-round2.pt",
+      "weightsJson": "training/v75/reanalysis-gpu/v76-value-fix-weights-round2.json"
+    },
+    {
+      "round": 3,
+      "config": {
+        "budget": 32,
+        "worlds": 3,
+        "temperature": 0.6,
+        "label": "R3-puct32-w3"
+      },
+      "samples": {
+        "total": 16809,
+        "train": 13448,
+        "holdout": 3361
+      },
+      "elapsedMs": 122594.6,
+      "teacherAgreementVsPrev": 0.6648819085013981,
+      "metrics": {
+        "n": 3361,
+        "policyTop1": 0.5528116631954776,
+        "policyTop1CI95": [
+          0.5373326390955073,
+          0.5700684320142815
+        ],
+        "policyCE": 1.8786822834235861,
+        "valueLogloss": 0.5220380817128808,
+        "valueLoglossCI95": [
+          0.5053833868530362,
+          0.5396456685826524
+        ],
+        "top1Agreement": 0.466230288604582,
+        "epoch": 10,
+        "trainLoss": 2.3612325103194625
+      },
+      "weightsPt": "training/v75/reanalysis-gpu/v76-value-fix-weights-round3.pt",
+      "weightsJson": "training/v75/reanalysis-gpu/v76-value-fix-weights-round3.json"
+    }
+  ],
+  "beforeAfterComparison": [
+    {
+      "round": 1,
+      "before_v75": {
+        "n": 3361,
+        "policyTop1": 0.5502232142857143,
+        "policyTop1CI95": [
+          0.5295619419642857,
+          0.5725585937500001
+        ],
+        "policyCE": 1.9758023582731508,
+        "valueLogloss": 0.6317671372235054,
+        "valueLoglossCI95": [
+          0.6131800406494482,
+          0.6511480326061116
+        ],
+        "top1Agreement": 0.5457589285714286,
+        "epoch": 10,
+        "trainLoss": 2.576113745018288
+      },
+      "after_v76": {
+        "policyTop1": 0.525736387979768,
+        "policyCE": 1.9886179536589907,
+        "valueLogloss": 0.5295471406230515,
+        "top1Agreement": 0.5182981255578697
+      },
+      "deltaValueLogloss": -0.1022,
+      "deltaPolicyCE": 0.0128,
+      "deltaTop1": -0.0245
+    },
+    {
+      "round": 2,
+      "before_v75": {
+        "n": 3361,
+        "policyTop1": 0.51171875,
+        "policyTop1CI95": [
+          0.4888392857142857,
+          0.53515625
+        ],
+        "policyCE": 1.9104524510663137,
+        "valueLogloss": 0.7279539051378379,
+        "valueLoglossCI95": [
+          0.707188546616609,
+          0.7509628010721436
+        ],
+        "top1Agreement": 0.5256696428571429,
+        "epoch": 10,
+        "trainLoss": 2.5276126243450023
+      },
+      "after_v76": {
+        "policyTop1": 0.46771794108896164,
+        "policyCE": 1.9281355206569508,
+        "valueLogloss": 0.5215259300984854,
+        "top1Agreement": 0.465932758107706
+      },
+      "deltaValueLogloss": -0.2064,
+      "deltaPolicyCE": 0.0177,
+      "deltaTop1": -0.044
+    },
+    {
+      "round": 3,
+      "before_v75": {
+        "n": 3361,
+        "policyTop1": 0.5736607142857143,
+        "policyTop1CI95": [
+          0.5496651785714286,
+          0.5971121651785715
+        ],
+        "policyCE": 1.8609387748043187,
+        "valueLogloss": 0.8144344254771048,
+        "valueLoglossCI95": [
+          0.7870556609607385,
+          0.8430300031581281
+        ],
+        "top1Agreement": 0.5379464285714286,
+        "epoch": 10,
+        "trainLoss": 2.4488780851717347
+      },
+      "after_v76": {
+        "policyTop1": 0.5528116631954776,
+        "policyCE": 1.8786822834235861,
+        "valueLogloss": 0.5220380817128808,
+        "top1Agreement": 0.466230288604582
+      },
+      "deltaValueLogloss": -0.2924,
+      "deltaPolicyCE": 0.0177,
+      "deltaTop1": -0.0208
+    }
+  ],
+  "gpu": {
+    "samples": 1060,
+    "utilMeanPct": 71.26698113207547,
+    "utilPeakPct": 90.0,
+    "memUsedMiBMean": 4946.338679245283,
+    "memUsedMiBPeak": 5611.0
+  },
+  "totalElapsedMs": 665918.8,
+  "limitations": [
+    "动作编码仍为公开轻量特征，未做卡牌身份嵌入；策略判别力受限。",
+    "PUCT 叶值来自 1-ply 候选价值，未做真实克隆世界线多回合 rollout。",
+    "样本规模 16.8k，价值头在小样本上仍可能过拟合；需在 10M 级 scaling 数据上复验。"
+  ]
+}

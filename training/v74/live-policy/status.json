@@ -1,6 +1,6 @@
 {
   "running": true,
-  "updatedAt": "2026-12-20T14:56:43.599Z",
+  "updatedAt": "2026-12-20T18:56:27.867Z",
   "schema": "v7.4-onpolicy-1",
   "source": "v74-on-policy-live",
   "engine": "solostone",
@@ -1124,5 +1124,147 @@
     "round-9"
   ],
   "failures": 0,
-  "weightsVersion": "v74-onpolicy-s66157659"
+  "weightsVersion": "v74-onpolicy-s66157659",
+  "statusSchema": "v74-fast",
+  "fastPolicy": {
+    "schema": "v74-fast-pipeline/1",
+    "architecture": "C#-native linear-softmax-18f (v74sample)",
+    "procs": 4,
+    "threads": 4,
+    "batchPerProc": 16000,
+    "gps": 499.4,
+    "elapsedSec": 7176,
+    "games": 3584000,
+    "decisions": 13897542,
+    "wins1": 1921967,
+    "wins2": 1661504,
+    "winrate": 0.5363,
+    "ci95": {
+      "winrate": 0.5363,
+      "low": 0.5357,
+      "high": 0.5368,
+      "n": 3584000,
+      "wins": 1921967
+    },
+    "entropyAvg": 1.8982,
+    "policyLossAvg": 1.8966,
+    "updates": 3584000,
+    "failures": 12,
+    "weightsPath": "training/v74/live-policy/fast/weights.json",
+    "learning": "online REINFORCE baseline=0.5 + entropy bonus + KL anchor; async waves with weight averaging",
+    "note": "C# 原生 on-policy 分布采样（温度+熵），替代 JS 逐步桥接；隐藏信息 0 泄漏；GPU 训练/再分析见 GPU 轨。"
+  },
+  "status": {
+    "running": true,
+    "updatedAt": "2026-12-20T18:56:27.867Z",
+    "source": "solostone-hidden-train",
+    "targetGames": 100000000,
+    "historicalGames": 32000,
+    "sessionGames": 3584000,
+    "cumGames": 3584000,
+    "totalGames": 71551370,
+    "gamesPerSec": 499.4,
+    "rollingGamesPerSec": 499.4,
+    "sessionGamesPerSec": 499.4,
+    "workers": 4,
+    "processes": 3,
+    "elapsedSec": 7176,
+    "etaSec": 56966,
+    "checkpoint": {
+      "nextSeed": 71519371,
+      "lastBatchId": "fast00059",
+      "completedBatches": 59
+    },
+    "decisionSamples": 3880622357,
+    "positionSamples": 1123231163,
+    "deckSamples": 2639704,
+    "deckObsPath": "training/v71/solo/deck-obs.jsonl",
+    "deckTruthPath": "training/v71/solo/deck-truth",
+    "daily": {
+      "2026-12-20": {
+        "games": 66153000,
+        "decisions": 3857428624,
+        "positions": 1111720734
+      }
+    },
+    "failures": 17,
+    "note": "SoloStone/HsSim/SabberStoneCore 隐藏信息对局；policy 为驱动策略，不是最终模型；样本口径：决策=actions 之和，局面=turns 之和。 旧 greedy/random 管线已在 66,153,000/66,185,000 局处停止；剩余局数由 v74 在线策略分布管线续跑。",
+    "oldPipelineStoppedAt": "2026-12-20T13:15:31.782Z",
+    "pipeline": "v74-fast-native",
+    "remainingGames": 28448630,
+    "policyBreakdown": {
+      "onpolicy": {
+        "games": 5366370,
+        "decisions": 21329922,
+        "positions": 1123231163
+      }
+    },
+    "engine": "solostone",
+    "gpu": {
+      "enabled": false,
+      "started": false,
+      "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "backend": "pure-js-mlp",
+      "provider": "DmlExecutionProvider",
+      "cudaAvailable": false,
+      "onnxModel": ".tmp\\onnx\\v74-live.onnx",
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "memoryTotalMiB": 16303,
+        "baselineUtilizationGpuPct": 6
+      },
+      "failures": 0,
+      "lastError": null,
+      "note": "DML ONNX 侧车就绪但未启用（V74_GPU_SIDECAR≠1）；当前 JS CPU 前向。"
+    },
+    "lastEval": {
+      "baseline": "greedy",
+      "modelWins": 7,
+      "baseWins": 53,
+      "draws": 0,
+      "games": 60,
+      "winrate": 0.1167,
+      "ci": {
+        "winrate": 0.1167,
+        "low": 0.0577,
+        "high": 0.2218,
+        "n": 60,
+        "wins": 7
+      }
+    },
+    "course": {
+      "score": 0.35,
+      "greedy": 0.3,
+      "mcts": 0.15,
+      "league": 0.2
+    },
+    "fastPolicy": {
+      "schema": "v74-fast-pipeline/1",
+      "architecture": "C#-native linear-softmax-18f (v74sample)",
+      "procs": 4,
+      "threads": 4,
+      "batchPerProc": 16000,
+      "gps": 499.4,
+      "elapsedSec": 7176,
+      "games": 3584000,
+      "decisions": 13897542,
+      "wins1": 1921967,
+      "wins2": 1661504,
+      "winrate": 0.5363,
+      "ci95": {
+        "winrate": 0.5363,
+        "low": 0.5357,
+        "high": 0.5368,
+        "n": 3584000,
+        "wins": 1921967
+      },
+      "entropyAvg": 1.8982,
+      "policyLossAvg": 1.8966,
+      "updates": 3584000,
+      "failures": 12,
+      "weightsPath": "training/v74/live-policy/fast/weights.json",
+      "learning": "online REINFORCE baseline=0.5 + entropy bonus + KL anchor; async waves with weight averaging",
+      "note": "C# 原生 on-policy 分布采样（温度+熵），替代 JS 逐步桥接；隐藏信息 0 泄漏；GPU 训练/再分析见 GPU 轨。"
+    }
+  }
 }

@@ -1,0 +1,66 @@
+[
+  {
+    "at": "2026-12-20T17:24:36.207Z",
+    "weights": "14m-1m-e1",
+    "valid": 1104,
+    "wins": 473,
+    "losses": 631,
+    "draws": 0,
+    "failures": 0,
+    "winrate": 0.4284,
+    "wilson95": {
+      "winrate": 0.4284,
+      "lower": 0.3995,
+      "upper": 0.4578,
+      "n": 1104,
+      "wins": 473
+    },
+    "pairedBootstrap95": {
+      "meanDelta": -0.1431,
+      "ci95": [-0.2011, -0.0833],
+      "n": 1104,
+      "B": 2000
+    },
+    "gate": {
+      "passPoint": 0.55,
+      "passLower": 0.5,
+      "decision": "reject",
+      "reason": "胜率 42.84% < 0.5",
+      "thresholds": { "targetWinrate": 0.55, "wilsonLower": 0.5 }
+    },
+    "avgDecisionMs": 112.08,
+    "note": "1M 样本 epoch1 权重首轮；桥接调试的小样本 smoke/debug 记录已剔除。"
+  },
+  {
+    "at": "2026-12-20T18:44:16.817Z",
+    "weights": "14m-full-best",
+    "valid": 1104,
+    "wins": 477,
+    "losses": 627,
+    "draws": 0,
+    "failures": 0,
+    "winrate": 0.4321,
+    "wilson95": {
+      "winrate": 0.4321,
+      "lower": 0.4031,
+      "upper": 0.4615,
+      "n": 1104,
+      "wins": 477
+    },
+    "pairedBootstrap95": {
+      "meanDelta": -0.1359,
+      "ci95": [-0.192, -0.0779],
+      "n": 1104,
+      "B": 2000
+    },
+    "gate": {
+      "passPoint": 0.55,
+      "passLower": 0.5,
+      "decision": "reject",
+      "reason": "胜率 43.21% < 0.5",
+      "thresholds": { "targetWinrate": 0.55, "wilsonLower": 0.5 }
+    },
+    "avgDecisionMs": 195.68,
+    "note": "全量训练 ep1 best（val CE 0.3761 / top1 97.35% / vLL 0.4742）；同口径复跑。"
+  }
+]

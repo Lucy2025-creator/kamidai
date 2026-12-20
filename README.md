@@ -2,9 +2,26 @@
 
 > 炉石式卡牌对局 × 杀戮尖塔式远征 —— 执一纸神代契约，召唤百鬼与式神。
 
-**v7.5 · 14M 策略-价值网络（13,744,042 参数）+ 6,029,594 决策 / 103,500 局扩产 + 6.87M V75Net 同口径超越基线策略 + 真 PPO 闭环骨架 + 评测/再分析 + 只读桌面助手 exe + 14M 离线 L0 通过（L1–L3 未开展）**
+**v7.6 · 14M 全量多 epoch 训练（v1 6.03M 早停 best ep1 CE 0.3761/Top-1 97.35%；v2 10.23M 正则化在 ep1 step~8000 后发散 nll 112 已中止；v3 降 lr 5e-5+wd 0.05+z-loss 1e-4 续跑中）+ 10,227,843 决策/175,500 局扩产达标 + L1 两轮 42.84%/43.21% 均未过 + reanalysis 价值修复（0.632→0.729→0.814 → 0.530/0.522/0.522）+ 在线闭环真 PPO 1,500 局 + 100M 续跑至 71M+**
 
-## v7.5 · 本次更新（当前版本）
+## v7.6 · 本次更新（当前版本，训练持续中）
+
+> 完整阶段报告：`training/v76-report.md`；看板：`docs/v75-training-dashboard.md`、`docs/v76-14m-full-training.md`；L1：`docs/v76-l1-eval.md`；reanalysis：`docs/v76-reanalysis-value-fix.md`；在线闭环：`docs/v76-online-loop.md`。后台常驻：14M v3 训练（`train-14m-full-v3.pid`）与 fast pipeline（`.tmp/v74-fast/pipeline.pid`），watchdog `scripts/v76-keepalive.ps1` 守护。
+
+| 模块 | v7.6 实现与真实结果 |
+| --- | --- |
+| 14M v1 全量多 epoch（`tag=14m-full`） | 6.03M 决策/103,500 局/69 分片，13,745,807 参数，batch512，lr2e-4 cosine+warmup，8 epoch 计划+patience2 早停，val 4 分片整局 holdout n=68,726。**ep1：CE 0.3761、精确动作 Top-1 0.9735、typeCE 0.0247、typeTop1 0.9911、vLL 0.4742（best，score 0.6132）**；ep2：CE 0.3530/Top-1 0.9832/typeCE 0.0195/Top1 0.9940 但 **vLL 0.6982（价值过拟合）**；ep3：策略 logits 过置信 **CE 7.1217**/typeCE 2.9674（Top-1 仍 0.9639）、vLL 0.4776 → early stop noImp=2，best 保留 ep1。吞吐 4725/4858/4046 samples/s；GPU 均值 58.9/59.1/55.4%、P95 76/75/72%。已核对 1M×1ep 旧结果（CE 0.4439/Top-1 94.62%/vLL 0.4714）提升。事故：01:15 首轮异常退出（原因未完全定位、日志被旧 watchdog 覆盖）；修复 `--resume 1`/日志保留/done 检查后 01:27 重启完整跑出 ep1–3。 |
+| 14M v2 全量续训（`tag=14m-full-v2`，已中止） | **10,227,843 决策 / 175,500 局 / 117 分片**；6 epoch、lr1.5e-4、wd0.02、dropout0.15、value dropout0.2、value/policy label smooth 0.05、辅助权重 value0.4/deck0.05/bag0.02、val 6 分片整局 holdout。02:23 启动，**ep1 在 step~8000 后发散**（train loss 0.873@6800 → 0.922@8000 → 4.57@9600 → 39.45@12000 → **112.47@14400**，nll 112.17）；未完成 ep1 无 val/checkpoint，已中止并归档证据 `training/v75/scaling/v2-divergence.json`、`train-14m-full-v2.diverged.log`。 |
+| 14M v3 稳定续训（`tag=14m-full-v3`，运行中） | 中止 v2 后立即重启：**lr 5e-5、wd 0.05、dropout 0.15、value dropout 0.2、policy label smooth 0.1、value label smooth 0.05、新增 z-loss 1e-4（logsumexp² 惩罚抑制 logits 过置信）、辅助权重 value0.4/deck0.05/bag0.02、6 epoch、117 分片 / 10,227,843 决策、val 6 分片**；启动 02:57 左右，step400 train loss 1.3315、nll 0.9576、3,637 smp/s、GPU 78%；**发布时无完整 epoch/val 数字，不宣称达标**；watchdog `v76-keepalive.ps1` 已切换守护 v3。 |
+| 10M 数据扩产 + 在线新标签 | 新增 w6–w13 **72,000 局 / 4,198,249 决策 / 48 npz**；合计 **10,227,843 决策 / 175,500 局 / 117 npz / 9.79GB / 0 泄漏**。首轮 12/48 进程 OOM，改 500 局分片/2 线程重试补齐；流式编码 1,265s（3,318 决策/s）。在线标签管线 `scripts/v76-online-label-collect.mjs` 验证 **1,000 局 / 61,318 条 / 0 泄漏**（不改正在跑的 pipeline，供下一轮可选开关挂载）。强教师扩采（score/lookahead/HP/visit）未做，当前仍 greedy 教师。 |
+| L1 验收（vs 部署 v6.5 锚点） | 桥接 `scripts/v76-l1-eval.mjs` + `training/v75/l1/net_sidecar.py`；修复卡 ID 大小写归一化（`hs_` 前缀与新 ID 映射；OOV 0.55%）和 `build_item` 读 hand 的 bug。两轮均为 69 套 / 1104 局 / 双向换边 / 隐藏信息 / 0 失败：**weights-14m-1m-e1** 胜率 **42.84%** [0.3995,0.4578]、配对 Δ −0.1431 [−0.2011,−0.0833] → **reject**（先手 46.01%/后手 39.67%；弱职业 druid 21.88%、warlock 25.00%、shaman 28.13%、mage 30.36%；0% 牌组 10 套）；**weights-14m-full-best（ep1）** 477 胜 / 627 负，胜率 **43.21%** [0.4031,0.4615]、配对 Δ **−0.1359 [−0.1920,−0.0779]** → **reject**（先手 46.20%/后手 40.22%；相对 e1 仅 +0.37pp；弱 druid 20.83%、mage 25.89%、warlock 29.17%、shaman 31.25%；0% 牌组 12 套）。动作模仿 Top-1 97%+ 但头对头仅 43%，瓶颈在泛化/价值判断或 JS↔SabberStone 口径差，下一步在 HsSim 原生引擎对照。L2（HP A/S 保真、57 套每套正胜率）、L3（理解力）未开展。 |
+| Reanalysis 价值修复 | 根因：价值自举漂移（R2/R3 教师价值混入自身预测）；修复为价值头全程锚定终局行动方胜负（y=胜1/负0/平0.5）+ value dropout0.2 + wd + 修复权重导出索引。三轮 vLL **0.6318→0.7280→0.8144** → **0.5295→0.5215→0.5220** 稳定；代价：Top-1 0.5257/0.4677/0.5528（旧 0.550/0.512/0.574）、CE 1.9886/1.9281/1.8787（旧 1.976/1.911/1.861）略降。`docs/v76-reanalysis-value-fix.md`。 |
+| 在线闭环真 PPO/AC | `scripts/v75-auto-loop.mjs` + `training/v75/loop/loop-worker.mjs` + `ppo_train.py`：GAE、ratio clip0.2、anchor KL、value MSE、entropy、minibatch256、episode 划分 train/val。**round-001：1,500 局 / 27,639 决策 / 0 失败**（127.2s，CPU 4 workers，不抢 GPU）；3 epoch 后 val CE **2.7394** / Top-1 **0.3248** / value MSE **0.0275**（逐 epoch 3.610→2.855→2.739、0.053→0.333→0.325）；对固定基线 240 局/基线：greedy 26.25%、**score 28.96% [0.2301,0.3434]（门禁 reject）**、v65-anchor 25.83%、prev-gen 51.25%（不显著）；**acceptedRef=null 未回灌**。测试 `v75-eval-test --with-ppo` 42/0。 |
+| 100M 续跑 | fast pipeline（4×4 HsSim，batch16000，duration 86400s）从 67,967,370 推进到 **71,391,370+**（gps ~498，winrate ~0.536，failures 0），剩余约 28.6M 局，ETA ~16h；watchdog 自动重启；16 线程是给训练/评测留 CPU。 |
+| 监控/看板/测试 | 5190 进步面板新增 v7.6 · 14M 训练卡片（`/api/live-policy` 注入 `v76`，读 result JSON 实时刷新；`monitor-test` **85/85**）；看板 `dashboard.json` / `docs/v75-training-dashboard.md` / `docs/v76-14m-full-training.md` 同步；全量测试/build/双视口 CDP/CI 见发布记录。 |
+| 诚实局限 | ① 14M v2 在 ep1 发散已中止，v3 刚重启无完整 epoch/val（不宣称达标）；v1 仅 ep1 best 可用且 ep3 校准崩溃；② L1 两轮 42.84%/43.21% 均未过，L2/L3 未开展，HP A/S 仍为 B 级；③ 在线 PPO 冷启动对 score 仅 28.96%、approx_kl/clipfrac 偏高；④ 数据仍 greedy 教师；⑤ 100M 完成约 71.4%，剩余 ~28.6M；⑥ 本机无炉石客户端，桌面助手仅合成帧。 |
+
+## v7.5 · 历史版本（14M 策略-价值网络初版 + 6.03M 决策 / 103,500 局 + 6.87M V75Net + PPO 闭环骨架 + 只读桌面助手 exe）
 
 > 完整报告：`training/v75-report.md`；训练成效看板：`docs/v75-training-dashboard.md`；14M/扩产：`docs/v75plus-scaling.md`。
 
