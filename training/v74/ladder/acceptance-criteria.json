@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "v74-ladder-acceptance-1",
+  "generatedAt": "2026-12-20",
+  "purpose": "传说前 100 / 登顶级决策水平的分层验收指标体系（离线 / 模拟强对手标尺，不直接证明实机排位名次）",
+  "scope": {
+    "inScope": [
+      "满血 HP 对手（由 B2 宿主实跑，本任务不改 HP 桥接源码）",
+      "可直连开源强 AI（工具链/权重/许可解除阻塞后接入）",
+      "高手牌谱 / 天梯环境卡组快照（meta-decks.json）",
+      "内置 bot（random / score / greedy / mcts）仅作课程热身与旁证，不等同天梯真人"
+    ],
+    "outOfScope": [
+      "自动操作实机排位、外挂、自动点击、进程注入",
+      "读取对手手牌 / 牌库 / 英雄牌 / 奥秘身份等隐藏信息",
+      "抓取对局对手隐私数据"
+    ]
+  },
+  "protocols": {
+    "hiddenInfo": "策略与特征只读公开观测 + 己方手牌；不读对手手牌/牌库/英雄牌/奥秘身份/真相；真值仅用于离线回放校验。",
+    "seats": "双向换边：每对牌组打两局，我方先后手各一次，同 seed 配对消除先手偏差。",
+    "seed": "确定性 seed 记录于每条对局；deck-pair + seed 构成一个对局簇，簇内两局相关，bootstrap 以簇为单位去相关。",
+    "ci": "局级 Wilson 95% CI；簇级 paired bootstrap B=1000（2.5%/97.5% 分位）；BT-Elo 同样按簇重采样。",
+    "methodologyRef": "docs/strength-methods.md §2（Bradley–Terry 联合拟合 + 簇 bootstrap）、§3（直接头对头 + paired bootstrap + 簇级符号检验），沿用 v7.3 strength 口径。",
+    "honesty": "未跑/失败的对手与牌组标记 N/A；不以注册数、候选域名、空壳来源冒充可用对局；小样本只作基线参考，不判正向。"
+  },
+  "tiers": {
+    "L1": {
+      "title": "对满血 HP 的整体与逐套验收",
+      "opponents": "满血 HP（B2 宿主补齐事实层后），牌组池 ≥50 套、覆盖 ≥3 个 archetype 与 ≥8 个职业，全部 sizeOk=30。",
+      "aggregate": {
+        "winrateTarget": "75%–80%（目标 78%）",
+        "winratePointEstimateMin": 0.75,
+        "ci95LowerMin": 0.70,
+        "note": "整体胜率点估计 ≥75%，95% CI 下界 >70%。"
+      },
+      "perDeck": {
+        "gamesPerDeckMin": 200,
+        "gamesPerDeckMax": 400,
+        "positiveWinrateMin": 0.50,
+        "weakMatchupFlagCiLower": 0.50,
+        "hardFloorPoint": 0.40,
+        "note": "每套 ≥200–400 局且点估计正胜率（>50%）；Wilson 下界 <50% 的牌组列为劣势对局单独上报；点估计跌破 40% 记为明显短板，需复盘。"
+      },
+      "exclusions": [
+        "当前 B- 掩码 HP 的 320 局（0.9844）不并入 L1：事实层按公开观测掩码置零，不是满血 HP。",
+        "staged 57 套 2280 局结果：每套不足 ≥200 局 complete 口径，且为掩码特征近似，不计入 L1。"
+      ],
+      "owner": "HP 实跑由 B2；本任务只给口径与牌组池"
+    },
+    "L2": {
+      "title": "对当前天梯主流卡组（按 archetype 分层）",
+      "pool": "meta-decks.json 中 source=env / tier=mainstream、bucket=current、sizeOk=30 的牌组；非 30 张与 historical 桶不进验收牌池。",
+      "archetypes": ["aggro", "midrange", "control", "combo"],
+      "perArchetype": {
+        "gamesMin": 200,
+        "winratePointMin": 0.55,
+        "ci95LowerMin": 0.50,
+        "floorPoint": 0.45,
+        "note": "每个 archetype ≥200 局；点估计 ≥55%，Wilson 下界 ≥50%；点估计 <45% 记为被该环境压制。"
+      },
+      "overallMeta": {
+        "winratePointMin": 0.60,
+        "ci95LowerMin": 0.55,
+        "note": "对天梯主流整体点估计 ≥60%，CI 下界 ≥55%。"
+      },
+      "perHero": {
+        "report": "按职业拆分局数 / 胜率 / CI；任一职业 CI 下界 <45% 需标注短板。",
+        "ci95LowerFloor": 0.45
+      }
+    },
+    "L3": {
+      "title": "Elo 榜超过 v6.5 / 强基线（BT-Elo + 簇 bootstrap CI）",
+      "model": "全部直接对局（版本↔bot、bot↔bot、版本↔版本）联合拟合 Bradley–Terry；random 锚点 β=0 对应 1000 Elo；Elo = 1000 + 400/ln10 · β。",
+      "bootstrap": "以 deck-pair + seed 对局簇为重抽样单位，B=1000 次重算 BT，取 2.5%/97.5% 分位为 95% CI；解析 Wald 标准误作补充。",
+      "gates": {
+        "candidateEloCiLowerAboveBaseline": "候选节点 Elo 95% CI 下界 > v6.5 点估计 Elo",
+        "headToHeadVsV65": "直接头对头 vs v6.5：paired bootstrap 下界 >50%，簇级符号检验 p<0.05",
+        "monotonicOrdering": "对 greedy / mcts / score 等强基线保持代际单调排序，不出现上代被稳定碾压的回退",
+        "anchor": "v6.5 部署权重为基线锚点"
+      },
+      "caveats": "Elo 为有限对局近似；样本量不同 CI 宽度不同；CI 重叠不代表无差异，CI 不重叠也不构成严格显著性检验；不把近似排名当精确排名。"
+    },
+    "L4": {
+      "title": "前 100 / 登顶代理指标（proxy，非实机名次证明）",
+      "mixedPool": {
+        "composition": "满血 HP + 开源强 AI + League 快照对手混合池",
+        "winratePointTarget": "65%–70%（目标 68%）",
+        "ci95LowerMin": 0.60,
+        "note": "混合强对手池点估计 ≥65%，CI 下界 ≥60%。"
+      },
+      "vsMainstream": {
+        "winratePointMin": 0.60,
+        "ci95LowerMin": 0.55,
+        "note": "对天梯主流卡组点估计 ≥60%，CI 下界 ≥55%。"
+      },
+      "behavioral": {
+        "mistakeRate": "违规 / 非法 / 明显劣化动作占比 ≤ 阈值（默认 ≤2%，按复盘基线复核）",
+        "lethalLineConversion": "可斩杀局面的斩杀线机会转化率（记录错过斩杀 / 误留斩杀线比例）",
+        "resourceEfficiency": "费用曲线利用率、手牌浪费、节奏交换效率的分档统计",
+        "proAgreement": "对职业参考局面库的决策一致率 ≥70%（阈值可按基线复核；职业参考库当前待接入，先给离线旁证）",
+        "note": "行为指标只记录客观动作序列与公开场面，不反推对手隐藏信息。"
+      },
+      "proxyStatement": "在没有实机排位对局的前提下，无法直接证明「传说前 100 / 登顶」或任何具体段位；L4 是代理验收：用最强离线/模拟混合池 + 主流环境 + 行为指标近似高手决策水平，达标只代表离线/模拟标尺通过，不代表线上名次。"
+    }
+  },
+  "complianceBoundary": {
+    "autoPlay": "不自动操作实机排位；实机对局由用户按只读助手建议手动进行。",
+    "noCheat": "不做外挂、自动点击、按键模拟、进程注入或内存读写。",
+    "data": "不抓取对手隐私；训练对手池仅限离线 / 开源 / 自对弈 / 公开快照。",
+    "assistMode": "助手输出为只读建议（留牌、打法、斩杀线提示），不代替用户操作客户端。"
+  },
+  "currentStatus": {
+    "label": "以下为既有小样本基线参考，未达到 L1–L4 任一验收门槛，不得作为天梯名次证据。",
+    "v65InternalBots": {
+      "source": "training/v73/search/results/baseline-v65.json",
+      "protocol": "严格隐藏信息 / 双向换边 / 33 套内部牌组池；JS 引擎非 SoloStone 真实规则",
+      "gamesPerOpponent": 300,
+      "results": {
+        "random": { "winrate": 0.9867, "wilson95": [0.9662, 0.9948] },
+        "greedy": { "winrate": 0.6333, "wilson95": [0.5774, 0.6859] },
+        "mcts": { "winrate": 0.8133, "wilson95": [0.7654, 0.8534] },
+        "score": { "winrate": 0.5083, "wilson95": [0.4520, 0.5644] }
+      },
+      "note": "内置 bot 不等同天梯真人；小样本 CI 偏宽，仅作基线对照。"
+    },
+    "v74FreshBatch": {
+      "source": "training/v74/ladder/baseline-batch.json",
+      "protocol": "严格隐藏信息 / 双向换边 / 28 套 env 30 张牌组；JS 引擎非 SoloStone 规则",
+      "gamesPerOpponent": 16,
+      "results": {
+        "greedy": { "winrate": 0.5, "wilson95": [0.28, 0.72] },
+        "random": { "winrate": 0.9375, "wilson95": [0.7167, 0.9889] }
+      },
+      "note": "极小样本 CI 很宽，仅基线参考，不达 L1–L4。"
+    },
+    "hpMasked": {
+      "fidelity": "B-（公开观测掩码，非满血 HP），不并入主 Elo",
+      "bridgeGames": { "games": 320, "wins": 315, "losses": 5, "winrate": 0.9844 },
+      "staged": { "decks": 57, "games": 2280, "winrate": 0.9254, "note": "每套不足 ≥200 局 complete 口径，掩码特征近似，不计 L1" }
+    },
+    "openSourceAi": {
+      "thirdPartyGames": 0,
+      "blockedReasons": ["旧框架 EOL", "缺 JDK / C++ 工具链", "缺权重", "云端/客户端依赖", "许可隔离"],
+      "note": "解除阻塞前 L4 混合池不含开源强 AI 节点。"
+    },
+    "gateStatus": "L1–L4 均未达标；HP 满血桥接、开源 AI 接入、League 快照、职业参考局面库为待补前置。"
+  },
+  "knownLimits": [
+    "内置 bot 强度不等同天梯真实玩家；内部牌组池外推到环境需另行评测。",
+    "小样本 pair CI 较宽；显著性结论须结合局数与簇数解读。",
+    "HP 当前为掩码口径，补齐事实层后才允许并入强度榜。",
+    "职业参考局面库尚未接入，proAgreement 阈值为规划值。",
+    "meta-decks 中 external / historical 牌组缺本地中文名映射，关键卡能力识别以 deck-analysis 的制胜条件 / Combo 信号为准。"
+  ]
+}

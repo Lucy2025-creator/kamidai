@@ -1,0 +1,192 @@
+{
+  "generatedAt": "2026-12-20T14:43:47.004Z",
+  "rows": [
+    {
+      "id": "round-progression",
+      "question": "round1→2→3 重评 + 蒸馏是否持续提升或平台",
+      "rounds": [
+        {
+          "round": 1,
+          "metrics": {
+            "n": 60,
+            "policyTop1": 0.3,
+            "policyCE": 1.3174,
+            "valueLogloss": 0.1678,
+            "KL_behavior_to_model": 1.3437
+          },
+          "teacherAgree": null,
+          "gate": {
+            "vsGreedy": {
+              "games": 20,
+              "candWins": 0,
+              "baseWins": 20,
+              "draws": 0,
+              "winrate": 0,
+              "wilsonCI95": [
+                0,
+                0.161
+              ]
+            },
+            "vsScore": {
+              "games": 12,
+              "candWins": 0,
+              "baseWins": 12,
+              "draws": 0,
+              "winrate": 0,
+              "wilsonCI95": [
+                0,
+                0.243
+              ]
+            }
+          }
+        },
+        {
+          "round": 2,
+          "metrics": {
+            "n": 60,
+            "policyTop1": 0.3333,
+            "policyCE": 1.3096,
+            "valueLogloss": 0.1696,
+            "KL_behavior_to_model": 1.3438
+          },
+          "teacherAgree": 0.69,
+          "gate": {
+            "vsGreedy": {
+              "games": 20,
+              "candWins": 0,
+              "baseWins": 20,
+              "draws": 0,
+              "winrate": 0,
+              "wilsonCI95": [
+                0,
+                0.161
+              ]
+            },
+            "vsScore": {
+              "games": 12,
+              "candWins": 0,
+              "baseWins": 12,
+              "draws": 0,
+              "winrate": 0,
+              "wilsonCI95": [
+                0,
+                0.243
+              ]
+            }
+          }
+        },
+        {
+          "round": 3,
+          "metrics": {
+            "n": 60,
+            "policyTop1": 0.4,
+            "policyCE": 1.3125,
+            "valueLogloss": 0.1714,
+            "KL_behavior_to_model": 1.3439
+          },
+          "teacherAgree": 0.81,
+          "gate": {
+            "vsGreedy": {
+              "games": 20,
+              "candWins": 0,
+              "baseWins": 20,
+              "draws": 0,
+              "winrate": 0,
+              "wilsonCI95": [
+                0,
+                0.161
+              ]
+            },
+            "vsScore": {
+              "games": 12,
+              "candWins": 0,
+              "baseWins": 12,
+              "draws": 0,
+              "winrate": 0,
+              "wilsonCI95": [
+                0,
+                0.243
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpu-cpu",
+      "question": "GPU 批量推理/训练可用性与 CPU 基准",
+      "gpu": {
+        "device": "cpu",
+        "cudaAvailable": false,
+        "interpreters": [
+          {
+            "name": "system-python",
+            "cmd": "C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "note": "系统 Python 3.12",
+            "available": false,
+            "torch": "2.15.0+cpu",
+            "gpu": null
+          },
+          {
+            "name": "venv-torch-cuda",
+            "cmd": "D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe",
+            "note": "B1 安装目标 venv",
+            "available": false,
+            "reason": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\nModuleNotFoundError: No module named 'torch'"
+          }
+        ],
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+          "vramMiB": 16303,
+          "driver": "621.47"
+        },
+        "blocker": "CUDA 版 torch 尚未安装：系统 python 为 torch 2.15.0+cpu；.tmp/torch-cuda-venv 内 torch 缺失（B1 安装中）。当前保持 JS/CPU 批量路径；torch 就绪后自动探测切 GPU，网络结构与权重格式不变。"
+      },
+      "cpuBench": {
+        "repeats": 5,
+        "states": 300,
+        "totalMs": 2,
+        "avgMsPerState": 0.001
+      }
+    },
+    {
+      "id": "search-budget",
+      "question": "各轮搜索预算/世界线/rollout 档位",
+      "rounds": [
+        {
+          "round": 1,
+          "config": {
+            "budget": 8,
+            "width": 8,
+            "worlds": 1,
+            "rolloutTurns": 4,
+            "rolloutSteps": 24,
+            "puctC": 1.25
+          }
+        },
+        {
+          "round": 2,
+          "config": {
+            "budget": 12,
+            "width": 10,
+            "worlds": 2,
+            "rolloutTurns": 5,
+            "rolloutSteps": 28,
+            "puctC": 1.25
+          }
+        },
+        {
+          "round": 3,
+          "config": {
+            "budget": 16,
+            "width": 12,
+            "worlds": 2,
+            "rolloutTurns": 5,
+            "rolloutSteps": 32,
+            "puctC": 1
+          }
+        }
+      ]
+    }
+  ]
+}

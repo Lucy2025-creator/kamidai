@@ -1,0 +1,142 @@
+{
+  "generatedAt": "2026-12-20T14:43:24.507Z",
+  "task": "v74-F 100M 可训练性审计 + 新 schema 落盘",
+  "oldDataAudit": {
+    "source": "training/v71/solo",
+    "generatedAt": "2026-12-20T14:43:23.879Z",
+    "ledger": {
+      "totalGames": 66197098,
+      "targetGames": 100000000,
+      "decisionSamples": 3859625057,
+      "positionSamples": 1112590417,
+      "policyBreakdown": {
+        "greedy": {
+          "games": 65996900,
+          "decisions": 3841287224,
+          "positions": 1107065279
+        },
+        "random": {
+          "games": 156100,
+          "decisions": 16141400,
+          "positions": 4655455
+        },
+        "onpolicy": {
+          "games": 12098,
+          "decisions": 332622,
+          "positions": 332622
+        }
+      },
+      "historical": {
+        "decisions": 1863811,
+        "positions": 537061,
+        "sources": [
+          "training/v67/ss-hidden-stats.json",
+          "training/v67/ss-hidden-expanded-stats.json"
+        ]
+      }
+    },
+    "status": {
+      "running": true,
+      "sessionGames": 7440,
+      "cumGames": 7440,
+      "decisions": 3859625057,
+      "note": "SoloStone/HsSim/SabberStoneCore 隐藏信息对局；policy 为驱动策略，不是最终模型；样本口径：决策=actions 之和，局面=turns 之和。 旧 greedy/random 管线已在 66,153,000/66,185,000 局处停止；剩余局数由 v74 在线策略分布管线续跑。"
+    },
+    "sampleWorker": null,
+    "deckObsFile": null,
+    "obsStream": null,
+    "verdict": {
+      "usableAsStrongPolicyRLData": false,
+      "reasons": [
+        "旧数据由 v72 greedy/random 硬编码驱动（ledger.policyBreakdown：greedy 占绝大多数对局/决策，random 仅 156.1k 局 / 16.14M 决策），行为策略弱且非随机探索覆盖，不能作为强策略模仿/RL 目标。",
+        "旧 obs schema 缺所选动作（actionIndex/chosenAction）与合法动作集（legalActions），无法监督策略头“在该局面选了什么”。",
+        "缺逐局胜负关联（winner/winnerSide）与回报回填，价值头无法从局面学到结果期望；deck-obs 仅记录 turns 与对手已出牌。",
+        "缺搜索 visit / 策略分布 / 价值目标（visits/pi/value），不满足 AlphaZero/KataGo 式策略改进蒸馏所需软标签。",
+        "obs-stream 仅抽样局面快照，且无动作/结果关联，不能重组为 (state, action, return) 监督对。"
+      ],
+      "reuse": "仅可用于公开场面统计（职业分布、已出牌序列、曲线长度）与反作弊/泄漏基线；不可直接喂入强策略 RL/模仿学习管线。",
+      "requiredMigration": "按 v74 schema 重新采集：逐局面公开观测 + 合法动作集 + 所选动作 + 局结果 + 行为概率；reanalysis 阶段用强策略/搜索重估策略分布与价值目标。"
+    },
+    "associationAudit": {
+      "gamesReported": 66197098,
+      "decisionsReported": 3859625057,
+      "recordsWithActionLink": {
+        "count": 0,
+        "ratio": 0,
+        "reason": "deck-obs/obs-stream 均无 actionIndex/chosenAction/legalActions 字段"
+      },
+      "recordsWithOutcomeLink": {
+        "count": 0,
+        "ratio": 0,
+        "reason": "无 winner/winnerSide 字段；deck-obs 仅 turns，结果无法回填到具体局面/动作"
+      },
+      "recordsWithPolicyDistribution": {
+        "count": 0,
+        "ratio": 0,
+        "reason": "无 visits/pi/probs/策略分布；驱动策略为 greedy/random 硬编码，不是可蒸馏的策略目标"
+      },
+      "perStepPublicObsAvailable": {
+        "count": 0,
+        "sampledOnly": true,
+        "note": "obs-stream 为抽样保留，非全量逐局面；且无动作/结果关联，不能构造 (state, action, return) 监督对。"
+      }
+    }
+  },
+  "newDataset": {
+    "datasetPath": "training\\v74\\reanalysis\\dataset-v74.jsonl",
+    "records": 6089,
+    "games": 100,
+    "checks": {
+      "gamesLoaded": 100,
+      "recordsLoaded": 6089,
+      "missingGameLink": 0,
+      "actionIndexOutOfRange": 0,
+      "chosenActionMismatch": 0,
+      "missingRequiredField": 0,
+      "leakageHits": [],
+      "perGameRecordMismatch": []
+    },
+    "valid": true,
+    "schema": {
+      "record": {
+        "schema": "v74-reanalysis/1",
+        "gameId": "对局 ID（关联 games 元数据）",
+        "seed": "对局种子",
+        "decisionIndex": "该局内决策序号",
+        "turn": "回合数",
+        "playerSide": "player / enemy",
+        "ourClass": "己方职业/牌组类",
+        "oppClass": "对手职业/牌组类",
+        "deckId": "己方牌组 ID",
+        "winner": "1 玩家胜 / 2 敌方胜",
+        "winnerSide": "player / enemy",
+        "turns": "该局回合数",
+        "behaviorPolicy": "行为策略驱动标签",
+        "actionIndex": "所选动作在 legalActions 中的下标",
+        "chosenAction": "所选动作（类型 + 源/目标引用）",
+        "legalActions": "合法动作集（公开局面可枚举）",
+        "obs": "公开观测：self 含己方手牌；opponent 仅公开场面（手牌/牌库为张数，无身份）",
+        "targets": {
+          "behavior": "行为策略目标：one-hot pi + 局结果价值（0/0.5/1）",
+          "reanalysis": "强策略/搜索重估目标：软分布 pi + visits + 重估价值 + 耗时；未重分析为 null"
+        }
+      },
+      "hiddenInfoCompliance": [
+        "不导出 truth / opponentDeck / opponentHand / opponentDeckRemaining",
+        "对手手牌、牌库、奥秘身份不进入特征与目标",
+        "reanalysis 只在克隆世界线内采样对手隐藏区域，不读真实隐藏信息"
+      ]
+    }
+  },
+  "conclusion": {
+    "oldDataReusable": true,
+    "newDatasetValid": true,
+    "oldDataReasons": [
+      "旧数据由 v72 greedy/random 硬编码驱动（ledger.policyBreakdown：greedy 占绝大多数对局/决策，random 仅 156.1k 局 / 16.14M 决策），行为策略弱且非随机探索覆盖，不能作为强策略模仿/RL 目标。",
+      "旧 obs schema 缺所选动作（actionIndex/chosenAction）与合法动作集（legalActions），无法监督策略头“在该局面选了什么”。",
+      "缺逐局胜负关联（winner/winnerSide）与回报回填，价值头无法从局面学到结果期望；deck-obs 仅记录 turns 与对手已出牌。",
+      "缺搜索 visit / 策略分布 / 价值目标（visits/pi/value），不满足 AlphaZero/KataGo 式策略改进蒸馏所需软标签。",
+      "obs-stream 仅抽样局面快照，且无动作/结果关联，不能重组为 (state, action, return) 监督对。"
+    ]
+  }
+}

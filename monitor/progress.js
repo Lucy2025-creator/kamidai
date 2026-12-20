@@ -16,8 +16,10 @@
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
     return h > 0 ? `${h}h ${m}m` : `${m}m`;
   }
+  const fmtSign = (v) => (v == null || Number.isNaN(v) ? '—' : (v >= 0 ? '+' : '') + Number(v).toFixed(3));
 
   let timer = null;
+  let lpTimer = null;
   let active = false;
 
   // ---------- 渲染 ----------
@@ -159,6 +161,229 @@
     }).join('');
   }
 
+  // ---------- v7.4 在线策略分布实时学习（policy-live） ----------
+  function lpBadge(status) {
+    if (!status) return { text: '暂无数据', cls: 'lp-off' };
+    if (status.running === true) return { text: '运行中', cls: 'lp-on' };
+    if (status.running === false) return { text: '已停止', cls: 'lp-paused' };
+    return { text: '状态未知', cls: 'lp-off' };
+  }
+
+  function lpChip(label, value, cls) {
+    return `<span class="lp-kv"><span class="muted">${label}</span> <b class="${cls || ''}">${value}</b></span>`;
+  }
+
+  function drawSeries(canvas, series) {
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = '#3a3150'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(34, 8); ctx.lineTo(34, H - 18); ctx.lineTo(W - 10, H - 18); ctx.stroke();
+    const n = (series[0] && series[0].data.length) || 0;
+    if (!n) { ctx.fillStyle = '#9c93b5'; ctx.font = '12px sans-serif'; ctx.fillText('暂无数据', 44, H / 2); return; }
+    const x = (i) => 34 + (i / Math.max(1, n - 1)) * (W - 44);
+    for (const s of series) {
+      const vals = s.data.filter((v) => typeof v === 'number');
+      if (!vals.length) continue;
+      const lo = Math.min(...vals), hi = Math.max(...vals);
+      const span = hi - lo || 1;
+      const y = (v) => H - 18 - ((v - lo) / span) * (H - 30);
+      ctx.strokeStyle = s.color; ctx.lineWidth = 2;
+      ctx.beginPath();
+      s.data.forEach((v, i) => { if (typeof v !== 'number') return; i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)); });
+      ctx.stroke();
+      ctx.fillStyle = s.color;
+      s.data.forEach((v, i) => { if (typeof v !== 'number') return; ctx.beginPath(); ctx.arc(x(i), y(v), 2, 0, Math.PI * 2); ctx.fill(); });
+    }
+  }
+
+  function drawLpCharts(events) {
+    const reward = events.map((e) => e.reward ?? null);
+    const evalScore = events.map((e) => e.evalScore ?? null);
+    drawSeries($('lpChart'), [
+      { color: '#7bc96f', data: reward },
+      { color: '#5aa9e6', data: evalScore },
+    ]);
+    drawSeries($('lpLossChart'), [
+      { color: '#a98ce0', data: events.map((e) => e.entropy ?? null) },
+      { color: '#e0a45c', data: events.map((e) => e.policyLoss ?? null) },
+      { color: '#e06c6c', data: events.map((e) => e.valueLoss ?? null) },
+    ]);
+  }
+
+  function renderLpEvents(events, st) {
+    $('lpCount').textContent = `${num(st.eventsCount)} 局`;
+    if (!events.length) { $('lpEvents').innerHTML = '<p class="muted">暂无对局记录。</p>'; return; }
+    const rows = [...events].reverse().slice(0, 30).map((e) => {
+      const win = e.winner === 'player';
+      const res = e.winner === 'draw' ? '平' : win ? '胜' : '负';
+      const cls = e.winner === 'draw' ? '' : win ? 'ok' : 'bad';
+      const wr = e.rollingWinrate100;
+      const shaping = (typeof e.shaping === 'object' && e.shaping) ? e.shaping.reward : e.shaping;
+      return `<div class="lp-row">
+        <span class="lp-ep">#${e.episode ?? '-'}</span>
+        <span class="lp-opp-name">${esc(e.opponent ?? '—')}</span>
+        <span class="lp-res ${cls}">${res}</span>
+        <span class="lp-reward">${fmt(e.reward, 2)}</span>
+        <span class="lp-sub">胜率 ${wr == null ? '—' : pct(wr)} · 形奖 ${fmt(shaping, 2)} · 熵 ${fmt(e.entropy, 2)} · Δ评估 ${fmtSign(e.evalDelta)} · PL ${fmt(e.policyLoss, 3)} / VL ${fmt(e.valueLoss, 3)} · ${esc(e.weightsVersion || '—')}</span>
+      </div>`;
+    }).join('');
+    $('lpEvents').innerHTML = rows;
+  }
+
+  function renderLpAblation(ab) {
+    const box = $('lpAblation');
+    if (!ab) { box.innerHTML = ''; return; }
+    let html = '<div class="lp-ab-head">消融摘要（ablation）</div>';
+    if (ab.summary) html += `<div class="lp-ab-summary">${esc(ab.summary)}</div>`;
+    if (Array.isArray(ab.cards) && ab.cards.length) {
+      html += '<div class="lp-ab-cards">' + ab.cards.map((c) => `
+        <div class="lp-ab-card">
+          <div class="lp-ab-name">${esc(c.name || c.id || '—')}</div>
+          <div class="lp-ab-meta">胜率 ${pct(c.winrate)} · 对局 ${num(c.games)} · Δ ${fmtSign(c.delta)}</div>
+          ${c.note ? `<div class="lp-ab-note">${esc(c.note)}</div>` : ''}
+        </div>`).join('') + '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderLpGpu(gpu) {
+    const box = $('lpGpu');
+    const badge = $('lpGpuBadge');
+    const empty = !gpu || (!gpu.enabled && gpu.utilizationPct == null && !gpu.device);
+    if (empty) {
+      box.innerHTML = '<p class="muted">GPU 未启用 / 未采样（无 gpu-accel.json 或 status.gpu 字段）。</p>';
+      badge.textContent = '未采样';
+      badge.className = 'badge lp-off';
+      return;
+    }
+    const util = gpu.utilizationPct == null ? '—' : Math.round(gpu.utilizationPct) + '%';
+    const vram = gpu.vramUsedMb == null ? '—' : (gpu.vramTotalMb ? `${fmt(gpu.vramUsedMb, 0)} / ${fmt(gpu.vramTotalMb, 0)} MB` : `${fmt(gpu.vramUsedMb, 0)} MB`);
+    badge.textContent = gpu.enabled ? 'GPU 启用' : 'GPU 关闭';
+    badge.className = 'badge ' + (gpu.enabled ? 'lp-on' : 'lp-paused');
+    box.innerHTML = [
+      lpChip('设备', esc(gpu.device || '—')),
+      lpChip('利用率', util),
+      lpChip('显存', vram),
+      gpu.note ? lpChip('备注', esc(gpu.note)) : '',
+    ].filter(Boolean).join('');
+  }
+
+  function renderLpDual(st, ra) {
+    const box = $('lpDual');
+    const target = 100_000_000;
+    const online = st.totalGames ?? 0;
+    const onlineRatio = target > 0 ? Math.min(100, (online / target) * 100) : 0;
+    const roundsDone = (ra?.rounds || []).length;
+    const roundsTotal = ra?.roundsTotal || 3;
+    const raRatio = roundsTotal ? Math.min(100, (roundsDone / roundsTotal) * 100) : 0;
+    const pipe = ra?.pipeline || {};
+    box.innerHTML = `
+      <div class="dual-row">
+        <div class="dual-head"><span>在线策略新局（on-policy）</span><b>${num(online)} / ${num(target)}</b></div>
+        <div class="progress-track"><i style="width:${onlineRatio.toFixed(2)}%"></i></div>
+      </div>
+      <div class="dual-row">
+        <div class="dual-head"><span>离线再分析轮次（reanalysis）</span><b>${roundsDone} / ${roundsTotal}</b></div>
+        <div class="progress-track"><i style="width:${raRatio.toFixed(2)}%"></i></div>
+      </div>
+      <div class="dual-pipe muted">旧管线切换点：${num(pipe.switchGames ?? 66_153_000)} 局 · pipeline=${esc(pipe.id || 'v74-on-policy')}</div>`;
+  }
+
+  function renderLpReanalysis(ra) {
+    const box = $('lpReanalysis');
+    if (!ra || (!ra.rounds.length && !ra.gate.length)) {
+      box.innerHTML = '<p class="muted">离线再分析数据缺失（run-summary.json / rounds.json）。</p>';
+      return;
+    }
+    let html = '';
+    if (ra.collection) {
+      const c = ra.collection, s = ra.search;
+      html += `<div class="ra-collection muted">样本 ${num(c.samples ?? c.games ?? 0)} · 训练 ${num(c.train ?? 0)} · 留出 ${num(c.holdout ?? 0)} · 决策 ${num(c.decisions ?? 0)}${s?.avgMsPerState != null ? ` · 平均 ${fmt(s.avgMsPerState, 2)} ms/局面` : ''}${s?.totalMs != null ? ` · 总耗时 ${fmt(s.totalMs, 0)} ms` : ''}</div>`;
+    }
+    if (ra.rounds.length) {
+      html += '<div class="ra-table"><div class="ra-row head"><span>轮次</span><span>样本</span><span>耗时</span><span>CE</span><span>Top-1</span><span>价值 loss</span><span>ΔTop-1</span></div>';
+      html += ra.rounds.map((r) => `
+        <div class="ra-row">
+          <span>${esc(r.label)}</span>
+          <span>${num(r.n ?? 0)}</span>
+          <span>${ra.search?.avgMsPerState != null ? `${fmt(ra.search.avgMsPerState, 2)} ms` : '—'}</span>
+          <span>${fmt(r.policyCE, 3)}</span>
+          <span>${pct(r.policyTop1)}</span>
+          <span>${fmt(r.valueLoss, 3)}</span>
+          <span>${fmtSign(r.top1Delta)}</span>
+        </div>`).join('');
+      html += '</div>';
+    }
+    if (ra.gate.length) {
+      html += '<div class="ra-gate"><div class="ra-gate-head">固定评测门禁（候选 vs 基线，Wilson 95% CI）</div>';
+      html += ra.gate.map((g) => `
+        <div class="ra-gate-row">
+          <span>${esc(g.opponent)}</span>
+          <span>${num(g.candWins)}–${num(g.baseWins)}${g.draws ? ` · 平 ${num(g.draws)}` : ''}</span>
+          <span>胜率 ${g.winrate == null ? '—' : pct(g.winrate)}</span>
+          <span class="muted">CI ${g.ci95.lower == null ? '—' : `${fmt(g.ci95.lower)}–${fmt(g.ci95.upper)}`}</span>
+        </div>`).join('');
+      html += '</div>';
+    }
+    if (ra.source) html += `<div class="ra-src muted">来源：${esc(ra.source)}${ra.generatedAt ? ' · ' + esc(ra.generatedAt) : ''}</div>`;
+    box.innerHTML = html;
+  }
+
+  function renderLivePolicy(data) {
+    const st = data?.stats || null;
+    const status = data?.status || null;
+    const badge = lpBadge(status);
+    $('lpBadge').textContent = badge.text;
+    $('lpBadge').className = `badge ${badge.cls}`;
+
+    if (!st || (!st.games && !status)) {
+      $('lpSummary').innerHTML = '<p class="muted">暂无在线策略训练数据（等待 policy-live 写入 events.jsonl / status.json）。</p>';
+      $('lpEvents').innerHTML = '<p class="muted">暂无对局记录。</p>';
+      $('lpAblation').innerHTML = '';
+      renderLpGpu(data?.gpu || null);
+      renderLpDual({ totalGames: 0 }, data?.reanalysis || null);
+      renderLpReanalysis(data?.reanalysis || null);
+      drawLpCharts([]);
+      return;
+    }
+
+    const chips = [
+      lpChip('总对局', num(st.totalGames)),
+      lpChip('吞吐', st.gamesPerSec == null ? '—' : `${fmt(st.gamesPerSec, 1)} g/s`),
+      lpChip('更新耗时', st.updateMsAvg == null ? '—' : `${fmt(st.updateMsAvg, 1)} ms`),
+      lpChip('滚动胜率', pct(st.rollingWinrate100)),
+      lpChip('95% CI', st.ci95.lower == null ? '—' : `${fmt(st.ci95.lower)} – ${fmt(st.ci95.upper)}`),
+      lpChip('策略熵', fmt(st.entropyAvg, 2)),
+      lpChip('policy loss', fmt(st.policyLossAvg, 3)),
+      lpChip('value loss', fmt(st.valueLossAvg, 3)),
+      lpChip('评估分', fmt(st.lastEval, 2)),
+      lpChip('Δ相对初始', fmtSign(st.evalDeltaBase)),
+      lpChip('Δ上一代', fmtSign(st.evalDelta)),
+      lpChip('权重', st.weightsVersion || '—'),
+    ];
+    $('lpSummary').innerHTML = chips.join('');
+
+    const opps = Object.entries(st.opponents || {});
+    if (opps.length) {
+      const oppRows = opps.map(([k, v]) => `<span class="lp-opp">${esc(k)} · ${num(v)}</span>`).join('');
+      $('lpSummary').insertAdjacentHTML('beforeend', `<div class="lp-opps"><span class="muted">对手分布：</span>${oppRows}</div>`);
+    }
+    const ups = st.recentUps || [], downs = st.recentDowns || [];
+    if (ups.length || downs.length) {
+      const u = ups.map((r) => `#${r.episode} ${esc(r.opponent)} ${fmtSign(r.delta)}`).join('；');
+      const d = downs.map((r) => `#${r.episode} ${esc(r.opponent)} ${fmtSign(r.delta)}`).join('；');
+      $('lpSummary').insertAdjacentHTML('beforeend', `<div class="lp-ud"><span class="ok">最近上升：${u || '—'}</span><span class="bad">最近回落：${d || '—'}</span></div>`);
+    }
+
+    drawLpCharts(data.events || []);
+    renderLpEvents(data.events || [], st);
+    renderLpAblation(data.ablation || null);
+    renderLpGpu(data.gpu || null);
+    renderLpDual(st, data.reanalysis || null);
+    renderLpReanalysis(data.reanalysis || null);
+  }
+
   function render(p) {
     if (!p) return;
     renderOverview(p);
@@ -178,16 +403,27 @@
     } catch { /* 轮询失败保留上次视图 */ }
   }
 
+  async function loadLivePolicy() {
+    try {
+      const res = await fetch('/api/live-policy?limit=100');
+      const data = await res.json();
+      renderLivePolicy(data);
+    } catch { /* 轮询失败保留上次视图 */ }
+  }
+
   function activate() {
     active = true;
     $('progressPane').hidden = false;
     loadProgress();
+    loadLivePolicy();
     if (!timer) timer = setInterval(loadProgress, 8000);
+    if (!lpTimer) lpTimer = setInterval(loadLivePolicy, 5000);
   }
 
   function deactivate() {
     active = false;
     $('progressPane').hidden = true;
+    if (lpTimer) { clearInterval(lpTimer); lpTimer = null; }
   }
 
   // ---------- 页签与 SSE ----------
@@ -202,6 +438,7 @@
     es.onmessage = (msg) => {
       let ev; try { ev = JSON.parse(msg.data); } catch { return; }
       if (ev.type === 'progress' && active) render(ev.data);
+      if (ev.type === 'live-policy' && active) renderLivePolicy(ev.data);
     };
     es.onerror = () => { /* 自动重连 */ };
   }

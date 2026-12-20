@@ -1,0 +1,113 @@
+{
+  "schema": "v74-report-1",
+  "version": "7.4.0",
+  "generatedAt": "2026-12-20T14:57:00.000Z",
+  "live": {
+    "total": 14882,
+    "onpolicy": 14882,
+    "gps": 3.889,
+    "totalAllPipelines": 66199882,
+    "remainingGames": 33800118,
+    "recentWinrate": 0.0333,
+    "lastEval": 0.0333,
+    "failures": 0
+  },
+  "solo": {
+    "target": 100000000,
+    "completed": 66199882,
+    "remaining": 33800118,
+    "failures": 0,
+    "note": "old pipeline stopped at 66,153,000/66,185,000 nextSeed 66,153,001; v74 on-policy resumed on 2026-12-20 21:15 CST"
+  },
+  "hp": {
+    "games": 22800,
+    "decks": 57,
+    "winrate": 0.6523,
+    "ci": [
+      0.6461,
+      0.6584
+    ],
+    "fidelity": "B",
+    "replay118": 0.7458,
+    "replay300": 0.6633,
+    "fallbacks": 0,
+    "top1Agree": "84.75/79.00"
+  },
+  "reanalysis": {
+    "rounds": 3,
+    "top1": [
+      0.3,
+      0.3333,
+      0.4
+    ],
+    "ce": [
+      1.3174,
+      1.3096,
+      1.3125
+    ],
+    "valueLogloss": [
+      0.1678,
+      0.1696,
+      0.1714
+    ]
+  },
+  "gpu": {
+    "device": "RTX 5080 Laptop 16GB (sm_120, driver 621.47)",
+    "cudaTorch": "2.10.0+cu128 installed in .tmp/torch-cuda-venv",
+    "cudaAvailable": true,
+    "inferSpeedup": 7.68,
+    "trainFp32Speedup": 1.88,
+    "trainAmpSpeedup": 1.33,
+    "heavyGpuUtilMeanPct": 82.64,
+    "heavyGpuUtilPeakPct": 87,
+    "dmlSpeedup": 1.289,
+    "dmlUtilPctMean": 4.75,
+    "note": "CUDA verified for offline/batch inference and training bench; online pid 36704 still pure JS MLP"
+  },
+  "opponents": {
+    "lookahead": "86.33% vs greedy n=256",
+    "uctStrong": "85.94% vs greedy n=256"
+  },
+  "actionCoverage": {
+    "members": 51,
+    "mapped": 33,
+    "missing": 14,
+    "sentinel": 4,
+    "opsCovered": 9,
+    "opsPartial": 12,
+    "opsMissing": 12,
+    "opsRule": 2
+  },
+  "deckcode": {
+    "testsPassed": 221,
+    "failed": 0
+  },
+  "assistant": {
+    "port": 5195,
+    "testsPassed": 27,
+    "failed": 0,
+    "readonly": true
+  },
+  "ladder": {
+    "decks": 453,
+    "L1toL4": true
+  },
+  "limitations": [
+    "100M not finished: 66,199,882/100,000,000; remaining 33,800,118 at ~3.89 gps (on-policy deliberately slower than old 2600 gps pipeline)",
+    "HP fidelity B not S/A (replay 74.58% @118 steps, 66.33% @300 steps); 57decksx400=22800 games winrate 65.23% CI [64.61,65.84] below 75-80% target and CI lower bound <70%",
+    "CUDA verified but online production not switched to GPU sidecar; online GPU utilization is low by design of small JS model",
+    "12 player-task/choice operations missing (discover/adapt/kazakus/tracking/glimmerroot/buildabeast/spell-random/put-secret-choice/titan/dredge/old-god/choose-suspended)",
+    "assistant CV uses synthetic samples without real-client OCR",
+    "legend top100 offline proxy only; real ladder not played"
+  ],
+  "tests": {
+    "policyLive": "8/8",
+    "actionCoverage": "6/6",
+    "monitor": "85/85",
+    "deckcode": "221/0",
+    "assistant": "27/27",
+    "reanalysis": "PASS",
+    "ladder": "PASS",
+    "cdp": "26/0"
+  }
+}

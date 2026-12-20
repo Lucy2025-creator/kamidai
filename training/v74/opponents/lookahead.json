@@ -1,0 +1,23 @@
+{
+  "id": "lookahead",
+  "kind": "minimax",
+  "implementation": "自研公开算法（2-ply minimax + 对手贪心最优回复 + 斩杀直选）",
+  "params": {
+    "ply": 2
+  },
+  "smoke": [
+    {
+      "vs": "greedy",
+      "games": 256,
+      "wins": 221,
+      "losses": 35,
+      "winrate": 0.8633,
+      "ci95Lower": 0.8158,
+      "ci95Upper": 0.9,
+      "avgTurns": 18.1,
+      "avgDecisionMs": 2.977,
+      "failures": 0,
+      "wallSeconds": 14.298
+    }
+  ]
+}

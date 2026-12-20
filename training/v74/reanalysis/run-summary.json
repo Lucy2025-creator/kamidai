@@ -1,0 +1,339 @@
+{
+  "generatedAt": "2026-12-20T14:43:29.631Z",
+  "config": {
+    "N_STATES": 300,
+    "N_GAMES": 50,
+    "searchBudget": 8,
+    "searchWidth": 8,
+    "rolloutTurns": 4,
+    "rolloutSteps": 24,
+    "gatePairs": 12,
+    "seed": 20261220
+  },
+  "collection": {
+    "gamesPlayed": 9,
+    "decisions": 328,
+    "errors": 0,
+    "samples": 300,
+    "train": 240,
+    "holdout": 60,
+    "unmatchedBehavior": 0,
+    "unmatchedTeacher": 0
+  },
+  "search": {
+    "states": 300,
+    "totalMs": 1035,
+    "avgMsPerState": 3.45,
+    "visitsPerState": 8,
+    "childrenPerState": 7.3
+  },
+  "teacherAgreement": {
+    "behaviorVsTeacherTop1": 0.6133,
+    "KL_behavior_to_ra": 3.1116
+  },
+  "checkpoints": {
+    "iter0-BC(behavior-onehot)": {
+      "metrics": {
+        "n": 60,
+        "policyTop1": 0.25,
+        "policyCE": 1.347,
+        "valueLogloss": 0.2679,
+        "KL_behavior_to_model": 1.347
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.3471,
+            "valueLogloss": 0.2651,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 2,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.3471,
+            "valueLogloss": 0.2656,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 3,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.3471,
+            "valueLogloss": 0.266,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 4,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.347,
+            "valueLogloss": 0.2664,
+            "KL_behavior_to_model": 1.347
+          }
+        },
+        {
+          "epoch": 5,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.347,
+            "valueLogloss": 0.2667,
+            "KL_behavior_to_model": 1.347
+          }
+        },
+        {
+          "epoch": 6,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.347,
+            "valueLogloss": 0.267,
+            "KL_behavior_to_model": 1.347
+          }
+        },
+        {
+          "epoch": 7,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.347,
+            "valueLogloss": 0.2673,
+            "KL_behavior_to_model": 1.347
+          }
+        },
+        {
+          "epoch": 8,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.347,
+            "valueLogloss": 0.2675,
+            "KL_behavior_to_model": 1.347
+          }
+        },
+        {
+          "epoch": 9,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.347,
+            "valueLogloss": 0.2677,
+            "KL_behavior_to_model": 1.347
+          }
+        },
+        {
+          "epoch": 10,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.347,
+            "valueLogloss": 0.2678,
+            "KL_behavior_to_model": 1.347
+          }
+        },
+        {
+          "epoch": 11,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.347,
+            "valueLogloss": 0.2679,
+            "KL_behavior_to_model": 1.347
+          }
+        },
+        {
+          "epoch": 12,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.25,
+            "policyCE": 1.347,
+            "valueLogloss": 0.2679,
+            "KL_behavior_to_model": 1.347
+          }
+        }
+      ]
+    },
+    "iter1-reanalysis(ra-soft)": {
+      "metrics": {
+        "n": 60,
+        "policyTop1": 0.2333,
+        "policyCE": 1.3207,
+        "valueLogloss": 0.2668,
+        "KL_behavior_to_model": 1.3471
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.265,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 2,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2653,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 3,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2655,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 4,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2658,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 5,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.266,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 6,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2662,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 7,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2663,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 8,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2665,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 9,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2666,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 10,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2667,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 11,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2667,
+            "KL_behavior_to_model": 1.3471
+          }
+        },
+        {
+          "epoch": 12,
+          "holdout": {
+            "n": 60,
+            "policyTop1": 0.2333,
+            "policyCE": 1.3207,
+            "valueLogloss": 0.2668,
+            "KL_behavior_to_model": 1.3471
+          }
+        }
+      ]
+    },
+    "iter2-reanalysis(continued)": {
+      "metrics": {
+        "n": 60,
+        "policyTop1": 0.2333,
+        "policyCE": 1.3207,
+        "valueLogloss": 0.2677,
+        "KL_behavior_to_model": 1.3472
+      }
+    }
+  },
+  "gate": {
+    "note": "JS 引擎小样本对弈，非 SoloStone 真实规则；仅作相对对照，不替代 1000 局门禁。",
+    "raVsGreedy": {
+      "games": 24,
+      "candWins": 0,
+      "baseWins": 24,
+      "draws": 0,
+      "winrate": 0
+    },
+    "raVsScore": {
+      "games": 12,
+      "candWins": 0,
+      "baseWins": 11,
+      "draws": 1,
+      "winrate": 0.042
+    },
+    "bcVsGreedy": {
+      "games": 24,
+      "candWins": 0,
+      "baseWins": 24,
+      "draws": 0,
+      "winrate": 0
+    }
+  },
+  "conclusion": {
+    "reanalysisTargetsDistilled": true,
+    "behaviorVsTeacher": {
+      "behaviorVsTeacherTop1": 0.6133,
+      "KL_behavior_to_ra": 3.1116
+    },
+    "note": "离线指标在 holdout 上计算；对弈门禁为 JS 引擎小样本相对对照。"
+  }
+}

@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CLASSES, KAMIDAI_CLASSES, HS_HERO_IDS, HEROES, V5_CARDS, V5_CARD_LIST, STARTER_DECKS, poolFor, validateDeck, deckRuleInfo, deckMaxCopies, DECK_BASE_SIZE, DECK_RULE_IDS, ZILLIAX_MODULES, STANDARD_SETS, CARD_RUNES, runeCostOf, deckRuneTotals, isStandardCard, resolveSpecialDeckCards } from './cards.js';
 import { SET_NAMES } from './hs-card-index.js';
-import { encodeDeck, decodeDeck, extractDeckCode } from './deckcode.js';
+import { encodeDeckCode, decodeDeckCode } from './deck-code.js';
 import { createBattle } from './engine.js';
 import { buildAdaptiveDeck, deckStrengthOf, analyzeDeck, buildDeck, buildBestMetaDeck } from './ai.js';
 import V5Battle from './V5Battle.tsx';
@@ -625,6 +625,7 @@ function BuilderPanel({ profile, patch, toast }) {
   const [pickSB, setPickSB] = useState(false);
   const [codeInput, setCodeInput] = useState('');
   const [codeOut, setCodeOut] = useState('');
+  const [codeReport, setCodeReport] = useState(null);
   const [fmtF, setFmtF] = useState('standard');
   const [beatrixPick, setBeatrixPick] = useState(null);
   const [loadedDeckId, setLoadedDeckId] = useState(profile.decks[0]?.id || null);
@@ -647,7 +648,7 @@ function BuilderPanel({ profile, patch, toast }) {
 
   const ruleInfo = useMemo(() => deckRuleInfo(cards, { sideboard, zilliax }), [cards, sideboard, zilliax]);
   const validation = useMemo(() => validateDeck(heroId, cards, { sideboard, zilliax }), [heroId, cards, sideboard, zilliax]);
-  const switchHero = (h) => { setHeroId(h); setCards([...STARTER_DECKS[h]]); setName('我的' + CLS_META[h].short); setAnalysis(null); setSideboard([]); setZilliax([]); setPickSB(false); setBeatrixPick(null); setCodeOut(''); };
+  const switchHero = (h) => { setHeroId(h); setCards([...STARTER_DECKS[h]]); setName('我的' + CLS_META[h].short); setAnalysis(null); setSideboard([]); setZilliax([]); setPickSB(false); setBeatrixPick(null); setCodeOut(''); setCodeReport(null); };
   const add = (id) => {
     const c = V5_CARDS[id]; if (!c) return;
     if (pickSB && (ruleInfo.etc || ruleInfo.beastKing)) {
@@ -700,7 +701,7 @@ function BuilderPanel({ profile, patch, toast }) {
     setSideboard(Array.isArray(d.sideboard) ? [...d.sideboard] : []);
     setZilliax(Array.isArray(d.zilliax) ? [...d.zilliax] : []);
     setBeatrixPick(d.beatrixPick || null);
-    setAnalysis(null); setCodeOut(''); setPickSB(false);
+    setAnalysis(null); setCodeOut(''); setPickSB(false); setCodeReport(null);
   };
   const save = () => {
     if (!cards.length) { toast && toast('至少需要 1 张牌'); return; }
@@ -720,18 +721,20 @@ function BuilderPanel({ profile, patch, toast }) {
   };
   const importCode = () => {
     try {
-      const res = decodeDeck(codeInput);
-      setHeroId(res.heroId); setCards(res.cards); setName('导入的牌组');
-      setSideboard(Array.isArray(res.sideboard) ? res.sideboard.slice(0, 3) : []); setZilliax([]); setBeatrixPick(null); setLoadedDeckId(null);
+      const res = decodeDeckCode(codeInput);
+      setHeroId(res.heroId); setCards(res.cardIds); setName('导入的牌组');
+      setSideboard(Array.isArray(res.sideboard) ? res.sideboard.map((s) => s.cardId) : []);
+      setZilliax([]); setBeatrixPick(null); setLoadedDeckId(null);
       setFmtF(res.format === 'wild' ? 'wild' : 'standard');
-      setAnalysis(null); setCodeOut('');
-      toast && toast(`已导入 ${CLS_META[res.heroId]?.short || res.heroId} 牌组：${res.cards.length} 张${res.warnings.length ? '（' + res.warnings.join('；') + '）' : ''}`);
+      setAnalysis(null); setCodeOut(''); setCodeReport(res);
+      toast && toast(`已导入 ${CLS_META[res.heroId]?.short || res.heroId} 牌组：${res.totalCards} 张${res.legality.warnings.length ? '（' + res.legality.warnings.join('；') + '）' : ''}`);
     } catch (e) { toast && toast('导入失败：' + (e.message || e)); }
   };
   const exportCode = () => {
     try {
-      const res = encodeDeck(heroId, cards, { sideboard, format: fmtF });
+      const res = encodeDeckCode(heroId, cards, { sideboard, format: fmtF });
       setCodeOut(res.code); setCodeInput(res.code);
+      setCodeReport((prev) => prev ? { ...prev, code: res.code } : null);
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(res.code).catch(() => {});
       toast && toast(`已生成炉石卡组代码（${res.exported} 张）${res.unknown.length ? '，' + res.unknown.length + ' 张无法编码' : ''}`);
     } catch (e) { toast && toast('导出失败：' + (e.message || e)); }
@@ -792,6 +795,26 @@ function BuilderPanel({ profile, patch, toast }) {
           {codeOut && <span className="v5-deckcode-out" title="点击复制" onClick={() => { if (navigator.clipboard?.writeText) navigator.clipboard.writeText(codeOut); toast && toast('已复制卡组代码'); }}>{codeOut}</span>}
         </div>
       </div>
+      {codeReport && (
+        <div className="v5-special-panel v5-deckcode-report">
+          <div className="v5-special-title">卡组代码解析 · {CLS_META[codeReport.heroId]?.name || codeReport.heroId} · {codeReport.totalCards} 张（{codeReport.uniqueCards} 种）· 平均费用 {codeReport.avgCost} · {codeReport.formatName}</div>
+          <div className="v5-curve" style={{ margin: '6px 0' }}>
+            {codeReport.curve.map((n, i) => n > 0 ? (
+              <div key={i} className="v5-curve-col" {...tip(<div className="v5-tipsmall"><b>{i} 费 ×{n}</b></div>)}>
+                <span>{n}</span><i style={{ height: `${Math.round((n / Math.max(1, ...codeReport.curve)) * 100)}%` }} /><em>{i}</em>
+              </div>
+            ) : null)}
+          </div>
+          <div className={`v5-deck-status ${codeReport.legality.ok ? 'ok' : 'bad'}`}>
+            {codeReport.legality.ok
+              ? <div className="v5-deck-ok">✓ 牌组构筑规则校验通过（{codeReport.legality.size} 张）</div>
+              : codeReport.legality.errors.slice(0, 4).map((e, i) => <div key={'e' + i} className="v5-deck-err">· {e}</div>)}
+            {codeReport.legality.warnings.map((w, i) => <div key={'w' + i} className="v5-deck-rule">⚠ {w}</div>)}
+          </div>
+          <div className="v5-analysis-verdict" style={{ marginTop: 6 }}>{codeReport.report.verdict}</div>
+          {codeReport.report.suggestions.slice(0, 5).map((s, i) => <p key={'s' + i} className="v5-analysis-sug">· {s}</p>)}
+        </div>
+      )}
 
       <div className="v5-builder-layout">
         <div className="v5-builder-pool">

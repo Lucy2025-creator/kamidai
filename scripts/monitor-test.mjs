@@ -44,7 +44,7 @@ async function readSse(ms = 1500) {
         try { messages.push(JSON.parse(line.slice(6))); } catch { /* ignore */ }
       }
     }
-    if (messages.length >= 2) break;
+    if (messages.length >= 8) break;
   }
   try { reader.releaseLock(); } catch { /* ignore */ }
   return messages;
@@ -58,7 +58,15 @@ async function main() {
     path.join(ROOT, 'scripts', 'monitor-server.mjs'),
     '--port', String(PORT),
     '--data-dir', TMP,
-  ], { stdio: 'pipe' });
+  ], {
+    stdio: 'pipe',
+    env: {
+      ...process.env,
+      KAMIDAI_LIVE_POLICY_DIR: path.join(TMP, 'live-policy'),
+      KAMIDAI_REANALYSIS_DIR: path.join(TMP, 'reanalysis'),
+      KAMIDAI_GPU_FILE: path.join(TMP, 'env', 'gpu-accel.json'),
+    },
+  });
 
   child.stdout.on('data', (d) => process.stdout.write('[server] ' + d));
   child.stderr.on('data', (d) => process.stderr.write('[server-err] ' + d));
@@ -323,6 +331,108 @@ async function main() {
     ok(!progForbidden.some((s) => progText.includes(s)), 'progress 聚合不含对手隐藏手牌/牌库/奥秘/英雄牌/任务/truth');
     // 缺失降级：progress 内任一数值字段允许为 null，不抛错
     ok(prog.progress.rollingGamesPerSec == null || typeof prog.progress.rollingGamesPerSec === 'number', '滚动 gps 缺失时降级为 null');
+
+    // ============ v7.4 在线策略分布实时学习（policy-live） ============
+    // 15a) 空数据容错：目录缺失/为空时仍 200，返回空结构，不崩溃
+    const lpEmpty = await fetch(`${BASE}/api/live-policy`);
+    const lpEmptyJson = await lpEmpty.json();
+    ok(lpEmpty.status === 200 && lpEmptyJson && lpEmptyJson.schema && Array.isArray(lpEmptyJson.events) && lpEmptyJson.events.length === 0, 'GET /api/live-policy 空数据返回 200 空结构');
+    ok(lpEmptyJson.status === null && lpEmptyJson.curve === null && lpEmptyJson.stats && lpEmptyJson.stats.winrate == null && lpEmptyJson.stats.games === 0, '空数据 status/curve 为 null，stats 降级为空局');
+    ok(lpEmptyJson.gpu && lpEmptyJson.gpu.enabled === false && lpEmptyJson.gpu.utilizationPct == null, '空数据 gpu 降级为未启用/未采样');
+    ok(lpEmptyJson.reanalysis && Array.isArray(lpEmptyJson.reanalysis.rounds) && lpEmptyJson.reanalysis.rounds.length === 0 && lpEmptyJson.reanalysis.pipeline && lpEmptyJson.reanalysis.pipeline.switchGames === 66_153_000, '空数据 reanalysis 空轮次但保留管线切换点');
+
+    // 15b) 写入 fixture（按 G 约定 schema），验证字段完整 / limit / 对手分布 / 上升下降摘要
+    const LP_DIR = path.join(TMP, 'live-policy');
+    fs.mkdirSync(LP_DIR, { recursive: true });
+    const opps = ['greedy', 'score', 'mcts', 'random'];
+    const lpEvents = [];
+    for (let i = 1; i <= 25; i++) {
+      const win = i % 3 !== 0;
+      lpEvents.push({
+        schema: 'v7.4-live-policy-1', gameId: `lp-${i}`, ts: new Date(Date.now() - i * 1000).toISOString(),
+        episode: i, opponent: opps[i % 4], winner: win ? 'player' : 'enemy',
+        reward: 0.3 + i * 0.01 + (win ? 0.1 : -0.1), shaping: 0.05,
+        rollingWinrate100: Math.min(1, 0.5 + i * 0.01), entropy: Math.max(0.2, 1.6 - i * 0.02),
+        policyLoss: Math.max(0.2, 0.9 - i * 0.02), valueLoss: Math.max(0.2, 0.8 - i * 0.015),
+        evalScore: 0.4 + i * 0.01, evalDelta: 0.01, weightsVersion: 'v7.4-live-r1', elapsedMs: 12 + (i % 5),
+      });
+    }
+    fs.writeFileSync(path.join(LP_DIR, 'events.jsonl'), lpEvents.map((e) => JSON.stringify(e)).join('\n') + '\n', 'utf8');
+    fs.writeFileSync(path.join(LP_DIR, 'status.json'), JSON.stringify({ running: true, totalGames: 25, winrate: 0.68, gamesPerSec: 3.2, updateMsAvg: 14.5, lastEval: 0.64, curve: [{ episode: 1, winrate: 0.5 }] }), 'utf8');
+    fs.writeFileSync(path.join(LP_DIR, 'curve.json'), JSON.stringify({ entries: [{ episode: 1, eval: 0.4 }, { episode: 25, eval: 0.65 }] }), 'utf8');
+    fs.writeFileSync(path.join(LP_DIR, 'ablation.json'), JSON.stringify({ summary: '消融：去除策略熵正则后胜率回落。', cards: [{ name: '熵正则', winrate: 0.66, games: 25, delta: 0.04, note: '保持探索' }] }), 'utf8');
+
+    // GPU 采样 fixture
+    const GPU_DIR = path.join(TMP, 'env');
+    fs.mkdirSync(GPU_DIR, { recursive: true });
+    fs.writeFileSync(path.join(GPU_DIR, 'gpu-accel.json'), JSON.stringify({
+      enabled: true, device: 'NVIDIA RTX 4060 Laptop', utilizationPct: 72, vramUsedMb: 5120, vramTotalMb: 8192, note: 'CUDA 在线采样',
+    }), 'utf8');
+
+    // 离线再分析 fixture（run-summary.json：3 轮 checkpoint + 门禁）
+    const RA_DIR = path.join(TMP, 'reanalysis');
+    fs.mkdirSync(RA_DIR, { recursive: true });
+    fs.writeFileSync(path.join(RA_DIR, 'run-summary.json'), JSON.stringify({
+      generatedAt: '2026-12-20T13:07:22.615Z',
+      collection: { gamesPlayed: 50, decisions: 328, samples: 300, train: 240, holdout: 60 },
+      search: { states: 300, totalMs: 1025, avgMsPerState: 3.42, visitsPerState: 8, childrenPerState: 7.3 },
+      checkpoints: {
+        'iter0-BC(behavior-onehot)': { metrics: { n: 60, policyTop1: 0.25, policyCE: 1.347, valueLogloss: 0.2679, KL_behavior_to_model: 1.347 } },
+        'iter1-reanalysis(ra-soft)': { metrics: { n: 60, policyTop1: 0.2333, policyCE: 1.3207, valueLogloss: 0.2668, KL_behavior_to_model: 1.3471 } },
+        'iter2-reanalysis(continued)': { metrics: { n: 60, policyTop1: 0.28, policyCE: 1.301, valueLogloss: 0.265, KL_behavior_to_model: 1.3472 } },
+      },
+      gate: {
+        raVsGreedy: { games: 24, candWins: 0, baseWins: 24, draws: 0, winrate: 0 },
+        raVsScore: { games: 24, candWins: 5, baseWins: 18, draws: 1, winrate: 0.208 },
+      },
+    }), 'utf8');
+
+    const lpRes = await fetch(`${BASE}/api/live-policy`);
+    const lp = await lpRes.json();
+    ok(lpRes.status === 200 && lp.schema.version === 'v7.4-live-policy-1' && lp.status && lp.curve && Array.isArray(lp.events) && lp.ablation, 'GET /api/live-policy 返回 schema/status/curve/events/ablation 完整结构');
+    const lpKeys = ['totalGames', 'games', 'wins', 'losses', 'winrate', 'ci95', 'rollingWinrate100', 'gamesPerSec', 'updateMsAvg', 'entropyAvg', 'policyLossAvg', 'valueLossAvg', 'lastEval', 'evalDelta', 'evalDeltaBase', 'weightsVersion', 'opponents', 'recentUps', 'recentDowns', 'limit', 'eventsCount'];
+    ok(lpKeys.every((k) => k in lp.stats), `stats 字段齐全（${lpKeys.length} 项）`);
+    ok(lp.stats.games === 25 && lp.stats.wins === 17 && lp.stats.losses === 8 && Math.abs(lp.stats.winrate - 0.68) < 1e-9, '胜率/胜负按 events 真实统计（17 胜 8 负）');
+    ok(typeof lp.stats.ci95.lower === 'number' && typeof lp.stats.ci95.upper === 'number' && lp.stats.ci95.lower <= lp.stats.ci95.upper, 'Wilson 95% CI 区间合法');
+    ok(lp.stats.gamesPerSec === 3.2 && lp.stats.updateMsAvg === 14.5 && lp.stats.lastEval === 0.64 && lp.stats.weightsVersion === 'v7.4-live-r1', '吞吐/更新耗时/评估分/权重版本取自 status 与末局事件');
+    ok(Object.keys(lp.stats.opponents).length === 4 && Object.values(lp.stats.opponents).reduce((a, b) => a + b, 0) === 25, '对手分布按事件计数且合计等于局数');
+    ok(Array.isArray(lp.stats.recentUps) && Array.isArray(lp.stats.recentDowns) && lp.stats.recentUps.length <= 3 && lp.stats.recentDowns.length <= 3, '最近上升/下降摘要各 ≤3 条');
+    ok(lp.files.events && lp.files.events.mtime && lp.files.status && lp.files.curve && lp.files.ablation, 'files 标注各数据文件路径与 mtime');
+
+    const lpLimit = await fetch(`${BASE}/api/live-policy?limit=10`);
+    const lpLimitJson = await lpLimit.json();
+    ok(lpLimit.status === 200 && lpLimitJson.stats.limit === 10 && lpLimitJson.events.length === 10 && lpLimitJson.stats.eventsCount === 10, '?limit=10 仅返回尾部 10 局且 stats.limit 生效');
+
+    // 15c) SSE 携带 live-policy 快照；轮询接口不报错
+    const lpMessages = await readSse(1500);
+    ok(lpMessages.some((m) => m.type === 'live-policy' && m.data && m.data.stats && m.data.stats.games === 25), 'SSE 首条快照含 live-policy 聚合数据');
+
+    // 15d) 前端面板包含新区块（HTML 静态断言）
+    const lpPage = await fetch(`${BASE}/`);
+    const lpPageText = await lpPage.text();
+    ok(lpPageText.includes('livePolicyPanel') && lpPageText.includes('lpEvents') && lpPageText.includes('lpChart') && lpPageText.includes('lpGpu') && lpPageText.includes('lpDual') && lpPageText.includes('lpReanalysis') && lpPageText.includes('在线策略分布实时学习'), '进步追踪 tab 含在线策略学习 / GPU / 双轨 / 再分析区块 DOM');
+    const lpJs = await fetch(`${BASE}/progress.js`);
+    const lpJsText = await lpJs.text();
+    ok(lpJsText.includes('/api/live-policy') && lpJsText.includes('renderLivePolicy') && lpJsText.includes('live-policy'), 'progress.js 接入 live-policy 轮询与 SSE 渲染');
+
+    // 15e) 响应不含对手隐藏信息（手牌/牌库/奥秘/英雄牌/任务/truth）
+    const lpText = JSON.stringify(lp);
+    const lpForbidden = ['opponentHand', 'opponentDeck', 'opponentSecrets', 'enemyHand', 'enemyDeck', 'heroCard', 'quests', '"truth"'];
+    ok(!lpForbidden.some((s) => lpText.includes(s)), 'live-policy 聚合不含对手隐藏手牌/牌库/奥秘/英雄牌/任务/truth');
+
+    // 15f) GPU 采样字段完整
+    const gpu = lp.gpu;
+    ok(gpu && gpu.enabled === true && gpu.device === 'NVIDIA RTX 4060 Laptop' && gpu.utilizationPct === 72 && gpu.vramUsedMb === 5120 && gpu.vramTotalMb === 8192 && gpu.source, 'gpu 块含设备/利用率/显存/来源（缺失时降级未采样）');
+
+    // 15g) 离线再分析：3 轮样本/CE/Top-1/价值 loss/ΔTop-1 + 门禁胜率 CI + 管线切换点
+    const ra = lp.reanalysis;
+    ok(ra && ra.source && ra.collection && ra.search && Array.isArray(ra.rounds) && Array.isArray(ra.gate), 'reanalysis 块含 collection/search/rounds/gate 结构');
+    ok(ra.collection.samples === 300 && ra.collection.train === 240 && ra.collection.holdout === 60 && Math.abs(ra.search.avgMsPerState - 3.42) < 1e-9 && ra.search.totalMs === 1025, 'reanalysis 样本量/训练/留出/耗时取自 run-summary');
+    ok(ra.rounds.length === 3 && ra.rounds.every((r) => r.n === 60 && typeof r.policyCE === 'number' && typeof r.policyTop1 === 'number' && typeof r.valueLoss === 'number'), '3 轮各含样本/CE/Top-1/价值 loss');
+    ok(ra.rounds[0].top1Delta == null && Math.abs(ra.rounds[1].top1Delta - (0.2333 - 0.25)) < 1e-9 && Math.abs(ra.rounds[2].top1Delta - (0.28 - 0.2333)) < 1e-9, 'ΔTop-1 相对上一轮计算（首轮为 null）');
+    ok(ra.gate.length === 2 && ra.gate.every((g) => typeof g.winrate === 'number' && g.ci95.lower != null && g.ci95.upper != null && g.ci95.lower <= g.ci95.upper), '门禁各对手含胜率与 Wilson 95% CI');
+    ok(ra.pipeline && ra.pipeline.switchGames === 66_153_000 && ra.pipeline.id === 'v74-on-policy', '管线切换点 66,153,000 局 · pipeline=v74-on-policy');
+    ok(lp.files.gpu && lp.files.reanalysis, 'files 标注 gpu 与 reanalysis 数据文件路径/mtime');
 
     // 16) 404 与旧接口不破坏
     const missSc = await fetch(`${BASE}/api/showcase/does-not-exist`);

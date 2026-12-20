@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20",
+  "version": "v7.4-A",
+  "baseline": {
+    "report": "training/v73-report.md",
+    "released": "v7.3.0-build.26",
+    "deployedAnchor": "v6.5",
+    "anchorGateVsV65": 0.50,
+    "anchorGateNote": "锚点候选等价未退化；compat BC 头 34.2% 显著退化；embed/pool 头桌上回退锚点"
+  },
+  "v73HonestInventory": {
+    "hardGate99": {
+      "status": "FAIL",
+      "random": { "games": 3871, "winrate": 0.9203, "ci95": [0.9114, 0.9284] },
+      "greedy": { "games": 3871, "winrate": 0.7577, "ci95": [0.7439, 0.7709] },
+      "mcts": { "deckPoolRun": false, "internal8": { "winrate": 0.8252 } },
+      "threshold": { "winrate": 0.99, "wilsonLower": 0.99, "gamesPerOpponent": 2000 }
+    },
+    "strongSearch": {
+      "status": "FAIL",
+      "note": "B4 仅 300 局/对手；ours random 59.0% / greedy 28.17% / mcts 46.83%；同 n v6.5 基线 98.67% / 63.33% / 81.33%",
+      "config": { "worlds": 1, "width": 6, "depth": 2, "betaV": 0.6, "budgetMs": 60, "maxNodes": 200 }
+    },
+    "candidateValueNet": {
+      "anchorVsV65": 0.50,
+      "compatBcHeadVsV65": 0.342,
+      "compatMcNemarP": 0.0,
+      "embedPool": "fallbackToAnchor",
+      "offlineVal": {
+        "n": 261,
+        "compat": { "valueLogloss": 0.4999, "policyCE": 1.1543, "top1": 0.6935 },
+        "embedPool": { "valueLogloss": 0.5043, "policyCE": 1.17, "top1": 0.6973 }
+      },
+      "joinedSamples": 976,
+      "trainVal": [715, 261],
+      "sourceGames": "15+5 test-dir games"
+    },
+    "hearthpilot": {
+      "fidelity": "B-",
+      "fidelityNote": "公开观测掩码，非满血 HP；不入主 Elo",
+      "bridge": { "games": 320, "wins": 315, "losses": 5, "winrate": 0.9844 },
+      "staged": { "decks": 57, "gamesPerDeck": 40, "games": 2280, "wins": 2110, "losses": 170, "winrate": 0.9254, "ci95": [0.9139, 0.9355], "firstHand": 0.9518, "secondHand": 0.8991, "gap": "每套未达 >=200 局 complete 口径" }
+    },
+    "openSourceAi": { "blocked": 21, "thirdPartyGames": 0, "note": "旧框架 EOL、缺 JDK/C++ 工具链、缺权重、云端/客户端依赖、许可隔离" },
+    "productionPipeline": {
+      "active": "v72 greedy/random 3:1",
+      "v73CurriculumSwitched": false,
+      "curriculum": [
+        { "phase": 0, "name": "warmup", "random": 0.1, "score": 0.36, "mcts": 0.27, "greedy": 0.27 },
+        { "phase": 1, "name": "internal-strong-ai", "random": 0, "score": 0.4, "mcts": 0.3, "greedy": 0.3 },
+        { "phase": 2, "name": "external-ramp", "random": 0, "score": 0.18, "mcts": 0.16, "greedy": 0.16, "hp": 0.35 },
+        { "phase": 3, "name": "selfplay-challenge", "random": 0, "hp": 0.35, "selfplay": 0.5, "challenge": 0.5 }
+      ],
+      "blocked": ["HP", "league", "openai-bridge"]
+    },
+    "observations": { "joined": 976, "note": "生产切流未发生；样本全部来自测试目录" },
+    "deckDb": { "total": 452, "current": 320, "historical": 132, "nonThirty": 171, "nonThirtyNote": "仅 sizeOk 标注，未臆造补丁号/扩展名；历史桶不入强度评测" },
+    "gpu": { "device": "RTX 5080 Laptop", "vramMiB": 16303, "cudaAvailable": false, "torchWheel": "2.15.0+cpu" },
+    "sidecar": { "status": "offlineBypass", "productionSwitched": false, "valueHeadTrainedGames": 0, "depth": 1, "obsPerSecSingle": 349.3, "obsPerSecBatch": 313.3, "p95Ms": [5, 6] },
+    "beliefTrigger": {
+      "v1": "noSignificantPositive",
+      "v2": { "n": 300, "mctsDeltaPp": 2.67, "mctsP": 0.057, "greedyDeltaPp": 2.67, "greedyP": 0.115, "score": "flat", "note": "需 >=1000 局复核" },
+      "ece": { "raw": 0.0962, "platt": 0.0321, "n": 400 }
+    },
+    "milestones": { "M43": "sameSourceDelta0", "M44": "sameSourceDelta0", "cumulativeGames": 47465000, "note": "历史 1-42 不可回溯；env/pro 51 套无真值；引擎自对弈 102 局" },
+    "progress100M": { "current": 59819000, "target": 100000000, "pct": 59.82, "decisions": 3488760244, "states": 1005469138, "deckSummaries": 2385064, "gamesPerSec": 2564.9, "etaHours": 4.4, "failures": 0 }
+  },
+  "priorities": [
+    { "id": "P0-1", "title": "四阶段课程切生产", "priority": "P0", "deps": ["P0-2", "P0-4"], "acceptance": "配比偏差 <2pp；warmup 后 random=0；无泄漏断言失败；可回滚" },
+    { "id": "P0-2", "title": "监督样本落盘 schema", "priority": "P0", "deps": [], "acceptance": "字段覆盖 100%；抽样回放一致；局级切分不串；动作口径对齐引擎" },
+    { "id": "P0-3", "title": "99% 硬门槛评测口径补齐", "priority": "P0", "deps": ["P0-4"], "acceptance": "三对手各 >=2000 局；胜率 >=99% 且 Wilson 下界 >=99%；mcts 大牌组池补齐" },
+    { "id": "P0-4", "title": "CUDA 启用或固化 CPU/ONNX 路线", "priority": "P0", "deps": [], "acceptance": "cuda available 并跑通前向+回退，或固化 CPU 吞吐上限；前向/回退基线可复现" },
+    { "id": "P0-5", "title": "门禁非劣检验固化", "priority": "P0", "deps": ["P0-3"], "acceptance": "每候选归档门禁 JSON；非劣 + 显著提升双门槛；配对 bootstrap + 符号检验" },
+    { "id": "P1-1", "title": "价值/策略网络残差融合", "priority": "P1", "deps": ["P0-2", "P0-5"], "acceptance": "vs v6.5 非劣（先 -5pp 边界）；残差贡献可消融" },
+    { "id": "P1-2", "title": "信念上有限前瞻搜索", "priority": "P1", "deps": ["P1-1", "P0-4"], "acceptance": "配对 CI 下界 >50%；延迟达标；确定化方差可量化" },
+    { "id": "P1-3", "title": "离线监督分目标", "priority": "P1", "deps": ["P0-2"], "acceptance": "5k/20k/50k 决策阶梯；离线改善对应桌上非劣" },
+    { "id": "P1-4", "title": "观测回流扩样", "priority": "P1", "deps": ["P0-1", "P0-2"], "acceptance": "局级切分；职业/牌组覆盖；落盘不阻塞引擎" },
+    { "id": "P1-5", "title": "里程碑去同源", "priority": "P1", "deps": ["P0-2"], "acceptance": "相邻 delta 不恒 0；holdout 可复现；同源占比可查" },
+    { "id": "P1-6", "title": "85% 触发策略 >=1000 局复核", "priority": "P1", "deps": ["P0-5"], "acceptance": ">=1000 局/对手；Δ CI 不跨 0 且为正" },
+    { "id": "P1-7", "title": "牌组库非 30 张与历史桶整理", "priority": "P1", "deps": [], "acceptance": "非 30 张逐条解释；历史桶不入强度评测；tier 规则文档化" },
+    { "id": "P1-8", "title": "侧车局级校准并切生产", "priority": "P1", "deps": ["P1-3", "P1-4"], "acceptance": "局级校准 ECE/可靠性图；泄漏断言全过；不阻塞 SoloStone" },
+    { "id": "P2-1", "title": "开源 AI 适配重评", "priority": "P2", "deps": ["工具链"], "acceptance": "每候选 blocked/可行/不可行 + 证据" },
+    { "id": "P2-2", "title": "HP 满血桥接与公平对比", "priority": "P2", "deps": ["HP 环境"], "acceptance": "每套 >=200 局；保真度升级依据可核验；不可比处标注" },
+    { "id": "P2-3", "title": "CFR/Deep CFR 调研", "priority": "P2", "deps": ["P1-2"], "acceptance": "成本估算备忘；不引用未核验结论" },
+    { "id": "P2-4", "title": "League/PFSP/PSRO 原型", "priority": "P2", "deps": ["P0-5"], "acceptance": "元策略 vs 均匀采样弱点暴露对比；池上限" },
+    { "id": "P2-5", "title": "再分析闭环原型", "priority": "P2", "deps": ["P0-2", "P1-1", "P1-2"], "acceptance": "小样本再分析目标回归优于原始标签" }
+  ],
+  "routePhases": [
+    {
+      "id": "R1",
+      "name": "表示与数据地基",
+      "priority": "P0",
+      "actions": ["统一落盘 schema", "动作口径对齐引擎", "卡牌/场面嵌入与序列编码", "可回放校验", "泄漏断言固化"],
+      "dataVolume": "5k -> 20k 决策",
+      "compute": "CPU 可承担；GPU 后扩",
+      "acceptance": "schema 覆盖 100%；回放一致；离线指标随样本单调改善；不要求桌上提升"
+    },
+    {
+      "id": "R2",
+      "name": "策略-价值网络（离线监督）",
+      "priority": "P1",
+      "actions": ["head20 锚点冻结残差混合", "价值回归与 BC 先验分目标", "嵌入/池化接入真实动作分布", "离线/桌上双报"],
+      "dataVolume": "5k -> 20k -> 50k 决策",
+      "compute": "CPU 小网；GPU 扩维",
+      "acceptance": "非劣；第一档 vs v6.5 CI 下界 >50%"
+    },
+    {
+      "id": "R3",
+      "name": "信念上有限前瞻搜索",
+      "priority": "P1",
+      "actions": ["多确定化采样", "信息集近似聚合", "先验引导有限深度模拟", "备份回传价值"],
+      "dataVolume": "1k 局配对评测起步",
+      "compute": "搜索仿真为主要开销；CPU 限预算",
+      "acceptance": "配对 CI 下界 >50%；延迟达标；确定化方差可量化"
+    },
+    {
+      "id": "R4",
+      "name": "离线 RL / 再分析自举",
+      "priority": "P2",
+      "actions": ["历史状态强搜索重评", "visit 分布 + 重估价值写回", "off-policy 修正", "多轮迭代"],
+      "dataVolume": "1k / 5k / 20k 状态三档",
+      "compute": "重评为主要开销",
+      "acceptance": "再分析目标回归优于原始标签；迭代曲线；桌上非劣"
+    },
+    {
+      "id": "R5",
+      "name": "在线自对弈 / League",
+      "priority": "P2",
+      "actions": ["自对弈闭环", "搜索改进目标", "PFSP/PSRO 策略池", "holdout 防过拟合"],
+      "dataVolume": "按轮次自对弈累积",
+      "compute": "稳定 GPU 训练 + 仿真吞吐",
+      "acceptance": "vs v6.5 CI 下界 >55%（目标 >60%）；无策略被池内混合策略稳定碾压"
+    },
+    {
+      "id": "R6",
+      "name": "均衡近似与深搜调研",
+      "priority": "P2",
+      "actions": ["IS-MCTS 原型", "CFR 可行性", "子博弈分解"],
+      "dataVolume": "调研先行",
+      "compute": "按需",
+      "acceptance": "成本备忘；性能宣称独立复现"
+    }
+  ],
+  "acceptanceThresholds": {
+    "anchor": "v6.5 部署权重",
+    "nonInferiority": "CI 下界 >= -5pp 非劣边界（先验）",
+    "tier1": "vs v6.5 直接对局 95% CI 下界 >50%",
+    "tier2": "vs v6.5 95% CI 下界 >55%",
+    "stretch": "CI 下界 >60%（远期目标，按节点复核）",
+    "hardGate": "random/greedy/mcts 胜率 >=99% 且 Wilson 95% 下界 >=99%，>=2000 局/对手，大牌组池",
+    "note": "阈值为规划目标；不在 v7.3 小样本数据上预设已达成"
+  },
+  "100MConclusion": {
+    "bulkStatus": "59.82% greedy/random off-policy 流；逐步动作/胜负对齐仅 976 joined；无 visit/搜索目标",
+    "cannotAutoImprove": [
+      "目标信号缺失：无动作/胜负/visit 对齐，局面计数不构成监督",
+      "分布失配：off-policy 数据需行为约束与重要性修正，不可当 on-policy 消费",
+      "标签方差大：朴素胜负标签无自举改进，缺搜索重估目标",
+      "闭环断开：样本不随模型更新再生，离线拟合不回流为策略改进"
+    ],
+    "correctUsage": {
+      "offlineSupervision": "价值回归 + BC/策略先验 + 表示预训练；5k/20k/50k 决策阶梯",
+      "reanalysis": "当前最强搜索重评历史状态，生成 visit 分布 + 重估价值，多轮迭代",
+      "onlineSelfplay": "我方策略/联赛池产生对局，搜索目标回灌网络；远期闭环"
+    },
+    "schema": "docs/v74-100m-and-reanalysis.md §2（公开状态/合法动作集/所选动作/逐局胜负+回合+牌组/可选 visits/行为记录/回放校验）",
+    "offPolicy": "行为来源与概率记录；截断重要性加权；失配 bulk 仅限表示预训练；高方差样本截断或剔除",
+    "replayability": "seed+牌组+动作序列可重放；checksum 抽样校验；不可回溯窗口标注缺口",
+    "debiasing": "同源去重、分层分布监控、视角换边一致化、小样本不判正向、真值边界不编造",
+    "ablation": {
+      "A_offline": { "steps": [1000, 5000, 20000, 50000], "judgement": "离线单调改善且桌上非劣" },
+      "B_reanalysis": { "states": [1000, 5000, 20000], "rounds": 2, "judgement": "再分析目标回归误差低于原始标签基线" },
+      "C_offpolicy": { "groups": ["representationOnly", "weightedBC", "unused"], "judgement": "加权后非劣或提升；否则维持受限" }
+    }
+  },
+  "references": [
+    { "id": "A2", "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm", "arxiv": "1712.01815" },
+    { "id": "B", "title": "Policy Improvement by Planning with Gumbel (Gumbel MuZero)", "venue": "ICLR 2022 Spotlight", "arxiv": "unverified" },
+    { "id": "D", "title": "Combining Deep Reinforcement Learning and Search for Imperfect-Information Games (ReBeL)", "arxiv": "2007.13544" },
+    { "id": "E", "title": "DeepStack: Expert-Level AI in No-Limit Poker", "arxiv": "1701.01724" },
+    { "id": "F", "title": "Deep Counterfactual Regret Minimization", "arxiv": "1811.00164" },
+    { "id": "G", "title": "DREAM", "arxiv": "unverified", "note": "出处待复核，不引用结论与数字" },
+    { "id": "I2", "title": "A Unified Game-Theoretic Approach to Multiagent RL (PSRO)", "arxiv": "1711.00832" },
+    { "id": "K", "title": "KataGo", "arxiv": "1902.10565" }
+  ],
+  "artifacts": [
+    "docs/v74-improvement-plan.md",
+    "docs/v74-learning-route-review.md",
+    "docs/v74-100m-and-reanalysis.md",
+    "training/v74/route-review.json"
+  ]
+}

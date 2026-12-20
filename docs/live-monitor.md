@@ -270,3 +270,63 @@ node scripts/progress-shot.mjs --width 390  --height 844 --out docs/shots/progre
 - **轮次对比**：仅一轮（round-1 基线）时 `eloDelta=null`，差值注记为「round-1 基线，无上一轮对比」；多轮归档后自动显示相对上一轮差值与箭头。
 - **桥接未接入**：HP / 开源 AI / 联赛自对弈桥接仍为 `blocked`，对应阶段配比与分项结果待桥接交付后由真实评测填充；当前不预填占位数值。
 - **里程碑回顾**：历史里程碑报告未保留快照时，上一轮对比注记为「retrospective unavailable」，不回溯推断。
+
+## 10. v7.4 在线策略分布实时学习（policy-live）接入
+
+### 10.1 入口与面板
+
+- 进步追踪 tab 新增「在线策略分布实时学习（policy-live）」区块，与既有精选池 / 进度 / ELO / 里程碑分区并存，旧接口与旧视图不破坏。
+- 区块内容：
+  - **状态徽标**：运行中 / 已停止 / 暂无数据；不依赖 `running=true`，状态缺失如实标注。
+  - **逐局指标**：总对局、吞吐（g/s）、平均更新耗时（ms）、最近 100 局滚动胜率 + Wilson 95% CI、策略熵、policy / value loss、评估分、Δ 相对初始、Δ 上一代、权重版本、对手分布、最近上升 / 下降摘要。
+  - **微型折线**（零外部库，Canvas）：回报 / 评估分曲线；策略熵 / policy loss / value loss 曲线。
+  - **逐局列表**：最近 30 局，含 episode、对手、胜负、回报、滚动胜率、熵、Δ 评估、PL / VL、权重版本。
+  - **消融摘要**：`ablation.json` 存在时渲染摘要与分项卡片（胜率 / 对局 / Δ / 备注）。
+  - **GPU · 双轨进度 · 离线再分析**：GPU 设备 / 利用率 / 显存；在线新局 vs 离线 reanalysis 轮次双进度条；旧管线切换点标注；再分析每轮样本量 / 耗时 / CE / Top-1 / 价值 loss / ΔTop-1；固定评测门禁候选 vs 基线胜率 + CI。
+
+### 10.2 REST API：`GET /api/live-policy[?limit=100]`
+
+只读聚合 `training/v74/live-policy/` 与 `training/v74/reanalysis/`，返回结构：
+
+| 块 | 内容 | 来源文件 |
+| --- | --- | --- |
+| `schema` | 版本号、事件字段、状态字段清单 | 服务端常量 `v7.4-live-policy-1` |
+| `status` | running / totalGames / winrate / gamesPerSec / updateMsAvg / lastEval / curve | `live-policy/status.json` |
+| `curve` | 训练曲线原始结构 | `live-policy/curve.json` |
+| `ablation` | 消融摘要与分项卡片 | `live-policy/ablation.json`（可缺省） |
+| `gpu` | enabled / device / utilizationPct / vramUsedMb / vramTotalMb / note / source；缺失降级为「未启用/未采样」 | `training/v74/env/gpu-accel.json`，回退 `status.gpu` |
+| `reanalysis.collection` | 对局 / 决策 / 样本 / 训练集 / 留出集 | `reanalysis/run-summary.json` |
+| `reanalysis.search` | 总耗时 ms / 平均 ms 每局面 / 每局面访问数 / 子节点数 | `run-summary.json#search` |
+| `reanalysis.rounds` | 各轮：样本 n、policyTop1、policyCE、valueLogloss、KL、ΔTop-1（相对上一轮，首轮 null） | `run-summary.json#checkpoints` |
+| `reanalysis.gate` | 门禁各对手：对局 / 候选胜 / 基线胜 / 平 / 胜率 / Wilson 95% CI | `run-summary.json#gate` |
+| `reanalysis.pipeline` | 旧管线切换点 **66,153,000 局** · `pipeline=v74-on-policy` | 服务端常量 |
+| `events` | 尾部最近 N 局（默认 100，`limit` 上限 500），逐局 reward/shaping/rollingWinrate100/entropy/policyLoss/valueLoss/evalScore/evalDelta/weightsVersion/elapsedMs | `live-policy/events.jsonl` |
+| `stats` | 总对局 / 胜负 / 胜率 + CI / 滚动胜率 / 吞吐 / 更新耗时 / 熵 / 双 loss / 评估分 / Δ相对初始 / Δ上一代 / 权重版本 / 对手分布 / 最近上升下降 / limit / eventsCount | 由 events + status 计算 |
+| `files` | 各数据文件相对路径 / mtime / size；缺失为 null | 磁盘 stat |
+
+- **容错降级**：任一源文件缺失、JSON 损坏或 jsonl 行解析失败，对应块 / 字段为 `null` / 空数组，接口始终 200，不崩溃。
+- **缓存**：2s 内存缓存；文件 mtime/size 签名或 `limit` 变化立即失效。
+- **环境覆盖**（测试 / 截图用）：`KAMIDAI_LIVE_POLICY_DIR`、`KAMIDAI_REANALYSIS_DIR`、`KAMIDAI_GPU_FILE`。
+
+### 10.3 推送频率与前端刷新
+
+- 服务端：进步追踪 10s 周期内同批刷新 live-policy；签名（局数 / 胜率 / 评估分 / 权重版本）变化才经 SSE 广播 `type:"live-policy"`。
+- 前端：进步追踪激活时每 **5s** 轮询 `/api/live-policy?limit=100` 兜底；SSE `live-policy` 到达且视图激活时直接刷新；停用页签时清除轮询定时器。
+- 聚合只读既有 JSON，不写训练产物目录，不阻塞 SoloStone 生产。
+
+### 10.4 测试与截图
+
+- 自动化自测：`node scripts/monitor-test.mjs`，**85 / 85 通过**。live-policy 断言覆盖：空数据 200 空结构（gpu 未采样、reanalysis 空轮次但保留切换点）；schema/status/curve/events/ablation/gpu/reanalysis 完整；stats 21 项字段齐全；胜负按事件真实统计；Wilson CI 合法；对手分布合计等于局数；最近上升 / 下降 ≤3 条；`?limit=10` 尾部截断生效；SSE 首条快照含 live-policy；前端 DOM 含新区块；响应不含对手隐藏手牌 / 牌库 / 奥秘 / 英雄牌 / 任务 / `truth`；3 轮样本 / CE / Top-1 / 价值 loss 与 ΔTop-1；门禁胜率 + CI；管线切换点 66,153,000 · `v74-on-policy`。
+- 截图脚本：`node scripts/live-policy-shot.mjs`（独立 5191 + 独立 data-dir，不触碰 5190）。
+
+| 视口 | 文件 | 实测结论 |
+| --- | --- | --- |
+| 1440×900 | `docs/shots/progress-live-desktop-1440x900.png` | 在线策略指标 / 双折线 / 逐局列表 / 消融卡片 / GPU / 双轨 / 再分析三轮表 + 门禁 CI 全部渲染；scrollW=1440，零横向溢出。 |
+| 390×844 | `docs/shots/progress-live-mobile-390x844.png` | 各卡片纵向堆叠，表格紧凑列；scrollW=390，零横向溢出。 |
+
+### 10.5 局限与后续
+
+- **在线事件由 policy-live 训练进程写入**；`events.jsonl` 尚未产生时，面板显示「暂无在线策略训练数据」，GPU 标注未采样，再分析仍展示离线 `run-summary.json` 结果。
+- **再分析轮次口径**：`checkpoints` 按出现顺序映射轮次 1/2/3；首轮 ΔTop-1 为 `null`，后续轮次相对上一轮计算。
+- **门禁胜率为 JS 引擎小样本相对对照**，不替代 SoloStone 真实规则 1000 局门禁；CI 区间在样本量小时偏宽，面板如实展示。
+- **GPU 采样**：当前依赖 `gpu-accel.json` 落盘；后续可接常驻进程周期性写利用率 / 显存采样。

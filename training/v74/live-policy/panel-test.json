@@ -1,0 +1,120 @@
+{
+  "testedAt": "2026-12-20T13:40:00+08:00",
+  "version": "v7.4-live-policy-1",
+  "monitor": {
+    "port": 5190,
+    "pid": 36900,
+    "dataDir": ".tmp-monitor-data-v71",
+    "restarted": false,
+    "note": "磁盘文件被回退后已重新应用全部修改；5190 进程未重启，由用户确认后重载。未触碰 SoloStone 后台进程。"
+  },
+  "api": {
+    "path": "/api/live-policy",
+    "method": "GET",
+    "query": { "limit": { "default": 100, "min": 1, "max": 500 } },
+    "cacheTtlMs": 2000,
+    "envOverrides": ["KAMIDAI_LIVE_POLICY_DIR", "KAMIDAI_REANALYSIS_DIR", "KAMIDAI_GPU_FILE"],
+    "responseBlocks": ["schema", "status", "curve", "ablation", "gpu", "reanalysis", "events", "stats", "files", "generatedAt"],
+    "statsFields": [
+      "totalGames", "games", "wins", "losses", "winrate", "ci95", "rollingWinrate100",
+      "gamesPerSec", "updateMsAvg", "entropyAvg", "policyLossAvg", "valueLossAvg",
+      "lastEval", "evalDelta", "evalDeltaBase", "weightsVersion", "opponents",
+      "recentUps", "recentDowns", "limit", "eventsCount"
+    ]
+  },
+  "tests": {
+    "script": "scripts/monitor-test.mjs",
+    "total": 85,
+    "passed": 85,
+    "failed": 0,
+    "livePolicyAssertions": [
+      "空数据 200 空结构：status/curve 为 null，stats 空局，winrate=null",
+      "空数据 gpu 降级 enabled=false / utilizationPct=null（未启用/未采样）",
+      "空数据 reanalysis 空轮次但保留 pipeline 切换点 66,153,000",
+      "schema/status/curve/events/ablation/gpu/reanalysis 块完整",
+      "stats 21 项字段齐全",
+      "胜负按 events 真实统计（fixture 17 胜 8 负，胜率 0.68）",
+      "Wilson 95% CI 区间合法且 lower<=upper",
+      "吞吐/更新耗时/评估分/权重版本取自 status 与末局事件",
+      "对手分布按事件计数且合计等于局数",
+      "最近上升/下降摘要各 <=3 条",
+      "?limit=10 仅返回尾部 10 局且 stats.limit 生效",
+      "SSE 首条快照含 live-policy 聚合数据",
+      "前端 DOM 含 livePolicyPanel/lpEvents/lpChart/lpGpu/lpDual/lpReanalysis 新区块",
+      "progress.js 接入 /api/live-policy 轮询与 SSE 渲染",
+      "响应不含对手隐藏手牌/牌库/奥秘/英雄牌/任务/truth",
+      "gpu 块含设备/利用率/显存/来源",
+      "reanalysis collection/search/rounds/gate 结构完整",
+      "再分析样本量/训练/留出/耗时取自 run-summary",
+      "3 轮各含样本/CE/Top-1/价值 loss",
+      "ΔTop-1 相对上一轮计算（首轮 null）",
+      "门禁各对手含胜率与 Wilson 95% CI",
+      "管线切换点 66,153,000 局 · pipeline=v74-on-policy",
+      "files 标注 gpu 与 reanalysis 数据文件路径/mtime"
+    ]
+  },
+  "endpointsOn5190": {
+    "/healthz": 200,
+    "/api/progress": 200,
+    "/api/strength": 200,
+    "/api/live-policy": 200
+  },
+  "screenshots": [
+    {
+      "file": "docs/shots/progress-live-desktop-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "overflow": false,
+      "rows": 25,
+      "raRows": 4,
+      "gpuBadge": "GPU 启用",
+      "dualTracks": true
+    },
+    {
+      "file": "docs/shots/progress-live-mobile-390x844.png",
+      "width": 390,
+      "height": 844,
+      "scrollW": 390,
+      "innerW": 390,
+      "overflow": false,
+      "rows": 25,
+      "raRows": 4,
+      "gpuBadge": "GPU 启用",
+      "dualTracks": true
+    }
+  ],
+  "pipeline": {
+    "switchGames": 66153000,
+    "id": "v74-on-policy",
+    "note": "旧 SoloStone 管线在 66,153,000 局切换为 v74-on-policy 在线策略；面板不依赖 running=true。"
+  },
+  "current5190Snapshot": {
+    "eventsServed": 100,
+    "eventsOnDisk": 1896,
+    "totalGames": 8544,
+    "winrate": 0.15,
+    "rollingWinrate100": 0.1,
+    "ci95": { "lower": 0.0931, "upper": 0.2328 },
+    "entropyAvg": 1.5175,
+    "policyLossAvg": 0.2310,
+    "valueLossAvg": 0.1052,
+    "updateMsAvg": 13.2,
+    "weightsVersion": "v74-onpolicy-s66157659",
+    "lastEval": "5/60 胜 greedy（winrate 0.0833，CI 0.0361–0.1807）",
+    "opponents": { "score": 76, "mcts": 24 },
+    "gpuEnabled": false,
+    "gpuNote": "未启用/未采样（无 gpu-accel.json 或 status.gpu）",
+    "reanalysisRounds": 3,
+    "reanalysisSource": "training/v74/reanalysis/run-summary.json",
+    "note": "5190 磁盘静态文件已恢复；in-memory pid 36900 需用户确认后重启以载入服务端最新口径（lastEval 对象解包为 winrate）。事件由 G 训练进程持续写入。"
+  },
+  "artifacts": {
+    "server": "scripts/monitor-server.mjs",
+    "frontend": ["monitor/index.html", "monitor/progress.js", "monitor/style.css"],
+    "test": "scripts/monitor-test.mjs",
+    "shotScript": "scripts/live-policy-shot.mjs",
+    "docs": ["docs/live-monitor.md#10", "docs/v74-live-policy-panel.md"]
+  }
+}

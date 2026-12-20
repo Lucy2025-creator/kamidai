@@ -170,10 +170,10 @@ index 0000000..9615d94
 +}
 diff --git a/sim/HsBench/BenchObserver.cs b/sim/HsBench/BenchObserver.cs
 new file mode 100644
-index 0000000..a033354
+index 0000000..56a4713
 --- /dev/null
 +++ b/sim/HsBench/BenchObserver.cs
-@@ -0,0 +1,162 @@
+@@ -0,0 +1,247 @@
 +using SabberStoneCore.Enums;
 +using SabberStoneCore.Model;
 +using SabberStoneCore.Model.Entities;
@@ -182,6 +182,8 @@ index 0000000..a033354
 +
 +// ─────────────────────────────────────────────────────────────────────────────
 +// v7.1 公开观测构造（与 HsSim HiddenObserver 同口径，独立精简实现，不引用 HsSim 工程）。
++// v7.4 增补事实层：冻结/冲锋/突袭/潜行/剧毒/复生/免疫/就绪/死亡反击/战吼/法术派系/
++// 过载/尸体/疲劳/已打出历史/任务进度；仍只输出规则可见信息，不暴露对手隐藏区域。
 +//
 +// 合规：只输出对局双方规则可见信息；己方手牌完整列出，对手手牌/牌库仅给张数，
 +// 对手奥秘只给数量，绝不输出 cardId；任务/地标为公开实体，cardId 可公开。
@@ -195,12 +197,25 @@ index 0000000..a033354
 +    public string Type { get; set; }
 +    public int Atk { get; set; }
 +    public int Health { get; set; }
++    public bool Taunt { get; set; }
++    public bool DivineShield { get; set; }
++    public bool Rush { get; set; }
++    public bool Charge { get; set; }
++    public bool Lifesteal { get; set; }
++    public bool Poisonous { get; set; }
++    public bool Reborn { get; set; }
++    public bool Windfury { get; set; }
++    public bool Stealth { get; set; }
++    public bool Deathrattle { get; set; }
++    public bool BattleCry { get; set; }
++    public int SpellSchool { get; set; }
 +}
 +
 +public sealed class BenchObsMinion
 +{
 +    public string Id { get; set; }
 +    public string Name { get; set; }
++    public int Cost { get; set; }
 +    public int Atk { get; set; }
 +    public int Hp { get; set; }
 +    public bool Taunt { get; set; }
@@ -210,6 +225,17 @@ index 0000000..a033354
 +    public bool Windfury { get; set; }
 +    public bool Reborn { get; set; }
 +    public bool Stealth { get; set; }
++    public bool Frozen { get; set; }
++    public bool Charge { get; set; }
++    public bool Rush { get; set; }
++    public bool Immune { get; set; }
++    public bool CanAttack { get; set; }
++    public bool Deathrattle { get; set; }
++    public bool BattleCry { get; set; }
++    public int SpellPower { get; set; }
++    public bool Dormant { get; set; }
++    public bool Silenced { get; set; }
++    public int SpellSchool { get; set; }
 +}
 +
 +public sealed class BenchObsWeapon
@@ -223,6 +249,8 @@ index 0000000..a033354
 +    public string Id { get; set; }
 +    public string Name { get; set; }
 +    public bool Modern { get; set; }
++    public int Progress { get; set; }
++    public int ProgressTotal { get; set; }
 +}
 +
 +public sealed class BenchObsSide
@@ -231,13 +259,22 @@ index 0000000..a033354
 +    public int Hp { get; set; }
 +    public int Armor { get; set; }
 +    public int Mana { get; set; }
++    public int BaseMana { get; set; }
++    public int Fatigue { get; set; }
 +    public int HandCount { get; set; }
 +    public int DeckCount { get; set; }
 +    public int SecretCount { get; set; }
++    public int OverloadOwed { get; set; }
++    public int OverloadLocked { get; set; }
++    public int Corpses { get; set; }
 +    public BenchObsWeapon Weapon { get; set; }
 +    public List<BenchObsMinion> Board { get; set; } = new();
 +    public List<BenchObsQuest> Quests { get; set; } = new();
 +    public List<string> Locations { get; set; } = new();
++    // 本侧已打出牌的公开历史（按顺序）；对手侧不枚举手牌/牌库。
++    public List<string> Played { get; set; } = new();
++    // 己方牌库剩余 cardId（合规己方信息）；对手侧恒为空。
++    public List<string> Deck { get; set; } = new();
 +    // 己方手牌完整列出；对手侧恒为空（只保留 HandCount）。
 +    public List<BenchObsHandCard> Hand { get; set; } = new();
 +}
@@ -268,9 +305,14 @@ index 0000000..a033354
 +            Hp = hero.Health,
 +            Armor = hero.Armor,
 +            Mana = controller.RemainingMana,
++            BaseMana = controller.BaseMana,
++            Fatigue = hero.Fatigue,
 +            HandCount = controller.HandZone.Count,
 +            DeckCount = controller.DeckZone.Count,
 +            SecretCount = controller.SecretZone.Count,
++            OverloadOwed = controller.OverloadOwed,
++            OverloadLocked = controller.OverloadLocked,
++            Corpses = controller.GraveyardZone.Count,
 +            Weapon = hero.Weapon == null ? null : new BenchObsWeapon
 +            {
 +                Atk = hero.Weapon.AttackDamage,
@@ -290,15 +332,27 @@ index 0000000..a033354
 +            {
 +                Id = minion.Card.Id,
 +                Name = minion.Card.Name,
++                Cost = minion.Card.Cost,
 +                Atk = minion.AttackDamage,
 +                Hp = minion.Health,
 +                Taunt = minion.HasTaunt,
 +                DivineShield = minion.HasDivineShield,
-+                Lifesteal = minion[GameTag.LIFESTEAL] == 1,
-+                Poisonous = minion[GameTag.POISONOUS] == 1,
-+                Windfury = minion[GameTag.WINDFURY] == 1,
++                Lifesteal = minion.HasLifeSteal,
++                Poisonous = minion.Poisonous,
++                Windfury = minion.HasWindfury,
 +                Reborn = minion[GameTag.REBORN] == 1,
 +                Stealth = minion.HasStealth,
++                Frozen = minion.IsFrozen,
++                Charge = minion.HasCharge,
++                Rush = minion.IsRush,
++                Immune = minion.IsImmune,
++                CanAttack = minion.CanAttack,
++                Deathrattle = minion.HasDeathrattle,
++                BattleCry = minion.HasBattleCry,
++                SpellPower = minion.SpellPower,
++                Dormant = minion.IsDormant,
++                Silenced = minion.IsSilenced,
++                SpellSchool = minion[GameTag.SPELL_SCHOOL],
 +            });
 +        }
 +
@@ -308,6 +362,8 @@ index 0000000..a033354
 +                Id = controller.SecretZone.Quest.Card.Id,
 +                Name = controller.SecretZone.Quest.Card.Name,
 +                Modern = false,
++                Progress = controller.SecretZone.Quest[GameTag.QUEST_PROGRESS],
++                ProgressTotal = controller.SecretZone.Quest[GameTag.QUEST_PROGRESS_TOTAL],
 +            });
 +        foreach (var quest in controller.SecretZone.ModernQuests)
 +            side.Quests.Add(new BenchObsQuest
@@ -315,6 +371,8 @@ index 0000000..a033354
 +                Id = quest.Card.Id,
 +                Name = quest.Card.Name,
 +                Modern = true,
++                Progress = quest[GameTag.QUEST_PROGRESS],
++                ProgressTotal = quest[GameTag.QUEST_PROGRESS_TOTAL],
 +            });
 +
 +        if (includeHand)
@@ -329,7 +387,34 @@ index 0000000..a033354
 +                    Type = card.Card.Type.ToString(),
 +                    Atk = card.Card.ATK,
 +                    Health = card.Card.Health,
++                    Taunt = card.Card.Taunt,
++                    DivineShield = card.Card.DivineShield,
++                    Rush = card.Card.Rush,
++                    Charge = card.Card.Charge,
++                    Lifesteal = card.Card.LifeSteal,
++                    Poisonous = card.Card.Poisonous,
++                    Reborn = card[GameTag.REBORN] == 1,
++                    Windfury = card.Card.Windfury,
++                    Stealth = card.Card.Stealth,
++                    Deathrattle = card.Card.Deathrattle,
++                    BattleCry = card[GameTag.BATTLECRY] == 1,
++                    SpellSchool = card[GameTag.SPELL_SCHOOL],
 +                });
++            }
++        }
++        // 已打出完整序列（公开 PlayHistory）：SourceCard.Id，跳过无来源的回合事件。
++        foreach (var entry in controller.PlayHistory)
++        {
++            if (entry.SourceCard != null && !string.IsNullOrEmpty(entry.SourceCard.Id))
++                side.Played.Add(entry.SourceCard.Id);
++        }
++        // 己方牌库剩余 cardId（合规己方信息；对手侧不枚举）。
++        if (includeHand)
++        {
++            foreach (var entity in controller.DeckZone)
++            {
++                if (entity != null)
++                    side.Deck.Add(entity.Card.Id);
 +            }
 +        }
 +        // 对手手牌：刻意不枚举 HandZone，只保留 HandCount（上方）。
@@ -338,10 +423,10 @@ index 0000000..a033354
 +}
 diff --git a/sim/HsBench/BenchPolicies.cs b/sim/HsBench/BenchPolicies.cs
 new file mode 100644
-index 0000000..89f55fc
+index 0000000..e1e9dc7
 --- /dev/null
 +++ b/sim/HsBench/BenchPolicies.cs
-@@ -0,0 +1,277 @@
+@@ -0,0 +1,452 @@
 +using SabberStoneCore.Enums;
 +using SabberStoneCore.Model;
 +using SabberStoneCore.Model.Entities;
@@ -619,6 +704,181 @@ index 0000000..89f55fc
 +
 +    public int Choose(Game game, List<PlayerTask> legal, BenchRng rng) => rng.Index(legal.Count);
 +}
++
++// ─────────────────────────────────────────────────────────────────────────────
++// v7.4 强对手 1：UCT 强化版（两层展开 + 公开信息启发式 rollout + 终局判定）。
++// 与既有 MctsPolicy 的区别：根动作下再展开一层对手最优回复；rollout 终止即回传终局胜负，
++// 否则以 BoardEval 双端校正；UCB1 选择 + 固定 playout 预算。
++// 合规：只读取公开观测 + 己方手牌；rollout 双方均用贪心启发式，不读对手手牌/牌库/奥秘身份。
++// 局限：未做后验确定化、节点不复用跨局面；估值为公开信息启发式，非隐藏信息博弈求解。
++// ─────────────────────────────────────────────────────────────────────────────
++public sealed class UctStrongPolicy : IBenchPolicy
++{
++    private sealed class Child
++    {
++        public PlayerTask Task;
++        public int N;
++        public double Q;
++    }
++
++    public string Name => "uct-strong";
++    private readonly int _playouts;
++    private readonly int _depth;
++    private readonly double _ucbCoef;
++
++    public UctStrongPolicy(int playouts = 32, int depth = 10, double ucbCoef = 1.414)
++    {
++        _playouts = playouts;
++        _depth = depth;
++        _ucbCoef = ucbCoef;
++    }
++
++    public int Choose(Game game, List<PlayerTask> legal, BenchRng rng)
++    {
++        if (legal.Count <= 1) return 0;
++        int rootPlayerId = game.CurrentPlayer.PlayerId;
++        var children = legal.Select(t => new Child { Task = t }).ToList();
++
++        // 斩杀直选：本回合可直接击杀敌方英雄的动作优先。
++        int lethalIndex = FindLethal(game, legal);
++        if (lethalIndex >= 0) return lethalIndex;
++
++        for (int p = 0; p < _playouts; p++)
++        {
++            Child child = UcbSelect(children, p, rng);
++            Game clone = game.CloneExact(history: false);
++            if (!BenchGame.Process(clone, child.Task)) continue;
++
++            // 第二层：对手贪心回复（公开信息贪心），再进入 rollout。
++            if (clone.State != State.COMPLETE)
++            {
++                List<PlayerTask> oppLegal = BenchGame.Legal(clone);
++                if (oppLegal.Count > 0)
++                {
++                    int oppIdx = GreedyPolicy.Instance.Choose(clone, oppLegal, rng);
++                    BenchGame.Process(clone, oppLegal[oppIdx]);
++                }
++            }
++
++            double reward = Rollout(clone, rootPlayerId, rng);
++            child.N++;
++            child.Q += reward;
++        }
++
++        Child best = children.OrderByDescending(c => c.N > 0 ? c.Q / c.N : double.NegativeInfinity).First();
++        return children.IndexOf(best);
++    }
++
++    private static int FindLethal(Game game, List<PlayerTask> legal)
++    {
++        Controller opp = game.CurrentOpponent;
++        int faceAtk = 0;
++        foreach (PlayerTask t in legal)
++            if (t.Target == opp.Hero && t.Source is ICharacter attacker) faceAtk += attacker.Card.ATK;
++        if (faceAtk < opp.Hero.Health) return -1;
++        for (int i = 0; i < legal.Count; i++)
++            if (legal[i].Target == opp.Hero) return i;
++        return -1;
++    }
++
++    private Child UcbSelect(List<Child> children, int playout, BenchRng rng)
++    {
++        Child untried = children.FirstOrDefault(c => c.N == 0);
++        if (untried != null) return untried;
++        int parentN = children.Sum(c => c.N);
++        return children
++            .Select(c => new { c, ucb = c.Q / c.N + _ucbCoef * Math.Sqrt(2 * Math.Log(Math.Max(1, parentN)) / c.N) })
++            .OrderByDescending(x => x.ucb)
++            .First().c;
++    }
++
++    private double Rollout(Game game, int rootPlayerId, BenchRng rng)
++    {
++        for (int d = 0; d < _depth && game.State != State.COMPLETE; d++)
++        {
++            List<PlayerTask> legal = BenchGame.Legal(game);
++            if (legal.Count == 0) break;
++            int idx = GreedyPolicy.Instance.Choose(game, legal, rng);
++            if (!BenchGame.Process(game, legal[idx])) break;
++        }
++        if (game.State == State.COMPLETE) return BoardEval.Terminal(game, rootPlayerId);
++        double score = BoardEval.Score(game, game.CurrentPlayer);
++        return game.CurrentPlayer.PlayerId == rootPlayerId ? Math.Tanh(score / 24.0) : -Math.Tanh(score / 24.0);
++    }
++}
++
++// ─────────────────────────────────────────────────────────────────────────────
++// v7.4 强对手 2：动态前瞻（2-ply minimax）。
++// 根动作克隆局面 → 对手贪心最优回复 → 叶子按公开信息 BoardEval 评分；
++// 取对手回复后对我方最有利的根动作（对手在贪心口径下最大化其自身盘面）。
++// 合规：不枚举对手手牌/牌库/奥秘 cardId；估值为公开信息启发式。
++// ─────────────────────────────────────────────────────────────────────────────
++public sealed class LookaheadPolicy : IBenchPolicy
++{
++    public string Name => "lookahead";
++
++    public int Choose(Game game, List<PlayerTask> legal, BenchRng rng)
++    {
++        if (legal.Count <= 1) return 0;
++        int rootPlayerId = game.CurrentPlayer.PlayerId;
++
++        int lethalIndex = UctStrongPolicyLethal(game, legal);
++        if (lethalIndex >= 0) return lethalIndex;
++
++        double baseScore = BoardEval.Score(game, game.CurrentPlayer);
++        double best = double.NegativeInfinity;
++        int bestIndex = 0;
++
++        for (int i = 0; i < legal.Count; i++)
++        {
++            PlayerTask t = legal[i];
++            double score;
++            if (t.PlayerTaskType == PlayerTaskType.END_TURN)
++            {
++                score = baseScore;
++            }
++            else
++            {
++                Game clone = game.CloneExact(history: false);
++                if (!BenchGame.Process(clone, t)) { score = double.NegativeInfinity; }
++                else if (clone.State == State.COMPLETE)
++                {
++                    score = BoardEval.Terminal(clone, rootPlayerId);
++                }
++                else
++                {
++                    // 对手贪心回复：回复后盘面分对我方而言取反（对手视角最大化 = 我方视角最小化）。
++                    List<PlayerTask> oppLegal = BenchGame.Legal(clone);
++                    if (oppLegal.Count > 0)
++                    {
++                        int oppIdx = GreedyPolicy.Instance.Choose(clone, oppLegal, rng);
++                        BenchGame.Process(clone, oppLegal[oppIdx]);
++                    }
++                    if (clone.State == State.COMPLETE) score = BoardEval.Terminal(clone, rootPlayerId);
++                    else
++                    {
++                        double leaf = BoardEval.Score(clone, clone.CurrentPlayer);
++                        score = clone.CurrentPlayer.PlayerId == rootPlayerId ? leaf : -leaf;
++                    }
++                }
++            }
++            if (score > best) { best = score; bestIndex = i; }
++        }
++        return bestIndex;
++    }
++
++    private static int UctStrongPolicyLethal(Game game, List<PlayerTask> legal)
++    {
++        Controller opp = game.CurrentOpponent;
++        int faceAtk = 0;
++        foreach (PlayerTask t in legal)
++            if (t.Target == opp.Hero && t.Source is ICharacter attacker) faceAtk += attacker.Card.ATK;
++        if (faceAtk < opp.Hero.Health) return -1;
++        for (int i = 0; i < legal.Count; i++)
++            if (legal[i].Target == opp.Hero) return i;
++        return -1;
++    }
++}
 diff --git a/sim/HsBench/BenchRng.cs b/sim/HsBench/BenchRng.cs
 new file mode 100644
 index 0000000..73d12d1
@@ -653,10 +913,10 @@ index 0000000..73d12d1
 +}
 diff --git a/sim/HsBench/BenchRunner.cs b/sim/HsBench/BenchRunner.cs
 new file mode 100644
-index 0000000..9984e59
+index 0000000..1925266
 --- /dev/null
 +++ b/sim/HsBench/BenchRunner.cs
-@@ -0,0 +1,206 @@
+@@ -0,0 +1,208 @@
 +using System.Collections.Concurrent;
 +using System.Diagnostics;
 +using System.Text.Json;
@@ -713,6 +973,8 @@ index 0000000..9984e59
 +            "greedy" => GreedyPolicy.Instance,
 +            "score" => new ScorePolicy(),
 +            "mcts" => new MctsPolicy(),
++            "uct-strong" => new UctStrongPolicy(),
++            "lookahead" => new LookaheadPolicy(),
 +            // v7.1：model 策略经 ModelBridge 长驻 Node 子进程做真实模型评分选择，不再回退 score。
 +            // 我方/对方模型各持独立 bridge（可加载不同权重 / 策略模式）。
 +            "model" => new ModelPolicy(bridge),
@@ -1380,7 +1642,7 @@ index 0000000..af498b7
 +}
 diff --git a/sim/HsBench/Program.cs b/sim/HsBench/Program.cs
 new file mode 100644
-index 0000000..d74c0f8
+index 0000000..f9b30ae
 --- /dev/null
 +++ b/sim/HsBench/Program.cs
 @@ -0,0 +1,87 @@
@@ -1397,7 +1659,7 @@ index 0000000..d74c0f8
 +        CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
 +        try
 +        {
-+            if (args.Length == 0) throw new ArgumentException("usage: HsBench bench [--suite classic] [--decks all|id,id] [--games N] [--pairs|--no-pairs] [--our-policy random|greedy|score|mcts|model] [--opponent random|greedy|score|mcts] [--seed-start S] [--workers W] [--weights <path>] [--node <exe>] [--root <dir>] [--out <json>]");
++            if (args.Length == 0) throw new ArgumentException("usage: HsBench bench [--suite classic] [--decks all|id,id] [--games N] [--pairs|--no-pairs] [--our-policy random|greedy|score|mcts|uct-strong|lookahead|model] [--opponent random|greedy|score|mcts|uct-strong|lookahead] [--seed-start S] [--workers W] [--weights <path>] [--node <exe>] [--root <dir>] [--out <json>]");
 +
 +            string command = args[0];
 +            var options = Parse(args[1..]);
@@ -1733,10 +1995,10 @@ index 0000000..49e4a7c
 +}
 diff --git a/sim/HsSim/HiddenObserver.cs b/sim/HsSim/HiddenObserver.cs
 new file mode 100644
-index 0000000..d86352e
+index 0000000..b8b826a
 --- /dev/null
 +++ b/sim/HsSim/HiddenObserver.cs
-@@ -0,0 +1,250 @@
+@@ -0,0 +1,260 @@
 +using SabberStoneCore.Enums;
 +using SabberStoneCore.Model;
 +using SabberStoneCore.Model.Entities;
@@ -1798,6 +2060,16 @@ index 0000000..d86352e
 +    public string TargetId { get; set; }
 +    public string TargetName { get; set; }
 +    public string ChooseOne { get; set; }
++}
++
++// v74：单候选决策明细（动作 + 盘面评分 + 归一化价值 + 搜索深度 + 耗时）。
++public sealed class ObsCandidate
++{
++    public ObsAction Action { get; set; }
++    public double Score { get; set; }
++    public double Value { get; set; }
++    public int Depth { get; set; }
++    public long LatencyMs { get; set; }
 +}
 +
 +public static class ActionObserver
@@ -1989,10 +2261,11 @@ index 0000000..d86352e
 +}
 diff --git a/sim/HsSim/HiddenPolicies.cs b/sim/HsSim/HiddenPolicies.cs
 new file mode 100644
-index 0000000..89cdc5b
+index 0000000..08c478f
 --- /dev/null
 +++ b/sim/HsSim/HiddenPolicies.cs
-@@ -0,0 +1,176 @@
+@@ -0,0 +1,212 @@
++using System.Diagnostics;
 +using SabberStoneCore.Enums;
 +using SabberStoneCore.Model;
 +using SabberStoneCore.Model.Entities;
@@ -2104,6 +2377,41 @@ index 0000000..89cdc5b
 +        }
 +        return bestIndex;
 +    }
++
++    // v74：对全部合法候选做 1-ply 盘面评分，返回带 score/value/depth/latencyMs 的候选明细。
++    // 与 Choose 同口径：克隆局面做公开信息盘面评估；value = tanh(评分增量/24)。
++    public static List<ObsCandidate> Evaluate(Game game, List<PlayerTask> legal)
++    {
++        double baseScore = HiddenBoardEval.Score(game, game.CurrentPlayer);
++        var list = new List<ObsCandidate>();
++        foreach (PlayerTask t in legal)
++        {
++            var sw = Stopwatch.StartNew();
++            double score;
++            if (t.PlayerTaskType == PlayerTaskType.END_TURN)
++            {
++                score = baseScore;
++            }
++            else
++            {
++                Game clone = game.CloneExact(history: false);
++                if (!Simulation.Process(clone, t)) score = double.NegativeInfinity;
++                else score = HiddenBoardEval.Score(clone, clone.CurrentPlayer);
++            }
++            sw.Stop();
++            double delta = double.IsInfinity(score) ? -1000 : score - baseScore;
++            double value = Math.Tanh(delta / 24.0);
++            list.Add(new ObsCandidate
++            {
++                Action = ActionObserver.Of(t),
++                Score = Math.Round(score, 3),
++                Value = Math.Round(value, 4),
++                Depth = 1,
++                LatencyMs = sw.ElapsedMilliseconds,
++            });
++        }
++        return list;
++    }
 +}
 +
 +// 简化 MCTS（UCT + 公开信息启发式 rollout，固定预算）。
@@ -2171,12 +2479,14 @@ index 0000000..89cdc5b
 +}
 diff --git a/sim/HsSim/HiddenRunner.cs b/sim/HsSim/HiddenRunner.cs
 new file mode 100644
-index 0000000..26ee3e2
+index 0000000..0b20fc6
 --- /dev/null
 +++ b/sim/HsSim/HiddenRunner.cs
-@@ -0,0 +1,492 @@
+@@ -0,0 +1,512 @@
 +using System.Collections.Concurrent;
++using System.Collections.Generic;
 +using System.Diagnostics;
++using System.Linq;
 +using System.Text;
 +using System.Text.Json;
 +using SabberStoneCore.Enums;
@@ -2445,6 +2755,20 @@ index 0000000..26ee3e2
 +                if (index < 0 || index >= legal.Count) throw new InvariantException("replay.illegal", $"action {step}");
 +                PlayerTask task = legal[index];
 +
++                // v74：score 策略对全部合法候选做 1-ply 评分，落盘 candidates + 所选 value/depth/latencyMs；
++                // oracle 策略的候选明细由 JS 决策对象（decision）透传，这里不重复计算。
++                List<ObsCandidate> candidates = null;
++                double? chosenValue = null;
++                int? chosenDepth = null;
++                long? chosenLatencyMs = null;
++                if (spec.Policy == "score")
++                {
++                    try { candidates = HiddenScorePolicy.Evaluate(game, legal); }
++                    catch (Exception evalError) { Console.Error.WriteLine($"[hidden] eval: {evalError.Message}"); candidates = null; }
++                    var chosen = candidates?.ElementAtOrDefault(index);
++                    if (chosen != null) { chosenValue = chosen.Value; chosenDepth = chosen.Depth; chosenLatencyMs = chosen.LatencyMs; }
++                }
++
 +                // 决策点：写出公开观测 + 所选动作/合法候选（监督信号）+ 模型决策明细（oracle 策略）。
 +                if (lines != null)
 +                {
@@ -2458,6 +2782,10 @@ index 0000000..26ee3e2
 +                        actionIndex = index,
 +                        chosenAction = ActionObserver.Of(task),
 +                        legalActions = ActionObserver.OfMany(legal),
++                        candidates,
++                        chosenValue,
++                        chosenDepth,
++                        chosenLatencyMs,
 +                        obs,
 +                        truth,
 +                        decision = hasOracleDecision ? oracleDecision : (object)null,

@@ -420,3 +420,81 @@ canvas { width: 100%; height: 180px; display: block; }
   .sc-cards { grid-template-columns: 1fr; }
 }
 
+/* ================= v7.4 在线策略分布实时学习 ================= */
+.live-policy-panel {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px;
+  max-width: 1500px; margin: 14px auto; padding: 0 18px;
+}
+.lp-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.lp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.lp-head h3 { margin: 0; font-size: 13px; color: var(--muted); }
+.badge.lp-on { color: #6fc98a; border-color: rgba(111,201,138,.4); }
+.badge.lp-paused { color: #e0a45c; border-color: rgba(224,164,92,.4); }
+.badge.lp-off { color: var(--muted); }
+
+.lp-summary { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; margin-bottom: 10px; }
+.lp-kv { display: inline-flex; gap: 4px; align-items: baseline; }
+.lp-kv b { color: var(--text); font-weight: 600; }
+.lp-opps { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.lp-opp { font-size: 11px; color: var(--text); }
+.lp-ud { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; }
+
+.lp-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+.lp-chart-box { min-width: 0; }
+.lp-chart-box h4 { margin: 0 0 6px; font-size: 11px; color: var(--muted); font-weight: 500; }
+.lp-chart-box canvas { width: 100%; height: 150px; display: block; }
+
+.lp-events { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; min-width: 0; }
+.lp-row {
+  display: grid; grid-template-columns: 46px 1fr 48px 56px; gap: 6px;
+  font-size: 11px; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,.06); align-items: center;
+}
+.lp-row:last-child { border-bottom: 0; }
+.lp-ep { color: var(--muted); }
+.lp-opp-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-res { text-align: center; font-weight: 600; }
+.lp-reward { text-align: right; font-variant-numeric: tabular-nums; }
+.lp-sub { grid-column: 1 / -1; font-size: 10px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.lp-ablation { margin-top: 10px; }
+.lp-ab-head { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+.lp-ab-summary { font-size: 11px; color: var(--text); margin-bottom: 8px; }
+.lp-ab-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.lp-ab-card { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.lp-ab-name { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.lp-ab-meta { font-size: 11px; color: var(--muted); }
+.lp-ab-note { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+/* GPU / 双轨 / 离线再分析 */
+.lp-gpu { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; margin-bottom: 10px; }
+.lp-dual { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.dual-row { min-width: 0; }
+.dual-head { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; margin-bottom: 5px; }
+.dual-head span { color: var(--muted); }
+.dual-head b { color: var(--text); font-variant-numeric: tabular-nums; }
+.dual-pipe { font-size: 10px; margin-top: 2px; }
+
+.lp-reanalysis { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ra-collection { font-size: 11px; line-height: 1.7; }
+.ra-table { display: flex; flex-direction: column; gap: 4px; }
+.ra-row {
+  display: grid; grid-template-columns: 1.5fr .6fr .8fr .6fr .6fr .8fr .7fr;
+  gap: 6px; font-size: 10px; padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,.06);
+  align-items: center;
+}
+.ra-row.head { color: var(--muted); font-size: 9px; border-bottom: 1px solid var(--line); }
+.ra-row:last-child { border-bottom: 0; }
+.ra-gate { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.ra-gate-head { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.ra-gate-row { display: grid; grid-template-columns: 1.2fr 1fr .8fr 1fr; gap: 6px; font-size: 10px; padding: 3px 0; align-items: center; }
+.ra-src { font-size: 10px; }
+
+@media (max-width: 900px) {
+  .live-policy-panel { grid-template-columns: 1fr; padding: 0 10px; margin: 10px auto; }
+  .lp-charts { grid-template-columns: 1fr; }
+  .lp-row { grid-template-columns: 42px 1fr 42px 52px; font-size: 10px; }
+  .ra-row { grid-template-columns: 1.4fr .55fr .7fr .55fr .55fr .7fr .65fr; font-size: 9px; gap: 4px; }
+  .ra-gate-row { grid-template-columns: 1.2fr 1fr .8fr 1fr; font-size: 9px; }
+  .lp-ab-cards { grid-template-columns: 1fr; }
+}
+

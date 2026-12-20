@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "blockedRepositories": [
+    {
+      "repo": "adockhorn/HearthstoneAICompetition",
+      "commit": "c73d7a732279f78e1c22ce87fd1ec7e79c2f1c41",
+      "date": "2020-06-29",
+      "reason": "legacy .NET Framework + 2020 老 core 分叉，无 .NET 10 target"
+    },
+    {
+      "repo": "arhow/SabberStoneCoreAi",
+      "commit": "0e0979086a90451840e4e196970064ecdf2854b9",
+      "date": "2019-09-06",
+      "reason": "老 SabberStone API 耦合"
+    },
+    {
+      "repo": "hwulfmeyer/HearthstoneAICompetition2018",
+      "commit": "502c86b226b41079325a1a73c134ef552107340a",
+      "date": "2018-06-28",
+      "reason": "2018 legacy 工程，卡池/规则版本差距大"
+    },
+    {
+      "repo": "peter1591/hearthstone-ai",
+      "commit": "c868b2a532c23ec4ff77b4f88f2ae37208416e8a",
+      "date": "2018-03-02",
+      "reason": "C# agents 绑定自研 C++ 引擎（tiny-dnn）"
+    }
+  ],
+  "unavailableAlgorithms": [
+    {
+      "name": "SebastianMiller Dynamic Lookahead",
+      "reason": "公开参考源码不可得"
+    },
+    {
+      "name": "BotPredatorMCTS",
+      "reason": "公开参考源码不可得"
+    },
+    {
+      "name": "UCTHunter (peter1591 同名 C# 类)",
+      "reason": "公开参考源码不可得"
+    }
+  ],
+  "note": "uct-strong / lookahead 为本仓库独立实现的公开算法，未移植上述仓库代码。"
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "kamidai-v74-gpu/1",
+  "generatedAt": "2026-12-20T22:55:00+08:00",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "memoryTotalMiB": 16303,
+    "driver": "621.47",
+    "computeCapability": "12.0",
+    "arch": "Blackwell sm_120",
+    "baseline": { "util": 4.0, "memMiB": 1828.0, "tempC": 58.44, "powerW": 81.97 }
+  },
+  "pythonEnvs": [
+    {
+      "label": "base Py312",
+      "python": "3.12.10",
+      "path": "C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312",
+      "torch": "2.15.0+cpu",
+      "cudaAvailable": false,
+      "notes": "ORT 1.32.0（Azure/CPU provider）；numpy 2.5.4；torch 依赖（filelock/typing-extensions/sympy/networkx/jinja2/fsspec/mpmath/markupsafe/setuptools）齐备，供 torch-cuda-venv 继承。"
+    },
+    {
+      "label": "PATH default python",
+      "python": "3.13.16",
+      "torch": "未安装",
+      "cudaAvailable": false
+    },
+    {
+      "label": "torch-cuda-venv",
+      "python": "3.12.10",
+      "path": ".tmp/torch-cuda-venv",
+      "torch": "2.10.0+cu128",
+      "cudaAvailable": true,
+      "notes": "include-system-site-packages=true，torch 本体装入 venv site-packages，依赖继承基础 Py312。"
+    }
+  ],
+  "ort": {
+    "base": { "version": "1.32.0", "providers": ["AzureExecutionProvider", "CPUExecutionProvider"] },
+    "dmlVenv": {
+      "path": ".tmp/ort-dml-venv",
+      "onnxruntimeDirectml": "1.24.4",
+      "onnx": "1.24.0",
+      "mlDtypes": "0.7.0",
+      "providers": ["DmlExecutionProvider", "CPUExecutionProvider"],
+      "note": "DX12 离载，不经 CUDA toolkit；仅前向，不承担训练反向。"
+    }
+  },
+  "cudaTorch": {
+    "installed": true,
+    "venv": ".tmp/torch-cuda-venv",
+    "torch": "2.10.0+cu128",
+    "wheel": ".tmp/torch-2.10.0+cu128-cp312-cp312-win_amd64.whl",
+    "wheelSizeBytes": 2867409626,
+    "install": {
+      "commands": [
+        "python -m venv .tmp/torch-cuda-venv",
+        "# pyvenv.cfg: include-system-site-packages = true（继承基础 Py312 依赖）",
+        ".tmp/torch-cuda-venv/Scripts/python.exe -m pip install --no-deps --no-index --force-reinstall .tmp/torch-2.10.0+cu128-cp312-cp312-win_amd64.whl"
+      ],
+      "depsSource": "继承基础 Py312：filelock 4.2.4 / typing-extensions 4.16.0 / sympy 1.14.0 / networkx 3.7 / Jinja2 3.1.6 / fsspec 2026.9.0 / mpmath 1.3.0 / MarkupSafe 3.0.3 / setuptools 78.1.0",
+      "warnings": [
+        "zipfile.testzip() 对重组 wheel 报 EOFError/central directory 告警；pip --no-deps 安装成功，import torch 与 CUDA 算子实测通过。",
+        "venv site-packages 残留 ~orch / ~orch-2.10.0+cu128.dist-info / ~unctorch 临时目录（上次中断安装遗留），不影响本次导入。"
+      ]
+    },
+    "verification": {
+      "script": ".tmp/v74-torch-cuda-check.py",
+      "cudaAvailable": true,
+      "deviceCount": 1,
+      "deviceName": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "capability": "12.0",
+      "matmul": { "shape": [4096, 512], "meanMs": 0.229, "note": "预热 5 次后 30 次均值" },
+      "forwardBackward": { "ok": true, "loss": 2.8045, "memAllocMiB": 43.4, "net": "Linear(20,128)-Tanh-Linear(128,16), batch 512, cross-entropy + backward + Adam step" },
+      "gpuSampling": {
+        "samples": 65,
+        "utilMean": 19.23,
+        "utilMax": 75.0,
+        "memMaxMiB": 2097.0,
+        "after": { "util": 60.0, "memMiB": 1950.0, "tempC": 64.94, "powerW": 144.76 }
+      },
+      "note": "持续 6 秒 matmul 负载下均值利用率 19.23%、峰值 75%；小矩阵 kernel 仍偏小，完整策略-价值网络负载下利用率会上升。"
+    }
+  },
+  "installAttempts": [
+    {
+      "flavor": "cu128",
+      "torch": "2.10.0+cu128",
+      "wheel": "torch-2.10.0+cu128-cp312-cp312-win_amd64.whl",
+      "sizeMB": 2867.4,
+      "mirror": "https://s3.jcloud.sjtu.edu.cn/899a892efef34b1b944a19981040f55b-oss01/pytorch-wheels/cu128/",
+      "originalBlocker": "pytorch CDN（download-r2.pytorch.org）20MB Range GET 65.5s，0.31 MB/s，整包约 154 分钟，超出时间盒",
+      "resolution": "分段多线程下载到 .tmp/torch_parts（342 段），重组 wheel 后离线装入 torch-cuda-venv；CUDA 实测通过",
+      "result": "installed-and-verified"
+    },
+    {
+      "flavor": "cu126",
+      "torch": "2.6.0–2.14.1 cp312 win_amd64",
+      "sizeNote": "同属 2.5GB+ 量级，带宽下不可完成",
+      "result": "not-attempted"
+    },
+    {
+      "flavor": "cu124",
+      "torch": "2.4.0–2.6.0 cp312 win",
+      "result": "rejected",
+      "note": "cu124 官方不支持 Blackwell sm_120，即使装成也可能无法起 CUDA kernel。"
+    },
+    {
+      "flavor": "ORT-GPU EP",
+      "result": "blocked",
+      "note": "onnxruntime-gpu 需系统 CUDA 12.8 + cuDNN 9；本机无 nvcc/CUDA toolkit，暂不可用。"
+    }
+  ],
+  "sidecarSmoke": {
+    "script": "training/v73/sidecar/sidecar.mjs",
+    "command": "node training/v73/sidecar/sidecar.mjs --input .tmp/v73-solo-test/orchestrator/obs-stream/obs-b0000000.jsonl --output .tmp/v74-sidecar-smoke.jsonl --limit 20",
+    "records": 20,
+    "mode": "cpu-pure-js",
+    "note": "侧车为纯 JS，不依赖 torch；GPU 化落点是 Python policy_server / train_value_policy。"
+  },
+  "blockers": [
+    "系统 CUDA toolkit（nvcc）未安装；ORT-GPU EP 暂不可用，GPU 前向走 DirectML，训练反向走 CUDA torch venv。",
+    "DML EP 仅前向；策略/价值网络反向传播、AMP/Tensor Core 训练在 CUDA torch 环境完成。",
+    "本轮未跑 on-policy 产线对局；局/秒、每局耗时、第三方对局胜率留空，不伪造。",
+    "小 MLP kernel 偏小，GPU 利用率不代表完整策略-价值网络负载。"
+  ],
+  "nextSteps": [
+    "train_value_policy.py 在 .tmp/torch-cuda-venv 下以 --device cuda 跑真实回放训练；启用 --amp 走 float16/Tensor Core。",
+    "policy_server 接入 CUDA EP 路径（ORT-GPU 待 toolkit）；当前 DML 前向 + CUDA 训练组合。",
+    "多 worker 并发队列后再启用跨决策攒批重叠；pin_memory / DataLoader 预取在 CUDA 就绪后补齐。",
+    "网络通畅时段可补装系统 CUDA 12.8 + cuDNN 9，解锁 onnxruntime-gpu 与原生编译。"
+  ],
+  "recovery": {
+    "note": "本批 env/gpu/scripts 文件为恢复轮重建；三份 docs（v74-env-upgrade / v74-gpu-acceleration / v74-more-open-source-ai）与 .tmp 内 venv、wheel、分段下载制品幸存。"
+  }
+}

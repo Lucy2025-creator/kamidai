@@ -191,45 +191,92 @@ function wilson(p, n, z = 1.96) {
 
 // ---------------------------------------------------------------------------
 // 候选动作启发式评分（只读己方手牌 + 公开场面；不做深度 rollout）
+// v74：任务类型分支对齐 SoloStone PlayerTaskType / ChoiceAction，
+// 每个候选返回 score / winrate / reason / source；无法精确评估的类型给诚实中性分并标 source。
 // ---------------------------------------------------------------------------
+function winrateFromScore(score) {
+  const w = 0.5 + Number(score) * 0.06;
+  return Math.min(0.95, Math.max(0.05, +w.toFixed(4)));
+}
+
 function scoreAction(a, meBoard, meHand, foeBoard, foeHp) {
   const type = a && a.type;
   const atkOf = (id) => {
     const u = meBoard.find((b) => b.cardId === id);
     return u ? u.atk : 0;
   };
+  const out = (score, reason, source = 'heuristic') => ({
+    score: +Number(score).toFixed(4),
+    winrate: winrateFromScore(score),
+    reason,
+    source,
+  });
   switch (type) {
     case 'END_TURN':
-      return { score: 0.15, reason: 'end turn' };
+      return out(0.15, 'end turn');
     case 'HERO_POWER':
-      return { score: 1.55, reason: 'hero power' };
+      return out(1.55, 'hero power');
     case 'MINION_ATTACK': {
       const atk = atkOf(a.sourceId);
       if (String(a.targetId || '').startsWith('HERO')) {
         const lethal = atk >= foeHp;
-        return { score: 1.35 + atk * 0.45 + (lethal ? 30 : 0), reason: lethal ? 'lethal on hero' : 'attack hero' };
+        return out(1.35 + atk * 0.45 + (lethal ? 30 : 0), lethal ? 'lethal on hero' : 'attack hero');
       }
       const fu = foeBoard.find((b) => b.cardId === a.targetId);
-      if (!fu) return { score: 0.5, reason: 'target minion not on board' };
+      if (!fu) return out(0.5, 'target minion not on board');
       const lethal = atk >= fu.hp;
       const dies = fu.atk >= atk;
       const s = 1.0 + atk * 0.28 + (lethal ? 1.65 : 0) - (dies ? 1.25 : 0)
         + (fu.kw?.taunt ? 0.55 : 0) + fu.atk * 0.22;
-      return { score: s, reason: lethal ? 'trade lethal' : 'trade minion' };
+      return out(s, lethal ? 'trade lethal' : 'trade minion');
+    }
+    case 'HERO_ATTACK': {
+      // 英雄（武器）攻击：场面攻取自己方武器/英雄攻击力
+      const atk = Number(a.attacker?.atk) || Number(meBoard.reduce((s, u) => s + u.atk, 0)) * 0.4 || 1;
+      if (String(a.targetId || '').startsWith('HERO') || a.target?.type === 'hero') {
+        const lethal = atk >= foeHp;
+        return out(1.2 + atk * 0.4 + (lethal ? 30 : 0), lethal ? 'lethal on hero' : 'hero attack hero');
+      }
+      const fu = foeBoard.find((b) => b.cardId === a.targetId);
+      if (!fu) return out(0.5, 'hero attack minion target not on board');
+      const lethal = atk >= fu.hp;
+      return out(0.9 + atk * 0.26 + (lethal ? 1.5 : 0), lethal ? 'hero attack trade lethal' : 'hero attack trade');
     }
     case 'PLAY_CARD': {
       const c = meHand.find((h) => h.cardId === a.sourceId);
-      if (!c) return { score: 0.5, reason: 'card not in own hand' };
+      if (!c) return out(0.5, 'card not in own hand');
       const cr = Number(cardRating(c.cardId)) || 2.2;
       let s;
       if (c.type === 'MINION') s = 1.35 + Math.min(6, cr * 0.34) + c.atk * 0.32 + c.hp * 0.22;
       else if (c.type === 'WEAPON') s = 1.2 + c.atk * 0.55;
       else s = 1.15 + Math.min(6, cr * 0.36);
       if (String(a.targetId || '').startsWith('HERO')) s += 0.35;
-      return { score: s, reason: c.type || 'play' };
+      return out(s, c.type || 'play');
     }
+    case 'TRADE_CARD':
+      return out(-0.6, 'tradeable card: return to deck and draw', 'heuristic');
+    case 'PREPARE_CARD':
+      return out(0.4, 'prepare/forge card: upgrade in hand', 'heuristic');
+    case 'FORGE':
+      return out(0.4, 'forge card: upgrade in hand', 'heuristic');
+    case 'ACTIVATE_LOCATION':
+      return out(1.2, 'activate location: trigger location effect', 'heuristic');
+    case 'ACTIVATE_OLD_GOD':
+      return out(1.1, 'activate old god: meet component and activate', 'heuristic');
+    case 'CONCEDE':
+      return out(-2.0, 'concede (fallback decision; avoid unless lost)', 'heuristic');
+    case 'CHOOSE':
+      return out(1.0, 'choose one branch option', 'heuristic');
+    case 'MULLIGAN':
+      return out(a.option === 'keep' ? 1.2 : -0.4, a.option === 'keep' ? 'mulligan keep' : 'mulligan swap');
+    case 'DISCOVER':
+      return out(1.0, 'discover offer: pick one of three', 'heuristic');
+    case 'REWIND':
+      return out(0.6, 'rewind choice: pick entity to rewind', 'heuristic');
+    case 'DREDGE':
+      return out(0.6, 'dredge choice: pick one from deck bottom', 'heuristic');
     default:
-      return { score: 0.5, reason: 'unknown action type' };
+      return out(0.5, 'unknown action type', 'heuristic-fallback');
   }
 }
 
@@ -338,6 +385,7 @@ export function analyze(rawInput, opts) {
     const meHand = mapOwnHand(me.hand);
     const foeBoard = mapBoard(foe.board);
     const scored = legal.map((a) => {
+      const tCand = Date.now();
       const r = scoreAction(a, meBoard, meHand, foeBoard, Number(foe.hp) || 0);
       return {
         action: {
@@ -346,9 +394,15 @@ export function analyze(rawInput, opts) {
           sourceName: a.sourceName || null,
           targetId: a.targetId || null,
           targetName: a.targetName || null,
+          option: a.option ?? null,
+          chooseOne: a.chooseOne ?? null,
         },
-        score: +r.score.toFixed(4),
+        score: r.score,
+        winrate: r.winrate,
         reason: r.reason,
+        source: r.source,
+        depth: 1,
+        latencyMs: Date.now() - tCand,
       };
     });
     scored.sort((x, y) => y.score - x.score);

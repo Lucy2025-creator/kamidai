@@ -1,0 +1,78 @@
+{
+  "schema": "kamidai-v74-cuda-bench/1",
+  "generatedAt": "2026-12-20T22:52:54+0800",
+  "torch": "2.10.0+cu128",
+  "cudaCompiled": "12.8",
+  "cudaAvailable": true,
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "deviceCapability": "12.0",
+  "totalMemoryMiB": 16276,
+  "inferCPU": {
+    "device": "cpu",
+    "batch": 2048,
+    "iters": 300,
+    "seconds": 0.3372,
+    "samplesPerSec": 1822129.4,
+    "msPerStep": 1.124
+  },
+  "inferCUDA": {
+    "device": "cuda",
+    "batch": 2048,
+    "iters": 300,
+    "seconds": 0.0439,
+    "samplesPerSec": 13989835.5,
+    "msPerStep": 0.146
+  },
+  "inferSpeedup": 7.68,
+  "trainCPU": {
+    "device": "cpu",
+    "batch": 1024,
+    "iters": 60,
+    "amp": false,
+    "seconds": 0.265,
+    "samplesPerSec": 231858.8,
+    "msPerStep": 4.416
+  },
+  "trainCUDA_fp32": {
+    "device": "cuda",
+    "batch": 1024,
+    "iters": 300,
+    "amp": false,
+    "seconds": 0.7029,
+    "samplesPerSec": 437040.2,
+    "msPerStep": 2.343
+  },
+  "trainCUDA_amp16": {
+    "device": "cuda",
+    "batch": 1024,
+    "iters": 300,
+    "amp": true,
+    "seconds": 0.9966,
+    "samplesPerSec": 308260.3,
+    "msPerStep": 3.322
+  },
+  "gpuUtil": {
+    "samples": 41,
+    "meanPct": 10.07,
+    "peakPct": 21,
+    "memPeakMiB": 2023
+  },
+  "trainSpeedup_fp32": 1.88,
+  "trainSpeedup_amp16": 1.33,
+  "peakMemoryMiB": 23.6,
+  "heavyTrainCUDA_amp16": {
+    "device": "cuda",
+    "batch": 32768,
+    "iters": 800,
+    "amp": true,
+    "seconds": 5.972,
+    "samplesPerSec": 4503210.5,
+    "msPerStep": 7.277,
+    "gpuUtil": {
+      "samples": 56,
+      "meanPct": 82.64,
+      "peakPct": 87,
+      "memPeakMiB": 2178
+    }
+  }
+}

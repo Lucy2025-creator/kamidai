@@ -1,0 +1,200 @@
+{
+  "schema": "kamidai-v74-gpu-accel/1",
+  "generatedAt": "2026-12-20T22:55:00+08:00",
+  "device": {
+    "detected": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "memoryTotalMiB": 16303,
+    "driver": "621.47",
+    "computeCapability": "12.0",
+    "arch": "Blackwell sm_120",
+    "cudaTorchAvailable": true,
+    "cudaToolkitInstalled": false,
+    "ortProvidersBase": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "ortDmlVenv": ".tmp/ort-dml-venv",
+    "ortDmlVersion": "onnxruntime-directml 1.24.4",
+    "ortDmlProviders": [
+      "DmlExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "cudaTorch": "2.10.0+cu128 (installed in .tmp/torch-cuda-venv from SJTU mirror, wheel 2,867,409,626 bytes)",
+    "cudaTorchVenv": ".tmp/torch-cuda-venv"
+  },
+  "acceleration": {
+    "crossWorkerBatching": {
+      "status": "implemented",
+      "module": "training/v74/gpu/policy_server.py",
+      "mechanism": "请求队列 deque + tick 唤醒 + batch-size 上限；一批一次 ORT 会话前向，按 id 回填"
+    },
+    "batchSize": {
+      "default": 64,
+      "cli": "--batch-size"
+    },
+    "networkWidth": {
+      "defaultHidden": 128,
+      "note": "骨架 MLP；完整网络宽度在训练脚本中调整"
+    },
+    "ampTensorCores": {
+      "status": "verified-cuda",
+      "module": "training/v74/gpu/train_value_policy.py",
+      "cli": "--amp",
+      "note": "仅 CUDA 下启用 float16 autocast + GradScaler；DML EP 不做训练反向"
+    },
+    "pinMemoryPrefetch": {
+      "status": "verified-cuda",
+      "note": "回放当前为内存列表；CUDA torch 就绪后特征 tensor pin_memory() 并经 DataLoader 预取"
+    },
+    "asyncPipeline": {
+      "status": "implemented-skeleton",
+      "note": "server 独立进程旁路；调用方等待响应期间继续仿真；前向与对局重叠"
+    },
+    "persistentTraining": {
+      "status": "implemented",
+      "note": "无回放数据时只构造网络绑定设备，不更新参数；按 epoch/batch 攒批训练；checkpoint + ONNX 导出闭环"
+    }
+  },
+  "modules": [
+    {
+      "path": "training/v74/gpu/bench.py",
+      "role": "ONNX MLP 基准：CPU vs DML 计时 + nvidia-smi 后台采样",
+      "cli": "python bench.py --batch 2048 --iters 60 --warmup 10 --out training/v74/env/gpu-bench-result.json",
+      "interface": "stdout 最后一行为基准 JSON；结果同时落 --out"
+    },
+    {
+      "path": "training/v74/gpu/policy_server.py",
+      "role": "GPU 攒批策略服务（JSONL stdin/stdout，DML EP）",
+      "cli": "python policy_server.py --provider dml --batch-size 64 --tick-ms 8 --max-queue 512 --model .tmp/onnx/v74-live.onnx",
+      "interface": {
+        "request": "{\"op\":\"decide\",\"id\":\"req-1\",\"features\":[20],\"actionFeatures\":[[16],...16],\"legalMask\":[16]}",
+        "response": "{\"id\",\"scores\":[16],\"value\":float,\"numActions\":n,\"batchSize\":k,\"provider\",\"model\",\"errors\":[]}",
+        "ping": "{\"op\":\"ping\"} -> {\"ok\":true,\"provider\",\"model\"}",
+        "modelContract": "live: X[B,20], XC[B,16,36], M[B,16] -> policy[B,16], value[B,1]；兼容 mlp: X[B,20] -> policy[B,16], value[B]"
+      }
+    },
+    {
+      "path": "training/v74/gpu/train_value_policy.py",
+      "role": "策略/价值网络训练骨架（设备自适应、AMP、ONNX 导出）",
+      "cli": "python train_value_policy.py --device auto --epochs 5 --batch-size 256 --lr-policy 3e-4 --lr-value 1e-3 --entropy-coef 1e-2 --l2-coef 1e-5 --amp --data <replay.jsonl> --out .tmp/v74-ckpt.pt --export-onnx .tmp/onnx/v74-mlp.onnx",
+      "interface": {
+        "replayRecord": "{\"features\":[20],\"policyTarget\":[16],\"valueTarget\":float,\"legalMask\":[16 0/1]}"
+      }
+    },
+    {
+      "path": "training/v74/gpu/export_onnx_from_js.py",
+      "role": "JS 在线 checkpoint -> ONNX 导出器（与 policy_server 配套）",
+      "cli": "python export_onnx_from_js.py --model training/v74/live-policy/model.json --out .tmp/onnx/v74-live.onnx",
+      "interface": {
+        "inputCheckpoint": "v74 序列化 JSON：vModel{bias,w[20]}、policyModel.value{W1[32,20],b1[32],W2[32],b2}、policyModel.policy{W1[32,36],b1[32],W2[32],b2}",
+        "outputOnnx": "X[B,20], XC[B,16,36], M[B,16] -> policy[B,16], value[B,1]；IR 13 / opset 18"
+      }
+    },
+    {
+      "path": "scripts/v74-gpu-bench.mjs",
+      "role": "Node 基准包装器：定位 venv Python、转发参数、打印汇总",
+      "cli": "node scripts/v74-gpu-bench.mjs --batch 2048 --iters 60"
+    }
+  ],
+  "callbacks": {
+    "livePolicy": {
+      "sidecarClient": "scripts/v74-gpu-sidecar.mjs",
+      "modelJson": "training/v74/live-policy/model.json",
+      "onnx": ".tmp/onnx/v74-live.onnx",
+      "enableEnv": "V74_GPU_SIDECAR=1（默认关闭）",
+      "note": "侧车失败/超时回退纯 JS MLP 前向；训练反向始终在 JS 侧最新权重。"
+    },
+    "reanalysis": {
+      "replayDir": "training/v74/reanalysis/",
+      "note": "reanalysis 批推理可复用 policy_server 攒批前向；训练回放落 JSONL 后交 train_value_policy.py。"
+    }
+  },
+  "benchResultFile": "training/v74/env/gpu-bench-result.json",
+  "blockers": [
+    "CUDA torch 2.10.0+cu128 已在 .tmp/torch-cuda-venv 验证 torch.cuda.is_available()=True（RTX 5080 Laptop，sm_120）；系统仍未装 CUDA toolkit/nvcc（wheel 自带运行库）。",
+    "在线产线 pid 36704 仍用纯 JS MLP（Node 内同步逐步决策，3.9 gps），尚未切 Python CUDA 侧车；CUDA 训练用于离线/批量策略-价值网络训练与基准。",
+    "小 MLP(隐藏 256) CUDA 单步仅 2–3ms：训练 fp32 1.88×、推理 5–7×；大负载 (hidden 1024, batch 32768) GPU 利用率均值 82.64%/峰值 87%，加速来自计算量而非在线小模型。"
+  ],
+  "nextSteps": [
+    "如需在线产线用 GPU：以 v74-gpu-sidecar 的 Python policy_server 接 CUDA torch，并把同步决策改为多 worker 异步攒批，避免每决策 Python 往返开销。",
+    "离线训练脚本 train_value_policy.py --device cuda --amp 已具备 CUDA 运行条件，可在充足回放数据上跑批量训练。"
+  ],
+  "cudaBench": {
+    "schema": "kamidai-v74-cuda-bench/1",
+    "generatedAt": "2026-12-20T22:52:54+0800",
+    "torch": "2.10.0+cu128",
+    "cudaCompiled": "12.8",
+    "cudaAvailable": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "deviceCapability": "12.0",
+    "totalMemoryMiB": 16276,
+    "inferCPU": {
+      "device": "cpu",
+      "batch": 2048,
+      "iters": 300,
+      "seconds": 0.3372,
+      "samplesPerSec": 1822129.4,
+      "msPerStep": 1.124
+    },
+    "inferCUDA": {
+      "device": "cuda",
+      "batch": 2048,
+      "iters": 300,
+      "seconds": 0.0439,
+      "samplesPerSec": 13989835.5,
+      "msPerStep": 0.146
+    },
+    "inferSpeedup": 7.68,
+    "trainCPU": {
+      "device": "cpu",
+      "batch": 1024,
+      "iters": 60,
+      "amp": false,
+      "seconds": 0.265,
+      "samplesPerSec": 231858.8,
+      "msPerStep": 4.416
+    },
+    "trainCUDA_fp32": {
+      "device": "cuda",
+      "batch": 1024,
+      "iters": 300,
+      "amp": false,
+      "seconds": 0.7029,
+      "samplesPerSec": 437040.2,
+      "msPerStep": 2.343
+    },
+    "trainCUDA_amp16": {
+      "device": "cuda",
+      "batch": 1024,
+      "iters": 300,
+      "amp": true,
+      "seconds": 0.9966,
+      "samplesPerSec": 308260.3,
+      "msPerStep": 3.322
+    },
+    "gpuUtil": {
+      "samples": 41,
+      "meanPct": 10.07,
+      "peakPct": 21,
+      "memPeakMiB": 2023
+    },
+    "trainSpeedup_fp32": 1.88,
+    "trainSpeedup_amp16": 1.33,
+    "peakMemoryMiB": 23.6,
+    "heavyTrainCUDA_amp16": {
+      "device": "cuda",
+      "batch": 32768,
+      "iters": 800,
+      "amp": true,
+      "seconds": 5.972,
+      "samplesPerSec": 4503210.5,
+      "msPerStep": 7.277,
+      "gpuUtil": {
+        "samples": 56,
+        "meanPct": 82.64,
+        "peakPct": 87,
+        "memPeakMiB": 2178
+      }
+    }
+  }
+}

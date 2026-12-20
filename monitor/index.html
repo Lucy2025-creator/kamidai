@@ -259,6 +259,44 @@
         <div id="poMilestones" class="po-milestones"><p class="muted">读取中…</p></div>
       </div>
     </section>
+
+    <!-- v7.4 在线策略分布实时学习（policy-live） -->
+    <section class="panel live-policy-panel" id="livePolicyPanel">
+      <div class="lp-card">
+        <div class="lp-head">
+          <h3>在线策略分布实时学习（policy-live）</h3>
+          <span id="lpBadge" class="badge">—</span>
+        </div>
+        <div id="lpSummary" class="lp-summary"><p class="muted">读取中…</p></div>
+        <div class="lp-charts">
+          <div class="lp-chart-box">
+            <h4>回报 / 评估分曲线（近 N 局）</h4>
+            <canvas id="lpChart" width="640" height="160"></canvas>
+          </div>
+          <div class="lp-chart-box">
+            <h4>策略熵 / Loss 曲线</h4>
+            <canvas id="lpLossChart" width="640" height="160"></canvas>
+          </div>
+        </div>
+        <div id="lpAblation" class="lp-ablation"></div>
+      </div>
+      <div class="lp-card">
+        <div class="lp-head">
+          <h3>最近对局（逐局学习记录）</h3>
+          <span id="lpCount" class="badge">—</span>
+        </div>
+        <div id="lpEvents" class="lp-events"><p class="muted">读取中…</p></div>
+      </div>
+      <div class="lp-card">
+        <div class="lp-head">
+          <h3>GPU · 双轨进度 · 离线再分析</h3>
+          <span id="lpGpuBadge" class="badge">—</span>
+        </div>
+        <div id="lpGpu" class="lp-gpu"><p class="muted">读取中…</p></div>
+        <div id="lpDual" class="lp-dual"></div>
+        <div id="lpReanalysis" class="lp-reanalysis"></div>
+      </div>
+    </section>
   </div>
 
   <!-- ================= 对局直播面板（保留为次级入口） ================= -->

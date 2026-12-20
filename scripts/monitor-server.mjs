@@ -41,6 +41,8 @@ showcasePool.onChange((meta) => {
 // 进步追踪聚合（只读训练/评测 JSON；低负载：10s 刷新一次，签名变化才广播）
 let lastProgress = null;
 let progressTimer = null;
+let lastLivePolicy = null;
+let lastLpSig = '';
 function refreshProgress() {
   try {
     const next = buildProgress(showcasePool);
@@ -56,9 +58,257 @@ function refreshProgress() {
     const changed = !lastProgress || sig !== lastProgress.__sig;
     lastProgress = { ...next, __sig: sig };
     if (changed) broadcast({ type: 'progress', data: lastProgress });
+    // 在线策略分布：同周期刷新，签名（局数/胜率/评估分/权重版本）变化才广播
+    refreshLivePolicy();
+    const lpSig = lastLivePolicy ? JSON.stringify({
+      e: lastLivePolicy.stats.eventsCount,
+      w: lastLivePolicy.stats.weightsVersion,
+      wr: lastLivePolicy.stats.winrate,
+      ev: lastLivePolicy.stats.lastEval,
+    }) : '';
+    if (lpSig !== lastLpSig) { lastLpSig = lpSig; if (lastLivePolicy) broadcast({ type: 'live-policy', data: lastLivePolicy }); }
   } catch { /* 聚合异常不影响主服务 */ }
 }
 refreshProgress();
+
+// ---------- v7.4 在线策略分布训练（policy-live）只读聚合 ----------
+const LIVE_POLICY_DIR = process.env.KAMIDAI_LIVE_POLICY_DIR || path.join(ROOT, 'training', 'v74', 'live-policy');
+const REANALYSIS_DIR = process.env.KAMIDAI_REANALYSIS_DIR || path.join(ROOT, 'training', 'v74', 'reanalysis');
+const GPU_FILE = process.env.KAMIDAI_GPU_FILE || path.join(ROOT, 'training', 'v74', 'env', 'gpu-accel.json');
+const PIPELINE_SWITCH_GAMES = 66_153_000;
+const PIPELINE_ID = 'v74-on-policy';
+const LIVE_POLICY_SCHEMA = {
+  version: 'v7.4-live-policy-1',
+  eventFields: ['schema', 'gameId', 'ts', 'episode', 'opponent', 'winner', 'reward', 'shaping', 'rollingWinrate100', 'entropy', 'policyLoss', 'valueLoss', 'evalScore', 'evalDelta', 'weightsVersion', 'elapsedMs'],
+  statusFields: ['running', 'totalGames', 'winrate', 'gamesPerSec', 'updateMsAvg', 'lastEval', 'curve'],
+};
+
+function fileMeta(file) {
+  try {
+    if (!fs.existsSync(file)) return null;
+    const st = fs.statSync(file);
+    return { path: path.relative(ROOT, file), mtime: st.mtimeMs, size: st.size };
+  } catch { return null; }
+}
+
+function readJsonlEvents(file, limit) {
+  let raw = '';
+  try { raw = fs.readFileSync(file, 'utf8'); } catch { return []; }
+  const events = [];
+  for (const line of raw.split('\n')) {
+    if (!line.trim()) continue;
+    try { events.push(JSON.parse(line)); } catch { /* 损坏行跳过 */ }
+  }
+  return events.slice(-limit);
+}
+
+function wilsonCI(wins, n) {
+  if (!n) return { lower: null, upper: null };
+  const p = wins / n;
+  const z = 1.96;
+  const denom = 1 + (z * z) / n;
+  const center = (p + (z * z) / (2 * n)) / denom;
+  const half = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n)) / denom;
+  return { lower: Math.max(0, center - half), upper: Math.min(1, center + half) };
+}
+
+const numOrNull = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+function readGpu(status) {
+  const fromFile = readJsonSafe(GPU_FILE);
+  const g = (fromFile && typeof fromFile === 'object') ? fromFile
+    : (status?.gpu && typeof status.gpu === 'object' ? status.gpu : null);
+  if (!g) {
+    return { enabled: false, device: null, utilizationPct: null, vramUsedMb: null, vramTotalMb: null, note: '未启用/未采样', source: null };
+  }
+  return {
+    enabled: g.enabled != null ? !!g.enabled : true,
+    device: g.device ?? g.name ?? null,
+    utilizationPct: numOrNull(g.utilizationPct ?? g.gpuUtilization ?? g.utilization),
+    vramUsedMb: numOrNull(g.vramUsedMb ?? g.memoryUsedMb ?? g.usedMb),
+    vramTotalMb: numOrNull(g.vramTotalMb ?? g.memoryTotalMb ?? g.totalMb),
+    note: g.note ?? null,
+    source: fromFile ? path.relative(ROOT, GPU_FILE) : (status ? 'live-policy/status.json#gpu' : null),
+  };
+}
+
+function readReanalysis() {
+  const summaryFile = path.join(REANALYSIS_DIR, 'run-summary.json');
+  const roundsFile = path.join(REANALYSIS_DIR, 'rounds.json');
+  const summary = readJsonSafe(summaryFile);
+  const roundsRaw = readJsonSafe(roundsFile);
+  const source = summary ? path.relative(ROOT, summaryFile) : (roundsRaw ? path.relative(ROOT, roundsFile) : null);
+  const empty = {
+    source: null, generatedAt: null, collection: null, search: null,
+    rounds: [], gate: [], roundsTotal: 3,
+    pipeline: { switchGames: PIPELINE_SWITCH_GAMES, id: PIPELINE_ID, note: `旧 SoloStone 管线在 ${PIPELINE_SWITCH_GAMES.toLocaleString()} 局切换为 ${PIPELINE_ID} 在线策略` },
+  };
+  if (!summary && !roundsRaw) return empty;
+
+  const collection = summary?.collection ? {
+    games: numOrNull(summary.collection.gamesPlayed),
+    decisions: numOrNull(summary.collection.decisions),
+    samples: numOrNull(summary.collection.samples),
+    train: numOrNull(summary.collection.train),
+    holdout: numOrNull(summary.collection.holdout),
+  } : null;
+  const search = summary?.search ? {
+    totalMs: numOrNull(summary.search.totalMs),
+    avgMsPerState: numOrNull(summary.search.avgMsPerState),
+    visitsPerState: numOrNull(summary.search.visitsPerState),
+    childrenPerState: numOrNull(summary.search.childrenPerState),
+  } : null;
+
+  const cp = summary?.checkpoints || {};
+  const keys = Object.keys(cp);
+  const labelMap = ['轮次 1 · 行为克隆 (BC)', '轮次 2 · 重分析软标签 (RA)', '轮次 3 · 续训 (continued)'];
+  let prevTop1 = null;
+  const rounds = keys.map((key, i) => {
+    const m = cp[key]?.metrics || {};
+    const top1 = numOrNull(m.policyTop1);
+    const top1Delta = top1 != null && prevTop1 != null ? top1 - prevTop1 : null;
+    if (top1 != null) prevTop1 = top1;
+    return {
+      index: i + 1,
+      key,
+      label: labelMap[i] || `轮次 ${i + 1}`,
+      n: numOrNull(m.n),
+      policyTop1: top1,
+      policyCE: numOrNull(m.policyCE),
+      valueLoss: numOrNull(m.valueLogloss),
+      kl: numOrNull(m.KL_behavior_to_model),
+      top1Delta,
+    };
+  });
+
+  const gateSrc = summary?.gate || {};
+  const gate = Object.entries(gateSrc).map(([k, v]) => {
+    const games = numOrNull(v.games) || 0;
+    const candWins = numOrNull(v.candWins) || 0;
+    const wr = numOrNull(v.winrate) ?? (games ? candWins / games : null);
+    return { opponent: k, games, candWins, baseWins: numOrNull(v.baseWins) || 0, draws: numOrNull(v.draws) || 0, winrate: wr, ci95: wilsonCI(candWins, games) };
+  });
+
+  return {
+    source,
+    generatedAt: summary?.generatedAt ?? roundsRaw?.generatedAt ?? null,
+    collection, search, rounds, gate,
+    roundsTotal: 3,
+    pipeline: empty.pipeline,
+  };
+}
+
+let livePolicyCache = { at: 0, payload: null, sig: '' };
+
+function buildLivePolicy(limit = 100) {
+  const statusFile = path.join(LIVE_POLICY_DIR, 'status.json');
+  const curveFile = path.join(LIVE_POLICY_DIR, 'curve.json');
+  const eventsFile = path.join(LIVE_POLICY_DIR, 'events.jsonl');
+  const ablationFile = path.join(LIVE_POLICY_DIR, 'ablation.json');
+  const reanalysisSummaryFile = path.join(REANALYSIS_DIR, 'run-summary.json');
+  const files = {
+    status: fileMeta(statusFile), curve: fileMeta(curveFile), events: fileMeta(eventsFile), ablation: fileMeta(ablationFile),
+    gpu: fileMeta(GPU_FILE), reanalysis: fileMeta(reanalysisSummaryFile),
+  };
+  const sig = JSON.stringify(files);
+
+  // 2s 内存缓存；文件 mtime/size 签名或 limit 变化立即失效
+  if (livePolicyCache.payload && sig === livePolicyCache.sig && livePolicyCache.payload.stats.limit === limit && Date.now() - livePolicyCache.at < 2000) {
+    return livePolicyCache.payload;
+  }
+
+  const status = readJsonSafe(statusFile);
+  const curve = readJsonSafe(curveFile);
+  const ablation = readJsonSafe(ablationFile);
+  const events = readJsonlEvents(eventsFile, limit);
+
+  const games = events.length;
+  const wins = events.filter((e) => e.winner === 'player').length;
+  const winrate = games ? wins / games : null;
+  const ci = wilsonCI(wins, games);
+  const avg = (k) => {
+    const vals = events.map((e) => e[k]).filter((v) => typeof v === 'number');
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  };
+  const entropyAvg = avg('entropy');
+  const policyLossAvg = avg('policyLoss');
+  const valueLossAvg = avg('valueLoss');
+  const updateMsAvg = status?.updateMsAvg ?? avg('elapsedMs');
+  const gamesPerSec = status?.gamesPerSec ?? null;
+  const last = events[events.length - 1] || null;
+  const first = events[0] || null;
+  const lastEval = (typeof status?.lastEval === 'object' ? status.lastEval.winrate ?? null : status?.lastEval) ?? last?.evalScore ?? null;
+  const evalDelta = last?.evalDelta ?? null;
+  const evalDeltaBase = (first && typeof first.evalScore === 'number' && last && typeof last.evalScore === 'number')
+    ? last.evalScore - first.evalScore : null;
+
+  const opponents = {};
+  for (const e of events) {
+    const o = e.opponent ?? 'unknown';
+    opponents[o] = (opponents[o] || 0) + 1;
+  }
+
+  // 最近上升 / 下降摘要（按 evalScore，缺失时回退 reward）
+  const ups = [], downs = [];
+  for (let i = 1; i < events.length; i++) {
+    const prev = events[i - 1], cur = events[i];
+    const pv = typeof prev.evalScore === 'number' ? prev.evalScore : prev.reward;
+    const cv = typeof cur.evalScore === 'number' ? cur.evalScore : cur.reward;
+    if (typeof pv !== 'number' || typeof cv !== 'number') continue;
+    const d = cv - pv;
+    const rec = { episode: cur.episode ?? i, opponent: cur.opponent ?? 'unknown', reward: cur.reward ?? null, evalScore: cur.evalScore ?? null, delta: d };
+    if (d > 0) ups.push(rec); else if (d < 0) downs.push(rec);
+  }
+  ups.sort((a, b) => b.delta - a.delta);
+  downs.sort((a, b) => a.delta - b.delta);
+
+  const gpu = readGpu(status);
+  const reanalysis = readReanalysis();
+
+  const payload = {
+    schema: LIVE_POLICY_SCHEMA,
+    status,
+    curve,
+    ablation,
+    gpu,
+    reanalysis,
+    events,
+    stats: {
+      totalGames: status?.totalGames ?? games,
+      games,
+      wins,
+      losses: games - wins,
+      winrate,
+      ci95: ci,
+      rollingWinrate100: last?.rollingWinrate100 ?? status?.winrate ?? winrate,
+      gamesPerSec,
+      updateMsAvg,
+      entropyAvg,
+      policyLossAvg,
+      valueLossAvg,
+      lastEval,
+      evalDelta,
+      evalDeltaBase,
+      weightsVersion: last?.weightsVersion ?? status?.weightsVersion ?? null,
+      opponents,
+      recentUps: ups.slice(0, 3),
+      recentDowns: downs.slice(0, 3),
+      limit,
+      eventsCount: events.length,
+    },
+    files,
+    generatedAt: new Date().toISOString(),
+  };
+  livePolicyCache = { at: Date.now(), payload, sig };
+  return payload;
+}
+
+function refreshLivePolicy() {
+  try {
+    lastLivePolicy = buildLivePolicy(100);
+  } catch { /* 聚合异常不影响主服务 */ }
+}
+refreshLivePolicy();
 
 // ---------- 内存状态 ----------
 const RING_MAX = 600;
@@ -267,6 +517,7 @@ function handleSse(req, res) {
   res.write(`data: ${JSON.stringify({ type: 'replays', data: replayMetaList() })}\n\n`);
   res.write(`data: ${JSON.stringify({ type: 'showcase', data: showcasePool.list({ pageSize: SHOWCASE_MAX }).items })}\n\n`);
   if (lastProgress) res.write(`data: ${JSON.stringify({ type: 'progress', data: lastProgress })}\n\n`);
+  if (lastLivePolicy) res.write(`data: ${JSON.stringify({ type: 'live-policy', data: lastLivePolicy })}\n\n`);
   if (lastSnapshot) res.write(`data: ${JSON.stringify(lastSnapshot)}\n\n`);
   if (latestMetrics) res.write(`data: ${JSON.stringify({ type: 'status', data: latestMetrics })}\n\n`);
 
@@ -451,6 +702,12 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
     return res.end(JSON.stringify(lastProgress));
   }
+  if (req.method === 'GET' && p === '/api/live-policy') {
+    const limit = Math.min(500, Math.max(1, Number(u.searchParams.get('limit')) || 100));
+    lastLivePolicy = buildLivePolicy(limit);
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+    return res.end(JSON.stringify(lastLivePolicy));
+  }
   if (req.method === 'GET' && p === '/api/showcase') return handleShowcaseList(req, res, u);
   if (req.method === 'POST' && p === '/api/showcase/ingest') return handleShowcaseIngest(req, res);
   if (req.method === 'GET' && p.startsWith('/api/showcase/')) {
@@ -497,4 +754,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   start();
 }
 
-export { server, start, PORT, DATA_DIR, REPLAY_DIR, SHOWCASE_DIR, showcasePool, SHOWCASE_MAX, collectStatus, replayMetaList, readReplay, flushReplay };
+export { server, start, PORT, DATA_DIR, REPLAY_DIR, SHOWCASE_DIR, showcasePool, SHOWCASE_MAX, collectStatus, replayMetaList, readReplay, flushReplay, buildLivePolicy, LIVE_POLICY_DIR };

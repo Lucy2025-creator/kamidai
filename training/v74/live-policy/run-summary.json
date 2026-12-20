@@ -1,0 +1,661 @@
+{
+  "generatedAt": "2026-12-20T13:34:42.743Z",
+  "schema": "v7.4-onpolicy-run-summary-1",
+  "config": {
+    "games": 400,
+    "evalEvery": 50,
+    "evalGames": 30,
+    "batch": 24,
+    "seed": 20261220,
+    "ablation": "none",
+    "engine": "solostone",
+    "dirichletEps": 0.15,
+    "shapingWeight": 0.3,
+    "entropyBeta": 0.02,
+    "replayN": 16
+  },
+  "engine": {
+    "used": "solostone",
+    "solostoneAvailable": true,
+    "tag": "v73-persist",
+    "note": "对局内核为真实 SoloStone/HsSim 隐藏信息逐步桥接；策略-价值网络为 JS 侧前向/反传。"
+  },
+  "gpu": {
+    "enabled": false,
+    "device": "cpu(js)",
+    "backend": "pure-js-mlp",
+    "cudaAvailable": false,
+    "note": "未探测到可用 torch/CUDA；策略-价值网络在 JS 侧前向与反传。"
+  },
+  "main": {
+    "label": "main",
+    "games": 400,
+    "decisions": 14842,
+    "wins": 89,
+    "losses": {
+      "policy": 0.0243,
+      "value": 0.1124,
+      "kl": 0.0009
+    },
+    "draws": 0,
+    "throughput": {
+      "gamesPerSec": 3.328,
+      "gamesSinceStart": 400,
+      "updateMsAvg": 9.36,
+      "decisions": 14842,
+      "updates": 400
+    },
+    "entropy": 1.7882,
+    "lastEval": {
+      "baseline": "greedy",
+      "modelWins": 10,
+      "baseWins": 49,
+      "draws": 1,
+      "games": 60,
+      "winrate": 0.1667,
+      "ci": {
+        "winrate": 0.1667,
+        "low": 0.0931,
+        "high": 0.2803,
+        "n": 60,
+        "wins": 10
+      }
+    },
+    "initialEval": {
+      "baseline": "greedy",
+      "modelWins": 6,
+      "baseWins": 54,
+      "draws": 0,
+      "games": 60,
+      "winrate": 0.1,
+      "ci": {
+        "winrate": 0.1,
+        "low": 0.0466,
+        "high": 0.2015,
+        "n": 60,
+        "wins": 6
+      }
+    },
+    "curve": [
+      {
+        "atGames": 72,
+        "winrateAll": 0.16,
+        "winrateRecent100": 0.16,
+        "entropy": 1.8014,
+        "valueLoss": 0.1111,
+        "policyLoss": -0.4347,
+        "evalScore": 0.0833,
+        "evalDeltaInitial": -0.0167,
+        "evalDeltaPrev": null,
+        "ci": {
+          "winrate": 0.0833,
+          "low": 0.0361,
+          "high": 0.1807,
+          "n": 60,
+          "wins": 5
+        },
+        "evalVsBaseline": "greedy",
+        "gamesVsBaseline": 60
+      },
+      {
+        "atGames": 120,
+        "winrateAll": 0.2,
+        "winrateRecent100": 0.2,
+        "entropy": 1.7712,
+        "valueLoss": 0.1067,
+        "policyLoss": -0.3404,
+        "evalScore": 0.1667,
+        "evalDeltaInitial": 0.0667,
+        "evalDeltaPrev": 0.0834,
+        "ci": {
+          "winrate": 0.1667,
+          "low": 0.0931,
+          "high": 0.2803,
+          "n": 60,
+          "wins": 10
+        },
+        "evalVsBaseline": "greedy",
+        "gamesVsBaseline": 60
+      },
+      {
+        "atGames": 168,
+        "winrateAll": 0.3,
+        "winrateRecent100": 0.3,
+        "entropy": 1.7724,
+        "valueLoss": 0.1087,
+        "policyLoss": -0.2141,
+        "evalScore": 0.15,
+        "evalDeltaInitial": 0.05,
+        "evalDeltaPrev": -0.0167,
+        "ci": {
+          "winrate": 0.15,
+          "low": 0.081,
+          "high": 0.2611,
+          "n": 60,
+          "wins": 9
+        },
+        "evalVsBaseline": "greedy",
+        "gamesVsBaseline": 60
+      },
+      {
+        "atGames": 216,
+        "winrateAll": 0.4,
+        "winrateRecent100": 0.4,
+        "entropy": 1.7898,
+        "valueLoss": 0.1141,
+        "policyLoss": -0.0974,
+        "evalScore": 0.1833,
+        "evalDeltaInitial": 0.0833,
+        "evalDeltaPrev": 0.0333,
+        "ci": {
+          "winrate": 0.1833,
+          "low": 0.1056,
+          "high": 0.2992,
+          "n": 60,
+          "wins": 11
+        },
+        "evalVsBaseline": "greedy",
+        "gamesVsBaseline": 60
+      },
+      {
+        "atGames": 264,
+        "winrateAll": 0.16,
+        "winrateRecent100": 0.16,
+        "entropy": 1.7816,
+        "valueLoss": 0.1123,
+        "policyLoss": -0.0645,
+        "evalScore": 0.15,
+        "evalDeltaInitial": 0.05,
+        "evalDeltaPrev": -0.0333,
+        "ci": {
+          "winrate": 0.15,
+          "low": 0.081,
+          "high": 0.2611,
+          "n": 60,
+          "wins": 9
+        },
+        "evalVsBaseline": "greedy",
+        "gamesVsBaseline": 60
+      },
+      {
+        "atGames": 312,
+        "winrateAll": 0.14,
+        "winrateRecent100": 0.14,
+        "entropy": 1.7831,
+        "valueLoss": 0.1103,
+        "policyLoss": -0.0441,
+        "evalScore": 0.1,
+        "evalDeltaInitial": 0,
+        "evalDeltaPrev": -0.05,
+        "ci": {
+          "winrate": 0.1,
+          "low": 0.0466,
+          "high": 0.2015,
+          "n": 60,
+          "wins": 6
+        },
+        "evalVsBaseline": "greedy",
+        "gamesVsBaseline": 60
+      },
+      {
+        "atGames": 360,
+        "winrateAll": 0.26,
+        "winrateRecent100": 0.26,
+        "entropy": 1.7901,
+        "valueLoss": 0.1124,
+        "policyLoss": 0.0044,
+        "evalScore": 0.1167,
+        "evalDeltaInitial": 0.0167,
+        "evalDeltaPrev": 0.0167,
+        "ci": {
+          "winrate": 0.1167,
+          "low": 0.0577,
+          "high": 0.2218,
+          "n": 60,
+          "wins": 7
+        },
+        "evalVsBaseline": "greedy",
+        "gamesVsBaseline": 60
+      },
+      {
+        "atGames": 400,
+        "winrateAll": 0.22,
+        "winrateRecent100": 0.22,
+        "entropy": 1.7882,
+        "valueLoss": 0.1124,
+        "policyLoss": 0.0243,
+        "evalScore": 0.1667,
+        "evalDeltaInitial": 0.0667,
+        "evalDeltaPrev": 0.05,
+        "ci": {
+          "winrate": 0.1667,
+          "low": 0.0931,
+          "high": 0.2803,
+          "n": 60,
+          "wins": 10
+        },
+        "evalVsBaseline": "greedy",
+        "gamesVsBaseline": 60
+      }
+    ],
+    "engine": "solostone",
+    "gpu": {
+      "enabled": false,
+      "device": "cpu(js)",
+      "backend": "pure-js-mlp",
+      "cudaAvailable": false,
+      "note": "未探测到可用 torch/CUDA；策略-价值网络在 JS 侧前向与反传。"
+    }
+  },
+  "ablations": [
+    {
+      "label": "random-policy",
+      "games": 80,
+      "decisions": 3033,
+      "wins": 19,
+      "losses": {
+        "policy": -0.245,
+        "value": 0.1182,
+        "kl": 0
+      },
+      "draws": 0,
+      "throughput": {
+        "gamesPerSec": 2.724,
+        "gamesSinceStart": 80,
+        "updateMsAvg": 9.05,
+        "decisions": 3033,
+        "updates": 80
+      },
+      "entropy": 1.7632,
+      "lastEval": {
+        "baseline": "greedy",
+        "modelWins": 10,
+        "baseWins": 50,
+        "draws": 0,
+        "games": 60,
+        "winrate": 0.1667,
+        "ci": {
+          "winrate": 0.1667,
+          "low": 0.0931,
+          "high": 0.2803,
+          "n": 60,
+          "wins": 10
+        }
+      },
+      "initialEval": {
+        "baseline": "greedy",
+        "modelWins": 15,
+        "baseWins": 44,
+        "draws": 1,
+        "games": 60,
+        "winrate": 0.25,
+        "ci": {
+          "winrate": 0.25,
+          "low": 0.1578,
+          "high": 0.3723,
+          "n": 60,
+          "wins": 15
+        }
+      },
+      "curve": [
+        {
+          "atGames": 72,
+          "winrateAll": 0.26,
+          "winrateRecent100": 0.26,
+          "entropy": 1.7558,
+          "valueLoss": 0.1185,
+          "policyLoss": -0.2687,
+          "evalScore": 0.0667,
+          "evalDeltaInitial": -0.1833,
+          "evalDeltaPrev": null,
+          "ci": {
+            "winrate": 0.0667,
+            "low": 0.0262,
+            "high": 0.1593,
+            "n": 60,
+            "wins": 4
+          },
+          "evalVsBaseline": "greedy",
+          "gamesVsBaseline": 60
+        },
+        {
+          "atGames": 80,
+          "winrateAll": 0.3,
+          "winrateRecent100": 0.3,
+          "entropy": 1.7632,
+          "valueLoss": 0.1182,
+          "policyLoss": -0.245,
+          "evalScore": 0.1667,
+          "evalDeltaInitial": -0.0833,
+          "evalDeltaPrev": 0.1,
+          "ci": {
+            "winrate": 0.1667,
+            "low": 0.0931,
+            "high": 0.2803,
+            "n": 60,
+            "wins": 10
+          },
+          "evalVsBaseline": "greedy",
+          "gamesVsBaseline": 60
+        }
+      ],
+      "engine": "solostone",
+      "gpu": {
+        "enabled": false,
+        "device": "cpu(js)",
+        "backend": "pure-js-mlp",
+        "cudaAvailable": false,
+        "note": "未探测到可用 torch/CUDA；策略-价值网络在 JS 侧前向与反传。"
+      }
+    },
+    {
+      "label": "no-search",
+      "games": 80,
+      "decisions": 2916,
+      "wins": 11,
+      "losses": {
+        "policy": -0.3425,
+        "value": 0.1097,
+        "kl": 0
+      },
+      "draws": 0,
+      "throughput": {
+        "gamesPerSec": 2.788,
+        "gamesSinceStart": 80,
+        "updateMsAvg": 8.81,
+        "decisions": 2916,
+        "updates": 80
+      },
+      "entropy": 1.7634,
+      "lastEval": {
+        "baseline": "greedy",
+        "modelWins": 5,
+        "baseWins": 54,
+        "draws": 1,
+        "games": 60,
+        "winrate": 0.0833,
+        "ci": {
+          "winrate": 0.0833,
+          "low": 0.0361,
+          "high": 0.1807,
+          "n": 60,
+          "wins": 5
+        }
+      },
+      "initialEval": {
+        "baseline": "greedy",
+        "modelWins": 7,
+        "baseWins": 53,
+        "draws": 0,
+        "games": 60,
+        "winrate": 0.1167,
+        "ci": {
+          "winrate": 0.1167,
+          "low": 0.0577,
+          "high": 0.2218,
+          "n": 60,
+          "wins": 7
+        }
+      },
+      "curve": [
+        {
+          "atGames": 72,
+          "winrateAll": 0.14,
+          "winrateRecent100": 0.14,
+          "entropy": 1.7559,
+          "valueLoss": 0.1123,
+          "policyLoss": -0.3298,
+          "evalScore": 0.1167,
+          "evalDeltaInitial": 0,
+          "evalDeltaPrev": null,
+          "ci": {
+            "winrate": 0.1167,
+            "low": 0.0577,
+            "high": 0.2218,
+            "n": 60,
+            "wins": 7
+          },
+          "evalVsBaseline": "greedy",
+          "gamesVsBaseline": 60
+        },
+        {
+          "atGames": 80,
+          "winrateAll": 0.14,
+          "winrateRecent100": 0.14,
+          "entropy": 1.7634,
+          "valueLoss": 0.1097,
+          "policyLoss": -0.3425,
+          "evalScore": 0.0833,
+          "evalDeltaInitial": -0.0334,
+          "evalDeltaPrev": -0.0334,
+          "ci": {
+            "winrate": 0.0833,
+            "low": 0.0361,
+            "high": 0.1807,
+            "n": 60,
+            "wins": 5
+          },
+          "evalVsBaseline": "greedy",
+          "gamesVsBaseline": 60
+        }
+      ],
+      "engine": "solostone",
+      "gpu": {
+        "enabled": false,
+        "device": "cpu(js)",
+        "backend": "pure-js-mlp",
+        "cudaAvailable": false,
+        "note": "未探测到可用 torch/CUDA；策略-价值网络在 JS 侧前向与反传。"
+      }
+    },
+    {
+      "label": "no-shaping",
+      "games": 80,
+      "decisions": 3122,
+      "wins": 12,
+      "losses": {
+        "policy": -0.3779,
+        "value": 0.1117,
+        "kl": 0
+      },
+      "draws": 0,
+      "throughput": {
+        "gamesPerSec": 2.738,
+        "gamesSinceStart": 80,
+        "updateMsAvg": 9.22,
+        "decisions": 3122,
+        "updates": 80
+      },
+      "entropy": 1.791,
+      "lastEval": {
+        "baseline": "greedy",
+        "modelWins": 6,
+        "baseWins": 54,
+        "draws": 0,
+        "games": 60,
+        "winrate": 0.1,
+        "ci": {
+          "winrate": 0.1,
+          "low": 0.0466,
+          "high": 0.2015,
+          "n": 60,
+          "wins": 6
+        }
+      },
+      "initialEval": {
+        "baseline": "greedy",
+        "modelWins": 9,
+        "baseWins": 51,
+        "draws": 0,
+        "games": 60,
+        "winrate": 0.15,
+        "ci": {
+          "winrate": 0.15,
+          "low": 0.081,
+          "high": 0.2611,
+          "n": 60,
+          "wins": 9
+        }
+      },
+      "curve": [
+        {
+          "atGames": 72,
+          "winrateAll": 0.1,
+          "winrateRecent100": 0.1,
+          "entropy": 1.7803,
+          "valueLoss": 0.1121,
+          "policyLoss": -0.4139,
+          "evalScore": 0.05,
+          "evalDeltaInitial": -0.1,
+          "evalDeltaPrev": null,
+          "ci": {
+            "winrate": 0.05,
+            "low": 0.0171,
+            "high": 0.137,
+            "n": 60,
+            "wins": 3
+          },
+          "evalVsBaseline": "greedy",
+          "gamesVsBaseline": 60
+        },
+        {
+          "atGames": 80,
+          "winrateAll": 0.14,
+          "winrateRecent100": 0.14,
+          "entropy": 1.791,
+          "valueLoss": 0.1117,
+          "policyLoss": -0.3779,
+          "evalScore": 0.1,
+          "evalDeltaInitial": -0.05,
+          "evalDeltaPrev": 0.05,
+          "ci": {
+            "winrate": 0.1,
+            "low": 0.0466,
+            "high": 0.2015,
+            "n": 60,
+            "wins": 6
+          },
+          "evalVsBaseline": "greedy",
+          "gamesVsBaseline": 60
+        }
+      ],
+      "engine": "solostone",
+      "gpu": {
+        "enabled": false,
+        "device": "cpu(js)",
+        "backend": "pure-js-mlp",
+        "cudaAvailable": false,
+        "note": "未探测到可用 torch/CUDA；策略-价值网络在 JS 侧前向与反传。"
+      }
+    }
+  ],
+  "elapsedSec": 208,
+  "throughput": {
+    "gamesPerSec": 3.328,
+    "gamesSinceStart": 400,
+    "updateMsAvg": 9.36,
+    "decisions": 14842,
+    "updates": 400
+  },
+  "conclusion": "评测分相对初始提升 6.7pp（CI 0.0931–0.2803），方向为正。",
+  "paths": {
+    "events": "training/v74/live-policy/events.jsonl",
+    "status": "training/v74/live-policy/status.json",
+    "curve": "training/v74/live-policy/curve.json",
+    "runSummary": "training/v74/live-policy/run-summary.json",
+    "ablation": "training/v74/live-policy/ablation.json",
+    "replaySamples": "training/v74/live-policy/replay-samples.jsonl",
+    "modelCheckpoint": "training/v74/live-policy/model.json"
+  },
+  "productionSegment": {
+    "label": "v74-onpolicy 产线验证段",
+    "games": 1000,
+    "decisions": 35704,
+    "failures": 0,
+    "throughput": {
+      "gamesPerSec": 3.15,
+      "updateMsAvg": 10.59
+    },
+    "entropy": 1.7966,
+    "losses": {
+      "policy": 0.1731,
+      "value": 0.1143,
+      "kl": 0.0084
+    },
+    "eval": {
+      "winrate": 0.2,
+      "ci": {
+        "winrate": 0.2,
+        "low": 0.1183,
+        "high": 0.3178,
+        "n": 60,
+        "wins": 12
+      }
+    },
+    "engine": "solostone",
+    "note": "1000 局 0 失败，曲线 0.10→0.20（噪声区间内上行）；持久后台续跑见 persistentRun。"
+  },
+  "persistentRun": {
+    "orchestratorPid": 36704,
+    "startedAt": "2026-12-20T14:44:32.832Z",
+    "gamesLimit": 0,
+    "engine": "solostone",
+    "engineTag": "v73-persist",
+    "ledgerTotalGames": 66197362,
+    "nextSeed": 66165363,
+    "remainingGames": 33802638,
+    "onpolicy": {
+      "games": 12362,
+      "decisions": 339012,
+      "positions": 339012
+    },
+    "failures": 0,
+    "throughput": {
+      "gamesPerSec": 3.952,
+      "gamesSinceStart": 7704,
+      "updateMsAvg": 11.3,
+      "decisions": 185711,
+      "updates": 7704
+    },
+    "gpu": {
+      "enabled": false,
+      "started": false,
+      "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "backend": "pure-js-mlp",
+      "provider": "DmlExecutionProvider",
+      "cudaAvailable": false,
+      "onnxModel": ".tmp\\onnx\\v74-live.onnx",
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "memoryTotalMiB": 16303,
+        "baselineUtilizationGpuPct": 6
+      },
+      "failures": 0,
+      "lastError": null,
+      "note": "DML ONNX 侧车就绪但未启用（V74_GPU_SIDECAR≠1）；当前 JS CPU 前向。"
+    },
+    "reanalysis": {
+      "round": "weights-round3.json",
+      "file": "training\\v74\\reanalysis\\weights-round3.json"
+    },
+    "lastEval": {
+      "baseline": "greedy",
+      "modelWins": 4,
+      "baseWins": 56,
+      "draws": 0,
+      "games": 60,
+      "winrate": 0.0667,
+      "ci": {
+        "winrate": 0.0667,
+        "low": 0.0262,
+        "high": 0.1593,
+        "n": 60,
+        "wins": 4
+      }
+    },
+    "replaySamples": "training/v74/live-policy/replay-samples.jsonl",
+    "modelCheckpoint": "training/v74/live-policy/model.json",
+    "etaNote": "单 worker JS 侧 ~3.1–3.6 gps；剩余 33.8M 局按此外推约 100–120 天，需多 worker + GPU 攒批压缩到数十小时（见文档 §9.2）。DML ONNX 侧车已打通（权重一致性 diff=0.0，稳态 p95 1.46ms），生产默认关闭以避免逐步同步往返拉低吞吐。"
+  },
+  "updatedAt": "2026-12-20T14:44:33.129Z"
+}

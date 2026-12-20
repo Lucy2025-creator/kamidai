@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KAMIDAI 只读辅助面板 · v7.4</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">神代</span>
+      <div>
+        <h1>KAMIDAI 辅助面板 <span class="ver">v7.4-E</span></h1>
+        <p class="sub">本地只读练习 / 复盘分析 · 视觉识别 + 公开信息推理</p>
+      </div>
+    </div>
+    <div class="actions">
+      <label class="btn">上传截图
+        <input type="file" id="fileInput" accept="image/png,image/jpeg" hidden />
+      </label>
+      <button class="btn" id="btnTrade">样例：均势</button>
+      <button class="btn" id="btnAggro">样例：快攻威胁</button>
+      <button class="btn primary" id="btnAdvice">刷新推理</button>
+      <select id="weightSelect" class="select" title="权重热切换"></select>
+    </div>
+  </header>
+
+  <div class="compliance" id="compliance">
+    <strong>合规声明：</strong>本工具仅用于本地练习 / 复盘分析，<u>不用于排位</u>；不点击、不注入、不改内存、不自动出牌；
+    仅做屏幕捕获 + 视觉识别。演示截图为<strong>合成模拟棋盘</strong>，非真实客户端画面。
+  </div>
+
+  <main class="grid">
+    <!-- 对手面板 -->
+    <section class="card" id="oppCard">
+      <h2>对手局面 <span class="tag" id="oppHero">—</span></h2>
+      <div class="hprow">
+        <div class="stat"><span class="k">血量</span><span class="v" id="oppHp">–</span></div>
+        <div class="stat"><span class="k">护甲</span><span class="v armor" id="oppArmor">–</span></div>
+        <div class="stat"><span class="k">法力</span><span class="v mana" id="oppMana">–</span></div>
+        <div class="stat"><span class="k">手牌</span><span class="v" id="oppHand">–</span></div>
+        <div class="stat"><span class="k">牌库</span><span class="v" id="oppDeck">–</span></div>
+      </div>
+      <div class="subrow">
+        <div>奥秘：<span id="oppSecrets">–</span></div>
+        <div>历史事件：<span id="history">–</span></div>
+        <div>发现框：<span id="discovery">–</span></div>
+      </div>
+      <h3>对手场面</h3>
+      <div class="board" id="oppBoard"></div>
+    </section>
+
+    <!-- 胜率 / 动作 -->
+    <section class="card wide">
+      <h2>胜率与推荐操作</h2>
+      <div class="winwrap">
+        <div class="winbox">
+          <div class="winlabel">我方胜率</div>
+          <div class="winbar"><div class="winfill" id="winSelf"></div></div>
+          <div class="winci" id="ciSelf">–</div>
+        </div>
+        <div class="winbox">
+          <div class="winlabel">对手胜率</div>
+          <div class="winbar"><div class="winfill opp" id="winOpp"></div></div>
+          <div class="winci" id="ciOpp">–</div>
+        </div>
+      </div>
+      <div class="metrics" id="metrics"></div>
+      <h3>候选动作（评分 / 搜索深度 / 耗时）</h3>
+      <table class="acts" id="actsTable">
+        <thead><tr><th>#</th><th>类型</th><th>来源</th><th>目标</th><th>评分</th><th>理由</th><th>深度</th><th>耗时 ms</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3>全操作候选（统一动作空间：出牌 / 攻击 / 技能 / 发现 / 锻造 / 交易 / 回溯 / 换牌 等）</h3>
+      <table class="acts" id="candTable">
+        <thead><tr><th>#</th><th>任务类型</th><th>动作标签</th><th>评分</th><th>胜率代理</th><th>深度</th><th>耗时 ms</th><th>合法</th><th>原因</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="unsupported" id="unsupported"></div>
+    </section>
+
+    <!-- 卡组后验 -->
+    <section class="card" id="beliefCard">
+      <h2>对手卡组后验</h2>
+      <div class="entropy">
+        <div class="stat"><span class="k">熵</span><span class="v" id="entropy">–</span></div>
+        <div class="stat"><span class="k">识别置信</span><span class="v" id="beliefConf">–</span></div>
+        <div class="stat"><span class="k">预测张数</span><span class="v" id="deckSlots">–</span></div>
+      </div>
+      <h3>Top-K 后验</h3>
+      <ol class="posterior" id="posterior"></ol>
+      <h3>手牌 / 牌库卡牌概率</h3>
+      <div class="dist" id="handDeckDist"></div>
+      <h3>完整 30 张预测</h3>
+      <div class="deckgrid" id="fullDeck"></div>
+    </section>
+
+    <!-- 识别 / 修正 / 权重 -->
+    <section class="card wide" id="ctrlCard">
+      <h2>识别状态与手动修正</h2>
+      <div class="subrow">
+        <div>识别置信度：<span id="recConfidence">–</span></div>
+        <div>回退：<span id="recFallback">–</span></div>
+        <div>手动修正：<span id="recManual">–</span></div>
+        <div>截图：<span id="recImage">–</span></div>
+      </div>
+      <div class="warnings" id="warnings"></div>
+      <div class="correction">
+        <label>手动修正 JSON（深合并到当前状态）</label>
+        <textarea id="correctionJson" rows="6" placeholder='{"opponent":{"heroClass":"mage","hp":18}}'></textarea>
+        <div class="actions">
+          <button class="btn" id="btnApplyCorrect">应用修正并重新推理</button>
+          <button class="btn" id="btnLoadState">载入当前状态到编辑器</button>
+        </div>
+      </div>
+      <div class="weightinfo" id="weightInfo"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    KAMIDAI v7.4 · 只读辅助 · 不操作游戏 · 演示数据为合成模拟截图
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T12:34:21.445Z",
+  "generatedAt": "2026-12-20T14:58:00.000Z",
   "sampleDefinition": {
     "decisionSample": "每局 actions 数之和（每次选定一个合法任务）—— SoloStone 引擎口径",
     "positionSample": "每局 turns 数之和（每个回合一个局面）—— SoloStone 引擎口径",
@@ -223,6 +223,25 @@
         "jsTrainV73": 36000
       },
       "notes": "SoloStone 增量按当前 newGames(59,787,000) - v72 快照(28,035,000) = 31,752,000 局计入 v73；JS 训练 v73 局数单列；真实引擎局与 JS 对局不混算。"
+    },
+    "v74": {
+      "version": "7.4.0",
+      "date": "2026-12-20",
+      "onpolicyGames": 14882,
+      "totalSoloStoneGames": 14882,
+      "hp57x400": 22800,
+      "hpWinrate": 0.6523,
+      "reanalysisRounds": 3,
+      "opponents": [
+        "lookahead",
+        "uct-strong"
+      ],
+      "note": "see training/v74-report.md",
+      "totalAllPipelinesGames": 66199882,
+      "averageGps": 3.89,
+      "gpuCudaTorch": "2.10.0+cu128",
+      "replay118": 0.7458,
+      "replay300": 0.6633
     }
   },
   "totals": {

@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-20T14:54:22.192Z",
+  "schema": "v7.4-onpolicy-test-1",
+  "seed": 20261220,
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "pass": true,
+  "checks": [
+    {
+      "name": "确定性种子：同种子初始化权重一致",
+      "pass": true,
+      "ms": 2,
+      "detail": {
+        "weightDelta": 0
+      }
+    },
+    {
+      "name": "策略分布：概率和=1、非负、采样合法",
+      "pass": true,
+      "ms": 2,
+      "detail": {
+        "probSum": 1,
+        "legalCount": 3
+      }
+    },
+    {
+      "name": "训练更新：参数确实发生变化（L2 相对差>0）",
+      "pass": true,
+      "ms": 13,
+      "detail": {
+        "weightDelta": 0.003489,
+        "policyLoss": 0.5629266787201489,
+        "valueLoss": 0.125,
+        "gNorm": 4.62738
+      }
+    },
+    {
+      "name": "KL 锚定：KL≥0 有限且更新后不越界",
+      "pass": true,
+      "ms": 4,
+      "detail": {
+        "maxKl": 0.0006
+      }
+    },
+    {
+      "name": "隐藏信息 0 泄漏：对手手牌内容不进特征，伪局面对手手牌全空",
+      "pass": true,
+      "ms": 0,
+      "detail": {
+        "dim": 20,
+        "opponentHandCount": 5
+      }
+    },
+    {
+      "name": "事件 schema 完整：必填字段齐全且类型正确",
+      "pass": true,
+      "ms": 1,
+      "detail": {
+        "fields": 21
+      }
+    },
+    {
+      "name": "吞吐下限：训练步 32 样本 < 300ms",
+      "pass": true,
+      "ms": 7,
+      "detail": {
+        "trainMs": 7
+      }
+    },
+    {
+      "name": "JS 端到端 4 局 < 30s",
+      "pass": true,
+      "ms": 967,
+      "detail": {
+        "games": 4,
+        "decisions": 119
+      }
+    }
+  ]
+}

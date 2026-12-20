@@ -1,23 +1,23 @@
 {
   "schema": "kamidai-v73-sidecar-bench/1",
-  "generatedAt": "2026-12-20T12:21:33.582Z",
+  "generatedAt": "2026-12-20T14:50:01.686Z",
   "sourceFile": ".tmp\\v73-solo-test\\orchestrator\\obs-stream\\obs-b0000000.jsonl",
   "single": {
     "records": 81,
-    "obsPerSec": 349.32,
-    "meanLatencyMs": 2.863,
+    "obsPerSec": 271.75,
+    "meanLatencyMs": 3.68,
+    "p50LatencyMs": 3,
+    "p95LatencyMs": 6,
+    "maxLatencyMs": 6
+  },
+  "batch": {
+    "records": 81,
+    "obsPerSec": 301.37,
+    "meanLatencyMs": 3.318,
     "p50LatencyMs": 3,
     "p95LatencyMs": 5,
     "maxLatencyMs": 7
   },
-  "batch": {
-    "records": 81,
-    "obsPerSec": 313.26,
-    "meanLatencyMs": 3.192,
-    "p50LatencyMs": 3,
-    "p95LatencyMs": 6,
-    "maxLatencyMs": 8
-  },
-  "ratio": 0.897,
+  "ratio": 1.109,
   "note": "侧车为离线旁路，不阻塞 SoloStone；其吞吐不参与对局 gps 统计。批处理主要摊还序列化/索引准备开销。"
 }

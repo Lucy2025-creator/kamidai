@@ -1,0 +1,2362 @@
+{
+  "schema": "kamidai-v74-action-coverage/2",
+  "generatedAt": "2026-12-20T14:54:23.123Z",
+  "enums": {
+    "OptionType": {
+      "members": [
+        {
+          "name": "PASS",
+          "value": 1
+        },
+        {
+          "name": "END_TURN",
+          "value": 2
+        },
+        {
+          "name": "POWER",
+          "value": 3
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Enums/Native.cs"
+    },
+    "ChoiceType": {
+      "members": [
+        {
+          "name": "INVALID",
+          "value": 0
+        },
+        {
+          "name": "MULLIGAN",
+          "value": 1
+        },
+        {
+          "name": "GENERAL",
+          "value": 2
+        },
+        {
+          "name": "TARGET",
+          "value": 3
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Enums/Native.cs"
+    },
+    "Mulligan": {
+      "members": [
+        {
+          "name": "INVALID",
+          "value": 0
+        },
+        {
+          "name": "INPUT",
+          "value": 1
+        },
+        {
+          "name": "DEALING",
+          "value": 2
+        },
+        {
+          "name": "WAITING",
+          "value": 3
+        },
+        {
+          "name": "DONE",
+          "value": 4
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Enums/Native.cs"
+    },
+    "ChoiceAction": {
+      "members": [
+        {
+          "name": "ADAPT",
+          "value": 0
+        },
+        {
+          "name": "HAND",
+          "value": 1
+        },
+        {
+          "name": "SUMMON",
+          "value": 2
+        },
+        {
+          "name": "HEROPOWER",
+          "value": 3
+        },
+        {
+          "name": "KAZAKUS",
+          "value": 4
+        },
+        {
+          "name": "TRACKING",
+          "value": 5
+        },
+        {
+          "name": "INVALID",
+          "value": 6
+        },
+        {
+          "name": "SPELL_RANDOM",
+          "value": 7
+        },
+        {
+          "name": "GLIMMERROOT",
+          "value": 8
+        },
+        {
+          "name": "BUILDABEAST",
+          "value": 9
+        },
+        {
+          "name": "CAST",
+          "value": 10
+        },
+        {
+          "name": "STACK",
+          "value": 11
+        },
+        {
+          "name": "REWIND",
+          "value": 12
+        },
+        {
+          "name": "RUN_PASSIVE",
+          "value": 13
+        },
+        {
+          "name": "PUT_SECRET",
+          "value": 14
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Model/Choice.cs"
+    },
+    "PlayerTaskType": {
+      "members": [
+        {
+          "name": "CHOOSE",
+          "value": 0
+        },
+        {
+          "name": "CONCEDE",
+          "value": 1
+        },
+        {
+          "name": "END_TURN",
+          "value": 2
+        },
+        {
+          "name": "HERO_ATTACK",
+          "value": 3
+        },
+        {
+          "name": "HERO_POWER",
+          "value": 4
+        },
+        {
+          "name": "MINION_ATTACK",
+          "value": 5
+        },
+        {
+          "name": "PLAY_CARD",
+          "value": 6
+        },
+        {
+          "name": "TRADE_CARD",
+          "value": 7
+        },
+        {
+          "name": "PREPARE_CARD",
+          "value": 8
+        },
+        {
+          "name": "ACTIVATE_LOCATION",
+          "value": 9
+        },
+        {
+          "name": "ACTIVATE_OLD_GOD",
+          "value": 10
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Tasks/PlayerTasks/PlayerTask.cs"
+    },
+    "DecisionKind": {
+      "members": [
+        {
+          "name": "Mulligan",
+          "value": 0
+        },
+        {
+          "name": "GeneralChoice",
+          "value": 1
+        },
+        {
+          "name": "Options",
+          "value": 2
+        },
+        {
+          "name": "ChooseOne",
+          "value": 3
+        },
+        {
+          "name": "Target",
+          "value": 4
+        },
+        {
+          "name": "SuspendedEffect",
+          "value": 5
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Model/Decisions/PendingDecision.cs"
+    },
+    "TargetingType": {
+      "members": [
+        {
+          "name": "None",
+          "value": 0
+        },
+        {
+          "name": "Friendly",
+          "value": 1
+        },
+        {
+          "name": "Enemy",
+          "value": 2
+        },
+        {
+          "name": "Minion",
+          "value": 4
+        },
+        {
+          "name": "Hero",
+          "value": 8
+        },
+        {
+          "name": "All",
+          "value": 15
+        },
+        {
+          "name": "FriendlyCharacters",
+          "value": 13
+        },
+        {
+          "name": "EnemyCharacters",
+          "value": 14
+        },
+        {
+          "name": "AllMinions",
+          "value": 7
+        },
+        {
+          "name": "FriendlyMinions",
+          "value": 5
+        },
+        {
+          "name": "EnemyMinions",
+          "value": 6
+        },
+        {
+          "name": "Heroes",
+          "value": 11
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Enums/TargetingType.cs"
+    },
+    "HistoryPlayerActionKind": {
+      "members": [
+        {
+          "name": "PlayCard",
+          "value": 0
+        },
+        {
+          "name": "MinionAttack",
+          "value": 1
+        },
+        {
+          "name": "HeroAttack",
+          "value": 2
+        },
+        {
+          "name": "HeroPower",
+          "value": 3
+        },
+        {
+          "name": "TradeCard",
+          "value": 4
+        },
+        {
+          "name": "PrepareCard",
+          "value": 5
+        },
+        {
+          "name": "ActivateLocation",
+          "value": 6
+        },
+        {
+          "name": "ActivateOldGod",
+          "value": 7
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Model/HistoryFacts.Extensions.cs"
+    },
+    "DiscoverEntityAction": {
+      "members": [
+        {
+          "name": "Select",
+          "value": 0
+        },
+        {
+          "name": "Draw",
+          "value": 1
+        },
+        {
+          "name": "PutOnTop",
+          "value": 2
+        },
+        {
+          "name": "CopyToHand",
+          "value": 3
+        },
+        {
+          "name": "CopyToCast",
+          "value": 4
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Actions/DiscoverRealRules.cs"
+    },
+    "RejectedOfferAction": {
+      "members": [
+        {
+          "name": "Keep",
+          "value": 0
+        },
+        {
+          "name": "Bottom",
+          "value": 1
+        },
+        {
+          "name": "Destroy",
+          "value": 2
+        }
+      ],
+      "source": "third_party/SoloStone/engine/SabberStoneCore/src/Actions/DiscoverRealRules.cs"
+    }
+  },
+  "enumCoverage": {
+    "OptionType": {
+      "total": 3,
+      "counts": {
+        "sentinel": 1,
+        "covered": 2
+      },
+      "detail": [
+        {
+          "member": "PASS",
+          "value": 1,
+          "status": "sentinel",
+          "opId": null,
+          "reason": "哨兵/透传枚举值，不产生可触发决策。"
+        },
+        {
+          "member": "END_TURN",
+          "value": 2,
+          "status": "covered",
+          "opId": "end-turn",
+          "reason": null
+        },
+        {
+          "member": "POWER",
+          "value": 3,
+          "status": "covered",
+          "opId": "play-minion",
+          "reason": null
+        }
+      ]
+    },
+    "ChoiceType": {
+      "total": 4,
+      "counts": {
+        "sentinel": 1,
+        "partial": 1,
+        "missing": 1,
+        "covered": 1
+      },
+      "detail": [
+        {
+          "member": "INVALID",
+          "value": 0,
+          "status": "sentinel",
+          "opId": null,
+          "reason": "哨兵/透传枚举值，不产生可触发决策。"
+        },
+        {
+          "member": "MULLIGAN",
+          "value": 1,
+          "status": "partial",
+          "opId": "mulligan",
+          "reason": null
+        },
+        {
+          "member": "GENERAL",
+          "value": 2,
+          "status": "missing",
+          "opId": "discover",
+          "reason": null
+        },
+        {
+          "member": "TARGET",
+          "value": 3,
+          "status": "covered",
+          "opId": "play-spell-target",
+          "reason": null
+        }
+      ]
+    },
+    "Mulligan": {
+      "total": 5,
+      "counts": {
+        "missing": 5
+      },
+      "detail": [
+        {
+          "member": "INVALID",
+          "value": 0,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "INPUT",
+          "value": 1,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "DEALING",
+          "value": 2,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "WAITING",
+          "value": 3,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "DONE",
+          "value": 4,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        }
+      ]
+    },
+    "ChoiceAction": {
+      "total": 15,
+      "counts": {
+        "missing": 10,
+        "covered": 1,
+        "sentinel": 1,
+        "partial": 3
+      },
+      "detail": [
+        {
+          "member": "ADAPT",
+          "value": 0,
+          "status": "missing",
+          "opId": "adapt",
+          "reason": null
+        },
+        {
+          "member": "HAND",
+          "value": 1,
+          "status": "missing",
+          "opId": "discover",
+          "reason": null
+        },
+        {
+          "member": "SUMMON",
+          "value": 2,
+          "status": "missing",
+          "opId": "discover",
+          "reason": null
+        },
+        {
+          "member": "HEROPOWER",
+          "value": 3,
+          "status": "covered",
+          "opId": "hero-power",
+          "reason": null
+        },
+        {
+          "member": "KAZAKUS",
+          "value": 4,
+          "status": "missing",
+          "opId": "kazakus",
+          "reason": null
+        },
+        {
+          "member": "TRACKING",
+          "value": 5,
+          "status": "missing",
+          "opId": "tracking",
+          "reason": null
+        },
+        {
+          "member": "INVALID",
+          "value": 6,
+          "status": "sentinel",
+          "opId": null,
+          "reason": "哨兵/透传枚举值，不产生可触发决策。"
+        },
+        {
+          "member": "SPELL_RANDOM",
+          "value": 7,
+          "status": "missing",
+          "opId": "spell-random",
+          "reason": null
+        },
+        {
+          "member": "GLIMMERROOT",
+          "value": 8,
+          "status": "missing",
+          "opId": "glimmerroot",
+          "reason": null
+        },
+        {
+          "member": "BUILDABEAST",
+          "value": 9,
+          "status": "missing",
+          "opId": "buildabeast",
+          "reason": null
+        },
+        {
+          "member": "CAST",
+          "value": 10,
+          "status": "missing",
+          "opId": "discover",
+          "reason": null
+        },
+        {
+          "member": "STACK",
+          "value": 11,
+          "status": "missing",
+          "opId": "discover",
+          "reason": null
+        },
+        {
+          "member": "REWIND",
+          "value": 12,
+          "status": "partial",
+          "opId": "rewind",
+          "reason": null
+        },
+        {
+          "member": "RUN_PASSIVE",
+          "value": 13,
+          "status": "partial",
+          "opId": "play-quest",
+          "reason": null
+        },
+        {
+          "member": "PUT_SECRET",
+          "value": 14,
+          "status": "partial",
+          "opId": "play-secret",
+          "reason": null
+        }
+      ]
+    },
+    "PlayerTaskType": {
+      "total": 11,
+      "counts": {
+        "partial": 6,
+        "covered": 4,
+        "missing": 1
+      },
+      "detail": [
+        {
+          "member": "CHOOSE",
+          "value": 0,
+          "status": "partial",
+          "opId": "mulligan",
+          "reason": null
+        },
+        {
+          "member": "CONCEDE",
+          "value": 1,
+          "status": "partial",
+          "opId": "concede",
+          "reason": null
+        },
+        {
+          "member": "END_TURN",
+          "value": 2,
+          "status": "covered",
+          "opId": "end-turn",
+          "reason": null
+        },
+        {
+          "member": "HERO_ATTACK",
+          "value": 3,
+          "status": "partial",
+          "opId": "attack-hero",
+          "reason": null
+        },
+        {
+          "member": "HERO_POWER",
+          "value": 4,
+          "status": "covered",
+          "opId": "hero-power",
+          "reason": null
+        },
+        {
+          "member": "MINION_ATTACK",
+          "value": 5,
+          "status": "covered",
+          "opId": "attack-minion",
+          "reason": null
+        },
+        {
+          "member": "PLAY_CARD",
+          "value": 6,
+          "status": "covered",
+          "opId": "play-minion",
+          "reason": null
+        },
+        {
+          "member": "TRADE_CARD",
+          "value": 7,
+          "status": "partial",
+          "opId": "tradeable",
+          "reason": null
+        },
+        {
+          "member": "PREPARE_CARD",
+          "value": 8,
+          "status": "partial",
+          "opId": "forge",
+          "reason": null
+        },
+        {
+          "member": "ACTIVATE_LOCATION",
+          "value": 9,
+          "status": "partial",
+          "opId": "play-location",
+          "reason": null
+        },
+        {
+          "member": "ACTIVATE_OLD_GOD",
+          "value": 10,
+          "status": "missing",
+          "opId": "old-god",
+          "reason": null
+        }
+      ]
+    },
+    "DecisionKind": {
+      "total": 6,
+      "counts": {
+        "partial": 2,
+        "missing": 2,
+        "covered": 2
+      },
+      "detail": [
+        {
+          "member": "Mulligan",
+          "value": 0,
+          "status": "partial",
+          "opId": "mulligan",
+          "reason": null
+        },
+        {
+          "member": "GeneralChoice",
+          "value": 1,
+          "status": "missing",
+          "opId": "discover",
+          "reason": null
+        },
+        {
+          "member": "Options",
+          "value": 2,
+          "status": "covered",
+          "opId": "end-turn",
+          "reason": null
+        },
+        {
+          "member": "ChooseOne",
+          "value": 3,
+          "status": "partial",
+          "opId": "choose-one",
+          "reason": null
+        },
+        {
+          "member": "Target",
+          "value": 4,
+          "status": "covered",
+          "opId": "hero-power",
+          "reason": null
+        },
+        {
+          "member": "SuspendedEffect",
+          "value": 5,
+          "status": "missing",
+          "opId": "choose-suspended",
+          "reason": null
+        }
+      ]
+    },
+    "TargetingType": {
+      "total": 12,
+      "counts": {
+        "sentinel": 1,
+        "covered": 11
+      },
+      "detail": [
+        {
+          "member": "None",
+          "value": 0,
+          "status": "sentinel",
+          "opId": null,
+          "reason": "哨兵/透传枚举值，不产生可触发决策。"
+        },
+        {
+          "member": "Friendly",
+          "value": 1,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "Enemy",
+          "value": 2,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "Minion",
+          "value": 4,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "Hero",
+          "value": 8,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "All",
+          "value": 15,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "FriendlyCharacters",
+          "value": 13,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "EnemyCharacters",
+          "value": 14,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "AllMinions",
+          "value": 7,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "FriendlyMinions",
+          "value": 5,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "EnemyMinions",
+          "value": 6,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        },
+        {
+          "member": "Heroes",
+          "value": 11,
+          "status": "covered",
+          "opId": "buff-target",
+          "reason": null
+        }
+      ]
+    },
+    "HistoryPlayerActionKind": {
+      "total": 8,
+      "counts": {
+        "missing": 8
+      },
+      "detail": [
+        {
+          "member": "PlayCard",
+          "value": 0,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "MinionAttack",
+          "value": 1,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "HeroAttack",
+          "value": 2,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "HeroPower",
+          "value": 3,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "TradeCard",
+          "value": 4,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "PrepareCard",
+          "value": 5,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "ActivateLocation",
+          "value": 6,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "ActivateOldGod",
+          "value": 7,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        }
+      ]
+    },
+    "DiscoverEntityAction": {
+      "total": 5,
+      "counts": {
+        "missing": 5
+      },
+      "detail": [
+        {
+          "member": "Select",
+          "value": 0,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "Draw",
+          "value": 1,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "PutOnTop",
+          "value": 2,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "CopyToHand",
+          "value": 3,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "CopyToCast",
+          "value": 4,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        }
+      ]
+    },
+    "RejectedOfferAction": {
+      "total": 3,
+      "counts": {
+        "missing": 3
+      },
+      "detail": [
+        {
+          "member": "Keep",
+          "value": 0,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "Bottom",
+          "value": 1,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        },
+        {
+          "member": "Destroy",
+          "value": 2,
+          "status": "missing",
+          "opId": null,
+          "reason": "未在我方动作空间/评估链路中发现映射；见对应操作目录缺项。"
+        }
+      ]
+    }
+  },
+  "operations": [
+    {
+      "opId": "end-turn",
+      "label": "结束回合",
+      "engine": {
+        "OptionType": [
+          "END_TURN"
+        ],
+        "PlayerTaskType": [
+          "END_TURN"
+        ],
+        "DecisionKind": [
+          "Options"
+        ]
+      },
+      "probeTask": "END_TURN",
+      "triggerSample": "任何回合的合法兜底动作",
+      "jsAction": "end",
+      "status": "covered",
+      "note": "引擎枚举 end 基线；expert 与侧车 END_TURN 分支均回填评分/胜率/深度/耗时。"
+    },
+    {
+      "opId": "concede",
+      "label": "认输（Concede）",
+      "engine": {
+        "PlayerTaskType": [
+          "CONCEDE"
+        ]
+      },
+      "probeTask": "CONCEDE",
+      "triggerSample": "玩家主动认输（UI 按钮 / 决策候选）",
+      "jsAction": "concede",
+      "status": "partial",
+      "note": "决策层恒生成认输候选；侧车 CONCEDE 分支给中性偏负分；未接入引擎 applyAction 流程。"
+    },
+    {
+      "opId": "hero-power",
+      "label": "英雄技能（含指向目标）",
+      "engine": {
+        "PlayerTaskType": [
+          "HERO_POWER"
+        ],
+        "DecisionKind": [
+          "Target",
+          "Options"
+        ],
+        "ChoiceAction": [
+          "HEROPOWER"
+        ]
+      },
+      "probeTask": "HERO_POWER",
+      "triggerSample": "技能可用且费用足够；指向型技能枚举合法目标",
+      "jsAction": "heroPower (+target)",
+      "status": "covered",
+      "note": "技能动作经 enumerateActions 枚举；指向目标复用 targetsFor；expert/侧车 HERO_POWER 回填。"
+    },
+    {
+      "opId": "attack-minion",
+      "label": "随从攻击（随从目标）",
+      "engine": {
+        "PlayerTaskType": [
+          "MINION_ATTACK"
+        ],
+        "DecisionKind": [
+          "Target",
+          "Options"
+        ]
+      },
+      "probeTask": "MINION_ATTACK",
+      "triggerSample": "己方可攻击随从 → 敌方/己方随从",
+      "jsAction": "attack (attacker.type=minion)",
+      "status": "covered",
+      "note": "随从攻击目标枚举含斩杀/交换/嘲讽加权；expert 回填。"
+    },
+    {
+      "opId": "attack-hero",
+      "label": "英雄攻击（随从/英雄）",
+      "engine": {
+        "PlayerTaskType": [
+          "MINION_ATTACK",
+          "HERO_ATTACK"
+        ],
+        "DecisionKind": [
+          "Target",
+          "Options"
+        ]
+      },
+      "probeTask": "HERO_ATTACK",
+      "triggerSample": "随从打脸；己方武器/英雄攻击力 → 敌方英雄",
+      "jsAction": "attack (target.type=hero)",
+      "status": "partial",
+      "note": "打脸动作可枚举；英雄（武器）攻击分支在侧车补齐，expert 与出牌共用评估。"
+    },
+    {
+      "opId": "attack-order",
+      "label": "攻击先后顺序（多随从/多次攻击）",
+      "engine": {
+        "PlayerTaskType": [
+          "MINION_ATTACK",
+          "HERO_ATTACK"
+        ]
+      },
+      "probeTask": "MINION_ATTACK",
+      "triggerSample": "场面多随从；风怒/超风怒多次攻击；斩杀线顺序",
+      "jsAction": "attack 序列（逐个动作枚举）",
+      "status": "partial",
+      "note": "逐个攻击动作枚举；攻击顺序由 expert 排序，未做组合序列搜索。"
+    },
+    {
+      "opId": "play-minion",
+      "label": "出随从 + 站位",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ],
+        "DecisionKind": [
+          "Options"
+        ],
+        "OptionType": [
+          "POWER"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "手牌随从 → 场上 0..board.length 站位",
+      "jsAction": "play (type=minion, pos)",
+      "status": "covered",
+      "note": "站位位置由 enumerateActions 按位置枚举；expert 回填评分/胜率/深度/耗时。"
+    },
+    {
+      "opId": "play-spell-target",
+      "label": "法术 + 指向目标",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ],
+        "ChoiceType": [
+          "TARGET"
+        ],
+        "DecisionKind": [
+          "Target"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "指向性法术（伤害/buff/消灭/沉默等）枚举合法目标",
+      "jsAction": "play (target)",
+      "status": "covered",
+      "note": "目标谓词复用 targetsForInst；指向法术候选带目标字段。"
+    },
+    {
+      "opId": "play-spell",
+      "label": "非指向法术",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ],
+        "DecisionKind": [
+          "Options"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "无目标法术/buff 全场效果",
+      "jsAction": "play",
+      "status": "covered",
+      "note": "无目标法术作为无目标出牌候选枚举；expert 回填。"
+    },
+    {
+      "opId": "play-weapon",
+      "label": "装备武器",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ],
+        "DecisionKind": [
+          "Options"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "手牌武器牌 → 替换/装备 p.weapon",
+      "jsAction": "play (type=weapon)",
+      "status": "covered",
+      "note": "武器牌经出牌链路枚举；expert/侧车 PLAY_CARD 加权。"
+    },
+    {
+      "opId": "play-hero",
+      "label": "打出英雄牌（切换英雄/技能）",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ],
+        "DecisionKind": [
+          "Options"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "手牌英雄牌 → p.heroCard / 英雄替换",
+      "jsAction": "play (type=hero)",
+      "status": "partial",
+      "note": "英雄牌出牌可枚举；英雄替换后的技能/血量联动未逐分支评估。"
+    },
+    {
+      "opId": "play-secret",
+      "label": "布置奥秘",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ],
+        "ChoiceAction": [
+          "PUT_SECRET"
+        ],
+        "DecisionKind": [
+          "Options"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "手牌奥秘牌 → p.secrets（≤5、不重复）",
+      "jsAction": "play (secret)",
+      "status": "partial",
+      "note": "直接打出奥秘牌链路可用；ChoiceAction.PUT_SECRET 的候选奥秘选择未桥接。"
+    },
+    {
+      "opId": "play-location",
+      "label": "地标布置与启动",
+      "engine": {
+        "PlayerTaskType": [
+          "ACTIVATE_LOCATION",
+          "PLAY_CARD"
+        ],
+        "DecisionKind": [
+          "Options"
+        ]
+      },
+      "probeTask": "ACTIVATE_LOCATION",
+      "triggerSample": "地标牌入场；已就位地标消耗费用启动效果",
+      "jsAction": "play (location) + location (activate)",
+      "status": "partial",
+      "note": "地标入场与启动动作可枚举；侧车 ACTIVATE_LOCATION 分支补齐；未逐地标评估效果。"
+    },
+    {
+      "opId": "play-quest",
+      "label": "任务/奖励牌",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ],
+        "ChoiceAction": [
+          "RUN_PASSIVE"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "任务牌入手牌并打出；进度满足后奖励自动触发",
+      "jsAction": "play (quest)",
+      "status": "partial",
+      "note": "任务牌经 play 入场；进度/奖励被动结算；RUN_PASSIVE 选择链路未桥接。"
+    },
+    {
+      "opId": "mulligan",
+      "label": "起手换牌（每张留/换）",
+      "engine": {
+        "ChoiceType": [
+          "MULLIGAN"
+        ],
+        "DecisionKind": [
+          "Mulligan"
+        ],
+        "PlayerTaskType": [
+          "CHOOSE"
+        ]
+      },
+      "probeTask": "MULLIGAN",
+      "triggerSample": "开局起手：逐张保留(keep)或换回(swap)，空保留列表合法",
+      "jsAction": "mulligan (keep/swap)",
+      "status": "partial",
+      "note": "v74 决策层在 mulligan 阶段逐张产出 keep/swap 候选并回填胜率；expert.recommendMulligan 提供留牌建议；对局内换牌动作尚未接入 applyAction 流程。"
+    },
+    {
+      "opId": "choose-one",
+      "label": "抉择（Choose One 分支）",
+      "engine": {
+        "DecisionKind": [
+          "ChooseOne"
+        ],
+        "PlayerTaskType": [
+          "CHOOSE"
+        ],
+        "OptionType": [
+          "POWER"
+        ]
+      },
+      "probeTask": "CHOOSE",
+      "triggerSample": "抉择牌/部分随从：主选项 + 分支子选项",
+      "jsAction": "play (option=branchIndex)",
+      "status": "partial",
+      "note": "addOpts 按 c.chooseOne 生成 option 分支；SubOptions 桥接；侧车 CHOOSE 通用分支；未逐分支评估。"
+    },
+    {
+      "opId": "discover",
+      "label": "发现（三选一）",
+      "engine": {
+        "ChoiceType": [
+          "GENERAL"
+        ],
+        "ChoiceAction": [
+          "HAND",
+          "STACK",
+          "CAST",
+          "SUMMON"
+        ],
+        "DecisionKind": [
+          "GeneralChoice"
+        ],
+        "PlayerTaskType": [
+          "CHOOSE"
+        ]
+      },
+      "probeTask": "DISCOVER",
+      "triggerSample": "发现牌：3 候选 → 入手/堆叠/施放/进场",
+      "jsAction": "none（pendingChoice 挂起时枚举）",
+      "status": "missing",
+      "note": "无挂起选择时登记为不可触发（legal:false）；引擎内 discover 效果自动择优，三选一决策尚未交给候选/胜率链路。"
+    },
+    {
+      "opId": "adapt",
+      "label": "适应性进化（Adapt 三选一）",
+      "engine": {
+        "ChoiceAction": [
+          "ADAPT"
+        ],
+        "ChoiceType": [
+          "GENERAL"
+        ]
+      },
+      "probeTask": "DISCOVER",
+      "triggerSample": "适应性进化类：3 个进化方向三选一",
+      "jsAction": "none（并入自动 discover）",
+      "status": "missing",
+      "note": "ADAPT 候选选择未单独建模；走通用自动择优路径。"
+    },
+    {
+      "opId": "kazakus",
+      "label": "卡扎库斯/药水制造（两步配料）",
+      "engine": {
+        "ChoiceAction": [
+          "KAZAKUS"
+        ]
+      },
+      "probeTask": "CHOOSE",
+      "triggerSample": "药水配方：两步选择配料，合成药水",
+      "jsAction": "none",
+      "status": "missing",
+      "note": "两步连续选择（NextChoice）未桥接；牌表无对应可触发夹具。"
+    },
+    {
+      "opId": "tracking",
+      "label": "追踪（三选二/保留选择）",
+      "engine": {
+        "ChoiceAction": [
+          "TRACKING"
+        ]
+      },
+      "probeTask": "CHOOSE",
+      "triggerSample": "追踪类：展示牌库顶若干，选择保留/弃置",
+      "jsAction": "none",
+      "status": "missing",
+      "note": "TRACKING 选择链路未桥接。"
+    },
+    {
+      "opId": "glimmerroot",
+      "label": "微光root（Glimmerroot 抉择）",
+      "engine": {
+        "ChoiceAction": [
+          "GLIMMERROOT"
+        ]
+      },
+      "probeTask": "CHOOSE",
+      "triggerSample": "Glimmerroot 候选选择",
+      "jsAction": "none",
+      "status": "missing",
+      "note": "GLIMMERROOT 候选选择未桥接；牌表内无对应夹具。"
+    },
+    {
+      "opId": "buildabeast",
+      "label": "拼兽（两步合成野兽 BUILDABEAST）",
+      "engine": {
+        "ChoiceAction": [
+          "BUILDABEAST"
+        ]
+      },
+      "probeTask": "CHOOSE",
+      "triggerSample": "两步连续选择部件合成野兽",
+      "jsAction": "none",
+      "status": "missing",
+      "note": "BUILDABEAST 双步选择未桥接；无夹具。"
+    },
+    {
+      "opId": "spell-random",
+      "label": "随机法术（SPELL_RANDOM）",
+      "engine": {
+        "ChoiceAction": [
+          "SPELL_RANDOM"
+        ]
+      },
+      "probeTask": "CHOOSE",
+      "triggerSample": "随机生成/施放法术",
+      "jsAction": "none（随机效果自动结算）",
+      "status": "missing",
+      "note": "SPELL_RANDOM 为随机生成分支，无玩家决策；引擎侧仅作分类标记。"
+    },
+    {
+      "opId": "rewind",
+      "label": "回溯 Rewind",
+      "engine": {
+        "ChoiceAction": [
+          "REWIND"
+        ]
+      },
+      "probeTask": "REWIND",
+      "triggerSample": "回溯类效果：撤回实体/状态选择",
+      "jsAction": "none（rewind 效果 op 内部自动处理）",
+      "status": "partial",
+      "note": "engine.js 存在 rewind 效果 op；ChoiceAction.REWIND 的实体选择决策未暴露；无挂起选择时登记不可触发。"
+    },
+    {
+      "opId": "put-secret-choice",
+      "label": "选择置入奥秘（PUT_SECRET）",
+      "engine": {
+        "ChoiceAction": [
+          "PUT_SECRET"
+        ]
+      },
+      "probeTask": "CHOOSE",
+      "triggerSample": "从候选奥秘中选择一张置入己方奥秘区",
+      "jsAction": "none（见 play-secret）",
+      "status": "missing",
+      "note": "选择奥秘候选的决策动作未枚举；仅有直接打出奥秘牌的链路。"
+    },
+    {
+      "opId": "forge",
+      "label": "锻造 Forge（PrepareCard）",
+      "engine": {
+        "PlayerTaskType": [
+          "PREPARE_CARD"
+        ]
+      },
+      "probeTask": "PREPARE_CARD",
+      "triggerSample": "手牌可锻造牌支付 2 费锻造升级",
+      "jsAction": "forge",
+      "status": "partial",
+      "note": "forgeCard 校验 forge/费用并升级；侧车已补 PREPARE_CARD/FORGE 分支；expert 与出牌共用评估。"
+    },
+    {
+      "opId": "tradeable",
+      "label": "交易 Tradeable",
+      "engine": {
+        "PlayerTaskType": [
+          "TRADE_CARD"
+        ]
+      },
+      "probeTask": "TRADE_CARD",
+      "triggerSample": "手牌可交易牌支付 1 费回牌库并抽一张",
+      "jsAction": "trade",
+      "status": "partial",
+      "note": "tradeCard 校验 tradeable/费用；侧车已补 TRADE_CARD 分支；expert 与出牌共用评估。"
+    },
+    {
+      "opId": "titan",
+      "label": "泰坦三技能",
+      "engine": {
+        "DecisionKind": [
+          "ChooseOne"
+        ],
+        "PlayerTaskType": [
+          "CHOOSE"
+        ]
+      },
+      "probeTask": "CHOOSE",
+      "triggerSample": "泰坦随从登场：三个限定技能三选一轮次使用",
+      "jsAction": "play (option=titanIndex)（字段预留）",
+      "status": "missing",
+      "note": "engine.js 读取 c.titan 数组生成 option 分支；V5_CARDS 中 titan 卡组为 0 张，链路实际不可触发（已登记原因）。"
+    },
+    {
+      "opId": "magnetic",
+      "label": "磁力 Magnetic（贴友方机械）",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ],
+        "DecisionKind": [
+          "Target"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "磁力机械 → 友方机械随从（合体）或直接进场",
+      "jsAction": "play (target=friendlyMech) / play (pos)",
+      "status": "covered",
+      "note": "chosenT 识别 magnetic → friendlyMech 目标；同时保留无目标进场分支。"
+    },
+    {
+      "opId": "dredge",
+      "label": "探底 Dredge",
+      "engine": {
+        "ChoiceType": [
+          "GENERAL"
+        ],
+        "PlayerTaskType": [
+          "CHOOSE"
+        ]
+      },
+      "probeTask": "DREDGE",
+      "triggerSample": "展示牌库底若干，选择一张置入手牌",
+      "jsAction": "none（dredge 效果自动择优）",
+      "status": "missing",
+      "note": "engine.js dredge 自动选择；探底决策动作未暴露；无挂起选择时登记不可触发。"
+    },
+    {
+      "opId": "echo",
+      "label": "回响 Echo / 双生法术 Twinspell",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "回响：本回合再次使用；双生法术：施放后复制入手",
+      "jsAction": "none（被动自动复制/再用）",
+      "status": "rule",
+      "note": "机制为自动复制/再触发，无独立玩家决策动作。"
+    },
+    {
+      "opId": "overload",
+      "label": "过载 Overload（被动规则）",
+      "engine": {
+        "PlayerTaskType": [
+          "PLAY_CARD"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "出牌积累过载，下回合锁定法力水晶",
+      "jsAction": "rule（无独立动作）",
+      "status": "rule",
+      "note": "过载为费用结算规则（locked/overload 计数），不产生决策动作。"
+    },
+    {
+      "opId": "buff-target",
+      "label": "Buff/消灭/沉默等指向目标选择",
+      "engine": {
+        "ChoiceType": [
+          "TARGET"
+        ],
+        "DecisionKind": [
+          "Target"
+        ],
+        "TargetingType": [
+          "Friendly",
+          "Enemy",
+          "Minion",
+          "Hero",
+          "All",
+          "FriendlyCharacters",
+          "EnemyCharacters",
+          "AllMinions",
+          "FriendlyMinions",
+          "EnemyMinions",
+          "Heroes"
+        ]
+      },
+      "probeTask": "PLAY_CARD",
+      "triggerSample": "增益/解场/沉默/治疗等指向己方/敌方随从/英雄",
+      "jsAction": "play (target)",
+      "status": "covered",
+      "note": "目标谓词复用 targetsForInst；TargetingType 标志位由卡牌 target 字段映射。"
+    },
+    {
+      "opId": "old-god",
+      "label": "激活上古之神（ACTIVATE_OLD_GOD）",
+      "engine": {
+        "PlayerTaskType": [
+          "ACTIVATE_OLD_GOD"
+        ]
+      },
+      "probeTask": "ACTIVATE_OLD_GOD",
+      "triggerSample": "上古之神组件满足后激活",
+      "jsAction": "none",
+      "status": "missing",
+      "note": "ActivateOldGodTask 在我方动作空间无对应动作类型；无夹具触发（已登记原因）。"
+    },
+    {
+      "opId": "choose-suspended",
+      "label": "悬浮效果续接选择（SuspendedEffect）",
+      "engine": {
+        "DecisionKind": [
+          "SuspendedEffect"
+        ]
+      },
+      "probeTask": "CHOOSE",
+      "triggerSample": "被挂起的效果续接选择（SelectEntityThenContinue 等）",
+      "jsAction": "none",
+      "status": "missing",
+      "note": "SuspendedEffect 续接选择未桥接到我方决策。"
+    }
+  ],
+  "probe": {
+    "actionSpace": {
+      "normalCount": 17,
+      "mulliganCount": 25,
+      "mulliganOptions": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "keep",
+        "swap",
+        "keep",
+        "swap",
+        "keep",
+        "swap",
+        "keep",
+        "swap",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "byTask": {
+        "PLAY_CARD": {
+          "legal": 7,
+          "nonTriggerable": 0
+        },
+        "HERO_POWER": {
+          "legal": 1,
+          "nonTriggerable": 0
+        },
+        "MINION_ATTACK": {
+          "legal": 2,
+          "nonTriggerable": 0
+        },
+        "END_TURN": {
+          "legal": 1,
+          "nonTriggerable": 0
+        },
+        "CONCEDE": {
+          "legal": 1,
+          "nonTriggerable": 0
+        },
+        "DISCOVER": {
+          "legal": 0,
+          "nonTriggerable": 1
+        },
+        "REWIND": {
+          "legal": 0,
+          "nonTriggerable": 1
+        },
+        "DREDGE": {
+          "legal": 0,
+          "nonTriggerable": 1
+        },
+        "ACTIVATE_OLD_GOD": {
+          "legal": 0,
+          "nonTriggerable": 1
+        },
+        "CHOOSE": {
+          "legal": 0,
+          "nonTriggerable": 1
+        }
+      },
+      "expertByTask": {
+        "PLAY_CARD": {
+          "legal": 7,
+          "fieldsOk": true
+        },
+        "HERO_POWER": {
+          "legal": 1,
+          "fieldsOk": true
+        },
+        "MINION_ATTACK": {
+          "legal": 2,
+          "fieldsOk": true
+        },
+        "END_TURN": {
+          "legal": 1,
+          "fieldsOk": true
+        },
+        "CONCEDE": {
+          "legal": 1,
+          "fieldsOk": true
+        },
+        "DISCOVER": {
+          "legal": 0,
+          "fieldsOk": true
+        },
+        "REWIND": {
+          "legal": 0,
+          "fieldsOk": true
+        },
+        "DREDGE": {
+          "legal": 0,
+          "fieldsOk": true
+        },
+        "ACTIVATE_OLD_GOD": {
+          "legal": 0,
+          "fieldsOk": true
+        },
+        "CHOOSE": {
+          "legal": 0,
+          "fieldsOk": true
+        }
+      },
+      "expertCandidates": 17,
+      "chosen": {
+        "action": {
+          "type": "play",
+          "handIndex": 2
+        },
+        "value": 0.8803,
+        "depth": 2,
+        "latencyMs": 26,
+        "winrate": 0.599
+      },
+      "nonTriggerable": [
+        {
+          "taskType": "DISCOVER",
+          "reason": "引擎内 discover 效果自动择优，当前无挂起候选；需 state.pendingChoice(kind=discover) 触发。"
+        },
+        {
+          "taskType": "REWIND",
+          "reason": "回溯效果在引擎内自动结算，当前无挂起实体选择。"
+        },
+        {
+          "taskType": "DREDGE",
+          "reason": "引擎内 dredge 自动择优，当前无挂起候选。"
+        },
+        {
+          "taskType": "ACTIVATE_OLD_GOD",
+          "reason": "无上古之神挂起激活事件；当前牌面/局面不可触发。"
+        },
+        {
+          "taskType": "CHOOSE",
+          "reason": "V5_CARDS 中 titan 卡组为 0 张，场上/手牌无泰坦，链路不可触发。"
+        }
+      ]
+    },
+    "strongSearch": {
+      "rootFields": [
+        "acts",
+        "best",
+        "candidates",
+        "cfg",
+        "elapsedMs",
+        "errors",
+        "lethal",
+        "nodes",
+        "value"
+      ],
+      "candidateFields": [
+        "action",
+        "mixed",
+        "prior",
+        "terminal",
+        "value"
+      ],
+      "candidateCount": 5,
+      "depth": 2,
+      "width": 4,
+      "elapsedMs": 12,
+      "errors": []
+    },
+    "sidecar": {
+      "found": true,
+      "cases": [
+        "END_TURN",
+        "HERO_POWER",
+        "MINION_ATTACK",
+        "HERO_ATTACK",
+        "PLAY_CARD",
+        "TRADE_CARD",
+        "PREPARE_CARD",
+        "FORGE",
+        "ACTIVATE_LOCATION",
+        "ACTIVATE_OLD_GOD",
+        "CONCEDE",
+        "CHOOSE",
+        "MULLIGAN",
+        "DISCOVER",
+        "REWIND",
+        "DREDGE"
+      ],
+      "missing": [],
+      "hasWinrate": true,
+      "hasDepthLatency": true,
+      "scoredSample": {
+        "action": {
+          "type": "HERO_POWER",
+          "sourceId": null,
+          "sourceName": null,
+          "targetId": null,
+          "targetName": null,
+          "option": null,
+          "chooseOne": null
+        },
+        "score": 1.55,
+        "winrate": 0.593,
+        "reason": "hero power",
+        "source": "heuristic",
+        "depth": 1,
+        "latencyMs": 0
+      },
+      "expected": [
+        "END_TURN",
+        "HERO_POWER",
+        "MINION_ATTACK",
+        "HERO_ATTACK",
+        "PLAY_CARD",
+        "TRADE_CARD",
+        "PREPARE_CARD",
+        "FORGE",
+        "ACTIVATE_LOCATION",
+        "ACTIVATE_OLD_GOD",
+        "CONCEDE",
+        "CHOOSE",
+        "MULLIGAN",
+        "DISCOVER",
+        "REWIND",
+        "DREDGE"
+      ]
+    },
+    "obsStream": {
+      "found": true,
+      "records": 82,
+      "files": 2,
+      "keys": [
+        "decisionIndex",
+        "gameId",
+        "heroId",
+        "obs",
+        "obs.opponent",
+        "obs.opponent.armor",
+        "obs.opponent.baseMana",
+        "obs.opponent.board",
+        "obs.opponent.board.0",
+        "obs.opponent.board.0.atk",
+        "obs.opponent.board.0.charge",
+        "obs.opponent.board.0.divineShield",
+        "obs.opponent.board.0.frozen",
+        "obs.opponent.board.0.hp",
+        "obs.opponent.board.0.id",
+        "obs.opponent.board.0.lifesteal",
+        "obs.opponent.board.0.name",
+        "obs.opponent.board.0.rush",
+        "obs.opponent.board.0.stealth",
+        "obs.opponent.board.0.taunt",
+        "obs.opponent.board.0.windfury",
+        "obs.opponent.board.1",
+        "obs.opponent.board.1.atk",
+        "obs.opponent.board.1.charge",
+        "obs.opponent.board.1.divineShield",
+        "obs.opponent.board.1.frozen",
+        "obs.opponent.board.1.hp",
+        "obs.opponent.board.1.id",
+        "obs.opponent.board.1.lifesteal",
+        "obs.opponent.board.1.name",
+        "obs.opponent.board.1.rush",
+        "obs.opponent.board.1.stealth",
+        "obs.opponent.board.1.taunt",
+        "obs.opponent.board.1.windfury",
+        "obs.opponent.board.2",
+        "obs.opponent.board.2.atk",
+        "obs.opponent.board.2.charge",
+        "obs.opponent.board.2.divineShield",
+        "obs.opponent.board.2.frozen",
+        "obs.opponent.board.2.hp",
+        "obs.opponent.board.2.id",
+        "obs.opponent.board.2.lifesteal",
+        "obs.opponent.board.2.name",
+        "obs.opponent.board.2.rush",
+        "obs.opponent.board.2.stealth",
+        "obs.opponent.board.2.taunt",
+        "obs.opponent.board.2.windfury",
+        "obs.opponent.board.3",
+        "obs.opponent.board.3.atk",
+        "obs.opponent.board.3.charge",
+        "obs.opponent.board.3.divineShield",
+        "obs.opponent.board.3.frozen",
+        "obs.opponent.board.3.hp",
+        "obs.opponent.board.3.id",
+        "obs.opponent.board.3.lifesteal",
+        "obs.opponent.board.3.name",
+        "obs.opponent.board.3.rush",
+        "obs.opponent.board.3.stealth",
+        "obs.opponent.board.3.taunt",
+        "obs.opponent.board.3.windfury",
+        "obs.opponent.board.4",
+        "obs.opponent.board.4.atk",
+        "obs.opponent.board.4.charge",
+        "obs.opponent.board.4.divineShield",
+        "obs.opponent.board.4.frozen",
+        "obs.opponent.board.4.hp",
+        "obs.opponent.board.4.id",
+        "obs.opponent.board.4.lifesteal",
+        "obs.opponent.board.4.name",
+        "obs.opponent.board.4.rush",
+        "obs.opponent.board.4.stealth",
+        "obs.opponent.board.4.taunt",
+        "obs.opponent.board.4.windfury",
+        "obs.opponent.board.5",
+        "obs.opponent.board.5.atk",
+        "obs.opponent.board.5.charge",
+        "obs.opponent.board.5.divineShield",
+        "obs.opponent.board.5.frozen",
+        "obs.opponent.board.5.hp",
+        "obs.opponent.board.5.id",
+        "obs.opponent.board.5.lifesteal",
+        "obs.opponent.board.5.name",
+        "obs.opponent.board.5.rush",
+        "obs.opponent.board.5.stealth",
+        "obs.opponent.board.5.taunt",
+        "obs.opponent.board.5.windfury",
+        "obs.opponent.board.6",
+        "obs.opponent.board.6.atk",
+        "obs.opponent.board.6.charge",
+        "obs.opponent.board.6.divineShield",
+        "obs.opponent.board.6.frozen",
+        "obs.opponent.board.6.hp",
+        "obs.opponent.board.6.id",
+        "obs.opponent.board.6.lifesteal",
+        "obs.opponent.board.6.name",
+        "obs.opponent.board.6.rush",
+        "obs.opponent.board.6.stealth",
+        "obs.opponent.board.6.taunt",
+        "obs.opponent.board.6.windfury",
+        "obs.opponent.deckCount",
+        "obs.opponent.fatigue",
+        "obs.opponent.handCount",
+        "obs.opponent.heroClass",
+        "obs.opponent.heroName",
+        "obs.opponent.hp",
+        "obs.opponent.locations",
+        "obs.opponent.mana",
+        "obs.opponent.played",
+        "obs.opponent.played.0",
+        "obs.opponent.played.1",
+        "obs.opponent.played.10",
+        "obs.opponent.played.11",
+        "obs.opponent.played.12",
+        "obs.opponent.played.13",
+        "obs.opponent.played.14",
+        "obs.opponent.played.15",
+        "obs.opponent.played.16",
+        "obs.opponent.played.17",
+        "obs.opponent.played.2",
+        "obs.opponent.played.3",
+        "obs.opponent.played.4",
+        "obs.opponent.played.5",
+        "obs.opponent.played.6",
+        "obs.opponent.played.7",
+        "obs.opponent.played.8",
+        "obs.opponent.played.9",
+        "obs.opponent.quests",
+        "obs.opponent.secretCount",
+        "obs.opponent.secretsFired",
+        "obs.opponent.weapon",
+        "obs.opponent.weapon.atk",
+        "obs.opponent.weapon.durability",
+        "obs.self",
+        "obs.self.armor",
+        "obs.self.baseMana",
+        "obs.self.board",
+        "obs.self.board.0",
+        "obs.self.board.0.atk",
+        "obs.self.board.0.charge",
+        "obs.self.board.0.divineShield",
+        "obs.self.board.0.frozen",
+        "obs.self.board.0.hp",
+        "obs.self.board.0.id",
+        "obs.self.board.0.lifesteal",
+        "obs.self.board.0.name",
+        "obs.self.board.0.rush",
+        "obs.self.board.0.stealth",
+        "obs.self.board.0.taunt",
+        "obs.self.board.0.windfury",
+        "obs.self.board.1",
+        "obs.self.board.1.atk",
+        "obs.self.board.1.charge",
+        "obs.self.board.1.divineShield",
+        "obs.self.board.1.frozen",
+        "obs.self.board.1.hp",
+        "obs.self.board.1.id",
+        "obs.self.board.1.lifesteal",
+        "obs.self.board.1.name",
+        "obs.self.board.1.rush",
+        "obs.self.board.1.stealth",
+        "obs.self.board.1.taunt",
+        "obs.self.board.1.windfury",
+        "obs.self.board.2",
+        "obs.self.board.2.atk",
+        "obs.self.board.2.charge",
+        "obs.self.board.2.divineShield",
+        "obs.self.board.2.frozen",
+        "obs.self.board.2.hp",
+        "obs.self.board.2.id",
+        "obs.self.board.2.lifesteal",
+        "obs.self.board.2.name",
+        "obs.self.board.2.rush",
+        "obs.self.board.2.stealth",
+        "obs.self.board.2.taunt",
+        "obs.self.board.2.windfury",
+        "obs.self.board.3",
+        "obs.self.board.3.atk",
+        "obs.self.board.3.charge",
+        "obs.self.board.3.divineShield",
+        "obs.self.board.3.frozen",
+        "obs.self.board.3.hp",
+        "obs.self.board.3.id",
+        "obs.self.board.3.lifesteal",
+        "obs.self.board.3.name",
+        "obs.self.board.3.rush",
+        "obs.self.board.3.stealth",
+        "obs.self.board.3.taunt",
+        "obs.self.board.3.windfury",
+        "obs.self.board.4",
+        "obs.self.board.4.atk",
+        "obs.self.board.4.charge",
+        "obs.self.board.4.divineShield",
+        "obs.self.board.4.frozen",
+        "obs.self.board.4.hp",
+        "obs.self.board.4.id",
+        "obs.self.board.4.lifesteal",
+        "obs.self.board.4.name",
+        "obs.self.board.4.rush",
+        "obs.self.board.4.stealth",
+        "obs.self.board.4.taunt",
+        "obs.self.board.4.windfury",
+        "obs.self.board.5",
+        "obs.self.board.5.atk",
+        "obs.self.board.5.charge",
+        "obs.self.board.5.divineShield",
+        "obs.self.board.5.frozen",
+        "obs.self.board.5.hp",
+        "obs.self.board.5.id",
+        "obs.self.board.5.lifesteal",
+        "obs.self.board.5.name",
+        "obs.self.board.5.rush",
+        "obs.self.board.5.stealth",
+        "obs.self.board.5.taunt",
+        "obs.self.board.5.windfury",
+        "obs.self.deckCount",
+        "obs.self.fatigue",
+        "obs.self.hand",
+        "obs.self.hand.0",
+        "obs.self.hand.0.atk",
+        "obs.self.hand.0.cost",
+        "obs.self.hand.0.health",
+        "obs.self.hand.0.id",
+        "obs.self.hand.0.name",
+        "obs.self.hand.0.type",
+        "obs.self.hand.1",
+        "obs.self.hand.1.atk",
+        "obs.self.hand.1.cost",
+        "obs.self.hand.1.health",
+        "obs.self.hand.1.id",
+        "obs.self.hand.1.name",
+        "obs.self.hand.1.type",
+        "obs.self.hand.2",
+        "obs.self.hand.2.atk",
+        "obs.self.hand.2.cost",
+        "obs.self.hand.2.health",
+        "obs.self.hand.2.id",
+        "obs.self.hand.2.name",
+        "obs.self.hand.2.type",
+        "obs.self.hand.3",
+        "obs.self.hand.3.atk",
+        "obs.self.hand.3.cost",
+        "obs.self.hand.3.health",
+        "obs.self.hand.3.id",
+        "obs.self.hand.3.name",
+        "obs.self.hand.3.type",
+        "obs.self.hand.4",
+        "obs.self.hand.4.atk",
+        "obs.self.hand.4.cost",
+        "obs.self.hand.4.health",
+        "obs.self.hand.4.id",
+        "obs.self.hand.4.name",
+        "obs.self.hand.4.type",
+        "obs.self.hand.5",
+        "obs.self.hand.5.atk",
+        "obs.self.hand.5.cost",
+        "obs.self.hand.5.health",
+        "obs.self.hand.5.id",
+        "obs.self.hand.5.name",
+        "obs.self.hand.5.type",
+        "obs.self.hand.6",
+        "obs.self.hand.6.atk",
+        "obs.self.hand.6.cost",
+        "obs.self.hand.6.health",
+        "obs.self.hand.6.id",
+        "obs.self.hand.6.name",
+        "obs.self.hand.6.type",
+        "obs.self.hand.7",
+        "obs.self.hand.7.atk",
+        "obs.self.hand.7.cost",
+        "obs.self.hand.7.health",
+        "obs.self.hand.7.id",
+        "obs.self.hand.7.name",
+        "obs.self.hand.7.type",
+        "obs.self.hand.8",
+        "obs.self.hand.8.atk",
+        "obs.self.hand.8.cost",
+        "obs.self.hand.8.health",
+        "obs.self.hand.8.id",
+        "obs.self.hand.8.name",
+        "obs.self.hand.8.type",
+        "obs.self.handCount",
+        "obs.self.heroClass",
+        "obs.self.heroName",
+        "obs.self.hp",
+        "obs.self.locations",
+        "obs.self.mana",
+        "obs.self.played",
+        "obs.self.played.0",
+        "obs.self.played.1",
+        "obs.self.played.10",
+        "obs.self.played.11",
+        "obs.self.played.12",
+        "obs.self.played.13",
+        "obs.self.played.14",
+        "obs.self.played.15",
+        "obs.self.played.16",
+        "obs.self.played.17",
+        "obs.self.played.18",
+        "obs.self.played.19",
+        "obs.self.played.2",
+        "obs.self.played.3",
+        "obs.self.played.4",
+        "obs.self.played.5",
+        "obs.self.played.6",
+        "obs.self.played.7",
+        "obs.self.played.8",
+        "obs.self.played.9",
+        "obs.self.quests",
+        "obs.self.secretCount",
+        "obs.self.secretsFired",
+        "obs.self.weapon",
+        "obs.self.weapon.atk",
+        "obs.self.weapon.durability",
+        "opponentHeroId",
+        "opponentPlayed",
+        "opponentPlayed.0",
+        "opponentPlayed.1",
+        "opponentPlayed.10",
+        "opponentPlayed.11",
+        "opponentPlayed.2",
+        "opponentPlayed.3",
+        "opponentPlayed.4",
+        "opponentPlayed.5",
+        "opponentPlayed.6",
+        "opponentPlayed.7",
+        "opponentPlayed.8",
+        "opponentPlayed.9",
+        "playerSide",
+        "turn",
+        "turns"
+      ],
+      "hasAction": false,
+      "hasCandidates": false,
+      "hasScore": false,
+      "hasDepth": false,
+      "hasLatency": false,
+      "hasChosen": false,
+      "note": "磁盘 obs 记录为 C# 字段补齐前落盘；candidates/chosenAction/value/depth/latencyMs 需在下次 SoloStone 重建 + 监督对局后随新记录出现。"
+    },
+    "advisor": {
+      "found": true,
+      "showsWinrate": true,
+      "showsScore": true,
+      "showsDepth": false,
+      "showsLatency": false
+    },
+    "replay": {
+      "found": true,
+      "recordedFields": [
+        "side",
+        "name",
+        "type",
+        "target",
+        "atRound",
+        "winRate",
+        "board"
+      ],
+      "showsCandidateList": false,
+      "showsScore": false,
+      "showsDepth": false,
+      "showsLatency": false
+    },
+    "csharp": {
+      "markers": {
+        "candidates": true,
+        "chosenValue": true,
+        "chosenDepth": true,
+        "chosenLatencyMs": true,
+        "evaluate": true,
+        "obsCandidate": true
+      },
+      "built": false,
+      "builtPath": "third_party\\SoloStone\\sim\\HsSim\\bin\\Debug\\net10.0\\HsSim.dll",
+      "freshMins": 94.9,
+      "note": "源码已编译通过（dotnet build --no-restore，0 错误）；运行中的 SoloStone 实例未重启，仍使用既有 DLL，待下次重建后生效。"
+    },
+    "cardFacts": {
+      "titan": 0,
+      "hero": 121,
+      "weapon": 627,
+      "location": 166,
+      "secret": 212,
+      "tradeable": 116,
+      "forge": 64,
+      "chooseOne": 216,
+      "magnetic": 74
+    }
+  },
+  "totals": {
+    "operations": 35,
+    "opStatus": {
+      "covered": 9,
+      "partial": 12,
+      "missing": 12,
+      "rule": 2
+    },
+    "missingCount": 12,
+    "enumTotal": 51,
+    "enumMapped": 33,
+    "enumMissing": 14,
+    "enumSentinel": 4,
+    "refTotal": 21,
+    "enumAccountedPct": 100,
+    "testsPassed": 6,
+    "testsTotal": 6
+  },
+  "tests": [
+    {
+      "name": "v74 决策层产出候选且任务类型可归类",
+      "ok": true,
+      "detail": "candidates=17 tasks=[\"PLAY_CARD\",\"HERO_POWER\",\"MINION_ATTACK\",\"END_TURN\",\"CONCEDE\",\"DISCOVER\",\"REWIND\",\"DREDGE\",\"ACTIVATE_OLD_GOD\",\"CHOOSE\"]"
+    },
+    {
+      "name": "每个 legal 候选均带 winrate/score/depth/latencyMs",
+      "ok": true,
+      "detail": "badLegal=0"
+    },
+    {
+      "name": "expert 回填 chosenAction/value/depth/latencyMs",
+      "ok": true,
+      "detail": "chosen={\"action\":{\"type\":\"play\",\"handIndex\":2},\"value\":0.8803,\"depth\":2,\"latencyMs\":26,\"winrate\":0.599}"
+    },
+    {
+      "name": "侧车 scoreAction 补齐任务类型分支",
+      "ok": true,
+      "detail": "cases=[\"END_TURN\",\"HERO_POWER\",\"MINION_ATTACK\",\"HERO_ATTACK\",\"PLAY_CARD\",\"TRADE_CARD\",\"PREPARE_CARD\",\"FORGE\",\"ACTIVATE_LOCATION\",\"ACTIVATE_OLD_GOD\",\"CONCEDE\",\"CHOOSE\",\"MULLIGAN\",\"DISCOVER\",\"REWIND\",\"DREDGE\"] missing=[]"
+    },
+    {
+      "name": "侧车候选携带 winrate/score/depth/latencyMs",
+      "ok": true,
+      "detail": "winrate/depth/latencyMs present in actionsOut"
+    },
+    {
+      "name": "C# 落盘 candidates/chosenValue/chosenDepth/chosenLatencyMs 字段已接入",
+      "ok": true,
+      "detail": "{\"candidates\":true,\"chosenValue\":true,\"chosenDepth\":true,\"chosenLatencyMs\":true,\"evaluate\":true,\"obsCandidate\":true}"
+    }
+  ],
+  "missing": [
+    {
+      "opId": "discover",
+      "label": "发现（三选一）",
+      "engine": {
+        "ChoiceType": [
+          "GENERAL"
+        ],
+        "ChoiceAction": [
+          "HAND",
+          "STACK",
+          "CAST",
+          "SUMMON"
+        ],
+        "DecisionKind": [
+          "GeneralChoice"
+        ],
+        "PlayerTaskType": [
+          "CHOOSE"
+        ]
+      },
+      "note": "无挂起选择时登记为不可触发（legal:false）；引擎内 discover 效果自动择优，三选一决策尚未交给候选/胜率链路。"
+    },
+    {
+      "opId": "adapt",
+      "label": "适应性进化（Adapt 三选一）",
+      "engine": {
+        "ChoiceAction": [
+          "ADAPT"
+        ],
+        "ChoiceType": [
+          "GENERAL"
+        ]
+      },
+      "note": "ADAPT 候选选择未单独建模；走通用自动择优路径。"
+    },
+    {
+      "opId": "kazakus",
+      "label": "卡扎库斯/药水制造（两步配料）",
+      "engine": {
+        "ChoiceAction": [
+          "KAZAKUS"
+        ]
+      },
+      "note": "两步连续选择（NextChoice）未桥接；牌表无对应可触发夹具。"
+    },
+    {
+      "opId": "tracking",
+      "label": "追踪（三选二/保留选择）",
+      "engine": {
+        "ChoiceAction": [
+          "TRACKING"
+        ]
+      },
+      "note": "TRACKING 选择链路未桥接。"
+    },
+    {
+      "opId": "glimmerroot",
+      "label": "微光root（Glimmerroot 抉择）",
+      "engine": {
+        "ChoiceAction": [
+          "GLIMMERROOT"
+        ]
+      },
+      "note": "GLIMMERROOT 候选选择未桥接；牌表内无对应夹具。"
+    },
+    {
+      "opId": "buildabeast",
+      "label": "拼兽（两步合成野兽 BUILDABEAST）",
+      "engine": {
+        "ChoiceAction": [
+          "BUILDABEAST"
+        ]
+      },
+      "note": "BUILDABEAST 双步选择未桥接；无夹具。"
+    },
+    {
+      "opId": "spell-random",
+      "label": "随机法术（SPELL_RANDOM）",
+      "engine": {
+        "ChoiceAction": [
+          "SPELL_RANDOM"
+        ]
+      },
+      "note": "SPELL_RANDOM 为随机生成分支，无玩家决策；引擎侧仅作分类标记。"
+    },
+    {
+      "opId": "put-secret-choice",
+      "label": "选择置入奥秘（PUT_SECRET）",
+      "engine": {
+        "ChoiceAction": [
+          "PUT_SECRET"
+        ]
+      },
+      "note": "选择奥秘候选的决策动作未枚举；仅有直接打出奥秘牌的链路。"
+    },
+    {
+      "opId": "titan",
+      "label": "泰坦三技能",
+      "engine": {
+        "DecisionKind": [
+          "ChooseOne"
+        ],
+        "PlayerTaskType": [
+          "CHOOSE"
+        ]
+      },
+      "note": "engine.js 读取 c.titan 数组生成 option 分支；V5_CARDS 中 titan 卡组为 0 张，链路实际不可触发（已登记原因）。"
+    },
+    {
+      "opId": "dredge",
+      "label": "探底 Dredge",
+      "engine": {
+        "ChoiceType": [
+          "GENERAL"
+        ],
+        "PlayerTaskType": [
+          "CHOOSE"
+        ]
+      },
+      "note": "engine.js dredge 自动选择；探底决策动作未暴露；无挂起选择时登记不可触发。"
+    },
+    {
+      "opId": "old-god",
+      "label": "激活上古之神（ACTIVATE_OLD_GOD）",
+      "engine": {
+        "PlayerTaskType": [
+          "ACTIVATE_OLD_GOD"
+        ]
+      },
+      "note": "ActivateOldGodTask 在我方动作空间无对应动作类型；无夹具触发（已登记原因）。"
+    },
+    {
+      "opId": "choose-suspended",
+      "label": "悬浮效果续接选择（SuspendedEffect）",
+      "engine": {
+        "DecisionKind": [
+          "SuspendedEffect"
+        ]
+      },
+      "note": "SuspendedEffect 续接选择未桥接到我方决策。"
+    }
+  ]
+}

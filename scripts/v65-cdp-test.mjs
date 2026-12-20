@@ -23,7 +23,7 @@ for (const [w, h, dpr, mobile, label] of [[1440, 900, 1, false, 'desktop-1440'],
   await cdp.viewport(w, h, dpr, mobile);
   await cdp.goto('http://127.0.0.1:5178/', 3500);
   const home = await txt();
-  if (label === 'desktop-1440') ok(/v(6\.(5|6|7)|7\.(0|1|2|3))\.0/.test(home), '主页显示 v6.5–v7.3 版本号');
+  if (label === 'desktop-1440') ok(/v(6\.(5|6|7)|7\.(0|1|2|3|4))\.0/.test(home), '主页显示 v6.5–v7.4 版本号');
   else ok(home.includes('神代牌战') && home.includes('对战模式'), '移动端主页正常渲染（版本页脚在移动端隐藏）');
   ok(/对战模式/.test(home), '主页含「对战模式」入口');
   await cdp.screenshot(`D:/DSH/Future/kamidai/.tmp/cdp-home-${w}.jpg`, 82);

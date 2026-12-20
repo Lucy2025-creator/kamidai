@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "solostone-hidden-train",
   "realEngine": "SoloStone/HsSim/SabberStoneCore hidden-info",
-  "updatedAt": "2026-12-20T12:34:40.790Z",
+  "updatedAt": "2026-12-20T14:56:42.879Z",
   "completedAt": null,
   "historicalGames": 32000,
   "historical": {
@@ -13,34 +13,39 @@
       "training/v67/ss-hidden-expanded-stats.json"
     ]
   },
-  "newGames": 59841000,
-  "totalGames": 59873000,
+  "newGames": 66168098,
+  "totalGames": 66200098,
   "targetGames": 100000000,
-  "decisionSamples": 3491898626,
-  "positionSamples": 1006373557,
-  "deckSamples": 2387224,
+  "decisionSamples": 3859703358,
+  "positionSamples": 1112668718,
+  "deckSamples": 2639704,
   "policyBreakdown": {
     "greedy": {
-      "games": 59684900,
-      "decisions": 3473893415,
-      "positions": 1001181041
+      "games": 65996900,
+      "decisions": 3841287224,
+      "positions": 1107065279
     },
     "random": {
       "games": 156100,
       "decisions": 16141400,
       "positions": 4655455
+    },
+    "onpolicy": {
+      "games": 15098,
+      "decisions": 410923,
+      "positions": 410923
     }
   },
   "checkpoint": {
-    "nextSeed": 59841001,
-    "lastBatchId": "b0000302",
-    "completedBatches": 300
+    "nextSeed": 66168099,
+    "lastBatchId": "b0010440",
+    "completedBatches": 435
   },
   "daily": {
     "2026-12-20": {
-      "games": 59841000,
-      "decisions": 3490034815,
-      "positions": 1005836496
+      "games": 66168098,
+      "decisions": 3859703358,
+      "positions": 1112668718
     }
   },
   "failures": 0,
@@ -57,5 +62,29 @@
       "paladin-control"
     ],
     "restriction": "仅原版 11 职业；不枚举对手手牌/牌库内容，不读取对手奥秘 cardId；不传 truth。"
+  },
+  "running": false,
+  "oldPipelineStoppedAt": "2026-12-20T13:15:31.782Z",
+  "pipeline": "v74-on-policy",
+  "remainingGames": 33799902,
+  "note": "v74 在线策略分布 on-policy 管线续跑；random=0；对手课程 score/greedy/mcts/League；隐藏信息 0 泄漏。",
+  "pipelineSwitch": {
+    "at": "2026-12-20T13:15:43.277Z",
+    "from": "v72-greedy-random-3:1",
+    "to": "v74-on-policy-live+HP/League/opponents+reanalysis",
+    "preservedGames": 66153000,
+    "nextSeed": 66153001,
+    "remainingGames": 33815000
+  },
+  "engine": "solostone",
+  "course": {
+    "score": 0.35,
+    "greedy": 0.3,
+    "mcts": 0.15,
+    "league": 0.2
+  },
+  "reanalysis": {
+    "round": "weights-round3.json",
+    "file": "training\\v74\\reanalysis\\weights-round3.json"
   }
 }

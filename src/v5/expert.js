@@ -15,6 +15,7 @@ import { enumerateActions, applyAction, cloneState, other, describeAction, cardC
 import { evalState, cardRating } from './ai.js';
 import { EXPERT_MODEL } from './expert-weights.js';
 import { sampleOpponentPool, sampleOpponentSecrets } from './deck-intel.js';
+import { enumerateDecisionCandidates, classifyTask } from './v74-action-space.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sigmoid = (x) => 1 / (1 + Math.exp(-clamp(x, -30, 30)));
@@ -622,8 +623,10 @@ export function expertChooseAction(state, side = state.active, opts = {}) {
   const baseSeed = ((state.seed || 1) * 13 + state.turn * 7919 + (opts.salt || 0) * 104729 + (state.uid || 0) * 31) >>> 0;
   let best = { type: 'end' }, bestVal = -1;
   const candOut = [];
+  const decisionDepth = opts.searchDepth ?? 2;
   for (let ci = 0; ci < pool.length; ci++) {
     const node = pool[ci];
+    const tCand = Date.now();
     let total = 0, used = 0;
     for (let r = 0; r < rollouts; r++) {
       // 共同随机数（common random numbers）：所有候选在同一个「对手未知卡组后验采样 + 随机种子」世界线下比较，降低评估方差
@@ -635,7 +638,20 @@ export function expertChooseAction(state, side = state.active, opts = {}) {
     let val = alpha * rw + (1 - alpha) * node.stat;
     // 孤注一掷：落后时偏向带发现/随机、可能翻盘的高波动路线
     if (desperate && node.stoch) val += (1 - baseProb) * 0.035 * node.stoch;
-    if (explain) candOut.push({ action: node.a, text: safeDescribe(state, side, node.a), stat: +node.stat.toFixed(3), rollout: +rw.toFixed(3), value: +val.toFixed(4), stochastic: node.stoch || 0 });
+    const latencyMs = Date.now() - tCand;
+    if (explain) candOut.push({
+      action: node.a,
+      text: safeDescribe(state, side, node.a),
+      stat: +node.stat.toFixed(3),
+      rollout: +rw.toFixed(3),
+      value: +val.toFixed(4),
+      stochastic: node.stoch || 0,
+      score: +node.stat.toFixed(3),
+      winrate: +val.toFixed(4),
+      depth: decisionDepth,
+      latencyMs,
+      taskType: classifyTask(node.a),
+    });
     if (val > bestVal + 1e-9) { bestVal = val; best = node.a; }
     if (Date.now() - t0 >= budgetMs && ci >= 1) break;
   }
@@ -651,17 +667,56 @@ export function strongChooseAction(state, side = state.active, opts = {}) {
   return expertChooseAction(state, side, { ...STRONG_AI_PROFILE, ...opts });
 }
 
+/** 动作对象稳定键（用于把评分结果对齐回统一候选结构） */
+function actionKey(a) {
+  if (!a) return '';
+  return JSON.stringify({
+    type: a.type, handIndex: a.handIndex, option: a.option, pos: a.pos,
+    attacker: a.attacker ? { type: a.attacker.type, uid: a.attacker.uid } : null,
+    target: a.target ? { type: a.target.type, uid: a.target.uid, side: a.target.side } : null,
+  });
+}
+
 /** 任意中间场面的实时最优解分析：返回最优动作 + 中文描述 + 候选明细 + 实时胜率 */
 export function analyzeBestMove(state, side = state.active, opts = {}) {
   if (state.winner) {
     const w = state.winner === side ? 1 : state.winner === 'draw' ? 0.5 : 0;
-    return { best: null, bestText: '对局结束', candidates: [], baseProb: w, winrate: w, staticWinrate: w, lethal: false, desperation: false, elapsedMs: 0 };
+    return { best: null, bestText: '对局结束', candidates: [], chosenAction: null, baseProb: w, winrate: w, staticWinrate: w, lethal: false, desperation: false, elapsedMs: 0 };
   }
   const r = expertChooseAction(state, side, { ...opts, explain: true });
   const best = r.best || r.action || { type: 'end' };
   const wr = estimateWinrate(state, side, { budgetMs: opts.winrateBudgetMs ?? 140, samples: opts.winrateSamples ?? 8, maxTurns: opts.maxTurns, maxSteps: opts.maxSteps, model: opts.model });
+  const decisionDepth = opts.searchDepth ?? 2;
+
+  // 统一候选：v74-action-space 枚举全部决策类型，回填 expert 评分/胜率/深度/耗时
+  const scoredByKey = new Map((r.candidates || []).map((c) => [actionKey(c.action), c]));
+  const rawCands = enumerateDecisionCandidates(state, side, { depth: decisionDepth });
+  const candidates = rawCands.map((cand) => {
+    const s = scoredByKey.get(actionKey(cand.action));
+    if (s) {
+      return {
+        ...cand,
+        text: s.text, stat: s.stat, rollout: s.rollout, value: s.value, stochastic: s.stochastic,
+        score: s.score, winrate: s.winrate, depth: cand.depth ?? decisionDepth, latencyMs: s.latencyMs ?? 0,
+      };
+    }
+    // 未进入评分池的合法候选（认输等）：回填当前静态胜率；不可触发候选 winrate 保持 null
+    return {
+      ...cand,
+      text: cand.label,
+      score: cand.score,
+      winrate: cand.legal ? wr.winrate : null,
+      depth: cand.depth ?? decisionDepth,
+      latencyMs: 0,
+    };
+  });
+
+  const chosenScored = scoredByKey.get(actionKey(best));
+  const chosenValue = chosenScored ? chosenScored.winrate : wr.winrate;
   return {
-    best, bestText: safeDescribe(state, side, best), candidates: r.candidates || [],
+    best, chosenAction: best,
+    chosenValue: +chosenValue.toFixed(4), chosenDepth: decisionDepth, chosenLatencyMs: chosenScored?.latencyMs ?? 0,
+    bestText: safeDescribe(state, side, best), candidates,
     baseProb: r.baseProb, winrate: wr.winrate, staticWinrate: wr.static,
     lethal: !!r.lethal, desperation: !!r.desperation, alpha: r.alpha, elapsedMs: r.elapsedMs,
     summary: r.lethal ? '存在本回合斩杀线，直接执行。' : r.desperation ? '局面落后（孤注一掷）：提高推演权重并偏向随机翻盘线。' : '按当前胜率最高的动作执行。',

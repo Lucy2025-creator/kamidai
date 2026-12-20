@@ -1,0 +1,38 @@
+{
+  "id": "uct-strong",
+  "kind": "mcts",
+  "implementation": "自研公开算法（UCB1 + 两层 MCTS + 贪心 rollout + 终局判定）",
+  "params": {
+    "playouts": 32,
+    "depth": 10,
+    "c": 1.414
+  },
+  "smoke": [
+    {
+      "vs": "greedy",
+      "games": 256,
+      "wins": 220,
+      "losses": 36,
+      "winrate": 0.8594,
+      "ci95Lower": 0.8115,
+      "ci95Upper": 0.8967,
+      "avgTurns": 20.61,
+      "avgDecisionMs": 17.413,
+      "failures": 0,
+      "wallSeconds": 81.295
+    },
+    {
+      "vs": "lookahead",
+      "games": 128,
+      "wins": 39,
+      "losses": 89,
+      "winrate": 0.3047,
+      "ci95Lower": 0.2316,
+      "ci95Upper": 0.3892,
+      "avgTurns": 26.27,
+      "avgDecisionMs": 17.241,
+      "failures": 0,
+      "wallSeconds": 56.5
+    }
+  ]
+}

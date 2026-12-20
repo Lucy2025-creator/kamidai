@@ -79,6 +79,17 @@ class BridgeService:
         row = encoded.row
         hist = enc.empty_history()
 
+        # EOT / 全局死标签掩码（按 checkpoint config；与上游训练打包口径一致）。
+        try:
+            global_ids, eot_ids = ta.eot_mask_tag_ids(vocab, cfg)
+            row = ta.strip_global_dead_tags_row(row, global_ids, version=cfg.eot_mask_version)
+            if cfg.mask_eot_dead_features:
+                row = ta.mask_eot_dead_features_row(
+                    row, version=cfg.eot_mask_version, strip_ids=eot_ids,
+                    global_strip_ids=global_ids)
+        except AttributeError:
+            pass
+
         batch = ta.pack_states([row], str(self.device), config=cfg)
         batch.update(ta.pack_history([hist], str(self.device)))
 

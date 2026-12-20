@@ -79,7 +79,14 @@ def _class_index(hero_id: str | None) -> int:
 
 def _minion_attrs(card: Mapping[str, Any], atk: float, hp: float, cost: float,
                   mana: float) -> list[float]:
-    """44 维随从/手牌属性；能从公开观测拿到的填，其余置 0 并在 meta 登记。"""
+    """44 维随从/手牌属性；能从公开观测拿到的填，其余置 0 并在 meta 登记。
+
+    槽位约定（对照上游 RerankLab.cs::FillBoardAtomAttributes）：
+    0 费用 / 1 可打出 / 2 攻击 / 3 血量 / 4 嘲讽 / 5 圣盾 / 6 死亡反击 /
+    7 法术 / 8 随从 / 9 武器地标 / 10 攻击 / 11 血量 / 12 突袭 / 13 冲锋 /
+    14 吸血 / 15 剧毒 / 16 复生 / 17 风怒 / 18 战吼 / 19 派系 / 20 组件分组 /
+    21 冻结 / 22 免疫 / 23 潜行 / 24 就绪 / 25 法强 / 26 休眠 / 27 沉默 / 28 地标。
+    """
     attrs = [0.0] * TOK_ATTR_DIM
     attrs[0] = _norm(cost, 10.0)
     attrs[1] = 1.0 if cost <= mana else 0.0
@@ -87,7 +94,7 @@ def _minion_attrs(card: Mapping[str, Any], atk: float, hp: float, cost: float,
     attrs[3] = _norm(hp, 10.0)
     attrs[4] = 1.0 if f(card, "Taunt", "taunt") else 0.0
     attrs[5] = 1.0 if f(card, "DivineShield", "divineShield") else 0.0
-    # 6 deathrattle：公开观测无该字段，掩码。
+    attrs[6] = 1.0 if f(card, "Deathrattle", "deathrattle") else 0.0
     attrs[7] = 1.0 if f(card, "Type", "type") == "SPELL" else 0.0
     attrs[8] = 1.0 if f(card, "Type", "type") == "MINION" else 0.0
     attrs[9] = 1.0 if f(card, "Type", "type") in ("WEAPON", "LOCATION") else 0.0
@@ -99,7 +106,17 @@ def _minion_attrs(card: Mapping[str, Any], atk: float, hp: float, cost: float,
     attrs[15] = 1.0 if f(card, "Poisonous", "poisonous") else 0.0
     attrs[16] = 1.0 if f(card, "Reborn", "reborn") else 0.0
     attrs[17] = 1.0 if f(card, "Windfury", "windfury") else 0.0
-    # 18 battlecry / 19 spell school / 20 has parts：观测无，掩码。
+    attrs[18] = 1.0 if f(card, "BattleCry", "battleCry") else 0.0
+    attrs[19] = 1.0 if _num(f(card, "SpellSchool", "spellSchool")) > 0 else 0.0
+    # 20 组件分组：公开观测不可见，置零宽 max_comp。
+    attrs[21] = 1.0 if f(card, "Frozen", "frozen") else 0.0
+    attrs[22] = 1.0 if f(card, "Immune", "immune") else 0.0
+    attrs[23] = 1.0 if f(card, "Stealth", "stealth") else 0.0
+    attrs[24] = 1.0 if f(card, "CanAttack", "canAttack") else 0.0
+    attrs[25] = _norm(_num(f(card, "SpellPower", "spellPower")), 10.0)
+    attrs[26] = 1.0 if f(card, "Dormant", "dormant") else 0.0
+    attrs[27] = 1.0 if f(card, "Silenced", "silenced") else 0.0
+    attrs[28] = 1.0 if f(card, "Type", "type") == "LOCATION" else 0.0
     return attrs
 
 
@@ -210,6 +227,24 @@ def encode_observation(
     opp_weapon_val = _num(opp_weapon.get("Atk", opp_weapon.get("atk"))) * _num(
         opp_weapon.get("Durability", opp_weapon.get("durability")))
 
+    def _side_count(side: Mapping[str, Any], key: str) -> int:
+        return sum(1 for m in (side.get("Board") or side.get("board") or [])
+                   if m.get(key, m.get(key.lower())))
+
+    own_dr = _side_count(self_side, "Deathrattle")
+    opp_dr = _side_count(opp_side, "Deathrattle")
+    own_frozen = _side_count(self_side, "Frozen")
+    opp_frozen = _side_count(opp_side, "Frozen")
+    own_immune = _side_count(self_side, "Immune")
+    opp_immune = _side_count(opp_side, "Immune")
+    own_ready = _side_count(self_side, "CanAttack")
+    opp_ready = _side_count(opp_side, "CanAttack")
+    own_cost_sum = sum(_num(m.get("Cost", m.get("cost"))) for m in own_board)
+    opp_cost_sum = sum(_num(m.get("Cost", m.get("cost"))) for m in opp_board)
+    own_quest_progress = 0.0
+    for q in (f(self_side, "Quests", "quests") or []):
+        own_quest_progress += _num(q.get("Progress", q.get("progress")))
+
     dense[0] = 1.0
     dense[1] = _norm(turn, 30.0)
     dense[2] = own_life / 10.0
@@ -229,23 +264,26 @@ def encode_observation(
     dense[16] = _num(f(self_side, "HandCount", "handCount"))
     dense[17] = _num(f(opp_side, "HandCount", "handCount"))
     dense[18] = own_hand_cost / 10.0
-    dense[19] = _norm(_num(f(self_side, "Mana", "mana")), 5.0)
-    # 20 敌方 base mana：BenchObserver 未提供，掩码（v71 流有 baseMana 时可补）。
+    dense[19] = _norm(_num(f(self_side, "BaseMana", "baseMana") or f(self_side, "Mana", "mana")), 10.0)
+    dense[20] = _norm(_num(f(opp_side, "BaseMana", "baseMana") or f(opp_side, "Mana", "mana")), 10.0)
     dense[21] = _norm(_num(f(self_side, "DeckCount", "deckCount")), 30.0)
     dense[22] = _norm(_num(f(opp_side, "DeckCount", "deckCount")), 30.0)
     dense[23] = own_weapon_val / 5.0
     dense[24] = opp_weapon_val / 5.0
-    # 25/26 场面随从费用和：观测无随从费用，掩码。
-    # 27/28 双方死亡反击数量：观测无，掩码。
-    # 29/30/31/32 就绪/压力：观测无冻结/就绪标记，用场面攻击近似，其余掩码。
-    dense[31] = own_atk / 5.0
-    dense[32] = opp_atk / 5.0
+    dense[25] = own_cost_sum / 10.0
+    dense[26] = opp_cost_sum / 10.0
+    dense[27] = own_dr
+    dense[28] = opp_dr
+    dense[29] = opp_ready
+    dense[30] = own_ready
+    dense[31] = own_ready
+    dense[32] = opp_ready
     dense[33] = 1.0 if player_id == 1 else 0.0
     dense[34] = _num(f(self_side, "Armor", "armor")) / 10.0
     dense[35] = _num(f(opp_side, "Armor", "armor")) / 10.0
     dense[36] = _num(f(self_side, "Hp", "hp")) / 10.0
     dense[37] = _num(f(opp_side, "Hp", "hp")) / 10.0
-    # 38 任务进度：观测无进度，掩码。
+    dense[38] = _norm(own_quest_progress, 10.0)
     dense[39] = 1.0 if f(self_side, "Quests", "quests") else 0.0
     dense[40] = 1.0 if f(opp_side, "Quests", "quests") else 0.0
     # 41 未知手牌计数：己方手牌完整，恒 0。
@@ -257,26 +295,48 @@ def encode_observation(
     if opp_cls >= 0:
         dense[53 + opp_cls] = 1.0
 
-    # rules20 可用部分：64 己方 max mana / 66 己方牌库 / 67 敌方牌库 / 76 己方剩余 mana / 83 敌方奥秘数。
+    # FillLiveGlobalRules12 / 20 通道（疲劳/过载/尸体/英雄攻击/冻结/免疫/奥秘数）。
     dense[64] = _norm(_num(f(self_side, "BaseMana", "baseMana") or f(self_side, "Mana", "mana")), 20.0)
+    dense[65] = _norm(_num(f(opp_side, "BaseMana", "baseMana") or f(opp_side, "Mana", "mana")), 20.0)
     dense[66] = _norm(_num(f(self_side, "DeckCount", "deckCount")), 60.0)
     dense[67] = _norm(_num(f(opp_side, "DeckCount", "deckCount")), 60.0)
+    dense[68] = _num(f(self_side, "Fatigue", "fatigue"))
+    dense[69] = _num(f(opp_side, "Fatigue", "fatigue"))
+    dense[70] = _num(f(self_side, "OverloadOwed", "overloadOwed"))
+    dense[71] = _num(f(self_side, "OverloadLocked", "overloadLocked"))
+    dense[72] = _num(f(opp_side, "OverloadOwed", "overloadOwed"))
+    dense[73] = _num(f(opp_side, "OverloadLocked", "overloadLocked"))
+    dense[74] = _num(f(self_side, "Corpses", "corpses"))
+    dense[75] = _num(f(opp_side, "Corpses", "corpses"))
     dense[76] = _norm(_num(f(self_side, "Mana", "mana")), 20.0)
+    own_hero_atk = _num(own_weapon.get("Atk", own_weapon.get("atk")))
+    opp_hero_atk = _num(opp_weapon.get("Atk", opp_weapon.get("atk")))
+    dense[77] = own_hero_atk
+    dense[78] = opp_hero_atk
+    dense[79] = own_frozen
+    dense[80] = opp_frozen
+    dense[81] = own_immune
+    dense[82] = opp_immune
     dense[83] = _norm(_num(f(opp_side, "SecretCount", "secretCount")), 5.0)
-    # 其余 dense 通道（疲劳/过载/尸体/冻结/免疫/时序历史/aura/进度/职业进度等）观测无，掩码。
+    # 其余 dense 通道（事件 delta/aura 溯源/任务奖励实体/未定位的 unmapped 槽位）观测无，掩码。
 
     # ---- 词表索引 ----
     def vid(card_id: str | None) -> int:
         return vocab.get(card_id or "", 0)
 
-    # 己方牌库剩余：公开观测只给张数，不给 cardId -> OwnDeck 留空（掩码）。
+    # 己方牌库剩余 cardId（合规己方信息）；对手牌库身份刻意不提供。
     deck: list[int] = []
     deck_counts: list[float] = []
-    # 敌方已打出：v71 观测流带 played 列表；BenchObserver 只有场上随从（子集）。
+    own_deck_ids = self_side.get("Deck") or self_side.get("deck") or []
+    for cid in own_deck_ids:
+        if cid:
+            deck.append(vid(cid))
+            deck_counts.append(1.0)
+    # 敌方已打出完整序列（公开 PlayHistory）；缺省时退化为场上随从（子集）。
     played: list[int] = []
     played_counts: list[float] = []
     played_ids = f(opp_side, "Played", "played") or []
-    if isinstance(played_ids, list):
+    if isinstance(played_ids, list) and played_ids:
         for cid in played_ids:
             if cid:
                 played.append(vid(cid))
@@ -337,11 +397,10 @@ def encode_observation(
     }
 
     masked = [
-        "own_deck_remaining_ids (only DeckCount available)",
-        "deathrattle / battlecry / spell_school / has_parts on tokens",
-        "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
-        "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
         "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)",
+        "event history stream beyond public PlayHistory sequence; aura/progress event deltas",
+        "enemy hand content / enemy deck remaining identities (hidden, intentionally omitted)",
+        "reward entity chain for active quest; aura provenance of temporary stats",
     ]
 
     return EncodedRow(row=row, masked_channels=masked, token_refs=token_by_id)

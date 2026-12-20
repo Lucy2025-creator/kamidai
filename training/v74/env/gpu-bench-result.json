@@ -1,0 +1,63 @@
+{
+  "schema": "kamidai-v74-gpu-bench/1",
+  "generatedAt": "2026-12-20T22:49:23+0800",
+  "model": {
+    "arch": "20->128->(16,1) ONNX MLP",
+    "stateDim": 20,
+    "actionDim": 16,
+    "hidden": 128,
+    "onnx": ".tmp\\onnx\\v74-mlp-bench.onnx",
+    "irVersion": 13,
+    "opset": 18
+  },
+  "params": {
+    "batch": 2048,
+    "iters": 60,
+    "warmup": 10
+  },
+  "gpu": {
+    "before": {
+      "util": 5.0,
+      "memMiB": 1737.0,
+      "tempC": 58.16,
+      "powerW": 82.23
+    },
+    "during": {
+      "samples": 2,
+      "utilMean": 5.5,
+      "utilMax": 7.0,
+      "memMax": 1760.0
+    },
+    "after": {
+      "util": 14.0,
+      "memMiB": 1760.0,
+      "tempC": 62.59,
+      "powerW": 94.7
+    }
+  },
+  "backends": {
+    "cpu": {
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "meanMs": 0.2536,
+      "p50Ms": 0.2543,
+      "p95Ms": 0.3072,
+      "maxMs": 0.3557,
+      "obsPerSec": 8077249.21
+    },
+    "dml": {
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "meanMs": 0.2535,
+      "p50Ms": 0.212,
+      "p95Ms": 0.4896,
+      "maxMs": 0.7494,
+      "obsPerSec": 8078205.0
+    }
+  },
+  "dmlSpeedup": 1.0,
+  "notes": "小 MLP kernel 偏小，DML 调度开销占比高，利用率/加速比不代表完整策略-价值网络负载；训练反向传播须在 CUDA torch 环境完成，DML EP 仅承担前向。"
+}

@@ -1,0 +1,904 @@
+{
+  "schema": "kamidai-v74-assistant-demo/1",
+  "generatedAt": "2026-12-20T14:55:01.502Z",
+  "state": {
+    "self": {
+      "hp": 30,
+      "armor": 0,
+      "mana": 5,
+      "hand": [
+        {
+          "cardId": "hand-0",
+          "name": null,
+          "cost": null,
+          "type": null,
+          "atk": 0,
+          "hp": 0
+        },
+        {
+          "cardId": "hand-1",
+          "name": null,
+          "cost": null,
+          "type": null,
+          "atk": 0,
+          "hp": 0
+        },
+        {
+          "cardId": "hand-2",
+          "name": null,
+          "cost": null,
+          "type": null,
+          "atk": 0,
+          "hp": 0
+        }
+      ],
+      "handCount": 3,
+      "deckCount": 12,
+      "board": [],
+      "secrets": [],
+      "weapon": null
+    },
+    "opponent": {
+      "heroClass": "hunter",
+      "hp": 10,
+      "armor": 0,
+      "mana": 5,
+      "handCount": 3,
+      "deckCount": 12,
+      "board": [
+        {
+          "atk": 3,
+          "hp": 2,
+          "keywords": [
+            "rush"
+          ],
+          "cardId": "foe-0",
+          "name": null
+        },
+        {
+          "atk": 2,
+          "hp": 1,
+          "keywords": [
+            "windfury"
+          ],
+          "cardId": "foe-1",
+          "name": null
+        },
+        {
+          "atk": 1,
+          "hp": 3,
+          "keywords": [
+            "stealth"
+          ],
+          "cardId": "foe-2",
+          "name": null
+        }
+      ],
+      "secrets": [],
+      "weapon": null,
+      "played": []
+    },
+    "meta": {
+      "imageSize": [
+        1280,
+        720
+      ],
+      "fieldsParsed": {
+        "hp": true,
+        "armor": true,
+        "mana": true,
+        "secrets": false,
+        "history": true,
+        "discovery": true,
+        "board": true,
+        "hand": true
+      },
+      "simulated": true,
+      "source": "simulated-screenshot"
+    }
+  },
+  "recognition": {
+    "confidence": "high",
+    "fallback": false,
+    "warnings": [],
+    "recognizer": {
+      "engine": "opencv",
+      "layout": "fixed-1280x720-pip-encoded"
+    },
+    "imagePath": "assistant\\samples\\board-aggro.png"
+  },
+  "advice": {
+    "schema": "kamidai-v73-sidecar/1",
+    "gameId": "assistant-local",
+    "decisionIndex": 0,
+    "turn": 0,
+    "timestamp": "2026-12-20T14:55:01.500Z",
+    "model": {
+      "source": "expert-v65",
+      "trainedGames": 48150,
+      "samples": 874478,
+      "calibration": {
+        "source": "v73-belief-calibration",
+        "recognition": {
+          "samples": 400,
+          "top1Correct": 345,
+          "top1Accuracy": 0.8625
+        },
+        "platt": {
+          "a": 0.5382,
+          "b": 0.961,
+          "eceBefore": 0.0962,
+          "eceAfter": 0.0321
+        },
+        "note": "后验识别校准；价值胜率头局级校准仍需训练集回测。"
+      },
+      "note": "v73 value head（20 维公开特征）；对手胜率 = 1 - 我方胜率"
+    },
+    "winRate": {
+      "self": 0.6003,
+      "opponent": 0.3997,
+      "ci95": {
+        "self": [
+          0.3868,
+          0.7814
+        ],
+        "opponent": [
+          0.2186,
+          0.6132
+        ]
+      },
+      "ciMethod": "Wilson proxy, nEff=20（侧车无对局级样本量；区间为模型不确定性代理，非实测置信区间）"
+    },
+    "belief": {
+      "heroClass": "hunter",
+      "observed": [],
+      "entropy": 5.16344,
+      "archetypeMix": {
+        "aggro": 0.2698795180722891,
+        "midrange": 0.6867469879518072,
+        "control": 0.0216867469879518,
+        "combo": 0.0216867469879518
+      },
+      "deckPosteriorTopK": [
+        {
+          "deckId": "ladder_standard_nzoth-mech-hunter",
+          "name": "恩佐斯机械猎人",
+          "archetype": "aggro",
+          "probability": 0.048193,
+          "matched": []
+        },
+        {
+          "deckId": "ladder_wild_small-beast-hunter",
+          "name": "小野兽猎人",
+          "archetype": "aggro",
+          "probability": 0.048193,
+          "matched": []
+        },
+        {
+          "deckId": "ext_npc_npc-recipe-dragon-hunter",
+          "name": "Dragon Hunter",
+          "archetype": "midrange",
+          "probability": 0.028916,
+          "matched": []
+        },
+        {
+          "deckId": "ext_npc_npc-recipe-tripwire-hunter",
+          "name": "Tripwire Hunter",
+          "archetype": "aggro",
+          "probability": 0.028916,
+          "matched": []
+        },
+        {
+          "deckId": "ext_npc_npc-companion-hunter",
+          "name": "Companion Hunter",
+          "archetype": "midrange",
+          "probability": 0.028916,
+          "matched": []
+        },
+        {
+          "deckId": "ext_npc_npc-hunter-face",
+          "name": "Tripwire Face Hunter",
+          "archetype": "aggro",
+          "probability": 0.028916,
+          "matched": []
+        },
+        {
+          "deckId": "ext_npc_npc-hunter-magmaw",
+          "name": "Colossal Magmaw Hunter",
+          "archetype": "midrange",
+          "probability": 0.028916,
+          "matched": []
+        },
+        {
+          "deckId": "ext_npc_npc-hunter-quest",
+          "name": "Food Chain Quest Hunter",
+          "archetype": "aggro",
+          "probability": 0.028916,
+          "matched": []
+        },
+        {
+          "deckId": "ext_casual_npc-casual-beast-stampede",
+          "name": "Beast Stampede",
+          "archetype": "midrange",
+          "probability": 0.028916,
+          "matched": []
+        },
+        {
+          "deckId": "ext_arena_npc-arena-0008",
+          "name": "Arena Draft 8",
+          "archetype": "midrange",
+          "probability": 0.028916,
+          "matched": []
+        }
+      ],
+      "handDeckDistribution": [
+        {
+          "cardId": "hs_core_ds1_184",
+          "name": "追踪术",
+          "handProb": 0.005527,
+          "deckProb": 0.022107,
+          "expectedCount": 0.4145,
+          "copiesLeft": 2
+        },
+        {
+          "cardId": "hs_jail_877",
+          "name": "下水道管网",
+          "handProb": 0.003718,
+          "deckProb": 0.014871,
+          "expectedCount": 0.2788,
+          "copiesLeft": 2
+        },
+        {
+          "cardId": "hs_cata_557",
+          "name": "希尔瓦娜斯的胜利",
+          "handProb": 0.003305,
+          "deckProb": 0.013218,
+          "expectedCount": 0.2478,
+          "copiesLeft": 2
+        },
+        {
+          "cardId": "hs_jail_878",
+          "name": "警卫犬",
+          "handProb": 0.003222,
+          "deckProb": 0.012888,
+          "expectedCount": 0.2417,
+          "copiesLeft": 2
+        },
+        {
+          "cardId": "hs_core_new1_031",
+          "name": "动物伙伴",
+          "handProb": 0.003184,
+          "deckProb": 0.012738,
+          "expectedCount": 0.2388,
+          "copiesLeft": 2
+        },
+        {
+          "cardId": "hs_core_bar_801",
+          "name": "击伤猎物",
+          "handProb": 0.002781,
+          "deckProb": 0.011126,
+          "expectedCount": 0.2086,
+          "copiesLeft": 2
+        },
+        {
+          "cardId": "hs_core_ung_912",
+          "name": "宝石鹦鹉",
+          "handProb": 0.002773,
+          "deckProb": 0.011092,
+          "expectedCount": 0.208,
+          "copiesLeft": 2
+        },
+        {
+          "cardId": "hs_core_av_337",
+          "name": "山岭野熊",
+          "handProb": 0.002699,
+          "deckProb": 0.010795,
+          "expectedCount": 0.2024,
+          "copiesLeft": 2
+        },
+        {
+          "cardId": "hs_tlc_823",
+          "name": "恐惧畏缩",
+          "handProb": 0.00212,
+          "deckProb": 0.008482,
+          "expectedCount": 0.159,
+          "copiesLeft": 2
+        },
+        {
+          "cardId": "hs_jail_879",
+          "name": "野兽绊索",
+          "handProb": 0.002038,
+          "deckProb": 0.008151,
+          "expectedCount": 0.1528,
+          "copiesLeft": 2
+        }
+      ],
+      "fullDeckPrediction": {
+        "slots": 30,
+        "summary": {
+          "distinctCards": 300,
+          "totalExpectedCopies": 28.5697,
+          "confirmedCount": 0,
+          "likelyCount": 0,
+          "unknownCount": 300,
+          "posteriorDeckCount": 37
+        },
+        "cards": [
+          {
+            "cardId": "hs_core_ds1_184",
+            "name": "追踪术",
+            "type": "spell",
+            "cost": 1,
+            "copies": 0.76,
+            "probability": 0.027634,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_jail_877",
+            "name": "下水道管网",
+            "type": "location",
+            "cost": 2,
+            "copies": 0.53,
+            "probability": 0.018589,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_cata_557",
+            "name": "希尔瓦娜斯的胜利",
+            "type": "spell",
+            "cost": 2,
+            "copies": 0.47,
+            "probability": 0.016523,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_jail_878",
+            "name": "警卫犬",
+            "type": "minion",
+            "cost": 2,
+            "copies": 0.47,
+            "probability": 0.01611,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_core_new1_031",
+            "name": "动物伙伴",
+            "type": "spell",
+            "cost": 3,
+            "copies": 0.44,
+            "probability": 0.015922,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_core_bar_801",
+            "name": "击伤猎物",
+            "type": "spell",
+            "cost": 1,
+            "copies": 0.4,
+            "probability": 0.013907,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_core_ung_912",
+            "name": "宝石鹦鹉",
+            "type": "minion",
+            "cost": 1,
+            "copies": 0.38,
+            "probability": 0.013865,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_core_av_337",
+            "name": "山岭野熊",
+            "type": "minion",
+            "cost": 7,
+            "copies": 0.4,
+            "probability": 0.013494,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_tlc_823",
+            "name": "恐惧畏缩",
+            "type": "spell",
+            "cost": 2,
+            "copies": 0.32,
+            "probability": 0.010602,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_jail_879",
+            "name": "野兽绊索",
+            "type": "spell",
+            "cost": 4,
+            "copies": 0.29,
+            "probability": 0.010189,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_core_ds1_185",
+            "name": "奥术射击",
+            "type": "spell",
+            "cost": 1,
+            "copies": 0.26,
+            "probability": 0.010009,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_cs2_084",
+            "name": "猎人印记",
+            "type": "spell",
+            "cost": 1,
+            "copies": 0.26,
+            "probability": 0.010009,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_core_cs2_203",
+            "name": "铁喙猫头鹰",
+            "type": "minion",
+            "cost": 3,
+            "copies": 0.26,
+            "probability": 0.010009,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_core_ex1_539",
+            "name": "杀戮命令",
+            "type": "spell",
+            "cost": 3,
+            "copies": 0.26,
+            "probability": 0.010009,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_ex1_538",
+            "name": "关门放狗",
+            "type": "spell",
+            "cost": 3,
+            "copies": 0.26,
+            "probability": 0.010009,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_trl_550",
+            "name": "阿曼尼战熊",
+            "type": "minion",
+            "cost": 7,
+            "copies": 0.26,
+            "probability": 0.010009,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_ung_851",
+            "name": "“开拓者”伊莉斯",
+            "type": "minion",
+            "cost": 5,
+            "copies": 0.26,
+            "probability": 0.010009,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_tlc_249",
+            "name": "炽烈烬火",
+            "type": "minion",
+            "cost": 1,
+            "copies": 0.27,
+            "probability": 0.00957,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_cfm_315",
+            "name": "雄斑虎",
+            "type": "minion",
+            "cost": 1,
+            "copies": 0.26,
+            "probability": 0.009534,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_jail_380",
+            "name": "私运的铁铲",
+            "type": "weapon",
+            "cost": 1,
+            "copies": 0.26,
+            "probability": 0.009225,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_ds1_178",
+            "name": "苔原犀牛",
+            "type": "minion",
+            "cost": 5,
+            "copies": 0.25,
+            "probability": 0.009052,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_tlc_366",
+            "name": "掠食飞翼龙",
+            "type": "minion",
+            "cost": 6,
+            "copies": 0.26,
+            "probability": 0.008675,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_end_015",
+            "name": "三纪暴龙",
+            "type": "minion",
+            "cost": 5,
+            "copies": 0.26,
+            "probability": 0.008675,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_edr_263",
+            "name": "巨狼的恩赐",
+            "type": "spell",
+            "cost": 4,
+            "copies": 0.26,
+            "probability": 0.008675,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_end_014",
+            "name": "协作火花",
+            "type": "spell",
+            "cost": 4,
+            "copies": 0.26,
+            "probability": 0.008675,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_ds1_175",
+            "name": "森林狼",
+            "type": "minion",
+            "cost": 1,
+            "copies": 0.22,
+            "probability": 0.008341,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_ex1_536",
+            "name": "鹰角弓",
+            "type": "weapon",
+            "cost": 3,
+            "copies": 0.22,
+            "probability": 0.008341,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_at_058",
+            "name": "皇家雷象",
+            "type": "minion",
+            "cost": 2,
+            "copies": 0.22,
+            "probability": 0.008341,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_core_icc_092",
+            "name": "阿彻鲁斯老兵",
+            "type": "minion",
+            "cost": 1,
+            "copies": 0.22,
+            "probability": 0.008341,
+            "status": "unknown"
+          },
+          {
+            "cardId": "hs_uld_309",
+            "name": "矮人考古学家",
+            "type": "minion",
+            "cost": 3,
+            "copies": 0.22,
+            "probability": 0.008341,
+            "status": "unknown"
+          }
+        ]
+      }
+    },
+    "actions": {
+      "searchDepth": 1,
+      "searchMethod": "heuristic-breadth-only（侧车不做深度 rollout / 搜索）",
+      "count": 6,
+      "scored": [
+        {
+          "action": {
+            "type": "PLAY_CARD",
+            "sourceId": "hand-0",
+            "sourceName": "手牌",
+            "targetId": null,
+            "targetName": null,
+            "option": null,
+            "chooseOne": null
+          },
+          "score": 1.942,
+          "winrate": 0.6165,
+          "reason": "play",
+          "source": "heuristic",
+          "depth": 1,
+          "latencyMs": 0
+        },
+        {
+          "action": {
+            "type": "PLAY_CARD",
+            "sourceId": "hand-1",
+            "sourceName": "手牌",
+            "targetId": null,
+            "targetName": null,
+            "option": null,
+            "chooseOne": null
+          },
+          "score": 1.942,
+          "winrate": 0.6165,
+          "reason": "play",
+          "source": "heuristic",
+          "depth": 1,
+          "latencyMs": 0
+        },
+        {
+          "action": {
+            "type": "PLAY_CARD",
+            "sourceId": "hand-2",
+            "sourceName": "手牌",
+            "targetId": null,
+            "targetName": null,
+            "option": null,
+            "chooseOne": null
+          },
+          "score": 1.942,
+          "winrate": 0.6165,
+          "reason": "play",
+          "source": "heuristic",
+          "depth": 1,
+          "latencyMs": 0
+        },
+        {
+          "action": {
+            "type": "HERO_POWER",
+            "sourceId": null,
+            "sourceName": "英雄技能",
+            "targetId": null,
+            "targetName": null,
+            "option": null,
+            "chooseOne": null
+          },
+          "score": 1.55,
+          "winrate": 0.593,
+          "reason": "hero power",
+          "source": "heuristic",
+          "depth": 1,
+          "latencyMs": 0
+        },
+        {
+          "action": {
+            "type": "END_TURN",
+            "sourceId": null,
+            "sourceName": "结束回合",
+            "targetId": null,
+            "targetName": null,
+            "option": null,
+            "chooseOne": null
+          },
+          "score": 0.15,
+          "winrate": 0.509,
+          "reason": "end turn",
+          "source": "heuristic",
+          "depth": 1,
+          "latencyMs": 0
+        },
+        {
+          "action": {
+            "type": "CONCEDE",
+            "sourceId": null,
+            "sourceName": "认输",
+            "targetId": null,
+            "targetName": null,
+            "option": null,
+            "chooseOne": null
+          },
+          "score": -2,
+          "winrate": 0.38,
+          "reason": "concede (fallback decision; avoid unless lost)",
+          "source": "heuristic",
+          "depth": 1,
+          "latencyMs": 0
+        }
+      ],
+      "latencyMs": 0
+    },
+    "metrics": {
+      "lethalLine": {
+        "boardAttack": 0,
+        "handFaceDamage": 0,
+        "total": 0
+      },
+      "opponentNextThreat": {
+        "boardAttack": 6,
+        "nextMana": 5,
+        "handCount": 3,
+        "deckCount": 12,
+        "note": "仅公开场面 / 张数；深一层斩杀与爆发估计需要 rollout，侧车不在此实现。"
+      },
+      "tempo": {
+        "boardDiff": -3,
+        "handDiff": 0,
+        "mana": 5
+      },
+      "fatigue": {
+        "self": 0,
+        "opponent": 0
+      }
+    },
+    "safety": {
+      "publicOnly": true,
+      "leakageFieldsSeen": [],
+      "warnings": []
+    },
+    "latencyMs": 9,
+    "weights": {
+      "id": "expert-v65",
+      "label": "默认专家权重 (v6.5 / v65-final)",
+      "sourceFile": "src\\v5\\expert-weights.js",
+      "meta": {
+        "version": "v6.5",
+        "tag": "v65-final",
+        "trainedAt": "2026-12-18T18:44:52.207Z",
+        "trainedGames": 48150,
+        "samples": 874478,
+        "featureDim": 20,
+        "source": "src/v5/expert-weights.js",
+        "note": "专家 AI 世代自对弈训练（隐藏信息 + 对手卡组推断 + 场景化权重）"
+      },
+      "hotSwappable": true
+    },
+    "actionSource": {
+      "source": "v74-action-space+assistant",
+      "module": "v74-action-space.js"
+    },
+    "actionCandidates": [
+      {
+        "id": "CONCEDE:13",
+        "type": "CONCEDE",
+        "moduleType": "concede",
+        "sourceId": null,
+        "sourceName": "认输",
+        "targetId": null,
+        "targetName": null,
+        "label": "认输",
+        "taskType": "CONCEDE",
+        "optionType": "PASS",
+        "choiceKind": null,
+        "score": 0.5,
+        "winrate": null,
+        "depth": 1,
+        "latencyMs": 0,
+        "legal": true,
+        "reason": null
+      },
+      {
+        "id": "DISCOVER:14",
+        "type": "DISCOVER",
+        "moduleType": "discover",
+        "sourceId": null,
+        "sourceName": "发现三选一",
+        "targetId": null,
+        "targetName": null,
+        "label": "发现三选一",
+        "taskType": "DISCOVER",
+        "optionType": "POWER",
+        "choiceKind": "discover",
+        "score": 0,
+        "winrate": null,
+        "depth": 1,
+        "latencyMs": 0,
+        "legal": false,
+        "reason": "引擎内 discover 效果自动择优，当前无挂起候选；需 state.pendingChoice(kind=discover) 触发。"
+      },
+      {
+        "id": "REWIND:15",
+        "type": "REWIND",
+        "moduleType": "rewind",
+        "sourceId": null,
+        "sourceName": "回溯选择",
+        "targetId": null,
+        "targetName": null,
+        "label": "回溯选择",
+        "taskType": "REWIND",
+        "optionType": "POWER",
+        "choiceKind": "rewind",
+        "score": 0,
+        "winrate": null,
+        "depth": 1,
+        "latencyMs": 0,
+        "legal": false,
+        "reason": "回溯效果在引擎内自动结算，当前无挂起实体选择。"
+      },
+      {
+        "id": "DREDGE:16",
+        "type": "DREDGE",
+        "moduleType": "dredge",
+        "sourceId": null,
+        "sourceName": "探底选择",
+        "targetId": null,
+        "targetName": null,
+        "label": "探底选择",
+        "taskType": "DREDGE",
+        "optionType": "POWER",
+        "choiceKind": "dredge",
+        "score": 0,
+        "winrate": null,
+        "depth": 1,
+        "latencyMs": 0,
+        "legal": false,
+        "reason": "引擎内 dredge 自动择优，当前无挂起候选。"
+      },
+      {
+        "id": "ACTIVATE_OLD_GOD:17",
+        "type": "oldGod",
+        "moduleType": "oldGod",
+        "sourceId": null,
+        "sourceName": "激活上古之神",
+        "targetId": null,
+        "targetName": null,
+        "label": "激活上古之神",
+        "taskType": "ACTIVATE_OLD_GOD",
+        "optionType": "POWER",
+        "choiceKind": "oldGod",
+        "score": 0,
+        "winrate": null,
+        "depth": 1,
+        "latencyMs": 0,
+        "legal": false,
+        "reason": "无上古之神挂起激活事件；当前牌面/局面不可触发。"
+      },
+      {
+        "id": "CHOOSE:18",
+        "type": "titan",
+        "moduleType": "titan",
+        "sourceId": null,
+        "sourceName": "泰坦三技能",
+        "targetId": null,
+        "targetName": null,
+        "label": "泰坦三技能",
+        "taskType": "CHOOSE",
+        "optionType": "POWER",
+        "choiceKind": "titan",
+        "score": 0,
+        "winrate": null,
+        "depth": 1,
+        "latencyMs": 0,
+        "legal": false,
+        "reason": "V5_CARDS 中 titan 卡组为 0 张，场上/手牌无泰坦，链路不可触发。"
+      }
+    ],
+    "assistant": {
+      "mode": "read-only-practice-review",
+      "compliance": "仅本地练习/复盘分析；不用于排位；不点击/注入/改内存/自动出牌；仅屏幕捕获+视觉识别。",
+      "simulated": true
+    },
+    "unsupported": [
+      {
+        "type": "DISCOVER",
+        "status": null,
+        "note": "发现框选项需 OCR/模板识别；当前未提供候选动作。"
+      },
+      {
+        "type": "FORGE",
+        "status": null,
+        "note": "锻造状态需界面标定；当前无数据。"
+      },
+      {
+        "type": "RETRACE",
+        "status": null,
+        "note": "回溯牌可用性需引擎状态；当前无数据。"
+      },
+      {
+        "type": "MULLIGAN",
+        "status": null,
+        "note": "换牌阶段决策需开局观测；当前无数据。"
+      }
+    ]
+  },
+  "compliance": "仅本地练习/复盘分析；不用于排位；不点击/注入/改内存/自动出牌；仅屏幕捕获+视觉识别。演示截图为合成模拟。"
+}

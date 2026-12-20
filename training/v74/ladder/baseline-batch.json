@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "v74-ladder-batch-1",
+  "generatedAt": "2026-12-20T14:42:53.425Z",
+  "banner": "小样本基线参考：仅 JS 引擎内置 bot，非满血 HP / 开源 AI / League 快照；样本量不足 L1–L4 验收门槛，不得作为天梯段位或前 100/登顶证据。",
+  "protocol": "严格隐藏信息：只读公开观测 + 己方手牌；双向换边消除先后手偏差；确定性 seed。",
+  "config": {
+    "ours": "v65-1ply",
+    "gamesPerOpponent": 16,
+    "deckCount": 28,
+    "opponents": [
+      "greedy",
+      "random"
+    ]
+  },
+  "results": [
+    {
+      "opponent": "greedy",
+      "games": 16,
+      "wins": 8,
+      "losses": 8,
+      "draws": 0,
+      "failures": 0,
+      "winrate": 0.5,
+      "wilson95": {
+        "lower": 0.28,
+        "upper": 0.72
+      },
+      "byHero": {
+        "druid": {
+          "n": 2,
+          "winrate": 0.5
+        },
+        "warrior": {
+          "n": 2,
+          "winrate": 0.5
+        },
+        "shaman": {
+          "n": 2,
+          "winrate": 0
+        },
+        "paladin": {
+          "n": 3,
+          "winrate": 1
+        },
+        "demonhunter": {
+          "n": 1,
+          "winrate": 0
+        },
+        "mage": {
+          "n": 2,
+          "winrate": 1
+        },
+        "priest": {
+          "n": 1,
+          "winrate": 1
+        },
+        "warlock": {
+          "n": 2,
+          "winrate": 0
+        },
+        "rogue": {
+          "n": 1,
+          "winrate": 0
+        }
+      }
+    },
+    {
+      "opponent": "random",
+      "games": 16,
+      "wins": 15,
+      "losses": 1,
+      "draws": 0,
+      "failures": 0,
+      "winrate": 0.9375,
+      "wilson95": {
+        "lower": 0.7167,
+        "upper": 0.9889
+      },
+      "byHero": {
+        "druid": {
+          "n": 2,
+          "winrate": 1
+        },
+        "warrior": {
+          "n": 2,
+          "winrate": 1
+        },
+        "shaman": {
+          "n": 2,
+          "winrate": 1
+        },
+        "paladin": {
+          "n": 3,
+          "winrate": 1
+        },
+        "demonhunter": {
+          "n": 1,
+          "winrate": 1
+        },
+        "mage": {
+          "n": 2,
+          "winrate": 1
+        },
+        "priest": {
+          "n": 1,
+          "winrate": 1
+        },
+        "warlock": {
+          "n": 2,
+          "winrate": 1
+        },
+        "rogue": {
+          "n": 1,
+          "winrate": 0
+        }
+      }
+    }
+  ]
+}

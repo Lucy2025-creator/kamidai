@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "v74-ladder-training-1",
+  "generatedAt": "2026-12-20",
+  "purpose": "主流卡组配比与 PFSP（策略池自对弈）对手采样方案，对接 acceptance-criteria.json 的 L1–L4 验收",
+  "boundaries": {
+    "ownedByThisPlan": ["meta 牌组池选取", "对手类别配比", "采样与课程阶段", "评测门槛映射"],
+    "ownedByOtherAgents": ["HP 满血桥接与实跑（B2）", "动作空间（C）", "牌组代码（D）", "只读助手（E）", "策略上线（G）", "监控（H）"],
+    "doNotModify": ["HP 桥接源码", "其他 agent 既有产物"]
+  },
+  "metaPool": {
+    "source": "training/v74/ladder/meta-decks.json",
+    "primarySet": "source=env、bucket=current、sizeOk=30 的 vS 天梯/世锦赛牌组",
+    "referenceSet": "pro / off-meta / niche 作为对照与对策补充；historical 不入强度评测",
+    "archetypeRatiosEnv": {
+      "control": { "count": 22, "share": 0.524 },
+      "aggro": { "count": 15, "share": 0.357 },
+      "midrange": { "count": 5, "share": 0.119 },
+      "combo": { "count": 0, "share": 0, "note": "当前 env 快照无独立 combo 标签；combo 信号见各牌组 comboSignals" }
+    },
+    "coverage": {
+      "heroes": 11,
+      "note": "验收牌池须覆盖 ≥8 职业、≥3 archetype；见 acceptance-criteria.json L1/L2。"
+    },
+    "counters": "每套牌的对阵快慢 / 控制 / Combo 留牌与打法要点写入 matchupNotes 模板；基于规则与 deck-analysis，不编造胜率。"
+  },
+  "opponentPool": {
+    "categories": [
+      { "id": "self", "desc": "当前候选策略（ incumbent ）", "role": "自对弈改进" },
+      { "id": "prior", "desc": "历史世代权重：v6.5 / v6.6 / v7.0 / v7.1-LR / v7.1-MLP / v7.3", "role": "代际对照与防回退" },
+      { "id": "bot", "desc": "内置 random / score / greedy / mcts", "role": "课程热身；仅旁证，不等同真人" },
+      { "id": "hp", "desc": "满血 HP（B2 宿主补齐事实层后接入）", "role": "L1 主标尺；当前 B- 掩码结果不计入" },
+      { "id": "opensource", "desc": "开源强 AI（解除工具链/权重/许可阻塞后）", "role": "L4 混合强对手节点" },
+      { "id": "league", "desc": "League / 天梯环境快照牌组与策略", "role": "环境适应性 holdout 与元对策" }
+    ],
+    "pfspDesign": {
+      "poolRetention": "每代新 incumbent 入池并保留历史世代；池内策略不被混合策略稳定碾压（对应路线 P2-4 / R5）。",
+      "exploitation": "周期性 best-response：以池内当前最强节点与最新 incumbent 为主要对手，补弱点对局。",
+      "holdout": "留出一部分主流牌组/对手快照不进入训练对手池，仅用于评测，防止池内过拟合。",
+      "metaMix": "对局对手按环境 archetype 频率加权；课程后期逐步提高 hp / opensource / league 占比。",
+      "seedAndCluster": "确定性 seed；deck-pair + seed 为对局簇，双向换边；记录先后手拆分。"
+    }
+  },
+  "curriculum": [
+    {
+      "phase": 0,
+      "name": "warmup",
+      "route": "R2 表示与离线监督",
+      "weights": { "bot": 1.0, "self": 0, "prior": 0, "hp": 0, "opensource": 0, "league": 0 },
+      "opponents": ["random", "score", "greedy", "mcts"],
+      "sampleTarget": "5k → 20k → 50k 决策阶梯（离线监督口径）",
+      "gates": ["离线指标单调改善", "桌上对 v6.5 非劣（CI 下界 ≥ -5pp 边界）"]
+    },
+    {
+      "phase": 1,
+      "name": "internal-strong",
+      "route": "R3 信念上有限前瞻搜索",
+      "weights": { "bot": 0.3, "self": 0.3, "prior": 0.4, "hp": 0, "opensource": 0, "league": 0 },
+      "opponents": ["greedy", "mcts", "score", "prior generations"],
+      "sampleTarget": "1k 局配对评测起步，按搜索预算扩样",
+      "gates": ["配对 CI 下界 >50%", "延迟达标", "确定化方差可量化"]
+    },
+    {
+      "phase": 2,
+      "name": "external-ramp",
+      "route": "R5 在线自对弈 / League",
+      "weights": { "bot": 0.1, "self": 0.35, "prior": 0.2, "hp": 0.35, "opensource": 0, "league": 0 },
+      "opponents": ["hp（满血）", "selfplay", "prior generations"],
+      "sampleTarget": "HP 每套 ≥200–400 局；整体满足 L1 聚合口径",
+      "gates": ["L1 聚合胜率/CI", "L2 分 archetype 胜率/CI", "L3 Elo 超 v6.5"]
+    },
+    {
+      "phase": 3,
+      "name": "selfplay-league",
+      "route": "R5 联赛池均衡近似",
+      "weights": { "bot": 0, "self": 0.5, "prior": 0.15, "hp": 0.2, "opensource": 0.075, "league": 0.075 },
+      "opponents": ["selfplay", "hp", "opensource", "league snapshots", "prior generations"],
+      "sampleTarget": "按轮次自对弈累积；L4 混合池 ≥65–70% 口径",
+      "gates": ["L4 混合池胜率/CI", "L4 vs 主流 ≥60%", "行为指标（失误率/斩杀线/资源效率/职业一致率）"]
+    }
+  ],
+  "matchupDesign": {
+    "pairing": "每套主流牌组 vs 各 archetype 代表牌组与池内强节点；职业内与跨职业配对均覆盖。",
+    "seats": "双向换边，先后手各半；记录 firstHand / secondHand 拆分。",
+    "clustering": "簇键 = 排序后的 deck-pair + seed；簇内两局换边，bootstrap 以簇去相关。",
+    "reporting": "按 archetype / 职业 / 对手类别输出局数、胜率、Wilson 与 paired bootstrap CI、失败/超时数、局均决策耗时。",
+    "antiOverfit": "holdout 牌组只评测不进训练对手池；相邻里程碑去同源；小样本不判正向。"
+  },
+  "evaluationMapping": {
+    "L1": "phase 2 HP 聚合 + 逐套门槛；B2 实跑数据回填本计划",
+    "L2": "phase 2 主流 archetype 分层胜率/CI",
+    "L3": "phase 2 末 / phase 3 初 BT-Elo 榜与 v6.5 头对头",
+    "L4": "phase 3 混合强池 + 主流环境 + 行为指标；代理验收，不证明线上名次"
+  },
+  "baselineReference": {
+    "source": "training/v73/search/results/baseline-v65.json",
+    "note": "300 局/对手、内部 bot、33 套池；仅基线参考，不达 L1–L4。",
+    "archived": {
+      "random": 0.9867, "greedy": 0.6333, "mcts": 0.8133, "score": 0.5083
+    }
+  },
+  "openPrerequisites": [
+    "HP 满血事实层补齐（B2）后接入 L1/L4",
+    "开源强 AI 工具链 / 权重 / 许可解除阻塞",
+    "League / 天梯快照牌组与策略来源核验",
+    "职业参考局面库接入以支撑 proAgreement 阈值"
+  ]
+}
