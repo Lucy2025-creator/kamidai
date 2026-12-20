@@ -1,6 +1,1371 @@
-diff --git b/sim/HsSim/BatchRunner.cs b/sim/HsSim/BatchRunner.cs
+diff --git a/sim/HsBench/BenchGame.cs b/sim/HsBench/BenchGame.cs
 new file mode 100644
-index 0000000..bd39586
+--- /dev/null
++++ b/sim/HsBench/BenchGame.cs
+@@ -0,0 +1,164 @@
++using System.Diagnostics;
++using SabberStoneCore.Config;
++using SabberStoneCore.Enums;
++using SabberStoneCore.Model;
++using SabberStoneCore.Model.Decisions;
++using SabberStoneCore.Model.Entities;
++using SabberStoneCore.Tasks.PlayerTasks;
++
++namespace HsBench;
++
++public sealed class BenchResult
++{
++    public string DeckA { get; set; }
++    public string DeckB { get; set; }
++    public int Seed { get; set; }
++    public int Seat { get; set; } // 1 = A 先手, 2 = B 先手（换边局）
++    public int Winner { get; set; } // 1 = A 胜, 2 = B 胜, 0 = 平
++    public int Turns { get; set; }
++    public int Actions { get; set; }
++    public int Decisions { get; set; }
++    public double DecisionMs { get; set; }
++    public string Failure { get; set; }
++}
++
++public static class BenchDecks
++{
++    // 仅保留炉石原版 11 职业（HERO_01..HERO_11）；过滤测试/夹具/自创职业卡组。
++    private static readonly string[] PrefixBlock = { "test-", "proof-", "pool-", "standard-", "core-", "death-knight-" };
++
++    public static List<LocalDeck> Allowed()
++    {
++        var result = new List<LocalDeck>();
++        foreach (LocalDeck deck in LocalDecks.All)
++        {
++            if (PrefixBlock.Any(p => deck.Id.StartsWith(p, StringComparison.Ordinal))) continue;
++            if (deck.Hero == null || !deck.Hero.StartsWith("HERO_", StringComparison.Ordinal)) continue;
++            result.Add(deck);
++        }
++        return result;
++    }
++}
++
++public static class BenchGame
++{
++    public static Game Create(LocalDeck deckA, LocalDeck deckB, int seed)
++    {
++        Card heroA = Cards.FromId(deckA.Hero);
++        Card heroB = Cards.FromId(deckB.Hero);
++        var config = new GameConfig
++        {
++            Player1Name = "BenchA",
++            Player2Name = "BenchB",
++            Player1HeroClass = heroA.Class,
++            Player1HeroCard = heroA,
++            Player1Deck = deckA.CardIds.Select(Cards.FromId).ToList(),
++            Player2HeroClass = heroB.Class,
++            Player2HeroCard = heroB,
++            Player2Deck = deckB.CardIds.Select(Cards.FromId).ToList(),
++            FormatType = FormatType.FT_WILD,
++            StartPlayer = 1,
++            Shuffle = true,
++            EnableCorpses = true,
++            PoolFormat = GenerationFormat.Standard,
++            RandomSeed = seed,
++            SkipMulligan = false,
++            History = true,
++            Logging = false
++        };
++        var game = new Game(config);
++        game.StartGame();
++        return game;
++    }
++
++    // 与 sim/HsSim/Simulation.cs 的 Legal 同序；不引用 HsSim 工程，独立精简实现。
++    public static List<PlayerTask> Legal(Game game)
++    {
++        Controller pending = new[] { game.Player2, game.Player1 }
++            .FirstOrDefault(player => player.Choice?.ChoiceType == ChoiceType.MULLIGAN);
++        List<PlayerTask> tasks;
++        if (pending != null)
++        {
++            int[] cards = pending.Choice.Choices.OrderBy(id => id).ToArray();
++            tasks = Enumerable.Range(0, 1 << cards.Length).Select(mask => (PlayerTask)ChooseTask.Mulligan(pending,
++                cards.Where((_, bit) => (mask & (1 << bit)) != 0).ToList())).ToList();
++        }
++        else if (game.CurrentPlayer.Choice == null && game.CurrentOpponent.Choice != null)
++        {
++            tasks = game.CurrentOpponent.Choice.Choices.Select(id => (PlayerTask)ChooseTask.Pick(game.CurrentOpponent, id)).ToList();
++        }
++        else
++        {
++            tasks = game.CurrentPlayer.Options();
++        }
++        return tasks.OrderBy(task => (int)task.PlayerTaskType)
++            .ThenBy(task => task.Controller.Id)
++            .ThenBy(task => task.Source?.Id ?? 0)
++            .ThenBy(task => task.ActionTarget?.Id ?? 0)
++            .ThenBy(task => task is PlayCardTask play ? play.ZonePosition : 0)
++            .ThenBy(task => task.ChooseOne)
++            .ThenBy(task => task is ChooseTask choice ? string.Join(",", choice.Choices) : "", StringComparer.Ordinal)
++            .ToList();
++    }
++
++    // 与 Simulation.Process 同语义：先处理挂起决策，再推进主流程；双方 mulligan 完成后 MainBegin。
++    public static bool Process(Game game, PlayerTask task)
++    {
++        if (game.Resolution.HasSuspendedEffect)
++        {
++            var view = game.GetPendingDecisions().Single();
++            return task is ChooseTask choice && game.TryAnswer(new DecisionAnswer(view.Id, task.Controller.Id, choice.Choices), out _);
++        }
++        bool accepted = game.Process(task);
++        if (game.Step == Step.BEGIN_MULLIGAN && game.Player1.MulliganState == Mulligan.DONE
++            && game.Player2.MulliganState == Mulligan.DONE) game.MainBegin();
++        return accepted;
++    }
++
++    public static BenchResult Play(LocalDeck deckA, LocalDeck deckB, int seed, int seat, IBenchPolicy policyA, IBenchPolicy policyB)
++    {
++        var result = new BenchResult { DeckA = deckA.Id, DeckB = deckB.Id, Seed = seed, Seat = seat };
++        Game game = null;
++        int step = 0;
++        long decisionTicks = 0;
++        int decisions = 0;
++        try
++        {
++            game = Create(deckA, deckB, seed);
++            while (game.State != State.COMPLETE)
++            {
++                if (game.Turn > 200) throw new InvalidOperationException($"termination.turns: turn {game.Turn}");
++                if (step >= 20000) throw new InvalidOperationException("termination.actions: 20000 actions");
++                List<PlayerTask> legal = Legal(game);
++                if (legal.Count == 0) throw new InvalidOperationException($"legal.empty: action {step}, turn {game.Turn}");
++
++                Controller cur = game.CurrentPlayer;
++                IBenchPolicy policy = cur == game.Player1 ? policyA : policyB;
++                ulong raw = (ulong)seed ^ unchecked((ulong)cur.PlayerId * 0x9E3779B9u);
++                var rng = new BenchRng((uint)raw);
++                long t0 = Stopwatch.GetTimestamp();
++                int index = policy.Choose(game, legal, rng);
++                decisionTicks += Stopwatch.GetTimestamp() - t0;
++                decisions++;
++
++                if (index < 0 || index >= legal.Count) index = 0;
++                if (!Process(game, legal[index])) throw new InvalidOperationException($"legal.rejected: action {step}");
++                step++;
++            }
++            result.Turns = game.Turn;
++            result.Actions = step;
++            result.Decisions = decisions;
++            result.DecisionMs = decisions > 0 ? decisionTicks * 1000.0 / Stopwatch.Frequency / decisions : 0;
++            result.Winner = game.Player1.PlayState == PlayState.WON ? 1
++                : game.Player2.PlayState == PlayState.WON ? 2 : 0;
++        }
++        catch (Exception error)
++        {
++            result.Turns = game?.Turn ?? 0;
++            result.Actions = step;
++            result.Decisions = decisions;
++            result.Failure = error.GetType().Name + ": " + error.Message;
++        }
++        return result;
++    }
++}
+diff --git a/sim/HsBench/BenchObserver.cs b/sim/HsBench/BenchObserver.cs
+new file mode 100644
+--- /dev/null
++++ b/sim/HsBench/BenchObserver.cs
+@@ -0,0 +1,162 @@
++using SabberStoneCore.Enums;
++using SabberStoneCore.Model;
++using SabberStoneCore.Model.Entities;
++
++namespace HsBench;
++
++// ─────────────────────────────────────────────────────────────────────────────
++// v7.1 公开观测构造（与 HsSim HiddenObserver 同口径，独立精简实现，不引用 HsSim 工程）。
++//
++// 合规：只输出对局双方规则可见信息；己方手牌完整列出，对手手牌/牌库仅给张数，
++// 对手奥秘只给数量，绝不输出 cardId；任务/地标为公开实体，cardId 可公开。
++// ─────────────────────────────────────────────────────────────────────────────
++
++public sealed class BenchObsHandCard
++{
++    public string CardId { get; set; }
++    public string Name { get; set; }
++    public int Cost { get; set; }
++    public string Type { get; set; }
++    public int Atk { get; set; }
++    public int Health { get; set; }
++}
++
++public sealed class BenchObsMinion
++{
++    public string Id { get; set; }
++    public string Name { get; set; }
++    public int Atk { get; set; }
++    public int Hp { get; set; }
++    public bool Taunt { get; set; }
++    public bool DivineShield { get; set; }
++    public bool Lifesteal { get; set; }
++    public bool Poisonous { get; set; }
++    public bool Windfury { get; set; }
++    public bool Reborn { get; set; }
++    public bool Stealth { get; set; }
++}
++
++public sealed class BenchObsWeapon
++{
++    public int Atk { get; set; }
++    public int Durability { get; set; }
++}
++
++public sealed class BenchObsQuest
++{
++    public string Id { get; set; }
++    public string Name { get; set; }
++    public bool Modern { get; set; }
++}
++
++public sealed class BenchObsSide
++{
++    public string HeroId { get; set; }
++    public int Hp { get; set; }
++    public int Armor { get; set; }
++    public int Mana { get; set; }
++    public int HandCount { get; set; }
++    public int DeckCount { get; set; }
++    public int SecretCount { get; set; }
++    public BenchObsWeapon Weapon { get; set; }
++    public List<BenchObsMinion> Board { get; set; } = new();
++    public List<BenchObsQuest> Quests { get; set; } = new();
++    public List<string> Locations { get; set; } = new();
++    // 己方手牌完整列出；对手侧恒为空（只保留 HandCount）。
++    public List<BenchObsHandCard> Hand { get; set; } = new();
++}
++
++public sealed class BenchObservation
++{
++    public BenchObsSide Self { get; set; }
++    public BenchObsSide Opponent { get; set; }
++}
++
++public static class BenchObserver
++{
++    public static BenchObservation Build(Controller self)
++    {
++        return new BenchObservation
++        {
++            Self = BuildSide(self, includeHand: true),
++            Opponent = BuildSide(self.Opponent, includeHand: false),
++        };
++    }
++
++    private static BenchObsSide BuildSide(Controller controller, bool includeHand)
++    {
++        var hero = controller.Hero;
++        var side = new BenchObsSide
++        {
++            HeroId = controller.HeroClass.ToString(),
++            Hp = hero.Health,
++            Armor = hero.Armor,
++            Mana = controller.RemainingMana,
++            HandCount = controller.HandZone.Count,
++            DeckCount = controller.DeckZone.Count,
++            SecretCount = controller.SecretZone.Count,
++            Weapon = hero.Weapon == null ? null : new BenchObsWeapon
++            {
++                Atk = hero.Weapon.AttackDamage,
++                Durability = hero.Weapon.Durability,
++            },
++        };
++
++        foreach (var entity in controller.BoardZone.Slots)
++        {
++            if (entity is not Minion minion)
++            {
++                // 地标（BoardObject）留在场面，cardId 公开可见。
++                side.Locations.Add(entity.Card.Id);
++                continue;
++            }
++            side.Board.Add(new BenchObsMinion
++            {
++                Id = minion.Card.Id,
++                Name = minion.Card.Name,
++                Atk = minion.AttackDamage,
++                Hp = minion.Health,
++                Taunt = minion.HasTaunt,
++                DivineShield = minion.HasDivineShield,
++                Lifesteal = minion[GameTag.LIFESTEAL] == 1,
++                Poisonous = minion[GameTag.POISONOUS] == 1,
++                Windfury = minion[GameTag.WINDFURY] == 1,
++                Reborn = minion[GameTag.REBORN] == 1,
++                Stealth = minion.HasStealth,
++            });
++        }
++
++        if (controller.SecretZone.Quest != null)
++            side.Quests.Add(new BenchObsQuest
++            {
++                Id = controller.SecretZone.Quest.Card.Id,
++                Name = controller.SecretZone.Quest.Card.Name,
++                Modern = false,
++            });
++        foreach (var quest in controller.SecretZone.ModernQuests)
++            side.Quests.Add(new BenchObsQuest
++            {
++                Id = quest.Card.Id,
++                Name = quest.Card.Name,
++                Modern = true,
++            });
++
++        if (includeHand)
++        {
++            foreach (var card in controller.HandZone)
++            {
++                side.Hand.Add(new BenchObsHandCard
++                {
++                    CardId = card.Card.Id,
++                    Name = card.Card.Name,
++                    Cost = card.Card.Cost,
++                    Type = card.Card.Type.ToString(),
++                    Atk = card.Card.ATK,
++                    Health = card.Card.Health,
++                });
++            }
++        }
++        // 对手手牌：刻意不枚举 HandZone，只保留 HandCount（上方）。
++        return side;
++    }
++}
+diff --git a/sim/HsBench/BenchPolicies.cs b/sim/HsBench/BenchPolicies.cs
+new file mode 100644
+--- /dev/null
++++ b/sim/HsBench/BenchPolicies.cs
+@@ -0,0 +1,277 @@
++using SabberStoneCore.Enums;
++using SabberStoneCore.Model;
++using SabberStoneCore.Model.Entities;
++using SabberStoneCore.Tasks.PlayerTasks;
++
++namespace HsBench;
++
++public interface IBenchPolicy
++{
++    string Name { get; }
++    int Choose(Game game, List<PlayerTask> legal, BenchRng rng);
++}
++
++// ─────────────────────────────────────────────────────────────────────────────
++// 公开信息盘面评分（风格对齐 SabberStoneCoreAi ScoreAgent：Control/MidRange 加权）。
++// 合规：只读取己方手牌 + 双方公开场面（随从/血量/护甲/武器/法力/手牌张数/牌库张数/奥秘数量）；
++// 绝不枚举对手手牌或牌库内容，不读取对手奥秘 cardId。
++// ─────────────────────────────────────────────────────────────────────────────
++public static class BoardEval
++{
++    public static double Score(Game game, Controller self)
++    {
++        Controller opp = self.Opponent;
++
++        double ownAtk = 0, ownHp = 0, ownTauntHp = 0, ownCount = 0;
++        foreach (var entity in self.BoardZone.Slots)
++        {
++            if (entity is not Minion m) continue;
++            ownAtk += m.AttackDamage;
++            ownHp += m.Health;
++            ownCount++;
++            if (m.HasTaunt) ownTauntHp += m.Health;
++        }
++
++        double oppAtk = 0, oppHp = 0, oppTauntHp = 0, oppCount = 0;
++        foreach (var entity in opp.BoardZone.Slots)
++        {
++            if (entity is not Minion m) continue;
++            oppAtk += m.AttackDamage;
++            oppHp += m.Health;
++            oppCount++;
++            if (m.HasTaunt) oppTauntHp += m.Health;
++        }
++
++        int ownHeroHp = self.Hero.Health;
++        int oppHeroHp = opp.Hero.Health;
++        int ownArmor = self.Hero.Armor;
++        int oppArmor = opp.Hero.Armor;
++        int ownHand = self.HandZone.Count;   // 张数（公开）
++        int oppHand = opp.HandZone.Count;    // 张数（公开）
++        double ownWeapon = self.Hero.Weapon != null ? self.Hero.Weapon.AttackDamage * self.Hero.Weapon.Durability : 0;
++        double oppWeapon = opp.Hero.Weapon != null ? opp.Hero.Weapon.AttackDamage * opp.Hero.Weapon.Durability : 0;
++        int ownMana = self.RemainingMana;
++
++        if (oppHeroHp < 1) return 1_000_000;
++        if (ownHeroHp < 1) return -1_000_000;
++
++        return
++            12 * (ownAtk - oppAtk) +
++            6 * (ownHp - oppHp) +
++            50 * (ownCount - oppCount) +
++            25 * (ownTauntHp - oppTauntHp) +
++            10 * ((ownHeroHp + ownArmor) - (oppHeroHp + oppArmor)) +
++            3 * (ownHand - oppHand) +
++            4 * (ownWeapon - oppWeapon) +
++            1.5 * ownMana;
++    }
++
++    public static double Terminal(Game game, int rootPlayerId)
++    {
++        if (game.Player1.PlayState == PlayState.WON) return game.Player1.PlayerId == rootPlayerId ? 1 : -1;
++        if (game.Player2.PlayState == PlayState.WON) return game.Player2.PlayerId == rootPlayerId ? 1 : -1;
++        return 0;
++    }
++}
++
++// 贪心策略：移植自 sim/HsSim/GreedyPolicy.cs（公开信息），不克隆局面、不做深度搜索。
++public sealed class GreedyPolicy : IBenchPolicy
++{
++    public static readonly GreedyPolicy Instance = new();
++    public string Name => "greedy";
++
++    public int Choose(Game game, List<PlayerTask> legal, BenchRng rng)
++    {
++        Controller self = game.CurrentPlayer;
++        Controller opp = game.CurrentOpponent;
++        int lethalFace = 0;
++        foreach (PlayerTask t in legal)
++        {
++            if (t.Target == opp.Hero && t.Source is ICharacter attacker)
++                lethalFace += attacker.Card.ATK;
++        }
++        bool lethal = lethalFace >= opp.Hero.Health;
++
++        double bestScore = double.NegativeInfinity;
++        int bestIndex = 0;
++        for (int i = 0; i < legal.Count; i++)
++        {
++            PlayerTask t = legal[i];
++            double score = t.PlayerTaskType switch
++            {
++                PlayerTaskType.END_TURN => -100,
++                PlayerTaskType.CHOOSE => 50,
++                PlayerTaskType.HERO_ATTACK or PlayerTaskType.MINION_ATTACK => AttackScore(t, opp, lethal),
++                PlayerTaskType.PLAY_CARD => PlayScore(t),
++                PlayerTaskType.HERO_POWER => 4,
++                PlayerTaskType.TRADE_CARD => 1,
++                PlayerTaskType.ACTIVATE_LOCATION => 3,
++                PlayerTaskType.ACTIVATE_OLD_GOD => 3,
++                PlayerTaskType.PREPARE_CARD => 1,
++                _ => 0
++            };
++            if (score > bestScore)
++            {
++                bestScore = score;
++                bestIndex = i;
++            }
++        }
++        return bestIndex;
++    }
++
++    private static double AttackScore(PlayerTask t, Controller opp, bool lethal)
++    {
++        ICharacter attacker = t.Source as ICharacter;
++        ICharacter target = t.Target;
++        if (target == null) return 0;
++        Card tc = target.Card;
++        int enemyAtk = tc?.ATK ?? 0;
++        int enemyHp = target.Health;
++        if (opp != null && target == opp.Hero)
++        {
++            int atk = attacker?.Card?.ATK ?? 0;
++            return atk * 3 + (lethal ? 1000 : 0);
++        }
++        double score = enemyHp + enemyAtk * 0.5;
++        int aHp = attacker?.Health ?? 0;
++        if (aHp > enemyAtk) score += 2;
++        if (tc?.Taunt == true) score += 1;
++        return score;
++    }
++
++    private static double PlayScore(PlayerTask t)
++    {
++        IPlayable source = t.Source;
++        if (source?.Card == null) return 0;
++        Card card = source.Card;
++        switch (card.Type)
++        {
++            case CardType.MINION:
++                return card.Cost * 2 + card.ATK + card.Health;
++            case CardType.WEAPON:
++                return card.Cost * 2 + card.ATK * 2;
++            case CardType.SPELL:
++                return card.Cost * 2 + 2;
++            case CardType.LOCATION:
++                return card.Cost * 2 + 3;
++            case CardType.HERO:
++                return card.Cost * 2 + 4;
++            default:
++                return card.Cost * 2;
++        }
++    }
++}
++
++// 盘面评分 bot：对每个合法动作克隆局面，按公开信息评分选最优（1-ply 搜索）。
++public sealed class ScorePolicy : IBenchPolicy
++{
++    public string Name => "score";
++
++    public int Choose(Game game, List<PlayerTask> legal, BenchRng rng)
++    {
++        double baseScore = BoardEval.Score(game, game.CurrentPlayer);
++        double best = baseScore;
++        int bestIndex = 0;
++        for (int i = 0; i < legal.Count; i++)
++        {
++            PlayerTask t = legal[i];
++            double score;
++            if (t.PlayerTaskType == PlayerTaskType.END_TURN)
++            {
++                score = baseScore;
++            }
++            else
++            {
++                Game clone = game.CloneExact(history: false);
++                if (!BenchGame.Process(clone, t)) score = double.NegativeInfinity;
++                else score = BoardEval.Score(clone, clone.CurrentPlayer);
++            }
++            if (score > best)
++            {
++                best = score;
++                bestIndex = i;
++            }
++        }
++        return bestIndex;
++    }
++}
++
++// 简化 MCTS（UCT + 公开信息启发式 rollout，固定预算）。
++// 合规说明：克隆局面携带对手隐藏区域，但策略代码只读取公开观测 + 己方手牌；
++// rollout 双方均使用贪心启发式，不读取对手手牌/牌库内容/奥秘 cardId。
++// 局限：未实现后验确定化（determinization）与跨局面节点共享；深度与预算受限，
++// 估值为公开信息启发式，非完整隐藏信息博弈求解。
++public sealed class MctsPolicy : IBenchPolicy
++{
++    private sealed class Child
++    {
++        public PlayerTask Task;
++        public int N;
++        public double Q;
++    }
++
++    public string Name => "mcts";
++    private readonly int _playouts;
++    private readonly int _depth;
++    private readonly double _ucbCoef;
++
++    public MctsPolicy(int playouts = 24, int depth = 12, double ucbCoef = 1.414)
++    {
++        _playouts = playouts;
++        _depth = depth;
++        _ucbCoef = ucbCoef;
++    }
++
++    public int Choose(Game game, List<PlayerTask> legal, BenchRng rng)
++    {
++        if (legal.Count <= 1) return 0;
++        int rootPlayerId = game.CurrentPlayer.PlayerId;
++        var children = legal.Select(t => new Child { Task = t }).ToList();
++
++        for (int p = 0; p < _playouts; p++)
++        {
++            Child child = UcbSelect(children, p, rng);
++            Game clone = game.CloneExact(history: false);
++            if (!BenchGame.Process(clone, child.Task)) continue;
++            double reward = Rollout(clone, rootPlayerId, rng);
++            child.N++;
++            child.Q += reward;
++        }
++
++        Child best = children.OrderByDescending(c => c.N > 0 ? c.Q / c.N : double.NegativeInfinity).First();
++        return children.IndexOf(best);
++    }
++
++    private Child UcbSelect(List<Child> children, int playout, BenchRng rng)
++    {
++        Child untried = children.FirstOrDefault(c => c.N == 0);
++        if (untried != null) return untried;
++        int parentN = children.Sum(c => c.N);
++        return children
++            .Select(c => new { c, ucb = c.Q / c.N + _ucbCoef * Math.Sqrt(2 * Math.Log(Math.Max(1, parentN)) / c.N) })
++            .OrderByDescending(x => x.ucb)
++            .First().c;
++    }
++
++    private double Rollout(Game game, int rootPlayerId, BenchRng rng)
++    {
++        for (int d = 0; d < _depth && game.State != State.COMPLETE; d++)
++        {
++            List<PlayerTask> legal = BenchGame.Legal(game);
++            if (legal.Count == 0) break;
++            int idx = GreedyPolicy.Instance.Choose(game, legal, rng);
++            if (!BenchGame.Process(game, legal[idx])) break;
++        }
++        if (game.State == State.COMPLETE) return BoardEval.Terminal(game, rootPlayerId);
++        double score = BoardEval.Score(game, game.CurrentPlayer);
++        return game.CurrentPlayer.PlayerId == rootPlayerId ? Math.Tanh(score / 24.0) : -Math.Tanh(score / 24.0);
++    }
++}
++
++// 随机策略：确定性 PRNG 选合法动作。
++public sealed class RandomPolicy : IBenchPolicy
++{
++    public string Name => "random";
++
++    public int Choose(Game game, List<PlayerTask> legal, BenchRng rng) => rng.Index(legal.Count);
++}
+diff --git a/sim/HsBench/BenchRng.cs b/sim/HsBench/BenchRng.cs
+new file mode 100644
+--- /dev/null
++++ b/sim/HsBench/BenchRng.cs
+@@ -0,0 +1,26 @@
++namespace HsBench;
++
++// 确定性 PRNG（xorshift32），按对局种子派生；不使用引擎内部随机流。
++public sealed class BenchRng
++{
++    private uint _state;
++
++    public BenchRng(uint seed)
++    {
++        _state = seed == 0 ? 0x9E3779B9u : seed;
++    }
++
++    public uint Next()
++    {
++        uint x = _state;
++        x ^= x << 13;
++        x ^= x >> 17;
++        x ^= x << 5;
++        _state = x;
++        return x;
++    }
++
++    public int Index(int count) => count <= 1 ? 0 : (int)(Next() % (uint)count);
++
++    public double NextDouble() => Next() / (double)uint.MaxValue;
++}
+diff --git a/sim/HsBench/BenchRunner.cs b/sim/HsBench/BenchRunner.cs
+new file mode 100644
+--- /dev/null
++++ b/sim/HsBench/BenchRunner.cs
+@@ -0,0 +1,197 @@
++using System.Collections.Concurrent;
++using System.Diagnostics;
++using System.Text.Json;
++using System.Text.Json.Serialization;
++
++namespace HsBench;
++
++public sealed class BenchOptions
++{
++    public string Suite { get; set; } = "classic";
++    public string[] Decks { get; set; }
++    public int Games { get; set; } = 64;
++    public bool Pairs { get; set; } = true;
++    public string OurPolicy { get; set; } = "score";
++    public string Opponent { get; set; } = "greedy";
++    public int SeedStart { get; set; } = 0;
++    public int Workers { get; set; } = 4;
++    public string Out { get; set; }
++    public string Weights { get; set; }
++    public string NodeExe { get; set; }
++    public string Root { get; set; }
++}
++
++public sealed class BenchMatchup
++{
++    public string DeckA { get; set; }
++    public string DeckB { get; set; }
++    public int Seed { get; set; }
++    public int Seat { get; set; }
++    public int Winner { get; set; }
++    public int Turns { get; set; }
++    public int Decisions { get; set; }
++    public double DecisionMs { get; set; }
++    public string Failure { get; set; }
++}
++
++public static class BenchRunner
++{
++    public static JsonSerializerOptions Json { get; } = new()
++    {
++        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
++        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
++        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
++    };
++
++    public static IBenchPolicy MakePolicy(string kind, ModelBridge bridge)
++    {
++        return kind switch
++        {
++            "random" => new RandomPolicy(),
++            "greedy" => GreedyPolicy.Instance,
++            "score" => new ScorePolicy(),
++            "mcts" => new MctsPolicy(),
++            // v7.1：model 策略经 ModelBridge 长驻 Node 子进程做真实模型评分选择，不再回退 score。
++            "model" => new ModelPolicy(bridge),
++            _ => throw new ArgumentException($"unknown policy: {kind}")
++        };
++    }
++
++    public static object Run(BenchOptions o)
++    {
++        List<LocalDeck> decks = BenchDecks.Allowed();
++        if (o.Decks != null && o.Decks.Length > 0)
++        {
++            var wanted = new HashSet<string>(o.Decks, StringComparer.Ordinal);
++            decks = decks.Where(d => wanted.Contains(d.Id)).ToList();
++        }
++        if (decks.Count == 0) throw new ArgumentException("no eligible decks");
++
++        using var bridge = new ModelBridge(o.NodeExe, o.Root, o.Weights);
++        var our = MakePolicy(o.OurPolicy, bridge);
++        var opp = MakePolicy(o.Opponent, bridge);
++        var matchups = new List<BenchMatchup>();
++
++        // 调度：每个牌组对 (A,B) 打 Games 局；--pairs 时同 seed 双向换边各一局，消除先后手偏差。
++        // seat 1: A=我方, B=对手；seat 2: A=对手, B=我方（策略随座位交换，避免重复同一边）。
++        var schedule = new List<(LocalDeck A, LocalDeck B, int Seed, int Seat, bool Swap)>();
++        int pairIndex = 0;
++        foreach (LocalDeck a in decks)
++        foreach (LocalDeck b in decks)
++        {
++            for (int g = 0; g < o.Games; g++)
++            {
++                int seed = o.SeedStart + pairIndex * 1000 + g;
++                schedule.Add((a, b, seed, 1, false));
++                if (o.Pairs) schedule.Add((a, b, seed, 2, true));
++            }
++            pairIndex++;
++        }
++
++        var bag = new ConcurrentBag<BenchMatchup>();
++        var watch = Stopwatch.StartNew();
++        var parallel = new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, o.Workers) };
++        Parallel.ForEach(schedule, parallel, item =>
++        {
++            IBenchPolicy polA = item.Swap ? opp : our;
++            IBenchPolicy polB = item.Swap ? our : opp;
++            BenchResult result = BenchGame.Play(item.A, item.B, item.Seed, item.Seat, polA, polB);
++            bag.Add(new BenchMatchup
++            {
++                DeckA = result.DeckA,
++                DeckB = result.DeckB,
++                Seed = result.Seed,
++                Seat = result.Seat,
++                Winner = result.Winner,
++                Turns = result.Turns,
++                Decisions = result.Decisions,
++                DecisionMs = result.DecisionMs,
++                Failure = result.Failure
++            });
++        });
++        watch.Stop();
++
++        int games = bag.Count;
++        int wins = 0, losses = 0, draws = 0, failures = 0;
++        double turnsSum = 0, decisionMsSum = 0;
++        foreach (BenchMatchup m in bag)
++        {
++            if (m.Failure != null) failures++;
++            // seat 1: A=我方；seat 2: B=我方。
++            bool ourWon = m.Seat == 1 ? m.Winner == 1 : m.Winner == 2;
++            bool oppWon = m.Seat == 1 ? m.Winner == 2 : m.Winner == 1;
++            if (m.Winner == 0) draws++;
++            else if (ourWon) wins++;
++            else if (oppWon) losses++;
++            turnsSum += m.Turns;
++            decisionMsSum += m.DecisionMs;
++        }
++
++        double score = wins + 0.5 * draws;
++        double winrate = games > 0 ? score / games : 0;
++        (double lo, double hi) = Wilson(games, score);
++
++        double modelAvgWidth = bridge.Decisions > 0 ? bridge.WidthSum / bridge.Decisions : 0;
++        double modelAvgDepth = bridge.Decisions > 0 ? bridge.DepthSum / bridge.Decisions : 0;
++        double modelAvgRollouts = bridge.Decisions > 0 ? bridge.RolloutsSum / bridge.Decisions : 0;
++        double modelAvgElapsedMs = bridge.Decisions > 0 ? bridge.ElapsedMsSum / bridge.Decisions : 0;
++        string modelWeightsVersion = null;
++        JsonElement? sampleDecision = null;
++        if (bridge.Decisions > 0 && bridge.LastDecision.ValueKind == JsonValueKind.Object)
++        {
++            sampleDecision = bridge.LastDecision;
++            if (bridge.LastDecision.TryGetProperty("weightsVersion", out var wv))
++                modelWeightsVersion = wv.GetString();
++        }
++
++        return new
++        {
++            schema = 1,
++            suite = o.Suite,
++            ourPolicy = o.OurPolicy,
++            opponent = o.Opponent,
++            ourPolicyNote = o.OurPolicy == "model"
++                ? "model 策略经 ModelBridge 长驻 Node 子进程（scripts/v71-hsbench-model.mjs）做真实模型评分；决策明细含候选评分/深度/宽度/推演数/耗时。"
++                : null,
++            games,
++            wins,
++            losses,
++            draws,
++            winrate = Math.Round(winrate, 4),
++            ci95Lower = Math.Round(lo, 4),
++            ci95Upper = Math.Round(hi, 4),
++            avgTurns = games > 0 ? Math.Round(turnsSum / games, 2) : 0,
++            avgDecisionMs = games > 0 ? Math.Round(decisionMsSum / games, 3) : 0,
++            workers = o.Workers,
++            seedStart = o.SeedStart,
++            pairs = o.Pairs,
++            decks = decks.Select(d => d.Id).ToArray(),
++            failures,
++            wallSeconds = Math.Round(watch.Elapsed.TotalSeconds, 3),
++            model = bridge.Decisions > 0 ? new
++            {
++                decisions = bridge.Decisions,
++                failures = bridge.Failures,
++                weightsVersion = modelWeightsVersion,
++                avgWidth = Math.Round(modelAvgWidth, 3),
++                avgDepth = Math.Round(modelAvgDepth, 3),
++                avgRollouts = Math.Round(modelAvgRollouts, 3),
++                avgElapsedMs = Math.Round(modelAvgElapsedMs, 3),
++                sampleDecision,
++            } : null,
++            matchups = bag.OrderBy(m => m.DeckA).ThenBy(m => m.DeckB).ThenBy(m => m.Seed).ThenBy(m => m.Seat).ToArray()
++        };
++    }
++
++    // Wilson 95% 置信区间（胜场计全分，平局计半分）。
++    private static (double lo, double hi) Wilson(int n, double wins)
++    {
++        if (n == 0) return (0, 0);
++        double p = wins / n;
++        const double z = 1.96;
++        double denom = 1 + z * z / n;
++        double center = (p + z * z / (2.0 * n)) / denom;
++        double half = z * Math.Sqrt(p * (1 - p) / n + z * z / (4.0 * n * n)) / denom;
++        return (Math.Max(0, center - half), Math.Min(1, center + half));
++    }
++}
+diff --git a/sim/HsBench/HsBench.csproj b/sim/HsBench/HsBench.csproj
+new file mode 100644
+--- /dev/null
++++ b/sim/HsBench/HsBench.csproj
+@@ -0,0 +1,24 @@
++<Project Sdk="Microsoft.NET.Sdk">
++  <PropertyGroup>
++    <OutputType>Exe</OutputType>
++    <TargetFramework>net10.0</TargetFramework>
++    <ImplicitUsings>enable</ImplicitUsings>
++    <Nullable>disable</Nullable>
++    <DefineConstants Condition="'$(EngineDll)' == ''">$(DefineConstants);SOURCE_ENGINE</DefineConstants>
++  </PropertyGroup>
++  <ItemGroup Condition="'$(EngineDll)' == ''">
++    <ProjectReference Include="../../engine/SabberStoneCore/SabberStoneCore.csproj" />
++  </ItemGroup>
++  <ItemGroup Condition="'$(EngineDll)' != ''">
++    <Reference Include="SabberStoneCore"><HintPath>$(EngineDll)</HintPath><Private>true</Private></Reference>
++  </ItemGroup>
++  <!-- 与 HsSim.csproj 相同的共享源码链接；HsBench 自身代码全部位于本目录，不修改 sim/HsSim/ 下任何已有文件。
++       注意：PoolSnapshots.cs 依赖引擎 internal 的 OfflinePoolPolicy.Parse（InternalsVisibleTo 仅开放给 HsSim 程序集），
++       且 HsBench 对局回放不需要池快照，故不链接该文件。 -->
++  <ItemGroup>
++    <Compile Include="../../plugin/LocalDecks.cs" Link="LocalDecks.cs" />
++    <Compile Include="../../plugin/LocalDeckCards.cs" Link="LocalDeckCards.cs" />
++    <Compile Include="../../plugin/LocalCardCatalog.cs" Link="LocalCardCatalog.cs" />
++    <Compile Include="../../research/modern-mechanics/ProofDecks.cs" Link="ProofDecks.cs" />
++  </ItemGroup>
++</Project>
+diff --git a/sim/HsBench/ModelBridge.cs b/sim/HsBench/ModelBridge.cs
+new file mode 100644
+--- /dev/null
++++ b/sim/HsBench/ModelBridge.cs
+@@ -0,0 +1,223 @@
++using System.Diagnostics;
++using System.Text;
++using System.Text.Json;
++using SabberStoneCore.Model.Entities;
++using SabberStoneCore.Tasks.PlayerTasks;
++
++namespace HsBench;
++
++// ─────────────────────────────────────────────────────────────────────────────
++// v7.1 模型策略桥接：C# 对局进程为父进程，长驻一个 Node 子进程。
++// 每步把「行动方公开观测 + 合法动作列表」按 JSONL 写入子进程 stdin，
++// 从子进程 stdout 读取回传的合法下标与决策明细。
++//
++// 编码：进程 stdio 显式 UTF-8（无 BOM）。后台重定向时控制台默认代码页为 GBK，
++// 会把模型回传的中文/UTF-8 字节误解码导致 JsonException（此前 OracleBridge 同问题）；
++// Node 侧 stdout 再做 ASCII 安全转义（\uXXXX），双保险。
++//
++// 合规：观测在 BenchObserver 处已掩码；本桥只透传掩码后的公开观测，不接触隐藏信息。
++// ─────────────────────────────────────────────────────────────────────────────
++
++public sealed class ModelBridge : IDisposable
++{
++    private readonly object _gate = new();
++    private readonly string _nodeExe;
++    private readonly string _root;
++    private readonly string _weights;
++    private Process _process;
++    private StreamWriter _stdin;
++    private StreamReader _stdout;
++    private int _nextId;
++
++    // 决策明细聚合统计（仅 model 策略）。
++    public long Decisions { get; private set; }
++    public long Failures { get; private set; }
++    public double WidthSum { get; private set; }
++    public double DepthSum { get; private set; }
++    public double RolloutsSum { get; private set; }
++    public double ElapsedMsSum { get; private set; }
++    public JsonElement LastDecision { get; private set; }
++    public string LastError { get; private set; }
++
++    public ModelBridge(string nodeExe, string root, string weights)
++    {
++        _nodeExe = nodeExe;
++        _root = root;
++        _weights = weights;
++    }
++
++    private void Start()
++    {
++        string script = Path.Combine(_root, "scripts", "v71-hsbench-model.mjs");
++        var psi = new ProcessStartInfo
++        {
++            FileName = _nodeExe,
++            RedirectStandardInput = true,
++            RedirectStandardOutput = true,
++            RedirectStandardError = true,
++            UseShellExecute = false,
++            CreateNoWindow = true,
++            StandardInputEncoding = new UTF8Encoding(false),
++            StandardOutputEncoding = new UTF8Encoding(false),
++        };
++        psi.ArgumentList.Add(script);
++        psi.ArgumentList.Add("--root");
++        psi.ArgumentList.Add(_root);
++        if (!string.IsNullOrEmpty(_weights))
++        {
++            psi.ArgumentList.Add("--weights");
++            psi.ArgumentList.Add(_weights);
++        }
++        // TEMP/TMP 指向 .tmp，避免 Node 解压/缓存落到系统目录。
++        string tmp = Path.Combine(_root, ".tmp", "t");
++        psi.Environment["TEMP"] = tmp;
++        psi.Environment["TMP"] = tmp;
++        psi.Environment["KAMIDAI_ROOT"] = _root;
++
++        _process = Process.Start(psi);
++        if (_process == null) throw new InvalidOperationException("failed to start model bridge node process");
++        _stdin = _process.StandardInput;
++        _stdout = _process.StandardOutput;
++        // 异步排空 stderr，防止子进程告警写满管道阻塞。
++        _process.ErrorDataReceived += (_, e) => { if (e.Data != null) LastError = e.Data; };
++        _process.BeginErrorReadLine();
++    }
++
++    public (int Index, JsonElement Decision) Decide(
++        string gameId, int step, int turn, string side, BenchObservation obs, List<PlayerTask> legal)
++    {
++        lock (_gate)
++        {
++            if (_process == null || _process.HasExited) Start();
++
++            var request = new
++            {
++                id = ++_nextId,
++                gameId,
++                step,
++                turn,
++                side,
++                obs,
++                legal = legal.Select(LegalTask).ToList(),
++            };
++            string line = JsonSerializer.Serialize(request, BenchRunner.Json);
++            _stdin.WriteLine(line);
++            _stdin.Flush();
++
++            Task<string> read = _stdout.ReadLineAsync();
++            if (!read.Wait(TimeSpan.FromSeconds(10)))
++                throw new TimeoutException("model bridge response timeout (10s)");
++            string answer = read.Result;
++            if (string.IsNullOrWhiteSpace(answer))
++                throw new InvalidOperationException("model bridge returned empty line");
++
++            var resp = JsonSerializer.Deserialize<JsonElement>(answer, BenchRunner.Json);
++            if (!resp.TryGetProperty("index", out var idxEl))
++                throw new InvalidOperationException("model bridge response missing index");
++            int index = idxEl.GetInt32();
++            JsonElement decision = resp.TryGetProperty("decision", out var d) ? d : default;
++
++            Decisions++;
++            if (decision.ValueKind == JsonValueKind.Object)
++            {
++                LastDecision = decision;
++                WidthSum += decision.TryGetProperty("width", out var w) ? w.GetDouble() : 0;
++                DepthSum += decision.TryGetProperty("depth", out var d2) ? d2.GetDouble() : 0;
++                RolloutsSum += decision.TryGetProperty("rollouts", out var r) ? r.GetDouble() : 0;
++                ElapsedMsSum += decision.TryGetProperty("elapsedMs", out var e) ? e.GetDouble() : 0;
++                if (decision.TryGetProperty("error", out var err))
++                {
++                    Failures++;
++                    LastError = err.GetString();
++                }
++            }
++            return (index, decision);
++        }
++    }
++
++    public double[] EvaluateBatch(IReadOnlyList<BenchObservation> obsList)
++    {
++        lock (_gate)
++        {
++            if (_process == null || _process.HasExited) Start();
++
++            var request = new
++            {
++                id = ++_nextId,
++                phase = "evaluate",
++                obs = obsList,
++            };
++            string line = JsonSerializer.Serialize(request, BenchRunner.Json);
++            _stdin.WriteLine(line);
++            _stdin.Flush();
++
++            Task<string> read = _stdout.ReadLineAsync();
++            if (!read.Wait(TimeSpan.FromSeconds(10)))
++                throw new TimeoutException("model evaluate response timeout (10s)");
++            string answer = read.Result;
++            if (string.IsNullOrWhiteSpace(answer))
++                throw new InvalidOperationException("model bridge returned empty evaluate response");
++
++            var resp = JsonSerializer.Deserialize<JsonElement>(answer, BenchRunner.Json);
++            if (!resp.TryGetProperty("values", out var vEl))
++                throw new InvalidOperationException("model bridge response missing values");
++            var values = new List<double>();
++            foreach (var v in vEl.EnumerateArray()) values.Add(v.GetDouble());
++
++            Decisions++;
++            WidthSum += obsList.Count;
++            RolloutsSum += obsList.Count;
++            DepthSum += 1;
++            if (resp.TryGetProperty("decision", out var dEl) && dEl.ValueKind == JsonValueKind.Object)
++            {
++                LastDecision = dEl;
++                ElapsedMsSum += dEl.TryGetProperty("elapsedMs", out var e) ? e.GetDouble() : 0;
++                if (dEl.TryGetProperty("error", out var err))
++                {
++                    Failures++;
++                    LastError = err.GetString();
++                }
++            }
++            return values.ToArray();
++        }
++    }
++
++    private static Dictionary<string, object> LegalTask(PlayerTask t)
++    {
++        var src = t.Source;
++        var target = t.ActionTarget ?? t.Target;
++        return new Dictionary<string, object>
++        {
++            ["type"] = t.PlayerTaskType.ToString(),
++            ["sourceId"] = src?.Card?.Id,
++            ["sourceName"] = src?.Card?.Name,
++            ["targetId"] = target?.Card?.Id,
++            ["targetName"] = target?.Card?.Name,
++            ["chooseOne"] = (t is PlayCardTask play) ? play.ChooseOne : null,
++        };
++    }
++
++    public void RecordFailure(string message)
++    {
++        lock (_gate)
++        {
++            Failures++;
++            LastError = message;
++        }
++    }
++
++    public void Dispose()
++    {
++        lock (_gate)
++        {
++            try { _stdin?.Close(); } catch { /* 忽略 */ }
++            try { _stdout?.Close(); } catch { /* 忽略 */ }
++            if (_process != null && !_process.HasExited)
++            {
++                try { _process.Kill(); } catch { /* 忽略 */ }
++            }
++            _process?.Dispose();
++            _process = null;
++        }
++    }
++}
+diff --git a/sim/HsBench/ModelPolicy.cs b/sim/HsBench/ModelPolicy.cs
+new file mode 100644
+--- /dev/null
++++ b/sim/HsBench/ModelPolicy.cs
+@@ -0,0 +1,164 @@
++using System.Globalization;
++using SabberStoneCore.Enums;
++using SabberStoneCore.Model;
++using SabberStoneCore.Model.Entities;
++using SabberStoneCore.Tasks.PlayerTasks;
++
++namespace HsBench;
++
++// v7.1 模型策略（增强搜索版）：
++//   · 对每个根合法动作在 SoloStone 引擎里 CloneExact(history:false) + BenchGame.Process 真实推进；
++//   · 子局面按 root 视角构造观测（BenchObserver.Build(rootController)），模型回传即 root 胜率，
++//     混合 BoardEval 盘面启发式（盘面评分同样基于克隆局面的 root controller）；
++//   · 可选短贪心 rollout（双方均公开信息启发式）到 horizon；终局回报显式 ±1；
++//   · 候选裁剪：先按动作启发式粗排，保留 top Width 个克隆评估。
++//
++// 隐藏信息合规：策略特征只读己方手牌 + 双方公开场面；对手手牌/牌库仅张数、奥秘仅数量，
++// 绝不读身份。克隆/rollout 携带隐藏区域，但策略代码不枚举对手手牌/牌库内容、不读对手奥秘 cardId。
++// 桥接异常回退贪心策略并计 failures，对局不因桥接崩溃。
++public sealed class ModelPolicy : IBenchPolicy
++{
++    private readonly ModelBridge _bridge;
++
++    // 搜索预算（可由环境变量覆盖；默认 width 50 覆盖几乎全部合法动作，避免关键动作被裁剪；
++    // rollout 1 步贪心延续；见 docs/v71-hsbench-model-v2.md 根因分析）。
++    private static readonly int Width = Math.Max(1, int.Parse(Environment.GetEnvironmentVariable("SS_MODEL_WIDTH") ?? "50"));
++    private static readonly int RolloutDepth = Math.Max(0, int.Parse(Environment.GetEnvironmentVariable("SS_MODEL_ROLLOUT") ?? "1"));
++    private static readonly double ModelW = double.Parse(Environment.GetEnvironmentVariable("SS_MODEL_MODEL_W") ?? "0.65", CultureInfo.InvariantCulture);
++    private static readonly double BoardW = double.Parse(Environment.GetEnvironmentVariable("SS_MODEL_BOARD_W") ?? "0.35", CultureInfo.InvariantCulture);
++
++    public ModelPolicy(ModelBridge bridge)
++    {
++        _bridge = bridge;
++    }
++
++    public string Name => "model";
++
++    public int Choose(Game game, List<PlayerTask> legal, BenchRng rng)
++    {
++        try
++        {
++            Controller self = game.CurrentPlayer;
++            int rootId = self.PlayerId;
++            // 克隆局面内按 rootId 取我方 controller（PlayerId 1 → Player1，2 → Player2），
++            // 盘面评分与观测都基于克隆局面，不能复用旧 game 的 Controller。
++            Controller RootController(Game g) => rootId == 1 ? g.Player1 : g.Player2;
++
++            // 候选裁剪：动作启发式粗排，保留 top Width。
++            var kept = legal
++                .Select((t, i) => new { Index = i, Task = t, Heur = ActionHeuristic(t, game, self) })
++                .OrderByDescending(c => c.Heur)
++                .Take(Width)
++                .ToList();
++
++            var evaluated = new List<(int Index, Game Clone)>();
++            var obsList = new List<BenchObservation>();
++            foreach (var c in kept)
++            {
++                Game clone = game.CloneExact(history: false);
++                if (!BenchGame.Process(clone, c.Task)) continue; // 被拒绝动作跳过
++                if (RolloutDepth > 0) GreedyRollout(clone, RolloutDepth);
++                Controller root = RootController(clone);
++                evaluated.Add((c.Index, clone));
++                // 观测从 root 视角构造：模型回传即 root 胜率，不再做 1−x 反转。
++                obsList.Add(BenchObserver.Build(root));
++            }
++
++            double[] values = evaluated.Count > 0
++                ? _bridge.EvaluateBatch(obsList)
++                : Array.Empty<double>();
++
++            int best = 0;
++            double bestScore = double.NegativeInfinity;
++            for (int k = 0; k < evaluated.Count; k++)
++            {
++                Game clone = evaluated[k].Clone;
++                Controller root = RootController(clone);
++                double value;
++                if (clone.State == State.COMPLETE)
++                {
++                    // 终局：rootId 视角显式 ±1（COMPLETE 时 CurrentPlayer 可能未定义，不读它）。
++                    value = BoardEval.Terminal(clone, rootId);
++                }
++                else
++                {
++                    double model = values[k]; // root 视角胜率 ∈ [0,1]
++                    double board = Math.Tanh(BoardEval.Score(clone, root) / 24.0);
++                    value = ModelW * model + BoardW * (0.5 + 0.5 * board);
++                }
++                if (value > bestScore)
++                {
++                    bestScore = value;
++                    best = evaluated[k].Index;
++                }
++            }
++            return best;
++        }
++        catch (Exception error)
++        {
++            _bridge.RecordFailure(error.GetType().Name + ": " + error.Message);
++            return GreedyPolicy.Instance.Choose(game, legal, rng);
++        }
++    }
++
++    // 短贪心 rollout：双方均用 GreedyPolicy 公开信息启发式，不读取对手手牌/牌库内容/奥秘 cardId。
++    private static void GreedyRollout(Game game, int depth)
++    {
++        for (int d = 0; d < depth && game.State != State.COMPLETE; d++)
++        {
++            List<PlayerTask> legal = BenchGame.Legal(game);
++            if (legal.Count == 0) break;
++            int idx = GreedyPolicy.Instance.Choose(game, legal, null);
++            if (!BenchGame.Process(game, legal[idx])) break;
++        }
++    }
++
++    // 动作启发式粗排（与 Node actionHeuristic 同口径，公开信息）。
++    private static double ActionHeuristic(PlayerTask t, Game game, Controller self)
++    {
++        Controller opp = self.Opponent;
++        switch (t.PlayerTaskType)
++        {
++            case PlayerTaskType.END_TURN: return 0.15;
++            case PlayerTaskType.HERO_POWER: return 1.55;
++            case PlayerTaskType.ACTIVATE_LOCATION: return 1.7;
++            case PlayerTaskType.TRADE_CARD: return 0.5;
++            case PlayerTaskType.CHOOSE: return 1.2;
++            case PlayerTaskType.PLAY_CARD:
++            {
++                IPlayable source = t.Source;
++                if (source?.Card == null) return 1.0;
++                Card card = source.Card;
++                return card.Type switch
++                {
++                    CardType.MINION => card.Cost * 2 + card.ATK + card.Health,
++                    CardType.WEAPON => card.Cost * 2 + card.ATK * 2,
++                    CardType.SPELL => card.Cost * 2 + 2,
++                    CardType.LOCATION => card.Cost * 2 + 3,
++                    CardType.HERO => card.Cost * 2 + 4,
++                    _ => card.Cost * 2,
++                };
++            }
++            case PlayerTaskType.HERO_ATTACK:
++            case PlayerTaskType.MINION_ATTACK:
++            {
++                ICharacter attacker = t.Source as ICharacter;
++                ICharacter target = t.Target;
++                if (target == null) return 0;
++                if (target == opp.Hero)
++                {
++                    int atk = attacker?.Card?.ATK ?? 0;
++                    bool lethal = atk >= opp.Hero.Health;
++                    return atk * 3 + (lethal ? 1000 : 0);
++                }
++                Card tc = target.Card;
++                double score = target.Health + (tc?.ATK ?? 0) * 0.5;
++                int aHp = attacker?.Health ?? 0;
++                if (aHp > (tc?.ATK ?? 0)) score += 2;
++                if (tc?.Taunt == true) score += 1;
++                return score;
++            }
++            default: return 0;
++        }
++    }
++}
+diff --git a/sim/HsBench/Program.cs b/sim/HsBench/Program.cs
+new file mode 100644
+--- /dev/null
++++ b/sim/HsBench/Program.cs
+@@ -0,0 +1,84 @@
++using System.Globalization;
++using System.Text.Json;
++
++namespace HsBench;
++
++public static class Program
++{
++    public static int Main(string[] args)
++    {
++        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
++        CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
++        try
++        {
++            if (args.Length == 0) throw new ArgumentException("usage: HsBench bench [--suite classic] [--decks all|id,id] [--games N] [--pairs|--no-pairs] [--our-policy random|greedy|score|mcts|model] [--opponent random|greedy|score|mcts] [--seed-start S] [--workers W] [--weights <path>] [--node <exe>] [--root <dir>] [--out <json>]");
++
++            string command = args[0];
++            var options = Parse(args[1..]);
++
++            if (command != "bench") throw new ArgumentException("unknown command: " + command);
++
++            // HsBench.exe 位于 third_party/SoloStone/sim/HsBench/bin/Release/net10.0/，根目录向上 7 层。
++            string defaultRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "..", ".."));
++            string defaultNode = Environment.GetEnvironmentVariable("KAMIDAI_NODE");
++            if (string.IsNullOrWhiteSpace(defaultNode)) defaultNode = "node";
++
++            var bench = new BenchOptions
++            {
++                Suite = Get(options, "suite", "classic"),
++                Decks = Get(options, "decks", "all").Split(',', StringSplitOptions.RemoveEmptyEntries),
++                Games = Positive(Get(options, "games", "64")),
++                Pairs = !options.ContainsKey("no-pairs"),
++                OurPolicy = Get(options, "our-policy", "score"),
++                Opponent = Get(options, "opponent", "greedy"),
++                SeedStart = int.Parse(Get(options, "seed-start", "0")),
++                Workers = Math.Max(1, int.Parse(Get(options, "workers", "4"))),
++                Out = options.GetValueOrDefault("out", null),
++                Weights = options.GetValueOrDefault("weights", null),
++                NodeExe = options.GetValueOrDefault("node", defaultNode),
++                Root = options.GetValueOrDefault("root", defaultRoot)
++            };
++            if (bench.Decks.Length == 1 && bench.Decks[0] == "all") bench.Decks = null;
++
++            object result = BenchRunner.Run(bench);
++            string text = JsonSerializer.Serialize(result, BenchRunner.Json);
++
++            if (bench.Out != null)
++            {
++                string full = Path.GetFullPath(bench.Out);
++                Directory.CreateDirectory(Path.GetDirectoryName(full));
++                File.WriteAllText(full, text + "\n");
++                Console.Error.WriteLine($"bench: written {full}");
++            }
++            else
++            {
++                Console.WriteLine(text);
++            }
++            return 0;
++        }
++        catch (Exception error)
++        {
++            Console.Error.WriteLine($"{error.GetType().Name}: {error.Message}");
++            return 1;
++        }
++    }
++
++    private static Dictionary<string, string> Parse(string[] args)
++    {
++        var values = new Dictionary<string, string>(StringComparer.Ordinal);
++        for (int i = 0; i < args.Length; i++)
++        {
++            string key = args[i].StartsWith("--", StringComparison.Ordinal) ? args[i][2..] : "";
++            if (key is "pairs" or "no-pairs") { values[key] = "true"; continue; }
++            if (i + 1 >= args.Length) throw new ArgumentException("missing option value: " + key);
++            values[key] = args[++i];
++        }
++        return values;
++    }
++
++    private static string Get(Dictionary<string, string> options, string key, string fallback) =>
++        options.GetValueOrDefault(key, fallback);
++
++    private static int Positive(string value) =>
++        int.TryParse(value, out int number) && number > 0 ? number : throw new ArgumentException("positive count required");
++}
+diff --git a/sim/HsSim/BatchRunner.cs b/sim/HsSim/BatchRunner.cs
+new file mode 100644
 --- /dev/null
 +++ b/sim/HsSim/BatchRunner.cs
 @@ -0,0 +1,151 @@
@@ -155,9 +1520,8 @@ index 0000000..bd39586
 +        return result;
 +    }
 +}
-diff --git b/sim/HsSim/GreedyPolicy.cs b/sim/HsSim/GreedyPolicy.cs
+diff --git a/sim/HsSim/GreedyPolicy.cs b/sim/HsSim/GreedyPolicy.cs
 new file mode 100644
-index 0000000..49e4a7c
 --- /dev/null
 +++ b/sim/HsSim/GreedyPolicy.cs
 @@ -0,0 +1,97 @@
@@ -258,9 +1622,8 @@ index 0000000..49e4a7c
 +        }
 +    }
 +}
-diff --git b/sim/HsSim/HiddenObserver.cs b/sim/HsSim/HiddenObserver.cs
+diff --git a/sim/HsSim/HiddenObserver.cs b/sim/HsSim/HiddenObserver.cs
 new file mode 100644
-index 0000000..456dee1
 --- /dev/null
 +++ b/sim/HsSim/HiddenObserver.cs
 @@ -0,0 +1,215 @@
@@ -479,12 +1842,11 @@ index 0000000..456dee1
 +    public List<string> OpponentHand { get; set; } = new();
 +    public List<string> OpponentDeckRemaining { get; set; } = new();
 +}
-diff --git b/sim/HsSim/HiddenRunner.cs b/sim/HsSim/HiddenRunner.cs
+diff --git a/sim/HsSim/HiddenRunner.cs b/sim/HsSim/HiddenRunner.cs
 new file mode 100644
-index 0000000..4262db2
 --- /dev/null
 +++ b/sim/HsSim/HiddenRunner.cs
-@@ -0,0 +1,359 @@
+@@ -0,0 +1,385 @@
 +using System.Collections.Concurrent;
 +using System.Diagnostics;
 +using System.Text;
@@ -519,6 +1881,9 @@ index 0000000..4262db2
 +    public string ObsOut { get; set; }
 +    public int ObsGames { get; set; } = 100;
 +    public bool Light { get; set; }
++    // 牌组理解摘要导出：独立于逐决策观测，按 stride 抽样局。
++    public string DeckOut { get; set; }
++    public int DeckEvery { get; set; } = 25;
 +}
 +
 +public sealed class HiddenGameResult
@@ -540,6 +1905,7 @@ index 0000000..4262db2
 +{
 +    public List<HiddenGameResult> Results { get; set; } = new();
 +    public List<string> ObsLines { get; set; } = new();
++    public List<string> DeckLines { get; set; } = new();
 +    public long Decisions { get; set; }
 +    public long Positions { get; set; }
 +    public long WallMs { get; set; }
@@ -565,6 +1931,7 @@ index 0000000..4262db2
 +
 +        var results = new ConcurrentBag<HiddenGameResult>();
 +        var obsLines = new ConcurrentBag<string>();
++        var deckLines = new ConcurrentBag<string>();
 +        long decisions = 0, positions = 0;
 +        var watch = Stopwatch.StartNew();
 +        var parallel = new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, o.Workers) };
@@ -573,11 +1940,13 @@ index 0000000..4262db2
 +        {
 +            HiddenGameResult result;
 +            List<string> lines = null;
-+            (result, lines, long dec) = RunOne(spec, o);
++            List<string> deck = null;
++            (result, lines, deck, long dec) = RunOne(spec, o);
 +            results.Add(result);
 +            Interlocked.Add(ref decisions, dec);
 +            Interlocked.Add(ref positions, result.Turns);
 +            if (lines != null) foreach (string line in lines) obsLines.Add(line);
++            if (deck != null) foreach (string line in deck) deckLines.Add(line);
 +        });
 +
 +        watch.Stop();
@@ -585,6 +1954,7 @@ index 0000000..4262db2
 +        {
 +            Results = results.OrderBy(r => r.Id).ToList(),
 +            ObsLines = obsLines.ToList(),
++            DeckLines = deckLines.ToList(),
 +            Decisions = decisions,
 +            Positions = positions,
 +            WallMs = watch.ElapsedMilliseconds,
@@ -593,7 +1963,7 @@ index 0000000..4262db2
 +        return output;
 +    }
 +
-+    private static (HiddenGameResult Result, List<string> Lines, long Decisions) RunOne(Spec spec, HiddenOptions o)
++    private static (HiddenGameResult Result, List<string> Lines, List<string> Deck, long Decisions) RunOne(Spec spec, HiddenOptions o)
 +    {
 +        var record = new GameRecord
 +        {
@@ -608,7 +1978,10 @@ index 0000000..4262db2
 +        };
 +        // 仅前 obsGames 局逐决策导出观测（spec.Index 按生成顺序）。
 +        bool exportObs = spec.Index < o.ObsGames;
++        // 牌组摘要按 stride 抽样局，独立于逐决策观测。
++        bool exportDeck = spec.Index % Math.Max(1, o.DeckEvery) == 0;
 +        List<string> lines = exportObs ? new List<string>() : null;
++        List<string> deck = exportDeck ? new List<string>() : null;
 +
 +        Game game = null;
 +        int step = 0;
@@ -720,6 +2093,21 @@ index 0000000..4262db2
 +            result.Turns = game.Turn;
 +            result.Actions = step;
 +            result.Winner = game.Player1.PlayState == PlayState.WON ? 1 : game.Player2.PlayState == PlayState.WON ? 2 : 0;
++
++            if (deck != null)
++            {
++                var oppPlayed = playedEntriesBySide[game.Player2.PlayerId].Select(e => e.Id).ToList();
++                var deckRec = new
++                {
++                    gameId = record.Id,
++                    heroId = record.Player,
++                    opponentHeroId = record.Opponent,
++                    opponentPlayed = oppPlayed,
++                    turns = result.Turns,
++                    truthOppDeck = oppDeck,
++                };
++                deck.Add(JsonSerializer.Serialize(deckRec, Program.Json));
++            }
 +        }
 +        catch (Exception error)
 +        {
@@ -728,7 +2116,7 @@ index 0000000..4262db2
 +            string policyNote = result.Failure == null ? "" : result.Failure + "; ";
 +            result.Failure = policyNote + error.ToString();
 +        }
-+        return (result, lines, decisions);
++        return (result, lines, deck, decisions);
 +    }
 +
 +    // 供 Program.cs 命令行入口聚合写出。
@@ -844,9 +2232,8 @@ index 0000000..4262db2
 +        };
 +    }
 +}
-diff --git b/sim/HsSim/ProbeRunner.cs b/sim/HsSim/ProbeRunner.cs
+diff --git a/sim/HsSim/ProbeRunner.cs b/sim/HsSim/ProbeRunner.cs
 new file mode 100644
-index 0000000..72d2c94
 --- /dev/null
 +++ b/sim/HsSim/ProbeRunner.cs
 @@ -0,0 +1,369 @@
@@ -1220,10 +2607,9 @@ index 0000000..72d2c94
 +    }
 +}
 diff --git a/sim/HsSim/Program.cs b/sim/HsSim/Program.cs
-index 78fbc95..3c62f15 100644
 --- a/sim/HsSim/Program.cs
 +++ b/sim/HsSim/Program.cs
-@@ -158,6 +158,39 @@ public static class Program
+@@ -158,6 +158,39 @@
                  int seed = int.Parse(Get(options, "seed", "1"));
                  return Fuzz(games, seed, options.ContainsKey("clone-probes"));
              }
@@ -1234,7 +2620,7 @@ index 78fbc95..3c62f15 100644
 +            }
 +            if (args[0] == "hidden")
 +            {
-+                var options = Options(args[1..], "suite", "decks", "games", "seeds", "policy", "workers", "out", "obs-out", "obs-games", "light");
++                var options = Options(args[1..], "suite", "decks", "games", "seeds", "policy", "workers", "out", "obs-out", "obs-games", "light", "deck-out", "deck-every");
 +                return Hidden(options);
 +            }
 +            if (args[0] == "probe")
@@ -1263,7 +2649,7 @@ index 78fbc95..3c62f15 100644
              throw new ArgumentException("unknown command: " + args[0]);
          }
          catch (UsageException error)
-@@ -434,7 +467,7 @@ public static class Program
+@@ -434,7 +467,7 @@
          {
              string key = args[i].StartsWith("--", StringComparison.Ordinal) ? args[i][2..] : "";
              if (!allowed.Contains(key) || values.ContainsKey(key)) throw new ArgumentException("unknown or duplicate option: " + args[i]);
@@ -1272,7 +2658,7 @@ index 78fbc95..3c62f15 100644
              else
              {
                  if (++i >= args.Length) throw new ArgumentException("missing option value: " + key);
-@@ -614,6 +647,118 @@ public static class Program
+@@ -614,6 +647,127 @@
          return failures.Count == 0 ? 0 : 1;
      }
  
@@ -1357,6 +2743,8 @@ index 78fbc95..3c62f15 100644
 +            ObsOut = options.GetValueOrDefault("obs-out", null),
 +            ObsGames = Math.Max(0, int.Parse(Get(options, "obs-games", "100"))),
 +            Light = options.ContainsKey("light"),
++            DeckOut = options.GetValueOrDefault("deck-out", null),
++            DeckEvery = Math.Max(1, int.Parse(Get(options, "deck-every", "25"))),
 +        };
 +        var output = HiddenRunner.Run(hidden);
 +        var stats = HiddenRunner.Summarize(hidden, output);
@@ -1367,6 +2755,13 @@ index 78fbc95..3c62f15 100644
 +            string dir = Path.GetDirectoryName(full);
 +            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 +            File.WriteAllText(full, string.Join("\n", output.ObsLines) + "\n");
++        }
++        if (hidden.DeckOut != null && output.DeckLines.Count > 0)
++        {
++            string deckFull = Path.GetFullPath(hidden.DeckOut);
++            string deckDir = Path.GetDirectoryName(deckFull);
++            if (!string.IsNullOrEmpty(deckDir)) Directory.CreateDirectory(deckDir);
++            File.WriteAllText(deckFull, string.Join("\n", output.DeckLines) + "\n");
 +        }
 +        var summary = new
 +        {

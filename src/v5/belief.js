@@ -6,12 +6,60 @@ import { V5_CARDS, V5_CARD_LIST, HS_HERO_IDS } from './cards.js';
 import { DECK_DB } from './deck-db.js';
 import { other } from './engine.js';
 
-const SOURCE_WEIGHT = { env: 1.0, pro: 0.9, historical: 0.45, starter: 0.15 };
 const ARCH_TYPES = ['aggro', 'midrange', 'control', 'combo'];
 
 const RARITY_BONUS = { legendary: 0.55, epic: 0.38, rare: 0.25, common: 0.12 };
 const RARITY_PEN = { legendary: -1.5, epic: -1.1, rare: -0.8, common: -0.35 };
 const RARITY_SCORE = { legendary: 3, epic: 2, rare: 1, common: 0 };
+
+// ---------------------------------------------------------------------------
+// 可校准模型参数（v7.1）：默认值与 v6.7 口径一致；训练产物 training/v71/deck/model.json
+// 经 setBeliefModel 注入。belief.js 保持纯同步、无 DOM/Node fs 依赖。
+// ---------------------------------------------------------------------------
+const DEFAULT_MODEL = {
+  temperature: 1.0,
+  matchScale: 1.0,
+  sourceWeight: { env: 1.0, pro: 0.9, historical: 0.45, starter: 0.15, external: 0.6 },
+  rarityBonus: { ...RARITY_BONUS },
+  classBonus: 0.15,
+  keyCardBonus: 0.3,
+  rarityPenalty: { ...RARITY_PEN },
+  classPenalty: -0.5,
+  discoverableFactor: 0.5,
+  unknownCardPenalty: -0.2,
+  // v7.2 · OOD 整局预测混合权重：后验低置信时回退到同职业先验（牌频/共现/曲线牌型）
+  priorBlend: 0.5,        // 后验无置信时，先验所占份额下限（0=纯后验，1=纯先验）
+  priorPower: 1.0,        // 牌频先验幂次
+  cooccurBoost: 0.25,    // 与已见牌共现加成
+  confidenceSharpness: 1.0, // 后验置信（top deck 质量）对 DB 混合权重的放大
+  oodFullDeckSlots: 30,  // 完整预测牌组张数
+};
+
+let modelParams = cloneModel(DEFAULT_MODEL);
+
+function cloneModel(m) {
+  return {
+    ...m,
+    sourceWeight: { ...(m.sourceWeight || {}) },
+    rarityBonus: { ...(m.rarityBonus || {}) },
+    rarityPenalty: { ...(m.rarityPenalty || {}) },
+  };
+}
+
+/** 注入校准参数（评测/训练用）；未注入时回退 v6.7 默认口径。 */
+export function setBeliefModel(params) {
+  if (!params || typeof params !== 'object') return;
+  modelParams = {
+    ...cloneModel(DEFAULT_MODEL),
+    ...params,
+    sourceWeight: { ...DEFAULT_MODEL.sourceWeight, ...(params.sourceWeight || {}) },
+    rarityBonus: { ...DEFAULT_MODEL.rarityBonus, ...(params.rarityBonus || {}) },
+    rarityPenalty: { ...DEFAULT_MODEL.rarityPenalty, ...(params.rarityPenalty || {}) },
+  };
+}
+
+/** 当前模型参数（只读快照）。 */
+export function getBeliefModel() { return cloneModel(modelParams); }
 
 // 直伤可打到敌方英雄的目标集合（与 expert.js 口径一致，本地复制避免循环依赖）
 const FACE_DAMAGE_TARGETS = new Set([
@@ -126,6 +174,20 @@ function boardSwing(card) {
  * @param {string[]} playedIds 已公开打出的牌 ID 序列（公开信息）
  * @param {object} opts { topK?: number } 可选裁剪返回的候选数（后验概率不重归一化）
  */
+/** 候选牌组平均费用（用于节奏/后期先验微调）。 */
+function deckAvgCost(d) {
+  let sum = 0;
+  for (const id of d.cards) sum += V5_CARDS[id]?.cost ?? 0;
+  return d.cards.length ? sum / d.cards.length : 0;
+}
+
+/**
+ * 贝叶斯后验：给定职业 + 已公开打出的牌，返回该职业全部候选卡组的归一化后验。
+ * 评分口径沿用 v6.7（稀有度加成/职业牌加成/未命中惩罚/传说牌重复排除），权重由校准模型参数给出。
+ * @param {string} heroId 对手职业
+ * @param {string[]} playedIds 已公开打出的牌 ID 序列（公开信息）
+ * @param {object} opts { topK?, allowedDeckIds?: Set|string[], ctx?: {turn,maxMana,handSize,deckSize} }
+ */
 export function bayesBelief(heroId, playedIds, opts = {}) {
   prepareIndex();
   const seenCount = countOf(playedIds);
@@ -134,6 +196,14 @@ export function bayesBelief(heroId, playedIds, opts = {}) {
     if (!id || id === 'coin') continue;
     if (!observed.includes(id)) observed.push(id);
   }
+
+  const allowed = opts.allowedDeckIds instanceof Set
+    ? opts.allowedDeckIds
+    : Array.isArray(opts.allowedDeckIds) ? new Set(opts.allowedDeckIds) : null;
+  const ctx = opts.ctx || {};
+  const turn = Number(ctx.turn) || 0;
+  const maxMana = Number(ctx.maxMana) ?? Number(ctx.mana) ?? 0;
+  const P = modelParams;
 
   const decks = deckIndex.byHero.get(heroId) || [];
   if (!decks.length) {
@@ -147,6 +217,7 @@ export function bayesBelief(heroId, playedIds, opts = {}) {
   let anyObservedAnywhere = false;
 
   for (const d of decks) {
+    if (allowed && !allowed.has(d.deckId)) continue;
     let s = 0;
     let excluded = false;
     const matched = [];
@@ -156,29 +227,34 @@ export function bayesBelief(heroId, playedIds, opts = {}) {
       const n = seenCount.get(id) || 1;
       if (inDeck > 0) {
         matched.push(id);
-        const bonus = (RARITY_BONUS[meta?.rarity] ?? 0.12) + (meta?.isClass ? 0.15 : 0);
+        const bonus = (P.rarityBonus[meta?.rarity] ?? 0.12) * P.matchScale + (meta?.isClass ? P.classBonus : 0);
         s += bonus * Math.min(n, inDeck);
         // key card 额外加权（组合技/核心牌被打出更有辨识度）
-        if (d.keyCards.includes(id)) s += 0.3;
+        if (d.keyCards.includes(id)) s += P.keyCardBonus;
         if (n > inDeck) {
           if (inDeck === 1) { excluded = true; break; } // 传说牌打出第二份 → 近似排除
           s -= 1.5 * (n - inDeck);
         }
       } else if (meta) {
-        let pen = RARITY_PEN[meta.rarity] ?? -0.35;
-        if (meta.isClass) pen -= 0.5;
-        if (meta.discoverable) pen *= 0.5;
+        let pen = P.rarityPenalty[meta.rarity] ?? -0.35;
+        if (meta.isClass) pen += P.classPenalty;
+        if (meta.discoverable) pen *= P.discoverableFactor;
         s += pen;
       } else {
-        s -= 0.2; // 库中未知的牌
+        s += P.unknownCardPenalty; // 库中未知的牌
       }
     }
     if (excluded) continue;
 
     if (observed.some((id) => d.count.has(id))) anyObservedAnywhere = true;
-    const priorW = SOURCE_WEIGHT[d.source] ?? 0.3;
+    // 节奏/后期先验微调：中后期高费偏重 → 控制倾向；前期低费偏重 → 快攻倾向（公开回合/水晶）
+    const avgCost = deckAvgCost(d);
+    if (turn >= 6 || maxMana >= 7) s += avgCost >= 4.5 ? 0.15 : 0;
+    if (turn <= 4 && maxMana <= 3) s += avgCost <= 3 ? 0.15 : 0;
+
+    const priorW = P.sourceWeight[d.source] ?? 0.3;
     const clipped = Math.max(-20, Math.min(20, s));
-    results.push({ d, w: priorW * Math.exp(clipped), matched });
+    results.push({ d, w: priorW * Math.exp(clipped / Math.max(0.2, P.temperature)), matched });
   }
 
   let total = results.reduce((a, r) => a + r.w, 0);
@@ -322,6 +398,80 @@ export function handDistribution(belief, opts = {}) {
   };
 }
 
+/**
+ * 整局 30 张牌识别：按后验候选牌组加权，给出对手剩余牌库逐张概率 / 期望副本 / 判明状态。
+ * 状态：confirmed=已公开打出（已判明）；likely=后验概率 ≥0.35 的高置信候选；unknown=其余未知牌。
+ * 全部基于公开信息（职业 + 已出牌），不读取对手真实手牌/牌库内容。
+ * @param {object} belief bayesBelief 输出
+ * @param {object} opts { topN?: number }
+ */
+export function identifyFullDeck(belief, opts = {}) {
+  const all = belief.allDecks || belief.decks || [];
+  const observed = belief.observed || [];
+  const seenCount = countOf(observed);
+  const topN = Math.max(1, opts.topN || 30);
+
+  const agg = new Map();
+  for (const d of all) {
+    const p = d.probability || 0;
+    if (p <= 0) continue;
+    let R = 0;
+    for (const id of d.unique) {
+      const deckCopies = d.count.get(id) || 0;
+      const obs = Math.min(seenCount.get(id) || 0, deckCopies);
+      const r = Math.max(0, deckCopies - obs);
+      if (r > 0) R += r;
+    }
+    if (R <= 0) continue;
+    for (const id of d.unique) {
+      const deckCopies = d.count.get(id) || 0;
+      const obs = Math.min(seenCount.get(id) || 0, deckCopies);
+      const r = Math.max(0, deckCopies - obs);
+      if (r <= 0) continue;
+      const slotProb = r / R;
+      const row = agg.get(id) || { cardId: id, probability: 0, expectedCopies: 0, copiesLeft: 0, seen: false };
+      row.probability += p * slotProb;
+      row.expectedCopies += p * r;
+      row.copiesLeft = Math.max(row.copiesLeft, r);
+      if (seenCount.get(id)) row.seen = true;
+      agg.set(id, row);
+    }
+  }
+
+  const cards = [];
+  for (const row of agg.values()) {
+    const meta = cardMeta(row.cardId);
+    if (!meta) continue;
+    const status = row.seen ? 'confirmed' : row.probability >= 0.35 ? 'likely' : 'unknown';
+    cards.push({
+      cardId: row.cardId, name: meta.c.name, type: meta.c.type, rarity: meta.rarity,
+      cost: meta.c.cost ?? 0, probability: +row.probability.toFixed(6),
+      expectedCopies: +row.expectedCopies.toFixed(4), copiesLeft: row.copiesLeft, status,
+    });
+  }
+  cards.sort((a, b) => b.probability - a.probability);
+
+  const confirmed = cards.filter((c) => c.status === 'confirmed');
+  const likely = cards.filter((c) => c.status === 'likely');
+  const unknown = cards.filter((c) => c.status === 'unknown');
+
+  return {
+    summary: {
+      distinctCards: cards.length,
+      totalExpectedCopies: +cards.reduce((a, c) => a + c.expectedCopies, 0).toFixed(4),
+      confirmedCount: confirmed.length,
+      likelyCount: likely.length,
+      unknownCount: unknown.length,
+      posteriorDeckCount: all.length,
+    },
+    cards: cards.slice(0, topN),
+    deckPosterior: all.slice(0, 8).map((d) => ({
+      deckId: d.deckId, name: d.name, probability: d.probability, matched: d.matched, missing: d.missing,
+    })),
+    prediction: predictFullDeck(belief, opts),
+  };
+}
+
 /** 一张候选牌在下回合手牌中出现的近似概率：1-(1-q)^H，q 为该牌在隐藏牌池的槽位概率，H 为手牌张数。 */
 function inHandProb(slotProb, handSize) {
   if (handSize <= 0) return 0;
@@ -444,6 +594,208 @@ export function classPoolFallback(heroId) {
     .map((c) => c.id);
   classPoolCache.set(heroId, ids);
   return ids;
+}
+
+// ---------------------------------------------------------------------------
+// v7.2 · 同职业先验：库内牌频 / 共现 / 费用曲线 / 牌型分布（仅由 DB 库内牌组统计，
+// 不读取任何 truth 标签；用于 OOD 低后验质量时的整局牌组回退预测）。
+// ---------------------------------------------------------------------------
+const classPriorCache = new Map();
+
+function legalMax(id) {
+  const meta = cardMeta(id);
+  return meta && meta.rarity === 'legendary' ? 1 : 2;
+}
+
+function cardIsCoin(c) {
+  return !!c && (c.token || c.id === 'coin' || /coin/i.test(c.hsId || '') || /幸运币/.test(c.name || ''));
+}
+
+/** 合法预测池：同职业 + 中立、非 token/幸运币；同名多版本只保留第一张，避免重复占用槽位。 */
+function validPool(heroId) {
+  const seenName = new Set();
+  const out = [];
+  for (const c of V5_CARD_LIST) {
+    if (!c || c.token) continue;
+    if (c.cls !== heroId && c.cls !== 'neutral') continue;
+    if (cardIsCoin(c)) continue;
+    if (seenName.has(c.name)) continue;
+    seenName.add(c.name);
+    out.push(c.id);
+  }
+  return out;
+}
+
+function buildClassPrior(heroId) {
+  if (classPriorCache.has(heroId)) return classPriorCache.get(heroId);
+  const decks = prepareIndex().byHero.get(heroId) || [];
+  const n = Math.max(1, decks.length);
+  const freq = new Map();              // cardId -> 出现牌组数 / 牌组数（流行度）
+  const cooccur = new Map();           // cardId -> Map<cardId, 共现牌组数>
+  const typeMix = new Map();           // type -> 张数占比
+  const curveMix = new Map();          // 费用段 -> 张数占比
+  let totalCards = 0;
+
+  for (const d of decks) {
+    const seen = new Set(d.unique);
+    for (const id of d.unique) freq.set(id, (freq.get(id) || 0) + 1);
+    for (const a of seen) {
+      for (const b of seen) {
+        if (a === b) continue;
+        if (!cooccur.has(a)) cooccur.set(a, new Map());
+        const m = cooccur.get(a);
+        m.set(b, (m.get(b) || 0) + 1);
+      }
+    }
+    for (const id of d.cards) {
+      const meta = cardMeta(id);
+      if (!meta) continue;
+      totalCards += 1;
+      typeMix.set(meta.c.type, (typeMix.get(meta.c.type) || 0) + 1);
+      const band = Math.min(5, Math.floor((meta.c.cost ?? 0) / 2));
+      curveMix.set(band, (curveMix.get(band) || 0) + 1);
+    }
+  }
+  for (const [k, v] of freq) freq.set(k, v / n);
+  let maxCo = 0;
+  for (const m of cooccur.values()) for (const v of m.values()) maxCo = Math.max(maxCo, v);
+  const norm = (m) => {
+    const s = [...m.values()].reduce((a, b) => a + b, 0) || 1;
+    const out = {};
+    for (const [k, v] of m) out[k] = +(v / s).toFixed(4);
+    return out;
+  };
+  const prior = {
+    heroId, deckCount: decks.length,
+    freq, cooccur, maxCooccur: maxCo,
+    typeMix: norm(typeMix), curveMix: norm(curveMix),
+    pool: validPool(heroId),
+  };
+  classPriorCache.set(heroId, prior);
+  return prior;
+}
+
+/**
+ * 整局 30 张最佳预测牌组（v7.2）：后验库内模板混合 × 同职业先验混合，
+ * 按期望副本做整数分配；低后验质量 / OOD 时先验占比自动提升。
+ * 仅使用公开信息（职业 + 已出牌），不读取 truth / 隐藏手牌牌库。
+ * @param {object} belief bayesBelief 输出
+ * @param {object} opts { slots?: number }
+ * @returns {{summary:object, cards:Array<object>, deck:Array<string>}}
+ */
+export function predictFullDeck(belief, opts = {}) {
+  const P = modelParams;
+  const all = belief.allDecks || belief.decks || [];
+  const observed = belief.observed || [];
+  const seenCount = countOf(observed);
+  const heroId = belief.heroId;
+  const slots = Math.max(1, opts.slots || P.oodFullDeckSlots);
+  const prior = buildClassPrior(heroId);
+
+  // 后验库内模板混合：每张牌的加权副本数占比
+  const dbMass = new Map();
+  let dbTotal = 0;
+  for (const d of all) {
+    const p = d.probability || 0;
+    if (p <= 0) continue;
+    for (const id of d.unique) {
+      const copies = d.count.get(id) || 0;
+      dbMass.set(id, (dbMass.get(id) || 0) + p * copies);
+      dbTotal += p * copies;
+    }
+  }
+  // 已见牌共现加成
+  const boost = new Map();
+  for (const o of observed) {
+    const co = prior.cooccur.get(o);
+    if (!co) continue;
+    for (const [id, n] of co) boost.set(id, (boost.get(id) || 0) + n);
+  }
+
+  // 后验置信：top deck 质量（库内后验集中度）
+  const topMass = all[0] ? all[0].probability : 0;
+  const confidence = Math.min(1, topMass * P.confidenceSharpness);
+  const wDb = P.priorBlend + (1 - P.priorBlend) * confidence;
+  const wPrior = 1 - wDb;
+
+  const scored = [];
+  for (const id of prior.pool) {
+    const meta = cardMeta(id);
+    if (!meta) continue;
+    const db = dbTotal > 0 ? (dbMass.get(id) || 0) / dbTotal : 0;
+    const freq = prior.freq.get(id) || 0;
+    const co = prior.maxCooccur > 0 ? (boost.get(id) || 0) / prior.maxCooccur : 0;
+    const priorScore = Math.pow(Math.max(0, freq), P.priorPower) * (1 + P.cooccurBoost * co);
+    const score = wDb * db + wPrior * priorScore;
+    scored.push({ id, score, db, priorScore, co, source: db >= priorScore ? 'db' : 'prior' });
+  }
+  scored.sort((a, b) => b.score - a.score);
+
+  // 整数分配：已见牌保底（跳过 token/幸运币），再按分数依次补副本，遵守传说 1 / 其他 2；
+  // 同名多版本只保留一张，避免重复占用槽位。
+  const counts = new Map();
+  const countNames = new Set();
+  for (const [id, n] of seenCount) {
+    const c = V5_CARDS[id];
+    if (!c || cardIsCoin(c)) continue;
+    if (c.name && countNames.has(c.name)) continue;
+    counts.set(id, Math.min(n, legalMax(id)));
+    if (c.name) countNames.add(c.name);
+  }
+  let total = [...counts.values()].reduce((a, b) => a + b, 0);
+  const addOne = (id) => {
+    const c = V5_CARDS[id];
+    if (!c || cardIsCoin(c)) return false;
+    if (c.name && countNames.has(c.name)) return false;
+    const cur = counts.get(id) || 0;
+    if (cur >= legalMax(id)) return false;
+    counts.set(id, cur + 1);
+    if (c.name) countNames.add(c.name);
+    total += 1;
+    return true;
+  };
+  for (const s of scored) {
+    if (total >= slots) break;
+    addOne(s.id);
+  }
+  // 池内仍不足（罕见）：职业回退池补位
+  if (total < slots) {
+    for (const id of prior.pool) {
+      if (total >= slots) break;
+      addOne(id);
+    }
+  }
+
+  const cards = [];
+  const deck = [];
+  for (const [id, n] of counts) {
+    const meta = cardMeta(id);
+    if (!meta) continue;
+    const db = dbMass.get(id) || 0;
+    const freq = prior.freq.get(id) || 0;
+    cards.push({
+      cardId: id, name: meta.c.name, type: meta.c.type, rarity: meta.rarity,
+      cost: meta.c.cost ?? 0, copies: n,
+      expectedCopies: +n.toFixed(2),
+      probability: +(n / slots).toFixed(6),
+      source: db >= freq ? 'db' : 'prior',
+      seen: !!seenCount.get(id),
+    });
+    for (let k = 0; k < n; k++) deck.push(id);
+  }
+  cards.sort((a, b) => b.copies - a.copies || b.probability - a.probability);
+
+  return {
+    summary: {
+      heroId, slots, distinctCards: cards.length,
+      posteriorDeckCount: all.length,
+      confidence: +confidence.toFixed(4),
+      dbWeight: +wDb.toFixed(4), priorWeight: +wPrior.toFixed(4),
+      observedCount: observed.length,
+    },
+    cards,
+    deck,
+  };
 }
 
 function secretPoolFor(heroId) {

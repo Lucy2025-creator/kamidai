@@ -285,3 +285,25 @@ canvas { width: 100%; height: 180px; display: block; }
   .cand-row { grid-template-columns: 1.6fr 0.8fr 0.8fr 0.7fr 0.7fr; font-size: 10px; }
   .cand-row .stoch { display: inline; }
 }
+/* ---- v7.1 / v8 SoloStone 100M + 开源对手 + 卡组理解力 ---- */
+.v71-extras { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 12px; }
+.progress-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.progress-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.progress-head h3 { font-size: 13px; color: var(--gold); margin: 0; }
+.progress-track { height: 10px; background: #1b1725; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.progress-track i { display: block; height: 100%; background: linear-gradient(90deg, #5aa9e6, #a98ce0); border-radius: 999px; transition: width .4s ease; }
+.progress-stats { margin-top: 8px; font-size: 11px; line-height: 1.7; color: var(--muted); }
+.progress-stats b { color: var(--text); font-weight: 600; }
+.v71-two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+.mini-table { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 11px; line-height: 1.7; }
+.mini-row { display: grid; grid-template-columns: 1.2fr .6fr .6fr .8fr 1fr; gap: 6px; padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,.06); align-items: center; }
+.mini-row:last-child { border-bottom: 0; }
+.mini-row.head { color: var(--muted); font-size: 10px; }
+.mini-row .ok { color: #6fc98a; }
+.mini-row .bad { color: #e06c6c; }
+.mini-kv { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.mini-kv span b { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) {
+  .v71-two-col { grid-template-columns: 1fr; }
+  .mini-row { grid-template-columns: 1.2fr .6fr .6fr .8fr 1fr; font-size: 10px; }
+}

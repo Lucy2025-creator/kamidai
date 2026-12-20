@@ -1,0 +1,898 @@
+{
+  "at": "2026-12-20T06:08:13.736Z",
+  "mode": "new",
+  "model": {
+    "version": "v71-deck-2",
+    "trainedAt": "2026-12-20T05:37:36.909Z",
+    "nSamples": 17504,
+    "params": {
+      "temperature": 1,
+      "matchScale": 1.1,
+      "sourceWeight": {
+        "env": 1.3,
+        "pro": 0.7,
+        "historical": 1,
+        "starter": 0.7,
+        "external": 0.85
+      },
+      "rarityBonus": {
+        "legendary": 0.55,
+        "epic": 0.38,
+        "rare": 0.25,
+        "common": 0.12
+      },
+      "classBonus": 0.15,
+      "keyCardBonus": 0.3,
+      "rarityPenalty": {
+        "legendary": -1.5,
+        "epic": -1.1,
+        "rare": -0.8,
+        "common": -0.35
+      },
+      "classPenalty": -0.5,
+      "discoverableFactor": 0.5,
+      "unknownCardPenalty": -0.2,
+      "priorBlend": 0.35,
+      "priorPower": 0.8,
+      "cooccurBoost": 0.1,
+      "confidenceSharpness": 1,
+      "oodFullDeckSlots": 30
+    },
+    "metrics": {
+      "train": {
+        "n": 120,
+        "top1": 0.65,
+        "top5": 0.9083,
+        "logLik": -1.4663,
+        "entropy": 3.0557
+      },
+      "val": {
+        "n": 80,
+        "top1": 0.75,
+        "top5": 0.9125,
+        "logLik": -1.3675,
+        "entropy": 2.8616
+      },
+      "oodTrain": {
+        "n": 1000,
+        "recall": 0.4269,
+        "jaccard": 0.1787,
+        "exact": 0
+      },
+      "oodVal": {
+        "n": 500,
+        "recall": 0.4157,
+        "jaccard": 0.1749,
+        "exact": 0
+      }
+    }
+  },
+  "counts": {
+    "solo": 17384,
+    "legacy": 3100,
+    "legacyWithTruth": 80,
+    "selfSupervised": 3020,
+    "engine": 36,
+    "variants": 24,
+    "library": 30,
+    "ood": 17494,
+    "heldOutDecks": 62,
+    "scored": 17500
+  },
+  "revealPoints": [
+    "N=1",
+    "N=3",
+    "N=5",
+    "N=8",
+    "N=12"
+  ],
+  "byPoint": {
+    "N=1": {
+      "games": 17524,
+      "top1": 0.0005,
+      "top5": 0.0013,
+      "entropy": 4.9803,
+      "accuracy": 0.0005,
+      "recall": 0.0725,
+      "jaccard": 0.0366,
+      "predRecall": 0.4788,
+      "predJaccard": 0.2041,
+      "predAccuracy": 0,
+      "strictRecall": 0.1281,
+      "strictJaccard": 0.0476
+    },
+    "N=3": {
+      "games": 17524,
+      "top1": 0.001,
+      "top5": 0.0015,
+      "entropy": 4.9087,
+      "accuracy": 0.001,
+      "recall": 0.1567,
+      "jaccard": 0.075,
+      "predRecall": 0.5243,
+      "predJaccard": 0.2274,
+      "predAccuracy": 0,
+      "strictRecall": 0.2136,
+      "strictJaccard": 0.0816
+    },
+    "N=5": {
+      "games": 17524,
+      "top1": 0.0013,
+      "top5": 0.0016,
+      "entropy": 4.8199,
+      "accuracy": 0.0013,
+      "recall": 0.2412,
+      "jaccard": 0.1152,
+      "predRecall": 0.5863,
+      "predJaccard": 0.2604,
+      "predAccuracy": 0,
+      "strictRecall": 0.3116,
+      "strictJaccard": 0.1231
+    },
+    "N=8": {
+      "games": 17524,
+      "top1": 0.0014,
+      "top5": 0.0017,
+      "entropy": 4.6875,
+      "accuracy": 0.0014,
+      "recall": 0.2932,
+      "jaccard": 0.1389,
+      "predRecall": 0.6624,
+      "predJaccard": 0.3039,
+      "predAccuracy": 0,
+      "strictRecall": 0.4323,
+      "strictJaccard": 0.1793
+    },
+    "N=12": {
+      "games": 17524,
+      "top1": 0.0014,
+      "top5": 0.0017,
+      "entropy": 4.6065,
+      "accuracy": 0.0014,
+      "recall": 0.3001,
+      "jaccard": 0.1423,
+      "predRecall": 0.7163,
+      "predJaccard": 0.3374,
+      "predAccuracy": 0,
+      "strictRecall": 0.5266,
+      "strictJaccard": 0.2287
+    }
+  },
+  "bySplit": {
+    "library": {
+      "N=1": {
+        "games": 30,
+        "top1": 0.3,
+        "top5": 0.7333,
+        "entropy": 4.9541,
+        "accuracy": 0.3,
+        "recall": 0.7044,
+        "jaccard": 0.6206,
+        "predRecall": 0.5949,
+        "predJaccard": 0.4092,
+        "predAccuracy": 0,
+        "strictRecall": 0.5931,
+        "strictJaccard": 0.4083
+      },
+      "N=3": {
+        "games": 30,
+        "top1": 0.6,
+        "top5": 0.9,
+        "entropy": 3.7614,
+        "accuracy": 0.6,
+        "recall": 0.9101,
+        "jaccard": 0.8566,
+        "predRecall": 0.6719,
+        "predJaccard": 0.4628,
+        "predAccuracy": 0,
+        "strictRecall": 0.6702,
+        "strictJaccard": 0.4618
+      },
+      "N=5": {
+        "games": 30,
+        "top1": 0.7333,
+        "top5": 0.9333,
+        "entropy": 2.5904,
+        "accuracy": 0.7333,
+        "recall": 0.9426,
+        "jaccard": 0.9077,
+        "predRecall": 0.8165,
+        "predJaccard": 0.5577,
+        "predAccuracy": 0,
+        "strictRecall": 0.8147,
+        "strictJaccard": 0.5566
+      },
+      "N=8": {
+        "games": 30,
+        "top1": 0.8,
+        "top5": 0.9667,
+        "entropy": 1.9603,
+        "accuracy": 0.8,
+        "recall": 0.9666,
+        "jaccard": 0.9445,
+        "predRecall": 0.8744,
+        "predJaccard": 0.6085,
+        "predAccuracy": 0,
+        "strictRecall": 0.8726,
+        "strictJaccard": 0.6074
+      },
+      "N=12": {
+        "games": 30,
+        "top1": 0.8,
+        "top5": 0.9667,
+        "entropy": 1.7157,
+        "accuracy": 0.8,
+        "recall": 0.9666,
+        "jaccard": 0.9445,
+        "predRecall": 0.9002,
+        "predJaccard": 0.6303,
+        "predAccuracy": 0,
+        "strictRecall": 0.8985,
+        "strictJaccard": 0.6292
+      }
+    },
+    "ood": {
+      "N=1": {
+        "games": 17494,
+        "top1": 0,
+        "top5": 0,
+        "entropy": 4.9803,
+        "accuracy": 0,
+        "recall": 0.0715,
+        "jaccard": 0.0356,
+        "predRecall": 0.4786,
+        "predJaccard": 0.2037,
+        "predAccuracy": 0,
+        "strictRecall": 0.1273,
+        "strictJaccard": 0.047
+      },
+      "N=3": {
+        "games": 17494,
+        "top1": 0,
+        "top5": 0,
+        "entropy": 4.9107,
+        "accuracy": 0,
+        "recall": 0.1555,
+        "jaccard": 0.0737,
+        "predRecall": 0.5241,
+        "predJaccard": 0.227,
+        "predAccuracy": 0,
+        "strictRecall": 0.2128,
+        "strictJaccard": 0.081
+      },
+      "N=5": {
+        "games": 17494,
+        "top1": 0,
+        "top5": 0,
+        "entropy": 4.8237,
+        "accuracy": 0,
+        "recall": 0.24,
+        "jaccard": 0.1139,
+        "predRecall": 0.5859,
+        "predJaccard": 0.2599,
+        "predAccuracy": 0,
+        "strictRecall": 0.3108,
+        "strictJaccard": 0.1224
+      },
+      "N=8": {
+        "games": 17494,
+        "top1": 0,
+        "top5": 0,
+        "entropy": 4.6922,
+        "accuracy": 0,
+        "recall": 0.2921,
+        "jaccard": 0.1375,
+        "predRecall": 0.6621,
+        "predJaccard": 0.3034,
+        "predAccuracy": 0,
+        "strictRecall": 0.4316,
+        "strictJaccard": 0.1786
+      },
+      "N=12": {
+        "games": 17494,
+        "top1": 0,
+        "top5": 0,
+        "entropy": 4.6115,
+        "accuracy": 0,
+        "recall": 0.299,
+        "jaccard": 0.1409,
+        "predRecall": 0.716,
+        "predJaccard": 0.3369,
+        "predAccuracy": 0,
+        "strictRecall": 0.5259,
+        "strictJaccard": 0.228
+      }
+    }
+  },
+  "gap": {
+    "snapshots": 72,
+    "rollouts": 2,
+    "beliefWinrate": 0.6319,
+    "oracleWinrate": 0.7778,
+    "randomWinrate": 0.6042,
+    "gapOracleBelief": 0.1459,
+    "inferenceValue": 0.0277,
+    "note": "贪心静态策略推演到终局的小样本胜率；oracle 为真实牌表对填上界，belief 为公开后验确定化，random 为职业回退池随机。gap 为推断质量代理指标，不等同天梯真实胜率。"
+  },
+  "timingMs": {
+    "samples": 150,
+    "median": 0.1091,
+    "p95": 0.1968,
+    "max": 0.9296
+  },
+  "customDeck": {
+    "decks": 34,
+    "fieldCompleteness": 1,
+    "curveAccuracy": 1,
+    "typeAccuracy": 1,
+    "synergySupportRate": 0.8143,
+    "gapSupportRate": 0.8421,
+    "recommendationLegalRate": 1,
+    "archetypeConsistency": 0.4118,
+    "timingMs": {
+      "samples": 34,
+      "median": 0.1905,
+      "p95": 0.5209,
+      "max": 1.9187
+    },
+    "rows": [
+      {
+        "label": "reference",
+        "heroId": "druid",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "druid",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "shaman",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "rogue",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "warrior",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "control",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "demonhunter",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "demonhunter",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "aggro",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "spell-burst",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "中期断档：3~4 费中坚不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "control",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "中期断档：3~4 费中坚不足",
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "gap-early",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "aggro",
+        "heroId": "paladin",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "中期断档：3~4 费中坚不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "control",
+        "heroId": "paladin",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "中期断档：3~4 费中坚不足",
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "gap-early",
+        "heroId": "paladin",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌"
+        ],
+        "missing": []
+      },
+      {
+        "label": "aggro",
+        "heroId": "priest",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [],
+        "gaps": [
+          "中期断档：3~4 费中坚不足",
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "control",
+        "heroId": "priest",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "中期断档：3~4 费中坚不足",
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "gap-early",
+        "heroId": "priest",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "aggro",
+        "heroId": "mage",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "spell-burst",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "中期断档：3~4 费中坚不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "control",
+        "heroId": "mage",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "中期断档：3~4 费中坚不足",
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "gap-early",
+        "heroId": "mage",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "spell-burst",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "druid",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "druid",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "高费占比过高，前期易卡手",
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "shaman",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "rogue",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "spell-burst",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "warrior",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "control",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      }
+    ]
+  },
+  "method": {
+    "top1": "真实 deckId 出现在后验第 1 位（library 有效）",
+    "top5": "真实 deckId 出现在后验前 5 位（library 有效）",
+    "entropy": "-Σ p·log2 p（bits，全部候选卡组）",
+    "accuracy": "top-1 与真实 deckId 完全一致的比例",
+    "recall": "真实牌组独有卡牌被 top-1 库内候选牌组包含的 card-level 召回",
+    "jaccard": "真实牌组与 top-1 库内候选牌组独有卡牌集合的 Jaccard",
+    "predRecall": "v7.2 完整 30 张预测牌组（后验模板混合 × 同职业先验混合）的 card-level 召回",
+    "predJaccard": "真实牌组与完整预测牌组独有卡牌集合的 Jaccard",
+    "predAccuracy": "完整预测牌组多重集与真实牌组完全一致的比例",
+    "gapOracleBelief": "oracle 全知推演胜率 − 公开后验推演胜率",
+    "inferenceValue": "公开后验推演胜率 − 随机先验推演胜率",
+    "ood": "留出牌组 + 合法变体 + 未匹配 obs；OOD 批次后验候选排除留出牌组",
+    "customDeck": "自定义卡组画像完整率/曲线类型正确率/协同缺口自洽率/建议合法率/分析耗时"
+  },
+  "elapsedMs": 336610
+}

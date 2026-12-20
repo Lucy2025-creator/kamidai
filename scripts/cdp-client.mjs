@@ -9,7 +9,12 @@ export async function connectCDP(port = 9223) {
   ws.addEventListener('message', (ev) => {
     const m = JSON.parse(ev.data);
     if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); if (m.error) p.reject(new Error(JSON.stringify(m.error))); else p.resolve(m.result); return; }
-    if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails; errors.push(d.exception?.description || d.text); }
+    if (m.method === 'Runtime.exceptionThrown') {
+      const d = m.params.exceptionDetails;
+      const srcUrl = d.url || d.stackTrace?.callFrames?.[0]?.url || '';
+      if (/^(chrome-extension|edge-extension|moz-extension):/.test(srcUrl)) return; // browser extension noise, not page JS
+      errors.push(d.exception?.description || d.text);
+    }
     if (m.method === 'Runtime.consoleAPICalled') { const txt = m.params.args.map((a) => a.value ?? a.description ?? '').join(' '); if (m.params.type === 'error' || m.params.type === 'warning') logs.push(`[${m.params.type}] ${txt}`); else logs.push(`[${m.params.type}] ${txt}`); }
     if (m.method === 'Log.entryAdded') { const e = m.params.entry; if (e.level === 'error' || e.level === 'warning') logs.push(`[log:${e.level}] ${e.text}`); }
   });

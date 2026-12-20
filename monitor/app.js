@@ -142,6 +142,8 @@
         dec.width != null ? `候选宽度 ${dec.width}` : null,
         dec.rollouts != null ? `推演数 ${dec.rollouts}` : null,
         dec.elapsedMs != null ? `耗时 ${dec.elapsedMs}ms` : null,
+        dec.worldSamples != null ? `多世界 ${dec.worldSamples}` : null,
+        dec.policyTarget ? `策略目标 ${dec.policyTarget}` : null,
         dec.weightsVersion ? `权重 ${dec.weightsVersion}` : null,
         dec.acting ? `行动方 ${sideLabel(dec.acting)}` : null,
         dec.gameIndex != null ? `第 ${dec.gameIndex + 1} 局` : null,
@@ -160,15 +162,22 @@
       $('chosenCard').innerHTML = cc ? handCardHtml(cc) : '';
 
       const tbl = $('candTable');
-      const rows = (dec.candidates || []).map((c, i) => `
-        <div class="cand-row ${i === 0 ? 'best' : ''}">
+      const rows = (dec.candidates || []).map((c, i) => {
+        const infer = c.rollouts != null ? `${c.rollouts}次` : (c.visits != null ? `${c.visits}访问` : '-');
+        const extra = [
+          c.depth != null ? `d${c.depth}` : null,
+          c.visitProb != null ? pct(c.visitProb) : null,
+          c.visitShare != null ? pct(c.visitShare) : null,
+        ].filter(Boolean).join('·');
+        return `
+        <div class="cand-row ${i === 0 ? 'best' : ''}" title="评分 ${fmt(c.score ?? c.value)} · 胜率 ${pct(c.winrate ?? c.stat)} · 访问 ${c.visits ?? '-'} · 策略分布 ${pct(c.visitProb ?? c.visitShare)} · 深度 ${c.depth ?? dec.depth ?? '-'} · 耗时 ${c.elapsedMs ?? '-'}ms">
           <span class="c-text">${escapeHtml(c.text || '动作')}${c.target ? ` → ${escapeHtml(String(c.target))}` : ''}</span>
           <span class="num">${fmt(c.score ?? c.value)}</span>
           <span class="num">${pct(c.winrate ?? c.stat)}</span>
-          <span class="num">${c.rollouts != null ? `${c.rollouts} 次` : '-'}</span>
+          <span class="num">${infer}${extra ? `·${extra}` : ''}</span>
           <span class="num stoch">${c.elapsedMs != null ? `${c.elapsedMs}ms` : '-'}</span>
-        </div>`).join('');
-      tbl.innerHTML = `<div class="cand-row head"><span>候选动作</span><span>评分</span><span>胜率</span><span>推演数</span><span>耗时</span></div>` +
+        </div>`; }).join('');
+      tbl.innerHTML = `<div class="cand-row head"><span>候选动作</span><span>评分</span><span>胜率</span><span>推演/深度</span><span>耗时</span></div>` +
         (rows || '<div class="cand-row muted"><span>当前策略未输出候选评分</span><span></span><span></span><span></span><span></span></div>');
     }
 
@@ -198,37 +207,160 @@
     }
   }
 
+  function fmtDuration(sec) {
+    if (sec == null || !isFinite(sec)) return '-';
+    const s = Math.max(0, Math.round(sec));
+    if (s < 3600) return `${Math.floor(s / 60)}m ${s % 60}s`;
+    if (s < 86400) return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
+    return `${(s / 86400).toFixed(2)}d`;
+  }
+
+  function renderV71Extras(status) {
+    const wrap = $('solo100mCard');
+    if (!wrap) return;
+    const solo = status?.solostoneV71?.status || status?.solostoneV71?.ledger || {};
+    const led = status?.solostoneV71?.ledger || {};
+    const total = solo.totalGames ?? solo.cumGames ?? led.totalGames ?? null;
+    const target = solo.targetGames ?? led.targetGames ?? 100000000;
+    const historical = solo.historicalGames ?? led.historicalGames ?? 32000;
+    const newGames = solo.cumGames ?? solo.newGames ?? led.newGames ?? (total != null ? total - historical : null);
+    const gps = solo.rollingGamesPerSec ?? solo.gamesPerSec ?? null;
+    const eta = solo.etaSec ?? (total != null && gps ? (target - total) / gps : null);
+    const progress = total != null ? Math.min(100, (total / target) * 100) : 0;
+    const bar = $('solo100mBar');
+    if (bar) bar.style.width = `${Math.max(0.2, progress)}%`;
+    $('solo100mBadge').textContent = solo.running ? `运行中 · ${fmt(gps, 1)} 局/秒` : (solo.running === false ? '已停止' : '--');
+    const dec = solo.decisionSamples ?? led.decisionSamples ?? null;
+    const pos = solo.positionSamples ?? led.positionSamples ?? null;
+    const ck = solo.checkpoint || led.checkpoint || {};
+    const progressStr = progress < 0.01 ? progress.toFixed(4) : progress.toFixed(2);
+    $('solo100mStats').innerHTML = `
+      <b>${total != null ? Number(total).toLocaleString() : '-'}</b> / ${Number(target).toLocaleString()} 局（${progressStr}%）
+      · 历史 <b>${Number(historical).toLocaleString()}</b> · 本轮 <b>${newGames != null ? Number(newGames).toLocaleString() : '-'}</b>
+      · 进程 <b>${solo.processes ?? '-'}×${solo.workers ?? '-'}</b> 线程
+      · 滚动 <b>${gps != null ? fmt(gps, 1) : '-'}</b> 局/秒
+      · ETA <b>${fmtDuration(eta)}</b><br>
+      决策样本 <b>${dec != null ? Number(dec).toLocaleString() : '-'}</b>
+      · 局面样本 <b>${pos != null ? Number(pos).toLocaleString() : '-'}</b>
+      · checkpoint nextSeed <b>${ck.nextSeed ?? '-'}</b>
+      · 失败 <b>${solo.failures ?? led.failures ?? 0}</b>
+      · 更新 ${solo.updatedAt ? escapeHtml(String(solo.updatedAt).slice(11, 19)) : '-'}`;
+
+    const oppBox = $('openOppTable');
+    if (oppBox) {
+      const m = status?.openOpponents?.matchups || [];
+      if (!m.length) {
+        oppBox.innerHTML = '<span class="muted">暂无评测</span>';
+      } else {
+        const rows = m.map((x) => {
+          const lower = x.ci95?.lower ?? x.ci?.lower;
+          const upper = x.ci95?.upper ?? x.ci?.upper;
+          const ok = x.games >= 1000 && lower > 0.5 && x.winrate > 0.5;
+          const enough = x.games >= 1000;
+          const verdict = ok ? '<span class="ok">PASS</span>' : (enough ? '<span class="bad">FAIL</span>' : '<span class="bad">样本&lt;1000</span>');
+          return `<div class="mini-row"><span>${escapeHtml(x.opponent || x.name || '-')}${x.ourPolicy ? ` <em class="muted">(${escapeHtml(x.ourPolicy)})</em>` : ''}</span><span>${x.games ?? '-'}</span><span>${pct(x.winrate)}</span><span>${lower != null ? pct(lower) : '-'}–${upper != null ? pct(upper) : '-'}</span><span>${verdict}</span></div>`;
+        }).join('');
+        oppBox.innerHTML = `<div class="mini-row head"><span>对手</span><span>局数</span><span>胜率</span><span>95% CI</span><span>判定</span></div>${rows}`;
+      }
+    }
+
+    const deckBox = $('deckIntelStats');
+    if (deckBox) {
+      const cand = status?.v71Eval?.candidate;
+      const deck = status?.deckEval;
+      const parts = [];
+      if (Array.isArray(cand?.results)) {
+        parts.push(`<div class="mini-kv"><span>候选评测（JS 引擎）</span>${cand.results.map((r) => `<span>${escapeHtml(r.name)} <b>${pct(r.winrate)}</b></span>`).join('')}<span>门禁 <b>${cand.gate?.replace ? 'PASS' : 'FAIL'}</b></span></div>`);
+      }
+      if (deck) {
+        const metric = (split, n, key) => deck?.[split]?.[`N=${n}`]?.[key]?.new ?? deck?.[split]?.[String(n)]?.[key]?.new;
+        const library5Top1 = metric('library', 5, 'top1');
+        const library5Top5 = metric('library', 5, 'top5');
+        const library12PredRecall = metric('library', 12, 'predRecall') ?? metric('library', 12, 'recall');
+        const library12PredJaccard = metric('library', 12, 'predJaccard') ?? metric('library', 12, 'jaccard');
+        const ood12PredRecall = metric('ood', 12, 'predRecall') ?? metric('ood', 12, 'recall');
+        const ood12PredJaccard = metric('ood', 12, 'predJaccard') ?? metric('ood', 12, 'jaccard');
+        const customMs = deck.customDeck?.timingMs?.median ?? deck.customDeck?.medianMs ?? deck.customDeck?.timing?.median ?? null;
+        const s = [];
+        if (library5Top1 != null) s.push(`库内N5 Top-1 <b>${pct(library5Top1)}</b>`);
+        if (library5Top5 != null) s.push(`Top-5 <b>${pct(library5Top5)}</b>`);
+        if (library12PredRecall != null) s.push(`30张 recall(12) <b>${pct(library12PredRecall)}</b>`);
+        if (library12PredJaccard != null) s.push(`Jaccard <b>${pct(library12PredJaccard)}</b>`);
+        if (ood12PredRecall != null) s.push(`OOD 30张 recall(12) <b>${pct(ood12PredRecall)}</b>`);
+        if (ood12PredJaccard != null) s.push(`OOD Jaccard(12) <b>${pct(ood12PredJaccard)}</b>`);
+        if (customMs != null) s.push(`自定义分析中位 <b>${fmt(customMs, 2)} ms</b>`);
+        if (deck.counts?.scored) s.push(`truth样本 <b>${Number(deck.counts.scored).toLocaleString()}</b>`);
+        if (deck.counts?.library != null) s.push(`库内/库外 <b>${deck.counts.library}/${Number(deck.counts.ood).toLocaleString()}</b>`);
+        parts.push(`<div class="mini-kv"><span>卡组理解力</span>${s.length ? s.join('') : '<span class="muted">无摘要字段，详见 training/v71/deck/eval.json</span>'}</div>`);
+      }
+      deckBox.innerHTML = parts.length ? parts.join('<br>') : '<span class="muted">暂无评测</span>';
+    }
+  }
+
   // ---------- 渲染：监控指标 ----------
   function renderMetrics(status, live) {
     const metrics = [];
     const rl = status?.rl || {};
+    const v71 = status?.v71 || {};
     const report = status?.report || {};
     const ss = status?.solostone || {};
-    const w = live?.weights || status?.weights || {};
+    const w = live?.weights || v71?.weights || status?.weights || {};
+    const liveSource = live?.source || status?.source || '';
+    const tr = live?.training || {};
+    const isV71 = liveSource === 'v71-train' || liveSource === 'v71'
+      || (!!live && tr && Object.keys(tr).length > 0)
+      || (!live && v71 && (v71.cumGames != null || v71.iteration != null));
+    const data = isV71 ? { ...v71, ...(live || {}) } : {};
 
-    const liveGames = live?.games ?? rl.cumGames ?? report.rlGames ?? 0;
-    const liveSamples = live?.samples ?? rl.cumSamples ?? report.rlSamplesGenerated ?? 0;
-    const iter = live?.iterations ?? live?.iteration ?? rl.iterations ?? report.rlIterations ?? '-';
-    const sourceLabel = live?.source || status?.source || '未知来源';
+    const liveGames = (isV71 ? (data.cumGames ?? data.games ?? v71.cumGames) : null)
+      ?? live?.games ?? rl.cumGames ?? report.rlGames ?? 0;
+    const liveSamples = (isV71 ? (data.cumSamples ?? data.samples ?? v71.cumSamples) : null)
+      ?? live?.samples ?? rl.cumSamples ?? report.rlSamplesGenerated ?? 0;
+    const iter = (isV71 ? (data.iteration ?? data.iterations ?? v71.iteration) : null)
+      ?? live?.iterations ?? live?.iteration ?? rl.iterations ?? report.rlIterations ?? '-';
+    const sourceLabel = liveSource || (isV71 ? 'v71-train' : '未知来源');
 
-    metrics.push({ label: '数据来源', value: sourceLabel, foot: 'SoloStone 对局 / 自对弈' });
-    metrics.push({ label: '已跑局数', value: Number(liveGames).toLocaleString(), foot: live?.gameIndex != null ? `当前第 ${live.gameIndex + 1} 局` : '累计对局' });
-    metrics.push({ label: '累计决策样本', value: Number(live?.samples ?? liveSamples).toLocaleString(), foot: live?.decisions != null ? `本局 ${live.decisions} 步` : '局面/决策样本' });
+    metrics.push({ label: '数据来源', value: sourceLabel, foot: isV71 ? 'v7.1 多世界搜索对抗训练' : 'SoloStone 对局 / 自对弈' });
+    metrics.push({ label: '已跑局数', value: Number(liveGames).toLocaleString(), foot: isV71 ? `候选 ${data.candidate || tr.candidate || 'v7.1'}` : (live?.gameIndex != null ? `当前第 ${live.gameIndex + 1} 局` : '累计对局') });
+    metrics.push({ label: '累计决策样本', value: Number(liveSamples).toLocaleString(), foot: isV71 ? `本步决策 ${data.decisions ?? '-'} 条` : (live?.decisions != null ? `本局 ${live.decisions} 步` : '局面/决策样本') });
     metrics.push({ label: '迭代 / 世代', value: String(iter), foot: '训练轮次' });
-    metrics.push({ label: '决策 / 秒', value: live?.decisionsPerSec != null ? fmt(live.decisionsPerSec, 2) : (live?.gamesPerSec != null ? fmt(live.gamesPerSec, 2) : '-'), foot: '实时吞吐' });
+    metrics.push({ label: '决策 / 秒', value: data.decisionsPerSec != null ? fmt(data.decisionsPerSec, 2) : (live?.decisionsPerSec != null ? fmt(live.decisionsPerSec, 2) : (live?.gamesPerSec != null ? fmt(live.gamesPerSec, 2) : '-')), foot: isV71 ? `局/秒 ${fmt(data.gamesPerSec ?? tr.gamesPerSec, 2)}` : '实时吞吐' });
 
     const lastHist = (rl.history || []).slice(-1)[0] || {};
-    const liveWin = live?.source === 'solostone' && live?.winrate != null
-      ? { label: '我方对局胜率', value: pct(live.winrate), foot: `我方 ${live.playerWins ?? 0} 胜 · 敌方 ${live.enemyWins ?? 0} 胜` }
-      : { label: '胜率 vs 启发式', value: pct(lastHist.winrateVsQuick ?? report.finalWinrateVsQuick), foot: '快速策略基线' };
+    let liveWin;
+    if (isV71) {
+      liveWin = { label: '胜率 vs 快速启发式', value: pct(data.winrate ?? data.winrateVsQuick ?? tr.winrateVsQuick), foot: `vsPrev ${pct(data.winrateVsPrev ?? tr.winrateVsPrev)} · 混合对手` };
+    } else if (live?.source === 'solostone' && live?.winrate != null) {
+      liveWin = { label: '我方对局胜率', value: pct(live.winrate), foot: `我方 ${live.playerWins ?? 0} 胜 · 敌方 ${live.enemyWins ?? 0} 胜` };
+    } else {
+      liveWin = { label: '胜率 vs 启发式', value: pct(lastHist.winrateVsQuick ?? report.finalWinrateVsQuick), foot: '快速策略基线' };
+    }
     metrics.push(liveWin);
-    if (live?.source === 'solostone') {
+    if (live?.source === 'solostone' && !isV71) {
       metrics.push({ label: '当前牌组', value: live.playerDeck && live.enemyDeck ? `${live.playerDeck} vs ${live.enemyDeck}` : '-', foot: `seed ${live.seed ?? '-'} · ${live.winner ? (live.winner === 'player' ? '我方胜' : live.winner === 'enemy' ? '敌方胜' : '平局') : '进行中'}` });
     }
-    metrics.push({ label: '胜率 vs 上一代', value: pct(lastHist.winrateVsPrev ?? report.finalWinrateVsPrev), foot: '前一代模型' });
-    metrics.push({ label: '平均回报', value: fmt(live?.reward ?? lastHist.avgReturn ?? report.finalAvgReturn), foot: 'reward 均值' });
-    metrics.push({ label: '价值 logloss', value: fmt(live?.loss ?? lastHist.valueLoglossAfter ?? report.finalValueLogloss, 4), foot: '拟合损失' });
-    metrics.push({ label: 'SoloStone 对局', value: Number(ss.games ?? report.soloStoneGames ?? 0).toLocaleString(), foot: ss.decisionSamples ? `决策样本 ${Number(ss.decisionSamples).toLocaleString()}` : '真实对战闭环' });
+    if (isV71) {
+      metrics.push({ label: '胜率 vs 上一代', value: pct(data.winrateVsPrev ?? tr.winrateVsPrev), foot: '上一代自对弈/部署权重' });
+      metrics.push({ label: '平均回报', value: fmt(data.avgReturn ?? tr.avgReturn), foot: '终局 / 势能价值目标' });
+      metrics.push({ label: '价值 logloss', value: fmt(data.valueLogloss ?? data.loss ?? tr.valueLogloss, 4), foot: '价值头拟合' });
+      metrics.push({ label: '策略 loss', value: fmt(data.policyLoss ?? tr.policyLoss, 4), foot: 'search visit 分布目标' });
+      const mix = data.opponentMix || tr.opponentMix;
+      const mixStr = mix && typeof mix === 'object'
+        ? Object.entries(mix).map(([k, val]) => `${k} ${typeof val === 'number' && val <= 1 ? Math.round(val * 100) + '%' : val}`).join(' · ')
+        : '-';
+      metrics.push({ label: '对手池混合', value: mixStr, foot: 'self / random / greedy / score / mcts' });
+      const depth = data.depth ?? tr.depth;
+      const width = data.width ?? tr.width;
+      const worlds = data.worlds ?? tr.worlds ?? data.worldSamples ?? tr.worldSamples;
+      const lambda = data.lambda ?? tr.lambda;
+      metrics.push({ label: '搜索配置', value: `深度 ${depth ?? '-'} · 宽度 ${width ?? '-'}`, foot: `多世界 ${worlds ?? '-'} · λ ${lambda ?? '-'}` });
+      metrics.push({ label: '权重版本', value: w?.version || tr.weightsVersion || '-', foot: w?.trainedAt ? `${String(w.trainedAt).slice(0, 10)} · 未见牌组胜率 ${pct(w.unseenWinrate)}` : '候选 / 部署权重' });
+    } else {
+      metrics.push({ label: '胜率 vs 上一代', value: pct(lastHist.winrateVsPrev ?? report.finalWinrateVsPrev), foot: '前一代模型' });
+      metrics.push({ label: '平均回报', value: fmt(live?.reward ?? lastHist.avgReturn ?? report.finalAvgReturn), foot: 'reward 均值' });
+      metrics.push({ label: '价值 logloss', value: fmt(live?.loss ?? lastHist.valueLoglossAfter ?? report.finalValueLogloss, 4), foot: '拟合损失' });
+      metrics.push({ label: 'SoloStone 对局', value: Number(ss.games ?? report.soloStoneGames ?? 0).toLocaleString(), foot: ss.decisionSamples ? `决策样本 ${Number(ss.decisionSamples).toLocaleString()}` : '真实对战闭环' });
+    }
 
     $('metricsGrid').innerHTML = metrics.map((m) => `
       <div class="metric">
@@ -246,10 +378,19 @@
     }
 
     const srcBadge = $('sourceBadge');
-    srcBadge.textContent = `来源：${sourceLabel === 'solostone' ? 'SoloStone 对局' : sourceLabel === 'kamidai-engine' ? 'KAMIDAI 自对弈' : sourceLabel}`;
-    $('metricsBadge').textContent = live?.games != null ? `对局 ${live.games}` : '--';
+    srcBadge.textContent = `来源：${sourceLabel === 'solostone' ? 'SoloStone 对局' : sourceLabel === 'kamidai-engine' ? 'KAMIDAI 自对弈' : (sourceLabel === 'v71-train' || sourceLabel === 'v71') ? 'v7.1 训练流' : sourceLabel}`;
+    $('metricsBadge').textContent = isV71 ? `迭代 ${iter}` : (live?.games != null ? `对局 ${live.games}` : '--');
 
-    drawCharts(rl.history || []);
+    const rawHist = Array.isArray(data.history) && data.history.length
+      ? data.history
+      : (isV71 && Array.isArray(v71.history) && v71.history.length ? v71.history : (rl.history || []));
+    const hist = rawHist.map((h) => ({
+      ...h,
+      winrateVsQuick: h.winrateVsQuick ?? h.vsQuick?.winrate ?? null,
+      winrateVsPrev: h.winrateVsPrev ?? h.vsPrev?.winrate ?? null,
+      valueLoglossAfter: h.valueLoglossAfter ?? h.valueLogloss ?? null,
+    }));
+    drawCharts(hist);
   }
 
   function drawLineChart(canvasId, series, labels) {
@@ -326,7 +467,7 @@
       renderBoard(state.snapshot);
       pushLog(ev.winner === 'draw' ? 'player' : ev.winner, `对局结束：${ev.winner === 'draw' ? '平局' : sideLabel(ev.winner)}获胜（回合 ${ev.turn}）`);
     }
-    if (ev.metrics) state.liveMetrics = ev.metrics;
+    if (ev.metrics) { state.liveMetrics = ev.metrics; renderMetrics(state.status, state.liveMetrics); }
   }
 
   async function loadStatus() {
@@ -334,6 +475,7 @@
       const res = await fetch('/api/status');
       state.status = await res.json();
       renderMetrics(state.status, state.liveMetrics);
+      renderV71Extras(state.status);
     } catch { /* 服务未就绪时保持空白 */ }
   }
 

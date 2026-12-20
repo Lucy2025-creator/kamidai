@@ -72,7 +72,8 @@ for (const heroId of heroChoices) {
     `confidence 随证据增加：2 张 ${res2.confidence.toFixed(3)} → 6 张 ${res6.confidence.toFixed(3)}`);
 
   const probSum = res6.candidates.reduce((a, c) => a + c.probability, 0);
-  ok(Math.abs(probSum - 1) <= 0.02, `候选概率和 ≈1（${probSum.toFixed(3)}）`);
+  // 候选仅展示 top-K（DECK_DB 扩充后同职业牌组 >K 套），未进入候选的先验质量并入 unknownMass，故不变量为 probSum + unknownMass = 1
+  ok(Math.abs(probSum + (res6.unknownMass || 0) - 1) <= 0.02, `候选概率和 + unknownMass ≈1（${probSum.toFixed(3)} + ${(res6.unknownMass || 0).toFixed(3)}）`);
 
   const mix = res6.archetypeMix;
   const mixSum = mix.aggro + mix.midrange + mix.control + mix.combo;

@@ -64,3 +64,17 @@ training/rl/ablation-*/checkpoint-iter-*.json
 # SoloStone 基准原始输出（约 4.7MB×2，可由 scripts/v66-solostone-loop.mjs bench 复算；统计已写入 bench-summary.json）
 training/solostone/bench-before-classic-s0-9.json
 training/solostone/bench-after-sim-random-s0-9.json
+
+# v7.1：SoloStone 100M 常驻训练的大体积动态产物（可复算/后台持续写入，不入库；ledger/status 快照与报告入库）
+training/v71/solo/obs-stream/
+training/v71/solo/deck-obs.jsonl
+training/v71/solo/deck-truth/
+training/v71/solo/worker-*.json
+training/v71/solo/state.json
+training/v71/solo/pids.json
+training/v71/solo/train.log
+training/v71/solo/train.err
+training/v71/solo/*.pid
+training/v71/**/*.pid
+training/v71/**/*.log.err
+training/v71/deck/backup/

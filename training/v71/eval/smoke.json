@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T05:23:56.201Z",
+  "protocol": "严格隐藏信息：策略/特征只读公开观测 + 己方手牌；不读对手手牌/牌库/奥秘身份/真相。双向换边消除先手偏差；仅原版 11 职业牌组；确定性 seed。",
+  "model": {
+    "source": "training/v71/train/candidate.json",
+    "policyMode": "vModel",
+    "policyModelUsed": false,
+    "bias": -0.61524,
+    "wLen": 20
+  },
+  "comparePrev": null,
+  "config": {
+    "games": 100,
+    "pairs": 50,
+    "workers": 4,
+    "opponents": [
+      "random",
+      "greedy",
+      "score",
+      "mcts"
+    ],
+    "mctsBudget": 8,
+    "seedBase": 7107101,
+    "saveGames": false,
+    "minGames": 1000,
+    "thresholds": {
+      "random": 0.9,
+      "greedy": 0.6,
+      "score": 0.5,
+      "mcts": 0.65
+    },
+    "prevThresh": 0.55
+  },
+  "selfChecks": [
+    "隐藏信息静态检查通过（stateFeatures 内 foe.hand 仅引用张数，3 处）",
+    "Wilson CI 校验通过（n=100,score=50 → [0.4038, 0.5962]）",
+    "隐藏信息校验通过（篡改对手手牌 cardId 后 20 维特征不变）"
+  ],
+  "results": [
+    {
+      "name": "random",
+      "kind": "bot",
+      "games": 100,
+      "wins": 95,
+      "losses": 4,
+      "draws": 1,
+      "winrate": 0.955,
+      "score": 95.5,
+      "ci95": {
+        "lower": 0.8949,
+        "upper": 0.9814
+      },
+      "avgTurns": 15.69,
+      "avgDecisionMs": 0.012,
+      "gamesPerSec": 58.8,
+      "elapsedSec": 1.7,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 50,
+        "enemyGames": 50
+      },
+      "firstPlayerWinrate": 0.48
+    },
+    {
+      "name": "greedy",
+      "kind": "bot",
+      "games": 100,
+      "wins": 61,
+      "losses": 38,
+      "draws": 1,
+      "winrate": 0.615,
+      "score": 61.5,
+      "ci95": {
+        "lower": 0.5171,
+        "upper": 0.7044
+      },
+      "avgTurns": 18.79,
+      "avgDecisionMs": 0.008,
+      "gamesPerSec": 56,
+      "elapsedSec": 1.79,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 50,
+        "enemyGames": 50
+      },
+      "firstPlayerWinrate": 0.4
+    },
+    {
+      "name": "score",
+      "kind": "bot",
+      "games": 100,
+      "wins": 44,
+      "losses": 56,
+      "draws": 0,
+      "winrate": 0.44,
+      "score": 44,
+      "ci95": {
+        "lower": 0.3467,
+        "upper": 0.5377
+      },
+      "avgTurns": 18.76,
+      "avgDecisionMs": 0.024,
+      "gamesPerSec": 22.8,
+      "elapsedSec": 4.39,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 50,
+        "enemyGames": 50
+      },
+      "firstPlayerWinrate": 0.5
+    },
+    {
+      "name": "mcts",
+      "kind": "bot",
+      "games": 100,
+      "wins": 71,
+      "losses": 29,
+      "draws": 0,
+      "winrate": 0.71,
+      "score": 71,
+      "ci95": {
+        "lower": 0.6146,
+        "upper": 0.7899
+      },
+      "avgTurns": 19.02,
+      "avgDecisionMs": 0.135,
+      "gamesPerSec": 5.1,
+      "elapsedSec": 19.53,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 50,
+        "enemyGames": 50
+      },
+      "firstPlayerWinrate": 0.47
+    }
+  ],
+  "gate": {
+    "replace": false,
+    "checks": [
+      {
+        "name": "random",
+        "kind": "bot",
+        "pass": false,
+        "reason": "对局 100<1000；CI下界 0.8949>0.50；胜率 0.955≥0.9"
+      },
+      {
+        "name": "greedy",
+        "kind": "bot",
+        "pass": false,
+        "reason": "对局 100<1000；CI下界 0.5171>0.50；胜率 0.615≥0.6"
+      },
+      {
+        "name": "score",
+        "kind": "bot",
+        "pass": false,
+        "reason": "对局 100<1000；CI下界 0.3467≤0.50；胜率 0.44<0.5"
+      },
+      {
+        "name": "mcts",
+        "kind": "bot",
+        "pass": false,
+        "reason": "对局 100<1000；CI下界 0.6146>0.50；胜率 0.71≥0.65"
+      }
+    ],
+    "thresholdTable": {
+      "random": 0.9,
+      "greedy": 0.6,
+      "score": 0.5,
+      "mcts": 0.65,
+      "prev": 0.55,
+      "minGames": 1000,
+      "minCiLower": 0.5
+    }
+  },
+  "elapsedSec": 27.43,
+  "gamesPerSec": 14.6,
+  "note": "JS 引擎非 SoloStone 真实规则；Wilson CI 以局为单位（平局记 0.5 胜），未按配对去相关；详见 docs/v71-eval.md。"
+}

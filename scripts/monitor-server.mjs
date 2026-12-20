@@ -57,8 +57,32 @@ function collectStatus() {
   const audit = readJsonSafe(path.join(ROOT, 'training', 'card-effect-audit.json'));
   const ssLoop = readJsonSafe(path.join(ROOT, 'training', 'solostone', 'loop-summary.json'));
   const ssBench = readJsonSafe(path.join(ROOT, 'training', 'solostone', 'bench-summary.json'));
+  // v7.1 新训练流（v71 训练器每轮写 status/stream + summary）
+  const v71Status = readJsonSafe(path.join(ROOT, 'training', 'v71', 'train', 'status.json'))
+    || readJsonSafe(path.join(ROOT, 'training', 'v71', 'train', 'stream.json'));
+  const v71Summary = readJsonSafe(path.join(ROOT, 'training', 'v71', 'train', 'summary.json'));
+  const v71 = v71Status || v71Summary || null;
+  // v7.1/v8：SoloStone 100M 常驻训练、双引擎评测、开源 AI 分项、卡组理解力
+  const soloStatus = readJsonSafe(path.join(ROOT, 'training', 'v71', 'solo', 'status.json'));
+  const soloLedger = readJsonSafe(path.join(ROOT, 'training', 'v71', 'solo', 'ledger.json'));
+  const solostoneV71 = soloStatus || soloLedger ? { status: soloStatus, ledger: soloLedger } : null;
+  const openFinal = readJsonSafe(path.join(ROOT, 'training', 'v71', 'eval', 'open-opponents.json'));
+  const hsBenchFinal = readJsonSafe(path.join(ROOT, 'training', 'v71', 'hsbench', 'model-final.json'));
+  const hsBenchBase = readJsonSafe(path.join(ROOT, 'training', 'v71', 'hsbench', 'model-baseline.json'));
+  const openSrc = openFinal || hsBenchFinal || hsBenchBase;
+  const openOpponents = Array.isArray(openSrc?.matchups) ? {
+    source: openFinal ? 'training/v71/eval/open-opponents.json' : (hsBenchFinal ? 'training/v71/hsbench/model-final.json' : 'training/v71/hsbench/model-baseline.json'),
+    generatedAt: openSrc.generatedAt || null,
+    matchups: openSrc.matchups,
+  } : null;
+  const v71EvalBase = readJsonSafe(path.join(ROOT, 'training', 'v71', 'eval', 'baseline-deployed.json'));
+  const v71EvalCand = readJsonSafe(path.join(ROOT, 'training', 'v71', 'eval', 'candidate.json'));
+  const v71Eval = { baseline: v71EvalBase, candidate: v71EvalCand };
+  const deckEval = readJsonSafe(path.join(ROOT, 'training', 'v71', 'deck', 'eval.json'));
 
-  const history = Array.isArray(summary?.history) ? summary.history.slice(-30) : [];
+  const oldHistory = Array.isArray(summary?.history) ? summary.history.slice(-30) : [];
+  const v71History = Array.isArray(v71?.history) ? v71.history.slice(-40) : [];
+  const history = v71History.length ? v71History : oldHistory;
   const rl = {
     cumGames: summary?.cumGames ?? null,
     cumSamples: summary?.cumSamples ?? null,
@@ -104,6 +128,11 @@ function collectStatus() {
     live: latestMetrics,
     source: latestMetrics?.source || null,
     rl,
+    v71,
+    solostoneV71,
+    openOpponents,
+    v71Eval,
+    deckEval,
     report: report?.headline || null,
     solostone: ss,
     parityCoverage,
@@ -112,7 +141,10 @@ function collectStatus() {
       summary: !!summary,
       report: !!report,
       checkpoints,
-      solostone: !!(ssLoop || ssBench),
+      solostone: !!(ssLoop || ssBench || soloStatus || soloLedger),
+      v71: !!(v71Status || v71Summary),
+      openOpponents: !!openSrc,
+      deckEval: !!deckEval,
     },
     updatedAt: new Date().toISOString(),
   };

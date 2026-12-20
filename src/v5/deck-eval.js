@@ -17,6 +17,8 @@ function baseId(x) {
   return String(x == null ? '' : (typeof x === 'string' ? x : x.cardId || x.id || '')).replace(/\+$/, '');
 }
 
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
 function fxOf(card) {
   if (!card) return [];
   return [...(card.effects || []), ...(card.combo || [])];
@@ -147,6 +149,63 @@ export function featureSignature(norm) {
   f.cheapShare = round3((f.curve[0] + f.curve[1] + f.curve[2]) / n);
   f.highShare = round3(f.curve.slice(6).reduce((a, b) => a + b, 0) / n);
   return f;
+}
+
+/**
+ * 卡组画像（v7.1）：曲线/类型/角色配比、协同组合、结构缺口与匹配 archetype。
+ * 纯公开卡牌列表分析，不读取任何隐藏区域；轻量计算，供 deepAnalyzeDeck 与自定义卡组评估复用。
+ */
+export function analyzeDeckProfile(heroId, cards, opts = {}) {
+  const norm = normalizeCards(cards);
+  const f = featureSignature(norm);
+  const mix = featureMix(norm);
+  const topArch = topOf(mix);
+
+  const synergies = [];
+  if (f.spellDmg >= 1 && f.burn >= 3) {
+    synergies.push({ type: 'spell-burst', strength: clamp(2 + f.spellDmg, 1, 5), note: '法伤光环配合直伤/解场法术打出爆发' });
+  }
+  if (f.weapon >= 1 && f.chargeRush >= 1) {
+    synergies.push({ type: 'tempo', strength: clamp(2 + Math.min(f.weapon, f.chargeRush), 1, 5), note: '武器持续走脸 + 冲锋/突袭随从前期压场' });
+  }
+  if (f.summon >= 2 && f.taunt >= 1) {
+    synergies.push({ type: 'board', strength: clamp(2 + Math.min(f.summon, f.taunt), 1, 5), note: '召唤衍生物配合嘲讽稳住场面' });
+  }
+  if (f.draw >= 2) {
+    synergies.push({ type: 'value', strength: clamp(2 + Math.floor(f.draw / 2), 1, 5), note: '过牌/发现维持长对局资源厚度' });
+  }
+
+  const early = f.curve[0] + f.curve[1] + f.curve[2];
+  const mid = f.curve[3] + f.curve[4];
+  const high = f.curve.slice(6).reduce((a, b) => a + b, 0);
+  const gaps = [];
+  if (norm.total >= 6 && early === 0) gaps.push('前期空窗：缺 0~2 费站场/解牌');
+  if (norm.total >= 10 && mid < 2) gaps.push('中期断档：3~4 费中坚不足');
+  if (norm.total >= 10 && high / norm.total > 0.25) gaps.push('高费占比过高，前期易卡手');
+  if (f.removal + f.aoe === 0) gaps.push('缺少解牌/AOE，面对铺场返场手段不足');
+  if (f.draw === 0) gaps.push('缺少过牌，后期容易断资源');
+  if (f.healArmor === 0 && f.minion <= 12) gaps.push('缺少回血/护甲，对快攻血量承压');
+
+  return {
+    heroId,
+    requestedCount: Array.isArray(cards) ? cards.length : 0,
+    validCount: norm.total,
+    avgCost: f.avgCost,
+    cheapShare: f.cheapShare,
+    highShare: f.highShare,
+    curve: f.curve,
+    types: { minion: f.minion, spell: f.spell, weapon: f.weapon, location: f.location, hero: f.hero },
+    roles: {
+      burn: f.burn, aoe: f.aoe, removal: f.removal, draw: f.draw, healArmor: f.healArmor,
+      taunt: f.taunt, summon: f.summon, secret: f.secret, spellDmg: f.spellDmg, chargeRush: f.chargeRush,
+    },
+    archetypeMix: mix,
+    matchedArchetype: topArch,
+    archetypeConfidence: mix[topArch] || 0,
+    synergies,
+    gaps,
+    warnings: [...norm.warnings],
+  };
 }
 
 /** 由公开特征映射到 archetype 先验分布（兜底用，与 deck-intel 的后验口径对齐）。 */

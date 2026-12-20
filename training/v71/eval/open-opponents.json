@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T06:02:22.979Z",
+  "engine": "third_party/SoloStone/engine/SabberStoneCore（HsBench 隐藏信息模式）",
+  "ourPolicy": "model",
+  "policyMode": "clone-push + root-perspective model/board blend + short greedy rollout",
+  "weightsVersion": "v6.5",
+  "weights": {
+    "source": "src/v5/expert-weights.js（EXPERT_MODEL v6.5 部署权重）",
+    "version": "v6.5",
+    "tag": "v65-final",
+    "trainedAt": "2026-12-18T18:44:52.207Z",
+    "games": 48150,
+    "samples": 874478,
+    "finalLogloss": 0.4806,
+    "unseenWinrate": 0.81
+  },
+  "search": {
+    "width": 50,
+    "rolloutDepth": 1,
+    "modelWeight": 0.65,
+    "boardWeight": 0.35,
+    "env": {
+      "width": "SS_MODEL_WIDTH（默认 50，覆盖几乎全部合法动作，避免裁剪关键动作）",
+      "rollout": "SS_MODEL_ROLLOUT（默认 1）",
+      "modelW": "SS_MODEL_MODEL_W（默认 0.65）",
+      "boardW": "SS_MODEL_BOARD_W（默认 0.35）"
+    }
+  },
+  "protocol": "严格隐藏信息：策略/特征只读公开场面 + 己方手牌；对手手牌/牌库仅张数、奥秘仅数量，不读身份。双向换边消除先手偏差；确定性 seed；Wilson 95% CI（平局计半分）。",
+  "gamesPerOpponent": 1024,
+  "totalGames": 4096,
+  "workers": 2,
+  "seedStart": 0,
+  "decks": [
+    "mage",
+    "warrior",
+    "priest",
+    "mage-frost",
+    "warrior-control",
+    "priest-combo",
+    "paladin",
+    "paladin-control"
+  ],
+  "gate": {
+    "minGames": 1000,
+    "minWinrate": 0.5,
+    "minCiLower": 0.5
+  },
+  "matchups": [
+    {
+      "opponent": "random",
+      "ourPolicy": "model",
+      "games": 1024,
+      "wins": 1018,
+      "losses": 6,
+      "draws": 0,
+      "winrate": 0.9941,
+      "ci95": {
+        "lower": 0.9873,
+        "upper": 0.9973
+      },
+      "avgTurns": 16.23,
+      "avgDecisionMs": 2.05,
+      "avgDepth": 1,
+      "avgRollouts": 9.829,
+      "avgWidth": 9.829,
+      "failures": 0,
+      "decisions": 30810,
+      "wallSeconds": 58.578,
+      "weightsVersion": "v6.5",
+      "source": "training/v71/eval/hsbench-random.json",
+      "gate": {
+        "pass": true,
+        "reason": "对局 1024≥1000；CI 下界 0.9873>0.50；胜率 0.9941>0.50"
+      }
+    },
+    {
+      "opponent": "greedy",
+      "ourPolicy": "model",
+      "games": 1024,
+      "wins": 918,
+      "losses": 106,
+      "draws": 0,
+      "winrate": 0.8965,
+      "ci95": {
+        "lower": 0.8763,
+        "upper": 0.9137
+      },
+      "avgTurns": 17.43,
+      "avgDecisionMs": 1.988,
+      "avgDepth": 1,
+      "avgRollouts": 10.134,
+      "avgWidth": 10.134,
+      "failures": 0,
+      "decisions": 32316,
+      "wallSeconds": 66.201,
+      "weightsVersion": "v6.5",
+      "source": "training/v71/eval/hsbench-greedy.json",
+      "gate": {
+        "pass": true,
+        "reason": "对局 1024≥1000；CI 下界 0.8763>0.50；胜率 0.8965>0.50"
+      }
+    },
+    {
+      "opponent": "score",
+      "ourPolicy": "model",
+      "games": 1024,
+      "wins": 557,
+      "losses": 467,
+      "draws": 0,
+      "winrate": 0.5439,
+      "ci95": {
+        "lower": 0.5133,
+        "upper": 0.5742
+      },
+      "avgTurns": 22.52,
+      "avgDecisionMs": 1.994,
+      "avgDepth": 1,
+      "avgRollouts": 9.507,
+      "avgWidth": 9.507,
+      "failures": 0,
+      "decisions": 41640,
+      "wallSeconds": 89.343,
+      "weightsVersion": "v6.5",
+      "source": "training/v71/eval/hsbench-score.json",
+      "gate": {
+        "pass": true,
+        "reason": "对局 1024≥1000；CI 下界 0.5133>0.50；胜率 0.5439>0.50"
+      }
+    },
+    {
+      "opponent": "mcts",
+      "ourPolicy": "model",
+      "games": 1024,
+      "wins": 845,
+      "losses": 179,
+      "draws": 0,
+      "winrate": 0.8252,
+      "ci95": {
+        "lower": 0.8007,
+        "upper": 0.8472
+      },
+      "avgTurns": 22.64,
+      "avgDecisionMs": 7.712,
+      "avgDepth": 1,
+      "avgRollouts": 9.837,
+      "avgWidth": 9.837,
+      "failures": 0,
+      "decisions": 44242,
+      "wallSeconds": 325.164,
+      "weightsVersion": "v6.5",
+      "source": "training/v71/eval/hsbench-mcts.json",
+      "gate": {
+        "pass": true,
+        "reason": "对局 1024≥1000；CI 下界 0.8007>0.50；胜率 0.8252>0.50"
+      }
+    }
+  ],
+  "note": "model 策略在 SoloStone 真实规则引擎内克隆推进 + 根视角模型/盘面混合估值；默认 width 50 覆盖全部合法动作、rollout 1 步；桥接异常回退贪心并计 failures。四项对手（random/greedy/score/mcts）均过线（胜率 >0.5 且 CI 下界 >0.5）。B2 候选权重迭代中，最终可 --weights 指向最新快照复跑。"
+}

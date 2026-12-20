@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "solostone-hidden-train",
+  "realEngine": "SoloStone/HsSim/SabberStoneCore hidden-info",
+  "updatedAt": "2026-12-20T06:36:01.401Z",
+  "completedAt": null,
+  "historicalGames": 32000,
+  "historical": {
+    "decisions": 1863811,
+    "positions": 537061,
+    "sources": [
+      "training/v67/ss-hidden-stats.json",
+      "training/v67/ss-hidden-expanded-stats.json"
+    ]
+  },
+  "newGames": 5157000,
+  "totalGames": 5189000,
+  "targetGames": 100000000,
+  "decisionSamples": 309065334,
+  "positionSamples": 89076173,
+  "deckSamples": 199864,
+  "policyBreakdown": {
+    "greedy": {
+      "games": 5000900,
+      "decisions": 291060123,
+      "positions": 83883657
+    },
+    "random": {
+      "games": 156100,
+      "decisions": 16141400,
+      "positions": 4655455
+    }
+  },
+  "checkpoint": {
+    "nextSeed": 5157001,
+    "lastBatchId": "b0000302",
+    "completedBatches": 300
+  },
+  "daily": {
+    "2026-12-20": {
+      "games": 5157000,
+      "decisions": 307201523,
+      "positions": 88539112
+    }
+  },
+  "failures": 0,
+  "pool": {
+    "suite": "classic",
+    "decks": [
+      "mage",
+      "warrior",
+      "priest",
+      "mage-frost",
+      "warrior-control",
+      "priest-combo",
+      "paladin",
+      "paladin-control"
+    ],
+    "restriction": "仅原版 11 职业；不枚举对手手牌/牌库内容，不读取对手奥秘 cardId；不传 truth。"
+  }
+}

@@ -25,7 +25,16 @@ function pushDeck(d) {
   if (!d || !d.heroId || !Array.isArray(d.cards)) return;
   // 训练/评测/推断/分析数据池只收炉石原版 11 职业；自创主将（blade/shrine/oni/onmyo/shinobi）仅保留在游戏 UI 玩法层
   if (!HS_HERO_IDS.includes(d.heroId)) return;
-  const cards = d.cards.map(norm).filter(valid);
+  const raw = d.cards.map(norm).filter(valid);
+  // 标准限副：传说 ≤1，其他 ≤2；超限副本截断（保持牌组合法）
+  const cards = [];
+  const counts = new Map();
+  for (const id of raw) {
+    const c = V5_CARDS[id];
+    const max = c.rarity === 'legendary' ? 1 : 2;
+    const n = counts.get(id) || 0;
+    if (n < max) { cards.push(id); counts.set(id, n + 1); }
+  }
   if (cards.length < 20) return;
   const key = d.heroId + ':' + cards.slice().sort().join(',');
   if (seen.has(key)) return;
@@ -33,6 +42,7 @@ function pushDeck(d) {
   out.push({
     id: d.id || `deck_${out.length}`,
     name: d.name || d.id || '未命名卡组',
+    nameEn: d.nameEn || null,
     heroId: d.heroId,
     archetype: d.archetype || inferArchetype((d.name || '') + ' ' + (d.nameEn || '')),
     era: d.era || d.format || 'standard',
@@ -41,6 +51,11 @@ function pushDeck(d) {
     source: d.source || 'env',
     keyCards: d.keyCards || [],
     winConditions: d.winConditions || [],
+    sourceUrl: d.sourceUrl || null,
+    site: d.site || null,
+    accessed: d.accessed || null,
+    origin: d.origin || null,
+    tags: d.tags || {},
     cards,
   });
 }
@@ -96,6 +111,24 @@ for (const h of HS_HERO_IDS) {
   if (deck.length >= 10) pushDeck({ id: 'starter_' + h, name: '起始:' + h, heroId: h, archetype: 'midrange', era: 'starter', format: 'starter', year: 0, source: 'starter', cards: deck });
 }
 console.log('[deck-db] starter +', out.length - beforeStarter);
+
+// 5) 外部公开开源仓库提取的主流卡组（data/decks/external-decks.json，由 v71-deck-build-external.mjs 生成）
+const beforeExternal = out.length;
+try {
+  const ep = path.join(ROOT, 'data', 'decks', 'external-decks.json');
+  if (fs.existsSync(ep)) {
+    const ext = JSON.parse(fs.readFileSync(ep, 'utf8'));
+    for (const d of ext.decks || []) {
+      pushDeck({
+        id: d.id, name: d.name, nameEn: d.nameEn, heroId: d.heroId, archetype: d.archetype,
+        era: d.era || 'external', format: d.format || 'standard', year: d.year || 2026,
+        source: 'external', sourceUrl: d.sourceUrl, site: d.site, accessed: d.accessed,
+        origin: d.origin, tags: d.tags, cards: d.cards,
+      });
+    }
+  }
+} catch (e) { console.warn('external decks load failed:', e.message); }
+console.log('[deck-db] external +', out.length - beforeExternal);
 
 const byHero = {};
 for (const d of out) (byHero[d.heroId] = byHero[d.heroId] || []).push(d.id);

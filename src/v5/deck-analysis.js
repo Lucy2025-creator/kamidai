@@ -9,6 +9,7 @@ import {
   estimateDeckWinrate,
   analyzeArchetypeRobustness,
   recommendReplacements,
+  analyzeDeckProfile,
 } from './deck-eval.js';
 
 // ---------------------------------------------------------------------------
@@ -813,6 +814,7 @@ export function deepAnalyzeDeck(heroId, cards, ctx = {}) {
   const combosDetected = detectCombos(heroId, cards, c);
   const recommendations = recommendReplacements(heroId, cards, fatalFlaws, f);
   const archetypeRobustness = analyzeArchetypeRobustness(heroId, cards);
+  const profile = analyzeDeckProfile(heroId, cards);
 
   // 输入归一化记录：请求张数 / 有效张数 / 无效 id / 合法性告警
   const norm = normalizeCards(cards);
@@ -925,6 +927,7 @@ export function deepAnalyzeDeck(heroId, cards, ctx = {}) {
     keyCards: keyCardsDedup,
     mulligan,
     similarMetaDecks: similarMetaDecksList,
+    profile,
     gamePlan,
     summary,
     suggestions: suggestions.slice(0, 5),

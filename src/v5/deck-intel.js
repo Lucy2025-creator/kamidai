@@ -8,16 +8,16 @@ import { other } from './engine.js';
 import {
   bayesBelief, handDistribution, nextTurnThreats, beliefEntropy,
   determinizeFromBelief, extractObserved, classPoolFallback,
-  prepareIndex, countOf, cardMeta,
+  prepareIndex, countOf, cardMeta, identifyFullDeck, setBeliefModel, getBeliefModel, predictFullDeck,
 } from './belief.js';
 
 const MAX_CACHE = 2048;
 const beliefCache = new Map();
 
-// 重新导出 v6.7 增强 API（旧导出保持不变）
+// 重新导出 v6.7/v7.1 增强 API（旧导出保持不变）
 export {
   bayesBelief, handDistribution, nextTurnThreats, beliefEntropy,
-  determinizeFromBelief, classPoolFallback,
+  determinizeFromBelief, classPoolFallback, identifyFullDeck, setBeliefModel, getBeliefModel,
 };
 
 /**
@@ -170,7 +170,8 @@ export function inferOpponentDeck(state, viewerSide = 'player', opts = {}) {
     const foe = state.players[other(viewerSide)];
     const heroId = foe.heroId;
     const observed = extractObserved(foe);
-    const belief = bayesBelief(heroId, observed, { topK: opts.topK || 8 });
+    const ctx = { turn: state.turn || 0, maxMana: foe.maxMana || 0, mana: foe.mana || 0 };
+    const belief = bayesBelief(heroId, observed, { topK: opts.topK || 8, ctx });
     const all = belief.allDecks;
 
     const candidates = all
@@ -207,6 +208,7 @@ export function inferOpponentDeck(state, viewerSide = 'player', opts = {}) {
       boardSize: (foe.board || []).length,
     });
     const entropy = beliefEntropy(all);
+    const fullDeck = identifyFullDeck(belief, { topN: opts.deckTopN || 30 });
 
     return {
       heroId,
@@ -227,6 +229,8 @@ export function inferOpponentDeck(state, viewerSide = 'player', opts = {}) {
       handDistribution: handDist,
       nextTurnThreats: threats,
       entropy,
+      // ---- v7.1 新增：整局 30 张牌识别 ----
+      fullDeckIdentification: fullDeck,
     };
   } catch (e) {
     const heroId = state?.players?.[other(viewerSide)]?.heroId || 'unknown';
@@ -238,6 +242,7 @@ export function inferOpponentDeck(state, viewerSide = 'player', opts = {}) {
       topDecks: [], handDistribution: { summary: {}, cards: [] },
       nextTurnThreats: { threatLevel: 'low', directDamage: {}, aoe: {}, secrets: {}, boardSwing: {} },
       entropy: 0,
+      fullDeckIdentification: { summary: {}, cards: [], deckPosterior: [] },
     };
   }
 }

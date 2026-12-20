@@ -1,0 +1,436 @@
+{
+  "source": "v71-train",
+  "policy": "v71-search",
+  "iteration": 6,
+  "cumGames": 600000,
+  "cumSamples": 1344000,
+  "decisions": 22732782,
+  "decisionsPerSec": 7491.1,
+  "gamesPerSec": 197.72,
+  "winrateVsQuick": 0.125,
+  "winrateVsPrev": 0.5,
+  "avgReturn": 0.3691,
+  "valueLogloss": 0.6419,
+  "policyLoss": 1.8079,
+  "lambda": 1,
+  "depth": 2,
+  "width": 6,
+  "worldSamples": 6,
+  "opponentMix": {
+    "self": 0.45,
+    "random": 0.2,
+    "greedy": 0.25,
+    "score": 0.06,
+    "mcts": 0.04
+  },
+  "weightsVersion": "v71-iter-6",
+  "searched": 455013,
+  "searchRatio": 0.02,
+  "updatedAt": "2026-12-20T05:17:49.927Z",
+  "history": [
+    {
+      "stage": "iter-2",
+      "iter": 2,
+      "games": 100000,
+      "cumGames": 200000,
+      "samples": 704000,
+      "decisions": 7417949,
+      "searched": 73805,
+      "avgReturn": 0.3639,
+      "vsQuick": {
+        "games": 16,
+        "candWins": 1,
+        "baseWins": 15,
+        "draws": 0,
+        "winrate": 0.063
+      },
+      "vsPrev": {
+        "games": 16,
+        "candWins": 7,
+        "baseWins": 7,
+        "draws": 2,
+        "winrate": 0.5
+      },
+      "vsScore": {
+        "games": 12,
+        "candWins": 1,
+        "baseWins": 11,
+        "draws": 0,
+        "winrate": 0.083
+      },
+      "vsGreedy": {
+        "games": 12,
+        "candWins": 1,
+        "baseWins": 11,
+        "draws": 0,
+        "winrate": 0.083
+      },
+      "vsMcts": {
+        "games": 12,
+        "candWins": 3,
+        "baseWins": 9,
+        "draws": 0,
+        "winrate": 0.25
+      },
+      "valueLogloss": 0.6768,
+      "policyLoss": 1.8076,
+      "valueLoss": 0.6754,
+      "elapsedSec": 514,
+      "throughput": 195,
+      "opp": {
+        "self": {
+          "games": 45134,
+          "wins": 20666,
+          "losses": 22899,
+          "draws": 0
+        },
+        "random": {
+          "games": 20155,
+          "wins": 10302,
+          "losses": 9392,
+          "draws": 0
+        },
+        "greedy": {
+          "games": 24902,
+          "wins": 23023,
+          "losses": 1853,
+          "draws": 0
+        },
+        "score": {
+          "games": 5876,
+          "wins": 5589,
+          "losses": 264,
+          "draws": 0
+        },
+        "mcts": {
+          "games": 3933,
+          "wins": 2968,
+          "losses": 924,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "stage": "iter-3",
+      "iter": 3,
+      "games": 100000,
+      "cumGames": 300000,
+      "samples": 864000,
+      "decisions": 11262915,
+      "searched": 76847,
+      "avgReturn": 0.3658,
+      "vsQuick": {
+        "games": 16,
+        "candWins": 2,
+        "baseWins": 14,
+        "draws": 0,
+        "winrate": 0.125
+      },
+      "vsPrev": null,
+      "vsScore": {
+        "games": 12,
+        "candWins": 1,
+        "baseWins": 11,
+        "draws": 0,
+        "winrate": 0.083
+      },
+      "vsGreedy": {
+        "games": 12,
+        "candWins": 3,
+        "baseWins": 9,
+        "draws": 0,
+        "winrate": 0.25
+      },
+      "vsMcts": {
+        "games": 12,
+        "candWins": 3,
+        "baseWins": 9,
+        "draws": 0,
+        "winrate": 0.25
+      },
+      "valueLogloss": 0.6662,
+      "policyLoss": 1.97,
+      "valueLoss": 0.667,
+      "elapsedSec": 318,
+      "throughput": 314,
+      "opp": {
+        "self": {
+          "games": 45006,
+          "wins": 20374,
+          "losses": 22201,
+          "draws": 0
+        },
+        "random": {
+          "games": 19917,
+          "wins": 9804,
+          "losses": 9359,
+          "draws": 0
+        },
+        "greedy": {
+          "games": 24896,
+          "wins": 22759,
+          "losses": 2054,
+          "draws": 0
+        },
+        "score": {
+          "games": 6099,
+          "wins": 5847,
+          "losses": 215,
+          "draws": 0
+        },
+        "mcts": {
+          "games": 4082,
+          "wins": 2949,
+          "losses": 1066,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "stage": "iter-4",
+      "iter": 4,
+      "games": 100000,
+      "cumGames": 400000,
+      "samples": 1024000,
+      "decisions": 15108852,
+      "searched": 77244,
+      "avgReturn": 0.3656,
+      "vsQuick": {
+        "games": 16,
+        "candWins": 1,
+        "baseWins": 15,
+        "draws": 0,
+        "winrate": 0.063
+      },
+      "vsPrev": {
+        "games": 16,
+        "candWins": 8,
+        "baseWins": 8,
+        "draws": 0,
+        "winrate": 0.5
+      },
+      "vsScore": {
+        "games": 12,
+        "candWins": 2,
+        "baseWins": 10,
+        "draws": 0,
+        "winrate": 0.167
+      },
+      "vsGreedy": {
+        "games": 12,
+        "candWins": 2,
+        "baseWins": 10,
+        "draws": 0,
+        "winrate": 0.167
+      },
+      "vsMcts": {
+        "games": 12,
+        "candWins": 3,
+        "baseWins": 9,
+        "draws": 0,
+        "winrate": 0.25
+      },
+      "valueLogloss": 0.6576,
+      "policyLoss": 1.8587,
+      "valueLoss": 0.6592,
+      "elapsedSec": 531,
+      "throughput": 188,
+      "opp": {
+        "self": {
+          "games": 45081,
+          "wins": 20325,
+          "losses": 22316,
+          "draws": 0
+        },
+        "random": {
+          "games": 19893,
+          "wins": 9750,
+          "losses": 9375,
+          "draws": 0
+        },
+        "greedy": {
+          "games": 25155,
+          "wins": 23113,
+          "losses": 1971,
+          "draws": 0
+        },
+        "score": {
+          "games": 5945,
+          "wins": 5688,
+          "losses": 226,
+          "draws": 0
+        },
+        "mcts": {
+          "games": 3926,
+          "wins": 2869,
+          "losses": 987,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "stage": "iter-5",
+      "iter": 5,
+      "games": 100000,
+      "cumGames": 500000,
+      "samples": 1184000,
+      "decisions": 18921300,
+      "searched": 76498,
+      "avgReturn": 0.3696,
+      "vsQuick": {
+        "games": 16,
+        "candWins": 1,
+        "baseWins": 15,
+        "draws": 0,
+        "winrate": 0.063
+      },
+      "vsPrev": {
+        "games": 16,
+        "candWins": 7,
+        "baseWins": 7,
+        "draws": 2,
+        "winrate": 0.5
+      },
+      "vsScore": {
+        "games": 12,
+        "candWins": 2,
+        "baseWins": 10,
+        "draws": 0,
+        "winrate": 0.167
+      },
+      "vsGreedy": {
+        "games": 12,
+        "candWins": 1,
+        "baseWins": 11,
+        "draws": 0,
+        "winrate": 0.083
+      },
+      "vsMcts": {
+        "games": 12,
+        "candWins": 3,
+        "baseWins": 8,
+        "draws": 1,
+        "winrate": 0.292
+      },
+      "valueLogloss": 0.6488,
+      "policyLoss": 1.8072,
+      "valueLoss": 0.6506,
+      "elapsedSec": 606,
+      "throughput": 165,
+      "opp": {
+        "self": {
+          "games": 45060,
+          "wins": 19929,
+          "losses": 22563,
+          "draws": 0
+        },
+        "random": {
+          "games": 19710,
+          "wins": 9575,
+          "losses": 9361,
+          "draws": 0
+        },
+        "greedy": {
+          "games": 25131,
+          "wins": 23012,
+          "losses": 2043,
+          "draws": 0
+        },
+        "score": {
+          "games": 6054,
+          "wins": 5816,
+          "losses": 222,
+          "draws": 0
+        },
+        "mcts": {
+          "games": 4045,
+          "wins": 2959,
+          "losses": 1024,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "stage": "iter-6",
+      "iter": 6,
+      "games": 100000,
+      "cumGames": 600000,
+      "samples": 1344000,
+      "decisions": 22732782,
+      "searched": 75958,
+      "avgReturn": 0.3691,
+      "vsQuick": {
+        "games": 16,
+        "candWins": 2,
+        "baseWins": 14,
+        "draws": 0,
+        "winrate": 0.125
+      },
+      "vsPrev": {
+        "games": 16,
+        "candWins": 7,
+        "baseWins": 7,
+        "draws": 2,
+        "winrate": 0.5
+      },
+      "vsScore": {
+        "games": 12,
+        "candWins": 1,
+        "baseWins": 11,
+        "draws": 0,
+        "winrate": 0.083
+      },
+      "vsGreedy": {
+        "games": 12,
+        "candWins": 1,
+        "baseWins": 11,
+        "draws": 0,
+        "winrate": 0.083
+      },
+      "vsMcts": {
+        "games": 12,
+        "candWins": 3,
+        "baseWins": 9,
+        "draws": 0,
+        "winrate": 0.25
+      },
+      "valueLogloss": 0.6419,
+      "policyLoss": 1.8079,
+      "valueLoss": 0.6405,
+      "elapsedSec": 780,
+      "throughput": 128,
+      "opp": {
+        "self": {
+          "games": 45126,
+          "wins": 20053,
+          "losses": 22551,
+          "draws": 0
+        },
+        "random": {
+          "games": 19924,
+          "wins": 9845,
+          "losses": 9292,
+          "draws": 0
+        },
+        "greedy": {
+          "games": 24900,
+          "wins": 22742,
+          "losses": 2079,
+          "draws": 0
+        },
+        "score": {
+          "games": 6015,
+          "wins": 5758,
+          "losses": 235,
+          "draws": 0
+        },
+        "mcts": {
+          "games": 4035,
+          "wins": 2955,
+          "losses": 1023,
+          "draws": 0
+        }
+      }
+    }
+  ]
+}
