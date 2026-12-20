@@ -109,6 +109,7 @@ async function main() {
       limitItems: document.querySelectorAll('#limitationsList li').length,
       soloFilled: document.getElementById('soloPanel')?.children.length || 0,
       deckFilled: document.getElementById('deckPanel')?.children.length || 0,
+      offenders: [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > document.documentElement.clientWidth + 1 && r.width > 0; }).slice(0, 6).map((e) => e.tagName + '#' + e.id + '.' + String(e.className || '').slice(0, 40) + ':' + Math.round(e.getBoundingClientRect().right)),
     }))()`, returnByValue: true });
     const v = metrics.result?.value || {};
     const overflow = v.scrollW > v.clientW + 1;

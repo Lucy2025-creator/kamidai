@@ -151,11 +151,13 @@
     rows.push(['保真度', `${esc(hp.fidelity.level)} · ${esc(hp.fidelity.note)}`]);
     rows.push(['合规隔离', esc(hp.inclusion)]);
     root.innerHTML = `
-      <table class="strength-table">
-        <tbody>
-          ${rows.map(([k, v]) => `<tr><td><span class="node-name">${esc(k)}</span></td><td class="note-text">${v}</td></tr>`).join('')}
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="strength-table">
+          <tbody>
+            ${rows.map(([k, v]) => `<tr><td><span class="node-name">${esc(k)}</span></td><td class="note-text">${v}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
       ${hp.fidelity.missingFeatures?.length ? `<p class="muted" style="font-size:11.5px;line-height:1.6">缺失事实层（掩码置零）：${esc(hp.fidelity.missingFeatures.join('；'))}</p>` : ''}`;
   }
 

@@ -57,7 +57,9 @@
 .gate-fail { color: var(--red); }
 
 /* ---- 表格 ---- */
-.table-scroll { overflow-x: auto; }
+.table-scroll { overflow-x: auto; width: 100%; max-width: 100%; min-width: 0; }
+.panel, .two-col > * { min-width: 0; }
+#hpPanel { min-width: 0; max-width: 100%; overflow-x: auto; }
 .strength-table { border-collapse: collapse; width: 100%; font-size: 12px; }
 .strength-table th, .strength-table td {
   border-bottom: 1px solid var(--line);
@@ -127,7 +129,8 @@
   .gate-row .ci { display: none; }
   .bar-row { grid-template-columns: 96px 1fr 110px; }
   .overview-cards { grid-template-columns: 1fr; }
-  .strength-table { min-width: 560px; }
+  .strength-table { min-width: 0 !important; width: 100%; table-layout: fixed; }
+  .strength-table th, .strength-table td { white-space: normal !important; overflow-wrap: anywhere; word-break: break-word; }
 }
 
 @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } .strength-wrap { padding: 0 10px; } .table-scroll { max-width: 100%; } }
