@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T11:33:49.309Z",
+  "protocol": "严格隐藏信息：策略/特征只读公开观测 + 己方手牌；不读对手手牌/牌库/英雄牌/奥秘身份/真相。双向换边消除先手偏差；原版 11 职业牌组池；确定性 seed。",
+  "config": {
+    "ours": "strong",
+    "games": 120,
+    "pairs": 60,
+    "workers": 2,
+    "opponents": [
+      "random"
+    ],
+    "mctsBudget": 8,
+    "seedBase": 7307301,
+    "bootstrapB": 1000,
+    "preset": {
+      "worlds": 1,
+      "width": 6,
+      "depth": 2,
+      "betaV": 0.6,
+      "useRollout": false,
+      "useLethal": true,
+      "determinize": "expert",
+      "budgetMs": 60,
+      "maxNodes": 200,
+      "rolloutTurns": 10,
+      "rolloutSteps": 80
+    }
+  },
+  "deckPool": {
+    "size": 33,
+    "byHero": {
+      "deathknight": 3,
+      "demonhunter": 3,
+      "druid": 3,
+      "hunter": 3,
+      "mage": 3,
+      "paladin": 3,
+      "priest": 3,
+      "rogue": 3,
+      "shaman": 3,
+      "warlock": 3,
+      "warrior": 3
+    }
+  },
+  "results": [
+    {
+      "name": "random",
+      "games": 120,
+      "wins": 86,
+      "losses": 34,
+      "draws": 0,
+      "winrate": 0.7167,
+      "score": 86,
+      "wilson95": {
+        "lower": 0.6303,
+        "upper": 0.7896
+      },
+      "bootstrap95": {
+        "mean": 0.7167,
+        "lower": 0.6417,
+        "upper": 0.7917
+      },
+      "avgTurns": 17.65,
+      "avgDecisionMs": 0.153,
+      "decisionsPerGame": 57.2,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 60,
+        "enemyGames": 60
+      },
+      "byHero": {
+        "shaman": {
+          "n": 10,
+          "winrate": 0.7
+        },
+        "paladin": {
+          "n": 10,
+          "winrate": 0.8
+        },
+        "warlock": {
+          "n": 10,
+          "winrate": 0.3
+        },
+        "warrior": {
+          "n": 10,
+          "winrate": 0.5
+        },
+        "deathknight": {
+          "n": 12,
+          "winrate": 0.6667
+        },
+        "demonhunter": {
+          "n": 11,
+          "winrate": 0.8182
+        },
+        "mage": {
+          "n": 12,
+          "winrate": 0.6667
+        },
+        "druid": {
+          "n": 12,
+          "winrate": 0.75
+        },
+        "priest": {
+          "n": 11,
+          "winrate": 0.9091
+        },
+        "hunter": {
+          "n": 11,
+          "winrate": 1
+        },
+        "rogue": {
+          "n": 11,
+          "winrate": 0.7273
+        }
+      },
+      "elapsedSec": 35.42,
+      "gamesPerSec": 3.4
+    }
+  ],
+  "gate": {
+    "threshold": {
+      "winrate": 0.99,
+      "wilsonLower": 0.99
+    },
+    "checks": [
+      {
+        "name": "random",
+        "pass": false,
+        "winrate": 0.7167,
+        "wilson": {
+          "lower": 0.6303,
+          "upper": 0.7896
+        },
+        "bootstrap": {
+          "mean": 0.7167,
+          "lower": 0.6417,
+          "upper": 0.7917
+        },
+        "reason": "未过线：对局 120（需≥120），胜率 0.7167（需≥0.99），Wilson 下界 0.6303（需≥0.99）"
+      }
+    ],
+    "replace": false
+  },
+  "elapsedSec": 35.43,
+  "note": "JS 引擎非 SoloStone 真实规则；Wilson CI 以局为单位，bootstrap 按 pair 簇重采样；score 项附带报告，不牺牲对其竞争力。"
+}

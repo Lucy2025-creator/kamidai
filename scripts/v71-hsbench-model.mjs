@@ -17,7 +17,12 @@
 // 权重形态兼容：
 //   · 默认读取 src/v5/expert-weights.js（EXPERT_MODEL {bias,w} + EXPERT_META）；
 //   · --weights <path>：.js 同上解析；.json 接受 {bias,w}、{vModel:{bias,w}}、
-//     {finalVModel:{bias,w}}、{model:{bias,w}}。
+//     {finalVModel:{bias,w}}、{model:{bias,w}}；含 policyModel(mlp-2layer) 时一并解析。
+//
+// --policy-mode：
+//   · vModel （默认）：仅 vModel 20 维逻辑回归分量；
+//   · mlp ：policyModel MLP 价值头（20→24→1）真正前向参与评分；
+//   · legacy16 ：v6.4 旧 16 维权重按原生 16 维特征前向（不补 0 进 20 维榜）。
 //
 // 复用：obsFeatures 来自 scripts/monitor-model.mjs（不改动其现有导出/部署行为）；
 // 卡牌解析来自 scripts/monitor-common.mjs。动作启发式与 monitor-model.scoreRequest 同口径，
@@ -39,6 +44,9 @@ function arg(name, fallback) {
 }
 
 const WEIGHTS_PATH = arg('weights', null);
+const POLICY_MODE = ['vModel', 'mlp', 'legacy16'].includes(arg('policy-mode', 'vModel'))
+  ? arg('policy-mode', 'vModel')
+  : 'vModel';
 
 // ---------- 权重加载 ----------
 function parseLiteralObject(text, key) {
@@ -68,9 +76,13 @@ function loadWeights() {
   if (abs.endsWith('.json')) {
     const j = JSON.parse(text);
     model = j.vModel || j.finalVModel || j.model || (j.bias != null && j.w ? j : null);
+    // 解析 policyModel MLP（arch=mlp-2layer，含 value/policy 分支），供 mlp 模式真正前向。
+    const rawPm = j.policyModel || null;
+    const mlp = rawPm && rawPm.arch === 'mlp-2layer' && rawPm.value && rawPm.policy ? rawPm : null;
     meta = j;
     return {
       model,
+      mlp,
       meta,
       source: abs,
       weightsVersion: j.version || j.tag || path.basename(abs),
@@ -83,6 +95,7 @@ function loadWeights() {
         games: j.games ?? null,
         samples: j.samples ?? null,
         finalLogloss: j.finalLogloss ?? null,
+        policyModel: mlp ? { arch: mlp.arch, stateDim: mlp.stateDim, actionDim: mlp.actionDim, hidden: mlp.hidden } : null,
       },
     };
   }
@@ -124,6 +137,32 @@ function positionLogit(weights, features) {
   let z = Number(m.bias) || 0;
   for (let i = 0; i < features.length; i++) z += (Number(w[i]) || 0) * features[i];
   return z;
+}
+
+// MLP 价值头前向（20→24→1，与 src/v5/v71-model.js predictValue 同口径）。
+function mlpValue(mlp, f) {
+  const V = mlp.value;
+  const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+  const h = V.b1.map((b, i) => Math.tanh(b + dot(V.W1[i], f)));
+  return sigmoid(V.b2 + dot(V.W2, h));
+}
+
+// 旧 16 维原生特征：obs 可复现的 16 项与 legacy v6.4 stateFeatures 对齐；
+// SoloStone 观测不暴露己方牌表/overload，对应两项保持中性 0（与 20 维抽取器一致），
+// 因此 legacy-16 单列展示，不与 20 维模型混排。
+function legacy16Features(obs) {
+  const f20 = obsFeatures(obs || {}, 'player');
+  const f16 = f20.slice(0, 16);
+  f16[11] = 0; // overload：观测未暴露
+  f16[12] = 0; // 己方牌表质量：观测不暴露牌表
+  return f16;
+}
+
+// 局面胜率按策略模式分派：vModel 逻辑回归 / MLP 价值头 / legacy16 原生 16 维。
+function positionWinrateFor(weights, obs) {
+  const f = POLICY_MODE === 'legacy16' ? legacy16Features(obs) : obsFeatures(obs || {}, 'player');
+  if (POLICY_MODE === 'mlp' && weights.mlp) return mlpValue(weights.mlp, f);
+  return sigmoid(positionLogit(weights.model, f));
 }
 
 function actionHeuristic(a, obs) {
@@ -183,9 +222,8 @@ function evaluateBatch(req) {
   const model = weights.model || {};
   const obsList = Array.isArray(req.obs) ? req.obs : [];
   const values = obsList.map((obs) => {
-    const features = obsFeatures(obs || {}, 'player');
-    const z = positionLogit(model, features);
-    return Number(sigmoid(z).toFixed(6));
+    const wr = positionWinrateFor(weights, obs);
+    return Number(wr.toFixed(6));
   });
   return {
     id: req.id,
@@ -207,8 +245,8 @@ function decide(req) {
   const weights = currentWeights();
   const acting = req.side === 'opponent' ? 'enemy' : 'player';
   const features = obsFeatures(req.obs || {}, acting);
-  const z = positionLogit(weights.model, features);
-  const positionWinrate = sigmoid(z);
+  const positionWinrate = positionWinrateFor(weights, req.obs || {});
+  const z = POLICY_MODE === 'mlp' && weights.mlp ? 0 : positionLogit(weights.model, features);
 
   const legal = Array.isArray(req.legal) && req.legal.length
     ? req.legal

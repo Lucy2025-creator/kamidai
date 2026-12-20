@@ -63,6 +63,7 @@ const cfg = {
   policyMode: cli.policy || 'auto', // auto | vModel | policyModel
   mctsBudget: Math.max(2, Number(cli['mcts-budget'] || 8)),
   seedBase: Number(cli['seed-base'] || 7107101),
+  decksFile: cli.decks || null,
   out: cli.out || (SMOKE ? 'smoke' : 'eval'),
   saveGames: !!cli['save-games'],
   minGames: Math.max(1, Number(cli['min-games'] || 1000)),
@@ -78,7 +79,13 @@ if (cfg.games % 2 !== 0) cfg.games -= 1; // 双向换边必须成对
 cfg.pairs = cfg.games / 2;
 
 // ---------------------------------------------------------------- 牌组池
-const allDecks = (DECK_DB || []).filter((d) => d && HERO_SET.has(d.heroId) && Array.isArray(d.cards) && d.cards.length >= 20);
+let allDecks = (DECK_DB || []).filter((d) => d && HERO_SET.has(d.heroId) && Array.isArray(d.cards) && d.cards.length >= 20);
+if (cfg.decksFile) {
+  const fixed = JSON.parse(fs.readFileSync(path.resolve(ROOT, cfg.decksFile), 'utf8'));
+  const fixedIds = new Set((fixed.decks || []).map((d) => d.id));
+  allDecks = allDecks.filter((d) => fixedIds.has(d.id));
+  if (!allDecks.length) throw new Error(`固定牌组集 ${cfg.decksFile} 在 DECK_DB 中无匹配`);
+}
 if (!allDecks.length) throw new Error('DECK_DB 中无可用 11 职业牌组');
 
 // ---------------------------------------------------------------- 工具函数
@@ -213,13 +220,17 @@ function selfChecks() {
   } else {
     notes.push('隐藏信息运行时校验跳过（建局失败）');
   }
-  // 3) MLP 策略头：参数量与候选文件一致、结构维度完整（若候选含 MLP）
+  // 3) MLP 策略头：参数量与候选文件一致、结构维度完整（若候选含兼容维度 MLP）；维度不匹配时跳过 MLP，回退 head20。
   if (oursModel.policyModelMlp) {
-    const recomputed = countMlpParams(oursModel.policyModelMlp);
-    if (recomputed !== oursModel.mlpParams) throw new Error(`MLP 参数量不一致: 文件 ${oursModel.mlpParams} / 重算 ${recomputed}`);
     const pm = oursModel.policyModelMlp;
-    if (pm.stateDim !== 20 || pm.actionDim !== 16 || !pm.value || !pm.policy) throw new Error('MLP 策略头结构维度不完整');
-    notes.push(`MLP 策略头校验通过：arch=${pm.arch}，参数量 ${recomputed}，stateDim=${pm.stateDim} actionDim=${pm.actionDim} hidden=${pm.hidden}`);
+    const dimOk = pm.stateDim === 20 && pm.actionDim === 16 && pm.value && pm.policy;
+    if (dimOk) {
+      const recomputed = countMlpParams(pm);
+      if (recomputed !== oursModel.mlpParams) throw new Error(`MLP 参数量不一致: 文件 ${oursModel.mlpParams} / 重算 ${recomputed}`);
+      notes.push(`MLP 策略头校验通过：arch=${pm.arch}，参数量 ${recomputed}，stateDim=${pm.stateDim} actionDim=${pm.actionDim} hidden=${pm.hidden}`);
+    } else {
+      notes.push(`MLP 维度不兼容（stateDim=${pm.stateDim} actionDim=${pm.actionDim}），门禁前向回退 head20 LR 1-ply。`);
+    }
   }
   return notes;
 }
@@ -259,27 +270,9 @@ const { parentPort, workerData } = require('node:worker_threads');
     return rlSigmoid(z);
   }
 
-  // 模型策略：MLP 策略头真正前向（forwardPolicy）选动作；无 MLP 时退回 LR/vModel 价值 1-ply 选择
+  // 模型策略：MLP 策略头真正前向（forwardPolicy）选动作；无 MLP/维度不匹配/前向异常时退回 LR/vModel 价值 1-ply 选择
   function modelPolicy(model, mode, rng) {
-    if (model.policyModelMlp && mode === 'policyModel') {
-      const internal = { value: model.policyModelMlp.value, policy: model.policyModelMlp.policy };
-      return (st, side, rng) => {
-        if (st.winner || side !== st.active) return { type: 'end' };
-        let acts = [];
-        try { acts = eng.enumerateActions(st, side, { positions: false }); } catch (e) { acts = []; }
-        if (!acts.length) { try { return quickPolicyAction(st, side, rng); } catch (e) { return { type: 'end' }; } }
-        const f = stateFeatures(st, side);
-        const af = acts.map((a) => mv.actionVector(st, side, a));
-        let probs;
-        try { ({ probs } = mv.forwardPolicy(internal, f, af)); }
-        catch (e) { probs = acts.map(() => 1 / acts.length); }
-        let best = 0, bestS = -1e18;
-        for (let i = 0; i < acts.length; i++) { const s = probs[i] + (rng() - 0.5) * 0.03; if (s > bestS) { bestS = s; best = i; } }
-        return acts[best];
-      };
-    }
-    const m = mode === 'policyModel' && model.policyModel ? model.policyModel : model.vModel;
-    return (st, side, rng) => {
+    const lrSelector = (st, side, rng) => {
       if (st.winner || side !== st.active) return { type: 'end' };
       let primary;
       try { primary = quickPolicyAction(st, side, rng); } catch (e) { primary = { type: 'end' }; }
@@ -288,6 +281,7 @@ const { parentPort, workerData } = require('node:worker_threads');
       if (!acts.length) return primary;
       const cands = [primary];
       for (const a of acts) { if (cands.length >= 4) break; cands.push(a); }
+      const m = model.vModel;
       let best = primary, bestS = -1e9;
       for (const c of cands) {
         let cl;
@@ -300,6 +294,26 @@ const { parentPort, workerData } = require('node:worker_threads');
       }
       return best;
     };
+    const pm = model.policyModelMlp;
+    const dimOk = pm && pm.stateDim === mv.STATE_DIM && pm.actionDim === mv.ACTION_DIM;
+    if (pm && mode === 'policyModel' && dimOk) {
+      const internal = { value: pm.value, policy: pm.policy };
+      return (st, side, rng) => {
+        if (st.winner || side !== st.active) return { type: 'end' };
+        let acts = [];
+        try { acts = eng.enumerateActions(st, side, { positions: false }); } catch (e) { acts = []; }
+        if (!acts.length) { try { return quickPolicyAction(st, side, rng); } catch (e) { return { type: 'end' }; } }
+        const f = stateFeatures(st, side);
+        const af = acts.map((a) => mv.actionVector(st, side, a));
+        let probs;
+        try { ({ probs } = mv.forwardPolicy(internal, f, af)); }
+        catch (e) { return lrSelector(st, side, rng); }
+        let best = 0, bestS = -1e18;
+        for (let i = 0; i < acts.length; i++) { const s = probs[i] + (rng() - 0.5) * 0.03; if (s > bestS) { bestS = s; best = i; } }
+        return acts[best];
+      };
+    }
+    return lrSelector;
   }
 
   function botPolicy(name, budget) {

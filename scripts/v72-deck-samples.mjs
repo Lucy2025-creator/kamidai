@@ -60,6 +60,21 @@ export const ORIGINAL_ALLOWED = new Set(
   ORIGINAL_SIGS.filter((d) => !ORIGINAL_HELD_OUT.has(d.id)).map((d) => d.id),
 );
 
+/** 读取文件头部若干 MB 的完整行（避免生产 deck-obs.jsonl 增长到 >512MB 时 readFileSync 触发 ERR_STRING_TOO_LONG）。 */
+function readHeadLines(file, maxBytes = 24 * 1024 * 1024) {
+  const fd = fs.openSync(file, 'r');
+  try {
+    const size = fs.fstatSync(fd).size;
+    const len = Math.min(size, maxBytes);
+    const buf = Buffer.allocUnsafe(len);
+    fs.readSync(fd, buf, 0, len, 0);
+    let s = buf.toString('utf8');
+    const cut = s.lastIndexOf('\n');
+    if (cut >= 0) s = s.slice(0, cut);
+    return s.split('\n');
+  } finally { fs.closeSync(fd); }
+}
+
 /** 真实 SoloStone 隐藏信息样本：obs × truth 按 gameId 关联去重。 */
 export function loadSoloSamples() {
   const obsFile = path.join(ROOT, 'training', 'v71', 'solo', 'deck-obs.jsonl');
@@ -75,7 +90,7 @@ export function loadSoloSamples() {
   }
   const out = [];
   if (!fs.existsSync(obsFile)) return out;
-  for (const l of fs.readFileSync(obsFile, 'utf8').split('\n')) {
+  for (const l of readHeadLines(obsFile)) {
     if (!l.trim()) continue;
     let j; try { j = JSON.parse(l); } catch (e) { continue; }
     if (!j || !j.gameId) continue;

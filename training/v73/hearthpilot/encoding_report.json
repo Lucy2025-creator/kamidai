@@ -1,0 +1,560 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "device": "cpu",
+    "note": "CPU torch 2.15.0+cpu；未使用 CUDA。"
+  },
+  "checkpoints": [
+    {
+      "name": "hearthpilot-r12-eotv3-18k.pt",
+      "sizeMB": 52.19,
+      "sha256": "fcae5f18b7381193c7e41c948f5145033ce35684bcf27d3c5e59f458768bc76a",
+      "officialReconstruct": true,
+      "config": {
+        "sem_dim": 256,
+        "emb_dim": 256,
+        "d_model": 256,
+        "n_heads": 8,
+        "ffn_dim": 1024,
+        "history_layers": 3,
+        "state_layers": 3,
+        "n_plan_tokens": 2,
+        "policy_hidden": 256,
+        "value_hidden": 192,
+        "dropout": 0.1,
+        "value_dropout": 0.3,
+        "max_events": 256,
+        "dense_dim": 128,
+        "tok_attr_dim": 44,
+        "max_comp": 6,
+        "event_delta_dim": 6,
+        "ev_type_vocab": 16,
+        "use_omniscient_critic": true,
+        "arch_version": 3,
+        "use_delta_head": true,
+        "delta_arch": 2,
+        "mask_eot_dead_features": true,
+        "use_clock_head": false,
+        "history_mode": "none",
+        "eot_mask_version": 3
+      },
+      "vocabSize": 11084,
+      "paramCount": 10762637
+    },
+    {
+      "name": "hearthpilot-r12a-eotv3-mild-18k.pt",
+      "sizeMB": 52.19,
+      "sha256": "8409979e1b591e2bf92ecdcc135c8001a41d40419eb18275805179e3caa4022a",
+      "officialReconstruct": true,
+      "config": {
+        "sem_dim": 256,
+        "emb_dim": 256,
+        "d_model": 256,
+        "n_heads": 8,
+        "ffn_dim": 1024,
+        "history_layers": 3,
+        "state_layers": 3,
+        "n_plan_tokens": 2,
+        "policy_hidden": 256,
+        "value_hidden": 192,
+        "dropout": 0.1,
+        "value_dropout": 0.3,
+        "max_events": 256,
+        "dense_dim": 128,
+        "tok_attr_dim": 44,
+        "max_comp": 6,
+        "event_delta_dim": 6,
+        "ev_type_vocab": 16,
+        "use_omniscient_critic": true,
+        "arch_version": 3,
+        "use_delta_head": true,
+        "delta_arch": 2,
+        "mask_eot_dead_features": true,
+        "use_clock_head": false,
+        "history_mode": "none",
+        "eot_mask_version": 3
+      },
+      "vocabSize": 11084,
+      "paramCount": 10762637
+    },
+    {
+      "name": "hearthpilot-v6-3722-baseline.pt",
+      "sizeMB": 52.17,
+      "sha256": "35bcf09e9d8e83cb151f7398e043521e77b63fc31a46d99a07628414481564a5",
+      "officialReconstruct": true,
+      "config": {
+        "sem_dim": 256,
+        "emb_dim": 256,
+        "d_model": 256,
+        "n_heads": 8,
+        "ffn_dim": 1024,
+        "history_layers": 3,
+        "state_layers": 3,
+        "n_plan_tokens": 2,
+        "policy_hidden": 256,
+        "value_hidden": 192,
+        "dropout": 0.1,
+        "value_dropout": 0.3,
+        "max_events": 256,
+        "dense_dim": 128,
+        "tok_attr_dim": 44,
+        "max_comp": 6,
+        "event_delta_dim": 6,
+        "ev_type_vocab": 16,
+        "use_omniscient_critic": true,
+        "arch_version": 3,
+        "use_delta_head": true,
+        "delta_arch": 2,
+        "mask_eot_dead_features": true,
+        "use_clock_head": false,
+        "history_mode": "full",
+        "eot_mask_version": 1
+      },
+      "vocabSize": 11076,
+      "paramCount": 10760589
+    }
+  ],
+  "referenceForward": [
+    {
+      "value": 0.793771,
+      "scoreMean": -2.374785,
+      "scoreMax": -1.724134,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 2,
+      "numTokens": 8,
+      "elapsedMs": 111.612
+    },
+    {
+      "value": 0.714006,
+      "scoreMean": -3.81271,
+      "scoreMax": -3.81271,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 1,
+      "numTokens": 10,
+      "elapsedMs": 212.678
+    },
+    {
+      "value": -1.284677,
+      "scoreMean": -4.179011,
+      "scoreMax": -2.097313,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 3,
+      "numTokens": 13,
+      "elapsedMs": 235.182
+    },
+    {
+      "value": -1.651087,
+      "scoreMean": -4.533753,
+      "scoreMax": 4.489469,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 6,
+      "numTokens": 13,
+      "elapsedMs": 187.325
+    },
+    {
+      "value": -1.280642,
+      "scoreMean": -3.421976,
+      "scoreMax": -3.057268,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 2,
+      "numTokens": 16,
+      "elapsedMs": 84.889
+    },
+    {
+      "value": -0.902068,
+      "scoreMean": -6.946938,
+      "scoreMax": 0.187898,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 4,
+      "numTokens": 16,
+      "elapsedMs": 128.273
+    },
+    {
+      "value": -1.339734,
+      "scoreMean": -0.804194,
+      "scoreMax": 2.302621,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 2,
+      "numTokens": 19,
+      "elapsedMs": 298.077
+    },
+    {
+      "value": -1.146546,
+      "scoreMean": -4.180979,
+      "scoreMax": -4.180979,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 1,
+      "numTokens": 19,
+      "elapsedMs": 353.963
+    },
+    {
+      "value": 0.271251,
+      "scoreMean": -3.532381,
+      "scoreMax": 1.96819,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 6,
+      "numTokens": 21,
+      "elapsedMs": 1183.41
+    },
+    {
+      "value": 0.758737,
+      "scoreMean": -6.151549,
+      "scoreMax": -6.151549,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 1,
+      "numTokens": 21,
+      "elapsedMs": 831.92
+    },
+    {
+      "value": -1.061411,
+      "scoreMean": 2.213181,
+      "scoreMax": 4.759119,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 7,
+      "numTokens": 20,
+      "elapsedMs": 1031.178
+    },
+    {
+      "value": -0.934695,
+      "scoreMean": -1.046156,
+      "scoreMax": 0.77604,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 5,
+      "numTokens": 23,
+      "elapsedMs": 756.998
+    },
+    {
+      "value": -0.886482,
+      "scoreMean": 0.350729,
+      "scoreMax": 3.288187,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 4,
+      "numTokens": 24,
+      "elapsedMs": 76.116
+    },
+    {
+      "value": -0.903299,
+      "scoreMean": -1.00506,
+      "scoreMax": 0.508456,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 3,
+      "numTokens": 24,
+      "elapsedMs": 57.164
+    },
+    {
+      "value": -0.822152,
+      "scoreMean": -2.810512,
+      "scoreMax": -0.830657,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 2,
+      "numTokens": 24,
+      "elapsedMs": 237.104
+    },
+    {
+      "value": -0.930765,
+      "scoreMean": -4.815649,
+      "scoreMax": -4.815649,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 1,
+      "numTokens": 24,
+      "elapsedMs": 208.037
+    },
+    {
+      "value": 0.473477,
+      "scoreMean": -3.239736,
+      "scoreMax": 4.915233,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 10,
+      "numTokens": 26,
+      "elapsedMs": 241.522
+    },
+    {
+      "value": 0.283302,
+      "scoreMean": -2.210444,
+      "scoreMax": -0.250724,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 2,
+      "numTokens": 27,
+      "elapsedMs": 510.704
+    },
+    {
+      "value": 0.792444,
+      "scoreMean": -5.865507,
+      "scoreMax": -5.865507,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 1,
+      "numTokens": 28,
+      "elapsedMs": 289.487
+    },
+    {
+      "value": -0.790889,
+      "scoreMean": 1.04684,
+      "scoreMax": 3.31089,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 11,
+      "numTokens": 26,
+      "elapsedMs": 326.255
+    },
+    {
+      "value": -0.824474,
+      "scoreMean": -1.025404,
+      "scoreMax": 0.840576,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 5,
+      "numTokens": 24,
+      "elapsedMs": 90.266
+    },
+    {
+      "value": -0.946501,
+      "scoreMean": -1.285896,
+      "scoreMax": 1.681559,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 4,
+      "numTokens": 25,
+      "elapsedMs": 85.566
+    },
+    {
+      "value": -0.975571,
+      "scoreMean": -2.109642,
+      "scoreMax": 0.711101,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 3,
+      "numTokens": 25,
+      "elapsedMs": 87.263
+    },
+    {
+      "value": -0.667455,
+      "scoreMean": -2.954414,
+      "scoreMax": -2.19204,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 2,
+      "numTokens": 25,
+      "elapsedMs": 462.703
+    }
+  ],
+  "encodedForward": [
+    {
+      "model": "hearthpilot-r12-eotv3-18k.pt",
+      "value": 0.206912,
+      "scoreMean": -2.104321,
+      "scoreMax": 2.501538,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 4,
+      "numTokens": 8,
+      "elapsedMs": 95.292,
+      "maskedChannels": [
+        "own_deck_remaining_ids (only DeckCount available)",
+        "deathrattle / battlecry / spell_school / has_parts on tokens",
+        "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+        "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+        "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)"
+      ]
+    },
+    {
+      "model": "hearthpilot-r12a-eotv3-mild-18k.pt",
+      "value": 0.201971,
+      "scoreMean": -2.286888,
+      "scoreMax": 2.260714,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 4,
+      "numTokens": 8,
+      "elapsedMs": 308.482,
+      "maskedChannels": [
+        "own_deck_remaining_ids (only DeckCount available)",
+        "deathrattle / battlecry / spell_school / has_parts on tokens",
+        "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+        "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+        "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)"
+      ]
+    },
+    {
+      "model": "hearthpilot-v6-3722-baseline.pt",
+      "value": 0.362264,
+      "scoreMean": -2.043712,
+      "scoreMax": 2.177222,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 4,
+      "numTokens": 8,
+      "elapsedMs": 2057.987,
+      "maskedChannels": [
+        "own_deck_remaining_ids (only DeckCount available)",
+        "deathrattle / battlecry / spell_school / has_parts on tokens",
+        "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+        "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+        "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)"
+      ]
+    }
+  ],
+  "realObsForward": [
+    {
+      "model": "hearthpilot-r12-eotv3-18k.pt",
+      "value": 0.330362,
+      "scoreMean": -0.765427,
+      "scoreMax": -0.308434,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 4,
+      "numTokens": 11,
+      "elapsedMs": 647.177,
+      "maskedChannels": [
+        "own_deck_remaining_ids (only DeckCount available)",
+        "deathrattle / battlecry / spell_school / has_parts on tokens",
+        "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+        "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+        "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)"
+      ]
+    },
+    {
+      "model": "hearthpilot-r12a-eotv3-mild-18k.pt",
+      "value": 0.26629,
+      "scoreMean": -0.585319,
+      "scoreMax": -0.335794,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 4,
+      "numTokens": 11,
+      "elapsedMs": 222.438,
+      "maskedChannels": [
+        "own_deck_remaining_ids (only DeckCount available)",
+        "deathrattle / battlecry / spell_school / has_parts on tokens",
+        "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+        "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+        "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)"
+      ]
+    },
+    {
+      "model": "hearthpilot-v6-3722-baseline.pt",
+      "value": -0.147244,
+      "scoreMean": -0.069267,
+      "scoreMax": 1.32232,
+      "finiteValue": true,
+      "finiteScores": true,
+      "numActions": 4,
+      "numTokens": 11,
+      "elapsedMs": 118.942,
+      "maskedChannels": [
+        "own_deck_remaining_ids (only DeckCount available)",
+        "deathrattle / battlecry / spell_school / has_parts on tokens",
+        "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+        "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+        "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)"
+      ]
+    }
+  ],
+  "bridgeE2E": {
+    "ok": true,
+    "replies": [
+      {
+        "index": 0,
+        "scores": [
+          2.501538,
+          -5.136154,
+          0.68762,
+          -6.470286
+        ],
+        "value": 0.206912,
+        "numActions": 4,
+        "model": "hearthpilot-r12-eotv3-18k.pt",
+        "errors": [],
+        "maskedChannels": [
+          "own_deck_remaining_ids (only DeckCount available)",
+          "deathrattle / battlecry / spell_school / has_parts on tokens",
+          "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+          "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+          "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)"
+        ]
+      },
+      {
+        "index": 0,
+        "scores": [
+          2.260714,
+          -5.417994,
+          0.414808,
+          -6.405081
+        ],
+        "value": 0.201971,
+        "numActions": 4,
+        "model": "hearthpilot-r12a-eotv3-mild-18k.pt",
+        "errors": [],
+        "maskedChannels": [
+          "own_deck_remaining_ids (only DeckCount available)",
+          "deathrattle / battlecry / spell_school / has_parts on tokens",
+          "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+          "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+          "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)"
+        ]
+      },
+      {
+        "index": 0,
+        "scores": [
+          2.177222,
+          -5.353507,
+          -0.633664,
+          -4.364901
+        ],
+        "value": 0.362264,
+        "numActions": 4,
+        "model": "hearthpilot-v6-3722-baseline.pt",
+        "errors": [],
+        "maskedChannels": [
+          "own_deck_remaining_ids (only DeckCount available)",
+          "deathrattle / battlecry / spell_school / has_parts on tokens",
+          "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+          "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+          "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)"
+        ]
+      }
+    ]
+  },
+  "referenceStepCount": 24,
+  "realObsSource": "obs-b0000000.jsonl",
+  "timing": {
+    "referenceForward": {
+      "decisions": 24,
+      "meanMs": 336.987,
+      "medianMs": 236.143,
+      "maxMs": 1183.41
+    },
+    "encodedForward": {
+      "decisions": 3,
+      "meanMs": 820.587,
+      "medianMs": 308.482,
+      "maxMs": 2057.987
+    },
+    "realObsForward": {
+      "decisions": 3,
+      "meanMs": 329.519,
+      "medianMs": 222.438,
+      "maxMs": 647.177
+    }
+  }
+}

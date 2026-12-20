@@ -1,0 +1,5205 @@
+{
+  "schema": 2,
+  "suite": "classic",
+  "ourPolicy": "model",
+  "opponent": "mcts",
+  "ourPolicyNote": "model 策略经 ModelBridge 长驻 Node 子进程（scripts/v71-hsbench-model.mjs）做真实模型评分；决策明细含候选评分/深度/宽度/推演数/耗时。",
+  "games": 512,
+  "wins": 439,
+  "losses": 72,
+  "draws": 1,
+  "winrate": 0.8584,
+  "ci95Lower": 0.8255,
+  "ci95Upper": 0.8859,
+  "avgTurns": 22.39,
+  "avgDecisionMs": 27.033,
+  "workers": 4,
+  "seedStart": 73000,
+  "pairs": true,
+  "decks": [
+    "mage",
+    "warrior",
+    "priest",
+    "mage-frost",
+    "warrior-control",
+    "priest-combo",
+    "paladin",
+    "paladin-control"
+  ],
+  "failures": 0,
+  "wallSeconds": 285.229,
+  "model": {
+    "decisions": 21875,
+    "failures": 0,
+    "weightsVersion": "v6.4",
+    "avgWidth": 9.726,
+    "avgDepth": 1,
+    "avgRollouts": 9.726,
+    "avgElapsedMs": 1.033,
+    "sampleDecision": {
+      "width": 27,
+      "depth": 1,
+      "rollouts": 27,
+      "elapsedMs": 1,
+      "weightsVersion": "v6.4",
+      "weights": {
+        "available": true,
+        "version": "v6.4",
+        "trainedAt": null,
+        "tag": "v6.4-release",
+        "generations": null,
+        "games": null,
+        "samples": null,
+        "finalLogloss": null,
+        "policyModel": null
+      }
+    }
+  },
+  "matchups": [
+    {
+      "deckA": "mage",
+      "deckB": "mage",
+      "seed": 73000,
+      "seat": 1,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 104,
+      "decisionMs": 101.38518653846154
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage",
+      "seed": 73000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 86,
+      "decisionMs": 58.2312488372093
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage",
+      "seed": 73001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 73,
+      "decisionMs": 41.34292876712329
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage",
+      "seed": 73001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 42,
+      "decisionMs": 24.51062619047619
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage",
+      "seed": 73002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 47,
+      "decisionMs": 27.725987234042552
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage",
+      "seed": 73002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 72,
+      "decisionMs": 24.86337361111111
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage",
+      "seed": 73003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 42,
+      "decisionMs": 23.900650000000002
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage",
+      "seed": 73003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 62,
+      "decisionMs": 24.612688709677418
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage-frost",
+      "seed": 76000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 71,
+      "decisionMs": 31.543745070422535
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage-frost",
+      "seed": 76000,
+      "seat": 2,
+      "winner": 1,
+      "turns": 40,
+      "decisions": 128,
+      "decisionMs": 29.45862734375
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage-frost",
+      "seed": 76001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 75,
+      "decisionMs": 40.456302666666666
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage-frost",
+      "seed": 76001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 72,
+      "decisionMs": 35.34710138888889
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage-frost",
+      "seed": 76002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 68,
+      "decisionMs": 24.83051911764706
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage-frost",
+      "seed": 76002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 53,
+      "decisionMs": 25.748215094339624
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage-frost",
+      "seed": 76003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 48,
+      "decisionMs": 25.730839583333335
+    },
+    {
+      "deckA": "mage",
+      "deckB": "mage-frost",
+      "seed": 76003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 105,
+      "decisionMs": 29.274982857142856
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin",
+      "seed": 79000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 37,
+      "decisionMs": 24.478483783783783
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin",
+      "seed": 79000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 36,
+      "decisions": 143,
+      "decisionMs": 25.290804895104895
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin",
+      "seed": 79001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 44,
+      "decisionMs": 30.647620454545457
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin",
+      "seed": 79001,
+      "seat": 2,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 64,
+      "decisionMs": 27.4804296875
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin",
+      "seed": 79002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 74,
+      "decisionMs": 27.226014864864865
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin",
+      "seed": 79002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 100,
+      "decisionMs": 26.591377
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin",
+      "seed": 79003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 45,
+      "decisionMs": 20.888391111111112
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin",
+      "seed": 79003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 65,
+      "decisionMs": 33.85250769230769
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin-control",
+      "seed": 80000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 44,
+      "decisionMs": 17.275797727272728
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin-control",
+      "seed": 80000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 68,
+      "decisionMs": 24.156117647058824
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin-control",
+      "seed": 80001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 74,
+      "decisionMs": 15.050082432432434
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin-control",
+      "seed": 80001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 92,
+      "decisionMs": 25.602343478260867
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin-control",
+      "seed": 80002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 95,
+      "decisionMs": 26.56517789473684
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin-control",
+      "seed": 80002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 77,
+      "decisionMs": 23.705983116883115
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin-control",
+      "seed": 80003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 51,
+      "decisionMs": 19.095074509803922
+    },
+    {
+      "deckA": "mage",
+      "deckB": "paladin-control",
+      "seed": 80003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 89,
+      "decisionMs": 25.95823033707865
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest",
+      "seed": 75000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 68,
+      "decisionMs": 32.826750000000004
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest",
+      "seed": 75000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 12,
+      "decisions": 33,
+      "decisionMs": 23.209884848484847
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest",
+      "seed": 75001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 73,
+      "decisionMs": 40.28639726027397
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest",
+      "seed": 75001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 49,
+      "decisionMs": 28.162873469387755
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest",
+      "seed": 75002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 59,
+      "decisionMs": 24.06833220338983
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest",
+      "seed": 75002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 64,
+      "decisionMs": 37.784425
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest",
+      "seed": 75003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 33,
+      "decisionMs": 26.643036363636362
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest",
+      "seed": 75003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 65,
+      "decisionMs": 30.560299999999998
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest-combo",
+      "seed": 78000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 54,
+      "decisionMs": 15.625311111111111
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest-combo",
+      "seed": 78000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 50,
+      "decisionMs": 18.26968
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest-combo",
+      "seed": 78001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 82,
+      "decisionMs": 25.294051219512195
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest-combo",
+      "seed": 78001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 38,
+      "decisions": 127,
+      "decisionMs": 25.693362992125984
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest-combo",
+      "seed": 78002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 75,
+      "decisionMs": 23.27846
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest-combo",
+      "seed": 78002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 115,
+      "decisionMs": 30.079165217391303
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest-combo",
+      "seed": 78003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 65,
+      "decisionMs": 21.657036923076923
+    },
+    {
+      "deckA": "mage",
+      "deckB": "priest-combo",
+      "seed": 78003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 96,
+      "decisionMs": 22.188602083333333
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior",
+      "seed": 74000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 62,
+      "decisionMs": 27.32410322580645
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior",
+      "seed": 74000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 10,
+      "decisions": 35,
+      "decisionMs": 28.042634285714286
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior",
+      "seed": 74001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 48,
+      "decisionMs": 37.526435416666665
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior",
+      "seed": 74001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 99,
+      "decisionMs": 23.44699292929293
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior",
+      "seed": 74002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 85,
+      "decisionMs": 25.741543529411764
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior",
+      "seed": 74002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 97,
+      "decisionMs": 23.00468556701031
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior",
+      "seed": 74003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 37,
+      "decisions": 144,
+      "decisionMs": 31.261188194444443
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior",
+      "seed": 74003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 123,
+      "decisionMs": 21.164861788617884
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior-control",
+      "seed": 77000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 97,
+      "decisionMs": 18.86221237113402
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior-control",
+      "seed": 77000,
+      "seat": 2,
+      "winner": 0,
+      "turns": 19,
+      "decisions": 67,
+      "decisionMs": 29.190122388059702
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior-control",
+      "seed": 77001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 50,
+      "decisionMs": 14.281006
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior-control",
+      "seed": 77001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 65,
+      "decisionMs": 13.671704615384614
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior-control",
+      "seed": 77002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 43,
+      "decisionMs": 17.08780465116279
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior-control",
+      "seed": 77002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 63,
+      "decisionMs": 18.994699999999998
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior-control",
+      "seed": 77003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 58,
+      "decisionMs": 28.015675862068967
+    },
+    {
+      "deckA": "mage",
+      "deckB": "warrior-control",
+      "seed": 77003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 89,
+      "decisionMs": 20.76892808988764
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage",
+      "seed": 97000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 31,
+      "decisions": 108,
+      "decisionMs": 24.659550925925924
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage",
+      "seed": 97000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 69,
+      "decisionMs": 22.089371014492755
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage",
+      "seed": 97001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 51,
+      "decisionMs": 24.018198039215687
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage",
+      "seed": 97001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 66,
+      "decisionMs": 18.27455
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage",
+      "seed": 97002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 66,
+      "decisionMs": 20.217134848484847
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage",
+      "seed": 97002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 100,
+      "decisionMs": 23.250506
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage",
+      "seed": 97003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 68,
+      "decisionMs": 26.742813235294115
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage",
+      "seed": 97003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 81,
+      "decisionMs": 18.65277037037037
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage-frost",
+      "seed": 100000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 48,
+      "decisionMs": 22.788208333333333
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage-frost",
+      "seed": 100000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 107,
+      "decisionMs": 36.26268598130841
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage-frost",
+      "seed": 100001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 85,
+      "decisionMs": 27.377158823529413
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage-frost",
+      "seed": 100001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 36,
+      "decisions": 97,
+      "decisionMs": 26.433490721649484
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage-frost",
+      "seed": 100002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 54,
+      "decisionMs": 21.814751851851852
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage-frost",
+      "seed": 100002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 65,
+      "decisionMs": 24.47877076923077
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage-frost",
+      "seed": 100003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 56,
+      "decisionMs": 22.066857142857142
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "mage-frost",
+      "seed": 100003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 84,
+      "decisionMs": 26.045561904761907
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin",
+      "seed": 103000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 109,
+      "decisionMs": 47.695424770642205
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin",
+      "seed": 103000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 106,
+      "decisionMs": 32.01983773584906
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin",
+      "seed": 103001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 53,
+      "decisionMs": 36.38635471698113
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin",
+      "seed": 103001,
+      "seat": 2,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 78,
+      "decisionMs": 35.36250384615384
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin",
+      "seed": 103002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 37,
+      "decisionMs": 31.275083783783785
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin",
+      "seed": 103002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 114,
+      "decisionMs": 31.386890350877195
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin",
+      "seed": 103003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 80,
+      "decisionMs": 31.7142625
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin",
+      "seed": 103003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 84,
+      "decisionMs": 27.046213095238095
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin-control",
+      "seed": 104000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 31,
+      "decisions": 102,
+      "decisionMs": 32.50324411764706
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin-control",
+      "seed": 104000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 58,
+      "decisionMs": 22.15708275862069
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin-control",
+      "seed": 104001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 78,
+      "decisionMs": 30.813252564102566
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin-control",
+      "seed": 104001,
+      "seat": 2,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 99,
+      "decisionMs": 33.08671313131313
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin-control",
+      "seed": 104002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 46,
+      "decisionMs": 24.040204347826087
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin-control",
+      "seed": 104002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 65,
+      "decisionMs": 34.62138461538461
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin-control",
+      "seed": 104003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 31,
+      "decisions": 98,
+      "decisionMs": 31.3867193877551
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "paladin-control",
+      "seed": 104003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 91,
+      "decisionMs": 22.37722967032967
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest",
+      "seed": 99000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 46,
+      "decisionMs": 13.53112608695652
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest",
+      "seed": 99000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 52,
+      "decisionMs": 26.845148076923074
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest",
+      "seed": 99001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 71,
+      "decisionMs": 19.33851267605634
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest",
+      "seed": 99001,
+      "seat": 2,
+      "winner": 1,
+      "turns": 33,
+      "decisions": 117,
+      "decisionMs": 18.76976239316239
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest",
+      "seed": 99002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 82,
+      "decisionMs": 17.423396341463413
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest",
+      "seed": 99002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 104,
+      "decisionMs": 19.215902884615385
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest",
+      "seed": 99003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 33,
+      "decisions": 114,
+      "decisionMs": 18.490669298245614
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest",
+      "seed": 99003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 58,
+      "decisionMs": 16.341403448275862
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest-combo",
+      "seed": 102000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 96,
+      "decisionMs": 31.06145104166667
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest-combo",
+      "seed": 102000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 51,
+      "decisionMs": 28.55104901960784
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest-combo",
+      "seed": 102001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 85,
+      "decisionMs": 28.885537647058825
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest-combo",
+      "seed": 102001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 52,
+      "decisionMs": 26.92091346153846
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest-combo",
+      "seed": 102002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 88,
+      "decisionMs": 33.913373863636366
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest-combo",
+      "seed": 102002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 87,
+      "decisionMs": 42.6850275862069
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest-combo",
+      "seed": 102003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 54,
+      "decisionMs": 39.113364814814815
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "priest-combo",
+      "seed": 102003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 88,
+      "decisionMs": 38.05496022727272
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior",
+      "seed": 98000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 62,
+      "decisionMs": 28.237067741935483
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior",
+      "seed": 98000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 38,
+      "decisions": 144,
+      "decisionMs": 23.66243888888889
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior",
+      "seed": 98001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 45,
+      "decisionMs": 14.925522222222222
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior",
+      "seed": 98001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 77,
+      "decisionMs": 23.74498961038961
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior",
+      "seed": 98002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 108,
+      "decisionMs": 35.23745
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior",
+      "seed": 98002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 68,
+      "decisionMs": 17.107260294117648
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior",
+      "seed": 98003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 59,
+      "decisionMs": 19.10975254237288
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior",
+      "seed": 98003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 73,
+      "decisionMs": 21.003301369863014
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior-control",
+      "seed": 101000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 76,
+      "decisionMs": 54.510639473684215
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior-control",
+      "seed": 101000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 60,
+      "decisionMs": 25.909603333333333
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior-control",
+      "seed": 101001,
+      "seat": 1,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 111,
+      "decisionMs": 29.76935225225225
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior-control",
+      "seed": 101001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 58,
+      "decisionMs": 31.00672586206897
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior-control",
+      "seed": 101002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 49,
+      "decisionMs": 17.90284081632653
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior-control",
+      "seed": 101002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 72,
+      "decisionMs": 32.79449027777778
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior-control",
+      "seed": 101003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 48,
+      "decisionMs": 32.01362708333333
+    },
+    {
+      "deckA": "mage-frost",
+      "deckB": "warrior-control",
+      "seed": 101003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 38,
+      "decisions": 127,
+      "decisionMs": 27.60717716535433
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage",
+      "seed": 121000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 88,
+      "decisionMs": 114.92984318181817
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage",
+      "seed": 121000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 45,
+      "decisionMs": 65.2330311111111
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage",
+      "seed": 121001,
+      "seat": 1,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 120,
+      "decisionMs": 39.23185
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage",
+      "seed": 121001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 111,
+      "decisionMs": 30.15605945945946
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage",
+      "seed": 121002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 110,
+      "decisionMs": 23.190495454545452
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage",
+      "seed": 121002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 94,
+      "decisionMs": 22.926563829787238
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage",
+      "seed": 121003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 115,
+      "decisionMs": 25.096830434782607
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage",
+      "seed": 121003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 70,
+      "decisionMs": 30.233035714285716
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage-frost",
+      "seed": 124000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 100,
+      "decisionMs": 20.915193
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage-frost",
+      "seed": 124000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 50,
+      "decisionMs": 19.355193999999997
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage-frost",
+      "seed": 124001,
+      "seat": 1,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 91,
+      "decisionMs": 25.844823076923078
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage-frost",
+      "seed": 124001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 84,
+      "decisionMs": 21.296201190476193
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage-frost",
+      "seed": 124002,
+      "seat": 1,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 117,
+      "decisionMs": 19.979341025641023
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage-frost",
+      "seed": 124002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 36,
+      "decisionMs": 17.798244444444446
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage-frost",
+      "seed": 124003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 39,
+      "decisionMs": 22.929764102564103
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "mage-frost",
+      "seed": 124003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 72,
+      "decisionMs": 21.1406375
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin",
+      "seed": 127000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 47,
+      "decisionMs": 19.12026808510638
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin",
+      "seed": 127000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 137,
+      "decisionMs": 22.694295620437956
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin",
+      "seed": 127001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 37,
+      "decisionMs": 23.572275675675677
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin",
+      "seed": 127001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 50,
+      "decisionMs": 15.934908
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin",
+      "seed": 127002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 53,
+      "decisionMs": 25.573335849056605
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin",
+      "seed": 127002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 94,
+      "decisionMs": 20.095175531914894
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin",
+      "seed": 127003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 49,
+      "decisionMs": 21.248924489795918
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin",
+      "seed": 127003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 114,
+      "decisionMs": 22.846927192982456
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin-control",
+      "seed": 128000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 35,
+      "decisions": 132,
+      "decisionMs": 21.734061363636364
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin-control",
+      "seed": 128000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 135,
+      "decisionMs": 28.128405925925925
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin-control",
+      "seed": 128001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 42,
+      "decisionMs": 11.329990476190476
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin-control",
+      "seed": 128001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 69,
+      "decisionMs": 32.368463768115944
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin-control",
+      "seed": 128002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 11,
+      "decisions": 31,
+      "decisionMs": 22.426025806451616
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin-control",
+      "seed": 128002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 96,
+      "decisionMs": 33.060914583333336
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin-control",
+      "seed": 128003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 118,
+      "decisionMs": 31.056427966101694
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "paladin-control",
+      "seed": 128003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 66,
+      "decisionMs": 32.15099242424242
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest",
+      "seed": 123000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 67,
+      "decisionMs": 28.907659701492538
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest",
+      "seed": 123000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 45,
+      "decisionMs": 32.740517777777775
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest",
+      "seed": 123001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 79,
+      "decisionMs": 37.71414430379747
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest",
+      "seed": 123001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 100,
+      "decisionMs": 38.105548
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest",
+      "seed": 123002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 11,
+      "decisions": 27,
+      "decisionMs": 18.93861111111111
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest",
+      "seed": 123002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 62,
+      "decisionMs": 27.83880483870968
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest",
+      "seed": 123003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 128,
+      "decisionMs": 32.93799375
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest",
+      "seed": 123003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 76,
+      "decisionMs": 39.52266052631579
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest-combo",
+      "seed": 126000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 111,
+      "decisionMs": 23.037406306306305
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest-combo",
+      "seed": 126000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 134,
+      "decisionMs": 24.158616417910448
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest-combo",
+      "seed": 126001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 11,
+      "decisions": 30,
+      "decisionMs": 16.518633333333334
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest-combo",
+      "seed": 126001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 91,
+      "decisionMs": 27.653465934065935
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest-combo",
+      "seed": 126002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 56,
+      "decisionMs": 27.065653571428573
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest-combo",
+      "seed": 126002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 69,
+      "decisionMs": 24.984485507246376
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest-combo",
+      "seed": 126003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 114,
+      "decisionMs": 28.98376403508772
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "priest-combo",
+      "seed": 126003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 44,
+      "decisionMs": 26.157768181818184
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior",
+      "seed": 122000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 72,
+      "decisionMs": 33.393140277777775
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior",
+      "seed": 122000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 44,
+      "decisions": 139,
+      "decisionMs": 28.39777841726619
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior",
+      "seed": 122001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 45,
+      "decisionMs": 19.04675333333333
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior",
+      "seed": 122001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 95,
+      "decisionMs": 28.848733684210526
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior",
+      "seed": 122002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 60,
+      "decisionMs": 19.312108333333335
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior",
+      "seed": 122002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 115,
+      "decisionMs": 31.3905
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior",
+      "seed": 122003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 48,
+      "decisionMs": 29.31057291666667
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior",
+      "seed": 122003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 52,
+      "decisionMs": 26.148300000000003
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior-control",
+      "seed": 125000,
+      "seat": 1,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 86,
+      "decisionMs": 17.016748837209303
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior-control",
+      "seed": 125000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 12,
+      "decisions": 35,
+      "decisionMs": 16.173457142857142
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior-control",
+      "seed": 125001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 43,
+      "decisionMs": 18.569367441860464
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior-control",
+      "seed": 125001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 105,
+      "decisionMs": 16.14054761904762
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior-control",
+      "seed": 125002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 42,
+      "decisionMs": 22.28915238095238
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior-control",
+      "seed": 125002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 53,
+      "decisionMs": 14.205767924528303
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior-control",
+      "seed": 125003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 104,
+      "decisionMs": 16.58945480769231
+    },
+    {
+      "deckA": "paladin",
+      "deckB": "warrior-control",
+      "seed": 125003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 55,
+      "decisionMs": 17.15194
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage",
+      "seed": 129000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 60,
+      "decisionMs": 21.666148333333336
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage",
+      "seed": 129000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 88,
+      "decisionMs": 21.529223863636364
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage",
+      "seed": 129001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 61,
+      "decisionMs": 17.07988032786885
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage",
+      "seed": 129001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 77,
+      "decisionMs": 22.693264935064935
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage",
+      "seed": 129002,
+      "seat": 1,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 132,
+      "decisionMs": 22.233704545454547
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage",
+      "seed": 129002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 75,
+      "decisionMs": 20.712821333333334
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage",
+      "seed": 129003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 37,
+      "decisions": 154,
+      "decisionMs": 17.635935714285715
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage",
+      "seed": 129003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 87,
+      "decisionMs": 21.350710344827586
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage-frost",
+      "seed": 132000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 82,
+      "decisionMs": 26.76947926829268
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage-frost",
+      "seed": 132000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 109,
+      "decisionMs": 32.515571559633024
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage-frost",
+      "seed": 132001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 94,
+      "decisionMs": 30.080675531914896
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage-frost",
+      "seed": 132001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 105,
+      "decisionMs": 47.510459999999995
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage-frost",
+      "seed": 132002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 57,
+      "decisionMs": 35.71736842105263
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage-frost",
+      "seed": 132002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 54,
+      "decisionMs": 33.282948148148144
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage-frost",
+      "seed": 132003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 34,
+      "decisions": 128,
+      "decisionMs": 37.77115078125
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "mage-frost",
+      "seed": 132003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 74,
+      "decisionMs": 37.74010405405405
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin",
+      "seed": 135000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 37,
+      "decisions": 146,
+      "decisionMs": 24.924932191780822
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin",
+      "seed": 135000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 41,
+      "decisionMs": 24.886846341463414
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin",
+      "seed": 135001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 109,
+      "decisionMs": 25.10382660550459
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin",
+      "seed": 135001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 82,
+      "decisionMs": 14.014603658536585
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin",
+      "seed": 135002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 44,
+      "decisionMs": 13.653690909090908
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin",
+      "seed": 135002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 91,
+      "decisionMs": 19.21944945054945
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin",
+      "seed": 135003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 102,
+      "decisionMs": 13.23553431372549
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin",
+      "seed": 135003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 87,
+      "decisionMs": 20.889496551724136
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin-control",
+      "seed": 136000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 61,
+      "decisionMs": 19.394331147540985
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin-control",
+      "seed": 136000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 104,
+      "decisionMs": 10.686172115384617
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin-control",
+      "seed": 136001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 40,
+      "decisionMs": 12.23122
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin-control",
+      "seed": 136001,
+      "seat": 2,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 67,
+      "decisionMs": 19.083816417910448
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin-control",
+      "seed": 136002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 99,
+      "decisionMs": 18.066951515151516
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin-control",
+      "seed": 136002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 34,
+      "decisions": 159,
+      "decisionMs": 14.059498113207548
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin-control",
+      "seed": 136003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 74,
+      "decisionMs": 14.154636486486487
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "paladin-control",
+      "seed": 136003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 104,
+      "decisionMs": 36.327925
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest",
+      "seed": 131000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 61,
+      "decisionMs": 41.279063934426226
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest",
+      "seed": 131000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 57,
+      "decisionMs": 37.20317894736842
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest",
+      "seed": 131001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 39,
+      "decisions": 149,
+      "decisionMs": 32.79255033557047
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest",
+      "seed": 131001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 73,
+      "decisionMs": 30.319104109589045
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest",
+      "seed": 131002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 39,
+      "decisions": 138,
+      "decisionMs": 38.11087826086956
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest",
+      "seed": 131002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 52,
+      "decisionMs": 30.09073846153846
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest",
+      "seed": 131003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 36,
+      "decisions": 157,
+      "decisionMs": 29.188603184713376
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest",
+      "seed": 131003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 40,
+      "decisionMs": 18.18214
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest-combo",
+      "seed": 134000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 119,
+      "decisionMs": 30.79482352941176
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest-combo",
+      "seed": 134000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 72,
+      "decisionMs": 27.744472222222225
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest-combo",
+      "seed": 134001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 70,
+      "decisionMs": 26.08966571428571
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest-combo",
+      "seed": 134001,
+      "seat": 2,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 95,
+      "decisionMs": 32.97394736842105
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest-combo",
+      "seed": 134002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 91,
+      "decisionMs": 26.878114285714283
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest-combo",
+      "seed": 134002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 47,
+      "decisionMs": 28.614238297872344
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest-combo",
+      "seed": 134003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 67,
+      "decisionMs": 39.1877671641791
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "priest-combo",
+      "seed": 134003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 48,
+      "decisions": 186,
+      "decisionMs": 31.0696188172043
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior",
+      "seed": 130000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 112,
+      "decisionMs": 31.830628571428573
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior",
+      "seed": 130000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 72,
+      "decisionMs": 23.31339722222222
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior",
+      "seed": 130001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 118,
+      "decisionMs": 26.230700847457626
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior",
+      "seed": 130001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 55,
+      "decisionMs": 32.80319818181818
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior",
+      "seed": 130002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 57,
+      "decisionMs": 22.688505263157893
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior",
+      "seed": 130002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 66,
+      "decisionMs": 27.82106818181818
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior",
+      "seed": 130003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 49,
+      "decisionMs": 19.55
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior",
+      "seed": 130003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 114,
+      "decisionMs": 25.099895614035088
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior-control",
+      "seed": 133000,
+      "seat": 1,
+      "winner": 2,
+      "turns": 35,
+      "decisions": 111,
+      "decisionMs": 41.467190990990986
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior-control",
+      "seed": 133000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 74,
+      "decisionMs": 28.757729729729732
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior-control",
+      "seed": 133001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 100,
+      "decisionMs": 35.526894
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior-control",
+      "seed": 133001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 80,
+      "decisionMs": 27.657182499999998
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior-control",
+      "seed": 133002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 75,
+      "decisionMs": 18.343066666666665
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior-control",
+      "seed": 133002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 77,
+      "decisionMs": 29.872496103896108
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior-control",
+      "seed": 133003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 70,
+      "decisionMs": 21.821949999999998
+    },
+    {
+      "deckA": "paladin-control",
+      "deckB": "warrior-control",
+      "seed": 133003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 115,
+      "decisionMs": 26.80730869565217
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage",
+      "seed": 89000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 11,
+      "decisions": 32,
+      "decisionMs": 90.216459375
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage",
+      "seed": 89000,
+      "seat": 2,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 53,
+      "decisionMs": 122.16607735849057
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage",
+      "seed": 89001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 11,
+      "decisions": 31,
+      "decisionMs": 53.71527096774193
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage",
+      "seed": 89001,
+      "seat": 2,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 72,
+      "decisionMs": 58.94805972222222
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage",
+      "seed": 89002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 43,
+      "decisionMs": 39.97178837209302
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage",
+      "seed": 89002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 59,
+      "decisionMs": 28.558105084745765
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage",
+      "seed": 89003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 97,
+      "decisionMs": 21.782653608247422
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage",
+      "seed": 89003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 64,
+      "decisionMs": 28.10586875
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage-frost",
+      "seed": 92000,
+      "seat": 1,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 108,
+      "decisionMs": 29.09562685185185
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage-frost",
+      "seed": 92000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 85,
+      "decisionMs": 44.33752705882353
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage-frost",
+      "seed": 92001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 62,
+      "decisionMs": 28.545622580645162
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage-frost",
+      "seed": 92001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 83,
+      "decisionMs": 24.241209638554217
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage-frost",
+      "seed": 92002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 41,
+      "decisionMs": 17.279531707317073
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage-frost",
+      "seed": 92002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 98,
+      "decisionMs": 32.94367244897959
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage-frost",
+      "seed": 92003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 68,
+      "decisionMs": 22.11380294117647
+    },
+    {
+      "deckA": "priest",
+      "deckB": "mage-frost",
+      "seed": 92003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 53,
+      "decisionMs": 27.439903773584906
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin",
+      "seed": 95000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 45,
+      "decisionMs": 16.277942222222222
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin",
+      "seed": 95000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 90,
+      "decisionMs": 20.136696666666666
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin",
+      "seed": 95001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 62,
+      "decisionMs": 22.820270967741937
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin",
+      "seed": 95001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 39,
+      "decisionMs": 13.122771794871795
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin",
+      "seed": 95002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 46,
+      "decisionMs": 23.28008695652174
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin",
+      "seed": 95002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 120,
+      "decisionMs": 19.965910833333332
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin",
+      "seed": 95003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 55,
+      "decisionMs": 23.335269090909094
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin",
+      "seed": 95003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 52,
+      "decisionMs": 37.0617
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin-control",
+      "seed": 96000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 43,
+      "decisionMs": 23.192895348837208
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin-control",
+      "seed": 96000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 77,
+      "decisionMs": 25.92036623376623
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin-control",
+      "seed": 96001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 11,
+      "decisions": 28,
+      "decisionMs": 22.19795357142857
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin-control",
+      "seed": 96001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 86,
+      "decisionMs": 24.953803488372092
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin-control",
+      "seed": 96002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 36,
+      "decisionMs": 15.647291666666668
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin-control",
+      "seed": 96002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 42,
+      "decisions": 178,
+      "decisionMs": 22.61213370786517
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin-control",
+      "seed": 96003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 40,
+      "decisionMs": 19.330817500000002
+    },
+    {
+      "deckA": "priest",
+      "deckB": "paladin-control",
+      "seed": 96003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 110,
+      "decisionMs": 24.00053727272727
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest",
+      "seed": 91000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 45,
+      "decisionMs": 19.739753333333333
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest",
+      "seed": 91000,
+      "seat": 2,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 85,
+      "decisionMs": 23.216070588235294
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest",
+      "seed": 91001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 53,
+      "decisionMs": 23.365409433962263
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest",
+      "seed": 91001,
+      "seat": 2,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 62,
+      "decisionMs": 19.37718870967742
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest",
+      "seed": 91002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 54,
+      "decisionMs": 23.394214814814816
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest",
+      "seed": 91002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 58,
+      "decisionMs": 31.383943103448278
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest",
+      "seed": 91003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 45,
+      "decisionMs": 22.691002222222224
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest",
+      "seed": 91003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 90,
+      "decisionMs": 30.78317222222222
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest-combo",
+      "seed": 94000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 46,
+      "decisionMs": 14.704934782608696
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest-combo",
+      "seed": 94000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 40,
+      "decisionMs": 13.3345475
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest-combo",
+      "seed": 94001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 69,
+      "decisionMs": 16.597379710144928
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest-combo",
+      "seed": 94001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 69,
+      "decisionMs": 20.016882608695653
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest-combo",
+      "seed": 94002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 11,
+      "decisions": 34,
+      "decisionMs": 14.993176470588235
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest-combo",
+      "seed": 94002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 61,
+      "decisionMs": 17.821118032786885
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest-combo",
+      "seed": 94003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 46,
+      "decisionMs": 19.49966304347826
+    },
+    {
+      "deckA": "priest",
+      "deckB": "priest-combo",
+      "seed": 94003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 100,
+      "decisionMs": 18.265103999999997
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior",
+      "seed": 90000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 41,
+      "decisionMs": 18.46319024390244
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior",
+      "seed": 90000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 102,
+      "decisionMs": 20.49246960784314
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior",
+      "seed": 90001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 75,
+      "decisionMs": 25.250862666666666
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior",
+      "seed": 90001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 114,
+      "decisionMs": 23.941691228070177
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior",
+      "seed": 90002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 38,
+      "decisionMs": 24.541144736842103
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior",
+      "seed": 90002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 122,
+      "decisionMs": 29.483073770491803
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior",
+      "seed": 90003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 41,
+      "decisionMs": 16.35702926829268
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior",
+      "seed": 90003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 73,
+      "decisionMs": 29.236723287671232
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior-control",
+      "seed": 93000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 63,
+      "decisionMs": 29.852068253968255
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior-control",
+      "seed": 93000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 44,
+      "decisions": 150,
+      "decisionMs": 16.006228
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior-control",
+      "seed": 93001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 11,
+      "decisions": 31,
+      "decisionMs": 22.143674193548385
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior-control",
+      "seed": 93001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 17,
+      "decisions": 56,
+      "decisionMs": 23.232423214285713
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior-control",
+      "seed": 93002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 36,
+      "decisionMs": 11.247236111111112
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior-control",
+      "seed": 93002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 85,
+      "decisionMs": 20.45032
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior-control",
+      "seed": 93003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 86,
+      "decisionMs": 20.79379418604651
+    },
+    {
+      "deckA": "priest",
+      "deckB": "warrior-control",
+      "seed": 93003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 115,
+      "decisionMs": 21.567026956521737
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage",
+      "seed": 113000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 69,
+      "decisionMs": 24.604340579710144
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage",
+      "seed": 113000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 87,
+      "decisionMs": 27.240190804597702
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage",
+      "seed": 113001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 40,
+      "decisionMs": 22.07143
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage",
+      "seed": 113001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 90,
+      "decisionMs": 30.880665555555556
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage",
+      "seed": 113002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 42,
+      "decisionMs": 20.956157142857144
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage",
+      "seed": 113002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 92,
+      "decisionMs": 37.96908152173913
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage",
+      "seed": 113003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 117,
+      "decisionMs": 27.958155555555557
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage",
+      "seed": 113003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 78,
+      "decisionMs": 22.825588461538462
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage-frost",
+      "seed": 116000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 58,
+      "decisionMs": 36.07856034482759
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage-frost",
+      "seed": 116000,
+      "seat": 2,
+      "winner": 1,
+      "turns": 44,
+      "decisions": 148,
+      "decisionMs": 32.66635067567567
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage-frost",
+      "seed": 116001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 81,
+      "decisionMs": 27.437002469135802
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage-frost",
+      "seed": 116001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 83,
+      "decisionMs": 29.248450602409637
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage-frost",
+      "seed": 116002,
+      "seat": 1,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 98,
+      "decisionMs": 30.10227244897959
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage-frost",
+      "seed": 116002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 77,
+      "decisionMs": 30.24526623376623
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage-frost",
+      "seed": 116003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 88,
+      "decisionMs": 25.493548863636363
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "mage-frost",
+      "seed": 116003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 62,
+      "decisionMs": 29.813599999999997
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin",
+      "seed": 119000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 39,
+      "decisionMs": 21.217953846153844
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin",
+      "seed": 119000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 86,
+      "decisionMs": 35.55461511627907
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin",
+      "seed": 119001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 51,
+      "decisionMs": 28.515676470588236
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin",
+      "seed": 119001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 12,
+      "decisions": 38,
+      "decisionMs": 37.84793684210526
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin",
+      "seed": 119002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 11,
+      "decisions": 33,
+      "decisionMs": 34.91459393939394
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin",
+      "seed": 119002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 47,
+      "decisionMs": 32.890361702127656
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin",
+      "seed": 119003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 44,
+      "decisionMs": 27.048995454545455
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin",
+      "seed": 119003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 79,
+      "decisionMs": 29.70067088607595
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin-control",
+      "seed": 120000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 64,
+      "decisionMs": 34.3372578125
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin-control",
+      "seed": 120000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 66,
+      "decisionMs": 30.508251515151514
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin-control",
+      "seed": 120001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 101,
+      "decisionMs": 50.65967920792079
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin-control",
+      "seed": 120001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 45,
+      "decisions": 194,
+      "decisionMs": 28.654377319587628
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin-control",
+      "seed": 120002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 52,
+      "decisionMs": 10.382990384615384
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin-control",
+      "seed": 120002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 94,
+      "decisionMs": 22.996726595744683
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin-control",
+      "seed": 120003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 40,
+      "decisionMs": 24.862517500000003
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "paladin-control",
+      "seed": 120003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 70,
+      "decisionMs": 30.233537142857145
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest",
+      "seed": 115000,
+      "seat": 1,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 120,
+      "decisionMs": 32.8753275
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest",
+      "seed": 115000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 28,
+      "decisions": 106,
+      "decisionMs": 26.19286320754717
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest",
+      "seed": 115001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 94,
+      "decisionMs": 25.242041489361704
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest",
+      "seed": 115001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 61,
+      "decisionMs": 29.120468852459016
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest",
+      "seed": 115002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 55,
+      "decisionMs": 28.99137818181818
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest",
+      "seed": 115002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 76,
+      "decisionMs": 27.85531052631579
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest",
+      "seed": 115003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 36,
+      "decisions": 146,
+      "decisionMs": 29.924885616438356
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest",
+      "seed": 115003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 61,
+      "decisionMs": 35.189509836065575
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest-combo",
+      "seed": 118000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 79,
+      "decisionMs": 33.92939620253165
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest-combo",
+      "seed": 118000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 81,
+      "decisionMs": 36.88943456790123
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest-combo",
+      "seed": 118001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 56,
+      "decisionMs": 29.54961607142857
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest-combo",
+      "seed": 118001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 96,
+      "decisionMs": 26.661941666666667
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest-combo",
+      "seed": 118002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 67,
+      "decisionMs": 39.188697014925374
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest-combo",
+      "seed": 118002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 78,
+      "decisionMs": 27.425996153846153
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest-combo",
+      "seed": 118003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 106,
+      "decisionMs": 25.51606603773585
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "priest-combo",
+      "seed": 118003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 62,
+      "decisionMs": 36.745893548387095
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior",
+      "seed": 114000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 55,
+      "decisionMs": 14.261158181818182
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior",
+      "seed": 114000,
+      "seat": 2,
+      "winner": 1,
+      "turns": 33,
+      "decisions": 145,
+      "decisionMs": 19.562270344827585
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior",
+      "seed": 114001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 44,
+      "decisions": 169,
+      "decisionMs": 17.280015976331363
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior",
+      "seed": 114001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 52,
+      "decisionMs": 16.08278076923077
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior",
+      "seed": 114002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 41,
+      "decisionMs": 12.189517073170732
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior",
+      "seed": 114002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 100,
+      "decisionMs": 18.335333000000002
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior",
+      "seed": 114003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 76,
+      "decisionMs": 10.862830263157894
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior",
+      "seed": 114003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 85,
+      "decisionMs": 23.16045882352941
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior-control",
+      "seed": 117000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 69,
+      "decisionMs": 25.346784057971014
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior-control",
+      "seed": 117000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 82,
+      "decisionMs": 31.403230487804876
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior-control",
+      "seed": 117001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 32,
+      "decisionMs": 28.4957375
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior-control",
+      "seed": 117001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 72,
+      "decisionMs": 45.10393888888889
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior-control",
+      "seed": 117002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 45,
+      "decisionMs": 41.14770444444444
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior-control",
+      "seed": 117002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 76,
+      "decisionMs": 36.29805789473684
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior-control",
+      "seed": 117003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 33,
+      "decisions": 136,
+      "decisionMs": 35.459942647058824
+    },
+    {
+      "deckA": "priest-combo",
+      "deckB": "warrior-control",
+      "seed": 117003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 36,
+      "decisions": 142,
+      "decisionMs": 37.428372535211274
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage",
+      "seed": 81000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 56,
+      "decisionMs": 23.072610714285712
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage",
+      "seed": 81000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 69,
+      "decisionMs": 28.439510144927535
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage",
+      "seed": 81001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 49,
+      "decisionMs": 34.76405306122449
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage",
+      "seed": 81001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 92,
+      "decisionMs": 25.125998913043478
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage",
+      "seed": 81002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 48,
+      "decisionMs": 16.5556125
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage",
+      "seed": 81002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 98,
+      "decisionMs": 19.694113265306125
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage",
+      "seed": 81003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 81,
+      "decisionMs": 24.679737037037036
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage",
+      "seed": 81003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 84,
+      "decisionMs": 22.44343214285714
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage-frost",
+      "seed": 84000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 77,
+      "decisionMs": 24.34285974025974
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage-frost",
+      "seed": 84000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 56,
+      "decisionMs": 34.91723392857143
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage-frost",
+      "seed": 84001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 38,
+      "decisions": 132,
+      "decisionMs": 22.668255303030303
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage-frost",
+      "seed": 84001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 77,
+      "decisionMs": 22.248174025974027
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage-frost",
+      "seed": 84002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 76,
+      "decisionMs": 22.18854605263158
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage-frost",
+      "seed": 84002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 85,
+      "decisionMs": 22.38735294117647
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage-frost",
+      "seed": 84003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 122,
+      "decisionMs": 30.899233606557374
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "mage-frost",
+      "seed": 84003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 80,
+      "decisionMs": 30.147772500000002
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin",
+      "seed": 87000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 101,
+      "decisionMs": 30.781948514851486
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin",
+      "seed": 87000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 42,
+      "decisions": 163,
+      "decisionMs": 32.55516257668712
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin",
+      "seed": 87001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 65,
+      "decisionMs": 29.61222615384615
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin",
+      "seed": 87001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 65,
+      "decisionMs": 22.764907692307695
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin",
+      "seed": 87002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 69,
+      "decisionMs": 29.620363768115944
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin",
+      "seed": 87002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 93,
+      "decisionMs": 35.2377
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin",
+      "seed": 87003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 45,
+      "decisionMs": 51.13071333333333
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin",
+      "seed": 87003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 34,
+      "decisions": 139,
+      "decisionMs": 30.647525179856117
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin-control",
+      "seed": 88000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 98,
+      "decisionMs": 22.644117346938778
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin-control",
+      "seed": 88000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 95,
+      "decisionMs": 19.470423157894736
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin-control",
+      "seed": 88001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 67,
+      "decisionMs": 18.14631343283582
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin-control",
+      "seed": 88001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 103,
+      "decisionMs": 21.443247572815533
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin-control",
+      "seed": 88002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 104,
+      "decisionMs": 15.0818
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin-control",
+      "seed": 88002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 73,
+      "decisionMs": 24.537224657534246
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin-control",
+      "seed": 88003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 52,
+      "decisionMs": 19.73435576923077
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "paladin-control",
+      "seed": 88003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 56,
+      "decisionMs": 29.40162857142857
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest",
+      "seed": 83000,
+      "seat": 1,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 82,
+      "decisionMs": 31.116586585365855
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest",
+      "seed": 83000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 69,
+      "decisionMs": 30.68899275362319
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest",
+      "seed": 83001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 37,
+      "decisionMs": 32.101440540540544
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest",
+      "seed": 83001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 46,
+      "decisionMs": 23.316604347826086
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest",
+      "seed": 83002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 39,
+      "decisions": 158,
+      "decisionMs": 19.007951898734177
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest",
+      "seed": 83002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 70,
+      "decisionMs": 38.069768571428575
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest",
+      "seed": 83003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 80,
+      "decisionMs": 29.315825
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest",
+      "seed": 83003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 86,
+      "decisionMs": 25.53918953488372
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest-combo",
+      "seed": 86000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 68,
+      "decisionMs": 36.19850147058823
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest-combo",
+      "seed": 86000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 61,
+      "decisionMs": 36.384919672131154
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest-combo",
+      "seed": 86001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 59,
+      "decisionMs": 30.46021525423729
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest-combo",
+      "seed": 86001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 42,
+      "decisionMs": 31.39509523809524
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest-combo",
+      "seed": 86002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 96,
+      "decisionMs": 29.65169895833333
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest-combo",
+      "seed": 86002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 69,
+      "decisionMs": 36.26886811594203
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest-combo",
+      "seed": 86003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 35,
+      "decisions": 143,
+      "decisionMs": 23.128596503496503
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "priest-combo",
+      "seed": 86003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 38,
+      "decisions": 151,
+      "decisionMs": 29.895545695364238
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior",
+      "seed": 82000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 53,
+      "decisionMs": 19.2642
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior",
+      "seed": 82000,
+      "seat": 2,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 82,
+      "decisionMs": 19.169132926829267
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior",
+      "seed": 82001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 54,
+      "decisionMs": 14.513666666666667
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior",
+      "seed": 82001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 103,
+      "decisionMs": 15.733287378640778
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior",
+      "seed": 82002,
+      "seat": 1,
+      "winner": 2,
+      "turns": 55,
+      "decisions": 196,
+      "decisionMs": 17.02440612244898
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior",
+      "seed": 82002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 55,
+      "decisionMs": 29.009698181818184
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior",
+      "seed": 82003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 76,
+      "decisionMs": 19.787623684210526
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior",
+      "seed": 82003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 92,
+      "decisionMs": 24.141583695652177
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior-control",
+      "seed": 85000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 62,
+      "decisionMs": 20.420424193548385
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior-control",
+      "seed": 85000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 66,
+      "decisionMs": 17.931224242424243
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior-control",
+      "seed": 85001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 33,
+      "decisions": 123,
+      "decisionMs": 26.48570243902439
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior-control",
+      "seed": 85001,
+      "seat": 2,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 85,
+      "decisionMs": 40.19826117647059
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior-control",
+      "seed": 85002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 66,
+      "decisionMs": 30.89317727272727
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior-control",
+      "seed": 85002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 57,
+      "decisionMs": 38.787905263157896
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior-control",
+      "seed": 85003,
+      "seat": 1,
+      "winner": 2,
+      "turns": 38,
+      "decisions": 155,
+      "decisionMs": 38.2557535483871
+    },
+    {
+      "deckA": "warrior",
+      "deckB": "warrior-control",
+      "seed": 85003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 94,
+      "decisionMs": 33.25540638297873
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage",
+      "seed": 105000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 70,
+      "decisionMs": 100.81782714285714
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage",
+      "seed": 105000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 12,
+      "decisions": 34,
+      "decisionMs": 67.39665588235295
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage",
+      "seed": 105001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 65,
+      "decisionMs": 54.313706153846155
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage",
+      "seed": 105001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 77,
+      "decisionMs": 47.020983116883116
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage",
+      "seed": 105002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 51,
+      "decisionMs": 26.932790196078432
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage",
+      "seed": 105002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 69,
+      "decisionMs": 19.772828985507246
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage",
+      "seed": 105003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 48,
+      "decisionMs": 20.2844625
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage",
+      "seed": 105003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 58,
+      "decisionMs": 31.802053448275863
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage-frost",
+      "seed": 108000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 31,
+      "decisions": 99,
+      "decisionMs": 41.05168686868687
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage-frost",
+      "seed": 108000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 89,
+      "decisionMs": 30.801329213483147
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage-frost",
+      "seed": 108001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 54,
+      "decisionMs": 21.28840185185185
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage-frost",
+      "seed": 108001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 26,
+      "decisions": 89,
+      "decisionMs": 35.841286516853934
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage-frost",
+      "seed": 108002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 55,
+      "decisionMs": 25.535554545454545
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage-frost",
+      "seed": 108002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 32,
+      "decisions": 102,
+      "decisionMs": 32.6569137254902
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage-frost",
+      "seed": 108003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 47,
+      "decisionMs": 19.37236595744681
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "mage-frost",
+      "seed": 108003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 38,
+      "decisions": 127,
+      "decisionMs": 17.95405118110236
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin",
+      "seed": 111000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 75,
+      "decisionMs": 21.643829333333333
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin",
+      "seed": 111000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 73,
+      "decisionMs": 32.74838630136986
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin",
+      "seed": 111001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 48,
+      "decisionMs": 27.05866875
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin",
+      "seed": 111001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 74,
+      "decisionMs": 20.38607837837838
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin",
+      "seed": 111002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 20,
+      "decisions": 60,
+      "decisionMs": 25.871333333333332
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin",
+      "seed": 111002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 20,
+      "decisions": 60,
+      "decisionMs": 23.833831666666665
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin",
+      "seed": 111003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 13,
+      "decisions": 44,
+      "decisionMs": 15.43598181818182
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin",
+      "seed": 111003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 99,
+      "decisionMs": 26.652443434343432
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin-control",
+      "seed": 112000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 31,
+      "decisions": 104,
+      "decisionMs": 23.73531826923077
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin-control",
+      "seed": 112000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 24,
+      "decisions": 101,
+      "decisionMs": 28.00548613861386
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin-control",
+      "seed": 112001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 33,
+      "decisions": 113,
+      "decisionMs": 22.219977876106196
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin-control",
+      "seed": 112001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 79,
+      "decisionMs": 25.506340506329114
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin-control",
+      "seed": 112002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 64,
+      "decisionMs": 15.703753125
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin-control",
+      "seed": 112002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 61,
+      "decisionMs": 16.30287213114754
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin-control",
+      "seed": 112003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 52,
+      "decisionMs": 19.08128846153846
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "paladin-control",
+      "seed": 112003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 29,
+      "decisions": 110,
+      "decisionMs": 23.79761818181818
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest",
+      "seed": 107000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 84,
+      "decisionMs": 28.165300000000002
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest",
+      "seed": 107000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 12,
+      "decisions": 36,
+      "decisionMs": 18.700808333333335
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest",
+      "seed": 107001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 25,
+      "decisions": 84,
+      "decisionMs": 25.00525357142857
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest",
+      "seed": 107001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 20,
+      "decisions": 58,
+      "decisionMs": 36.57715862068965
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest",
+      "seed": 107002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 58,
+      "decisionMs": 24.67553448275862
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest",
+      "seed": 107002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 16,
+      "decisions": 51,
+      "decisionMs": 31.32813137254902
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest",
+      "seed": 107003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 60,
+      "decisionMs": 29.102874999999997
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest",
+      "seed": 107003,
+      "seat": 2,
+      "winner": 2,
+      "turns": 14,
+      "decisions": 36,
+      "decisionMs": 15.933302777777776
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest-combo",
+      "seed": 110000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 48,
+      "decisionMs": 21.90856666666667
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest-combo",
+      "seed": 110000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 36,
+      "decisions": 122,
+      "decisionMs": 18.004528688524587
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest-combo",
+      "seed": 110001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 37,
+      "decisions": 129,
+      "decisionMs": 20.980377519379843
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest-combo",
+      "seed": 110001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 18,
+      "decisions": 68,
+      "decisionMs": 20.340991176470588
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest-combo",
+      "seed": 110002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 53,
+      "decisionMs": 18.672783018867925
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest-combo",
+      "seed": 110002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 86,
+      "decisionMs": 18.737177906976743
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest-combo",
+      "seed": 110003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 62,
+      "decisionMs": 21.032304838709678
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "priest-combo",
+      "seed": 110003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 82,
+      "decisionMs": 20.233795121951218
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior",
+      "seed": 106000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 23,
+      "decisions": 77,
+      "decisionMs": 16.569764935064935
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior",
+      "seed": 106000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 114,
+      "decisionMs": 21.86431403508772
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior",
+      "seed": 106001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 70,
+      "decisionMs": 24.397247142857143
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior",
+      "seed": 106001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 73,
+      "decisionMs": 22.005945205479453
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior",
+      "seed": 106002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 27,
+      "decisions": 91,
+      "decisionMs": 27.674865934065934
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior",
+      "seed": 106002,
+      "seat": 2,
+      "winner": 2,
+      "turns": 40,
+      "decisions": 133,
+      "decisionMs": 24.755803007518796
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior",
+      "seed": 106003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 54,
+      "decisionMs": 18.947287037037036
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior",
+      "seed": 106003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 35,
+      "decisions": 135,
+      "decisionMs": 24.496355555555553
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior-control",
+      "seed": 109000,
+      "seat": 1,
+      "winner": 1,
+      "turns": 15,
+      "decisions": 54,
+      "decisionMs": 25.246635185185184
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior-control",
+      "seed": 109000,
+      "seat": 2,
+      "winner": 2,
+      "turns": 30,
+      "decisions": 100,
+      "decisionMs": 15.565152000000001
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior-control",
+      "seed": 109001,
+      "seat": 1,
+      "winner": 1,
+      "turns": 19,
+      "decisions": 60,
+      "decisionMs": 16.981331666666666
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior-control",
+      "seed": 109001,
+      "seat": 2,
+      "winner": 2,
+      "turns": 22,
+      "decisions": 60,
+      "decisionMs": 18.626183333333334
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior-control",
+      "seed": 109002,
+      "seat": 1,
+      "winner": 1,
+      "turns": 21,
+      "decisions": 57,
+      "decisionMs": 17.730366666666665
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior-control",
+      "seed": 109002,
+      "seat": 2,
+      "winner": 1,
+      "turns": 26,
+      "decisions": 97,
+      "decisionMs": 20.458855670103095
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior-control",
+      "seed": 109003,
+      "seat": 1,
+      "winner": 1,
+      "turns": 17,
+      "decisions": 54,
+      "decisionMs": 20.479094444444446
+    },
+    {
+      "deckA": "warrior-control",
+      "deckB": "warrior-control",
+      "seed": 109003,
+      "seat": 2,
+      "winner": 1,
+      "turns": 34,
+      "decisions": 126,
+      "decisionMs": 15.892001587301587
+    }
+  ],
+  "reused": false,
+  "pair": {
+    "a": "v6.4-legacy16",
+    "b": "mcts"
+  },
+  "a": {
+    "id": "v6.4-legacy16",
+    "kind": "model",
+    "mode": "legacy16",
+    "caliber": "16",
+    "label": "v6.4 legacy-16 原生"
+  },
+  "b": {
+    "id": "mcts",
+    "kind": "bot",
+    "label": "mcts"
+  },
+  "strength": {
+    "seedStart": 73000,
+    "gamesRequested": 4,
+    "workers": 4,
+    "caliberA": "16",
+    "modeA": "legacy16",
+    "generatedAt": "2026-12-20T09:59:13.367Z"
+  }
+}

@@ -12,8 +12,8 @@
     <div class="brand">
       <span class="logo">⛨</span>
       <div>
-        <h1>模型强度总览 / Strength</h1>
-        <span class="sub">SoloStone 真实规则 · Bradley-Terry / Elo · 胜率矩阵 · 版本演进 · 100M 进度 · 卡组理解力</span>
+        <h1>模型强度总览 / Strength（v73）</h1>
+        <span class="sub">SoloStone 真实规则 · Bradley–Terry / Elo · 直接头对头显著性 · 胜率矩阵 · 100M 进度 · 卡组理解力</span>
       </div>
     </div>
     <div class="topbar-controls">
@@ -36,7 +36,7 @@
     <!-- Elo 排行榜 -->
     <section class="panel">
       <div class="panel-head">
-        <h2>Elo 排行榜（模型版本与内置 bot 同表）</h2>
+        <h2>Elo 排行榜（20 维主榜：模型版本与内置 bot 同表，95% cluster bootstrap CI）</h2>
         <span class="badge" id="anchorBadge">-</span>
       </div>
       <div class="table-scroll">
@@ -61,8 +61,8 @@
     <!-- 胜率矩阵热力图 -->
     <section class="panel">
       <div class="panel-head">
-        <h2>胜率矩阵热力图（行=模型版本，列=内置 bot）</h2>
-        <span class="badge">格内：胜率 · CI · 局数</span>
+        <h2>胜率矩阵热力图（行=模型版本，列=内置 bot；格内：胜率 · Wilson CI · 局数）</h2>
+        <span class="badge">内置 bot 不等同天梯真人</span>
       </div>
       <div class="table-scroll">
         <table id="matrixTable" class="strength-table heatmap">
@@ -72,24 +72,84 @@
       </div>
     </section>
 
-    <!-- 各对手分项胜率 -->
+    <!-- 硬门槛 -->
     <section class="panel">
       <div class="panel-head">
-        <h2>各对手分项胜率（v6.5 部署版 vs 评测最高版本，含 95% CI）</h2>
+        <h2>硬门槛（greedy / random / mcts；以大牌组池为准，内部 8 套仅旁证）</h2>
+        <span class="badge" id="gateCaliber">目标 n≥2000 · 胜率≥99% · CI 下界≥99% · 大牌组池</span>
       </div>
-      <div id="opponentBars" class="opp-bars"></div>
+      <div class="table-scroll">
+        <table id="gateTable" class="strength-table">
+          <thead>
+            <tr><th>对手</th><th class="num">大牌池 n</th><th class="num">大牌池胜率</th><th>大牌池 95% CI</th><th class="num">内部 8 套 n</th><th class="num">内部 8 套胜率</th><th>内部 8 套 CI</th><th>达标</th><th>未达标原因</th></tr>
+          </thead>
+          <tbody id="gateBody"></tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- 版本演进曲线 -->
+    <!-- 外部对手 HearthPilot -->
     <section class="panel">
       <div class="panel-head">
-        <h2>版本强度演进曲线</h2>
-        <span class="badge">Elo · 95% CI 带</span>
+        <h2>外部对手：HearthPilot（保真度 B-，不并入主 Elo）</h2>
+        <span class="badge">掩码近似 · 非满血 HP</span>
       </div>
-      <div class="chart-card">
-        <canvas id="evolutionChart" width="1100" height="320"></canvas>
+      <div id="hpPanel" class="gate-rows"></div>
+    </section>
+
+    <!-- 轮次归档 -->
+    <section class="panel">
+      <div class="panel-head"><h2>轮次 Elo 归档（历史轮次对比）</h2></div>
+      <div id="roundPanel" class="gate-rows"></div>
+    </section>
+
+    <!-- 部署版直接头对头显著性表 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>部署版 v6.5 直接头对头（paired bootstrap + 簇级符号检验；McNemar 仅核对换边一致性）</h2>
+        <span class="badge">只采用直接对局；报样本量 / CI / p 值</span>
       </div>
-      <div id="evolutionTable" class="table-scroll"></div>
+      <div class="table-scroll">
+        <table id="h2hTable" class="strength-table">
+          <thead>
+            <tr>
+              <th>对手</th>
+              <th class="num">对局</th>
+              <th class="num">胜/负/平</th>
+              <th class="num">胜率</th>
+              <th>bootstrap 95% CI</th>
+              <th class="num">簇胜/负/平</th>
+              <th class="num">强度 p</th>
+              <th class="num">McNemar b/c</th>
+              <th class="num">McNemar p</th>
+            </tr>
+          </thead>
+          <tbody id="h2hBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 版本↔版本直接对局矩阵 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>版本 ↔ 版本直接对局矩阵（行视角胜率，含 legacy-16 单列节点）</h2>
+        <span class="badge">同 seed 双向换边</span>
+      </div>
+      <div class="table-scroll">
+        <table id="vvTable" class="strength-table">
+          <thead><tr id="vvHead"></tr></thead>
+          <tbody id="vvBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- legacy-16 单列面板 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>legacy-16 单列面板（v6.4，不进入 20 维 Elo 联合拟合）</h2>
+        <span class="badge">旧 16 维原生前向</span>
+      </div>
+      <div id="legacyPanel"></div>
     </section>
 
     <!-- 100M 进度 + 卡组理解力 -->
@@ -103,6 +163,15 @@
         <div id="deckPanel" class="deck-panel"></div>
       </section>
     </div>
+
+    <!-- 每 1M 局卡组理解里程碑 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>每 1M 局卡组理解里程碑（timeline）</h2>
+        <span class="badge">recognition / structure / byHero / delta</span>
+      </div>
+      <div id="milestonePanel" class="gate-rows"></div>
+    </section>
 
     <!-- 局限脚注 -->
     <section class="panel limitations">

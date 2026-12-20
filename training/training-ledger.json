@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T09:06:27.481Z",
+  "generatedAt": "2026-12-20T12:34:21.445Z",
   "sampleDefinition": {
     "decisionSample": "每局 actions 数之和（每次选定一个合法任务）—— SoloStone 引擎口径",
     "positionSample": "每局 turns 数之和（每个回合一个局面）—— SoloStone 引擎口径",
@@ -182,16 +182,57 @@
         "jsRlV72": 160000
       },
       "notes": "SoloStone 增量按当前 newGames(28,035,000) - v71 快照(5,145,000) = 22,890,000 局计入 v72；JS RL v72 新增 200,000 局单列；真实引擎局与 JS 对局不混算。"
+    },
+    "v73": {
+      "version": "v7.3",
+      "sources": [
+        "training/v71/solo/ledger.json",
+        "training/strength-report.json",
+        "training/v73/deckpool/summary.json",
+        "training/v73/hearthpilot/summary.json",
+        "training/v73/hearthpilot/summary-50deck.json",
+        "training/v73/opensource/inventory.json",
+        "training/v73/opensource/data-inventory.json",
+        "training/v73/belief/belief-ablation.json",
+        "training/milestones/timeline.json",
+        "training/v73/solo/validation.json",
+        "training/v73/train/summary.json",
+        "training/v73/search/"
+      ],
+      "trainingGames": {
+        "jsTrainV73": 3600,
+        "soloStoneHiddenV73New": 31752000
+      },
+      "ablationGames": 0,
+      "evalGames": {
+        "v73StrengthNew": 15872,
+        "v73Deckpool": 11534,
+        "v73HearthpilotBridge": 320,
+        "v73Hearthpilot50Deck": 2280,
+        "v73TrainGate": 5000,
+        "v73StrongSearch": 2400,
+        "v73MilestoneEngine": 204
+      },
+      "decisionSamples": {
+        "soloStoneHiddenV73New": 2156488799
+      },
+      "positionSamples": {
+        "soloStoneHiddenV73New": 621507606
+      },
+      "valueSamples": {
+        "jsTrainV73": 36000
+      },
+      "notes": "SoloStone 增量按当前 newGames(59,787,000) - v72 快照(28,035,000) = 31,752,000 局计入 v73；JS 训练 v73 局数单列；真实引擎局与 JS 对局不混算。"
     }
   },
   "totals": {
-    "trainingGamesTotal": 53331383,
+    "trainingGamesTotal": 85086983,
     "ablationGamesTotal": 900000,
-    "evalGamesTotal": 52080,
-    "cumulativeGames": 54283463,
-    "decisionSamplesTotal": 1643688936,
-    "positionSamplesTotal": 473680273,
-    "valueSamplesTotal": 6928638,
+    "evalGamesTotal": 89690,
+    "cumulativeGames": 86076673,
+    "decisionSamplesTotal": 3800177735,
+    "positionSamplesTotal": 1095187879,
+    "valueSamplesTotal": 6964638,
     "breakdown": {
       "training": {
         "rl": 20307273,
@@ -205,7 +246,9 @@
         "soloStoneHiddenV71New": 5145000,
         "jsRlV72": 200000,
         "soloStoneHiddenV72New": 22890000,
-        "total": 53331383
+        "jsTrainV73": 3600,
+        "soloStoneHiddenV73New": 31752000,
+        "total": 85086983
       },
       "eval": {
         "solostoneHeldOut": 1800,
@@ -227,7 +270,14 @@
         "v72HsbenchReeval": 4096,
         "v72JsEvalMlp": 5000,
         "v72JsEvalVmodel": 5000,
-        "total": 52080
+        "v73StrengthNew": 15872,
+        "v73Deckpool": 11534,
+        "v73HearthpilotBridge": 320,
+        "v73Hearthpilot50Deck": 2280,
+        "v73TrainGate": 5000,
+        "v73StrongSearch": 2400,
+        "v73MilestoneEngine": 204,
+        "total": 89690
       },
       "decisionSamples": {
         "solostoneLoop": 1185141,
@@ -235,7 +285,8 @@
         "solostoneHiddenExpanded": 1748047,
         "soloStoneHiddenV71New": 308368539,
         "soloStoneHiddenV72New": 1332271445,
-        "total": 1643688936
+        "soloStoneHiddenV73New": 2156488799,
+        "total": 3800177735
       },
       "positionSamples": {
         "solostoneLoop": 306392,
@@ -243,7 +294,8 @@
         "solostoneHiddenExpanded": 503708,
         "soloStoneHiddenV71New": 88875288,
         "soloStoneHiddenV72New": 383961532,
-        "total": 473680273
+        "soloStoneHiddenV73New": 621507606,
+        "total": 1095187879
       },
       "valueSamples": {
         "rl": 3350000,
@@ -252,7 +304,8 @@
         "jsSparringPostTrain": 160,
         "jsRlV71": 1344000,
         "jsRlV72": 160000,
-        "total": 6928638
+        "jsTrainV73": 36000,
+        "total": 6964638
       }
     }
   },
@@ -263,31 +316,32 @@
     "v70 分节由 scripts/v70-training-report.mjs 追加；SoloStone 模型策略局数仅在 ss-model-stats.json 存在时计入。",
     "v70 分节由 scripts/v70-training-report.mjs 追加；SoloStone 模型策略局数仅在 ss-model-stats.json 存在时计入。",
     "v71 分节由 scripts/v71-training-report.mjs 生成：SoloStone 分项单列（历史 32,000 + 新增），JS RL 单列，不互相冒充；100M 未达成时为后台运行中快照。",
-    "v72 分节由 scripts/v72-training-report.mjs 生成：SoloStone 真实引擎局数增量单列（与 v71 快照相接），JS RL 单列；强度评测/卡组评测/速度优化/HearthPilot 状态另见 training/v72-report.md。"
+    "v72 分节由 scripts/v72-training-report.mjs 生成：SoloStone 真实引擎局数增量单列（与 v71 快照相接），JS RL 单列；强度评测/卡组评测/速度优化/HearthPilot 状态另见 training/v72-report.md。",
+    "v73 分节由 scripts/v73-training-report.mjs 生成：SoloStone 增量与 v72 快照相接、JS 训练单列；强度/卡组池/HP/开源/置信度/里程碑/训练/强搜索分项详见 training/v73-report.md。"
   ],
   "soloStoneHidden": {
     "engine": "SoloStone/HsSim/SabberStoneCore hidden-info",
     "source": "training/v71/solo/ledger.json",
-    "updatedAt": "2026-12-20T09:06:26.186Z",
+    "updatedAt": "2026-12-20T12:34:19.711Z",
     "historicalGames": 32000,
     "historicalSamples": {
       "decisions": 1863811,
       "positions": 537061
     },
-    "newGames": 28035000,
-    "totalGames": 28067000,
+    "newGames": 59787000,
+    "totalGames": 59819000,
     "targetGames": 100000000,
-    "progressPct": 28.067,
-    "decisionSamplesNew": 1640639984,
-    "positionSamplesNew": 472836820,
-    "decisionSamplesTotal": 1642503795,
-    "positionSamplesTotal": 473373881,
-    "deckSamples": 1114984,
+    "progressPct": 59.819,
+    "decisionSamplesNew": 3488760244,
+    "positionSamplesNew": 1005469138,
+    "decisionSamplesTotal": 3490624055,
+    "positionSamplesTotal": 1006006199,
+    "deckSamples": 2385064,
     "policyBreakdown": {
       "greedy": {
-        "games": 27878900,
-        "decisions": 1622634773,
-        "positions": 467644304
+        "games": 59630900,
+        "decisions": 3470755033,
+        "positions": 1000276622
       },
       "random": {
         "games": 156100,
@@ -297,20 +351,3002 @@
     },
     "daily": {
       "2026-12-20": {
-        "games": 28035000,
-        "decisions": 1638776173,
-        "positions": 472299759
+        "games": 59787000,
+        "decisions": 3486896433,
+        "positions": 1004932077
       }
     },
     "checkpoint": {
-      "nextSeed": 28035001,
+      "nextSeed": 59787001,
       "lastBatchId": "b0000302",
       "completedBatches": 300
     },
     "failures": 0,
     "running": true,
-    "gamesPerSec": 3747.658,
-    "etaSec": 19203,
-    "note": "真实 SoloStone 隐藏信息对局；v7.2 已切换常驻 worker 优化版（v72-solo-persist.mjs），行为逐字段等价 diff=0；驱动策略为引擎内 greedy/random（非最终模型），truth 不进公开流；不计 JS 自对弈。"
-  }
+    "gamesPerSec": 2564.87,
+    "etaSec": 15678,
+    "v73Pipeline": {
+      "prepared": true,
+      "switched": false,
+      "note": "v73 管线（score/mcts/greedy 三阶段、random 早期 ≤10%；新观测含 chosenAction/逐局结果；obsRatio 0.15）已在独立目录通过等价/泄漏/监督验收，但截至本报告生成尚未切换运行中的 v72 后台（pid 37588）；发布快照内 100M 仍由 v72 greedy/random 3:1 管线继续生产。",
+      "mixDesign": [
+        {
+          "id": 0,
+          "name": "warmup",
+          "kind": "warmup",
+          "untilGames": 1000000,
+          "description": "0–1M 热身：random ≤10%，其余内部强 AI；热身结束 random=0。",
+          "opponents": {
+            "random": 0.1,
+            "score": 0.36,
+            "mcts": 0.27,
+            "greedy": 0.27,
+            "hp": 0,
+            "openai": 0,
+            "league": 0
+          },
+          "bridges": []
+        },
+        {
+          "id": 1,
+          "name": "internal-strong-ai",
+          "kind": "internal",
+          "untilGames": 30000000,
+          "description": "1M–30M 内部强 AI 主训：score/mcts/greedy 40/30/30，random=0。",
+          "opponents": {
+            "random": 0,
+            "score": 0.4,
+            "mcts": 0.3,
+            "greedy": 0.3,
+            "hp": 0,
+            "openai": 0,
+            "league": 0
+          },
+          "bridges": []
+        },
+        {
+          "id": 2,
+          "name": "external-ramp",
+          "kind": "external",
+          "untilGames": 60000000,
+          "description": "30M–60M：内部 AI 保留对照，逐步引入外部开源 AI（HP 优先，openai 备选）；random=0。",
+          "opponents": {
+            "random": 0,
+            "score": 0.18,
+            "mcts": 0.16,
+            "greedy": 0.16,
+            "hp": 0.35,
+            "openai": 0.15,
+            "league": 0
+          },
+          "bridges": [
+            "hp",
+            "openai"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "selfplay-challenge",
+          "kind": "selfplay+external",
+          "untilGames": 100000000,
+          "description": "60M–100M：50% 自对弈（league 确定化 + 样本回流）+ 50% 对外挑战（hp 0.35，openai 0.15）。",
+          "opponents": {
+            "random": 0,
+            "score": 0,
+            "mcts": 0,
+            "greedy": 0,
+            "hp": 0.35,
+            "openai": 0.15,
+            "league": 0.5
+          },
+          "bridges": [
+            "hp",
+            "openai",
+            "league"
+          ]
+        }
+      ],
+      "validation": {
+        "equivalencePass": true,
+        "leakagePass": true,
+        "newPolicyZeroFailures": true,
+        "legacyUntouched": true,
+        "hpBlockedNoDispatch": true,
+        "supervisionPass": true,
+        "mixSchedulePass": true
+      },
+      "hpPhaseBlocked": "blocked"
+    },
+    "note": "真实 SoloStone 隐藏信息对局；运行中的后台仍为 v72 常驻优化版（greedy/random 3:1）；v73 新管线（score/mcts/greedy + random 仅早期热身 + 观测补 chosenAction/逐局监督）已验证未切换。JS 对局单列，不混算。"
+  },
+  "milestones": [
+    {
+      "milestone": 43,
+      "totalGames": 47465000,
+      "generatedAt": "2026-12-20T11:18:25.764Z",
+      "status": "complete",
+      "window": {
+        "seedLo": 41968001,
+        "seedHi": 42968000
+      },
+      "samples": {
+        "pooled": true,
+        "sliced": false,
+        "loaded": 1891144,
+        "withTruth": 17384,
+        "matchedDb": 17384,
+        "seedRange": [
+          160401,
+          47432976
+        ],
+        "note": "truth 标签为 pooled 快照，无法回溯各里程碑时点；早期里程碑的逐时点进步标注 retrospective unavailable。"
+      },
+      "recognition": {
+        "samples": 3000,
+        "top1": 0.9923,
+        "top5": 0.999,
+        "confidence": 0.7753,
+        "entropy": 1.4392
+      },
+      "structure": {
+        "samples": 3000,
+        "keyCardRecall": 0.9961,
+        "curveMatch": 0.5269,
+        "comboRecall": 0.3441
+      },
+      "engineGames": {
+        "games": 102,
+        "failures": 0,
+        "wallSec": 20.711,
+        "perDeck": [
+          {
+            "deckId": "ladder_standard_amitut-holy-paladin-2",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 20.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_beast-chef-druid-2",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 18.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_cthun-herald-zee-shaman",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_curator-herald-zee-shaman",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 15.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_eot-aura-pure-paladin",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 23.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_fire-pirate-warrior-3",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 30,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_fraudless-quest-priest",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 20.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_ghuun-blood-death-knight",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 28.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_hatching-raza-demon-hunter",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 10.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_hex-mug-shaman",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 18.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_irida-cthun-demon-hunter-2",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 13.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_kalec-burn-mage",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 17.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_nzoth-mech-hunter",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 15,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_ramp-cthun-druid-2",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 18.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_ritual-zoo-warlock-2",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 17.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_scholar-herald-shaman",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 29,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_yogg-ayaya-rogue-2",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 17,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_yogg-control-warrior-3",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 34.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_yogg-hybrid-warrior",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 22,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_yogg-rafaam-warlock-2",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_big-priest-12",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_wild_cute-menagerie-warrior",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 18,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_dude-paladin",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 13.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_wild_even-reno-warlock-4",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 20,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_even-shaman-9",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 23.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 1
+            }
+          },
+          {
+            "deckId": "ladder_wild_even-warlock-5",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 20.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_wild_kingsbane-rogue-8",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 12,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_mech-mage-2",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 12.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_mech-paladin-6",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 22.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_pirate-rogue-3",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 16.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_wild_quest-demon-hunter",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 13.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_quest-druid",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 13.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_quest-mage-7",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 19.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_quest-warlock",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 27,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_reno-priest-6",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_secret-mage-11",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 16.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_shadow-priest-4",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 10.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_shudderwock-shaman-3",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 15.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_small-beast-hunter",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 11.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_tony-druid",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_unholy-even-death-knight-2",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 20.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 1
+            }
+          },
+          {
+            "deckId": "pro_001",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 15,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_004",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 16.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_005",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 22,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_006",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 23.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 1
+            }
+          },
+          {
+            "deckId": "pro_007",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 16.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_009",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 18.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_010",
+            "games": 4,
+            "wins": 0,
+            "draws": 0,
+            "winrate": 0,
+            "ci95": {
+              "lower": 0,
+              "upper": 0.4899
+            },
+            "avgTurns": 15.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "pro_011",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 29.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_012",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 19.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_014",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 16.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 1
+            }
+          }
+        ]
+      },
+      "existingSoloStoneFiles": 57,
+      "pace": {
+        "existing": [
+          {
+            "pace": "fast",
+            "games": 15488,
+            "draws": 0,
+            "winrate": 0.4963
+          },
+          {
+            "pace": "medium",
+            "games": 52608,
+            "draws": 5,
+            "winrate": 0.5043
+          },
+          {
+            "pace": "slow",
+            "games": 29184,
+            "draws": 3,
+            "winrate": 0.4942
+          }
+        ],
+        "engine": {
+          "avgTurns": 18.6667,
+          "perDeck": [
+            {
+              "deckId": "ladder_standard_amitut-holy-paladin-2",
+              "avgTurns": 20.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_beast-chef-druid-2",
+              "avgTurns": 18.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_cthun-herald-zee-shaman",
+              "avgTurns": 16.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_curator-herald-zee-shaman",
+              "avgTurns": 15.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_eot-aura-pure-paladin",
+              "avgTurns": 23.75,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_standard_fire-pirate-warrior-3",
+              "avgTurns": 30,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_fraudless-quest-priest",
+              "avgTurns": 20.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_ghuun-blood-death-knight",
+              "avgTurns": 28.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_hatching-raza-demon-hunter",
+              "avgTurns": 10.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_hex-mug-shaman",
+              "avgTurns": 18.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_standard_irida-cthun-demon-hunter-2",
+              "avgTurns": 13.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_kalec-burn-mage",
+              "avgTurns": 17.25,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_nzoth-mech-hunter",
+              "avgTurns": 15,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_ramp-cthun-druid-2",
+              "avgTurns": 18.75,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_standard_ritual-zoo-warlock-2",
+              "avgTurns": 17.25,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_scholar-herald-shaman",
+              "avgTurns": 29,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_yogg-ayaya-rogue-2",
+              "avgTurns": 17,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_yogg-control-warrior-3",
+              "avgTurns": 34.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_standard_yogg-hybrid-warrior",
+              "avgTurns": 22,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_yogg-rafaam-warlock-2",
+              "avgTurns": 16,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_big-priest-12",
+              "avgTurns": 16,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_cute-menagerie-warrior",
+              "avgTurns": 18,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_dude-paladin",
+              "avgTurns": 13.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_wild_even-reno-warlock-4",
+              "avgTurns": 20,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_even-shaman-9",
+              "avgTurns": 23.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_wild_even-warlock-5",
+              "avgTurns": 20.25,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_wild_kingsbane-rogue-8",
+              "avgTurns": 12,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_mech-mage-2",
+              "avgTurns": 12.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_mech-paladin-6",
+              "avgTurns": 22.75,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_pirate-rogue-3",
+              "avgTurns": 16.25,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_wild_quest-demon-hunter",
+              "avgTurns": 13.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_wild_quest-druid",
+              "avgTurns": 13.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_quest-mage-7",
+              "avgTurns": 19.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_quest-warlock",
+              "avgTurns": 27,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_reno-priest-6",
+              "avgTurns": 16.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_secret-mage-11",
+              "avgTurns": 16.75,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_wild_shadow-priest-4",
+              "avgTurns": 10.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_shudderwock-shaman-3",
+              "avgTurns": 15.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_small-beast-hunter",
+              "avgTurns": 11.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_tony-druid",
+              "avgTurns": 16.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_unholy-even-death-knight-2",
+              "avgTurns": 20.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_001",
+              "avgTurns": 15,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "pro_004",
+              "avgTurns": 16.75,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_005",
+              "avgTurns": 22,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "pro_006",
+              "avgTurns": 23.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_007",
+              "avgTurns": 16.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_009",
+              "avgTurns": 18.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "pro_010",
+              "avgTurns": 15.5,
+              "winrate": 0
+            },
+            {
+              "deckId": "pro_011",
+              "avgTurns": 29.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "pro_012",
+              "avgTurns": 19.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_014",
+              "avgTurns": 16.75,
+              "winrate": 0.75
+            }
+          ]
+        }
+      },
+      "byHero": [
+        {
+          "heroId": "paladin",
+          "samples": 759,
+          "top1": 0.9802,
+          "top5": 0.9987,
+          "confidence": 0.7423
+        },
+        {
+          "heroId": "warrior",
+          "samples": 731,
+          "top1": 0.9918,
+          "top5": 0.9986,
+          "confidence": 0.7961
+        },
+        {
+          "heroId": "priest",
+          "samples": 745,
+          "top1": 0.9987,
+          "top5": 0.9987,
+          "confidence": 0.8127
+        },
+        {
+          "heroId": "mage",
+          "samples": 765,
+          "top1": 0.9987,
+          "top5": 1,
+          "confidence": 0.7518
+        }
+      ],
+      "byDeck": [
+        {
+          "deckId": "solo_0",
+          "samples": 374,
+          "top1": 1,
+          "top5": 1,
+          "confidence": 0.8935
+        },
+        {
+          "deckId": "solo_5",
+          "samples": 385,
+          "top1": 0.961,
+          "top5": 0.9974,
+          "confidence": 0.626
+        },
+        {
+          "deckId": "solo_6",
+          "samples": 373,
+          "top1": 0.9866,
+          "top5": 1,
+          "confidence": 0.962
+        },
+        {
+          "deckId": "solo_3",
+          "samples": 384,
+          "top1": 0.9974,
+          "top5": 0.9974,
+          "confidence": 0.7121
+        },
+        {
+          "deckId": "solo_1",
+          "samples": 361,
+          "top1": 1,
+          "top5": 1,
+          "confidence": 0.9625
+        },
+        {
+          "deckId": "solo_2",
+          "samples": 388,
+          "top1": 0.9974,
+          "top5": 1,
+          "confidence": 0.6004
+        },
+        {
+          "deckId": "solo_4",
+          "samples": 358,
+          "top1": 0.9972,
+          "top5": 0.9972,
+          "confidence": 0.6596
+        },
+        {
+          "deckId": "solo_7",
+          "samples": 377,
+          "top1": 1,
+          "top5": 1,
+          "confidence": 0.9515
+        }
+      ],
+      "delta": {
+        "previous": null,
+        "recognition": {},
+        "structure": {},
+        "note": "上一里程碑报告不存在（历史里程碑未采集快照）；retrospective unavailable。"
+      },
+      "errors": []
+    },
+    {
+      "milestone": 44,
+      "totalGames": 47465000,
+      "generatedAt": "2026-12-20T11:21:37.646Z",
+      "status": "complete",
+      "window": {
+        "seedLo": 42968001,
+        "seedHi": 43968000
+      },
+      "samples": {
+        "pooled": true,
+        "sliced": false,
+        "loaded": 1891144,
+        "withTruth": 17384,
+        "matchedDb": 17384,
+        "seedRange": [
+          160401,
+          47432976
+        ],
+        "note": "truth 标签为 pooled 快照，无法回溯各里程碑时点；早期里程碑的逐时点进步标注 retrospective unavailable。"
+      },
+      "recognition": {
+        "samples": 3000,
+        "top1": 0.9923,
+        "top5": 0.999,
+        "confidence": 0.7753,
+        "entropy": 1.4392
+      },
+      "structure": {
+        "samples": 3000,
+        "keyCardRecall": 0.9961,
+        "curveMatch": 0.5269,
+        "comboRecall": 0.3441
+      },
+      "engineGames": {
+        "games": 102,
+        "failures": 0,
+        "wallSec": 18.212,
+        "perDeck": [
+          {
+            "deckId": "ladder_standard_amitut-holy-paladin-2",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 20.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_beast-chef-druid-2",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 18.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_cthun-herald-zee-shaman",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_curator-herald-zee-shaman",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 15.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_eot-aura-pure-paladin",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 23.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_fire-pirate-warrior-3",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 30,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_fraudless-quest-priest",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 20.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_ghuun-blood-death-knight",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 28.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_hatching-raza-demon-hunter",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 10.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_hex-mug-shaman",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 18.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_irida-cthun-demon-hunter-2",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 13.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_kalec-burn-mage",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 17.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_nzoth-mech-hunter",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 15,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_standard_ramp-cthun-druid-2",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 18.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_ritual-zoo-warlock-2",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 17.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_scholar-herald-shaman",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 29,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_yogg-ayaya-rogue-2",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 17,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_yogg-control-warrior-3",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 34.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_yogg-hybrid-warrior",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 22,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_standard_yogg-rafaam-warlock-2",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_big-priest-12",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_wild_cute-menagerie-warrior",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 18,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_dude-paladin",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 13.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_wild_even-reno-warlock-4",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 20,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_even-shaman-9",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 23.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 1
+            }
+          },
+          {
+            "deckId": "ladder_wild_even-warlock-5",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 20.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_wild_kingsbane-rogue-8",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 12,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_mech-mage-2",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 12.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_mech-paladin-6",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 22.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_pirate-rogue-3",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 16.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "ladder_wild_quest-demon-hunter",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 13.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_quest-druid",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 13.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_quest-mage-7",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 19.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_quest-warlock",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 27,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_reno-priest-6",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_secret-mage-11",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 16.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_shadow-priest-4",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 10.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_shudderwock-shaman-3",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 15.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_small-beast-hunter",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 11.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_tony-druid",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 16.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "ladder_wild_unholy-even-death-knight-2",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 20.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 1
+            }
+          },
+          {
+            "deckId": "pro_001",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 15,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_004",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 16.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_005",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 22,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_006",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 23.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 1
+            }
+          },
+          {
+            "deckId": "pro_007",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 16.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_009",
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "winrate": 0.5,
+            "ci95": {
+              "lower": 0.15,
+              "upper": 0.85
+            },
+            "avgTurns": 18.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_010",
+            "games": 4,
+            "wins": 0,
+            "draws": 0,
+            "winrate": 0,
+            "ci95": {
+              "lower": 0,
+              "upper": 0.4899
+            },
+            "avgTurns": 15.5,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0
+            }
+          },
+          {
+            "deckId": "pro_011",
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "winrate": 0.25,
+            "ci95": {
+              "lower": 0.0456,
+              "upper": 0.6994
+            },
+            "avgTurns": 29.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_012",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 19.25,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 1
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 0.5
+            }
+          },
+          {
+            "deckId": "pro_014",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "winrate": 0.75,
+            "ci95": {
+              "lower": 0.3006,
+              "upper": 0.9544
+            },
+            "avgTurns": 16.75,
+            "vsGreedy": {
+              "games": 2,
+              "winrate": 0.5
+            },
+            "vsModel": {
+              "games": 2,
+              "winrate": 1
+            }
+          }
+        ]
+      },
+      "existingSoloStoneFiles": 57,
+      "pace": {
+        "existing": [
+          {
+            "pace": "fast",
+            "games": 15488,
+            "draws": 0,
+            "winrate": 0.4963
+          },
+          {
+            "pace": "medium",
+            "games": 52608,
+            "draws": 5,
+            "winrate": 0.5043
+          },
+          {
+            "pace": "slow",
+            "games": 29184,
+            "draws": 3,
+            "winrate": 0.4942
+          }
+        ],
+        "engine": {
+          "avgTurns": 18.6667,
+          "perDeck": [
+            {
+              "deckId": "ladder_standard_amitut-holy-paladin-2",
+              "avgTurns": 20.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_beast-chef-druid-2",
+              "avgTurns": 18.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_cthun-herald-zee-shaman",
+              "avgTurns": 16.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_curator-herald-zee-shaman",
+              "avgTurns": 15.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_eot-aura-pure-paladin",
+              "avgTurns": 23.75,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_standard_fire-pirate-warrior-3",
+              "avgTurns": 30,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_fraudless-quest-priest",
+              "avgTurns": 20.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_ghuun-blood-death-knight",
+              "avgTurns": 28.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_hatching-raza-demon-hunter",
+              "avgTurns": 10.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_hex-mug-shaman",
+              "avgTurns": 18.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_standard_irida-cthun-demon-hunter-2",
+              "avgTurns": 13.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_kalec-burn-mage",
+              "avgTurns": 17.25,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_nzoth-mech-hunter",
+              "avgTurns": 15,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_ramp-cthun-druid-2",
+              "avgTurns": 18.75,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_standard_ritual-zoo-warlock-2",
+              "avgTurns": 17.25,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_standard_scholar-herald-shaman",
+              "avgTurns": 29,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_yogg-ayaya-rogue-2",
+              "avgTurns": 17,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_yogg-control-warrior-3",
+              "avgTurns": 34.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_standard_yogg-hybrid-warrior",
+              "avgTurns": 22,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_standard_yogg-rafaam-warlock-2",
+              "avgTurns": 16,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_big-priest-12",
+              "avgTurns": 16,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_cute-menagerie-warrior",
+              "avgTurns": 18,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_dude-paladin",
+              "avgTurns": 13.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_wild_even-reno-warlock-4",
+              "avgTurns": 20,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_even-shaman-9",
+              "avgTurns": 23.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_wild_even-warlock-5",
+              "avgTurns": 20.25,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_wild_kingsbane-rogue-8",
+              "avgTurns": 12,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_mech-mage-2",
+              "avgTurns": 12.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_mech-paladin-6",
+              "avgTurns": 22.75,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_pirate-rogue-3",
+              "avgTurns": 16.25,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "ladder_wild_quest-demon-hunter",
+              "avgTurns": 13.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_wild_quest-druid",
+              "avgTurns": 13.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_quest-mage-7",
+              "avgTurns": 19.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_quest-warlock",
+              "avgTurns": 27,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_reno-priest-6",
+              "avgTurns": 16.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_secret-mage-11",
+              "avgTurns": 16.75,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "ladder_wild_shadow-priest-4",
+              "avgTurns": 10.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_shudderwock-shaman-3",
+              "avgTurns": 15.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_small-beast-hunter",
+              "avgTurns": 11.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_tony-druid",
+              "avgTurns": 16.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "ladder_wild_unholy-even-death-knight-2",
+              "avgTurns": 20.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_001",
+              "avgTurns": 15,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "pro_004",
+              "avgTurns": 16.75,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_005",
+              "avgTurns": 22,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "pro_006",
+              "avgTurns": 23.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_007",
+              "avgTurns": 16.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_009",
+              "avgTurns": 18.5,
+              "winrate": 0.5
+            },
+            {
+              "deckId": "pro_010",
+              "avgTurns": 15.5,
+              "winrate": 0
+            },
+            {
+              "deckId": "pro_011",
+              "avgTurns": 29.75,
+              "winrate": 0.25
+            },
+            {
+              "deckId": "pro_012",
+              "avgTurns": 19.25,
+              "winrate": 0.75
+            },
+            {
+              "deckId": "pro_014",
+              "avgTurns": 16.75,
+              "winrate": 0.75
+            }
+          ]
+        }
+      },
+      "byHero": [
+        {
+          "heroId": "paladin",
+          "samples": 759,
+          "top1": 0.9802,
+          "top5": 0.9987,
+          "confidence": 0.7423
+        },
+        {
+          "heroId": "warrior",
+          "samples": 731,
+          "top1": 0.9918,
+          "top5": 0.9986,
+          "confidence": 0.7961
+        },
+        {
+          "heroId": "priest",
+          "samples": 745,
+          "top1": 0.9987,
+          "top5": 0.9987,
+          "confidence": 0.8127
+        },
+        {
+          "heroId": "mage",
+          "samples": 765,
+          "top1": 0.9987,
+          "top5": 1,
+          "confidence": 0.7518
+        }
+      ],
+      "byDeck": [
+        {
+          "deckId": "solo_0",
+          "samples": 374,
+          "top1": 1,
+          "top5": 1,
+          "confidence": 0.8935
+        },
+        {
+          "deckId": "solo_5",
+          "samples": 385,
+          "top1": 0.961,
+          "top5": 0.9974,
+          "confidence": 0.626
+        },
+        {
+          "deckId": "solo_6",
+          "samples": 373,
+          "top1": 0.9866,
+          "top5": 1,
+          "confidence": 0.962
+        },
+        {
+          "deckId": "solo_3",
+          "samples": 384,
+          "top1": 0.9974,
+          "top5": 0.9974,
+          "confidence": 0.7121
+        },
+        {
+          "deckId": "solo_1",
+          "samples": 361,
+          "top1": 1,
+          "top5": 1,
+          "confidence": 0.9625
+        },
+        {
+          "deckId": "solo_2",
+          "samples": 388,
+          "top1": 0.9974,
+          "top5": 1,
+          "confidence": 0.6004
+        },
+        {
+          "deckId": "solo_4",
+          "samples": 358,
+          "top1": 0.9972,
+          "top5": 0.9972,
+          "confidence": 0.6596
+        },
+        {
+          "deckId": "solo_7",
+          "samples": 377,
+          "top1": 1,
+          "top5": 1,
+          "confidence": 0.9515
+        }
+      ],
+      "delta": {
+        "previous": 43,
+        "recognition": {
+          "top1": 0,
+          "top5": 0,
+          "confidence": 0
+        },
+        "structure": {
+          "keyCardRecall": 0,
+          "curveMatch": 0,
+          "comboRecall": 0
+        },
+        "note": ""
+      },
+      "errors": []
+    }
+  ]
 }

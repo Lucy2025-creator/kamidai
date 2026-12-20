@@ -1,0 +1,418 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T11:48:06.205Z",
+  "protocol": "严格隐藏信息：策略/特征只读公开观测 + 己方手牌；不读对手手牌/牌库/英雄牌/奥秘身份/真相。双向换边消除先手偏差；原版 11 职业牌组池；确定性 seed。",
+  "config": {
+    "ours": "strong",
+    "games": 300,
+    "pairs": 150,
+    "workers": 4,
+    "opponents": [
+      "random",
+      "greedy",
+      "mcts",
+      "score"
+    ],
+    "mctsBudget": 8,
+    "seedBase": 7307301,
+    "bootstrapB": 1000,
+    "preset": {
+      "worlds": 1,
+      "width": 6,
+      "depth": 2,
+      "betaV": 0.6,
+      "useRollout": false,
+      "useLethal": true,
+      "determinize": "expert",
+      "budgetMs": 60,
+      "maxNodes": 200,
+      "rolloutTurns": 10,
+      "rolloutSteps": 80
+    }
+  },
+  "deckPool": {
+    "size": 33,
+    "byHero": {
+      "deathknight": 3,
+      "demonhunter": 3,
+      "druid": 3,
+      "hunter": 3,
+      "mage": 3,
+      "paladin": 3,
+      "priest": 3,
+      "rogue": 3,
+      "shaman": 3,
+      "warlock": 3,
+      "warrior": 3
+    }
+  },
+  "results": [
+    {
+      "name": "random",
+      "games": 300,
+      "wins": 176,
+      "losses": 122,
+      "draws": 2,
+      "winrate": 0.59,
+      "score": 177,
+      "wilson95": {
+        "lower": 0.5335,
+        "upper": 0.6442
+      },
+      "bootstrap95": {
+        "mean": 0.59,
+        "lower": 0.5333,
+        "upper": 0.6483
+      },
+      "avgTurns": 19.1,
+      "avgDecisionMs": 0.23,
+      "decisionsPerGame": 58.4,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 150,
+        "enemyGames": 150
+      },
+      "byHero": {
+        "paladin": {
+          "n": 27,
+          "winrate": 0.8519
+        },
+        "druid": {
+          "n": 27,
+          "winrate": 0.6296
+        },
+        "priest": {
+          "n": 28,
+          "winrate": 0.4643
+        },
+        "mage": {
+          "n": 28,
+          "winrate": 0.5357
+        },
+        "rogue": {
+          "n": 27,
+          "winrate": 0.4444
+        },
+        "shaman": {
+          "n": 27,
+          "winrate": 0.7593
+        },
+        "warlock": {
+          "n": 26,
+          "winrate": 0.2308
+        },
+        "deathknight": {
+          "n": 28,
+          "winrate": 0.7321
+        },
+        "warrior": {
+          "n": 26,
+          "winrate": 0.2308
+        },
+        "hunter": {
+          "n": 28,
+          "winrate": 0.9286
+        },
+        "demonhunter": {
+          "n": 28,
+          "winrate": 0.6429
+        }
+      },
+      "elapsedSec": 70.37,
+      "gamesPerSec": 4.3
+    },
+    {
+      "name": "greedy",
+      "games": 300,
+      "wins": 84,
+      "losses": 215,
+      "draws": 1,
+      "winrate": 0.2817,
+      "score": 84.5,
+      "wilson95": {
+        "lower": 0.2338,
+        "upper": 0.3351
+      },
+      "bootstrap95": {
+        "mean": 0.2817,
+        "lower": 0.235,
+        "upper": 0.325
+      },
+      "avgTurns": 16.55,
+      "avgDecisionMs": 0.208,
+      "decisionsPerGame": 57,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 150,
+        "enemyGames": 150
+      },
+      "byHero": {
+        "warrior": {
+          "n": 26,
+          "winrate": 0.1154
+        },
+        "hunter": {
+          "n": 28,
+          "winrate": 0.5357
+        },
+        "deathknight": {
+          "n": 28,
+          "winrate": 0.2857
+        },
+        "paladin": {
+          "n": 27,
+          "winrate": 0.4074
+        },
+        "demonhunter": {
+          "n": 28,
+          "winrate": 0.25
+        },
+        "rogue": {
+          "n": 27,
+          "winrate": 0.3333
+        },
+        "druid": {
+          "n": 27,
+          "winrate": 0.2778
+        },
+        "mage": {
+          "n": 28,
+          "winrate": 0.1786
+        },
+        "priest": {
+          "n": 28,
+          "winrate": 0.0357
+        },
+        "shaman": {
+          "n": 27,
+          "winrate": 0.5556
+        },
+        "warlock": {
+          "n": 26,
+          "winrate": 0.1154
+        }
+      },
+      "elapsedSec": 52.21,
+      "gamesPerSec": 5.7
+    },
+    {
+      "name": "mcts",
+      "games": 300,
+      "wins": 140,
+      "losses": 159,
+      "draws": 1,
+      "winrate": 0.4683,
+      "score": 140.5,
+      "wilson95": {
+        "lower": 0.4126,
+        "upper": 0.5248
+      },
+      "bootstrap95": {
+        "mean": 0.4683,
+        "lower": 0.42,
+        "upper": 0.5167
+      },
+      "avgTurns": 17.82,
+      "avgDecisionMs": 0.436,
+      "decisionsPerGame": 61.6,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 150,
+        "enemyGames": 150
+      },
+      "byHero": {
+        "mage": {
+          "n": 28,
+          "winrate": 0.2679
+        },
+        "hunter": {
+          "n": 28,
+          "winrate": 0.8214
+        },
+        "paladin": {
+          "n": 27,
+          "winrate": 0.8148
+        },
+        "priest": {
+          "n": 28,
+          "winrate": 0.3929
+        },
+        "shaman": {
+          "n": 27,
+          "winrate": 0.5926
+        },
+        "rogue": {
+          "n": 27,
+          "winrate": 0.4815
+        },
+        "warrior": {
+          "n": 26,
+          "winrate": 0.1923
+        },
+        "druid": {
+          "n": 27,
+          "winrate": 0.3704
+        },
+        "warlock": {
+          "n": 26,
+          "winrate": 0.1538
+        },
+        "deathknight": {
+          "n": 28,
+          "winrate": 0.5714
+        },
+        "demonhunter": {
+          "n": 28,
+          "winrate": 0.4643
+        }
+      },
+      "elapsedSec": 131.34,
+      "gamesPerSec": 2.3
+    },
+    {
+      "name": "score",
+      "games": 300,
+      "wins": 68,
+      "losses": 226,
+      "draws": 6,
+      "winrate": 0.2367,
+      "score": 71,
+      "wilson95": {
+        "lower": 0.1921,
+        "upper": 0.2879
+      },
+      "bootstrap95": {
+        "mean": 0.2367,
+        "lower": 0.1983,
+        "upper": 0.2767
+      },
+      "avgTurns": 17.13,
+      "avgDecisionMs": 0.255,
+      "decisionsPerGame": 55.2,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 150,
+        "enemyGames": 150
+      },
+      "byHero": {
+        "deathknight": {
+          "n": 28,
+          "winrate": 0.3571
+        },
+        "demonhunter": {
+          "n": 28,
+          "winrate": 0.1607
+        },
+        "mage": {
+          "n": 28,
+          "winrate": 0.1071
+        },
+        "druid": {
+          "n": 27,
+          "winrate": 0.2407
+        },
+        "priest": {
+          "n": 28,
+          "winrate": 0.125
+        },
+        "hunter": {
+          "n": 28,
+          "winrate": 0.5536
+        },
+        "shaman": {
+          "n": 27,
+          "winrate": 0.4074
+        },
+        "paladin": {
+          "n": 27,
+          "winrate": 0.2778
+        },
+        "rogue": {
+          "n": 27,
+          "winrate": 0.2037
+        },
+        "warlock": {
+          "n": 26,
+          "winrate": 0.0769
+        },
+        "warrior": {
+          "n": 26,
+          "winrate": 0.0769
+        }
+      },
+      "elapsedSec": 60.19,
+      "gamesPerSec": 5
+    }
+  ],
+  "gate": {
+    "threshold": {
+      "winrate": 0.99,
+      "wilsonLower": 0.99
+    },
+    "checks": [
+      {
+        "name": "random",
+        "pass": false,
+        "winrate": 0.59,
+        "wilson": {
+          "lower": 0.5335,
+          "upper": 0.6442
+        },
+        "bootstrap": {
+          "mean": 0.59,
+          "lower": 0.5333,
+          "upper": 0.6483
+        },
+        "reason": "未过线：对局 300（需≥300），胜率 0.59（需≥0.99），Wilson 下界 0.5335（需≥0.99）"
+      },
+      {
+        "name": "greedy",
+        "pass": false,
+        "winrate": 0.2817,
+        "wilson": {
+          "lower": 0.2338,
+          "upper": 0.3351
+        },
+        "bootstrap": {
+          "mean": 0.2817,
+          "lower": 0.235,
+          "upper": 0.325
+        },
+        "reason": "未过线：对局 300（需≥300），胜率 0.2817（需≥0.99），Wilson 下界 0.2338（需≥0.99）"
+      },
+      {
+        "name": "mcts",
+        "pass": false,
+        "winrate": 0.4683,
+        "wilson": {
+          "lower": 0.4126,
+          "upper": 0.5248
+        },
+        "bootstrap": {
+          "mean": 0.4683,
+          "lower": 0.42,
+          "upper": 0.5167
+        },
+        "reason": "未过线：对局 300（需≥300），胜率 0.4683（需≥0.99），Wilson 下界 0.4126（需≥0.99）"
+      },
+      {
+        "name": "score",
+        "pass": false,
+        "winrate": 0.2367,
+        "wilson": {
+          "lower": 0.1921,
+          "upper": 0.2879
+        },
+        "bootstrap": {
+          "mean": 0.2367,
+          "lower": 0.1983,
+          "upper": 0.2767
+        },
+        "reason": "未过线：对局 300（需≥300），胜率 0.2367（需≥0.99），Wilson 下界 0.1921（需≥0.99）"
+      }
+    ],
+    "replace": false
+  },
+  "elapsedSec": 314.12,
+  "note": "JS 引擎非 SoloStone 真实规则；Wilson CI 以局为单位，bootstrap 按 pair 簇重采样；score 项附带报告，不牺牲对其竞争力。"
+}

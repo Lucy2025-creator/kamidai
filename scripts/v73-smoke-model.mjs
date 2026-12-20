@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const M = await import(pathToFileURL(path.join(ROOT, 'src/v5/v73-model.js')).href);
+const { EXPERT_MODEL } = await import(pathToFileURL(path.join(ROOT, 'src/v5/expert-weights.js')).href);
+const model = M.initModel({ head20: { bias: EXPERT_MODEL.bias, w: EXPERT_MODEL.w }, seed: 1 });
+const snap = { vModel: model.head20, policyModel: { hidden: model.value.W1.length, value: model.value, policy: model.policy } };
+console.log('snap ok', JSON.stringify(snap.vModel).slice(0, 60));
+const m2 = M.deserialize({ vModel: snap.vModel, policyModel: snap.policyModel });
+console.log('deserialize ok', m2.value.W1.length, m2.policy.W1[0].length);
+const f = new Array(20).fill(0.1);
+const af = [new Array(16).fill(0.1)];
+console.log('policy', M.forwardPolicy(m2, f, af).probs);
+console.log('value', M.predictValue(m2, f));
+const r = M.trainStep(m2, [{ f, y: 1 }], [{ f, acts: af, pi: [1], w: 1 }], { lrV: 0.02, lrP: 0.02 });
+console.log('trainStep', r);

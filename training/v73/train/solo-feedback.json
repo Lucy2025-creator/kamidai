@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-20T10:37:51.232Z",
+  "source": "training/v71/solo/obs-stream 与 training/v73/solo/obs-stream（SoloStone/HsSim/SabberStoneCore 隐藏信息，公开观测）",
+  "sourceDirs": [
+    "D:\\DSH\\Future\\kamidai\\training\\v71\\solo\\obs-stream",
+    "D:\\DSH\\Future\\kamidai\\training\\v73\\solo\\obs-stream"
+  ],
+  "readOnly": true,
+  "consumed": {
+    "shards": 304,
+    "records": 12300,
+    "parsedForStats": 12300,
+    "distinctGames": 3020,
+    "sampleCap": 200000
+  },
+  "supervisionSchema": {
+    "recordsWithAction": 0,
+    "recordsWithOutcome": 0,
+    "recordsWithDeckId": 0,
+    "recordsWithTurn": 12300,
+    "supervisionReady": 0,
+    "gameResultRows": 0,
+    "outcomeCount": {
+      "win": 0,
+      "loss": 0,
+      "draw": 0,
+      "unknown": 0
+    },
+    "actionKeys": [
+      "actionIndex",
+      "chosenAction",
+      "action",
+      "decision",
+      "chosen",
+      "move"
+    ],
+    "outcomeKeys": [
+      "winner",
+      "winnerSide",
+      "result",
+      "outcome",
+      "y",
+      "label",
+      "winLoss"
+    ],
+    "note": "当前持久化记录多为公开观测、未带所选动作与逐局胜负；supervisionReady=0 表示离线监督标签尚不可派生，价值/策略监督仍由 JS 自对弈提供。B3 新 schema（actionIndex/legalActions/chosenAction + games/ 结果行）落盘后，本读取器自动计入并按 gameId 对齐。"
+  },
+  "leakCheck": {
+    "clean": true,
+    "issues": [],
+    "note": "truth 已由 persist 管线剥离；对手侧仅张数与明面场面，不出现手牌/牌库 cardId。"
+  },
+  "featureStats": {
+    "mean": {
+      "self": {
+        "hp": 23.7889,
+        "armor": 0.5496,
+        "mana": 2.5762,
+        "handCount": 4.2578,
+        "deckCount": 19.5659,
+        "boardAtk": 5.049,
+        "boardHp": 5.2032,
+        "boardCount": 1.5049,
+        "played": 6.5423
+      },
+      "opp": {
+        "hp": 23.4769,
+        "armor": 0.492,
+        "mana": 0.7634,
+        "handCount": 4.552,
+        "deckCount": 19.7039,
+        "boardAtk": 4.2511,
+        "boardHp": 4.3138,
+        "boardCount": 1.2522,
+        "played": 6.3603
+      }
+    },
+    "std": {
+      "self": {
+        "hp": 7.885,
+        "armor": 2.2466,
+        "mana": 3.2527,
+        "handCount": 1.7733,
+        "deckCount": 6.281,
+        "boardAtk": 5.6862,
+        "boardHp": 5.8333,
+        "boardCount": 1.5035,
+        "played": 6.447
+      },
+      "opp": {
+        "hp": 8.0591,
+        "armor": 2.1724,
+        "mana": 1.8992,
+        "handCount": 1.6135,
+        "deckCount": 5.8481,
+        "boardAtk": 5.0242,
+        "boardHp": 5.0596,
+        "boardCount": 1.3154,
+        "played": 6.4168
+      }
+    },
+    "keys": [
+      "hp",
+      "armor",
+      "mana",
+      "handCount",
+      "deckCount",
+      "boardAtk",
+      "boardHp",
+      "boardCount",
+      "played"
+    ]
+  },
+  "caveats": [
+    "持久化样本为公开观测：逐决策记录不含所选动作；逐局胜负未落盘（worker-*.json 仅有批次聚合 winner1/2/draw）。",
+    "因此不从 SoloStone 派生策略 visit 软标签或价值胜负标签；回流仅用于真实引擎局面分布校准/特征统计/后续离线表示预训练。",
+    "价值与策略监督标签来自 JS 引擎自对弈（训练管线 scripts/v73-rl-train.mjs）。"
+  ]
+}

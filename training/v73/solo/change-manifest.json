@@ -1,0 +1,85 @@
+{
+  "schema": 3,
+  "mixVersion": "v73-3",
+  "generatedAt": "2026-12-20T18:31:00+08:00",
+  "csharp": [
+    {
+      "path": "third_party/SoloStone/sim/HsSim/HiddenPolicies.cs",
+      "type": "added",
+      "summary": "v73 hidden 策略：HiddenBoardEval（公开信息盘面评分）、HiddenScorePolicy（1-ply 克隆前瞻）、HiddenMctsPolicy（轻量 UCT + 贪心 rollout）。预算常量 Playouts=8, Depth=6, UcbCoef=1.414。",
+      "compliance": "只读双方公开场面/血量/护甲/武器/手牌张数/牌库张数/奥秘数量 + 己方手牌；不枚举对手手牌/牌库 cardId，不读对手奥秘 cardId。克隆体携带的隐藏区域不被策略代码访问。"
+    },
+    {
+      "path": "third_party/SoloStone/sim/HsSim/HiddenObserver.cs",
+      "type": "added",
+      "summary": "监督信号动作类型 ObsAction（type/sourceId/sourceName/targetId/targetName/chooseOne）与 ActionObserver.Of/OfMany 助手；动作 cardId 只来自己方手牌或场上公开实体。",
+      "compliance": "不读取对手手牌/牌库/奥秘 cardId；动作描述由合法任务机械映射。"
+    },
+    {
+      "path": "third_party/SoloStone/sim/HsSim/HiddenRunner.cs",
+      "type": "modified",
+      "hunks": [
+        "决策 switch 新增分支：\"score\" => HiddenScorePolicy.Choose(game, legal); \"mcts\" => HiddenMctsPolicy.Choose(game, legal, sideRandom); greedy/random/first 分支保持原样。",
+        "决策观测记录新增 actionIndex / chosenAction / legalActions（监督信号）；ObsCount 按局计数。",
+        "逐局轻量结果行 GamesOut：公开行含 gameId/seed/winner/winnerSide/turns/actions/ourClass/oppClass/ourDeckId/policy/obsCount/obsStep；对手牌组 id 仅写 truth companion（<gamesOut>.truth.jsonl）。",
+        "抽样参数 ObsRatio（局级比例，默认 0.15）/ ObsStep（决策步长，默认 20）；ObsGames 保留为局级上限。",
+        "HiddenStats.PolicyRestriction 文案更新为覆盖 greedy/random/score/mcts 四类策略。"
+      ],
+      "behaviorPreserved": "greedy/random 决策路径与 v72 逐局一致（等价验收 exactMatch=true，200 局）。"
+    },
+    {
+      "path": "third_party/SoloStone/sim/HsSim/Program.cs",
+      "type": "modified",
+      "hunks": [
+        "CLI `hidden` 子命令策略白名单：random/first/greedy/score/mcts/oracle；新增 --obs-ratio/--obs-step/--games-out 选项。",
+        "`serve` 常驻批量协议策略白名单同上；请求新增 obsRatio/obsStep/gamesOut 字段，回包新增 gameLines 计数。",
+        "GamesOut 公开流与 truth companion 同批落盘；汇总新增 gameLines。"
+      ],
+      "behaviorPreserved": "未改动 batch/sim/goldens/fuzz/replay 路径；既有策略名校验语义不变。"
+    }
+  ],
+  "javascript": [
+    {
+      "path": "scripts/v73-solo-persist.mjs",
+      "type": "added",
+      "summary": "v73 常驻编排器（mixVersion v73-3）：四阶段课程——phase 0 warmup（0–1M，random≤10% 后归零）→ phase 1 内部强 AI（1M–30M，score/mcts/greedy=40/30/30）→ phase 2 external-ramp（30M–60M，内部对照 + hp 0.35/openai 0.15）→ phase 3 selfplay-challenge（60M–100M，league 0.50 自对弈 + hp 0.35/openai 0.15 对外挑战）；hp/league/openai 三桥接 blocked 预留，不派发不伪造，无可派发对手时回退 phase 1；24 套引擎牌组 + DECK_DB 11 职业候选池；obsRatio/obsStep/games 落盘与 truth 分区；记账字段 phaseGames/switchPoints/hpBlocked 落 ledger；断点续跑。"
+    },
+    {
+      "path": "scripts/v73-solo-validate.mjs",
+      "type": "added",
+      "summary": "验收 harness：v72/v73 greedy/random 逐局等价对照、score/mcts 泄漏扫描、监督信号完整性（actionIndex↔chosenAction 一致性、公开流无 oppDeckId、truth 行数对齐）、四策略性能记录、100M 全量排程模拟与 11 项 mix 调度校验（权重和、热身 random 上限、热身外归零、phase 3 对半、三桥接 blocked 零派发）、旧管线未受干扰复查；产物 training/v73/solo/{validation,equivalence,leakage-check,supervision,mix-design,change-manifest}.json。"
+    }
+  ],
+  "docs": [
+    {
+      "path": "docs/v73-solo-curriculum.md",
+      "type": "added",
+      "summary": "阶段课程配比、策略合规、牌组覆盖、验收数字、安全切流方案、账本兼容、局限。"
+    },
+    {
+      "path": "docs/v73-solo-obs-supervision.md",
+      "type": "added",
+      "summary": "观测/逐局结果 schema、字段公开-truth 分类、抽样口径、消费者对接要点、验收口径与局限。"
+    }
+  ],
+  "patchRebuild": {
+    "baseline": ".tmp/SoloStone-orig（原始 SoloStone 解压副本；历史快照另见 .tmp/sspatch/a 与 .tmp/sspatch/b）",
+    "current": "third_party/SoloStone",
+    "command": "git diff --no-index -p .tmp/SoloStone-orig third_party/SoloStone > third_party/SoloStone-kamidai.patch",
+    "note": "third_party 当前未纳入 git 跟踪；patch 以基线副本对当前源码生成。A1 只改 HsBench，本次未触碰 HsBench。"
+  },
+  "licenseCompliance": "仅使用 SoloStone/HsSim 既有 OSS 代码与本次自写策略；未引入 AGPL 第三方代码。",
+  "forbiddenUntouched": [
+    "training/v71/solo/state.json",
+    "training/v71/solo/ledger.json",
+    "training/v71/solo/status.json",
+    ".tmp/hssim-opt（运行中二进制）",
+    "src/v5/expert-weights.js",
+    "scripts/v71-hsbench-model.mjs",
+    "monitor/strength.*",
+    "training/v73/{strength,deckpool,train,hearthpilot,opensource}/",
+    "training/v73/belief/ 与 scripts/v73-belief-*、src/v5/v73-belief-*（M2 专有）",
+    "scripts/v73-milestone-*、training/milestones/（M1 专有）",
+    "training/v73/train/、scripts/v73-rl-*、src/v5/v73-model*（B1 专有）"
+  ]
+}

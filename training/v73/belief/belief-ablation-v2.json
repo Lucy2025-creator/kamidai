@@ -1,0 +1,867 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T11:13:40.840Z",
+  "protocol": "JS 引擎公开规则；严格隐藏信息（只读公开观测+己方手牌，不读对手手牌/牌库/奥秘身份）；双向换边、同 seed 配对；固定牌组池。",
+  "config": {
+    "games": 300,
+    "pairs": 150,
+    "workers": 4,
+    "opponents": [
+      "score",
+      "mcts",
+      "greedy"
+    ],
+    "thresholds": [
+      1,
+      0.85
+    ],
+    "biasWeight": 0.15,
+    "biasMode": "retention",
+    "mctsBudget": 8,
+    "seedBase": 730851,
+    "bootstrapB": 10000
+  },
+  "selfChecks": [
+    "隐藏信息静态检查通过：v73-belief-* 未读取对手手牌/牌库内容",
+    "Wilson CI 校验通过（n=100,score=50 → [0.4038, 0.5962]）",
+    "信念特征维度校验通过（dim=20）"
+  ],
+  "pool": [
+    {
+      "deckId": "ladder_standard_ramp-cthun-druid-2",
+      "name": "跳费克苏恩德鲁伊",
+      "heroId": "druid",
+      "archetype": "control",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_cthun-herald-zee-shaman",
+      "name": "克苏恩使者萨满",
+      "heroId": "shaman",
+      "archetype": "midrange",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_yogg-ayaya-rogue-2",
+      "name": "尤格潜行者",
+      "heroId": "rogue",
+      "archetype": "control",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_yogg-hybrid-warrior",
+      "name": "尤格混合战士",
+      "heroId": "warrior",
+      "archetype": "control",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_irida-cthun-demon-hunter-2",
+      "name": "伊莉达克苏恩恶魔猎手",
+      "heroId": "demonhunter",
+      "archetype": "midrange",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_ritual-zoo-warlock-2",
+      "name": "仪式动物园术士",
+      "heroId": "warlock",
+      "archetype": "aggro",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_kalec-burn-mage",
+      "name": "卡雷火冲法师",
+      "heroId": "mage",
+      "archetype": "aggro",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_fraudless-quest-priest",
+      "name": "任务牧师",
+      "heroId": "priest",
+      "archetype": "control",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_ghuun-blood-death-knight",
+      "name": "戈霍恩鲜血死亡骑士",
+      "heroId": "deathknight",
+      "archetype": "control",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_amitut-holy-paladin-2",
+      "name": "阿米图特神圣圣骑士",
+      "heroId": "paladin",
+      "archetype": "control",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_nzoth-mech-hunter",
+      "name": "恩佐斯机械猎人",
+      "heroId": "hunter",
+      "archetype": "aggro",
+      "source": "env"
+    },
+    {
+      "deckId": "ladder_standard_beast-chef-druid-2",
+      "name": "野兽大厨德鲁伊",
+      "heroId": "druid",
+      "archetype": "aggro",
+      "source": "env"
+    }
+  ],
+  "results": [
+    {
+      "opponent": "score",
+      "threshold": 1,
+      "games": 300,
+      "overall": {
+        "games": 300,
+        "wins": 153,
+        "losses": 146,
+        "draws": 1,
+        "score": 153.5,
+        "winrate": 0.5117,
+        "ci95": {
+          "lower": 0.4553,
+          "upper": 0.5677
+        }
+      },
+      "layers": {
+        "triggeredCorrect": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "score": 0,
+          "winrate": 0,
+          "ci95": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "triggeredWrong": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "score": 0,
+          "winrate": 0,
+          "ci95": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "notTriggered": {
+          "games": 300,
+          "wins": 153,
+          "losses": 146,
+          "draws": 1,
+          "score": 153.5,
+          "winrate": 0.5117,
+          "ci95": {
+            "lower": 0.4553,
+            "upper": 0.5677
+          }
+        },
+        "triggeredAll": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "score": 0,
+          "winrate": 0,
+          "ci95": {
+            "lower": 0,
+            "upper": 0
+          }
+        }
+      },
+      "calibration": {
+        "rows": [
+          {
+            "bin": "0.00-0.50",
+            "n": 53,
+            "avgConfidence": 0.3207,
+            "accuracy": 0.717
+          },
+          {
+            "bin": "0.50-0.60",
+            "n": 33,
+            "avgConfidence": 0.5497,
+            "accuracy": 0.7879
+          },
+          {
+            "bin": "0.60-0.70",
+            "n": 25,
+            "avgConfidence": 0.6315,
+            "accuracy": 0.8
+          },
+          {
+            "bin": "0.70-0.80",
+            "n": 22,
+            "avgConfidence": 0.7508,
+            "accuracy": 0.7273
+          },
+          {
+            "bin": "0.80-0.90",
+            "n": 40,
+            "avgConfidence": 0.8484,
+            "accuracy": 0.775
+          },
+          {
+            "bin": "0.90-1.00",
+            "n": 127,
+            "avgConfidence": 0.9771,
+            "accuracy": 0.9213
+          }
+        ],
+        "ece": 0.1454,
+        "samples": 300
+      },
+      "recognition": {
+        "gamesWithPrediction": 300,
+        "top1Correct": 248,
+        "top1Accuracy": 0.8267
+      },
+      "failures": 0,
+      "elapsedSec": 25.24,
+      "gamesPerSec": 11.9
+    },
+    {
+      "opponent": "mcts",
+      "threshold": 1,
+      "games": 300,
+      "overall": {
+        "games": 300,
+        "wins": 259,
+        "losses": 41,
+        "draws": 0,
+        "score": 259,
+        "winrate": 0.8633,
+        "ci95": {
+          "lower": 0.8198,
+          "upper": 0.8976
+        }
+      },
+      "layers": {
+        "triggeredCorrect": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "score": 0,
+          "winrate": 0,
+          "ci95": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "triggeredWrong": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "score": 0,
+          "winrate": 0,
+          "ci95": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "notTriggered": {
+          "games": 300,
+          "wins": 259,
+          "losses": 41,
+          "draws": 0,
+          "score": 259,
+          "winrate": 0.8633,
+          "ci95": {
+            "lower": 0.8198,
+            "upper": 0.8976
+          }
+        },
+        "triggeredAll": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "score": 0,
+          "winrate": 0,
+          "ci95": {
+            "lower": 0,
+            "upper": 0
+          }
+        }
+      },
+      "calibration": {
+        "rows": [
+          {
+            "bin": "0.00-0.50",
+            "n": 16,
+            "avgConfidence": 0.3558,
+            "accuracy": 0.8125
+          },
+          {
+            "bin": "0.50-0.60",
+            "n": 14,
+            "avgConfidence": 0.5682,
+            "accuracy": 0.9286
+          },
+          {
+            "bin": "0.60-0.70",
+            "n": 27,
+            "avgConfidence": 0.6414,
+            "accuracy": 0.9259
+          },
+          {
+            "bin": "0.70-0.80",
+            "n": 19,
+            "avgConfidence": 0.7598,
+            "accuracy": 0.7368
+          },
+          {
+            "bin": "0.80-0.90",
+            "n": 38,
+            "avgConfidence": 0.8473,
+            "accuracy": 0.8947
+          },
+          {
+            "bin": "0.90-1.00",
+            "n": 186,
+            "avgConfidence": 0.9847,
+            "accuracy": 0.957
+          }
+        ],
+        "ece": 0.0914,
+        "samples": 300
+      },
+      "recognition": {
+        "gamesWithPrediction": 300,
+        "top1Correct": 277,
+        "top1Accuracy": 0.9233
+      },
+      "failures": 0,
+      "elapsedSec": 84.48,
+      "gamesPerSec": 3.6
+    },
+    {
+      "opponent": "greedy",
+      "threshold": 1,
+      "games": 300,
+      "overall": {
+        "games": 300,
+        "wins": 195,
+        "losses": 105,
+        "draws": 0,
+        "score": 195,
+        "winrate": 0.65,
+        "ci95": {
+          "lower": 0.5944,
+          "upper": 0.7018
+        }
+      },
+      "layers": {
+        "triggeredCorrect": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "score": 0,
+          "winrate": 0,
+          "ci95": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "triggeredWrong": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "score": 0,
+          "winrate": 0,
+          "ci95": {
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "notTriggered": {
+          "games": 300,
+          "wins": 195,
+          "losses": 105,
+          "draws": 0,
+          "score": 195,
+          "winrate": 0.65,
+          "ci95": {
+            "lower": 0.5944,
+            "upper": 0.7018
+          }
+        },
+        "triggeredAll": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "score": 0,
+          "winrate": 0,
+          "ci95": {
+            "lower": 0,
+            "upper": 0
+          }
+        }
+      },
+      "calibration": {
+        "rows": [
+          {
+            "bin": "0.00-0.50",
+            "n": 32,
+            "avgConfidence": 0.3251,
+            "accuracy": 0.6563
+          },
+          {
+            "bin": "0.50-0.60",
+            "n": 18,
+            "avgConfidence": 0.5502,
+            "accuracy": 0.8333
+          },
+          {
+            "bin": "0.60-0.70",
+            "n": 36,
+            "avgConfidence": 0.6406,
+            "accuracy": 0.8056
+          },
+          {
+            "bin": "0.70-0.80",
+            "n": 21,
+            "avgConfidence": 0.7497,
+            "accuracy": 0.7143
+          },
+          {
+            "bin": "0.80-0.90",
+            "n": 30,
+            "avgConfidence": 0.8557,
+            "accuracy": 0.7
+          },
+          {
+            "bin": "0.90-1.00",
+            "n": 163,
+            "avgConfidence": 0.9806,
+            "accuracy": 0.9571
+          }
+        ],
+        "ece": 0.103,
+        "samples": 300
+      },
+      "recognition": {
+        "gamesWithPrediction": 300,
+        "top1Correct": 257,
+        "top1Accuracy": 0.8567
+      },
+      "failures": 0,
+      "elapsedSec": 9.42,
+      "gamesPerSec": 31.8
+    },
+    {
+      "opponent": "score",
+      "threshold": 0.85,
+      "games": 300,
+      "overall": {
+        "games": 300,
+        "wins": 153,
+        "losses": 146,
+        "draws": 1,
+        "score": 153.5,
+        "winrate": 0.5117,
+        "ci95": {
+          "lower": 0.4553,
+          "upper": 0.5677
+        }
+      },
+      "layers": {
+        "triggeredCorrect": {
+          "games": 130,
+          "wins": 69,
+          "losses": 60,
+          "draws": 1,
+          "score": 69.5,
+          "winrate": 0.5346,
+          "ci95": {
+            "lower": 0.4491,
+            "upper": 0.6181
+          }
+        },
+        "triggeredWrong": {
+          "games": 15,
+          "wins": 5,
+          "losses": 10,
+          "draws": 0,
+          "score": 5,
+          "winrate": 0.3333,
+          "ci95": {
+            "lower": 0.1518,
+            "upper": 0.5829
+          }
+        },
+        "notTriggered": {
+          "games": 155,
+          "wins": 79,
+          "losses": 76,
+          "draws": 0,
+          "score": 79,
+          "winrate": 0.5097,
+          "ci95": {
+            "lower": 0.4317,
+            "upper": 0.5872
+          }
+        },
+        "triggeredAll": {
+          "games": 145,
+          "wins": 74,
+          "losses": 70,
+          "draws": 1,
+          "score": 74.5,
+          "winrate": 0.5138,
+          "ci95": {
+            "lower": 0.4331,
+            "upper": 0.5937
+          }
+        }
+      },
+      "calibration": {
+        "rows": [
+          {
+            "bin": "0.00-0.50",
+            "n": 53,
+            "avgConfidence": 0.3207,
+            "accuracy": 0.717
+          },
+          {
+            "bin": "0.50-0.60",
+            "n": 33,
+            "avgConfidence": 0.5497,
+            "accuracy": 0.7879
+          },
+          {
+            "bin": "0.60-0.70",
+            "n": 25,
+            "avgConfidence": 0.6315,
+            "accuracy": 0.8
+          },
+          {
+            "bin": "0.70-0.80",
+            "n": 22,
+            "avgConfidence": 0.7508,
+            "accuracy": 0.7273
+          },
+          {
+            "bin": "0.80-0.90",
+            "n": 38,
+            "avgConfidence": 0.8467,
+            "accuracy": 0.7632
+          },
+          {
+            "bin": "0.90-1.00",
+            "n": 129,
+            "avgConfidence": 0.979,
+            "accuracy": 0.9225
+          }
+        ],
+        "ece": 0.1469,
+        "samples": 300
+      },
+      "recognition": {
+        "gamesWithPrediction": 300,
+        "top1Correct": 248,
+        "top1Accuracy": 0.8267
+      },
+      "failures": 0,
+      "elapsedSec": 21.59,
+      "gamesPerSec": 13.9
+    },
+    {
+      "opponent": "mcts",
+      "threshold": 0.85,
+      "games": 300,
+      "overall": {
+        "games": 300,
+        "wins": 267,
+        "losses": 33,
+        "draws": 0,
+        "score": 267,
+        "winrate": 0.89,
+        "ci95": {
+          "lower": 0.8495,
+          "upper": 0.9206
+        }
+      },
+      "layers": {
+        "triggeredCorrect": {
+          "games": 195,
+          "wins": 170,
+          "losses": 25,
+          "draws": 0,
+          "score": 170,
+          "winrate": 0.8718,
+          "ci95": {
+            "lower": 0.8176,
+            "upper": 0.9116
+          }
+        },
+        "triggeredWrong": {
+          "games": 8,
+          "wins": 8,
+          "losses": 0,
+          "draws": 0,
+          "score": 8,
+          "winrate": 1,
+          "ci95": {
+            "lower": 0.6756,
+            "upper": 1
+          }
+        },
+        "notTriggered": {
+          "games": 97,
+          "wins": 89,
+          "losses": 8,
+          "draws": 0,
+          "score": 89,
+          "winrate": 0.9175,
+          "ci95": {
+            "lower": 0.8456,
+            "upper": 0.9576
+          }
+        },
+        "triggeredAll": {
+          "games": 203,
+          "wins": 178,
+          "losses": 25,
+          "draws": 0,
+          "score": 178,
+          "winrate": 0.8768,
+          "ci95": {
+            "lower": 0.8245,
+            "upper": 0.9152
+          }
+        }
+      },
+      "calibration": {
+        "rows": [
+          {
+            "bin": "0.00-0.50",
+            "n": 16,
+            "avgConfidence": 0.3558,
+            "accuracy": 0.8125
+          },
+          {
+            "bin": "0.50-0.60",
+            "n": 14,
+            "avgConfidence": 0.5682,
+            "accuracy": 0.9286
+          },
+          {
+            "bin": "0.60-0.70",
+            "n": 27,
+            "avgConfidence": 0.6414,
+            "accuracy": 0.9259
+          },
+          {
+            "bin": "0.70-0.80",
+            "n": 19,
+            "avgConfidence": 0.7598,
+            "accuracy": 0.7368
+          },
+          {
+            "bin": "0.80-0.90",
+            "n": 43,
+            "avgConfidence": 0.8509,
+            "accuracy": 0.8605
+          },
+          {
+            "bin": "0.90-1.00",
+            "n": 181,
+            "avgConfidence": 0.9847,
+            "accuracy": 0.9779
+          }
+        ],
+        "ece": 0.0737,
+        "samples": 300
+      },
+      "recognition": {
+        "gamesWithPrediction": 300,
+        "top1Correct": 279,
+        "top1Accuracy": 0.93
+      },
+      "failures": 0,
+      "elapsedSec": 78,
+      "gamesPerSec": 3.8
+    },
+    {
+      "opponent": "greedy",
+      "threshold": 0.85,
+      "games": 300,
+      "overall": {
+        "games": 300,
+        "wins": 203,
+        "losses": 97,
+        "draws": 0,
+        "score": 203,
+        "winrate": 0.6767,
+        "ci95": {
+          "lower": 0.6218,
+          "upper": 0.7271
+        }
+      },
+      "layers": {
+        "triggeredCorrect": {
+          "games": 169,
+          "wins": 121,
+          "losses": 48,
+          "draws": 0,
+          "score": 121,
+          "winrate": 0.716,
+          "ci95": {
+            "lower": 0.6438,
+            "upper": 0.7786
+          }
+        },
+        "triggeredWrong": {
+          "games": 13,
+          "wins": 9,
+          "losses": 4,
+          "draws": 0,
+          "score": 9,
+          "winrate": 0.6923,
+          "ci95": {
+            "lower": 0.4237,
+            "upper": 0.8732
+          }
+        },
+        "notTriggered": {
+          "games": 118,
+          "wins": 73,
+          "losses": 45,
+          "draws": 0,
+          "score": 73,
+          "winrate": 0.6186,
+          "ci95": {
+            "lower": 0.5286,
+            "upper": 0.7012
+          }
+        },
+        "triggeredAll": {
+          "games": 182,
+          "wins": 130,
+          "losses": 52,
+          "draws": 0,
+          "score": 130,
+          "winrate": 0.7143,
+          "ci95": {
+            "lower": 0.6448,
+            "upper": 0.775
+          }
+        }
+      },
+      "calibration": {
+        "rows": [
+          {
+            "bin": "0.00-0.50",
+            "n": 32,
+            "avgConfidence": 0.3251,
+            "accuracy": 0.6563
+          },
+          {
+            "bin": "0.50-0.60",
+            "n": 18,
+            "avgConfidence": 0.5502,
+            "accuracy": 0.8333
+          },
+          {
+            "bin": "0.60-0.70",
+            "n": 36,
+            "avgConfidence": 0.6406,
+            "accuracy": 0.8056
+          },
+          {
+            "bin": "0.70-0.80",
+            "n": 21,
+            "avgConfidence": 0.7497,
+            "accuracy": 0.7143
+          },
+          {
+            "bin": "0.80-0.90",
+            "n": 29,
+            "avgConfidence": 0.8541,
+            "accuracy": 0.7241
+          },
+          {
+            "bin": "0.90-1.00",
+            "n": 164,
+            "avgConfidence": 0.981,
+            "accuracy": 0.9512
+          }
+        ],
+        "ece": 0.1034,
+        "samples": 300
+      },
+      "recognition": {
+        "gamesWithPrediction": 300,
+        "top1Correct": 257,
+        "top1Accuracy": 0.8567
+      },
+      "failures": 0,
+      "elapsedSec": 12.2,
+      "gamesPerSec": 24.6
+    }
+  ],
+  "comparisons": [
+    {
+      "opponent": "score",
+      "threshold": 0.85,
+      "baselineWinrate": 0.5117,
+      "treatmentWinrate": 0.5117,
+      "deltaWinrate": 0,
+      "pairedBootstrap": {
+        "meanDelta": 0,
+        "ciLower": -0.02,
+        "ciUpper": 0.02,
+        "p": 1
+      },
+      "signFlipP": 1,
+      "pairs": 150
+    },
+    {
+      "opponent": "mcts",
+      "threshold": 0.85,
+      "baselineWinrate": 0.8633,
+      "treatmentWinrate": 0.89,
+      "deltaWinrate": 0.0267,
+      "pairedBootstrap": {
+        "meanDelta": 0.0267,
+        "ciLower": 0.0033,
+        "ciUpper": 0.05,
+        "p": 0.0354
+      },
+      "signFlipP": 0.0574,
+      "pairs": 150
+    },
+    {
+      "opponent": "greedy",
+      "threshold": 0.85,
+      "baselineWinrate": 0.65,
+      "treatmentWinrate": 0.6767,
+      "deltaWinrate": 0.0267,
+      "pairedBootstrap": {
+        "meanDelta": 0.0267,
+        "ciLower": -0.0033,
+        "ciUpper": 0.0567,
+        "p": 0.0874
+      },
+      "signFlipP": 0.1153,
+      "pairs": 150
+    }
+  ],
+  "note": "JS 引擎非 SoloStone 真实规则；Wilson CI 以局为单位；配对 bootstrap 与符号翻转按 pair 聚合。未提升项如实保留。"
+}

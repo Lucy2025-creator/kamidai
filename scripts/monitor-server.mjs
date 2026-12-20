@@ -13,7 +13,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { sanitizeEvent, readWeightsMeta, MAIN_ROOT } from './monitor-common.mjs';
-import { assembleStrength } from './v72-strength-model.mjs';
+import { assembleStrength } from './v73-strength-model.mjs';
+import { createShowcasePool, SHOWCASE_MAX } from './showcase-pool.mjs';
+import { buildProgress } from './progress-aggregator.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_DIR = path.join(ROOT, 'monitor');
@@ -26,8 +28,37 @@ function argValue(name, fallback) {
 const PORT = Number(process.env.KAMIDAI_MONITOR_PORT || argValue('--port', 5190));
 const DATA_DIR = process.env.KAMIDAI_MONITOR_DATA_DIR || argValue('--data-dir', path.join(ROOT, 'monitor-data'));
 const REPLAY_DIR = path.join(DATA_DIR, 'replays');
+const SHOWCASE_DIR = path.join(DATA_DIR, 'showcase');
 
 fs.mkdirSync(REPLAY_DIR, { recursive: true });
+
+// 精选对局池（容量 1000，启动时从磁盘恢复索引）
+const showcasePool = createShowcasePool(DATA_DIR);
+showcasePool.onChange((meta) => {
+  broadcast({ type: 'showcase', data: meta });
+});
+
+// 进步追踪聚合（只读训练/评测 JSON；低负载：10s 刷新一次，签名变化才广播）
+let lastProgress = null;
+let progressTimer = null;
+function refreshProgress() {
+  try {
+    const next = buildProgress(showcasePool);
+    const sig = JSON.stringify({
+      g: next.progress.totalGames,
+      m: next.milestones.length,
+      e: next.elo.current?.elo,
+      w: next.weights?.version,
+      wg: next.winrate.games,
+      ww: next.winrate.wins,
+    });
+    // 无论签名是否变化都刷新本地快照（精选池滚动胜率随入池更新）；签名变化才广播，避免低负载下重复推送。
+    const changed = !lastProgress || sig !== lastProgress.__sig;
+    lastProgress = { ...next, __sig: sig };
+    if (changed) broadcast({ type: 'progress', data: lastProgress });
+  } catch { /* 聚合异常不影响主服务 */ }
+}
+refreshProgress();
 
 // ---------- 内存状态 ----------
 const RING_MAX = 600;
@@ -234,6 +265,8 @@ function handleSse(req, res) {
   });
   sseClients.add(res);
   res.write(`data: ${JSON.stringify({ type: 'replays', data: replayMetaList() })}\n\n`);
+  res.write(`data: ${JSON.stringify({ type: 'showcase', data: showcasePool.list({ pageSize: SHOWCASE_MAX }).items })}\n\n`);
+  if (lastProgress) res.write(`data: ${JSON.stringify({ type: 'progress', data: lastProgress })}\n\n`);
   if (lastSnapshot) res.write(`data: ${JSON.stringify(lastSnapshot)}\n\n`);
   if (latestMetrics) res.write(`data: ${JSON.stringify({ type: 'status', data: latestMetrics })}\n\n`);
 
@@ -292,6 +325,48 @@ function handleIngest(req, res) {
     broadcast(ev);
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ ok: true, id: ev.id }));
+  });
+}
+
+// ---------- 精选对局池 ----------
+function handleShowcaseList(req, res, u) {
+  const f = {
+    hero: u.searchParams.get('hero') || '',
+    class: u.searchParams.get('class') || u.searchParams.get('heroClass') || '',
+    opponent: u.searchParams.get('opponent') || '',
+    result: u.searchParams.get('result') || '',
+    tag: u.searchParams.get('tag') || '',
+    sort: u.searchParams.get('sort') || 'score',
+    page: Number(u.searchParams.get('page') || 1),
+    pageSize: Number(u.searchParams.get('pageSize') || 20),
+  };
+  const out = showcasePool.list(f);
+  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+  res.end(JSON.stringify(out));
+}
+
+function handleShowcaseRead(req, res, id) {
+  const data = showcasePool.read(id);
+  if (!data) { res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify({ error: 'showcase replay not found' })); }
+  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+  res.end(JSON.stringify(data));
+}
+
+function handleShowcaseIngest(req, res) {
+  let body = '';
+  req.on('data', (chunk) => {
+    body += chunk;
+    if (body.length > 4 * 1024 * 1024) req.destroy();
+  });
+  req.on('end', () => {
+    let raw;
+    try { raw = JSON.parse(body || '{}'); } catch { res.writeHead(400, { 'Content-Type': 'application/json' }); return res.end('bad json'); }
+    const meta = raw.meta || raw;
+    const events = Array.isArray(raw.events) ? raw.events : [];
+    if (!meta || typeof meta !== 'object') { res.writeHead(400, { 'Content-Type': 'application/json' }); return res.end('missing meta'); }
+    const result = showcasePool.addGame(meta, events);
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
+    res.end(JSON.stringify(result));
   });
 }
 
@@ -371,6 +446,17 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
     return res.end(JSON.stringify(data));
   }
+  if (req.method === 'GET' && p === '/api/progress') {
+    refreshProgress();
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+    return res.end(JSON.stringify(lastProgress));
+  }
+  if (req.method === 'GET' && p === '/api/showcase') return handleShowcaseList(req, res, u);
+  if (req.method === 'POST' && p === '/api/showcase/ingest') return handleShowcaseIngest(req, res);
+  if (req.method === 'GET' && p.startsWith('/api/showcase/')) {
+    const id = safeId(p.slice('/api/showcase/'.length));
+    return handleShowcaseRead(req, res, id);
+  }
   if (req.method === 'GET' && p === '/api/strength') {
     let strength;
     try { strength = assembleStrength(); }
@@ -390,7 +476,7 @@ const server = http.createServer((req, res) => {
   }
   if (req.method === 'GET' && (p === '/healthz' || p === '/health')) {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    return res.end(JSON.stringify({ ok: true, port: PORT, dataDir: DATA_DIR }));
+    return res.end(JSON.stringify({ ok: true, port: PORT, dataDir: DATA_DIR, showcase: showcasePool.stats() }));
   }
   if (req.method === 'GET') return serveStatic(req, res, p);
   res.writeHead(405); res.end('method not allowed');
@@ -399,9 +485,11 @@ const server = http.createServer((req, res) => {
 loadReplaysFromDisk();
 
 function start() {
+  progressTimer = setInterval(refreshProgress, 10_000);
   server.listen(PORT, '127.0.0.1', () => {
     console.log(`[monitor-server] http://127.0.0.1:${PORT}/  data=${DATA_DIR}`);
   });
+  server.on('close', () => { if (progressTimer) clearInterval(progressTimer); });
 }
 
 // 直接运行时启动；被测试脚本 import 时不自动监听
@@ -409,4 +497,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   start();
 }
 
-export { server, start, PORT, DATA_DIR, REPLAY_DIR, collectStatus, replayMetaList, readReplay, flushReplay };
+export { server, start, PORT, DATA_DIR, REPLAY_DIR, SHOWCASE_DIR, showcasePool, SHOWCASE_MAX, collectStatus, replayMetaList, readReplay, flushReplay };

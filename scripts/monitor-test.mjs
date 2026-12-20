@@ -70,7 +70,7 @@ async function main() {
     // 1) 静态面板
     const page = await fetch(`${BASE}/`);
     const pageText = await page.text();
-    ok(page.status === 200 && pageText.includes('KAMIDAI 实时监控面板'), 'GET / 返回监控面板 HTML');
+    ok(page.status === 200 && pageText.includes('KAMIDAI 监控面板'), 'GET / 返回监控面板 HTML（默认精选回放页）');
     const appJs = await fetch(`${BASE}/app.js`);
     ok(appJs.status === 200 && (await appJs.text()).includes('applyEvent'), 'GET /app.js 可访问');
 
@@ -202,6 +202,136 @@ async function main() {
     ok(bd.candidates.length === 2 && bd.width === 2 && bd.depth === 1 && bd.rollouts === 2 && bd.elapsedMs >= 1, '决策含真实宽度 / 深度 / 推演数 / 耗时');
     ok(bd.candidates.every((c) => typeof c.score === 'number' && c.winrate >= 0 && c.winrate <= 1 && c.rollouts >= 1 && c.action), '每个候选含动作类型 / 评分 / 胜率 / 推演数');
     ok(typeof bd.reason === 'string' && bd.reason.length > 0 && typeof bd.weightsVersion === 'string' && bd.candidates[0].score >= bd.candidates[1].score, '决策含理由、权重版本且候选按评分降序');
+
+    // ============ v7.3 精选对局池（showcase） ============
+    // 10) 精选池列表结构
+    const scInit = await fetch(`${BASE}/api/showcase`);
+    const scInitJson = await scInit.json();
+    ok(scInit.status === 200 && Array.isArray(scInitJson.items) && typeof scInitJson.total === 'number' && scInitJson.page === 1 && scInitJson.pageSize === 20, 'GET /api/showcase 返回 {total,page,pageSize,items} 分页结构');
+
+    // 11) 完整回放入库（含候选评分/后验 Top-K/熵/85% 触发/预测 30 张），并内嵌隐藏字段验证掩码
+    const sg = 'showcase-game-001';
+    const sgEvents = [
+      {
+        kind: 'snapshot', gameId: sg,
+        snapshot: { turn: 3, active: 'player', players: {
+          player: { heroName: '萨尔', hand: [{ cardId: 'hs_core_yop_001', name: '愤怒的小鸡', cost: 1, text: '冲锋' }] },
+          enemy: {
+            heroName: '伊利丹',
+            hand: [{ cardId: 'hs_leak_901', name: '深渊吼叫兽', cost: 4, text: '隐藏' }],
+            deck: [{ cardId: 'hs_leak_902', name: '寒冰箭改', cost: 2 }],
+            secrets: [{ cardId: 'hs_leak_903', name: '寒冰屏障改', cost: 3 }],
+            heroCard: { cardId: 'hs_leak_904', name: '英雄牌改' },
+            quests: [{ cardId: 'hs_leak_905', name: '任务改' }],
+          },
+        } },
+        truth: { opponentDeck: ['hs_leak_901'], opponentHand: ['hs_leak_901'] },
+      },
+      {
+        kind: 'decision', gameId: sg, acting: 'player', turn: 3, step: 1,
+        bestText: '打出愤怒的小鸡',
+        candidates: [{ action: 'PLAY_CARD', name: '愤怒的小鸡', target: null, score: 0.72, winrate: 0.61, rollouts: 2, depth: 1, elapsedMs: 3 }],
+        winrate: 0.61, depth: 1, width: 2, rollouts: 2, elapsedMs: 3, reason: '场攻领先，施压。', weightsVersion: 'v6.5',
+      },
+      {
+        kind: 'intel', gameId: sg,
+        intel: {
+          heroId: 'demonhunter', summary: '后验：任务恶魔猎手 88%',
+          topDecks: [{ deckId: 'd1', name: '任务恶魔猎手', archetype: 'control', probability: 0.88 }],
+          confidence: 0.88, entropy: 1.2, unknownMass: 0.12,
+          keyThreats: [{ cardId: 'hs_core_yop_001', name: '小精灵', copies: 1 }],
+          fullDeckPrediction: [{ cardId: 'hs_core_yop_001', name: '愤怒的小鸡', cost: 1 }],
+          threshold85: true, observed: [],
+        },
+      },
+      { kind: 'gameend', gameId: sg, winner: 'player', turn: 5, steps: 8 },
+    ];
+    const sgMeta = {
+      id: sg,
+      playerHero: '萨尔', enemyHero: '伊利丹', playerClass: 'shaman', enemyClass: 'demonhunter',
+      playerDeck: '风暴萨满', enemyDeck: '任务恶魔猎手', opponentType: 'random',
+      winner: 'player', turns: 5, steps: 8, tags: ['lethal', 'high-confidence'], seed: 4242, gameIndex: 0,
+    };
+    const sgPost = await fetch(`${BASE}/api/showcase/ingest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ meta: sgMeta, events: sgEvents }) });
+    ok(sgPost.status === 200, 'POST /api/showcase/ingest 接收完整对局');
+
+    const sgRead = await fetch(`${BASE}/api/showcase/${sg}`);
+    const sgJson = await sgRead.json();
+    ok(sgRead.status === 200 && Array.isArray(sgJson.events) && sgJson.events.length >= 4, '/api/showcase/:id 返回完整回放事件序列');
+    const sgDec = sgJson.events.find((e) => e.kind === 'decision');
+    ok(sgDec && sgDec.candidates.length === 1 && typeof sgDec.candidates[0].score === 'number' && typeof sgDec.candidates[0].winrate === 'number' && sgDec.candidates[0].depth === 1 && sgDec.candidates[0].rollouts >= 1 && sgDec.candidates[0].elapsedMs >= 1 && typeof sgDec.reason === 'string', '回放决策含评分/胜率/深度/推演数/耗时/理由');
+    ok(sgDec.width === 2 && sgDec.rollouts === 2 && typeof sgDec.winrate === 'number' && sgDec.weightsVersion === 'v6.5', '回放决策含宽度/推演数/胜率/权重版本');
+    const sgIntel = sgJson.events.find((e) => e.kind === 'intel');
+    ok(sgIntel && sgIntel.intel.topDecks.length === 1 && typeof sgIntel.intel.confidence === 'number' && typeof sgIntel.intel.entropy === 'number' && Array.isArray(sgIntel.intel.fullDeckPrediction) && sgIntel.intel.threshold85 === true, '回放后验含 Top-K/置信/熵/预测 30 张/85% 触发');
+    ok(sgJson.meta.enemyDeck === '任务恶魔猎手' && sgJson.meta.playerDeck === '风暴萨满', '回放元信息含双方牌组名');
+
+    // 12) 隐藏信息泄漏断言：对手手牌/牌库/奥秘身份/英雄牌/任务/truth 不得出现在精选回放中
+    const sgText = JSON.stringify(sgJson.events);
+    const scForbidden = ['hs_leak_901', '深渊吼叫兽', 'hs_leak_902', '寒冰箭改', 'hs_leak_903', '寒冰屏障改', 'hs_leak_904', '英雄牌改', 'hs_leak_905', '任务改', 'opponentDeck', 'opponentHand', 'truth'];
+    ok(!scForbidden.some((s) => sgText.includes(s)), '精选回放不含对手手牌/牌库/奥秘身份/英雄牌/任务或 truth');
+    const scEnemy = sgJson.events.map((l) => l.snapshot?.players?.enemy).filter(Boolean)[0];
+    ok(scEnemy && scEnemy.handCount === 1 && Array.isArray(scEnemy.hand) && scEnemy.hand.length === 0, '精选回放对手手牌只保留张数');
+    ok(scEnemy.deckCount === 1 && !('deck' in scEnemy), '精选回放对手牌库只保留张数');
+    ok(scEnemy.secretCount === 1 && (!scEnemy.secrets || scEnemy.secrets.length === 0), '精选回放对手奥秘只保留数量');
+
+    // 13) 筛选 + 分页（在容量灌满前对 sg 生效）
+    const fRes = await fetch(`${BASE}/api/showcase?result=player&class=shaman&opponent=random&tag=lethal`);
+    const fResJson = await fRes.json();
+    ok(fRes.status === 200 && fResJson.items.length >= 1 && fResJson.items.some((m) => m.id === sg) && fResJson.items.every((m) => m.winner === 'player' && m.playerClass === 'shaman' && m.opponentType === 'random' && m.tags.includes('lethal')), '按胜负/职业/对手类型/标签筛选生效');
+    const page2 = await fetch(`${BASE}/api/showcase?page=2&pageSize=5`);
+    const page2Json = await page2.json();
+    ok(page2.status === 200 && page2Json.page === 2 && page2Json.pageSize === 5 && page2Json.items.length <= 5, '分页 page/pageSize 生效');
+
+    // 14) 容量上限 1000 + 滚动淘汰最低分旧局
+    const cap = 1000;
+    const mkMeta = (id, score, winner) => ({ id, winner, turns: 12, steps: 30, tags: ['long-game'], score, playerHero: 'P' + id, enemyHero: 'E' + id, playerClass: 'shaman', enemyClass: 'mage', playerDeck: 'D' + id, enemyDeck: 'D' + id, opponentType: 'greedy', seed: Number(id.replace(/\D/g, '')) || 1 });
+    const addMany = async (prefix, n, score, winner = 'player') => {
+      const ids = [];
+      for (let i = 0; i < n; i++) {
+        const id = `${prefix}-${i}`;
+        const r = await fetch(`${BASE}/api/showcase/ingest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ meta: mkMeta(id, score, winner), events: [] }) });
+        ids.push({ id, body: await r.json() });
+      }
+      return ids;
+    };
+    const batchA = await addMany('capA', cap, 100); // 灌满 1000 池（低分 sg 被淘汰）
+    const batchB = await addMany('capB', 5, 50);   // 低于池内最低分：应被拒绝
+    const batchC = await addMany('capC', 1, 200);   // 高分：应淘汰一个 A
+    const health = await (await fetch(`${BASE}/healthz`)).json();
+    ok(health.showcase.size === cap, `精选池容量上限 ${cap}（当前 size=${health.showcase.size}）`);
+    ok(batchB.every((x) => x.body.added === false), '低于池内最低分的新局被淘汰（拒绝入池）');
+    ok(batchC[0].body.added === true && batchA.some((x) => x.id === batchC[0].body.evicted), '高分新局入池并淘汰一个最低分旧局');
+    const bMissing = await Promise.all(batchB.map(async (x) => (await fetch(`${BASE}/api/showcase/${x.id}`)).status === 404));
+    ok(bMissing.every(Boolean), '被淘汰的低分旧局直接读取为 404');
+    const cRead = await fetch(`${BASE}/api/showcase/${batchC[0].id}`);
+    ok(cRead.status === 200, '高分新局直接读取 200 保留在池中');
+
+    // 15) 进步追踪 /api/progress 聚合断言（字段存在 / 缺失降级 / 无隐藏泄漏）
+    const progRes = await fetch(`${BASE}/api/progress`);
+    ok(progRes.status === 200, 'GET /api/progress 200');
+    const prog = await progRes.json();
+    ok(prog && typeof prog.generatedAt === 'string' && prog.sources && prog.weights && prog.phase && prog.winrate && prog.elo && prog.belief && prog.search && Array.isArray(prog.milestones) && prog.opponents && prog.progress, 'progress 聚合块齐全（weights/phase/winrate/elo/belief/search/milestones/opponents/progress）');
+    ok(prog.progress.targetGames === 100_000_000 && typeof prog.progress.totalGames === 'number' && prog.progress.totalGames >= 0, 'progress 含 100M 目标与累计局数');
+    ok(prog.phase.current && typeof prog.phase.current.name === 'string' && prog.phase.hpBridge && typeof prog.phase.hpBridge.status === 'string', 'phase 含当前阶段与 HP 桥接状态（blocked 如实标注）');
+    ok(prog.elo.current && typeof prog.elo.current.id === 'string' && typeof prog.elo.current.elo === 'number' && prog.elo.delta && typeof prog.elo.delta.note === 'string', 'elo 含当前榜节点与上一轮差值/基线注记');
+    for (const m of prog.milestones) {
+      ok(m.recognition && m.structure && m.delta && typeof m.delta.significance === 'string', `里程碑 M${m.milestone} 含识别/结构指标与显著性标注`);
+    }
+    ok(prog.winrate.source && typeof prog.winrate.games === 'number', 'winrate 标注来源口径');
+    const progText = JSON.stringify(prog);
+    const progForbidden = ['enemyHand', 'enemyDeck', 'enemySecrets', 'opponentHand', 'opponentTruth', 'heroCard', 'quests', '"truth"'];
+    ok(!progForbidden.some((s) => progText.includes(s)), 'progress 聚合不含对手隐藏手牌/牌库/奥秘/英雄牌/任务/truth');
+    // 缺失降级：progress 内任一数值字段允许为 null，不抛错
+    ok(prog.progress.rollingGamesPerSec == null || typeof prog.progress.rollingGamesPerSec === 'number', '滚动 gps 缺失时降级为 null');
+
+    // 16) 404 与旧接口不破坏
+    const missSc = await fetch(`${BASE}/api/showcase/does-not-exist`);
+    ok(missSc.status === 404, '未知精选回放返回 404');
+    const oldStatus = await fetch(`${BASE}/api/status`);
+    const oldReplays = await fetch(`${BASE}/api/replays`);
+    const oldStrength = await fetch(`${BASE}/api/strength`);
+    ok(oldStatus.status === 200 && oldReplays.status === 200 && Array.isArray(await oldReplays.json()), '旧 /api/status、/api/replays 不破坏');
+    ok(oldStrength.status === 200, '旧 /api/strength 不破坏');
   } finally {
     child.kill();
     await sleep(200);

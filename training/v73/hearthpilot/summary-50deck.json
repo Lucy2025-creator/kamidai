@@ -1,0 +1,2263 @@
+{
+  "schema": 1,
+  "phase": "v7.3-hearthpilot-bridge-50deck",
+  "realCrossEngineMatch": true,
+  "bridgePath": "A: SoloStone 引擎推进对局，HearthPilot 长驻 Python 策略；缺失事实层按 0/unknown 掩码。",
+  "verification": {
+    "actionMapping": {
+      "legalActionsPassed": "引擎合法任务列表逐项透传给 HP 桥接（type/sourceId/targetId/chooseOne）",
+      "indexClamp": "HP 回传 index 越界（<0 或 ≥合法数）时裁剪到 0；不计非法动作",
+      "illegalActions": 0,
+      "note": "本轮 50 牌组批次未出现引擎拒绝的非法动作；HP 异常/超时走本地贪心回退并计 hpFailures。"
+    },
+    "encodingConsistency": {
+      "sourceReport": "training/v73/hearthpilot/encoding_report.json",
+      "referenceForwardFinite": true,
+      "encodedForwardFinite": true,
+      "realObsForwardFinite": true,
+      "bridgeE2EOk": true,
+      "maskedChannels": [
+        "own_deck_remaining_ids (only DeckCount available)",
+        "deathrattle / battlecry / spell_school / has_parts on tokens",
+        "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+        "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+        "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)",
+        "event history stream (ev_src/ev_tgt/ev_meta/ev_delta) rebuilt empty"
+      ],
+      "note": "参考/编码/真实观测前向的 value 与 scores 均为有限值；事件历史流在桥接内置空（掩码保真度 B-）。"
+    },
+    "fallbackCount": 0,
+    "bridgeErrors": 0,
+    "timeoutCount": 0
+  },
+  "m1Probe": {
+    "reference": "training/milestones/mega-44.json（recognition/structure/winrate 口径）",
+    "hpPosteriorAvailable": false,
+    "metrics": {
+      "recognition": {
+        "available": false,
+        "reason": "HP 桥接仅回传 policy scores 与 value_logit，无牌组身份后验；无法计算 top1/top5/confidence/entropy。"
+      },
+      "structure": {
+        "available": false,
+        "reason": "无信念/结构头；keyCardRecall/curveMatch/comboRecall 对 HP 不可得。"
+      },
+      "behavior": {
+        "available": true,
+        "source": "本文件 overall/perDeck 胜率、Wilson CI、平均回合/决策数（行为探针，非理解指标）"
+      }
+    },
+    "note": "公平对比需 HP 侧暴露后验，或在同口径离线轨迹上重放；在此之前不引用 HP 识别/结构数值。"
+  },
+  "fidelity": {
+    "level": "B- (公开观测掩码，非满血 HP)",
+    "note": "HP 对手为掩码特征近似模型；未走上游 prepare_policy_rows/EOT dead-feature 掩码，对局胜率只反映本桥接工程口径下的表现，不代表 HP 满血强度，不计入 Elo/strength。",
+    "missingFeatures": [
+      "own_deck_remaining_ids (only DeckCount available)",
+      "deathrattle / battlecry / spell_school / has_parts on tokens",
+      "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+      "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+      "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)",
+      "event history stream (ev_src/ev_tgt/ev_meta/ev_delta) rebuilt empty"
+    ]
+  },
+  "kamidaiModel": {
+    "version": "v6.5",
+    "tag": "v65-final",
+    "weightsFile": "training\\v72\\versions\\v6.5.json",
+    "weightsSha256": "9ab873ae0248f5f7c1c259bbcea872de79427b2b7d0650b6ba10985e8f5b4602"
+  },
+  "hpCheckpoints": [
+    {
+      "name": "hearthpilot-r12-eotv3-18k.pt",
+      "path": ".tmp\\hp-checkpoints\\hearthpilot-r12-eotv3-18k.pt",
+      "sha256": "fcae5f18b7381193c7e41c948f5145033ce35684bcf27d3c5e59f458768bc76a",
+      "sizeMB": 54.72
+    }
+  ],
+  "overall": {
+    "games": 2280,
+    "wins": 2110,
+    "losses": 170,
+    "draws": 0,
+    "winrate": 0.9254,
+    "ci95Lower": 0.913926,
+    "ci95Upper": 0.93552,
+    "byFirstSecond": {
+      "kamidaFirst": {
+        "games": 1140,
+        "wins": 1085,
+        "winrate": 0.9518,
+        "ci95Lower": 0.937726,
+        "ci95Upper": 0.962748
+      },
+      "kamidaSecond": {
+        "games": 1140,
+        "wins": 1025,
+        "winrate": 0.8991,
+        "ci95Lower": 0.880278,
+        "ci95Upper": 0.915287
+      }
+    },
+    "avgTurns": 17.5851,
+    "avgDecisions": 69.861,
+    "avgDecisionMs": 5.8162,
+    "bridgeErrors": 0,
+    "hpDecisions": 75345,
+    "hpFailures": 0,
+    "hpAvgValue": -0.6729
+  },
+  "criteria": {
+    "overallWinrateAtLeast75": true,
+    "overallCiLowerAbove70": true,
+    "overallPass": true,
+    "decksTotal": 57,
+    "decksPositiveWinrate": 57,
+    "decksCiLowerAboveHalf": 57,
+    "tierCounts": {
+      "complete": 0,
+      "staged": 57,
+      "sparse": 0
+    },
+    "completeThreshold": 200,
+    "stagedMin": 20,
+    "note": "complete=每套≥200局；staged=每套20–199局（阶段性样本，CI 偏宽）；sparse=低于 staged-min。达标判定以 complete 样本为准；staged 结果仅作阶段性参考。"
+  },
+  "perDeck": [
+    {
+      "deckId": "ext_arena_npc-arena-0082",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 20.325,
+      "avgDecisions": 76.65,
+      "avgDecisionMs": 6.1583,
+      "bridgeErrors": 0,
+      "hpDecisions": 44838,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6909
+    },
+    {
+      "deckId": "ext_arena_npc-arena-0093",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 38,
+      "losses": 2,
+      "draws": 0,
+      "winrate": 0.95,
+      "ci95Lower": 0.834958,
+      "ci95Upper": 0.98618,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 17,
+      "avgDecisions": 68.375,
+      "avgDecisionMs": 5.3051,
+      "bridgeErrors": 0,
+      "hpDecisions": 55065,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6802
+    },
+    {
+      "deckId": "ext_arena_npc-arena-0152",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 19.5,
+      "avgDecisions": 72.575,
+      "avgDecisionMs": 5.3784,
+      "bridgeErrors": 0,
+      "hpDecisions": 41254,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6734
+    },
+    {
+      "deckId": "ext_arena_npc-arena-0157",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 17.375,
+      "avgDecisions": 67.675,
+      "avgDecisionMs": 5.0136,
+      "bridgeErrors": 0,
+      "hpDecisions": 19347,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6234
+    },
+    {
+      "deckId": "ext_arena_npc-arena-0194",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 14.625,
+      "avgDecisions": 52.675,
+      "avgDecisionMs": 5.6703,
+      "bridgeErrors": 0,
+      "hpDecisions": 24636,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6347
+    },
+    {
+      "deckId": "ext_arena_npc-arena-0196",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 30,
+      "losses": 10,
+      "draws": 0,
+      "winrate": 0.75,
+      "ci95Lower": 0.598057,
+      "ci95Upper": 0.85813,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 10,
+          "winrate": 0.5,
+          "ci95Lower": 0.299295,
+          "ci95Upper": 0.700705
+        }
+      },
+      "avgTurns": 15.675,
+      "avgDecisions": 56.2,
+      "avgDecisionMs": 5.1697,
+      "bridgeErrors": 0,
+      "hpDecisions": 35129,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6638
+    },
+    {
+      "deckId": "ext_npc_npc-death-knight-aggro",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 33,
+      "losses": 7,
+      "draws": 0,
+      "winrate": 0.825,
+      "ci95Lower": 0.680497,
+      "ci95Upper": 0.912547,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 15,
+          "winrate": 0.75,
+          "ci95Lower": 0.531295,
+          "ci95Upper": 0.88814
+        }
+      },
+      "avgTurns": 14.225,
+      "avgDecisions": 68,
+      "avgDecisionMs": 6.6501,
+      "bridgeErrors": 0,
+      "hpDecisions": 53801,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6824
+    },
+    {
+      "deckId": "ext_npc_npc-elemental-mage",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 39,
+      "losses": 1,
+      "draws": 0,
+      "winrate": 0.975,
+      "ci95Lower": 0.871183,
+      "ci95Upper": 0.995573,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 16.075,
+      "avgDecisions": 56.775,
+      "avgDecisionMs": 5.1252,
+      "bridgeErrors": 0,
+      "hpDecisions": 42296,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6771
+    },
+    {
+      "deckId": "ext_npc_npc-hunter-quest",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 13.525,
+      "avgDecisions": 62.4,
+      "avgDecisionMs": 6.3894,
+      "bridgeErrors": 0,
+      "hpDecisions": 23651,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6321
+    },
+    {
+      "deckId": "ext_npc_npc-recipe-egg-death-knight",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 34,
+      "losses": 6,
+      "draws": 0,
+      "winrate": 0.85,
+      "ci95Lower": 0.709274,
+      "ci95Upper": 0.929389,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 16,
+          "winrate": 0.8,
+          "ci95Lower": 0.583978,
+          "ci95Upper": 0.919344
+        }
+      },
+      "avgTurns": 19.775,
+      "avgDecisions": 96.4,
+      "avgDecisionMs": 8.0826,
+      "bridgeErrors": 0,
+      "hpDecisions": 59335,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6718
+    },
+    {
+      "deckId": "ext_npc_npc-recipe-infinity-paladin",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 22.125,
+      "avgDecisions": 83.25,
+      "avgDecisionMs": 6.3429,
+      "bridgeErrors": 0,
+      "hpDecisions": 22457,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6194
+    },
+    {
+      "deckId": "ext_npc_npc-rogue-burn",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 27,
+      "losses": 13,
+      "draws": 0,
+      "winrate": 0.675,
+      "ci95Lower": 0.520175,
+      "ci95Upper": 0.799157,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 15,
+          "winrate": 0.75,
+          "ci95Lower": 0.531295,
+          "ci95Upper": 0.88814
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 12,
+          "winrate": 0.6,
+          "ci95Lower": 0.386578,
+          "ci95Upper": 0.781196
+        }
+      },
+      "avgTurns": 13.75,
+      "avgDecisions": 58.05,
+      "avgDecisionMs": 6.9322,
+      "bridgeErrors": 0,
+      "hpDecisions": 13053,
+      "hpFailures": 0,
+      "hpAvgValue": -0.5793
+    },
+    {
+      "deckId": "ext_npc_npc-rogue-quest",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 36,
+      "losses": 4,
+      "draws": 0,
+      "winrate": 0.9,
+      "ci95Lower": 0.769479,
+      "ci95Upper": 0.960421,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        }
+      },
+      "avgTurns": 17.35,
+      "avgDecisions": 83.95,
+      "avgDecisionMs": 5.5597,
+      "bridgeErrors": 0,
+      "hpDecisions": 16827,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6026
+    },
+    {
+      "deckId": "ext_npc_npc-void-soul-demon-hunter",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 39,
+      "losses": 1,
+      "draws": 0,
+      "winrate": 0.975,
+      "ci95Lower": 0.871183,
+      "ci95Upper": 0.995573,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 15.175,
+      "avgDecisions": 72.375,
+      "avgDecisionMs": 5.5537,
+      "bridgeErrors": 0,
+      "hpDecisions": 48496,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6855
+    },
+    {
+      "deckId": "ext_npc_npc-warrior-egg",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 33,
+      "losses": 7,
+      "draws": 0,
+      "winrate": 0.825,
+      "ci95Lower": 0.680497,
+      "ci95Upper": 0.912547,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 16,
+          "winrate": 0.8,
+          "ci95Lower": 0.583978,
+          "ci95Upper": 0.919344
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        }
+      },
+      "avgTurns": 27.7,
+      "avgDecisions": 109.3,
+      "avgDecisionMs": 6.5025,
+      "bridgeErrors": 0,
+      "hpDecisions": 7036,
+      "hpFailures": 0,
+      "hpAvgValue": -0.5565
+    },
+    {
+      "deckId": "hist_001",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 38,
+      "losses": 2,
+      "draws": 0,
+      "winrate": 0.95,
+      "ci95Lower": 0.834958,
+      "ci95Upper": 0.98618,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 15.275,
+      "avgDecisions": 60.475,
+      "avgDecisionMs": 4.4979,
+      "bridgeErrors": 0,
+      "hpDecisions": 33088,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6654
+    },
+    {
+      "deckId": "hist_005",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 38,
+      "losses": 2,
+      "draws": 0,
+      "winrate": 0.95,
+      "ci95Lower": 0.834958,
+      "ci95Upper": 0.98618,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 15.25,
+      "avgDecisions": 72.025,
+      "avgDecisionMs": 4.7035,
+      "bridgeErrors": 0,
+      "hpDecisions": 28054,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6622
+    },
+    {
+      "deckId": "hist_018",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        }
+      },
+      "avgTurns": 15.475,
+      "avgDecisions": 64.925,
+      "avgDecisionMs": 5.0792,
+      "bridgeErrors": 0,
+      "hpDecisions": 26852,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6456
+    },
+    {
+      "deckId": "hist_020",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 14.5,
+      "avgDecisions": 53.7,
+      "avgDecisionMs": 5.6978,
+      "bridgeErrors": 0,
+      "hpDecisions": 25620,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6418
+    },
+    {
+      "deckId": "hist_032",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 38,
+      "losses": 2,
+      "draws": 0,
+      "winrate": 0.95,
+      "ci95Lower": 0.834958,
+      "ci95Upper": 0.98618,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 20,
+      "avgDecisions": 80.65,
+      "avgDecisionMs": 4.5759,
+      "bridgeErrors": 0,
+      "hpDecisions": 39903,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6698
+    },
+    {
+      "deckId": "hist_053",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 38,
+      "losses": 2,
+      "draws": 0,
+      "winrate": 0.95,
+      "ci95Lower": 0.834958,
+      "ci95Upper": 0.98618,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 15.275,
+      "avgDecisions": 66.45,
+      "avgDecisionMs": 4.9434,
+      "bridgeErrors": 0,
+      "hpDecisions": 43481,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6865
+    },
+    {
+      "deckId": "hist_066",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 35,
+      "losses": 5,
+      "draws": 0,
+      "winrate": 0.875,
+      "ci95Lower": 0.738876,
+      "ci95Upper": 0.945406,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        }
+      },
+      "avgTurns": 14.825,
+      "avgDecisions": 59,
+      "avgDecisionMs": 4.9693,
+      "bridgeErrors": 0,
+      "hpDecisions": 15258,
+      "hpFailures": 0,
+      "hpAvgValue": -0.5815
+    },
+    {
+      "deckId": "hist_071",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 14.625,
+      "avgDecisions": 59,
+      "avgDecisionMs": 4.7852,
+      "bridgeErrors": 0,
+      "hpDecisions": 14143,
+      "hpFailures": 0,
+      "hpAvgValue": -0.5913
+    },
+    {
+      "deckId": "hist_078",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 36,
+      "losses": 4,
+      "draws": 0,
+      "winrate": 0.9,
+      "ci95Lower": 0.769479,
+      "ci95Upper": 0.960421,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        }
+      },
+      "avgTurns": 16.575,
+      "avgDecisions": 61.8,
+      "avgDecisionMs": 5.2803,
+      "bridgeErrors": 0,
+      "hpDecisions": 8143,
+      "hpFailures": 0,
+      "hpAvgValue": -0.5836
+    },
+    {
+      "deckId": "hist_080",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 39,
+      "losses": 1,
+      "draws": 0,
+      "winrate": 0.975,
+      "ci95Lower": 0.871183,
+      "ci95Upper": 0.995573,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 15.775,
+      "avgDecisions": 58.4,
+      "avgDecisionMs": 5.3793,
+      "bridgeErrors": 0,
+      "hpDecisions": 10763,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6003
+    },
+    {
+      "deckId": "hist_083",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        }
+      },
+      "avgTurns": 16.45,
+      "avgDecisions": 63.8,
+      "avgDecisionMs": 4.7504,
+      "bridgeErrors": 0,
+      "hpDecisions": 11915,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6157
+    },
+    {
+      "deckId": "hist_091",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 38,
+      "losses": 2,
+      "draws": 0,
+      "winrate": 0.95,
+      "ci95Lower": 0.834958,
+      "ci95Upper": 0.98618,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 16.775,
+      "avgDecisions": 60.6,
+      "avgDecisionMs": 4.6932,
+      "bridgeErrors": 0,
+      "hpDecisions": 38461,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6643
+    },
+    {
+      "deckId": "hist_093",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 39,
+      "losses": 1,
+      "draws": 0,
+      "winrate": 0.975,
+      "ci95Lower": 0.871183,
+      "ci95Upper": 0.995573,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 13.825,
+      "avgDecisions": 52.025,
+      "avgDecisionMs": 4.7118,
+      "bridgeErrors": 0,
+      "hpDecisions": 34055,
+      "hpFailures": 0,
+      "hpAvgValue": -0.672
+    },
+    {
+      "deckId": "hist_115",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 15,
+      "avgDecisions": 59.225,
+      "avgDecisionMs": 4.2263,
+      "bridgeErrors": 0,
+      "hpDecisions": 52565,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6973
+    },
+    {
+      "deckId": "hist_118",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 38,
+      "losses": 2,
+      "draws": 0,
+      "winrate": 0.95,
+      "ci95Lower": 0.834958,
+      "ci95Upper": 0.98618,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 15.4,
+      "avgDecisions": 60.525,
+      "avgDecisionMs": 4.2398,
+      "bridgeErrors": 0,
+      "hpDecisions": 51443,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6973
+    },
+    {
+      "deckId": "ladder_standard_amitut-holy-paladin-2",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 34,
+      "losses": 6,
+      "draws": 0,
+      "winrate": 0.85,
+      "ci95Lower": 0.709274,
+      "ci95Upper": 0.929389,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 16,
+          "winrate": 0.8,
+          "ci95Lower": 0.583978,
+          "ci95Upper": 0.919344
+        }
+      },
+      "avgTurns": 20.125,
+      "avgDecisions": 72.125,
+      "avgDecisionMs": 6.2636,
+      "bridgeErrors": 0,
+      "hpDecisions": 20788,
+      "hpFailures": 0,
+      "hpAvgValue": -0.5909
+    },
+    {
+      "deckId": "ladder_standard_fraudless-quest-priest",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 18.275,
+      "avgDecisions": 70.5,
+      "avgDecisionMs": 5.9748,
+      "bridgeErrors": 0,
+      "hpDecisions": 46174,
+      "hpFailures": 0,
+      "hpAvgValue": -0.69
+    },
+    {
+      "deckId": "ladder_standard_ghuun-blood-death-knight",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 29,
+      "losses": 11,
+      "draws": 0,
+      "winrate": 0.725,
+      "ci95Lower": 0.571647,
+      "ci95Upper": 0.838921,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 12,
+          "winrate": 0.6,
+          "ci95Lower": 0.386578,
+          "ci95Upper": 0.781196
+        }
+      },
+      "avgTurns": 24.75,
+      "avgDecisions": 118.05,
+      "avgDecisionMs": 38.9469,
+      "bridgeErrors": 0,
+      "hpDecisions": 57468,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6791
+    },
+    {
+      "deckId": "ladder_standard_hex-mug-shaman",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 17,
+      "avgDecisions": 80.225,
+      "avgDecisionMs": 5.8531,
+      "bridgeErrors": 0,
+      "hpDecisions": 9779,
+      "hpFailures": 0,
+      "hpAvgValue": -0.5679
+    },
+    {
+      "deckId": "ladder_standard_yogg-control-warrior-3",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 35,
+      "losses": 5,
+      "draws": 0,
+      "winrate": 0.875,
+      "ci95Lower": 0.738876,
+      "ci95Upper": 0.945406,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 15,
+          "winrate": 0.75,
+          "ci95Lower": 0.531295,
+          "ci95Upper": 0.88814
+        }
+      },
+      "avgTurns": 22.1,
+      "avgDecisions": 87.875,
+      "avgDecisionMs": 6.9011,
+      "bridgeErrors": 0,
+      "hpDecisions": 4795,
+      "hpFailures": 0,
+      "hpAvgValue": -0.5059
+    },
+    {
+      "deckId": "ladder_wild_cute-menagerie-warrior",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 39,
+      "losses": 1,
+      "draws": 0,
+      "winrate": 0.975,
+      "ci95Lower": 0.871183,
+      "ci95Upper": 0.995573,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 16.575,
+      "avgDecisions": 85.7,
+      "avgDecisionMs": 6.4695,
+      "bridgeErrors": 0,
+      "hpDecisions": 1439,
+      "hpFailures": 0,
+      "hpAvgValue": -0.92
+    },
+    {
+      "deckId": "ladder_wild_mech-paladin-6",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 35,
+      "losses": 5,
+      "draws": 0,
+      "winrate": 0.875,
+      "ci95Lower": 0.738876,
+      "ci95Upper": 0.945406,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        }
+      },
+      "avgTurns": 15.925,
+      "avgDecisions": 72.75,
+      "avgDecisionMs": 5.1209,
+      "bridgeErrors": 0,
+      "hpDecisions": 18118,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6022
+    },
+    {
+      "deckId": "ladder_wild_quest-druid",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 29,
+      "losses": 11,
+      "draws": 0,
+      "winrate": 0.725,
+      "ci95Lower": 0.571647,
+      "ci95Upper": 0.838921,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 13,
+          "winrate": 0.65,
+          "ci95Lower": 0.432851,
+          "ci95Upper": 0.81881
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 16,
+          "winrate": 0.8,
+          "ci95Lower": 0.583978,
+          "ci95Upper": 0.919344
+        }
+      },
+      "avgTurns": 22.025,
+      "avgDecisions": 95.5,
+      "avgDecisionMs": 4.1823,
+      "bridgeErrors": 0,
+      "hpDecisions": 31922,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6664
+    },
+    {
+      "deckId": "ladder_wild_quest-warlock",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 33,
+      "losses": 7,
+      "draws": 0,
+      "winrate": 0.825,
+      "ci95Lower": 0.680497,
+      "ci95Upper": 0.912547,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 15,
+          "winrate": 0.75,
+          "ci95Lower": 0.531295,
+          "ci95Upper": 0.88814
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 25.575,
+      "avgDecisions": 109.325,
+      "avgDecisionMs": 4.507,
+      "bridgeErrors": 0,
+      "hpDecisions": 37310,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6651
+    },
+    {
+      "deckId": "mage",
+      "deckSource": "builtin",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 16.675,
+      "avgDecisions": 54.475,
+      "avgDecisionMs": 4.6712,
+      "bridgeErrors": 0,
+      "hpDecisions": 66991,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6728
+    },
+    {
+      "deckId": "mage-frost",
+      "deckSource": "builtin",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 21.75,
+      "avgDecisions": 68.625,
+      "avgDecisionMs": 4.6322,
+      "bridgeErrors": 0,
+      "hpDecisions": 70864,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6668
+    },
+    {
+      "deckId": "paladin",
+      "deckSource": "builtin",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 13.8,
+      "avgDecisions": 47.525,
+      "avgDecisionMs": 4.2035,
+      "bridgeErrors": 0,
+      "hpDecisions": 74227,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6698
+    },
+    {
+      "deckId": "paladin-control",
+      "deckSource": "builtin",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 39,
+      "losses": 1,
+      "draws": 0,
+      "winrate": 0.975,
+      "ci95Lower": 0.871183,
+      "ci95Upper": 0.995573,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 17.15,
+      "avgDecisions": 59.15,
+      "avgDecisionMs": 4.5554,
+      "bridgeErrors": 0,
+      "hpDecisions": 75345,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6729
+    },
+    {
+      "deckId": "priest",
+      "deckSource": "builtin",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 38,
+      "losses": 2,
+      "draws": 0,
+      "winrate": 0.95,
+      "ci95Lower": 0.834958,
+      "ci95Upper": 0.98618,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 17.1,
+      "avgDecisions": 59.575,
+      "avgDecisionMs": 4.3715,
+      "bridgeErrors": 0,
+      "hpDecisions": 69564,
+      "hpFailures": 0,
+      "hpAvgValue": -0.667
+    },
+    {
+      "deckId": "priest-combo",
+      "deckSource": "builtin",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 15.4,
+      "avgDecisions": 57.225,
+      "avgDecisionMs": 4.7781,
+      "bridgeErrors": 0,
+      "hpDecisions": 73351,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6675
+    },
+    {
+      "deckId": "pro_006",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 36,
+      "losses": 4,
+      "draws": 0,
+      "winrate": 0.9,
+      "ci95Lower": 0.769479,
+      "ci95Upper": 0.960421,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 16,
+          "winrate": 0.8,
+          "ci95Lower": 0.583978,
+          "ci95Upper": 0.919344
+        }
+      },
+      "avgTurns": 16.75,
+      "avgDecisions": 96.075,
+      "avgDecisionMs": 6.5404,
+      "bridgeErrors": 0,
+      "hpDecisions": 30022,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6761
+    },
+    {
+      "deckId": "solo_0",
+      "deckSource": "solo",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 39,
+      "losses": 1,
+      "draws": 0,
+      "winrate": 0.975,
+      "ci95Lower": 0.871183,
+      "ci95Upper": 0.995573,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 15.375,
+      "avgDecisions": 52.025,
+      "avgDecisionMs": 4.7,
+      "bridgeErrors": 0,
+      "hpDecisions": 60310,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6756
+    },
+    {
+      "deckId": "solo_1",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 14.9,
+      "avgDecisions": 54.3,
+      "avgDecisionMs": 4.847,
+      "bridgeErrors": 0,
+      "hpDecisions": 47163,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6891
+    },
+    {
+      "deckId": "solo_2",
+      "deckSource": "solo",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 39,
+      "losses": 1,
+      "draws": 0,
+      "winrate": 0.975,
+      "ci95Lower": 0.871183,
+      "ci95Upper": 0.995573,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 17.575,
+      "avgDecisions": 56.225,
+      "avgDecisionMs": 4.6166,
+      "bridgeErrors": 0,
+      "hpDecisions": 61336,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6743
+    },
+    {
+      "deckId": "solo_3",
+      "deckSource": "solo",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        }
+      },
+      "avgTurns": 16.875,
+      "avgDecisions": 60.25,
+      "avgDecisionMs": 4.7385,
+      "bridgeErrors": 0,
+      "hpDecisions": 62424,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6699
+    },
+    {
+      "deckId": "solo_4",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "winrate": 0.925,
+      "ci95Lower": 0.801355,
+      "ci95Upper": 0.974164,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        }
+      },
+      "avgTurns": 19.6,
+      "avgDecisions": 73.75,
+      "avgDecisionMs": 5.1103,
+      "bridgeErrors": 0,
+      "hpDecisions": 2903,
+      "hpFailures": 0,
+      "hpAvgValue": -0.7816
+    },
+    {
+      "deckId": "solo_5",
+      "deckSource": "solo",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 14.425,
+      "avgDecisions": 49.55,
+      "avgDecisionMs": 4.6443,
+      "bridgeErrors": 0,
+      "hpDecisions": 63321,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6714
+    },
+    {
+      "deckId": "solo_6",
+      "deckSource": "solo",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 21.125,
+      "avgDecisions": 71.625,
+      "avgDecisionMs": 4.5603,
+      "bridgeErrors": 0,
+      "hpDecisions": 64702,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6726
+    },
+    {
+      "deckId": "solo_7",
+      "deckSource": "solo",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.912375,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 22.225,
+      "avgDecisions": 68.9,
+      "avgDecisionMs": 4.89,
+      "bridgeErrors": 0,
+      "hpDecisions": 66015,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6708
+    },
+    {
+      "deckId": "starter_demonhunter",
+      "deckSource": "deckpool",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 35,
+      "losses": 5,
+      "draws": 0,
+      "winrate": 0.875,
+      "ci95Lower": 0.738876,
+      "ci95Upper": 0.945406,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 17,
+          "winrate": 0.85,
+          "ci95Lower": 0.639577,
+          "ci95Upper": 0.947632
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 18,
+          "winrate": 0.9,
+          "ci95Lower": 0.698962,
+          "ci95Upper": 0.972134
+        }
+      },
+      "avgTurns": 18.425,
+      "avgDecisions": 93.875,
+      "avgDecisionMs": 4.4773,
+      "bridgeErrors": 0,
+      "hpDecisions": 50289,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6954
+    },
+    {
+      "deckId": "warrior",
+      "deckSource": "builtin",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 35,
+      "losses": 5,
+      "draws": 0,
+      "winrate": 0.875,
+      "ci95Lower": 0.738876,
+      "ci95Upper": 0.945406,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 16,
+          "winrate": 0.8,
+          "ci95Lower": 0.583978,
+          "ci95Upper": 0.919344
+        }
+      },
+      "avgTurns": 20,
+      "avgDecisions": 75.425,
+      "avgDecisionMs": 4.3674,
+      "bridgeErrors": 0,
+      "hpDecisions": 68490,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6702
+    },
+    {
+      "deckId": "warrior-control",
+      "deckSource": "builtin",
+      "tier": "staged",
+      "positiveWinrate": true,
+      "ciLowerAboveHalf": true,
+      "games": 40,
+      "wins": 39,
+      "losses": 1,
+      "draws": 0,
+      "winrate": 0.975,
+      "ci95Lower": 0.871183,
+      "ci95Upper": 0.995573,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 20,
+          "wins": 20,
+          "winrate": 1.0,
+          "ci95Lower": 0.83887,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 20,
+          "wins": 19,
+          "winrate": 0.95,
+          "ci95Lower": 0.763864,
+          "ci95Upper": 0.991119
+        }
+      },
+      "avgTurns": 21.625,
+      "avgDecisions": 74.2,
+      "avgDecisionMs": 4.2334,
+      "bridgeErrors": 0,
+      "hpDecisions": 72307,
+      "hpFailures": 0,
+      "hpAvgValue": -0.6686
+    }
+  ],
+  "incompatibleDecks": [
+    {
+      "id": "ladder_wild_quest-mage-7",
+      "hero": "HERO_08",
+      "reason": "InvalidOperationException: Invalid local deck ladder_wild_quest-mage-7",
+      "originalCards": "33",
+      "paddedFillers": "0"
+    }
+  ],
+  "jsonl": [
+    ".tmp\\hp-v73-out\\games-50deck.jsonl"
+  ],
+  "continuation": {
+    "status": "background-running",
+    "target": "每套补到 ≥200 局（complete 样本）",
+    "pendingJsonl": ".tmp/hp-v73-out/games-50deck-b2.jsonl",
+    "pendingLog": ".tmp/hp-v73-out/run-50deck-b2.log",
+    "note": "本批 summary 仅汇总 games-50deck.jsonl（staged，每套 40 局）。b2 完成后用同一聚合器合并两份 jsonl 复算 complete 口径；SoloStone 100M 后台训练未停止。",
+    "reaggregateCommand": "python scripts/v73-hearthpilot-aggregate-decks.py --weights training/v72/versions/v6.5.json --checkpoint .tmp/hp-checkpoints/hearthpilot-r12-eotv3-18k.pt --jsonl .tmp/hp-v73-out/games-50deck.jsonl --jsonl .tmp/hp-v73-out/games-50deck-b2.jsonl --out training/v73/hearthpilot/summary-50deck.json"
+  },
+  "agplIsolation": {
+    "source": "third_party/external-ai/ (gitignored, AGPL-3.0-or-later), 运行时按路径引用",
+    "weights": ".tmp/hp-checkpoints/ (gitignored)",
+    "experimentHost": ".tmp/hp-v73-host/ 与 .tmp/hp-v73-out/ (gitignored)；未复制 AGPL 代码到 docs/ 或 training/",
+    "note": "training/v73/hearthpilot/ 与 scripts/v73-hearthpilot-* 仅含自研代码、配置与结果。"
+  }
+}

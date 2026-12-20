@@ -1,0 +1,800 @@
+{
+  "mixVersion": "v73-3",
+  "phases": [
+    {
+      "id": 0,
+      "name": "warmup",
+      "kind": "warmup",
+      "untilGames": 1000000,
+      "description": "0–1M 热身：random ≤10%，其余内部强 AI；热身结束 random=0。",
+      "opponents": {
+        "random": 0.1,
+        "score": 0.36,
+        "mcts": 0.27,
+        "greedy": 0.27,
+        "hp": 0,
+        "openai": 0,
+        "league": 0
+      },
+      "bridges": []
+    },
+    {
+      "id": 1,
+      "name": "internal-strong-ai",
+      "kind": "internal",
+      "untilGames": 30000000,
+      "description": "1M–30M 内部强 AI 主训：score/mcts/greedy 40/30/30，random=0。",
+      "opponents": {
+        "random": 0,
+        "score": 0.4,
+        "mcts": 0.3,
+        "greedy": 0.3,
+        "hp": 0,
+        "openai": 0,
+        "league": 0
+      },
+      "bridges": []
+    },
+    {
+      "id": 2,
+      "name": "external-ramp",
+      "kind": "external",
+      "untilGames": 60000000,
+      "description": "30M–60M：内部 AI 保留对照，逐步引入外部开源 AI（HP 优先，openai 备选）；random=0。",
+      "opponents": {
+        "random": 0,
+        "score": 0.18,
+        "mcts": 0.16,
+        "greedy": 0.16,
+        "hp": 0.35,
+        "openai": 0.15,
+        "league": 0
+      },
+      "bridges": [
+        "hp",
+        "openai"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "selfplay-challenge",
+      "kind": "selfplay+external",
+      "untilGames": 100000000,
+      "description": "60M–100M：50% 自对弈（league 确定化 + 样本回流）+ 50% 对外挑战（hp 0.35，openai 0.15）。",
+      "opponents": {
+        "random": 0,
+        "score": 0,
+        "mcts": 0,
+        "greedy": 0,
+        "hp": 0.35,
+        "openai": 0.15,
+        "league": 0.5
+      },
+      "bridges": [
+        "hp",
+        "openai",
+        "league"
+      ]
+    }
+  ],
+  "bridges": {
+    "hp": {
+      "status": "blocked",
+      "ready": false,
+      "adapter": null,
+      "interface": "JSONL / 子进程策略（A3 待交付）",
+      "note": "未接入前不派发 hp 对局、不伪造 HP 样本；phase 2/3 仅在 ready 后进入。"
+    },
+    "league": {
+      "status": "blocked",
+      "ready": false,
+      "adapter": null,
+      "interface": "JS 侧 checkpoint 池自对弈（B1 训练侧对接，待交付）",
+      "note": "未接入前不派发 league 自对弈对局、不伪造样本；phase 3 自对弈槽位保留。"
+    },
+    "openai": {
+      "status": "blocked",
+      "ready": false,
+      "adapter": null,
+      "interface": "其他已适配开源 AI 策略适配器（待交付）",
+      "note": "未接入前不派发 openai 对局；phase 2/3 开源 AI 槽位保留。"
+    }
+  },
+  "schedule": {
+    "target": 100000000,
+    "batchSize": 2000,
+    "warmupGames": 1000000,
+    "rampStartGames": 30000000,
+    "challengeStartGames": 60000000,
+    "switchPoints": [
+      {
+        "id": 1,
+        "name": "internal-strong-ai",
+        "atGames": 30000000
+      },
+      {
+        "id": 2,
+        "name": "external-ramp",
+        "atGames": 60000000
+      },
+      {
+        "id": 3,
+        "name": "selfplay-challenge",
+        "atGames": 100000000
+      }
+    ],
+    "windows": [
+      {
+        "phase": 0,
+        "label": "warmup",
+        "from": 0,
+        "to": 1000000
+      },
+      {
+        "phase": 1,
+        "label": "internal-strong-ai",
+        "from": 1000000,
+        "to": 30000000
+      },
+      {
+        "phase": 2,
+        "label": "external-ramp",
+        "from": 30000000,
+        "to": 60000000
+      },
+      {
+        "phase": 3,
+        "label": "selfplay-challenge",
+        "from": 60000000,
+        "to": 100000000
+      }
+    ]
+  },
+  "accounting": {
+    "phaseGames": "逐阶段累计局数，落 ledger.phaseGames（键为阶段 id）",
+    "switchPoints": "阶段切换点（id/name/atGames/switchedAt/reason），落 ledger.switchPoints",
+    "hpBlocked": "HP 桥接 blocked 布尔，落 ledger.hpBlocked"
+  },
+  "rule": {
+    "warmupGames": 1000000,
+    "rampStartGames": 30000000,
+    "challengeStartGames": 60000000,
+    "target": 100000000,
+    "warmupRandomShareCap": 0.1,
+    "randomAfterWarmup": 0,
+    "phase0": {
+      "random": 0.1,
+      "score": 0.36,
+      "mcts": 0.27,
+      "greedy": 0.27,
+      "hp": 0,
+      "openai": 0,
+      "league": 0
+    },
+    "phase1": {
+      "random": 0,
+      "score": 0.4,
+      "mcts": 0.3,
+      "greedy": 0.3,
+      "hp": 0,
+      "openai": 0,
+      "league": 0
+    },
+    "phase2": {
+      "random": 0,
+      "score": 0.18,
+      "mcts": 0.16,
+      "greedy": 0.16,
+      "hp": 0.35,
+      "openai": 0.15,
+      "league": 0
+    },
+    "phase3": {
+      "random": 0,
+      "score": 0,
+      "mcts": 0,
+      "greedy": 0,
+      "hp": 0.35,
+      "openai": 0.15,
+      "league": 0.5
+    },
+    "description": "0–1M 热身（random ≤10%，之后归零）→ 1M–30M 内部强 AI → 30M–60M 逐步引入外部开源 AI（HP 优先）→ 60M–100M 50% 自对弈 + 50% 对外挑战；桥接 blocked 期间对应对局 0 派发，回退内部阶段。"
+  },
+  "simulation": {
+    "batches": 50000,
+    "games": 100000000,
+    "warmup": {
+      "random": {
+        "batches": 48,
+        "share": 0.096
+      },
+      "greedy": {
+        "batches": 136,
+        "share": 0.272
+      },
+      "score": {
+        "batches": 183,
+        "share": 0.366
+      },
+      "mcts": {
+        "batches": 133,
+        "share": 0.266
+      }
+    },
+    "internal": {
+      "score": {
+        "batches": 5799,
+        "share": 0.3999
+      },
+      "greedy": {
+        "batches": 4351,
+        "share": 0.3001
+      },
+      "mcts": {
+        "batches": 4350,
+        "share": 0.3
+      }
+    },
+    "external": {
+      "score": {
+        "batches": 5402,
+        "share": 0.3601
+      },
+      "mcts": {
+        "batches": 4798,
+        "share": 0.3199
+      },
+      "greedy": {
+        "batches": 4800,
+        "share": 0.32
+      }
+    },
+    "selfplay": {},
+    "hpDispatched": 0,
+    "leagueDispatched": 0,
+    "openaiDispatched": 0,
+    "externalDispatched": 0,
+    "hpBlocked": true,
+    "bridgesBlocked": {
+      "hp": "blocked",
+      "league": "blocked",
+      "openai": "blocked"
+    }
+  },
+  "checks": {
+    "phase0WeightSum": true,
+    "phase1WeightSum": true,
+    "phase2WeightSum": true,
+    "phase3WeightSum": true,
+    "randomWarmupCap": true,
+    "randomAfterWarmupZero": true,
+    "phase3SelfplayHalf": true,
+    "phase3ExternalHalf": true,
+    "hpBlockedNoDispatch": true,
+    "leagueBlockedNoDispatch": true,
+    "openaiBlockedNoDispatch": true
+  },
+  "deckPool": [
+    {
+      "id": "mage",
+      "heroClass": "MAGE",
+      "source": "LocalDecks.All"
+    },
+    {
+      "id": "warrior",
+      "heroClass": "WARRIOR",
+      "source": "LocalDecks.All"
+    },
+    {
+      "id": "priest",
+      "heroClass": "PRIEST",
+      "source": "LocalDecks.All"
+    },
+    {
+      "id": "mage-frost",
+      "heroClass": "MAGE",
+      "source": "LocalDecks.All"
+    },
+    {
+      "id": "warrior-control",
+      "heroClass": "WARRIOR",
+      "source": "LocalDecks.All"
+    },
+    {
+      "id": "priest-combo",
+      "heroClass": "PRIEST",
+      "source": "LocalDecks.All"
+    },
+    {
+      "id": "paladin",
+      "heroClass": "PALADIN",
+      "source": "LocalDecks.All"
+    },
+    {
+      "id": "paladin-control",
+      "heroClass": "PALADIN",
+      "source": "LocalDecks.All"
+    },
+    {
+      "id": "proof-mage",
+      "heroClass": "MAGE",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "proof-warrior",
+      "heroClass": "WARRIOR",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "core-2026-1",
+      "heroClass": "ROGUE",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "core-2026-2",
+      "heroClass": "ROGUE",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "core-2026-3",
+      "heroClass": "ROGUE",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "core-2026-4",
+      "heroClass": "ROGUE",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "core-reprints-1",
+      "heroClass": "ROGUE",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "core-reprints-2",
+      "heroClass": "ROGUE",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "standard-spike1-druid",
+      "heroClass": "DRUID",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "standard-batch-1-1",
+      "heroClass": "WARRIOR",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "standard-batch-1-2",
+      "heroClass": "WARLOCK",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "pool-pilot-paladin-v1",
+      "heroClass": "PALADIN",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "pool-pilot-mage-v1",
+      "heroClass": "MAGE",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "death-knight-v1-rainbow",
+      "heroClass": "DEATHKNIGHT",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "death-knight-v1-frost",
+      "heroClass": "DEATHKNIGHT",
+      "source": "engine-fixture"
+    },
+    {
+      "id": "death-knight-v1-unholy",
+      "heroClass": "DEATHKNIGHT",
+      "source": "engine-fixture"
+    }
+  ],
+  "classCoverage": {
+    "loaded": [
+      "DEATHKNIGHT",
+      "DRUID",
+      "MAGE",
+      "PALADIN",
+      "PRIEST",
+      "ROGUE",
+      "WARLOCK",
+      "WARRIOR"
+    ],
+    "missing": [
+      "SHAMAN",
+      "HUNTER",
+      "DEMONHUNTER"
+    ],
+    "note": "缺失职业在当前 HsSim 快照无可解析夹具（test-standard-batch-2-* 探针 failures=2/局），不强行入池；待引擎补充职业牌组后纳入。"
+  },
+  "deckDbPool": {
+    "classCount": 11,
+    "classes": [
+      "deathknight",
+      "demonhunter",
+      "druid",
+      "hunter",
+      "mage",
+      "paladin",
+      "priest",
+      "rogue",
+      "shaman",
+      "warlock",
+      "warrior"
+    ],
+    "counts": {
+      "env": 41,
+      "pro": 15,
+      "total": 56
+    },
+    "engineReady": false,
+    "reason": "DECK_DB 为 JS 引擎牌组（hs_ 前缀卡表）；HsSim hidden 路径按 LocalDeck/引擎夹具解析，当前不可直接加载，待引擎牌组导入或桥接后纳入真实批次。",
+    "byClass": {
+      "druid": [
+        {
+          "id": "ladder_standard_ramp-cthun-druid-2",
+          "name": "跳费克苏恩德鲁伊",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_standard_beast-chef-druid-2",
+          "name": "野兽大厨德鲁伊",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_quest-druid",
+          "name": "任务德鲁伊",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_tony-druid",
+          "name": "托尼德鲁伊",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "pro_002",
+          "name": "职业:McBanterFace·攻撃ドルイド",
+          "archetype": "midrange",
+          "source": "pro"
+        },
+        {
+          "id": "pro_006",
+          "name": "职业:OTGxhh·攻撃ドルイド",
+          "archetype": "midrange",
+          "source": "pro"
+        },
+        {
+          "id": "pro_009",
+          "name": "职业:XiaoT·攻撃ドルイド",
+          "archetype": "midrange",
+          "source": "pro"
+        },
+        {
+          "id": "pro_013",
+          "name": "职业:Curfew·攻撃ドルイド",
+          "archetype": "midrange",
+          "source": "pro"
+        }
+      ],
+      "shaman": [
+        {
+          "id": "ladder_standard_cthun-herald-zee-shaman",
+          "name": "克苏恩使者萨满",
+          "archetype": "midrange",
+          "source": "env"
+        },
+        {
+          "id": "ladder_standard_curator-herald-zee-shaman",
+          "name": "馆长使者萨满",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_standard_hex-mug-shaman",
+          "name": "妖术酒杯萨满",
+          "archetype": "midrange",
+          "source": "env"
+        },
+        {
+          "id": "ladder_standard_scholar-herald-shaman",
+          "name": "学者使者萨满",
+          "archetype": "midrange",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_shudderwock-shaman-3",
+          "name": "沙德沃克萨满",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_even-shaman-9",
+          "name": "偶数萨满",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "pro_008",
+          "name": "职业:OTGxhh·マグシャーマン",
+          "archetype": "midrange",
+          "source": "pro"
+        }
+      ],
+      "rogue": [
+        {
+          "id": "ladder_standard_yogg-ayaya-rogue-2",
+          "name": "尤格潜行者",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_pirate-rogue-3",
+          "name": "海盗潜行者",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_kingsbane-rogue-8",
+          "name": "弑君潜行者",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "pro_010",
+          "name": "职业:XiaoT·隠れ身伝令ローグ",
+          "archetype": "midrange",
+          "source": "pro"
+        },
+        {
+          "id": "pro_014",
+          "name": "职业:Curfew·隠れ身伝令ローグ",
+          "archetype": "midrange",
+          "source": "pro"
+        }
+      ],
+      "warrior": [
+        {
+          "id": "ladder_standard_yogg-hybrid-warrior",
+          "name": "尤格混合战士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_standard_yogg-control-warrior-3",
+          "name": "尤格控制战士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_standard_fire-pirate-warrior-3",
+          "name": "火焰海盗战士",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_cute-menagerie-warrior",
+          "name": "可爱混合战士",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "pro_004",
+          "name": "职业:McBanterFace·ドラゴンウォリアー",
+          "archetype": "midrange",
+          "source": "pro"
+        },
+        {
+          "id": "pro_012",
+          "name": "职业:XiaoT·ドラゴンウォリアー",
+          "archetype": "midrange",
+          "source": "pro"
+        }
+      ],
+      "demonhunter": [
+        {
+          "id": "ladder_standard_irida-cthun-demon-hunter-2",
+          "name": "伊莉达克苏恩恶魔猎手",
+          "archetype": "midrange",
+          "source": "env"
+        },
+        {
+          "id": "ladder_standard_hatching-raza-demon-hunter",
+          "name": "Hatching Raza 恶魔猎手",
+          "archetype": "midrange",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_quest-demon-hunter",
+          "name": "任务恶魔猎手",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "pro_001",
+          "name": "职业:McBanterFace·虚無の魂デーモンハンター",
+          "archetype": "midrange",
+          "source": "pro"
+        }
+      ],
+      "warlock": [
+        {
+          "id": "ladder_standard_ritual-zoo-warlock-2",
+          "name": "仪式动物园术士",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "ladder_standard_yogg-rafaam-warlock-2",
+          "name": "尤格拉法姆术士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_quest-warlock",
+          "name": "任务术士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_even-reno-warlock-4",
+          "name": "偶数雷诺术士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_even-warlock-5",
+          "name": "偶数术士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "pro_003",
+          "name": "职业:McBanterFace·伝令ウォーロック",
+          "archetype": "midrange",
+          "source": "pro"
+        },
+        {
+          "id": "pro_011",
+          "name": "职业:XiaoT·伝令ウォーロック",
+          "archetype": "midrange",
+          "source": "pro"
+        },
+        {
+          "id": "pro_015",
+          "name": "职业:Curfew·伝令ウォーロック",
+          "archetype": "midrange",
+          "source": "pro"
+        }
+      ],
+      "mage": [
+        {
+          "id": "ladder_standard_kalec-burn-mage",
+          "name": "卡雷火冲法师",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_quest-mage-7",
+          "name": "任务法师",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_secret-mage-11",
+          "name": "奥秘法师",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_mech-mage-2",
+          "name": "机械法师",
+          "archetype": "aggro",
+          "source": "env"
+        }
+      ],
+      "priest": [
+        {
+          "id": "ladder_standard_fraudless-quest-priest",
+          "name": "任务牧师",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_reno-priest-6",
+          "name": "雷诺牧师",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_big-priest-12",
+          "name": "大哥牧师",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_shadow-priest-4",
+          "name": "暗影牧师",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "pro_007",
+          "name": "职业:OTGxhh·クエストプリースト",
+          "archetype": "midrange",
+          "source": "pro"
+        }
+      ],
+      "deathknight": [
+        {
+          "id": "ladder_standard_ghuun-blood-death-knight",
+          "name": "戈霍恩鲜血死亡骑士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_unholy-even-death-knight-2",
+          "name": "偶数邪恶死亡骑士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "pro_005",
+          "name": "职业:OTGxhh·BUUエッグデスナイト",
+          "archetype": "midrange",
+          "source": "pro"
+        }
+      ],
+      "paladin": [
+        {
+          "id": "ladder_standard_amitut-holy-paladin-2",
+          "name": "阿米图特神圣圣骑士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_standard_eot-aura-pure-paladin",
+          "name": "光环纯净圣骑士",
+          "archetype": "control",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_mech-paladin-6",
+          "name": "机械圣骑士",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_dude-paladin",
+          "name": "报告兵圣骑士",
+          "archetype": "aggro",
+          "source": "env"
+        }
+      ],
+      "hunter": [
+        {
+          "id": "ladder_standard_nzoth-mech-hunter",
+          "name": "恩佐斯机械猎人",
+          "archetype": "aggro",
+          "source": "env"
+        },
+        {
+          "id": "ladder_wild_small-beast-hunter",
+          "name": "小野兽猎人",
+          "archetype": "aggro",
+          "source": "env"
+        }
+      ]
+    }
+  }
+}

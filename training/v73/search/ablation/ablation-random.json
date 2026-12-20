@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T19:10:00+08:00",
+  "note": "消融在 JS 引擎、33 套牌组池、双向换边、隐藏信息协议下进行；单进程 ablate.mjs 小样本（80 局/项，40 对，seed 7307301+i*104729）。仅用于组件方向性判断，不作为门槛结论。",
+  "opponent": "random",
+  "gamesPerConfig": 80,
+  "pairsPerConfig": 40,
+  "configs": [
+    {
+      "label": "v65",
+      "desc": "部署 v6.5 口径：1-ply 模型价值（≤4 候选），无前瞻/无 rollout",
+      "W": 76, "L": 4, "D": 0, "winrate": 0.95,
+      "msPerDecision": 0.0,
+      "settings": { "worlds": 1, "width": 4, "depth": 1, "betaV": 1.0, "useRollout": false, "useLethal": true }
+    },
+    {
+      "label": "strong",
+      "desc": "模型+场面混合价值(betaV=0.6)，2-ply 对手回应，宽 6，不开 rollout",
+      "W": 58, "L": 22, "D": 0, "winrate": 0.725,
+      "msPerDecision": 17.82,
+      "settings": { "worlds": 1, "width": 6, "depth": 2, "betaV": 0.6, "useRollout": false, "useLethal": true }
+    },
+    {
+      "label": "d1blend",
+      "desc": "1-ply 模型+场面混合(betaV=0.6)，不开 rollout，不开对手回应",
+      "W": 53, "L": 27, "D": 0, "winrate": 0.6625,
+      "msPerDecision": 9.37,
+      "settings": { "worlds": 1, "width": 6, "depth": 1, "betaV": 0.6, "useRollout": false, "useLethal": true }
+    },
+    {
+      "label": "d2vmodel",
+      "desc": "2-ply 对手回应，纯模型价值(betaV=1.0)，不开 rollout",
+      "W": 52, "L": 28, "D": 0, "winrate": 0.65,
+      "msPerDecision": 10.7,
+      "settings": { "worlds": 1, "width": 6, "depth": 2, "betaV": 1.0, "useRollout": false, "useLethal": true }
+    }
+  ],
+  "auxiliary": {
+    "expert-strongChooseAction": {
+      "note": "代码库生产强策略 expert.strongChooseAction（含斩杀搜索+连招前瞻+信念 rollout），120 局小样本：random 118W/2L=98.33%；greedy 84W/36L=70.0%；mcts/score 因耗时中断未取满。",
+      "random": { "n": 120, "W": 118, "L": 2, "winrate": 0.9833 },
+      "greedy": { "n": 120, "W": 84, "L": 36, "winrate": 0.7 }
+    }
+  },
+  "discarded": [
+    "早期一版批处理脚本在 g2 未交换双方策略（ours 误绑 player），其 random 46.7%/56.7% 等数字为统计错误，已废弃，不纳入结论。"
+  ],
+  "findings": [
+    "在部署 v6.5 20 维 LR 价值头上，加宽候选 + 2-ply 对手回应 + 场面混合均相对 v65 1-ply 基线明显掉分（95.0% → 65.0%~72.5%）且更慢。",
+    "推测主因：价值头噪声较大，更多候选与更深前瞻会放大价值估计误差（赢家诅咒）；2-ply 对手最佳回应系统性压低我方叶子估值，导致偏被动。",
+    "随机 rollout（quickPolicyAction 双方推演）在早期错误脚本中呈负面方向；本次正式消融未再作为正贡献配置。",
+    "斩杀线搜索（findLethalLine）为纯增量能力，保留在所有配置中；受小样本限制，其单独贡献未能在本消融中隔离。"
+  ]
+}

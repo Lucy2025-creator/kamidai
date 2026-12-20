@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "phase": "v7.3-hearthpilot-bridge",
+  "realCrossEngineMatch": true,
+  "bridgePath": "A: SoloStone 引擎推进对局，HearthPilot 长驻 Python 策略；缺失事实层按 0/unknown 掩码。",
+  "fidelity": {
+    "level": "B- (公开观测掩码，非满血 HP)",
+    "note": "HP 对手为掩码特征近似模型；未走上游 prepare_policy_rows/EOT dead-feature 掩码，对局胜率只反映本桥接工程口径下的表现，不代表 HP 满血强度。",
+    "missingFeatures": [
+      "own_deck_remaining_ids (only DeckCount available)",
+      "deathrattle / battlecry / spell_school / has_parts on tokens",
+      "fatigue / overload / corpses / frozen / immune / temporal history / aura / progress dense slots",
+      "enemy base mana (BenchObserver), board minion cost sum, ready-attack flags",
+      "component groups (modular/assemble/old-god/enchantment/stored-spell/held-minion/creator)",
+      "event history stream (ev_src/ev_tgt/ev_meta/ev_delta) rebuilt empty"
+    ]
+  },
+  "kamidaiModel": {
+    "version": "v6.5",
+    "tag": "v65-final",
+    "weightsFile": "training\\v72\\versions\\v6.5.json",
+    "weightsSha256": "9ab873ae0248f5f7c1c259bbcea872de79427b2b7d0650b6ba10985e8f5b4602"
+  },
+  "hpCheckpoints": [
+    {
+      "name": "hearthpilot-r12-eotv3-18k.pt",
+      "path": ".tmp\\hp-checkpoints\\hearthpilot-r12-eotv3-18k.pt",
+      "sha256": "fcae5f18b7381193c7e41c948f5145033ce35684bcf27d3c5e59f458768bc76a",
+      "sizeMB": 54.72
+    },
+    {
+      "name": "hearthpilot-r12a-eotv3-mild-18k.pt",
+      "path": ".tmp\\hp-checkpoints\\hearthpilot-r12a-eotv3-mild-18k.pt",
+      "sha256": "8409979e1b591e2bf92ecdcc135c8001a41d40419eb18275805179e3caa4022a",
+      "sizeMB": 54.72
+    },
+    {
+      "name": "hearthpilot-v6-3722-baseline.pt",
+      "path": ".tmp\\hp-checkpoints\\hearthpilot-v6-3722-baseline.pt",
+      "sha256": "35bcf09e9d8e83cb151f7398e043521e77b63fc31a46d99a07628414481564a5",
+      "sizeMB": 54.71
+    }
+  ],
+  "perCheckpoint": [
+    {
+      "checkpoint": "hearthpilot-r12-eotv3-18k.pt",
+      "jsonl": [
+        ".tmp\\hp-v73-out\\games-r12.jsonl",
+        ".tmp\\hp-v73-out\\games-r12b.jsonl"
+      ],
+      "games": 256,
+      "wins": 251,
+      "losses": 5,
+      "draws": 0,
+      "winrate": 0.9805,
+      "ci95Lower": 0.955101,
+      "ci95Upper": 0.991629,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 128,
+          "wins": 127,
+          "winrate": 0.9922,
+          "ci95Lower": 0.957073,
+          "ci95Upper": 0.99862
+        },
+        "kamidaSecond": {
+          "games": 128,
+          "wins": 124,
+          "winrate": 0.9688,
+          "ci95Lower": 0.922401,
+          "ci95Upper": 0.987782
+        }
+      },
+      "avgTurns": 16.3555,
+      "avgDecisions": 52.7969,
+      "avgDecisionMs": 31.3395,
+      "bridgeErrors": 0,
+      "bridgeErrorSamples": [],
+      "hpDecisions": 5737,
+      "hpFailures": 5,
+      "hpAvgValue": -0.7677,
+      "wallSeconds": 425.33
+    },
+    {
+      "checkpoint": "hearthpilot-r12a-eotv3-mild-18k.pt",
+      "jsonl": [
+        ".tmp\\hp-v73-out\\games-r12a.jsonl"
+      ],
+      "games": 32,
+      "wins": 32,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.892817,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 16,
+          "wins": 16,
+          "winrate": 1.0,
+          "ci95Lower": 0.806387,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 16,
+          "wins": 16,
+          "winrate": 1.0,
+          "ci95Lower": 0.806387,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 17.8438,
+      "avgDecisions": 62.2188,
+      "avgDecisionMs": 87.6476,
+      "bridgeErrors": 0,
+      "bridgeErrorSamples": [],
+      "hpDecisions": 912,
+      "hpFailures": 0,
+      "hpAvgValue": -0.5184,
+      "wallSeconds": 186.795
+    },
+    {
+      "checkpoint": "hearthpilot-v6-3722-baseline.pt",
+      "jsonl": [
+        ".tmp\\hp-v73-out\\games-v6.jsonl"
+      ],
+      "games": 32,
+      "wins": 32,
+      "losses": 0,
+      "draws": 0,
+      "winrate": 1.0,
+      "ci95Lower": 0.892817,
+      "ci95Upper": 1.0,
+      "byFirstSecond": {
+        "kamidaFirst": {
+          "games": 16,
+          "wins": 16,
+          "winrate": 1.0,
+          "ci95Lower": 0.806387,
+          "ci95Upper": 1.0
+        },
+        "kamidaSecond": {
+          "games": 16,
+          "wins": 16,
+          "winrate": 1.0,
+          "ci95Lower": 0.806387,
+          "ci95Upper": 1.0
+        }
+      },
+      "avgTurns": 17.25,
+      "avgDecisions": 59.9375,
+      "avgDecisionMs": 90.1678,
+      "bridgeErrors": 0,
+      "bridgeErrorSamples": [],
+      "hpDecisions": 841,
+      "hpFailures": 0,
+      "hpAvgValue": -0.2126,
+      "wallSeconds": 169.069
+    }
+  ],
+  "overall": {
+    "games": 320,
+    "wins": 315,
+    "losses": 5,
+    "draws": 0,
+    "winrate": 0.9844,
+    "ci95Lower": 0.96395,
+    "ci95Upper": 0.993308,
+    "byFirstSecond": {
+      "kamidaFirst": {
+        "games": 160,
+        "wins": 159,
+        "winrate": 0.9938,
+        "ci95Lower": 0.96545,
+        "ci95Upper": 0.998896
+      },
+      "kamidaSecond": {
+        "games": 160,
+        "wins": 156,
+        "winrate": 0.975,
+        "ci95Lower": 0.937489,
+        "ci95Upper": 0.990236
+      }
+    },
+    "avgTurns": 16.5938,
+    "avgDecisions": 54.4531,
+    "avgDecisionMs": 42.8531,
+    "bridgeErrors": 0,
+    "bridgeErrorSamples": [],
+    "hpDecisions": 7490,
+    "hpFailures": 5,
+    "hpAvgValue": -0.675
+  },
+  "agplIsolation": {
+    "source": "third_party/external-ai/ (gitignored, AGPL-3.0-or-later), 运行时按路径引用",
+    "weights": ".tmp/hp-checkpoints/ (gitignored)",
+    "experimentHost": ".tmp/hp-v73-host/ 与 .tmp/hp-v73-out/ (gitignored)；未复制 AGPL 代码到 docs/ 或 training/",
+    "note": "training/v73/hearthpilot/ 与 scripts/v73-hearthpilot-* 仅含自研代码、配置与结果。"
+  }
+}

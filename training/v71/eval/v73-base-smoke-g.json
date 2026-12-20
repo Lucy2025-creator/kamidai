@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T11:18:32.139Z",
+  "protocol": "严格隐藏信息：策略/特征只读公开观测 + 己方手牌；不读对手手牌/牌库/奥秘身份/真相。双向换边消除先手偏差；仅原版 11 职业牌组；确定性 seed。",
+  "model": {
+    "source": "training/v73/train/candidate-baseline.json",
+    "policyMode": "vModel",
+    "policyKind": "vModel",
+    "policyModelUsed": false,
+    "mlpArch": null,
+    "mlpParams": 0,
+    "bias": 0.0423,
+    "wLen": 20
+  },
+  "comparePrev": null,
+  "config": {
+    "games": 200,
+    "pairs": 100,
+    "workers": 4,
+    "opponents": [
+      "greedy"
+    ],
+    "mctsBudget": 8,
+    "seedBase": 7107101,
+    "saveGames": false,
+    "minGames": 1000,
+    "thresholds": {
+      "random": 0.9,
+      "greedy": 0.6,
+      "score": 0.5,
+      "mcts": 0.65
+    },
+    "prevThresh": 0.55
+  },
+  "selfChecks": [
+    "隐藏信息静态检查通过（stateFeatures 内 foe.hand 仅引用张数，3 处）",
+    "Wilson CI 校验通过（n=100,score=50 → [0.4038, 0.5962]）",
+    "隐藏信息校验通过（篡改对手手牌 cardId 后 20 维特征不变）"
+  ],
+  "results": [
+    {
+      "name": "greedy",
+      "kind": "bot",
+      "games": 200,
+      "wins": 130,
+      "losses": 70,
+      "draws": 0,
+      "winrate": 0.65,
+      "score": 130,
+      "ci95": {
+        "lower": 0.5816,
+        "upper": 0.7127
+      },
+      "avgTurns": 18.34,
+      "avgDecisionMs": 0.011,
+      "gamesPerSec": 52.6,
+      "elapsedSec": 3.8,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 100,
+        "enemyGames": 100
+      },
+      "firstPlayerWinrate": 0.5
+    }
+  ],
+  "gate": {
+    "replace": false,
+    "checks": [
+      {
+        "name": "greedy",
+        "kind": "bot",
+        "pass": false,
+        "reason": "对局 200<1000；CI下界 0.5816>0.50；胜率 0.65≥0.6"
+      }
+    ],
+    "thresholdTable": {
+      "random": 0.9,
+      "greedy": 0.6,
+      "score": 0.5,
+      "mcts": 0.65,
+      "prev": 0.55,
+      "minGames": 1000,
+      "minCiLower": 0.5
+    }
+  },
+  "elapsedSec": 3.83,
+  "gamesPerSec": 52.2,
+  "note": "JS 引擎非 SoloStone 真实规则；Wilson CI 以局为单位（平局记 0.5 胜），未按配对去相关；详见 docs/v71-eval.md。"
+}

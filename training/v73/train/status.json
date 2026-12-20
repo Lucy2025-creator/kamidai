@@ -1,0 +1,327 @@
+{
+  "source": "v73-train",
+  "policy": "v73-search",
+  "iteration": 3,
+  "cumGames": 3600,
+  "cumSamples": 36000,
+  "decisions": 111369,
+  "decisionsPerSec": 71.76,
+  "gamesPerSec": 2.32,
+  "winrateVsQuick": 0.031,
+  "winrateVsPrev": 0.5,
+  "avgReturn": 0.0462,
+  "valueLogloss": 0.5168,
+  "policyLoss": 1.201,
+  "entropy": 1.5934,
+  "grad": {
+    "vW1": 0.13906,
+    "vW2": 0.2386435801949003,
+    "pW1": 0.18417,
+    "pW2": 0.20624972901610003
+  },
+  "depth": 2,
+  "width": 6,
+  "worldSamples": 12,
+  "opponentMix": {
+    "greedy": 0.2,
+    "score": 0.3,
+    "mcts": 0.2,
+    "deployed": 0.15,
+    "leagueSelf": 0.15
+  },
+  "weightsVersion": "v73-iter-3",
+  "searched": 4685,
+  "teacherPicks": 88116,
+  "searchRatio": 0.2,
+  "updatedAt": "2026-12-20T10:54:26.124Z",
+  "history": [
+    {
+      "stage": "iter-1",
+      "iter": 1,
+      "games": 1200,
+      "cumGames": 1200,
+      "samples": 12000,
+      "decisions": 43807,
+      "searched": 0,
+      "teacherPicks": 43807,
+      "avgReturn": 0.5454,
+      "vsQuick": {
+        "games": 32,
+        "candWins": 1,
+        "baseWins": 31,
+        "draws": 0,
+        "winrate": 0.031
+      },
+      "vsPrev": null,
+      "vsScore": {
+        "games": 16,
+        "candWins": 0,
+        "baseWins": 15,
+        "draws": 1,
+        "winrate": 0.031
+      },
+      "vsMcts": {
+        "games": 16,
+        "candWins": 1,
+        "baseWins": 14,
+        "draws": 1,
+        "winrate": 0.094
+      },
+      "vsDeployed": {
+        "games": 16,
+        "candWins": 0,
+        "baseWins": 16,
+        "draws": 0,
+        "winrate": 0
+      },
+      "valueLogloss": 0.5374,
+      "policyLoss": 1.3642,
+      "valueLoss": 0.5704,
+      "entropy": 1.343,
+      "grad": {
+        "vW1": 0.10258,
+        "vW2": 0.16597300824749897,
+        "pW1": 0.2191,
+        "pW2": 0.24042395332255156
+      },
+      "elapsedSec": 473,
+      "throughput": 3,
+      "opp": {
+        "random": {
+          "games": 135,
+          "wins": 11,
+          "losses": 124,
+          "draws": 0
+        },
+        "greedy": {
+          "games": 281,
+          "wins": 113,
+          "losses": 166,
+          "draws": 0
+        },
+        "score": {
+          "games": 322,
+          "wins": 199,
+          "losses": 123,
+          "draws": 0
+        },
+        "mcts": {
+          "games": 233,
+          "wins": 54,
+          "losses": 177,
+          "draws": 0
+        },
+        "deployed": {
+          "games": 229,
+          "wins": 166,
+          "losses": 62,
+          "draws": 0
+        }
+      },
+      "mix": {
+        "random": 0.1,
+        "greedy": 0.25,
+        "score": 0.25,
+        "mcts": 0.2,
+        "deployed": 0.2
+      },
+      "teacherPhase": true
+    },
+    {
+      "stage": "iter-2",
+      "iter": 2,
+      "games": 1200,
+      "cumGames": 2400,
+      "samples": 24000,
+      "decisions": 88116,
+      "searched": 0,
+      "teacherPicks": 44309,
+      "avgReturn": 0.4942,
+      "vsQuick": {
+        "games": 32,
+        "candWins": 1,
+        "baseWins": 31,
+        "draws": 0,
+        "winrate": 0.031
+      },
+      "vsPrev": {
+        "games": 32,
+        "candWins": 9,
+        "baseWins": 9,
+        "draws": 14,
+        "winrate": 0.5
+      },
+      "vsScore": {
+        "games": 16,
+        "candWins": 0,
+        "baseWins": 14,
+        "draws": 2,
+        "winrate": 0.063
+      },
+      "vsMcts": {
+        "games": 16,
+        "candWins": 1,
+        "baseWins": 13,
+        "draws": 2,
+        "winrate": 0.125
+      },
+      "vsDeployed": {
+        "games": 16,
+        "candWins": 0,
+        "baseWins": 16,
+        "draws": 0,
+        "winrate": 0
+      },
+      "valueLogloss": 0.505,
+      "policyLoss": 1.3577,
+      "valueLoss": 0.4862,
+      "entropy": 1.3336,
+      "grad": {
+        "vW1": 0.04242,
+        "vW2": 0.062023995978323844,
+        "pW1": 0.21799,
+        "pW2": 0.22604904167984052
+      },
+      "elapsedSec": 496,
+      "throughput": 2,
+      "opp": {
+        "greedy": {
+          "games": 244,
+          "wins": 111,
+          "losses": 132,
+          "draws": 0
+        },
+        "score": {
+          "games": 363,
+          "wins": 223,
+          "losses": 140,
+          "draws": 0
+        },
+        "mcts": {
+          "games": 240,
+          "wins": 77,
+          "losses": 162,
+          "draws": 0
+        },
+        "deployed": {
+          "games": 171,
+          "wins": 111,
+          "losses": 59,
+          "draws": 0
+        },
+        "leagueSelf": {
+          "games": 182,
+          "wins": 83,
+          "losses": 98,
+          "draws": 0
+        }
+      },
+      "mix": {
+        "greedy": 0.2,
+        "score": 0.3,
+        "mcts": 0.2,
+        "deployed": 0.15,
+        "leagueSelf": 0.15
+      },
+      "teacherPhase": true
+    },
+    {
+      "stage": "iter-3",
+      "iter": 3,
+      "games": 1200,
+      "cumGames": 3600,
+      "samples": 36000,
+      "decisions": 111369,
+      "searched": 4685,
+      "teacherPicks": 0,
+      "avgReturn": 0.0462,
+      "vsQuick": {
+        "games": 32,
+        "candWins": 1,
+        "baseWins": 31,
+        "draws": 0,
+        "winrate": 0.031
+      },
+      "vsPrev": {
+        "games": 32,
+        "candWins": 9,
+        "baseWins": 9,
+        "draws": 14,
+        "winrate": 0.5
+      },
+      "vsScore": {
+        "games": 16,
+        "candWins": 1,
+        "baseWins": 15,
+        "draws": 0,
+        "winrate": 0.063
+      },
+      "vsMcts": {
+        "games": 16,
+        "candWins": 3,
+        "baseWins": 13,
+        "draws": 0,
+        "winrate": 0.188
+      },
+      "vsDeployed": {
+        "games": 16,
+        "candWins": 1,
+        "baseWins": 15,
+        "draws": 0,
+        "winrate": 0.063
+      },
+      "valueLogloss": 0.5168,
+      "policyLoss": 1.201,
+      "valueLoss": 0.5063,
+      "entropy": 1.5934,
+      "grad": {
+        "vW1": 0.13906,
+        "vW2": 0.2386435801949003,
+        "pW1": 0.18417,
+        "pW2": 0.20624972901610003
+      },
+      "elapsedSec": 582,
+      "throughput": 2,
+      "opp": {
+        "greedy": {
+          "games": 226,
+          "wins": 217,
+          "losses": 9,
+          "draws": 0
+        },
+        "score": {
+          "games": 366,
+          "wins": 357,
+          "losses": 6,
+          "draws": 0
+        },
+        "mcts": {
+          "games": 215,
+          "wins": 175,
+          "losses": 25,
+          "draws": 0
+        },
+        "deployed": {
+          "games": 206,
+          "wins": 206,
+          "losses": 0,
+          "draws": 0
+        },
+        "leagueSelf": {
+          "games": 187,
+          "wins": 179,
+          "losses": 5,
+          "draws": 0
+        }
+      },
+      "mix": {
+        "greedy": 0.2,
+        "score": 0.3,
+        "mcts": 0.2,
+        "deployed": 0.15,
+        "leagueSelf": 0.15
+      },
+      "teacherPhase": false
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>KAMIDAI 实时对局 / 训练监控</title>
+  <title>KAMIDAI 精选回放 / 对局监控</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -11,11 +11,16 @@
     <div class="brand">
       <span class="logo">⛨</span>
       <div>
-        <h1>KAMIDAI 实时监控面板</h1>
-        <span class="sub">AI 对局直播 · 决策解释 · 训练指标 · 单局回放</span>
+        <h1>KAMIDAI 监控面板</h1>
+        <span class="sub">精选对局回放 · 决策解释 · 训练指标 · 单局复盘</span>
       </div>
     </div>
     <div class="topbar-controls">
+      <nav class="tabs" role="tablist">
+        <button id="tabShowcase" class="tab active" type="button" role="tab" aria-selected="true">精选回放</button>
+        <button id="tabProgress" class="tab" type="button" role="tab" aria-selected="false">进步追踪</button>
+        <button id="tabLive" class="tab" type="button" role="tab" aria-selected="false">对局直播</button>
+      </nav>
       <a class="strength-entry" href="/strength" title="模型强度总览：Elo 排行、胜率矩阵、版本演进、100M 进度、卡组理解力">📊 模型强度总览 / Strength</a>
       <span id="sourceBadge" class="badge">来源：-</span>
       <span id="weightsChip" class="badge">权重 -</span>
@@ -35,7 +40,229 @@
     </div>
   </header>
 
-  <main class="layout">
+  <!-- ================= 精选回放面板（默认页） ================= -->
+  <div id="showcasePane">
+    <section class="panel sc-toolbar">
+      <div class="sc-toolbar-row">
+        <h2>精选对局池</h2>
+        <span id="scCount" class="badge">--</span>
+        <div class="sc-filters">
+          <select id="scFClass" title="职业">
+            <option value="">全部职业</option>
+            <option value="druid">德鲁伊</option>
+            <option value="mage">法师</option>
+            <option value="warrior">战士</option>
+            <option value="paladin">圣骑士</option>
+            <option value="priest">牧师</option>
+            <option value="shaman">萨满</option>
+            <option value="hunter">猎人</option>
+            <option value="rogue">潜行者</option>
+            <option value="warlock">术士</option>
+            <option value="neutral">中立</option>
+          </select>
+          <select id="scFOpp" title="对手类型">
+            <option value="">全部对手</option>
+            <option value="score">盘面评分 score</option>
+            <option value="mcts">MCTS</option>
+            <option value="greedy">贪心 greedy</option>
+            <option value="random">随机 random</option>
+          </select>
+          <select id="scFResult" title="胜负">
+            <option value="">全部胜负</option>
+            <option value="player">我方胜</option>
+            <option value="enemy">敌方胜</option>
+            <option value="draw">平局</option>
+          </select>
+          <select id="scFTag" title="精选标签">
+            <option value="">全部标签</option>
+            <option value="close-win">险胜</option>
+            <option value="comeback">翻盘</option>
+            <option value="long-game">长局</option>
+            <option value="high-confidence">后验 ≥85%</option>
+            <option value="high-entropy">高分歧</option>
+            <option value="lethal">斩杀线</option>
+            <option value="secret-game">奥秘博弈</option>
+            <option value="otk">OTK</option>
+          </select>
+          <input id="scSearch" type="search" placeholder="搜索英雄 / 牌组…" />
+          <button id="scReload" type="button">刷新</button>
+        </div>
+      </div>
+      <div id="scCards" class="sc-cards"><p class="muted">加载精选对局……</p></div>
+      <div id="scPager" class="sc-pager">
+        <button id="scPrev" type="button">◀ 上一页</button>
+        <span id="scPageLabel">1 / 1</span>
+        <button id="scNext" type="button">下一页 ▶</button>
+      </div>
+    </section>
+
+    <!-- 精选对局回放视图 -->
+    <section id="scReplay" class="panel" hidden>
+      <div class="panel-head">
+        <h2 id="scReplayTitle">对局回放</h2>
+        <div class="sc-replay-head">
+          <span id="scReplayMeta" class="badge"></span>
+          <button id="scBack" type="button">← 返回列表</button>
+        </div>
+      </div>
+
+      <div class="sc-replay-layout">
+        <div class="board-panel">
+          <div class="hero-row enemy" id="scEnemyHero">
+            <div class="hero-card">
+              <div class="hero-portrait" id="scEnemyPortrait">?</div>
+              <div class="hero-meta">
+                <div class="hero-name" id="scEnemyName">敌方英雄</div>
+                <div class="hero-hp">
+                  <span class="hp" id="scEnemyHp">30</span>
+                  <span class="armor" id="scEnemyArmor" hidden>🛡 0</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-side">
+              <div class="mana" id="scEnemyMana">0/0</div>
+              <div class="weapon" id="scEnemyWeapon" hidden></div>
+              <div class="secrets" id="scEnemySecrets"></div>
+              <div class="counts" id="scEnemyCounts"></div>
+            </div>
+          </div>
+          <div class="board" id="scEnemyBoard"></div>
+          <div class="board-divider"><span id="scActiveBadge">当前回合：-</span><span id="scTurnBadge" class="badge">回合 -</span></div>
+          <div class="board" id="scPlayerBoard"></div>
+          <div class="hero-row player" id="scPlayerHero">
+            <div class="hero-card">
+              <div class="hero-portrait" id="scPlayerPortrait">?</div>
+              <div class="hero-meta">
+                <div class="hero-name" id="scPlayerName">我方英雄</div>
+                <div class="hero-hp">
+                  <span class="hp" id="scPlayerHp">30</span>
+                  <span class="armor" id="scPlayerArmor" hidden>🛡 0</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-side">
+              <div class="mana" id="scPlayerMana">0/0</div>
+              <div class="weapon" id="scPlayerWeapon" hidden></div>
+              <div class="secrets" id="scPlayerSecrets"></div>
+              <div class="counts" id="scPlayerCounts"></div>
+            </div>
+          </div>
+          <div class="hand-row">
+            <div class="hand-label">我方手牌</div>
+            <div class="hand" id="scPlayerHand"></div>
+          </div>
+          <div class="hand-row">
+            <div class="hand-label">对手手牌（仅可见张数）</div>
+            <div class="hand hand-back" id="scEnemyHand"></div>
+          </div>
+          <div class="action-log" id="scActionLog" aria-live="polite"></div>
+
+          <div class="replay-controls">
+            <button id="scBtnPrev" type="button">◀ 上一步</button>
+            <button id="scBtnPlay" type="button">自动播放</button>
+            <select id="scSpeed" title="播放倍速">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+            <input type="range" id="scSlider" min="0" max="0" value="0" />
+            <button id="scBtnNext" type="button">下一步 ▶</button>
+            <span id="scReplayPos">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="sc-side-panels">
+          <section class="panel decision-panel">
+            <div class="panel-head">
+              <h2>AI 决策解释</h2>
+              <span class="badge" id="scDecisionBadge">待命中</span>
+            </div>
+            <div class="decision-summary" id="scDecisionSummary"><p class="muted">等待回放……</p></div>
+            <div id="scChosenCard" class="chosen-card"></div>
+            <h3 class="subhead">候选动作评估</h3>
+            <div class="cand-table" id="scCandTable">
+              <div class="cand-row head">
+                <span>候选动作</span><span>评分</span><span>胜率</span><span>推演/深度</span><span>耗时</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel decision-panel">
+            <div class="panel-head">
+              <h2>对手卡组推断后验（仅公开信息）</h2>
+              <span id="scConfBadge" class="badge">--</span>
+            </div>
+            <div class="intel-box" id="scIntelBox"><p class="muted">无已见牌信息。</p></div>
+            <h3 class="subhead">预测 30 张（后验推断，非真实手牌）</h3>
+            <div id="scFullDeck" class="sc-full-deck"><p class="muted">暂无预测。</p></div>
+          </section>
+
+          <section class="panel decision-panel">
+            <h3 class="subhead">胜率曲线（我方视角）</h3>
+            <canvas id="scWinrateChart" width="640" height="180"></canvas>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 进步追踪面板 ================= -->
+  <div id="progressPane" hidden>
+    <section class="panel progress-overview">
+      <div class="po-card">
+        <h3>权重版本</h3>
+        <div id="poVersion" class="po-big">--</div>
+        <div id="poWeightsMeta" class="muted">--</div>
+      </div>
+      <div class="po-card">
+        <h3>100M 进度</h3>
+        <div class="progress-track"><i id="poProgressBar" style="width:0%"></i></div>
+        <div id="poProgressStats" class="progress-stats">读取中…</div>
+      </div>
+      <div class="po-card">
+        <h3>当前训练阶段</h3>
+        <div id="poPhase" class="po-big">--</div>
+        <div id="poHpBridge" class="muted">--</div>
+      </div>
+    </section>
+
+    <section class="panel progress-grid">
+      <div class="pg-card">
+        <h3>阶段配比（对手类型占比）</h3>
+        <div id="poPhases" class="po-phases"><p class="muted">读取中…</p></div>
+      </div>
+
+      <div class="pg-card">
+        <h3>精选池滚动胜率（旁路真实对局）</h3>
+        <div id="poWinrate" class="po-winrate"><p class="muted">读取中…</p></div>
+        <canvas id="poWinrateChart" width="640" height="160"></canvas>
+      </div>
+
+      <div class="pg-card">
+        <h3>轮次 ELO / 强度榜</h3>
+        <div id="poElo" class="mini-table"><p class="muted">读取中…</p></div>
+      </div>
+
+      <div class="pg-card">
+        <h3>能力指标（卡组识别 / 搜索 / 触发分层）</h3>
+        <div id="poBelief" class="mini-table"><p class="muted">读取中…</p></div>
+      </div>
+
+      <div class="pg-card">
+        <h3>对手分项记录（自对弈 / 部署 / 联赛）</h3>
+        <div id="poOpponents" class="mini-table"><p class="muted">读取中…</p></div>
+      </div>
+
+      <div class="pg-card">
+        <h3>里程碑（每 1M 局）</h3>
+        <div id="poMilestones" class="po-milestones"><p class="muted">读取中…</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 对局直播面板（保留为次级入口） ================= -->
+  <main class="layout" id="livePane" hidden>
     <!-- 对局直播区 -->
     <section class="panel board-panel">
       <div class="panel-head">
@@ -188,9 +415,11 @@
   </div>
 
   <footer class="footer">
-    <span>KAMIDAI monitor · 端口 5190 · 事件通道 SSE <code>/events</code></span>
+    <span>KAMIDAI monitor · 精选池 <code>/api/showcase</code> · 事件通道 SSE <code>/events</code></span>
   </footer>
 
   <script src="./app.js"></script>
+  <script src="./showcase.js"></script>
+  <script src="./progress.js"></script>
 </body>
 </html>

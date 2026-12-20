@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T10:48:31.871Z",
+  "protocol": "严格隐藏信息：策略/特征只读公开观测 + 己方手牌；不读对手手牌/牌库/奥秘身份/真相。双向换边消除先手偏差；仅原版 11 职业牌组；确定性 seed。",
+  "model": {
+    "source": "src/v5/expert-weights.js（v6.5 部署权重）",
+    "policyMode": "vModel",
+    "policyKind": "vModel",
+    "policyModelUsed": false,
+    "mlpArch": null,
+    "mlpParams": 0,
+    "bias": 0.0423,
+    "wLen": 20
+  },
+  "comparePrev": null,
+  "config": {
+    "games": 120,
+    "pairs": 60,
+    "workers": 2,
+    "opponents": [
+      "random",
+      "greedy",
+      "score",
+      "mcts"
+    ],
+    "mctsBudget": 8,
+    "seedBase": 7107101,
+    "saveGames": false,
+    "minGames": 1000,
+    "thresholds": {
+      "random": 0.9,
+      "greedy": 0.6,
+      "score": 0.5,
+      "mcts": 0.65
+    },
+    "prevThresh": 0.55
+  },
+  "selfChecks": [
+    "隐藏信息静态检查通过（stateFeatures 内 foe.hand 仅引用张数，3 处）",
+    "Wilson CI 校验通过（n=100,score=50 → [0.4038, 0.5962]）",
+    "隐藏信息校验通过（篡改对手手牌 cardId 后 20 维特征不变）"
+  ],
+  "results": [
+    {
+      "name": "random",
+      "kind": "bot",
+      "games": 120,
+      "wins": 116,
+      "losses": 4,
+      "draws": 0,
+      "winrate": 0.9667,
+      "score": 116,
+      "ci95": {
+        "lower": 0.9174,
+        "upper": 0.987
+      },
+      "avgTurns": 15.17,
+      "avgDecisionMs": 0.019,
+      "gamesPerSec": 28.5,
+      "elapsedSec": 4.22,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 60,
+        "enemyGames": 60
+      },
+      "firstPlayerWinrate": 0.5
+    },
+    {
+      "name": "greedy",
+      "kind": "bot",
+      "games": 120,
+      "wins": 76,
+      "losses": 44,
+      "draws": 0,
+      "winrate": 0.6333,
+      "score": 76,
+      "ci95": {
+        "lower": 0.5442,
+        "upper": 0.7142
+      },
+      "avgTurns": 18.88,
+      "avgDecisionMs": 0.012,
+      "gamesPerSec": 23.4,
+      "elapsedSec": 5.13,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 60,
+        "enemyGames": 60
+      },
+      "firstPlayerWinrate": 0.4
+    },
+    {
+      "name": "score",
+      "kind": "bot",
+      "games": 120,
+      "wins": 64,
+      "losses": 56,
+      "draws": 0,
+      "winrate": 0.5333,
+      "score": 64,
+      "ci95": {
+        "lower": 0.4444,
+        "upper": 0.6202
+      },
+      "avgTurns": 18.8,
+      "avgDecisionMs": 0.04,
+      "gamesPerSec": 5.8,
+      "elapsedSec": 20.54,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 60,
+        "enemyGames": 60
+      },
+      "firstPlayerWinrate": 0.45
+    },
+    {
+      "name": "mcts",
+      "kind": "bot",
+      "games": 120,
+      "wins": 90,
+      "losses": 29,
+      "draws": 1,
+      "winrate": 0.7542,
+      "score": 90.5,
+      "ci95": {
+        "lower": 0.67,
+        "upper": 0.8225
+      },
+      "avgTurns": 18.6,
+      "avgDecisionMs": 0.364,
+      "gamesPerSec": 1,
+      "elapsedSec": 117.77,
+      "failures": 0,
+      "sideBalance": {
+        "playerGames": 60,
+        "enemyGames": 60
+      },
+      "firstPlayerWinrate": 0.3833
+    }
+  ],
+  "gate": {
+    "replace": false,
+    "checks": [
+      {
+        "name": "random",
+        "kind": "bot",
+        "pass": false,
+        "reason": "对局 120<1000；CI下界 0.9174>0.50；胜率 0.9667≥0.9"
+      },
+      {
+        "name": "greedy",
+        "kind": "bot",
+        "pass": false,
+        "reason": "对局 120<1000；CI下界 0.5442>0.50；胜率 0.6333≥0.6"
+      },
+      {
+        "name": "score",
+        "kind": "bot",
+        "pass": false,
+        "reason": "对局 120<1000；CI下界 0.4444≤0.50；胜率 0.5333≥0.5"
+      },
+      {
+        "name": "mcts",
+        "kind": "bot",
+        "pass": false,
+        "reason": "对局 120<1000；CI下界 0.67>0.50；胜率 0.7542≥0.65"
+      }
+    ],
+    "thresholdTable": {
+      "random": 0.9,
+      "greedy": 0.6,
+      "score": 0.5,
+      "mcts": 0.65,
+      "prev": 0.55,
+      "minGames": 1000,
+      "minCiLower": 0.5
+    }
+  },
+  "elapsedSec": 147.71,
+  "gamesPerSec": 3.2,
+  "note": "JS 引擎非 SoloStone 真实规则；Wilson CI 以局为单位（平局记 0.5 胜），未按配对去相关；详见 docs/v71-eval.md。"
+}

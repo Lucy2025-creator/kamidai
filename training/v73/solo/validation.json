@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-20T10:31:18.577Z",
+  "environment": {
+    "node": "C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+    "exeV73": "D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v73\\bin\\Release\\net10.0\\HsSim.exe",
+    "exeV72": "D:\\DSH\\Future\\kamidai\\.tmp\\hssim-opt\\bin\\Release\\net10.0\\HsSim.exe",
+    "workers": 2,
+    "gamesEquiv": 200,
+    "gamesNew": 200
+  },
+  "legacyPipeline": {
+    "before": {
+      "running": true,
+      "cumGames": 41853000,
+      "updatedAt": "2026-12-20T10:27:08.344Z",
+      "failures": 0,
+      "gamesPerSec": 1628.709
+    },
+    "after": {
+      "running": true,
+      "cumGames": 42201000,
+      "updatedAt": "2026-12-20T10:31:15.232Z",
+      "failures": 0,
+      "gamesPerSec": 1477.032
+    },
+    "untouched": true,
+    "note": "未停止/重启 pid 37588；未写 training/v71/solo/state.json|ledger.json|status.json。"
+  },
+  "equivalence": {
+    "file": "equivalence.json",
+    "allExactMatch": true
+  },
+  "leakage": {
+    "file": "leakage-check.json",
+    "clean": true
+  },
+  "supervision": {
+    "file": "supervision.json",
+    "clean": true,
+    "summary": {
+      "games": 100,
+      "obsRecords": 6089,
+      "actionMatch": 6089,
+      "gameRecords": 100,
+      "gameTruth": 100,
+      "publicHasOppDeck": false,
+      "truthMatches": true,
+      "gameFieldsOk": true
+    }
+  },
+  "performance": {
+    "greedy": {
+      "games": 200,
+      "decisions": 12122,
+      "positions": 3116,
+      "wallSeconds": 10.313,
+      "gamesPerSecond": 19.393,
+      "decisionsPerGame": 60.61,
+      "positionsPerGame": 15.58,
+      "failures": 0
+    },
+    "random": {
+      "games": 200,
+      "decisions": 20841,
+      "positions": 5414,
+      "wallSeconds": 15.148,
+      "gamesPerSecond": 13.203,
+      "decisionsPerGame": 104.2,
+      "positionsPerGame": 27.07,
+      "failures": 0
+    },
+    "score": {
+      "games": 200,
+      "decisions": 15680,
+      "positions": 4060,
+      "wallSeconds": 52.763,
+      "gamesPerSecond": 3.791,
+      "decisionsPerGame": 78.4,
+      "positionsPerGame": 20.3,
+      "failures": 0
+    },
+    "mcts": {
+      "games": 200,
+      "decisions": 20940,
+      "positions": 9259,
+      "wallSeconds": 116.866,
+      "gamesPerSecond": 1.711,
+      "decisionsPerGame": 104.7,
+      "positionsPerGame": 46.3,
+      "failures": 0
+    }
+  },
+  "mixDesign": {
+    "file": "mix-design.json",
+    "mixVersion": "v73-3",
+    "checks": {
+      "phase0WeightSum": true,
+      "phase1WeightSum": true,
+      "phase2WeightSum": true,
+      "phase3WeightSum": true,
+      "randomWarmupCap": true,
+      "randomAfterWarmupZero": true,
+      "phase3SelfplayHalf": true,
+      "phase3ExternalHalf": true,
+      "hpBlockedNoDispatch": true,
+      "leagueBlockedNoDispatch": true,
+      "openaiBlockedNoDispatch": true
+    }
+  },
+  "acceptance": {
+    "equivalencePass": true,
+    "leakagePass": true,
+    "newPolicyZeroFailures": true,
+    "legacyUntouched": true,
+    "hpBlockedNoDispatch": true,
+    "supervisionPass": true,
+    "mixSchedulePass": true
+  }
+}

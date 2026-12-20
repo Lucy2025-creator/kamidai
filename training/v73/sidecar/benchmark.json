@@ -1,0 +1,23 @@
+{
+  "schema": "kamidai-v73-sidecar-bench/1",
+  "generatedAt": "2026-12-20T12:21:33.582Z",
+  "sourceFile": ".tmp\\v73-solo-test\\orchestrator\\obs-stream\\obs-b0000000.jsonl",
+  "single": {
+    "records": 81,
+    "obsPerSec": 349.32,
+    "meanLatencyMs": 2.863,
+    "p50LatencyMs": 3,
+    "p95LatencyMs": 5,
+    "maxLatencyMs": 7
+  },
+  "batch": {
+    "records": 81,
+    "obsPerSec": 313.26,
+    "meanLatencyMs": 3.192,
+    "p50LatencyMs": 3,
+    "p95LatencyMs": 6,
+    "maxLatencyMs": 8
+  },
+  "ratio": 0.897,
+  "note": "侧车为离线旁路，不阻塞 SoloStone；其吞吐不参与对局 gps 统计。批处理主要摊还序列化/索引准备开销。"
+}

@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T11:47:01.317Z",
+  "model": "training\\v73\\train\\candidate-baseline.json",
+  "gamesPerOpponent": 1000,
+  "protocol": "隐藏信息；双向换边；候选动作由 MLP 策略头 argmax；v6.5 对照为部署启发式+20维 LR。",
+  "results": [
+    {
+      "name": "random",
+      "kind": "bot",
+      "games": 1000,
+      "wins": 955,
+      "losses": 44,
+      "draws": 1,
+      "winrate": 0.9555,
+      "ci95": {
+        "lower": 0.9409,
+        "upper": 0.9666
+      },
+      "paired": {
+        "pairs": 500,
+        "pairWin": 455,
+        "pairLoss": 0,
+        "split": 45,
+        "winrate": 0.9555,
+        "pairedCI95": {
+          "lower": 0.943,
+          "upper": 0.9675
+        },
+        "mcnemarP": 0
+      },
+      "threshold": 0.99
+    },
+    {
+      "name": "greedy",
+      "kind": "bot",
+      "games": 1000,
+      "wins": 647,
+      "losses": 352,
+      "draws": 1,
+      "winrate": 0.6475,
+      "ci95": {
+        "lower": 0.6174,
+        "upper": 0.6765
+      },
+      "paired": {
+        "pairs": 500,
+        "pairWin": 154,
+        "pairLoss": 7,
+        "split": 339,
+        "winrate": 0.6475,
+        "pairedCI95": {
+          "lower": 0.626,
+          "upper": 0.669
+        },
+        "mcnemarP": 0
+      },
+      "threshold": 0.99
+    },
+    {
+      "name": "score",
+      "kind": "bot",
+      "games": 1000,
+      "wins": 493,
+      "losses": 507,
+      "draws": 0,
+      "winrate": 0.493,
+      "ci95": {
+        "lower": 0.4621,
+        "upper": 0.524
+      },
+      "paired": {
+        "pairs": 500,
+        "pairWin": 62,
+        "pairLoss": 69,
+        "split": 369,
+        "winrate": 0.493,
+        "pairedCI95": {
+          "lower": 0.469,
+          "upper": 0.515
+        },
+        "mcnemarP": 0.60029
+      },
+      "threshold": 0.5
+    },
+    {
+      "name": "mcts",
+      "kind": "bot",
+      "games": 1000,
+      "wins": 799,
+      "losses": 201,
+      "draws": 0,
+      "winrate": 0.799,
+      "ci95": {
+        "lower": 0.773,
+        "upper": 0.8227
+      },
+      "paired": {
+        "pairs": 500,
+        "pairWin": 301,
+        "pairLoss": 2,
+        "split": 197,
+        "winrate": 0.799,
+        "pairedCI95": {
+          "lower": 0.778,
+          "upper": 0.821
+        },
+        "mcnemarP": 0
+      },
+      "threshold": 0.99
+    },
+    {
+      "name": "prev-model(v6.5)",
+      "kind": "prev",
+      "games": 1000,
+      "wins": 498,
+      "losses": 498,
+      "draws": 4,
+      "winrate": 0.5,
+      "ci95": {
+        "lower": 0.4691,
+        "upper": 0.5309
+      },
+      "paired": {
+        "pairs": 500,
+        "pairWin": 0,
+        "pairLoss": 0,
+        "split": 500,
+        "winrate": 0.5,
+        "pairedCI95": {
+          "lower": 0.5,
+          "upper": 0.5
+        },
+        "mcnemarP": 1
+      },
+      "threshold": 0.55
+    }
+  ],
+  "checks": [
+    {
+      "name": "random",
+      "kind": "bot",
+      "pass": false,
+      "games": 1000,
+      "winrate": 0.9555,
+      "ci95": {
+        "lower": 0.9409,
+        "upper": 0.9666
+      },
+      "threshold": 0.99,
+      "ciFloor": 0.99,
+      "reason": "未过线：对局 1000（需≥1000）；CI下界 0.9409（需>0.99）；胜率 0.9555（需≥0.99）"
+    },
+    {
+      "name": "greedy",
+      "kind": "bot",
+      "pass": false,
+      "games": 1000,
+      "winrate": 0.6475,
+      "ci95": {
+        "lower": 0.6174,
+        "upper": 0.6765
+      },
+      "threshold": 0.99,
+      "ciFloor": 0.99,
+      "reason": "未过线：对局 1000（需≥1000）；CI下界 0.6174（需>0.99）；胜率 0.6475（需≥0.99）"
+    },
+    {
+      "name": "score",
+      "kind": "bot",
+      "pass": false,
+      "games": 1000,
+      "winrate": 0.493,
+      "ci95": {
+        "lower": 0.4621,
+        "upper": 0.524
+      },
+      "threshold": 0.5,
+      "ciFloor": 0.5,
+      "reason": "未过线：对局 1000（需≥1000）；CI下界 0.4621（需>0.5）；胜率 0.493（需≥0.5）"
+    },
+    {
+      "name": "mcts",
+      "kind": "bot",
+      "pass": false,
+      "games": 1000,
+      "winrate": 0.799,
+      "ci95": {
+        "lower": 0.773,
+        "upper": 0.8227
+      },
+      "threshold": 0.99,
+      "ciFloor": 0.99,
+      "reason": "未过线：对局 1000（需≥1000）；CI下界 0.773（需>0.99）；胜率 0.799（需≥0.99）"
+    },
+    {
+      "name": "prev-model(v6.5)",
+      "kind": "prev",
+      "pass": false,
+      "games": 1000,
+      "winrate": 0.5,
+      "ci95": {
+        "lower": 0.4691,
+        "upper": 0.5309
+      },
+      "threshold": 0.55,
+      "ciFloor": 0.5,
+      "reason": "未过线：对局 1000（需≥1000）；CI下界 0.4691（需>0.5）；胜率 0.5（需≥0.55）"
+    }
+  ],
+  "deployReady": false,
+  "note": "Wilson CI 以局为单位（平局 0.5）；配对统计按 pair 聚合 + McNemar + 配对 bootstrap。JS 引擎非 SoloStone 真实规则，最终 HsBench 由 Organizer 复核。"
+}

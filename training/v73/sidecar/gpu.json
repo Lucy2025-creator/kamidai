@@ -1,0 +1,49 @@
+{
+  "schema": "kamidai-v73-gpu-probe/1",
+  "probedAt": "2026-12-20T11:51:59.675Z",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Core(TM) Ultra 9 275HX",
+    "logicalCores": 24
+  },
+  "nvidiaSmi": {
+    "available": true,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "memoryTotalMiB": 16303,
+        "driverVersion": "621.47",
+        "computeCapability": "12.0"
+      }
+    ]
+  },
+  "torch": {
+    "version": "2.15.0+cpu",
+    "cuda": false,
+    "name": null,
+    "torchCuda": null
+  },
+  "detection": {
+    "gpuDetected": true,
+    "torchInstalled": true,
+    "torchCudaAvailable": false,
+    "torchCpuOnlyWheel": true,
+    "effectiveMode": "cpu"
+  },
+  "recommendation": {
+    "mode": "cpu",
+    "cpuOptimizations": [
+      "批处理推理：按 batch-size 聚合观测，摊还特征构造与序列化开销（侧车 --batch-size）。",
+      "并行预留：--workers 预留多进程/多线程扩展；当前 v73 侧车为轻量同步推理，默认 1。",
+      "量化 / ONNX Runtime 评估（可选，不强制安装）：价值头未来可导出 ONNX，用 onnxruntime CPU/GPU 执行；侧车协议不变。",
+      "避免重型 ML 依赖：侧车当前纯 JS 实现，不引入 torch/tensorflow 运行时；模型以 checkpoint JSON 注入。",
+      "离线旁路：侧车失败不回灌引擎，CPU 紧张时可降频 / 降批处理，不影响 SoloStone 对局 gps。"
+    ],
+    "gpuUpgradePath": "本机存在 NVIDIA GPU；如需 GPU 加速价值头，安装 CUDA 对应版本的 torch（或 onnxruntime-gpu），侧车推理协议与输出 schema 保持不变。",
+    "notes": [
+      "torch 2.15.0+cpu 为 CPU-only wheel，torch.cuda.is_available()=false，即使 nvidia-smi 可见 GPU。",
+      "侧车自身不依赖 GPU；GPU 仅用于未来大规模价值网络训练 / 批量推理加速。"
+    ]
+  }
+}
