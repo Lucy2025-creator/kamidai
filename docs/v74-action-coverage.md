@@ -1,6 +1,6 @@
 # v7.4-C · SoloStone/炉石全决策操作覆盖报告（v7.4 跟进实现回归）
 
-- 生成时间：2026-12-20T14:54:23.123Z
+- 生成时间：2026-12-20T15:04:24.105Z
 - 枚举来源：SabberStoneCore 源码解析（非记忆）；JS 链路核对自引擎/专家/v74 决策层/侧车/助手/回放代码。
 - 口径：`covered`=候选枚举且 expert 回填 winrate/score/depth/latencyMs；`partial`=部分映射/字段缺失；`missing`=无决策映射；`rule`=被动规则；`sentinel`=哨兵。
 
@@ -190,14 +190,14 @@
 | ACTIVATE_OLD_GOD | 0 | 1 | ✅ |
 | CHOOSE | 0 | 1 | ✅ |
 
-- expert 候选数：17；chosen={"action":{"type":"play","handIndex":2},"value":0.8803,"depth":2,"latencyMs":26,"winrate":0.599}
+- expert 候选数：17；chosen={"action":{"type":"play","handIndex":2},"value":0.8803,"depth":2,"latencyMs":21,"winrate":0.599}
 - 登记不可触发项：DISCOVER、REWIND、DREDGE、ACTIVATE_OLD_GOD、CHOOSE
 
 ### 3.2 强搜索 / 专家 schema
 
 - strongSearch 根字段：`acts, best, candidates, cfg, elapsedMs, errors, lethal, nodes, value`
 - 候选字段：`action, mixed, prior, terminal, value`
-- depth=2 width=4 elapsedMs=12；候选级耗时：无（仅根节点 elapsedMs）
+- depth=2 width=4 elapsedMs=11；候选级耗时：无（仅根节点 elapsedMs）
 
 ### 3.3 侧车动作评分
 
@@ -219,7 +219,7 @@
 ### 3.6 C# 监督落盘
 
 - 源码标记：{"candidates":true,"chosenValue":true,"chosenDepth":true,"chosenLatencyMs":true,"evaluate":true,"obsCandidate":true}
-- 最新产物：third_party\SoloStone\sim\HsSim\bin\Debug\net10.0\HsSim.dll（94.9 分钟前）
+- 最新产物：third_party\SoloStone\sim\HsSim\bin\Debug\net10.0\HsSim.dll（105 分钟前）
 - 源码已编译通过（dotnet build --no-restore，0 错误）；运行中的 SoloStone 实例未重启，仍使用既有 DLL，待下次重建后生效。
 
 ### 3.7 卡牌事实（V5_CARDS）
@@ -269,7 +269,7 @@
 |---|---|---|
 | v74 决策层产出候选且任务类型可归类 | ✅ | candidates=17 tasks=["PLAY_CARD","HERO_POWER","MINION_ATTACK","END_TURN","CONCEDE","DISCOVER","REWIND","DREDGE","ACTIVATE_OLD_GOD","CHOOSE"] |
 | 每个 legal 候选均带 winrate/score/depth/latencyMs | ✅ | badLegal=0 |
-| expert 回填 chosenAction/value/depth/latencyMs | ✅ | chosen={"action":{"type":"play","handIndex":2},"value":0.8803,"depth":2,"latencyMs":26,"winrate":0.599} |
+| expert 回填 chosenAction/value/depth/latencyMs | ✅ | chosen={"action":{"type":"play","handIndex":2},"value":0.8803,"depth":2,"latencyMs":21,"winrate":0.599} |
 | 侧车 scoreAction 补齐任务类型分支 | ✅ | cases=["END_TURN","HERO_POWER","MINION_ATTACK","HERO_ATTACK","PLAY_CARD","TRADE_CARD","PREPARE_CARD","FORGE","ACTIVATE_LOCATION","ACTIVATE_OLD_GOD","CONCEDE","CHOOSE","MULLIGAN","DISCOVER","REWIND","DREDGE"] missing=[] |
 | 侧车候选携带 winrate/score/depth/latencyMs | ✅ | winrate/depth/latencyMs present in actionsOut |
 | C# 落盘 candidates/chosenValue/chosenDepth/chosenLatencyMs 字段已接入 | ✅ | {"candidates":true,"chosenValue":true,"chosenDepth":true,"chosenLatencyMs":true,"evaluate":true,"obsCandidate":true} |

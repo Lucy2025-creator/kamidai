@@ -705,11 +705,14 @@ export function analyzeBestMove(state, side = state.active, opts = {}) {
       ...cand,
       text: cand.label,
       score: cand.score,
+      value: cand.legal ? wr.winrate : -1,
       winrate: cand.legal ? wr.winrate : null,
       depth: cand.depth ?? decisionDepth,
       latencyMs: 0,
     };
   });
+  // 候选按期望价值降序（v6.5 契约：analyzeBestMove.candidates 必须按 value 降序）
+  candidates.sort((a, b) => (Number(b.value) || 0) - (Number(a.value) || 0));
 
   const chosenScored = scoredByKey.get(actionKey(best));
   const chosenValue = chosenScored ? chosenScored.winrate : wr.winrate;
