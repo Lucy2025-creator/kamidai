@@ -1,0 +1,1034 @@
+{
+  "schema": "kamidai-assistant-desktop/test-report/1",
+  "generatedAt": "2026-12-20T16:43:41.874Z",
+  "environment": {
+    "node": "C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+    "python": "C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "root": "D:\\DSH\\Future\\kamidai"
+  },
+  "stack": "WinForms · .NET 10 · win-x64（自包含发布）；Node 桥接复用既有管线；Python 离线识别（OpenCV/PIL/numpy，无 OCR 依赖）",
+  "exePath": "D:\\DSH\\Future\\kamidai\\assistant-desktop\\bin\\Release\\net10.0-windows\\win-x64\\publish\\KamidaiAssistant.exe",
+  "steps": {
+    "recognition": {
+      "ok": true,
+      "frames": 4,
+      "accuracy": {
+        "frames": 4,
+        "overallAccuracy": 1,
+        "scalarAccuracy": 1,
+        "boardSlotAccuracy": 1,
+        "latencyMs": {
+          "avg": 30.41,
+          "max": 56.75
+        }
+      }
+    },
+    "bridge": {
+      "ok": true,
+      "weights": 7,
+      "deckRoundtrip": true,
+      "adviceLatencyMs": 22,
+      "missingCoverage": []
+    }
+  },
+  "recognition": {
+    "frames": {
+      "trade": {
+        "image": "trade.png",
+        "confidence": "high",
+        "fallback": false,
+        "latencyMs": 56.75,
+        "score": {
+          "checks": {
+            "heroClass": {
+              "truth": "mage",
+              "pred": "mage",
+              "match": true
+            },
+            "hp": {
+              "truth": 18,
+              "pred": 18,
+              "match": true
+            },
+            "armor": {
+              "truth": 4,
+              "pred": 4,
+              "match": true
+            },
+            "mana": {
+              "truth": 7,
+              "pred": 7,
+              "match": true
+            },
+            "handCount": {
+              "truth": 3,
+              "pred": 3,
+              "match": true
+            },
+            "deckCount": {
+              "truth": 16,
+              "pred": 16,
+              "match": true
+            },
+            "secrets": {
+              "truth": 1,
+              "pred": 1,
+              "match": true
+            },
+            "history": {
+              "truth": 9,
+              "pred": 9,
+              "match": true
+            },
+            "discovery": {
+              "truth": false,
+              "pred": false,
+              "match": true
+            },
+            "board": {
+              "slots": [
+                {
+                  "slot": 0,
+                  "atk": {
+                    "truth": 4,
+                    "pred": 4,
+                    "match": true
+                  },
+                  "hp": {
+                    "truth": 5,
+                    "pred": 5,
+                    "match": true
+                  },
+                  "keywords": {
+                    "truth": [
+                      "taunt"
+                    ],
+                    "pred": [
+                      "taunt"
+                    ],
+                    "match": true
+                  },
+                  "match": true
+                },
+                {
+                  "slot": 1,
+                  "atk": {
+                    "truth": 2,
+                    "pred": 2,
+                    "match": true
+                  },
+                  "hp": {
+                    "truth": 2,
+                    "pred": 2,
+                    "match": true
+                  },
+                  "keywords": {
+                    "truth": [
+                      "divineShield"
+                    ],
+                    "pred": [
+                      "divineShield"
+                    ],
+                    "match": true
+                  },
+                  "match": true
+                },
+                {
+                  "slot": 2,
+                  "match": true
+                },
+                {
+                  "slot": 3,
+                  "match": true
+                },
+                {
+                  "slot": 4,
+                  "match": true
+                },
+                {
+                  "slot": 5,
+                  "match": true
+                },
+                {
+                  "slot": 6,
+                  "match": true
+                }
+              ],
+              "slotMatch": 1
+            }
+          },
+          "scalarAccuracy": 1,
+          "boardSlotAccuracy": 1,
+          "overallAccuracy": 1
+        }
+      },
+      "aggro": {
+        "image": "aggro.png",
+        "confidence": "medium",
+        "fallback": false,
+        "latencyMs": 21.34,
+        "score": {
+          "checks": {
+            "heroClass": {
+              "truth": "hunter",
+              "pred": "hunter",
+              "match": true
+            },
+            "hp": {
+              "truth": 10,
+              "pred": 10,
+              "match": true
+            },
+            "armor": {
+              "truth": 0,
+              "pred": 0,
+              "match": true
+            },
+            "mana": {
+              "truth": 5,
+              "pred": 5,
+              "match": true
+            },
+            "handCount": {
+              "truth": 3,
+              "pred": 3,
+              "match": true
+            },
+            "deckCount": {
+              "truth": 12,
+              "pred": 12,
+              "match": true
+            },
+            "secrets": {
+              "truth": 0,
+              "pred": 0,
+              "match": true
+            },
+            "history": {
+              "truth": 12,
+              "pred": 12,
+              "match": true
+            },
+            "discovery": {
+              "truth": true,
+              "pred": true,
+              "match": true
+            },
+            "board": {
+              "slots": [
+                {
+                  "slot": 0,
+                  "atk": {
+                    "truth": 3,
+                    "pred": 3,
+                    "match": true
+                  },
+                  "hp": {
+                    "truth": 2,
+                    "pred": 2,
+                    "match": true
+                  },
+                  "keywords": {
+                    "truth": [
+                      "rush"
+                    ],
+                    "pred": [
+                      "rush"
+                    ],
+                    "match": true
+                  },
+                  "match": true
+                },
+                {
+                  "slot": 1,
+                  "atk": {
+                    "truth": 2,
+                    "pred": 2,
+                    "match": true
+                  },
+                  "hp": {
+                    "truth": 1,
+                    "pred": 1,
+                    "match": true
+                  },
+                  "keywords": {
+                    "truth": [
+                      "windfury"
+                    ],
+                    "pred": [
+                      "windfury"
+                    ],
+                    "match": true
+                  },
+                  "match": true
+                },
+                {
+                  "slot": 2,
+                  "atk": {
+                    "truth": 1,
+                    "pred": 1,
+                    "match": true
+                  },
+                  "hp": {
+                    "truth": 3,
+                    "pred": 3,
+                    "match": true
+                  },
+                  "keywords": {
+                    "truth": [
+                      "stealth"
+                    ],
+                    "pred": [
+                      "stealth"
+                    ],
+                    "match": true
+                  },
+                  "match": true
+                },
+                {
+                  "slot": 3,
+                  "match": true
+                },
+                {
+                  "slot": 4,
+                  "match": true
+                },
+                {
+                  "slot": 5,
+                  "match": true
+                },
+                {
+                  "slot": 6,
+                  "match": true
+                }
+              ],
+              "slotMatch": 1
+            }
+          },
+          "scalarAccuracy": 1,
+          "boardSlotAccuracy": 1,
+          "overallAccuracy": 1
+        }
+      },
+      "control": {
+        "image": "control.png",
+        "confidence": "high",
+        "fallback": false,
+        "latencyMs": 22.86,
+        "score": {
+          "checks": {
+            "heroClass": {
+              "truth": "priest",
+              "pred": "priest",
+              "match": true
+            },
+            "hp": {
+              "truth": 22,
+              "pred": 22,
+              "match": true
+            },
+            "armor": {
+              "truth": 6,
+              "pred": 6,
+              "match": true
+            },
+            "mana": {
+              "truth": 8,
+              "pred": 8,
+              "match": true
+            },
+            "handCount": {
+              "truth": 4,
+              "pred": 4,
+              "match": true
+            },
+            "deckCount": {
+              "truth": 9,
+              "pred": 9,
+              "match": true
+            },
+            "secrets": {
+              "truth": 2,
+              "pred": 2,
+              "match": true
+            },
+            "history": {
+              "truth": 15,
+              "pred": 15,
+              "match": true
+            },
+            "discovery": {
+              "truth": false,
+              "pred": false,
+              "match": true
+            },
+            "board": {
+              "slots": [
+                {
+                  "slot": 0,
+                  "atk": {
+                    "truth": 3,
+                    "pred": 3,
+                    "match": true
+                  },
+                  "hp": {
+                    "truth": 7,
+                    "pred": 7,
+                    "match": true
+                  },
+                  "keywords": {
+                    "truth": [
+                      "taunt",
+                      "divineShield"
+                    ],
+                    "pred": [
+                      "taunt",
+                      "divineShield"
+                    ],
+                    "match": true
+                  },
+                  "match": true
+                },
+                {
+                  "slot": 1,
+                  "atk": {
+                    "truth": 4,
+                    "pred": 4,
+                    "match": true
+                  },
+                  "hp": {
+                    "truth": 4,
+                    "pred": 4,
+                    "match": true
+                  },
+                  "keywords": {
+                    "truth": [
+                      "lifesteal"
+                    ],
+                    "pred": [
+                      "lifesteal"
+                    ],
+                    "match": true
+                  },
+                  "match": true
+                },
+                {
+                  "slot": 2,
+                  "match": true
+                },
+                {
+                  "slot": 3,
+                  "match": true
+                },
+                {
+                  "slot": 4,
+                  "match": true
+                },
+                {
+                  "slot": 5,
+                  "match": true
+                },
+                {
+                  "slot": 6,
+                  "match": true
+                }
+              ],
+              "slotMatch": 1
+            }
+          },
+          "scalarAccuracy": 1,
+          "boardSlotAccuracy": 1,
+          "overallAccuracy": 1
+        }
+      },
+      "midrange": {
+        "image": "midrange.png",
+        "confidence": "high",
+        "fallback": false,
+        "latencyMs": 20.68,
+        "score": {
+          "checks": {
+            "heroClass": {
+              "truth": "druid",
+              "pred": "druid",
+              "match": true
+            },
+            "hp": {
+              "truth": 16,
+              "pred": 16,
+              "match": true
+            },
+            "armor": {
+              "truth": 2,
+              "pred": 2,
+              "match": true
+            },
+            "mana": {
+              "truth": 6,
+              "pred": 6,
+              "match": true
+            },
+            "handCount": {
+              "truth": 3,
+              "pred": 3,
+              "match": true
+            },
+            "deckCount": {
+              "truth": 14,
+              "pred": 14,
+              "match": true
+            },
+            "secrets": {
+              "truth": 1,
+              "pred": 1,
+              "match": true
+            },
+            "history": {
+              "truth": 10,
+              "pred": 10,
+              "match": true
+            },
+            "discovery": {
+              "truth": true,
+              "pred": true,
+              "match": true
+            },
+            "board": {
+              "slots": [
+                {
+                  "slot": 0,
+                  "atk": {
+                    "truth": 5,
+                    "pred": 5,
+                    "match": true
+                  },
+                  "hp": {
+                    "truth": 4,
+                    "pred": 4,
+                    "match": true
+                  },
+                  "keywords": {
+                    "truth": [
+                      "rush"
+                    ],
+                    "pred": [
+                      "rush"
+                    ],
+                    "match": true
+                  },
+                  "match": true
+                },
+                {
+                  "slot": 1,
+                  "atk": {
+                    "truth": 3,
+                    "pred": 3,
+                    "match": true
+                  },
+                  "hp": {
+                    "truth": 3,
+                    "pred": 3,
+                    "match": true
+                  },
+                  "keywords": {
+                    "truth": [
+                      "windfury"
+                    ],
+                    "pred": [
+                      "windfury"
+                    ],
+                    "match": true
+                  },
+                  "match": true
+                },
+                {
+                  "slot": 2,
+                  "match": true
+                },
+                {
+                  "slot": 3,
+                  "match": true
+                },
+                {
+                  "slot": 4,
+                  "match": true
+                },
+                {
+                  "slot": 5,
+                  "match": true
+                },
+                {
+                  "slot": 6,
+                  "match": true
+                }
+              ],
+              "slotMatch": 1
+            }
+          },
+          "scalarAccuracy": 1,
+          "boardSlotAccuracy": 1,
+          "overallAccuracy": 1
+        }
+      }
+    },
+    "aggregate": {
+      "frames": 4,
+      "overallAccuracy": 1,
+      "scalarAccuracy": 1,
+      "boardSlotAccuracy": 1,
+      "latencyMs": {
+        "avg": 30.41,
+        "max": 56.75
+      }
+    }
+  },
+  "deckCode": {
+    "roundtrip": true,
+    "deckString": "AAECAc/8BR6unwSqrwe+sgesrwfXwAfosQfZxAe3jAiCmAfDgwf7iQivhwfX6QfgwAflxAehgQfiwAep9QbziQisiAffwAep+AfWwAf1gQfXlwfK5wfIrgeggQin9wfd2AcA",
+    "hero": "warrior",
+    "format": "标准",
+    "totalCards": 30,
+    "uniqueCards": 30,
+    "avgCost": 3.7,
+    "curve": [
+      1,
+      8,
+      6,
+      2,
+      3,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "legality": {
+      "ok": false,
+      "size": 30,
+      "errors": [
+        "「激活」不是该英雄可用的卡牌",
+        "「波涛形塑」不是该英雄可用的卡牌",
+        "「潮起潮落」不是该英雄可用的卡牌",
+        "「费伍德树人」不是该英雄可用的卡牌",
+        "「根心之石」不是该英雄可用的卡牌",
+        "「奥术封印」不是该英雄可用的卡牌",
+        "「阿梅达希尔」不是该英雄可用的卡牌",
+        "「柳牙」不是该英雄可用的卡牌",
+        "「巴珊娜·符文图腾」不是该英雄可用的卡牌",
+        "「梦境之龙麦琳瑟拉」不是该英雄可用的卡牌",
+        "「艾萨拉的胜利」不是该英雄可用的卡牌",
+        "「炫晶小熊」不是该英雄可用的卡牌",
+        "「小蜘蛛」不是该英雄可用的卡牌",
+        "「型如泰坦」不是该英雄可用的卡牌",
+        "「主厨奈瑟雷克」不是该英雄可用的卡牌"
+      ],
+      "warnings": []
+    },
+    "report": {
+      "verdict": "已识别制胜点：铺场推进：19 张随从站场压制、资源价值：持续过牌打疲劳、随机上限：发现与随机牌搏爆发；需关注缺陷：高费牌过多：6+ 费占比 27%、缺少 AOE：面对铺场只能逐个解",
+      "winConditions": 4,
+      "flaws": 2,
+      "combos": 1
+    }
+  },
+  "advice": {
+    "latencyMs": 22,
+    "winRate": {
+      "self": 0.6003,
+      "opponent": 0.3997,
+      "ci95": {
+        "self": [
+          0.3868,
+          0.7814
+        ],
+        "opponent": [
+          0.2186,
+          0.6132
+        ]
+      },
+      "ciMethod": "Wilson proxy, nEff=20（侧车无对局级样本量；区间为模型不确定性代理，非实测置信区间）"
+    },
+    "belief": {
+      "heroClass": "hunter",
+      "entropy": 5.16344,
+      "posteriorTopK": [
+        {
+          "name": "恩佐斯机械猎人",
+          "archetype": "aggro",
+          "probability": 0.048193
+        },
+        {
+          "name": "小野兽猎人",
+          "archetype": "aggro",
+          "probability": 0.048193
+        },
+        {
+          "name": "Dragon Hunter",
+          "archetype": "midrange",
+          "probability": 0.028916
+        },
+        {
+          "name": "Tripwire Hunter",
+          "archetype": "aggro",
+          "probability": 0.028916
+        },
+        {
+          "name": "Companion Hunter",
+          "archetype": "midrange",
+          "probability": 0.028916
+        },
+        {
+          "name": "Tripwire Face Hunter",
+          "archetype": "aggro",
+          "probability": 0.028916
+        },
+        {
+          "name": "Colossal Magmaw Hunter",
+          "archetype": "midrange",
+          "probability": 0.028916
+        },
+        {
+          "name": "Food Chain Quest Hunter",
+          "archetype": "aggro",
+          "probability": 0.028916
+        },
+        {
+          "name": "Beast Stampede",
+          "archetype": "midrange",
+          "probability": 0.028916
+        },
+        {
+          "name": "Arena Draft 8",
+          "archetype": "midrange",
+          "probability": 0.028916
+        }
+      ],
+      "handDeckDistCount": 10,
+      "fullDeckCards": 30
+    },
+    "actions": {
+      "scoredCount": 6,
+      "scored": [
+        {
+          "type": "PLAY_CARD",
+          "source": "手牌",
+          "target": null,
+          "score": 1.942,
+          "winrate": 0.6165,
+          "reason": "play"
+        },
+        {
+          "type": "PLAY_CARD",
+          "source": "手牌",
+          "target": null,
+          "score": 1.942,
+          "winrate": 0.6165,
+          "reason": "play"
+        },
+        {
+          "type": "PLAY_CARD",
+          "source": "手牌",
+          "target": null,
+          "score": 1.942,
+          "winrate": 0.6165,
+          "reason": "play"
+        },
+        {
+          "type": "HERO_POWER",
+          "source": "英雄技能",
+          "target": null,
+          "score": 1.55,
+          "winrate": 0.593,
+          "reason": "hero power"
+        },
+        {
+          "type": "END_TURN",
+          "source": "结束回合",
+          "target": null,
+          "score": 0.15,
+          "winrate": 0.509,
+          "reason": "end turn"
+        },
+        {
+          "type": "CONCEDE",
+          "source": "认输",
+          "target": null,
+          "score": -2,
+          "winrate": 0.38,
+          "reason": "concede (fallback decision; avoid unless lost)"
+        }
+      ],
+      "candidateTypes": [
+        "PLAY_CARD",
+        "HERO_POWER",
+        "END_TURN",
+        "CONCEDE",
+        "DISCOVER",
+        "REWIND",
+        "DREDGE",
+        "ACTIVATE_OLD_GOD",
+        "CHOOSE",
+        "MINION_ATTACK",
+        "HERO_ATTACK",
+        "TRADE_CARD",
+        "PREPARE_CARD",
+        "ACTIVATE_LOCATION",
+        "MULLIGAN"
+      ],
+      "candidateCount": 18,
+      "actionCoverage": [
+        {
+          "type": "END_TURN",
+          "present": true,
+          "legal": true,
+          "candidateCount": 1,
+          "reason": null
+        },
+        {
+          "type": "HERO_POWER",
+          "present": true,
+          "legal": true,
+          "candidateCount": 1,
+          "reason": null
+        },
+        {
+          "type": "MINION_ATTACK",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "当前场面无可攻击随从"
+        },
+        {
+          "type": "HERO_ATTACK",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "当前无武器/英雄不可攻击"
+        },
+        {
+          "type": "PLAY_CARD",
+          "present": true,
+          "legal": true,
+          "candidateCount": 3,
+          "reason": null
+        },
+        {
+          "type": "TRADE_CARD",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "手牌无可交易牌"
+        },
+        {
+          "type": "PREPARE_CARD",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "手牌无可锻造牌"
+        },
+        {
+          "type": "ACTIVATE_LOCATION",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "场面无可启动地标"
+        },
+        {
+          "type": "ACTIVATE_OLD_GOD",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "无上古之神挂起激活事件；当前牌面/局面不可触发。"
+        },
+        {
+          "type": "CONCEDE",
+          "present": true,
+          "legal": true,
+          "candidateCount": 2,
+          "reason": null
+        },
+        {
+          "type": "CHOOSE",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "V5_CARDS 中 titan 卡组为 0 张，场上/手牌无泰坦，链路不可触发。"
+        },
+        {
+          "type": "MULLIGAN",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "非开局换牌阶段"
+        },
+        {
+          "type": "DISCOVER",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "引擎内 discover 效果自动择优，当前无挂起候选；需 state.pendingChoice(kind=discover) 触发。"
+        },
+        {
+          "type": "REWIND",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "回溯效果在引擎内自动结算，当前无挂起实体选择。"
+        },
+        {
+          "type": "DREDGE",
+          "present": true,
+          "legal": false,
+          "candidateCount": 1,
+          "reason": "引擎内 dredge 自动择优，当前无挂起候选。"
+        }
+      ]
+    },
+    "metrics": {
+      "lethalLine": {
+        "boardAttack": 0,
+        "handFaceDamage": 0,
+        "total": 0
+      },
+      "opponentNextThreat": {
+        "boardAttack": 6,
+        "nextMana": 5,
+        "handCount": 3,
+        "deckCount": 12,
+        "note": "仅公开场面 / 张数；深一层斩杀与爆发估计需要 rollout，侧车不在此实现。"
+      },
+      "tempo": {
+        "boardDiff": -3,
+        "handDiff": 0,
+        "mana": 5
+      },
+      "fatigue": {
+        "self": 0,
+        "opponent": 0
+      }
+    },
+    "weights": {
+      "id": "expert-v65",
+      "label": "默认专家权重 (v6.5 / v65-final)",
+      "sourceFile": "src\\v5\\expert-weights.js",
+      "meta": {
+        "version": "v6.5",
+        "tag": "v65-final",
+        "trainedAt": "2026-12-18T18:44:52.207Z",
+        "trainedGames": 48150,
+        "samples": 874478,
+        "featureDim": 20,
+        "source": "src/v5/expert-weights.js",
+        "note": "专家 AI 世代自对弈训练（隐藏信息 + 对手卡组推断 + 场景化权重）"
+      },
+      "hotSwappable": true
+    },
+    "unsupported": [
+      {
+        "type": "DISCOVER",
+        "status": null,
+        "note": "发现框选项需 OCR/模板识别；当前未提供候选动作。"
+      },
+      {
+        "type": "FORGE",
+        "status": null,
+        "note": "锻造状态需界面标定；当前无数据。"
+      },
+      {
+        "type": "RETRACE",
+        "status": null,
+        "note": "回溯牌可用性需引擎状态；当前无数据。"
+      },
+      {
+        "type": "MULLIGAN",
+        "status": null,
+        "note": "换牌阶段决策需开局观测；当前无数据。"
+      }
+    ]
+  },
+  "realCapture": {
+    "found": false,
+    "note": "未检测到炉石客户端窗口；测试集改用合成/公开素材帧。",
+    "exitCode": 2
+  },
+  "evidence": [
+    "D:\\DSH\\Future\\kamidai\\docs\\shots\\assistant-desktop-app-frame-trade.png",
+    "D:\\DSH\\Future\\kamidai\\docs\\shots\\assistant-desktop-app-frame-aggro.png",
+    "D:\\DSH\\Future\\kamidai\\docs\\shots\\assistant-desktop-app-frame-control.png",
+    "D:\\DSH\\Future\\kamidai\\docs\\shots\\assistant-desktop-app-frame-midrange.png",
+    "D:\\DSH\\Future\\kamidai\\docs\\shots\\assistant-desktop-app-ui.png"
+  ],
+  "compliance": {
+    "passed": true,
+    "forbiddenMatches": [],
+    "note": "允许的 Win32 只读 API：EnumWindows/GetWindowText/IsWindowVisible/GetWindowRect/GetClientRect/GetDC/PrintWindow/BitBlt/SelectObject/CreateCompatibleDC/CreateCompatibleBitmap/DeleteObject/DeleteDC/ReleaseDC。未发现输入注入、进程内存读写、远程线程调用。"
+  },
+  "limitations": [
+    "本机未检测到《炉石传说》客户端进程/窗口；真实画面捕获链路以代码与离线合成帧验证，未做真实对局识别准确率实测。",
+    "未接 OCR：英雄/卡牌名称、数字由色点/连通域/模板代理识别；真实卡面模板库未在本工程内打包。",
+    "后验卡组与胜率基于本地公开信息模型（v73 sidecar / 专家权重），非实测对局统计；CI 为 Wilson 代理区间（nEff=20）。",
+    "发现/锻造/回溯/换牌/交易/泰坦/地标/奥秘/攻击目标等挂起状态需界面标定；未触发时候选置空并在 unsupported 标注。"
+  ],
+  "weights": {
+    "current": "expert-v65",
+    "count": 7,
+    "entries": [
+      {
+        "id": "expert-v65",
+        "label": "默认专家权重 (v6.5 / v65-final)",
+        "version": "v6.5",
+        "tag": "v65-final",
+        "trainedGames": 48150,
+        "samples": 874478
+      },
+      {
+        "id": "v72-v6.4",
+        "label": "候选版本 v6.4（v6.4-release）",
+        "version": "v6.4",
+        "tag": "v6.4-release",
+        "trainedGames": 0,
+        "samples": 0
+      },
+      {
+        "id": "v72-v6.5",
+        "label": "候选版本 v6.5（v65-final）",
+        "version": "v6.5",
+        "tag": "v65-final",
+        "trainedGames": 0,
+        "samples": 0
+      },
+      {
+        "id": "v72-v6.6",
+        "label": "候选版本 v6.6（rl-fixed-iter11）",
+        "version": "v6.6",
+        "tag": "rl-fixed-iter11",
+        "trainedGames": 0,
+        "samples": 0
+      },
+      {
+        "id": "v72-v7.0",
+        "label": "候选版本 v7.0（v70-rl-expanded-iter15）",
+        "version": "v7.0",
+        "tag": "v70-rl-expanded-iter15",
+        "trainedGames": 0,
+        "samples": 0
+      },
+      {
+        "id": "v72-v7.1",
+        "label": "候选版本 v7.1（v71-candidate）",
+        "version": "v7.1",
+        "tag": "v71-candidate",
+        "trainedGames": 0,
+        "samples": 0
+      },
+      {
+        "id": "v73-checkpoint",
+        "label": "v73 价值模型检查点 (iter-3)",
+        "version": "v73",
+        "trainedGames": 0,
+        "samples": 0
+      }
+    ]
+  }
+}

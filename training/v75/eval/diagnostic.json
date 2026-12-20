@@ -1,0 +1,1099 @@
+{
+  "schema": "v75-diagnostic/1",
+  "generatedAt": "2026-12-20T16:28:04.634Z",
+  "candidateSource": {
+    "ours": "v65-anchor（expert.quickPolicyAction），评测未传入训练检查点，因此回退内置 v65 启发式；不是新训练权重。",
+    "prevGen": "src/v5/expert-weights.js EXPERT_MODEL（v6.5 锚点），本任务未修改。",
+    "note": "闭环候选快照在 training/v75/loop/checkpoints/round-*/candidate.json；PPO 检查点为 .pt，未接入 expert-weights.js。"
+  },
+  "perspectiveCheck": {
+    "note": "镜像对局接近 50/50 且先后手胜率对称 → 不存在我方视角/换边系统性记反。",
+    "mirrorWinrate": 0.4957,
+    "mirrorFirstPlayerWinrate": 0.5457
+  },
+  "mirror": {
+    "tag": "mirror-anchor-vs-anchor",
+    "games": 1380,
+    "wins": 683,
+    "losses": 695,
+    "draws": 2,
+    "failures": 0,
+    "winrate": 0.4957,
+    "firstPlayer": {
+      "games": 690,
+      "winrate": 0.5457
+    },
+    "actionStats": {
+      "decisions": 48711,
+      "endPicks": 11344,
+      "playPicks": 19641,
+      "attackPicks": 15123,
+      "otherPicks": 2603,
+      "endByLack": 11344,
+      "endPickRatio": 0.2329,
+      "playRatio": 0.4032,
+      "attackRatio": 0.3105
+    },
+    "perDeck": [
+      {
+        "id": "ladder_wild_quest-druid",
+        "heroId": "druid",
+        "n": 20,
+        "score": 4,
+        "winrate": 0.2
+      },
+      {
+        "id": "ladder_wild_quest-warlock",
+        "heroId": "warlock",
+        "n": 20,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "ext_npc_npc-warrior-egg",
+        "heroId": "warrior",
+        "n": 20,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "hist_053",
+        "heroId": "priest",
+        "n": 20,
+        "score": 9,
+        "winrate": 0.45
+      },
+      {
+        "id": "solo_7",
+        "heroId": "mage",
+        "n": 20,
+        "score": 12,
+        "winrate": 0.6
+      },
+      {
+        "id": "starter_demonhunter",
+        "heroId": "demonhunter",
+        "n": 20,
+        "score": 8,
+        "winrate": 0.4
+      },
+      {
+        "id": "ladder_standard_ramp-cthun-druid-2",
+        "heroId": "druid",
+        "n": 20,
+        "score": 5,
+        "winrate": 0.25
+      },
+      {
+        "id": "ladder_standard_beast-chef-druid-2",
+        "heroId": "druid",
+        "n": 20,
+        "score": 16,
+        "winrate": 0.8
+      },
+      {
+        "id": "ladder_wild_tony-druid",
+        "heroId": "druid",
+        "n": 20,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "pro_002",
+        "heroId": "druid",
+        "n": 20,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "pro_006",
+        "heroId": "druid",
+        "n": 20,
+        "score": 5,
+        "winrate": 0.25
+      },
+      {
+        "id": "ladder_standard_nzoth-mech-hunter",
+        "heroId": "hunter",
+        "n": 20,
+        "score": 5,
+        "winrate": 0.25
+      },
+      {
+        "id": "ladder_wild_small-beast-hunter",
+        "heroId": "hunter",
+        "n": 20,
+        "score": 16,
+        "winrate": 0.8
+      },
+      {
+        "id": "starter_hunter",
+        "heroId": "hunter",
+        "n": 20,
+        "score": 5,
+        "winrate": 0.25
+      },
+      {
+        "id": "ext_npc_npc-hunter-quest",
+        "heroId": "hunter",
+        "n": 20,
+        "score": 17,
+        "winrate": 0.85
+      },
+      {
+        "id": "ext_casual_npc-casual-beast-stampede",
+        "heroId": "hunter",
+        "n": 20,
+        "score": 17,
+        "winrate": 0.85
+      },
+      {
+        "id": "ext_arena_npc-arena-0008",
+        "heroId": "hunter",
+        "n": 20,
+        "score": 16,
+        "winrate": 0.8
+      },
+      {
+        "id": "ladder_standard_kalec-burn-mage",
+        "heroId": "mage",
+        "n": 20,
+        "score": 3,
+        "winrate": 0.15
+      },
+      {
+        "id": "ladder_wild_secret-mage-11",
+        "heroId": "mage",
+        "n": 20,
+        "score": 3,
+        "winrate": 0.15
+      },
+      {
+        "id": "ladder_wild_mech-mage-2",
+        "heroId": "mage",
+        "n": 20,
+        "score": 20,
+        "winrate": 1
+      },
+      {
+        "id": "starter_mage",
+        "heroId": "mage",
+        "n": 20,
+        "score": 2,
+        "winrate": 0.1
+      },
+      {
+        "id": "ext_npc_npc-recipe-burn-mage",
+        "heroId": "mage",
+        "n": 20,
+        "score": 3,
+        "winrate": 0.15
+      },
+      {
+        "id": "ext_npc_npc-recipe-manastorm-mage",
+        "heroId": "mage",
+        "n": 20,
+        "score": 6,
+        "winrate": 0.3
+      },
+      {
+        "id": "ladder_standard_amitut-holy-paladin-2",
+        "heroId": "paladin",
+        "n": 20,
+        "score": 19,
+        "winrate": 0.95
+      },
+      {
+        "id": "ladder_standard_eot-aura-pure-paladin",
+        "heroId": "paladin",
+        "n": 20,
+        "score": 20,
+        "winrate": 1
+      },
+      {
+        "id": "ladder_wild_mech-paladin-6",
+        "heroId": "paladin",
+        "n": 20,
+        "score": 13,
+        "winrate": 0.65
+      },
+      {
+        "id": "ladder_wild_dude-paladin",
+        "heroId": "paladin",
+        "n": 20,
+        "score": 14,
+        "winrate": 0.7
+      },
+      {
+        "id": "starter_paladin",
+        "heroId": "paladin",
+        "n": 20,
+        "score": 7,
+        "winrate": 0.35
+      },
+      {
+        "id": "ext_npc_npc-recipe-infinity-paladin",
+        "heroId": "paladin",
+        "n": 20,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "ladder_standard_fraudless-quest-priest",
+        "heroId": "priest",
+        "n": 20,
+        "score": 20,
+        "winrate": 1
+      },
+      {
+        "id": "ladder_standard_medivh-thief-priest-2",
+        "heroId": "priest",
+        "n": 20,
+        "score": 20,
+        "winrate": 1
+      },
+      {
+        "id": "ladder_wild_big-priest-12",
+        "heroId": "priest",
+        "n": 20,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "ladder_wild_shadow-priest-4",
+        "heroId": "priest",
+        "n": 20,
+        "score": 19,
+        "winrate": 0.95
+      },
+      {
+        "id": "pro_007",
+        "heroId": "priest",
+        "n": 20,
+        "score": 15,
+        "winrate": 0.75
+      },
+      {
+        "id": "starter_priest",
+        "heroId": "priest",
+        "n": 20,
+        "score": 19,
+        "winrate": 0.95
+      },
+      {
+        "id": "ladder_standard_yogg-ayaya-rogue-2",
+        "heroId": "rogue",
+        "n": 20,
+        "score": 9,
+        "winrate": 0.45
+      },
+      {
+        "id": "ladder_wild_kingsbane-rogue-8",
+        "heroId": "rogue",
+        "n": 20,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "pro_010",
+        "heroId": "rogue",
+        "n": 20,
+        "score": 4,
+        "winrate": 0.2
+      },
+      {
+        "id": "starter_rogue",
+        "heroId": "rogue",
+        "n": 20,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "ext_npc_npc-rogue-quest",
+        "heroId": "rogue",
+        "n": 20,
+        "score": 20,
+        "winrate": 1
+      },
+      {
+        "id": "ext_arena_npc-arena-0023",
+        "heroId": "rogue",
+        "n": 20,
+        "score": 19,
+        "winrate": 0.95
+      },
+      {
+        "id": "ladder_standard_cthun-herald-zee-shaman",
+        "heroId": "shaman",
+        "n": 20,
+        "score": 3,
+        "winrate": 0.15
+      },
+      {
+        "id": "ladder_standard_curator-herald-zee-shaman",
+        "heroId": "shaman",
+        "n": 20,
+        "score": 14,
+        "winrate": 0.7
+      },
+      {
+        "id": "ladder_standard_hex-mug-shaman",
+        "heroId": "shaman",
+        "n": 20,
+        "score": 5,
+        "winrate": 0.25
+      },
+      {
+        "id": "ladder_standard_scholar-herald-shaman",
+        "heroId": "shaman",
+        "n": 20,
+        "score": 7,
+        "winrate": 0.35
+      },
+      {
+        "id": "ladder_wild_even-shaman-9",
+        "heroId": "shaman",
+        "n": 20,
+        "score": 7.5,
+        "winrate": 0.375
+      },
+      {
+        "id": "pro_008",
+        "heroId": "shaman",
+        "n": 20,
+        "score": 10,
+        "winrate": 0.5
+      },
+      {
+        "id": "ladder_standard_ritual-zoo-warlock-2",
+        "heroId": "warlock",
+        "n": 20,
+        "score": 7,
+        "winrate": 0.35
+      },
+      {
+        "id": "ladder_standard_yogg-rafaam-warlock-2",
+        "heroId": "warlock",
+        "n": 20,
+        "score": 3,
+        "winrate": 0.15
+      },
+      {
+        "id": "ladder_wild_even-warlock-5",
+        "heroId": "warlock",
+        "n": 20,
+        "score": 4,
+        "winrate": 0.2
+      },
+      {
+        "id": "pro_003",
+        "heroId": "warlock",
+        "n": 20,
+        "score": 5,
+        "winrate": 0.25
+      },
+      {
+        "id": "pro_011",
+        "heroId": "warlock",
+        "n": 20,
+        "score": 3,
+        "winrate": 0.15
+      },
+      {
+        "id": "ladder_standard_yogg-hybrid-warrior",
+        "heroId": "warrior",
+        "n": 20,
+        "score": 8,
+        "winrate": 0.4
+      },
+      {
+        "id": "ladder_standard_fire-pirate-warrior-3",
+        "heroId": "warrior",
+        "n": 20,
+        "score": 19,
+        "winrate": 0.95
+      },
+      {
+        "id": "ladder_standard_yogg-control-warrior-3",
+        "heroId": "warrior",
+        "n": 20,
+        "score": 19,
+        "winrate": 0.95
+      },
+      {
+        "id": "ladder_wild_cute-menagerie-warrior",
+        "heroId": "warrior",
+        "n": 20,
+        "score": 17,
+        "winrate": 0.85
+      },
+      {
+        "id": "pro_004",
+        "heroId": "warrior",
+        "n": 20,
+        "score": 13.5,
+        "winrate": 0.675
+      },
+      {
+        "id": "pro_012",
+        "heroId": "warrior",
+        "n": 20,
+        "score": 20,
+        "winrate": 1
+      },
+      {
+        "id": "ladder_standard_ghuun-blood-death-knight",
+        "heroId": "deathknight",
+        "n": 20,
+        "score": 14,
+        "winrate": 0.7
+      },
+      {
+        "id": "pro_005",
+        "heroId": "deathknight",
+        "n": 20,
+        "score": 9,
+        "winrate": 0.45
+      },
+      {
+        "id": "starter_deathknight",
+        "heroId": "deathknight",
+        "n": 20,
+        "score": 13,
+        "winrate": 0.65
+      },
+      {
+        "id": "ext_npc_npc-recipe-egg-death-knight",
+        "heroId": "deathknight",
+        "n": 20,
+        "score": 2,
+        "winrate": 0.1
+      },
+      {
+        "id": "ext_npc_npc-unholy-death-knight",
+        "heroId": "deathknight",
+        "n": 20,
+        "score": 7,
+        "winrate": 0.35
+      },
+      {
+        "id": "ext_npc_npc-death-knight-aggro",
+        "heroId": "deathknight",
+        "n": 20,
+        "score": 13,
+        "winrate": 0.65
+      },
+      {
+        "id": "ladder_standard_irida-cthun-demon-hunter-2",
+        "heroId": "demonhunter",
+        "n": 20,
+        "score": 17,
+        "winrate": 0.85
+      },
+      {
+        "id": "ladder_standard_hatching-raza-demon-hunter",
+        "heroId": "demonhunter",
+        "n": 20,
+        "score": 20,
+        "winrate": 1
+      },
+      {
+        "id": "ladder_wild_quest-demon-hunter",
+        "heroId": "demonhunter",
+        "n": 20,
+        "score": 6,
+        "winrate": 0.3
+      },
+      {
+        "id": "pro_001",
+        "heroId": "demonhunter",
+        "n": 20,
+        "score": 14,
+        "winrate": 0.7
+      },
+      {
+        "id": "ext_npc_npc-recipe-deathrattle-herald-demon-hunter",
+        "heroId": "demonhunter",
+        "n": 20,
+        "score": 14,
+        "winrate": 0.7
+      }
+    ]
+  },
+  "vsScore": {
+    "tag": "anchor-vs-score",
+    "games": 2760,
+    "wins": 1074,
+    "losses": 1679,
+    "draws": 7,
+    "failures": 0,
+    "winrate": 0.3904,
+    "firstPlayer": {
+      "games": 1380,
+      "winrate": 0.4362
+    },
+    "actionStats": {
+      "decisions": 102099,
+      "endPicks": 23507,
+      "playPicks": 40788,
+      "attackPicks": 32345,
+      "otherPicks": 5459,
+      "endByLack": 23507,
+      "endPickRatio": 0.2302,
+      "playRatio": 0.3995,
+      "attackRatio": 0.3168
+    },
+    "perDeck": [
+      {
+        "id": "ladder_wild_quest-druid",
+        "heroId": "druid",
+        "n": 40,
+        "score": 21,
+        "winrate": 0.525
+      },
+      {
+        "id": "ladder_wild_quest-warlock",
+        "heroId": "warlock",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "ext_npc_npc-warrior-egg",
+        "heroId": "warrior",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "hist_053",
+        "heroId": "priest",
+        "n": 40,
+        "score": 16,
+        "winrate": 0.4
+      },
+      {
+        "id": "solo_7",
+        "heroId": "mage",
+        "n": 40,
+        "score": 11,
+        "winrate": 0.275
+      },
+      {
+        "id": "starter_demonhunter",
+        "heroId": "demonhunter",
+        "n": 40,
+        "score": 13,
+        "winrate": 0.325
+      },
+      {
+        "id": "ladder_standard_ramp-cthun-druid-2",
+        "heroId": "druid",
+        "n": 40,
+        "score": 9,
+        "winrate": 0.225
+      },
+      {
+        "id": "ladder_standard_beast-chef-druid-2",
+        "heroId": "druid",
+        "n": 40,
+        "score": 23,
+        "winrate": 0.575
+      },
+      {
+        "id": "ladder_wild_tony-druid",
+        "heroId": "druid",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "pro_002",
+        "heroId": "druid",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "pro_006",
+        "heroId": "druid",
+        "n": 40,
+        "score": 15,
+        "winrate": 0.375
+      },
+      {
+        "id": "ladder_standard_nzoth-mech-hunter",
+        "heroId": "hunter",
+        "n": 40,
+        "score": 6,
+        "winrate": 0.15
+      },
+      {
+        "id": "ladder_wild_small-beast-hunter",
+        "heroId": "hunter",
+        "n": 40,
+        "score": 17,
+        "winrate": 0.425
+      },
+      {
+        "id": "starter_hunter",
+        "heroId": "hunter",
+        "n": 40,
+        "score": 25,
+        "winrate": 0.625
+      },
+      {
+        "id": "ext_npc_npc-hunter-quest",
+        "heroId": "hunter",
+        "n": 40,
+        "score": 15,
+        "winrate": 0.375
+      },
+      {
+        "id": "ext_casual_npc-casual-beast-stampede",
+        "heroId": "hunter",
+        "n": 40,
+        "score": 26,
+        "winrate": 0.65
+      },
+      {
+        "id": "ext_arena_npc-arena-0008",
+        "heroId": "hunter",
+        "n": 40,
+        "score": 37,
+        "winrate": 0.925
+      },
+      {
+        "id": "ladder_standard_kalec-burn-mage",
+        "heroId": "mage",
+        "n": 40,
+        "score": 5,
+        "winrate": 0.125
+      },
+      {
+        "id": "ladder_wild_secret-mage-11",
+        "heroId": "mage",
+        "n": 40,
+        "score": 8,
+        "winrate": 0.2
+      },
+      {
+        "id": "ladder_wild_mech-mage-2",
+        "heroId": "mage",
+        "n": 40,
+        "score": 40,
+        "winrate": 1
+      },
+      {
+        "id": "starter_mage",
+        "heroId": "mage",
+        "n": 40,
+        "score": 12,
+        "winrate": 0.3
+      },
+      {
+        "id": "ext_npc_npc-recipe-burn-mage",
+        "heroId": "mage",
+        "n": 40,
+        "score": 4,
+        "winrate": 0.1
+      },
+      {
+        "id": "ext_npc_npc-recipe-manastorm-mage",
+        "heroId": "mage",
+        "n": 40,
+        "score": 3,
+        "winrate": 0.075
+      },
+      {
+        "id": "ladder_standard_amitut-holy-paladin-2",
+        "heroId": "paladin",
+        "n": 40,
+        "score": 15,
+        "winrate": 0.375
+      },
+      {
+        "id": "ladder_standard_eot-aura-pure-paladin",
+        "heroId": "paladin",
+        "n": 40,
+        "score": 34,
+        "winrate": 0.85
+      },
+      {
+        "id": "ladder_wild_mech-paladin-6",
+        "heroId": "paladin",
+        "n": 40,
+        "score": 31,
+        "winrate": 0.775
+      },
+      {
+        "id": "ladder_wild_dude-paladin",
+        "heroId": "paladin",
+        "n": 40,
+        "score": 10,
+        "winrate": 0.25
+      },
+      {
+        "id": "starter_paladin",
+        "heroId": "paladin",
+        "n": 40,
+        "score": 1,
+        "winrate": 0.025
+      },
+      {
+        "id": "ext_npc_npc-recipe-infinity-paladin",
+        "heroId": "paladin",
+        "n": 40,
+        "score": 1,
+        "winrate": 0.025
+      },
+      {
+        "id": "ladder_standard_fraudless-quest-priest",
+        "heroId": "priest",
+        "n": 40,
+        "score": 29,
+        "winrate": 0.725
+      },
+      {
+        "id": "ladder_standard_medivh-thief-priest-2",
+        "heroId": "priest",
+        "n": 40,
+        "score": 40,
+        "winrate": 1
+      },
+      {
+        "id": "ladder_wild_big-priest-12",
+        "heroId": "priest",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "ladder_wild_shadow-priest-4",
+        "heroId": "priest",
+        "n": 40,
+        "score": 15,
+        "winrate": 0.375
+      },
+      {
+        "id": "pro_007",
+        "heroId": "priest",
+        "n": 40,
+        "score": 17,
+        "winrate": 0.425
+      },
+      {
+        "id": "starter_priest",
+        "heroId": "priest",
+        "n": 40,
+        "score": 40,
+        "winrate": 1
+      },
+      {
+        "id": "ladder_standard_yogg-ayaya-rogue-2",
+        "heroId": "rogue",
+        "n": 40,
+        "score": 23,
+        "winrate": 0.575
+      },
+      {
+        "id": "ladder_wild_kingsbane-rogue-8",
+        "heroId": "rogue",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "pro_010",
+        "heroId": "rogue",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "starter_rogue",
+        "heroId": "rogue",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "ext_npc_npc-rogue-quest",
+        "heroId": "rogue",
+        "n": 40,
+        "score": 32,
+        "winrate": 0.8
+      },
+      {
+        "id": "ext_arena_npc-arena-0023",
+        "heroId": "rogue",
+        "n": 40,
+        "score": 38,
+        "winrate": 0.95
+      },
+      {
+        "id": "ladder_standard_cthun-herald-zee-shaman",
+        "heroId": "shaman",
+        "n": 40,
+        "score": 7,
+        "winrate": 0.175
+      },
+      {
+        "id": "ladder_standard_curator-herald-zee-shaman",
+        "heroId": "shaman",
+        "n": 40,
+        "score": 19,
+        "winrate": 0.475
+      },
+      {
+        "id": "ladder_standard_hex-mug-shaman",
+        "heroId": "shaman",
+        "n": 40,
+        "score": 4.5,
+        "winrate": 0.1125
+      },
+      {
+        "id": "ladder_standard_scholar-herald-shaman",
+        "heroId": "shaman",
+        "n": 40,
+        "score": 10,
+        "winrate": 0.25
+      },
+      {
+        "id": "ladder_wild_even-shaman-9",
+        "heroId": "shaman",
+        "n": 40,
+        "score": 13,
+        "winrate": 0.325
+      },
+      {
+        "id": "pro_008",
+        "heroId": "shaman",
+        "n": 40,
+        "score": 12.5,
+        "winrate": 0.3125
+      },
+      {
+        "id": "ladder_standard_ritual-zoo-warlock-2",
+        "heroId": "warlock",
+        "n": 40,
+        "score": 19,
+        "winrate": 0.475
+      },
+      {
+        "id": "ladder_standard_yogg-rafaam-warlock-2",
+        "heroId": "warlock",
+        "n": 40,
+        "score": 2,
+        "winrate": 0.05
+      },
+      {
+        "id": "ladder_wild_even-warlock-5",
+        "heroId": "warlock",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "pro_003",
+        "heroId": "warlock",
+        "n": 40,
+        "score": 11,
+        "winrate": 0.275
+      },
+      {
+        "id": "pro_011",
+        "heroId": "warlock",
+        "n": 40,
+        "score": 2,
+        "winrate": 0.05
+      },
+      {
+        "id": "ladder_standard_yogg-hybrid-warrior",
+        "heroId": "warrior",
+        "n": 40,
+        "score": 12,
+        "winrate": 0.3
+      },
+      {
+        "id": "ladder_standard_fire-pirate-warrior-3",
+        "heroId": "warrior",
+        "n": 40,
+        "score": 35,
+        "winrate": 0.875
+      },
+      {
+        "id": "ladder_standard_yogg-control-warrior-3",
+        "heroId": "warrior",
+        "n": 40,
+        "score": 39,
+        "winrate": 0.975
+      },
+      {
+        "id": "ladder_wild_cute-menagerie-warrior",
+        "heroId": "warrior",
+        "n": 40,
+        "score": 28,
+        "winrate": 0.7
+      },
+      {
+        "id": "pro_004",
+        "heroId": "warrior",
+        "n": 40,
+        "score": 13.5,
+        "winrate": 0.3375
+      },
+      {
+        "id": "pro_012",
+        "heroId": "warrior",
+        "n": 40,
+        "score": 25,
+        "winrate": 0.625
+      },
+      {
+        "id": "ladder_standard_ghuun-blood-death-knight",
+        "heroId": "deathknight",
+        "n": 40,
+        "score": 39,
+        "winrate": 0.975
+      },
+      {
+        "id": "pro_005",
+        "heroId": "deathknight",
+        "n": 40,
+        "score": 11,
+        "winrate": 0.275
+      },
+      {
+        "id": "starter_deathknight",
+        "heroId": "deathknight",
+        "n": 40,
+        "score": 21,
+        "winrate": 0.525
+      },
+      {
+        "id": "ext_npc_npc-recipe-egg-death-knight",
+        "heroId": "deathknight",
+        "n": 40,
+        "score": 12,
+        "winrate": 0.3
+      },
+      {
+        "id": "ext_npc_npc-unholy-death-knight",
+        "heroId": "deathknight",
+        "n": 40,
+        "score": 8,
+        "winrate": 0.2
+      },
+      {
+        "id": "ext_npc_npc-death-knight-aggro",
+        "heroId": "deathknight",
+        "n": 40,
+        "score": 11,
+        "winrate": 0.275
+      },
+      {
+        "id": "ladder_standard_irida-cthun-demon-hunter-2",
+        "heroId": "demonhunter",
+        "n": 40,
+        "score": 20,
+        "winrate": 0.5
+      },
+      {
+        "id": "ladder_standard_hatching-raza-demon-hunter",
+        "heroId": "demonhunter",
+        "n": 40,
+        "score": 40,
+        "winrate": 1
+      },
+      {
+        "id": "ladder_wild_quest-demon-hunter",
+        "heroId": "demonhunter",
+        "n": 40,
+        "score": 0,
+        "winrate": 0
+      },
+      {
+        "id": "pro_001",
+        "heroId": "demonhunter",
+        "n": 40,
+        "score": 26,
+        "winrate": 0.65
+      },
+      {
+        "id": "ext_npc_npc-recipe-deathrattle-herald-demon-hunter",
+        "heroId": "demonhunter",
+        "n": 40,
+        "score": 5,
+        "winrate": 0.125
+      }
+    ]
+  },
+  "byHero": {
+    "druid": {
+      "n": 240,
+      "score": 68,
+      "winrate": 0.2833
+    },
+    "warlock": {
+      "n": 240,
+      "score": 34,
+      "winrate": 0.1417
+    },
+    "warrior": {
+      "n": 280,
+      "score": 152.5,
+      "winrate": 0.5446
+    },
+    "priest": {
+      "n": 280,
+      "score": 157,
+      "winrate": 0.5607
+    },
+    "mage": {
+      "n": 280,
+      "score": 83,
+      "winrate": 0.2964
+    },
+    "demonhunter": {
+      "n": 240,
+      "score": 104,
+      "winrate": 0.4333
+    },
+    "hunter": {
+      "n": 240,
+      "score": 126,
+      "winrate": 0.525
+    },
+    "paladin": {
+      "n": 240,
+      "score": 92,
+      "winrate": 0.3833
+    },
+    "rogue": {
+      "n": 240,
+      "score": 93,
+      "winrate": 0.3875
+    },
+    "shaman": {
+      "n": 240,
+      "score": 66,
+      "winrate": 0.275
+    },
+    "deathknight": {
+      "n": 240,
+      "score": 102,
+      "winrate": 0.425
+    }
+  },
+  "hypotheses": {
+    "H1_perspectiveBug": "未发现：镜像对局接近五五开，先后手对称。",
+    "H2_actionFeatureBug": "未发现：anchor 决策中出牌/攻击占比正常，end-turn 主要来自无合法动作。",
+    "H3_realStrengthGap": "score bot 克隆每个候选动作做 1-ply 盘面评分（boardScore 含场攻/血量/数量/嘲讽/武器/法力）；anchor 为 0-ply 手牌价值启发式，无场面前瞻。两者存在代差，39% 胜率与该口径差方向一致。",
+    "H4_overfit": "不适用： ours 未经过权重拟合，不存在训练回归或过拟合；该差距是基线启发式强度，而非新权重退化。"
+  },
+  "evidence": {
+    "greedyMirror": "training/v75/eval/results/greedy.json：vs greedy（同一 anchor 策略）1104 局 50.68%，Wilson 0.477–0.536。",
+    "scoreResult": "training/v75/eval/results/score.json：vs score 1104 局 39.09%，配对 bootstrap Δ -21.83pp [-27.26,-16.03]，符号检验 p≈0。"
+  }
+}

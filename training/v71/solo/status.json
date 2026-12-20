@@ -1,26 +1,26 @@
 {
-  "running": true,
-  "updatedAt": "2026-12-20T14:56:42.887Z",
+  "running": false,
+  "updatedAt": "2026-12-20T16:19:17.449Z",
   "source": "solostone-hidden-train",
   "targetGames": 100000000,
   "historicalGames": 32000,
-  "sessionGames": 10440,
-  "cumGames": 10440,
-  "totalGames": 66200098,
-  "gamesPerSec": 3.896,
-  "rollingGamesPerSec": 2594.146,
-  "sessionGamesPerSec": 2107.32,
+  "sessionGames": 1696000,
+  "cumGames": 1696000,
+  "totalGames": 67967370,
+  "gamesPerSec": 604.6,
+  "rollingGamesPerSec": 604.6,
+  "sessionGamesPerSec": 604.6,
   "workers": 4,
   "processes": 3,
-  "elapsedSec": 31392,
-  "etaSec": 13047,
+  "elapsedSec": 2805,
+  "etaSec": 52982,
   "checkpoint": {
-    "nextSeed": 66168099,
-    "lastBatchId": "b0010440",
-    "completedBatches": 435
+    "nextSeed": 67935371,
+    "lastBatchId": "fast00022",
+    "completedBatches": 22
   },
-  "decisionSamples": 3859703358,
-  "positionSamples": 1112668718,
+  "decisionSamples": 3866724815,
+  "positionSamples": 1116282330,
   "deckSamples": 2639704,
   "deckObsPath": "training/v71/solo/deck-obs.jsonl",
   "deckTruthPath": "training/v71/solo/deck-truth",
@@ -31,16 +31,16 @@
       "positions": 1111720734
     }
   },
-  "failures": 0,
+  "failures": 5,
   "note": "SoloStone/HsSim/SabberStoneCore 隐藏信息对局；policy 为驱动策略，不是最终模型；样本口径：决策=actions 之和，局面=turns 之和。 旧 greedy/random 管线已在 66,153,000/66,185,000 局处停止；剩余局数由 v74 在线策略分布管线续跑。",
   "oldPipelineStoppedAt": "2026-12-20T13:15:31.782Z",
-  "pipeline": "v74-on-policy",
-  "remainingGames": 33799902,
+  "pipeline": "v74-fast-native",
+  "remainingGames": 32032630,
   "policyBreakdown": {
     "onpolicy": {
-      "games": 15098,
-      "decisions": 410923,
-      "positions": 410923
+      "games": 1782370,
+      "decisions": 7432380,
+      "positions": 1116282330
     }
   },
   "engine": "solostone",
@@ -63,17 +63,17 @@
   },
   "lastEval": {
     "baseline": "greedy",
-    "modelWins": 2,
-    "baseWins": 58,
+    "modelWins": 7,
+    "baseWins": 53,
     "draws": 0,
     "games": 60,
-    "winrate": 0.0333,
+    "winrate": 0.1167,
     "ci": {
-      "winrate": 0.0333,
-      "low": 0.0092,
-      "high": 0.1136,
+      "winrate": 0.1167,
+      "low": 0.0577,
+      "high": 0.2218,
       "n": 60,
-      "wins": 2
+      "wins": 7
     }
   },
   "course": {
@@ -81,5 +81,32 @@
     "greedy": 0.3,
     "mcts": 0.15,
     "league": 0.2
+  },
+  "fastPolicy": {
+    "schema": "v74-fast-pipeline/1",
+    "architecture": "C#-native linear-softmax-18f (v74sample)",
+    "procs": 5,
+    "threads": 4,
+    "batchPerProc": 16000,
+    "gps": 604.6,
+    "elapsedSec": 2805,
+    "games": 1696000,
+    "decisions": 6567403,
+    "wins1": 910441,
+    "wins2": 785342,
+    "winrate": 0.5369,
+    "ci95": {
+      "winrate": 0.5368,
+      "low": 0.5361,
+      "high": 0.5376,
+      "n": 1696000,
+      "wins": 910441
+    },
+    "entropyAvg": 1.8969,
+    "policyLossAvg": 1.8952,
+    "updates": 1696000,
+    "weightsPath": "training/v74/live-policy/fast/weights.json",
+    "learning": "online REINFORCE baseline=0.5 + entropy bonus + KL anchor; async waves with weight averaging",
+    "note": "C# 原生 on-policy 分布采样（温度+熵），替代 JS 逐步桥接；隐藏信息 0 泄漏；GPU 训练/再分析见 GPU 轨。"
   }
 }

@@ -1,0 +1,52 @@
+{
+ "model": "V75PlusNet",
+ "params": 13744042,
+ "byGroup": {
+  "pos": 14080,
+  "card": 3451616,
+  "ent": 252032,
+  "token_type": 2112,
+  "state_cls": 9856,
+  "encoder": 5965696,
+  "final_norm": 704,
+  "type_emb": 704,
+  "act": 394944,
+  "state_q": 124256,
+  "score_mlp": 372417,
+  "value_head": 181249,
+  "deck_head": 6707,
+  "bag_head": 2966965,
+  "act_norm": 704
+ },
+ "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "cuda": "12.8",
+ "torch": "2.10.0+cu128",
+ "batch128": {
+  "trainStepSec": 0.0492,
+  "trainSamplesPerSec": 2600.3,
+  "fwdSamplesPerSec": 8575.8,
+  "peakMemAllocatedMb": 814.3,
+  "gpuUtilMeanPct": 33.0,
+  "gpuUtilPeakPct": 45.0,
+  "steps": 12
+ },
+ "batch256": {
+  "trainStepSec": 0.0567,
+  "trainSamplesPerSec": 4511.8,
+  "fwdSamplesPerSec": 15460.7,
+  "peakMemAllocatedMb": 1407.5,
+  "gpuUtilMeanPct": 52.0,
+  "gpuUtilPeakPct": 61.0,
+  "steps": 8
+ },
+ "batch512": {
+  "trainStepSec": 0.11,
+  "trainSamplesPerSec": 4654.7,
+  "fwdSamplesPerSec": 18540.4,
+  "peakMemAllocatedMb": 2573.1,
+  "gpuUtilMeanPct": 90.8,
+  "gpuUtilPeakPct": 92.0,
+  "steps": 8
+ },
+ "note": "14M 模型；bf16 autocast；RTX 5080 Laptop 16GB；含策略/价值/卡组后验/卡牌概率全损失。"
+}

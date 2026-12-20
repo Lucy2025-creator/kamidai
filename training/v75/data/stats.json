@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-20T15:41:46.592Z",
+  "config": {
+    "games": 2000,
+    "procs": 4,
+    "workers": 4,
+    "policy": "score",
+    "obsRatio": 0.1,
+    "seedStart": 750001,
+    "exe": "D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v74\\HsSim.exe"
+  },
+  "collection": {
+    "gamesPlayed": 2000,
+    "labeledGames": 2000,
+    "decisions": 159165,
+    "turns": 41752,
+    "obsRecords": 16809,
+    "recordsPerLabeledGame": 8.405,
+    "samplingRate": 0.1056,
+    "decisionRatio": 0.1,
+    "engineGameSampling": {
+      "obsGames": 2000,
+      "obsRatio": 0.1,
+      "note": "引擎 obs-ratio 为局级抽样（gameIndex % 100 < ratio*100）；obs-games=N 表示前 N 局全量导出。决策级抽样由 Node 侧按 decisionRatio 确定性过滤。"
+    },
+    "failures": 0,
+    "winner1": 1166,
+    "winner2": 785,
+    "draw": 49
+  },
+  "write": {
+    "datasetPath": ".tmp\\v75-data\\dataset-v75.jsonl",
+    "sizeBytes": 61242083,
+    "avgRecordBytes": 3643,
+    "writeMs": 311,
+    "writeMsPerGame": 0.155,
+    "wallMs": 155004,
+    "gamesPerSecond": 12.903,
+    "note": "写盘开销=落盘 JSONL 实测耗时；序列化大小与磁盘字节一致（JSON 无压缩）。优化方案见 docs/v75-data-reanalysis.md。"
+  },
+  "leakage": {
+    "clean": true,
+    "recordsScanned": 16809,
+    "hits": [],
+    "hitCount": 0
+  },
+  "paths": {
+    "dataset": ".tmp\\v75-data\\dataset-v75.jsonl",
+    "games": ".tmp\\v75-data\\games-v75.jsonl",
+    "sample": "training\\v75\\data\\sample-records.jsonl",
+    "schema": "training\\v75\\data\\schema.json"
+  }
+}

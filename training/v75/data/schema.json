@@ -1,0 +1,76 @@
+{
+  "schema": "v75-data/1",
+  "generatedAt": "2026-12-20T15:41:46.591Z",
+  "record": {
+    "schema": "记录版本",
+    "gameId": "对局 ID（关联 games 元数据）",
+    "seed": "对局种子",
+    "decisionIndex": "该局内决策序号",
+    "turn": "回合数",
+    "playerSide": "player / opponent",
+    "ourClass": "己方职业/牌组类",
+    "oppClass": "对手职业/牌组类",
+    "ourDeckId": "己方牌组 ID",
+    "policy": "行为策略驱动标签",
+    "winner": "1 玩家胜 / 2 敌方胜 / 0 平",
+    "winnerSide": "player / opponent",
+    "turns": "该局回合数",
+    "actionIndex": "所选动作在 legalActions 中的下标",
+    "chosenAction": "所选动作（类型 + 源/目标引用）",
+    "legalActions": "合法动作集（公开局面可枚举）",
+    "candidates": "1-ply 候选评分（score/value/depth，与 legalActions 对齐）；未重分析为 null",
+    "chosenValue": "行为策略所选动作的 1-ply 价值",
+    "obs": {
+      "self": "己方公开观测（含己方手牌）",
+      "opponent": "对手公开场面（仅数量/场面，无手牌/牌库/奥秘身份）"
+    }
+  },
+  "hiddenInfoCompliance": [
+    "不导出 truth / opponentDeck / opponentHand / opponentDeckRemaining / opponentPlayed",
+    "对手手牌、牌库、奥秘身份不进入特征与目标",
+    "truth sidecar（games-out.truth.jsonl）读完即删，不并入公开数据集",
+    "reanalysis 只在公开观测与克隆世界线内采样；不读真实隐藏信息"
+  ],
+  "forbiddenKeys": [
+    "truth",
+    "opponentDeck",
+    "opponentHand",
+    "opponentDeckRemaining",
+    "opponentPlayed",
+    "oppSecretIds",
+    "oppHand",
+    "oppDeck",
+    "oppDeckId",
+    "Hand",
+    "Deck",
+    "Secrets",
+    "SecretZone",
+    "oppSecret"
+  ],
+  "opponentHiddenArrays": [
+    "hand",
+    "deck",
+    "secrets",
+    "Hand",
+    "Deck",
+    "Secrets"
+  ],
+  "allowedOpponentKeys": [
+    "heroClass",
+    "heroName",
+    "hp",
+    "armor",
+    "mana",
+    "baseMana",
+    "fatigue",
+    "handCount",
+    "deckCount",
+    "secretCount",
+    "secretsFired",
+    "weapon",
+    "board",
+    "quests",
+    "locations",
+    "played"
+  ]
+}

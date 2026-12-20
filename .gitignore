@@ -99,3 +99,23 @@ training/v73/train/stream*.jsonl
 training/v74/live-policy/replay-samples.jsonl
 training/v74/live-policy/events.jsonl
 training/v74/reanalysis/dataset-v74.jsonl
+
+# v7.5：可学习数据管线与 GPU reanalysis 原始大文件（不入库；小指标/权重 json/报告入库）
+training/v75/data/*.jsonl
+!training/v75/data/sample-records.jsonl
+training/v75/reanalysis-gpu/*.npz
+training/v75/reanalysis-gpu/*.npy
+training/v75/reanalysis-gpu/*.pt
+
+# v7.5：大体积训练数据/权重（可由脚本复算，本地保留不入库）
+training/v75/gpu-perf/data-big/
+training/v75/gpu-perf/*.pt
+training/v75/scaling/data-scale/
+training/v75/scaling/*.pt
+training/v75/scaling/*.log
+
+
+# .NET 构建产物（本地发布 exe 保留，不入库）
+assistant-desktop/bin/
+assistant-desktop/obj/
+

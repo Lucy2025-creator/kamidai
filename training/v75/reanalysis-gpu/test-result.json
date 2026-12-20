@@ -1,0 +1,229 @@
+{
+  "checks": [
+    {
+      "name": "stats.json 存在且含采集统计",
+      "ok": true,
+      "detail": [
+        "gamesPlayed",
+        "labeledGames",
+        "decisions",
+        "turns",
+        "obsRecords",
+        "recordsPerLabeledGame",
+        "samplingRate",
+        "decisionRatio",
+        "engineGameSampling",
+        "failures",
+        "winner1",
+        "winner2",
+        "draw"
+      ]
+    },
+    {
+      "name": "原始数据集文件存在",
+      "ok": true,
+      "detail": "D:\\DSH\\Future\\kamidai\\.tmp\\v75-data\\dataset-v75.jsonl"
+    },
+    {
+      "name": "逐局元数据文件存在",
+      "ok": true,
+      "detail": "D:\\DSH\\Future\\kamidai\\.tmp\\v75-data\\games-v75.jsonl"
+    },
+    {
+      "name": "局数 ≥2000",
+      "ok": true,
+      "detail": "games=2000"
+    },
+    {
+      "name": "决策数 > 0",
+      "ok": true,
+      "detail": "decisions=159165"
+    },
+    {
+      "name": "采样率已记录",
+      "ok": true,
+      "detail": "rate=0.1056"
+    },
+    {
+      "name": "写盘开销已记录",
+      "ok": true,
+      "detail": "writeMs=311"
+    },
+    {
+      "name": "数据集大小已记录",
+      "ok": true,
+      "detail": "bytes=61242083"
+    },
+    {
+      "name": "audit.json clean=true",
+      "ok": true,
+      "detail": "hits=0"
+    },
+    {
+      "name": "泄漏命中数为 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "小样本记录无 truth/隐藏字段",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "记录必备字段齐全",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "schema.json 含隐藏信息合规清单",
+      "ok": true,
+      "detail": "4 条"
+    },
+    {
+      "name": "summary.json 存在",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "curve.json 存在",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "含 v74 基线对比",
+      "ok": true,
+      "detail": "training/v74/reanalysis/rounds.json"
+    },
+    {
+      "name": "三轮 reanalysis 已产出",
+      "ok": true,
+      "detail": "rounds=3"
+    },
+    {
+      "name": "round 1 指标齐全",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "round 1 含 Top-1 bootstrap 95%CI",
+      "ok": true,
+      "detail": [
+        0.5295619419642857,
+        0.5725585937500001
+      ]
+    },
+    {
+      "name": "round 1 含 vLL bootstrap 95%CI",
+      "ok": true,
+      "detail": [
+        0.6131800406494482,
+        0.6511480326061116
+      ]
+    },
+    {
+      "name": "round 1 权重 .pt 存在",
+      "ok": true,
+      "detail": "training\\v75\\reanalysis-gpu\\weights-round1.pt"
+    },
+    {
+      "name": "round 1 权重 .json 存在",
+      "ok": true,
+      "detail": "training\\v75\\reanalysis-gpu\\weights-round1.json"
+    },
+    {
+      "name": "round 2 指标齐全",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "round 2 含 Top-1 bootstrap 95%CI",
+      "ok": true,
+      "detail": [
+        0.4888392857142857,
+        0.53515625
+      ]
+    },
+    {
+      "name": "round 2 含 vLL bootstrap 95%CI",
+      "ok": true,
+      "detail": [
+        0.707188546616609,
+        0.7509628010721436
+      ]
+    },
+    {
+      "name": "round 2 权重 .pt 存在",
+      "ok": true,
+      "detail": "training\\v75\\reanalysis-gpu\\weights-round2.pt"
+    },
+    {
+      "name": "round 2 权重 .json 存在",
+      "ok": true,
+      "detail": "training\\v75\\reanalysis-gpu\\weights-round2.json"
+    },
+    {
+      "name": "round 3 指标齐全",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "round 3 含 Top-1 bootstrap 95%CI",
+      "ok": true,
+      "detail": [
+        0.5496651785714286,
+        0.5971121651785715
+      ]
+    },
+    {
+      "name": "round 3 含 vLL bootstrap 95%CI",
+      "ok": true,
+      "detail": [
+        0.7870556609607385,
+        0.8430300031581281
+      ]
+    },
+    {
+      "name": "round 3 权重 .pt 存在",
+      "ok": true,
+      "detail": "training\\v75\\reanalysis-gpu\\weights-round3.pt"
+    },
+    {
+      "name": "round 3 权重 .json 存在",
+      "ok": true,
+      "detail": "training\\v75\\reanalysis-gpu\\weights-round3.json"
+    },
+    {
+      "name": "回灌权重文件存在",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "回灌权重状态编码维度一致",
+      "ok": true,
+      "detail": "stateDim=32 hidden=128"
+    },
+    {
+      "name": "回灌权重动作编码维度一致",
+      "ok": true,
+      "detail": "actDim=23 hidden=128"
+    },
+    {
+      "name": "回灌文件含消费说明",
+      "ok": true,
+      "detail": [
+        "policy",
+        "value",
+        "features"
+      ]
+    },
+    {
+      "name": "GPU 利用率证据已写入 summary",
+      "ok": true,
+      "detail": "mean=7.313432835820896% peak=39%"
+    }
+  ],
+  "passed": 37,
+  "failed": 0,
+  "finishedAt": "2026-12-20T16:43:41.768Z",
+  "ok": true
+}

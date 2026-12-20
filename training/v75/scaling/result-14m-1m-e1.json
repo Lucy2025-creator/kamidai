@@ -1,0 +1,34 @@
+{
+ "tag": "14m-1m-e1",
+ "params": 13745807,
+ "files": 24,
+ "totalExamples": 2099603,
+ "trainSubset": 1000000,
+ "valSubset": 20000,
+ "epochs": 1,
+ "batch": 512,
+ "curve": [
+  {
+   "epoch": 1,
+   "sec": 179.5,
+   "samplesPerSec": 5569.9,
+   "trainLoss": 0.9109,
+   "val": {
+    "n": 20000,
+    "CE": 0.4439,
+    "top1": 0.9462,
+    "typeCE": 0.0557,
+    "typeTop1": 0.9801,
+    "valueLogloss": 0.4714
+   }
+  }
+ ],
+ "note": "数据为 HsSim hidden greedy 全决策公开观测（greedy 教师行为克隆，0 泄漏）；14M=V75PlusNet 13.74M 参数。",
+ "baseline20": {
+  "n": 20000,
+  "typeCE": 0.2111,
+  "typeTop1": 0.9086,
+  "valueLogloss": 0.5511
+ },
+ "evalFixNote": "修正 evaluate 的 typeTop1 累加变量遮蔽；修正 baseline slot_mask 为全部合法动作类型（此前误只用所选类型导致 CE=0 假象）。"
+}

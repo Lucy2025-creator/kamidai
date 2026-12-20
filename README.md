@@ -2,9 +2,23 @@
 
 > 炉石式卡牌对局 × 杀戮尖塔式远征 —— 执一纸神代契约，召唤百鬼与式神。
 
-**v7.4 · 在线策略分布 SoloStone RL 闭环与 100M 旧管线切换（从 66.185M 续跑）+ GPU/DML 加速 + 三轮 Reanalysis 自举 + HP 57 套×400 局 22,800 局重测（65.23% [64.61,65.84]，保真 B）+ 强对手 lookahead/uct-strong + 51 成员操作覆盖 + 卡组代码识别 + 只读类炉石盒子助手 + 传说高分段 L1–L4 验收体系**
+**v7.5 · 14M 策略-价值网络（13,744,042 参数）+ 6,029,594 决策 / 103,500 局扩产 + 6.87M V75Net 同口径超越基线策略 + 真 PPO 闭环骨架 + 评测/再分析 + 只读桌面助手 exe + 14M 离线 L0 通过（L1–L3 未开展）**
 
-## v7.4 · 本次更新（当前版本）
+## v7.5 · 本次更新（当前版本）
+
+> 完整报告：`training/v75-report.md`；训练成效看板：`docs/v75-training-dashboard.md`；14M/扩产：`docs/v75plus-scaling.md`。
+
+| 模块 | v7.5 实现与真实结果 |
+| --- | --- |
+| 14M 网络与扩产（`training/v75/scaling/`） | `V75PlusNet` **13,744,042 参数**（卡牌嵌入 352 维 + 4 层 Transformer 33 tokens + 指针动作头 + 价值头 + 卡组后验/牌袋辅助头）。采集 **103,500 局 / 6,029,594 条带标签决策**（greedy 教师、隐藏信息、0 泄漏、按整局划分），量化 69 个 npz/5.77GB。1M 子集×1 epoch（179.5s，**5,570 samples/s**，bench GPU util **90.8%**）：val 精确动作 CE 0.4439 / Top-1 **94.62%**，类型 CE **0.0557** / Top-1 **98.01%**，价值 logloss **0.4714**；同数据 1M baseline20 为 typeCE 0.2111 / Top-1 0.9086 / vLL 0.5511 → **L0 通过**。**L1（vs v6.5）、L2（vs 满血 HP）、L3（理解力）未开展**；100M 只给预算评估（`docs/v75plus-scaling.md` 第 5 节），14M 未达标前不启动。 |
+| 6.87M `V75Net`（`training/v75/net/`） | 卡牌 ID/文本/属性嵌入 + DeepSets + 指针动作头 + 价值/卡组/牌袋头；24,192 决策/409 局，10 epoch 25.95s（7,504 samples/s）。val 类型 CE **0.1711** vs baseline20 0.3332（Δ−0.1621，Top-1 0.9348 vs 0.8962）；价值 vLL 0.6019 vs 0.5627（**弱于基线**）；早停第 4 轮。测试 `scripts/v75-net-test.py`。`docs/v75-neural-network.md`。 |
+| 评测闭环（`training/v75/eval/`、`loop/`） | `scripts/v75-{common,az-core,eval,auto-loop,diagnose,eval-test}.mjs`：固定 69 套（11 职业）、弱项牌组、配对 bootstrap/Wilson CI；主评测 **1104 局/对手**：vs greedy **50.68%** [0.4769,0.5358] 配对 Δ+0.0136 [−0.0444,0.0734]；vs score **39.09%** [0.3612,0.4186] 配对 Δ−0.2183 [−0.2726,−0.1603]，归因 0-ply 锚点 vs 1-ply score 的代差（非 bug，诊断复跑一致）。PPO 真训练元素（GAE/ratio clip/anchor KL/value MSE）；round-001 仅 **8 局/234 决策** val CE 3.0314/Top-1 0.0233，门禁 47.14% undecided、acceptedRef=null 不回灌。`docs/v75-eval-and-loop.md`。 |
+| 数据/GPU reanalysis（`training/v75/reanalysis-gpu/`） | 2000 局/159,165 决策（16,809 落盘、0 泄漏）；三轮 PUCT 自举 Top-1 0.550→0.512→0.574、CE 1.976→1.911→1.861，价值 logloss 0.632→0.728→0.814 **持续恶化**；GPU 利用率均值 7.3%/峰值 39%；权重 schema 与 JS 不兼容。`docs/v75-data-reanalysis.md`。 |
+| 只读桌面助手（`assistant-desktop/`） | WinForms .NET 10 单文件自包含 exe（约 116MB，`assistant-desktop/bin/Release/net10.0-windows/win-x64/publish/KamidaiAssistant.exe`）：进程/窗口检测 + PrintWindow/BitBlt 捕获 + 卡组代码解码 + 离线 OpenCV 色点/连通域识别（无 OCR）+ 只读推理面板（胜率 CI/后验 TopK/30 张预测/候选动作）；4 合成帧识别 1.0000、30 张编码回环通过、静态合规扫描通过。**本机无炉石客户端，真实捕获未实机验证**。截图 `docs/shots/assistant-desktop-app-{ui,frame-*}.png`。 |
+| fast pipeline 与吞吐 | `scripts/v74-fast-pipeline.mjs` 修复 winrate（改 `(wins1+0.5*draws)/games`）、status 双写、base 防回退、failures 字段；最终跑完 **1,696,000 局 / 604.6 gps**，ledger totalGames 67,967,370。profile：隐藏信息对局引擎 `Process` 64% + create 23% + legal 11%，策略仅 2.2%；本机上限约 750–800 gps，**9,444 gps 不可达**（旧 3.7–4.2k 是 JS oracle 3.84 gps 误读）。`docs/v75-fast-pipeline.md`。 |
+| 诚实局限 | ① 14M 仅 1 epoch/1M 子集离线 BC，**L1–L3 对局阶梯全未开展**，不能宣称在线强度；② 6.87M/14M 价值头仍受 greedy 终局回报噪声影响，reanalysis 价值自举漂移；③ PPO/在线闭环只有 8 局冒烟，不算有效训练；④ 桌面助手无真实炉石客户端验收；⑤ 10M+ 数据目标未继续采（现 6.03M），100M 仅预算评估；⑥ 训练数据/权重大文件不入库（本地 `training/v75/scaling/data-scale` 等）。 |
+
+## v7.4 · 历史版本（在线策略分布 SoloStone RL 闭环与 100M 旧管线切换 + GPU/DML 加速 + 三轮 Reanalysis 自举 + HP 57 套×400 局 65.23% + 强对手 + 卡组代码识别 + 只读类炉石盒子助手 + 传说高分段验收）
 
 | 模块 | v7.4 实现与真实结果 |
 | --- | --- |

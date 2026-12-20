@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    KAMIDAI 神代牌战 · 桌面只读助手（WinForms / .NET 10 / win-x64）
+    离线构建：本机 .tmp\dotnet-sdk（.NET 10.0.402），runtime pack 已在本地 NuGet 缓存。
+    合规边界：本工程仅做进程/窗口枚举 + PrintWindow/BitBlt 屏幕捕获 + 离线视觉识别与公开信息推理；
+    不含鼠标/键盘/消息注入、不读取或写入进程内存、不自动出牌。
+  -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>KamidaiAssistant</RootNamespace>
+    <AssemblyName>KamidaiAssistant</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <NuGetAudit>false</NuGetAudit>
+    <Version>1.0.0</Version>
+    <Company>KAMIDAI</Company>
+    <Product>KAMIDAI Desktop Assistant</Product>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,168 @@
+{
+  "generatedAt": "2026-12-20T16:00:24Z",
+  "device": {
+    "torch": "2.10.0+cu128",
+    "cudaAvailable": true,
+    "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "device": "cuda"
+  },
+  "config": {
+    "rounds": 3,
+    "holdout": 0.2,
+    "epochs": 10,
+    "lr": 0.003,
+    "batch": 512,
+    "hidden": 128,
+    "seed": 20261220,
+    "stateDim": 32,
+    "actDim": 23
+  },
+  "dataset": {
+    "samples": 16809,
+    "skipped": 0,
+    "train": 13448,
+    "holdout": 3361
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "config": {
+        "budget": 1,
+        "worlds": 1,
+        "temperature": 1.0,
+        "label": "R1-1ply"
+      },
+      "samples": {
+        "total": 16809,
+        "train": 13448,
+        "holdout": 3361
+      },
+      "elapsedMs": 58406.7,
+      "teacherAgreementVsPrev": null,
+      "metrics": {
+        "n": 3361,
+        "policyTop1": 0.5502232142857143,
+        "policyTop1CI95": [
+          0.5295619419642857,
+          0.5725585937500001
+        ],
+        "policyCE": 1.9758023582731508,
+        "valueLogloss": 0.6317671372235054,
+        "valueLoglossCI95": [
+          0.6131800406494482,
+          0.6511480326061116
+        ],
+        "top1Agreement": 0.5457589285714286,
+        "epoch": 10,
+        "trainLoss": 2.576113745018288
+      },
+      "weightsPt": "training\\v75\\reanalysis-gpu\\weights-round1.pt",
+      "weightsJson": "training\\v75\\reanalysis-gpu\\weights-round1.json"
+    },
+    {
+      "round": 2,
+      "config": {
+        "budget": 16,
+        "worlds": 2,
+        "temperature": 0.8,
+        "label": "R2-puct16-w2"
+      },
+      "samples": {
+        "total": 16809,
+        "train": 13448,
+        "holdout": 3361
+      },
+      "elapsedMs": 27952.2,
+      "teacherAgreementVsPrev": 0.67689928014754,
+      "metrics": {
+        "n": 3361,
+        "policyTop1": 0.51171875,
+        "policyTop1CI95": [
+          0.4888392857142857,
+          0.53515625
+        ],
+        "policyCE": 1.9104524510663137,
+        "valueLogloss": 0.7279539051378379,
+        "valueLoglossCI95": [
+          0.707188546616609,
+          0.7509628010721436
+        ],
+        "top1Agreement": 0.5256696428571429,
+        "epoch": 10,
+        "trainLoss": 2.5276126243450023
+      },
+      "weightsPt": "training\\v75\\reanalysis-gpu\\weights-round2.pt",
+      "weightsJson": "training\\v75\\reanalysis-gpu\\weights-round2.json"
+    },
+    {
+      "round": 3,
+      "config": {
+        "budget": 32,
+        "worlds": 3,
+        "temperature": 0.6,
+        "label": "R3-puct32-w3"
+      },
+      "samples": {
+        "total": 16809,
+        "train": 13448,
+        "holdout": 3361
+      },
+      "elapsedMs": 28575.1,
+      "teacherAgreementVsPrev": 0.701766910583616,
+      "metrics": {
+        "n": 3361,
+        "policyTop1": 0.5736607142857143,
+        "policyTop1CI95": [
+          0.5496651785714286,
+          0.5971121651785715
+        ],
+        "policyCE": 1.8609387748043187,
+        "valueLogloss": 0.8144344254771048,
+        "valueLoglossCI95": [
+          0.7870556609607385,
+          0.8430300031581281
+        ],
+        "top1Agreement": 0.5379464285714286,
+        "epoch": 10,
+        "trainLoss": 2.4488780851717347
+      },
+      "weightsPt": "training\\v75\\reanalysis-gpu\\weights-round3.pt",
+      "weightsJson": "training\\v75\\reanalysis-gpu\\weights-round3.json"
+    }
+  ],
+  "gpu": {
+    "samples": 268,
+    "utilMeanPct": 7.313432835820896,
+    "utilPeakPct": 39.0,
+    "memUsedMiBMean": 2266.9253731343283,
+    "memUsedMiBPeak": 2446.0,
+    "note": "本轮隐藏层 128、批量 512 已在小模型基础上主动上调；实测均值利用率仍偏低、峰值约 39%，瓶颈为 CPU 侧 Python/numpy 逐批特征装配与样本规模，GPU 矩阵乘为突发短任务；显存占用约 2.2GB/16GB。"
+  },
+  "baselineV74": {
+    "source": "training/v74/reanalysis/rounds.json",
+    "policyTop1": [
+      0.3,
+      0.3333,
+      0.4
+    ],
+    "policyCE": [
+      1.3174,
+      1.3096,
+      1.3125
+    ],
+    "valueLogloss": [
+      0.1678,
+      0.1696,
+      0.1714
+    ],
+    "note": "v74 为 JS/CPU 小样本（300 状态）；v75 为 CUDA GPU 批量训练，样本量与硬件不同，指标仅作趋势对照。"
+  },
+  "totalElapsedMs": 167962.1,
+  "limitations": [
+    "动作编码为公开轻量特征（15 类 one-hot + 少量标量），未做卡牌身份/嵌入；策略头判别力受限。",
+    "PUCT 叶值来自 HsSim 1-ply 候选价值与模型价值；未在真实克隆世界线内做多回合 rollout。",
+    "公开数据不含对手隐藏区域，多世界确定化仅以叶值噪声近似，非完整隐藏信息采样。",
+    "价值 logloss 随轮次上升：PUCT 教师价值混合模型自身价值存在自举漂移；后续应以局结果为主监督、弱化模型价值回灌。",
+    "GPU 均值利用率偏低（峰值约 39%）；瓶颈为 CPU 特征装配与样本规模，需下沉特征编码到 GPU 或预生成二进制特征缓存。"
+  ]
+}

@@ -1,0 +1,304 @@
+{
+ "model": "KAMIDAI v7.5 policy-value network",
+ "device": "cuda",
+ "cudaAvailable": true,
+ "gpu": {
+  "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "utilizationPctMean": 22.54,
+  "utilP50Pct": 2.0,
+  "utilP95Pct": 63.3,
+  "memUsedMbMean": 3622.5,
+  "peakAllocMb": 2518.8
+ },
+ "parameters": {
+  "total": 6873167,
+  "byGroup": {
+   "card": 1169952,
+   "ent": 34304,
+   "sb": 65920,
+   "fb": 65920,
+   "hb": 65920,
+   "pb": 65920,
+   "state": 797184,
+   "type_emb": 320,
+   "act": 36992,
+   "state_q": 65664,
+   "score_mlp": 49409,
+   "value_head": 131585,
+   "deck_head": 12312,
+   "bag_head": 4311765
+  }
+ },
+ "dataset": {
+  "seed": 20261220,
+  "sourceCount": {
+   "v74-reanalysis": 6089,
+   "v73-supervision": 976,
+   "hssim-fresh": 17127
+  },
+  "totalExamples": 24192,
+  "trainExamples": 19470,
+  "valExamples": 4722,
+  "trainGames": 327,
+  "valGames": 82,
+  "decks": [
+   "core-2026-1",
+   "core-2026-2",
+   "core-2026-3",
+   "core-2026-4",
+   "core-reprints-1",
+   "core-reprints-2",
+   "death-knight-v1-frost",
+   "death-knight-v1-rainbow",
+   "death-knight-v1-unholy",
+   "mage",
+   "mage-frost",
+   "paladin",
+   "paladin-control",
+   "pool-pilot-mage-v1",
+   "pool-pilot-paladin-v1",
+   "priest",
+   "priest-combo",
+   "proof-mage",
+   "proof-warrior",
+   "standard-batch-1-1",
+   "standard-batch-1-2",
+   "standard-spike1-druid",
+   "warrior",
+   "warrior-control"
+  ],
+  "leakageAudit": {
+   "oppHandContentRows": 0,
+   "rowsWithOppHand": 0
+  },
+  "valueBalance": {
+   "trainPos": 10045.0,
+   "valPos": 2534.0
+  }
+ },
+ "throughput": {
+  "preloadSec": 4.91,
+  "trainSec": 25.95,
+  "samplesPerSec": 7504.0,
+  "msPerBatch": 42.58,
+  "totalBatches": 190
+ },
+ "trainingConfig": {
+  "epochs": 10,
+  "batch": 1024,
+  "lr": 0.0002,
+  "valueWeight": 0.5,
+  "auxWeights": {
+   "deck": 0.15,
+   "bag": 0.05
+  }
+ },
+ "curve": [
+  {
+   "epoch": 1,
+   "epochSec": 12.797,
+   "samplesPerSec": 1521.5,
+   "msPerBatch": 673.52,
+   "trainLoss": 2.0395,
+   "actCE": 1.05505,
+   "actTop1": 0.74163,
+   "typeCE": 0.24347,
+   "typeTop1": 0.90936,
+   "valueLogloss": 0.66425,
+   "deckCE": 2.68857,
+   "bagBCE": 0.38342,
+   "composite": 0.90772
+  },
+  {
+   "epoch": 2,
+   "epochSec": 0.849,
+   "samplesPerSec": 22926.4,
+   "msPerBatch": 44.7,
+   "trainLoss": 1.6828,
+   "actCE": 0.89428,
+   "actTop1": 0.77827,
+   "typeCE": 0.20448,
+   "typeTop1": 0.92609,
+   "valueLogloss": 0.62209,
+   "deckCE": 2.68757,
+   "bagBCE": 0.09872,
+   "composite": 0.82657
+  },
+  {
+   "epoch": 3,
+   "epochSec": 0.876,
+   "samplesPerSec": 22228.9,
+   "msPerBatch": 46.1,
+   "trainLoss": 1.5441,
+   "actCE": 0.83291,
+   "actTop1": 0.8003,
+   "typeCE": 0.1844,
+   "typeTop1": 0.92842,
+   "valueLogloss": 0.61579,
+   "deckCE": 2.55024,
+   "bagBCE": 0.0396,
+   "composite": 0.80019
+  },
+  {
+   "epoch": 4,
+   "epochSec": 0.941,
+   "samplesPerSec": 20680.5,
+   "msPerBatch": 49.55,
+   "trainLoss": 1.455,
+   "actCE": 0.79066,
+   "actTop1": 0.8166,
+   "typeCE": 0.17115,
+   "typeTop1": 0.93477,
+   "valueLogloss": 0.60194,
+   "deckCE": 2.41344,
+   "bagBCE": 0.02496,
+   "composite": 0.77309
+  },
+  {
+   "epoch": 5,
+   "epochSec": 0.892,
+   "samplesPerSec": 21823.0,
+   "msPerBatch": 46.96,
+   "trainLoss": 1.3774,
+   "actCE": 0.77489,
+   "actTop1": 0.81872,
+   "typeCE": 0.16554,
+   "typeTop1": 0.9335,
+   "valueLogloss": 0.61307,
+   "deckCE": 2.25601,
+   "bagBCE": 0.01492,
+   "composite": 0.77861
+  },
+  {
+   "epoch": 6,
+   "epochSec": 0.848,
+   "samplesPerSec": 22959.9,
+   "msPerBatch": 44.63,
+   "trainLoss": 1.3156,
+   "actCE": 0.7554,
+   "actTop1": 0.82529,
+   "typeCE": 0.15984,
+   "typeTop1": 0.93986,
+   "valueLogloss": 0.61665,
+   "deckCE": 2.11829,
+   "bagBCE": 0.01024,
+   "composite": 0.77649
+  },
+  {
+   "epoch": 7,
+   "epochSec": 0.871,
+   "samplesPerSec": 22350.1,
+   "msPerBatch": 45.85,
+   "trainLoss": 1.269,
+   "actCE": 0.74769,
+   "actTop1": 0.83651,
+   "typeCE": 0.15845,
+   "typeTop1": 0.93731,
+   "valueLogloss": 0.62811,
+   "deckCE": 2.02725,
+   "bagBCE": 0.009,
+   "composite": 0.78656
+  },
+  {
+   "epoch": 8,
+   "epochSec": 0.856,
+   "samplesPerSec": 22754.8,
+   "msPerBatch": 45.03,
+   "trainLoss": 1.2416,
+   "actCE": 0.74205,
+   "actTop1": 0.83757,
+   "typeCE": 0.15989,
+   "typeTop1": 0.93689,
+   "valueLogloss": 0.63325,
+   "deckCE": 1.97704,
+   "bagBCE": 0.00771,
+   "composite": 0.79314
+  },
+  {
+   "epoch": 9,
+   "epochSec": 0.814,
+   "samplesPerSec": 23933.5,
+   "msPerBatch": 42.82,
+   "trainLoss": 1.2244,
+   "actCE": 0.73937,
+   "actTop1": 0.83905,
+   "typeCE": 0.15677,
+   "typeTop1": 0.93943,
+   "valueLogloss": 0.62482,
+   "deckCE": 1.95093,
+   "bagBCE": 0.00752,
+   "composite": 0.78159
+  },
+  {
+   "epoch": 10,
+   "epochSec": 0.809,
+   "samplesPerSec": 24066.4,
+   "msPerBatch": 42.58,
+   "trainLoss": 1.2166,
+   "actCE": 0.73966,
+   "actTop1": 0.83947,
+   "typeCE": 0.15686,
+   "typeTop1": 0.94091,
+   "valueLogloss": 0.62528,
+   "deckCE": 1.94418,
+   "bagBCE": 0.00737,
+   "composite": 0.78214
+  }
+ ],
+ "comparison": {
+  "granularity": {
+   "action": "指针头对每个合法动作打分（具体随从/手牌/目标）；基线无动作表示，不参与动作粒度对比。",
+   "type": "动作类型粒度（9 类），v75 与旧 20 维基线同口径对比。"
+  },
+  "v75_action": {
+   "policyCE": {
+    "mean": 0.7906580567359924,
+    "ci95": [
+     0.7604489922523499,
+     0.8240851163864136
+    ]
+   },
+   "top1": 0.8166031837463379,
+   "valueLogloss": {
+    "mean": 0.6019425392150879,
+    "ci95": [
+     0.5910099744796753,
+     0.6139768958091736
+    ]
+   },
+   "n": 4722
+  },
+  "v75_type": {
+   "policyCE": {
+    "mean": 0.1711493581533432,
+    "ci95": [
+     0.15342210233211517,
+     0.1918494999408722
+    ]
+   },
+   "top1": 0.9347734451293945,
+   "n": 4722
+  },
+  "baseline20_type": {
+   "policyCE": {
+    "mean": 0.3332052528858185,
+    "ci95": [
+     0.3213616907596588,
+     0.3454696238040924
+    ]
+   },
+   "top1": 0.8962304592132568,
+   "valueLogloss": {
+    "mean": 0.5626730918884277,
+    "ci95": [
+     0.5567764043807983,
+     0.5700064301490784
+    ]
+   },
+   "n": 4722
+  },
+  "deltaTypeCE_v75_minus_base": -0.16205590963363647,
+  "deltaValueLogloss_v75_minus_base": 0.03926938399672508,
+  "note": "负值表示 v75 更优；CE/valueLogloss 越低越好，top1 越高越好。"
+ }
+}

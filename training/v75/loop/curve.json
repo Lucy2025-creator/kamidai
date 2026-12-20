@@ -1,0 +1,351 @@
+{
+  "schema": "v75-loop-curve/1",
+  "updatedAt": "2026-12-20T16:29:45.664Z",
+  "engine": "js-engine + ppo-cuda",
+  "curve": [
+    {
+      "round": 1,
+      "atGames": 8,
+      "decisions": 202,
+      "games": 8,
+      "failures": 0,
+      "wallSec": 71.3,
+      "train": {
+        "js": {
+          "updates": 1,
+          "policyLoss": -0.5987,
+          "valueLoss": 0.109,
+          "entropy": 1.6004,
+          "kl": 0,
+          "decisions": 202
+        },
+        "ppo": {
+          "schema": "v75-ppo/1",
+          "finishedAt": "2026-12-21T00:04:08",
+          "device": "cuda",
+          "episodes": 8,
+          "decisions": 202,
+          "feat_dim": 20,
+          "action_dim": 19,
+          "epochs": 2,
+          "final": {
+            "epoch": 2,
+            "loss": 0.2591530606150627,
+            "policy_loss": 0.19315813854336739,
+            "value_loss": 0.0466897701844573,
+            "entropy": 2.938592255115509,
+            "approx_kl": 1.4300593733787537,
+            "anchor_kl": 1.440719097852707,
+            "clipfrac": 0.95703125,
+            "mean_return": 0.1965993344783783,
+            "mean_value": 0.028095824643969536
+          },
+          "note": "PPO 骨架小样本训练结果；大样本目标（1000w 局级）为框架口径，未跑完不在此伪造胜率。"
+        }
+      },
+      "eval": {
+        "greedy": {
+          "games": 192,
+          "wins": 63,
+          "losses": 129,
+          "draws": 0,
+          "winrate": 0.3281,
+          "wilson95": {
+            "winrate": 0.3281,
+            "lower": 0.2656,
+            "upper": 0.3973,
+            "n": 192,
+            "wins": 63
+          }
+        },
+        "score": {
+          "games": 192,
+          "wins": 58,
+          "losses": 132,
+          "draws": 2,
+          "winrate": 0.3073,
+          "wilson95": {
+            "winrate": 0.3021,
+            "lower": 0.2415,
+            "upper": 0.3704,
+            "n": 192,
+            "wins": 58
+          }
+        }
+      },
+      "gate": {
+        "games": 192,
+        "wins": 84,
+        "losses": 105,
+        "draws": 3,
+        "failures": 0,
+        "winrate": 0.4453,
+        "wilson95": {
+          "winrate": 0.4375,
+          "lower": 0.3692,
+          "upper": 0.5082,
+          "n": 192,
+          "wins": 84
+        },
+        "pairedBootstrap95": {
+          "meanDelta": -0.1094,
+          "ci95": [
+            -0.25,
+            0.026
+          ],
+          "n": 192,
+          "B": 1000
+        },
+        "signTest": {
+          "pos": 84,
+          "neg": 105,
+          "tie": 3,
+          "n": 192,
+          "pTwoSided": 0.1266
+        },
+        "decision": "undecided",
+        "recommendation": "样本不足（n<200）：CI 跨越阈值，先扩大对局再判门禁；当前不回灌。"
+      },
+      "weakFocus": [
+        {
+          "id": "ladder_wild_quest-druid",
+          "label": "任务德",
+          "archetype": "quest",
+          "heroId": "druid",
+          "weight": 0.22
+        },
+        {
+          "id": "ladder_wild_quest-warlock",
+          "label": "任务术",
+          "archetype": "quest",
+          "heroId": "warlock",
+          "weight": 0.22
+        },
+        {
+          "id": "ext_npc_npc-warrior-egg",
+          "label": "战士蛋",
+          "archetype": "egg",
+          "heroId": "warrior",
+          "weight": 0.18
+        },
+        {
+          "id": "hist_053",
+          "label": "hist_053",
+          "archetype": "historical",
+          "heroId": "priest",
+          "weight": 0.12
+        },
+        {
+          "id": "solo_7",
+          "label": "solo_7",
+          "archetype": "solo",
+          "heroId": "mage",
+          "weight": 0.12
+        },
+        {
+          "id": "starter_demonhunter",
+          "label": "starter-demonhunter",
+          "archetype": "starter",
+          "heroId": "demonhunter",
+          "weight": 0.14
+        }
+      ],
+      "leagueSize": 1,
+      "ppoCheckpoint": "D:\\DSH\\Future\\kamidai\\training\\v75\\loop\\checkpoints\\round-001\\ppo-checkpoint.pt",
+      "finishedAt": "2026-12-20T16:04:41.239Z"
+    },
+    {
+      "round": 1,
+      "atGames": 8,
+      "decisions": 234,
+      "games": 8,
+      "failures": 0,
+      "wallSec": 37.1,
+      "samples": {
+        "episodes": 8,
+        "decisions": 234,
+        "train_n": 148,
+        "val_n": 86
+      },
+      "train": {
+        "js": {
+          "updates": 1,
+          "policyLoss": -0.2739,
+          "valueLoss": 0.1194,
+          "entropy": 1.6964,
+          "kl": 0,
+          "decisions": 234
+        },
+        "ppo": {
+          "schema": "v75-ppo/1",
+          "finishedAt": "2026-12-21T00:29:33",
+          "device": "cuda",
+          "episodes": 8,
+          "decisions": 234,
+          "feat_dim": 20,
+          "action_dim": 21,
+          "epochs": 2,
+          "final": {
+            "epoch": 2,
+            "loss": 0.350232074658076,
+            "policy_loss": 0.2709463983774185,
+            "value_loss": 0.07142890989780426,
+            "entropy": 3.040241320927938,
+            "approx_kl": 1.4737671613693237,
+            "anchor_kl": 1.4794728358586628,
+            "clipfrac": 0.931249996026357,
+            "mean_return": 0.2189018875360489,
+            "mean_value": -0.02562982402741909,
+            "train_n": 148,
+            "val_n": 86,
+            "val_policy_ce": 3.0313642024993896,
+            "val_top1": 0.023255813866853714,
+            "val_value_mse": 0.07172185182571411
+          },
+          "note": "PPO 骨架小样本训练结果；大样本目标（1000w 局级）为框架口径，未跑完不在此伪造胜率。"
+        }
+      },
+      "trainVal": {
+        "train_n": 148,
+        "val_n": 86,
+        "train_policy_loss": 0.2709463983774185,
+        "train_value_loss": 0.07142890989780426,
+        "val_policy_ce": 3.0313642024993896,
+        "val_top1": 0.023255813866853714,
+        "val_value_mse": 0.07172185182571411,
+        "approx_kl": 1.4737671613693237,
+        "anchor_kl": 1.4794728358586628,
+        "clipfrac": 0.931249996026357,
+        "entropy": 3.040241320927938
+      },
+      "eval": {
+        "greedy": {
+          "games": 192,
+          "wins": 66,
+          "losses": 126,
+          "draws": 0,
+          "winrate": 0.3438,
+          "wilson95": {
+            "winrate": 0.3438,
+            "lower": 0.2802,
+            "upper": 0.4134,
+            "n": 192,
+            "wins": 66
+          },
+          "pairedBootstrap95": {
+            "meanDelta": -0.3125,
+            "ci95": [
+              -0.4583,
+              -0.1771
+            ],
+            "n": 192,
+            "B": 1000
+          }
+        },
+        "score": {
+          "games": 192,
+          "wins": 55,
+          "losses": 136,
+          "draws": 1,
+          "winrate": 0.2891,
+          "wilson95": {
+            "winrate": 0.2865,
+            "lower": 0.2272,
+            "upper": 0.3541,
+            "n": 192,
+            "wins": 55
+          },
+          "pairedBootstrap95": {
+            "meanDelta": -0.4219,
+            "ci95": [
+              -0.5469,
+              -0.2969
+            ],
+            "n": 192,
+            "B": 1000
+          }
+        }
+      },
+      "gate": {
+        "games": 192,
+        "wins": 90,
+        "losses": 101,
+        "draws": 1,
+        "failures": 0,
+        "winrate": 0.4714,
+        "wilson95": {
+          "winrate": 0.4688,
+          "lower": 0.3995,
+          "upper": 0.5393,
+          "n": 192,
+          "wins": 90
+        },
+        "pairedBootstrap95": {
+          "meanDelta": -0.0573,
+          "ci95": [
+            -0.1927,
+            0.0781
+          ],
+          "n": 192,
+          "B": 1000
+        },
+        "signTest": {
+          "pos": 90,
+          "neg": 101,
+          "tie": 1,
+          "n": 192,
+          "pTwoSided": 0.4261
+        },
+        "decision": "undecided",
+        "recommendation": "样本不足（n<200）：CI 跨越阈值，先扩大对局再判门禁；当前不回灌。"
+      },
+      "weakFocus": [
+        {
+          "id": "ladder_wild_quest-druid",
+          "label": "任务德",
+          "archetype": "quest",
+          "heroId": "druid",
+          "weight": 0.22
+        },
+        {
+          "id": "ladder_wild_quest-warlock",
+          "label": "任务术",
+          "archetype": "quest",
+          "heroId": "warlock",
+          "weight": 0.22
+        },
+        {
+          "id": "ext_npc_npc-warrior-egg",
+          "label": "战士蛋",
+          "archetype": "egg",
+          "heroId": "warrior",
+          "weight": 0.18
+        },
+        {
+          "id": "hist_053",
+          "label": "hist_053",
+          "archetype": "historical",
+          "heroId": "priest",
+          "weight": 0.12
+        },
+        {
+          "id": "solo_7",
+          "label": "solo_7",
+          "archetype": "solo",
+          "heroId": "mage",
+          "weight": 0.12
+        },
+        {
+          "id": "starter_demonhunter",
+          "label": "starter-demonhunter",
+          "archetype": "starter",
+          "heroId": "demonhunter",
+          "weight": 0.14
+        }
+      ],
+      "leagueSize": 1,
+      "ppoCheckpoint": "D:\\DSH\\Future\\kamidai\\training\\v75\\loop\\checkpoints\\round-001\\ppo-checkpoint.pt",
+      "finishedAt": "2026-12-20T16:29:45.664Z"
+    }
+  ]
+}

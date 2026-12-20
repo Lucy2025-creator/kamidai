@@ -1,0 +1,115 @@
+{
+ "experiments": [
+  {
+   "id": "exp-value-w1.0",
+   "config": "value-weight=1.0, 8 epochs",
+   "observed": "策略 typeCE 0.159，但价值 logloss 第 2 轮见底 0.616 后过拟合回升到 0.64+；价值权重上调未能改善价值头，反而加剧价值过拟合。",
+   "verdict": "rejected"
+  },
+  {
+   "id": "exp-value-w0.5",
+   "config": "value-weight=0.5, 10 epochs, 复合指标早停",
+   "observed": "价值 logloss 第 5 轮附近见底 0.602；按类型 CE+价值 logloss 复合指标早停取最优轮，最终 val 价值 0.602。",
+   "verdict": "selected"
+  },
+  {
+   "id": "exp-ce-path",
+   "config": "F.cross_entropy 直接作用于掩码后的指针 logits",
+   "observed": "掩码槽 -1e9 在 bf16 softmax 下数值不稳，第 2~3 轮损失爆炸（→39→272）；改为 log-softmax 后手动 gather 的 NLL 后逐轮稳定收敛。",
+   "verdict": "fixed"
+  }
+ ],
+ "questions": [
+  {
+   "id": "full-vs-baseline",
+   "question": "v75 全量网络 vs 旧 20 维 LR/MLP（类型粒度同口径）",
+   "v75_type": {
+    "policyCE": {
+     "mean": 0.1711493581533432,
+     "ci95": [
+      0.15342210233211517,
+      0.1918494999408722
+     ]
+    },
+    "top1": 0.9347734451293945,
+    "n": 4722
+   },
+   "baseline20_type": {
+    "policyCE": {
+     "mean": 0.3332052528858185,
+     "ci95": [
+      0.3213616907596588,
+      0.3454696238040924
+     ]
+    },
+    "top1": 0.8962304592132568,
+    "valueLogloss": {
+     "mean": 0.5626730918884277,
+     "ci95": [
+      0.5567764043807983,
+      0.5700064301490784
+     ]
+    },
+    "n": 4722
+   },
+   "v75_action": {
+    "policyCE": {
+     "mean": 0.7906580567359924,
+     "ci95": [
+      0.7604489922523499,
+      0.8240851163864136
+     ]
+    },
+    "top1": 0.8166031837463379,
+    "valueLogloss": {
+     "mean": 0.6019425392150879,
+     "ci95": [
+      0.5910099744796753,
+      0.6139768958091736
+     ]
+    },
+    "n": 4722
+   }
+  },
+  {
+   "id": "aux-heads",
+   "question": "辅助头（对手卡组后验 / 关键牌出现概率）表现",
+   "valDeckCE": 1.94418,
+   "valBagBCE": 0.00737
+  },
+  {
+   "id": "param-breakdown",
+   "question": "各子模块参数量",
+   "byGroup": {
+    "card": 1169952,
+    "ent": 34304,
+    "sb": 65920,
+    "fb": 65920,
+    "hb": 65920,
+    "pb": 65920,
+    "state": 797184,
+    "type_emb": 320,
+    "act": 36992,
+    "state_q": 65664,
+    "score_mlp": 49409,
+    "value_head": 131585,
+    "deck_head": 12312,
+    "bag_head": 4311765
+   }
+  },
+  {
+   "id": "early-stop",
+   "question": "按 typeCE+valueLogloss 复合指标选最优轮（非最后一轮）",
+   "bestComposite": 0.7730918973684311,
+   "bestEpoch": 4
+  }
+ ],
+ "limitations": [
+  "策略头显著优于旧 20 维基线（类型粒度 CE 0.171 vs 0.333，top1 0.935 vs 0.896）；但价值头仍弱于基线（valueLogloss 0.602 vs 0.563），价值回归是当前短板。",
+  "教师轨迹以 greedy 行为克隆为主，未接入 score/v74 强策略蒸馏；在线 RL/PPO 仅为骨架，未做 on-policy 强化训练。",
+  "卡组后验仅覆盖本数据出现的 24 个卡组 ID；未见过卡组退化为 OTHER。",
+  "文本嵌入为哈希袋 + 属性嵌入，未使用预训练语言模型；卡牌中文描述语义利用有限。",
+  "价值监督来自 greedy 自对弈终局回报，标签噪声较大；价值头与策略头共享状态表示，策略学习稀释了价值拟合。",
+  "未做显式温度/概率分布校准；策略分布直接来自指针头 softmax，价值为 sigmoid 输出。"
+ ]
+}
