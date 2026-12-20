@@ -7,6 +7,7 @@
 // · 合规：不读取真实对手手牌/牌库/英雄牌/奥秘身份；隐藏区域只在克隆世界线内被采样替换。
 import { enumerateActions, cloneState, applyAction } from './engine.js';
 import { stateFeatures, determinizeHidden, rolloutState } from './expert.js';
+import { determinizeFromBelief } from './belief.js';
 import { predictValue, forwardPolicy, stateVector, actionVector } from './v71-model.js';
 
 function mkRng(seed) {
@@ -38,6 +39,9 @@ export function searchDecision(state, side, model, opts = {}) {
   const budget = Math.max(1, opts.budget ?? 8);
   const worlds = Math.max(1, opts.worlds ?? 1);
   const puctC = opts.puctC ?? 1.25;
+  // 信念后验确定化（默认）：仅依据公开已打出牌推断对手候选牌组并采样隐藏区域；
+  // 可选 expert 退回 v6.3 启发式牌池。两种路径都不读取真实对手手牌/牌库/奥秘身份/英雄牌。
+  const determinize = opts.determinize === 'expert' ? determinizeHidden : determinizeFromBelief;
   const rng = opts.rng || mkRng((state.seed || 1) + state.turn * 7919 + (state.uid || 0));
 
   let acts = [];
@@ -64,11 +68,11 @@ export function searchDecision(state, side, model, opts = {}) {
     let cl;
     try {
       cl = cloneState(state);
-      // 多世界确定化：worlds 次采样世界线，叶子价值在世界线间平均
+      // 多世界信念确定化：worlds 条独立世界线，各按后验采样对手隐藏区域，叶子价值在世界线间平均
       let acc = 0;
       for (let w = 0; w < worlds; w++) {
         const wcl = cloneState(cl);
-        determinizeHidden(wcl, side, rng);
+        try { determinize(wcl, side, rng); } catch (e) { /* 采样失败退回原始克隆 */ }
         applyAction(wcl, side, best.act, []);
         acc += leafValue(wcl, side, model, rng, opts);
       }

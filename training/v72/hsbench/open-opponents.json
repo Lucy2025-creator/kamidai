@@ -1,0 +1,513 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T07:51:57.175Z",
+  "engine": "third_party/SoloStone/engine/SabberStoneCore（HsBench 隐藏信息模式）",
+  "ourPolicy": "model",
+  "weightsVersion": "v6.5",
+  "config": {
+    "width": 50,
+    "rolloutDepth": 1,
+    "modelWeight": 0.65,
+    "boardWeight": 0.35,
+    "minimax": 0,
+    "enriched": 0,
+    "note": "未找到相对 v7.1 的稳健提升，保留 v7.1 默认配置（width 50 / rollout 1 / 0.65·model + 0.35·board）；minimax 与增强盘面为默认关闭的实验分支。"
+  },
+  "protocol": "严格隐藏信息：策略/特征只读公开场面 + 己方手牌；对手手牌/牌库仅张数、奥秘仅数量，不读身份。双向换边消除先手偏差；确定性 seed；Wilson 95% CI（平局计半分）。",
+  "gamesPerOpponent": 1024,
+  "totalGames": 4096,
+  "workers": 2,
+  "seedStart": 0,
+  "gate": {
+    "minGames": 1000,
+    "minWinrate": 0.5,
+    "minCiLower": 0.5
+  },
+  "matchups": [
+    {
+      "opponent": "random",
+      "ourPolicy": "model",
+      "games": 1024,
+      "wins": 1018,
+      "losses": 6,
+      "draws": 0,
+      "winrate": 0.9941,
+      "ci95": {
+        "lower": 0.9873,
+        "upper": 0.9973
+      },
+      "avgTurns": 16.23,
+      "avgDecisionMs": 4.25,
+      "avgDepth": 1,
+      "avgRollouts": 9.829,
+      "avgWidth": 9.829,
+      "failures": 0,
+      "decisions": 30810,
+      "wallSeconds": 117.551,
+      "weightsVersion": "v6.5",
+      "source": "training/v72/hsbench/hsbench-random.json",
+      "v71": {
+        "winrate": 0.9941,
+        "ci95": {
+          "lower": 0.9873,
+          "upper": 0.9973
+        },
+        "deltaWinrate": 0
+      },
+      "gate": {
+        "pass": true,
+        "reason": "对局 1024≥1000；CI 下界 0.9873>0.50；胜率 0.9941>0.50"
+      }
+    },
+    {
+      "opponent": "greedy",
+      "ourPolicy": "model",
+      "games": 1024,
+      "wins": 918,
+      "losses": 106,
+      "draws": 0,
+      "winrate": 0.8965,
+      "ci95": {
+        "lower": 0.8763,
+        "upper": 0.9137
+      },
+      "avgTurns": 17.43,
+      "avgDecisionMs": 5.445,
+      "avgDepth": 1,
+      "avgRollouts": 10.134,
+      "avgWidth": 10.134,
+      "failures": 0,
+      "decisions": 32316,
+      "wallSeconds": 178.724,
+      "weightsVersion": "v6.5",
+      "source": "training/v72/hsbench/hsbench-greedy.json",
+      "v71": {
+        "winrate": 0.8965,
+        "ci95": {
+          "lower": 0.8763,
+          "upper": 0.9137
+        },
+        "deltaWinrate": 0
+      },
+      "gate": {
+        "pass": true,
+        "reason": "对局 1024≥1000；CI 下界 0.8763>0.50；胜率 0.8965>0.50"
+      }
+    },
+    {
+      "opponent": "score",
+      "ourPolicy": "model",
+      "games": 1024,
+      "wins": 557,
+      "losses": 467,
+      "draws": 0,
+      "winrate": 0.5439,
+      "ci95": {
+        "lower": 0.5133,
+        "upper": 0.5742
+      },
+      "avgTurns": 22.52,
+      "avgDecisionMs": 4.877,
+      "avgDepth": 1,
+      "avgRollouts": 9.507,
+      "avgWidth": 9.507,
+      "failures": 0,
+      "decisions": 41640,
+      "wallSeconds": 215.554,
+      "weightsVersion": "v6.5",
+      "source": "training/v72/hsbench/hsbench-score.json",
+      "v71": {
+        "winrate": 0.5439,
+        "ci95": {
+          "lower": 0.5133,
+          "upper": 0.5742
+        },
+        "deltaWinrate": 0
+      },
+      "gate": {
+        "pass": true,
+        "reason": "对局 1024≥1000；CI 下界 0.5133>0.50；胜率 0.5439>0.50"
+      }
+    },
+    {
+      "opponent": "mcts",
+      "ourPolicy": "model",
+      "games": 1024,
+      "wins": 845,
+      "losses": 179,
+      "draws": 0,
+      "winrate": 0.8252,
+      "ci95": {
+        "lower": 0.8007,
+        "upper": 0.8472
+      },
+      "avgTurns": 22.64,
+      "avgDecisionMs": 8.476,
+      "avgDepth": 1,
+      "avgRollouts": 9.837,
+      "avgWidth": 9.837,
+      "failures": 0,
+      "decisions": 44242,
+      "wallSeconds": 353.519,
+      "weightsVersion": "v6.5",
+      "source": "training/v72/hsbench/hsbench-mcts.json",
+      "v71": {
+        "winrate": 0.8252,
+        "ci95": {
+          "lower": 0.8007,
+          "upper": 0.8472
+        },
+        "deltaWinrate": 0
+      },
+      "gate": {
+        "pass": true,
+        "reason": "对局 1024≥1000；CI 下界 0.8007>0.50；胜率 0.8252>0.50"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "tag": "mix35-s1",
+      "config": "0.35/0.65，rollout 0",
+      "seed": 0,
+      "games": 512,
+      "wins": 294,
+      "losses": 218,
+      "draws": 0,
+      "winrate": 0.5742,
+      "ci95": {
+        "lower": 0.531,
+        "upper": 0.6163
+      },
+      "avgTurns": 23.4,
+      "avgDecisionMs": 5.565,
+      "failures": 0,
+      "wallSeconds": 124.248
+    },
+    {
+      "tag": "board65",
+      "config": "0.35·model + 0.65·board，rollout 1",
+      "seed": 0,
+      "games": 512,
+      "wins": 293,
+      "losses": 219,
+      "draws": 0,
+      "winrate": 0.5723,
+      "ci95": {
+        "lower": 0.529,
+        "upper": 0.6144
+      },
+      "avgTurns": 22.96,
+      "avgDecisionMs": 3.074,
+      "failures": 0,
+      "wallSeconds": 70.412
+    },
+    {
+      "tag": "mix25",
+      "config": "0.25·model + 0.75·board，rollout 0",
+      "seed": 0,
+      "games": 512,
+      "wins": 293,
+      "losses": 219,
+      "draws": 0,
+      "winrate": 0.5723,
+      "ci95": {
+        "lower": 0.529,
+        "upper": 0.6144
+      },
+      "avgTurns": 23.07,
+      "avgDecisionMs": 6.698,
+      "failures": 0,
+      "wallSeconds": 149.94
+    },
+    {
+      "tag": "mix40",
+      "config": "0.40·model + 0.60·board，rollout 0",
+      "seed": 0,
+      "games": 512,
+      "wins": 293,
+      "losses": 219,
+      "draws": 0,
+      "winrate": 0.5723,
+      "ci95": {
+        "lower": 0.529,
+        "upper": 0.6144
+      },
+      "avgTurns": 23.37,
+      "avgDecisionMs": 5.227,
+      "failures": 0,
+      "wallSeconds": 112.557
+    },
+    {
+      "tag": "mix30",
+      "config": "0.30·model + 0.70·board，rollout 0",
+      "seed": 0,
+      "games": 512,
+      "wins": 292,
+      "losses": 220,
+      "draws": 0,
+      "winrate": 0.5703,
+      "ci95": {
+        "lower": 0.5271,
+        "upper": 0.6125
+      },
+      "avgTurns": 23.42,
+      "avgDecisionMs": 1.636,
+      "failures": 0,
+      "wallSeconds": 38.943
+    },
+    {
+      "tag": "mix50",
+      "config": "0.5/0.5，rollout 1",
+      "seed": 0,
+      "games": 512,
+      "wins": 284,
+      "losses": 228,
+      "draws": 0,
+      "winrate": 0.5547,
+      "ci95": {
+        "lower": 0.5114,
+        "upper": 0.5972
+      },
+      "avgTurns": 22.86,
+      "avgDecisionMs": 7.718,
+      "failures": 0,
+      "wallSeconds": 169.674
+    },
+    {
+      "tag": "mm1-k5",
+      "config": "2-ply minimax，对手分支 K=5，0.35/0.65，rollout 0",
+      "seed": 0,
+      "games": 512,
+      "wins": 284,
+      "losses": 228,
+      "draws": 0,
+      "winrate": 0.5547,
+      "ci95": {
+        "lower": 0.5114,
+        "upper": 0.5972
+      },
+      "avgTurns": 23.24,
+      "avgDecisionMs": 3.771,
+      "failures": 0,
+      "wallSeconds": 88.007
+    },
+    {
+      "tag": "base-score",
+      "config": "v7.1 默认 0.65·model + 0.35·board，rollout 1",
+      "seed": 0,
+      "games": 512,
+      "wins": 281,
+      "losses": 231,
+      "draws": 0,
+      "winrate": 0.5488,
+      "ci95": {
+        "lower": 0.5055,
+        "upper": 0.5914
+      },
+      "avgTurns": 22.87,
+      "avgDecisionMs": 2.368,
+      "failures": 0,
+      "wallSeconds": 54.77
+    },
+    {
+      "tag": "mm1-k3",
+      "config": "2-ply minimax，对手分支 K=3，0.35/0.65，rollout 0",
+      "seed": 0,
+      "games": 512,
+      "wins": 278,
+      "losses": 234,
+      "draws": 0,
+      "winrate": 0.543,
+      "ci95": {
+        "lower": 0.4997,
+        "upper": 0.5856
+      },
+      "avgTurns": 23.23,
+      "avgDecisionMs": 3.507,
+      "failures": 0,
+      "wallSeconds": 80.29
+    },
+    {
+      "tag": "base-seed2",
+      "config": "v7.1 默认（换 seed 1000 复核）",
+      "seed": 1000,
+      "games": 512,
+      "wins": 274,
+      "losses": 238,
+      "draws": 0,
+      "winrate": 0.5352,
+      "ci95": {
+        "lower": 0.4919,
+        "upper": 0.5779
+      },
+      "avgTurns": 22.6,
+      "avgDecisionMs": 4.555,
+      "failures": 0,
+      "wallSeconds": 104.576
+    },
+    {
+      "tag": "mm1-k8",
+      "config": "2-ply minimax，对手分支 K=8，0.35/0.65，rollout 0",
+      "seed": 0,
+      "games": 512,
+      "wins": 273,
+      "losses": 239,
+      "draws": 0,
+      "winrate": 0.5332,
+      "ci95": {
+        "lower": 0.4899,
+        "upper": 0.576
+      },
+      "avgTurns": 23.75,
+      "avgDecisionMs": 1.836,
+      "failures": 0,
+      "wallSeconds": 43.981
+    },
+    {
+      "tag": "boardOnly",
+      "config": "纯盘面（model 0 / board 1）",
+      "seed": 0,
+      "games": 512,
+      "wins": 264,
+      "losses": 248,
+      "draws": 0,
+      "winrate": 0.5156,
+      "ci95": {
+        "lower": 0.4724,
+        "upper": 0.5586
+      },
+      "avgTurns": 23.93,
+      "avgDecisionMs": 2.669,
+      "failures": 0,
+      "wallSeconds": 63.972
+    },
+    {
+      "tag": "mix35-ro2",
+      "config": "0.35/0.65，rollout 2",
+      "seed": 0,
+      "games": 512,
+      "wins": 259,
+      "losses": 253,
+      "draws": 0,
+      "winrate": 0.5059,
+      "ci95": {
+        "lower": 0.4627,
+        "upper": 0.549
+      },
+      "avgTurns": 22.78,
+      "avgDecisionMs": 6.722,
+      "failures": 0,
+      "wallSeconds": 141.697
+    },
+    {
+      "tag": "ro2",
+      "config": "0.65/0.35，rollout 2",
+      "seed": 0,
+      "games": 512,
+      "wins": 256,
+      "losses": 256,
+      "draws": 0,
+      "winrate": 0.5,
+      "ci95": {
+        "lower": 0.4569,
+        "upper": 0.5431
+      },
+      "avgTurns": 22.48,
+      "avgDecisionMs": 2.701,
+      "failures": 0,
+      "wallSeconds": 60.702
+    },
+    {
+      "tag": "modelOnly",
+      "config": "纯模型（model 1 / board 0）",
+      "seed": 0,
+      "games": 512,
+      "wins": 252,
+      "losses": 260,
+      "draws": 0,
+      "winrate": 0.4922,
+      "ci95": {
+        "lower": 0.4491,
+        "upper": 0.5354
+      },
+      "avgTurns": 22.61,
+      "avgDecisionMs": 2.505,
+      "failures": 0,
+      "wallSeconds": 55.811
+    },
+    {
+      "tag": "mix35-s1-seed2",
+      "config": "0.35/0.65，rollout 0（换 seed 1000 复核）",
+      "seed": 1000,
+      "games": 512,
+      "wins": 249,
+      "losses": 263,
+      "draws": 0,
+      "winrate": 0.4863,
+      "ci95": {
+        "lower": 0.4433,
+        "upper": 0.5296
+      },
+      "avgTurns": 23.26,
+      "avgDecisionMs": 3.666,
+      "failures": 0,
+      "wallSeconds": 84.489
+    },
+    {
+      "tag": "ro3",
+      "config": "0.65/0.35，rollout 3",
+      "seed": 0,
+      "games": 512,
+      "wins": 237,
+      "losses": 275,
+      "draws": 0,
+      "winrate": 0.4629,
+      "ci95": {
+        "lower": 0.4201,
+        "upper": 0.5062
+      },
+      "avgTurns": 22.74,
+      "avgDecisionMs": 4.176,
+      "failures": 0,
+      "wallSeconds": 94.306
+    },
+    {
+      "tag": "enr-base",
+      "config": "增强盘面（关键词加成）+ 默认混合",
+      "seed": 0,
+      "games": 512,
+      "wins": 227,
+      "losses": 285,
+      "draws": 0,
+      "winrate": 0.4434,
+      "ci95": {
+        "lower": 0.4009,
+        "upper": 0.4867
+      },
+      "avgTurns": 20.74,
+      "avgDecisionMs": 5.255,
+      "failures": 0,
+      "wallSeconds": 105.88
+    },
+    {
+      "tag": "enr-mix35",
+      "config": "增强盘面 + 0.35/0.65，rollout 0",
+      "seed": 0,
+      "games": 512,
+      "wins": 202,
+      "losses": 310,
+      "draws": 0,
+      "winrate": 0.3945,
+      "ci95": {
+        "lower": 0.3531,
+        "upper": 0.4375
+      },
+      "avgTurns": 20.57,
+      "avgDecisionMs": 4.706,
+      "failures": 0,
+      "wallSeconds": 96.204
+    }
+  ],
+  "note": "未找到相对 v7.1 的稳健提升，保留 v7.1 默认配置（width 50 / rollout 1 / 0.65·model + 0.35·board）；minimax 与增强盘面为默认关闭的实验分支。"
+}

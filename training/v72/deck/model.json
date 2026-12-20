@@ -1,0 +1,150 @@
+{
+  "version": "v72-deck",
+  "trainedAt": "2026-12-20T08:17:22.041Z",
+  "nSamples": 17504,
+  "split": {
+    "train": 18,
+    "val": 17480,
+    "oodTrain": 12311,
+    "oodVal": 5193,
+    "fitted": {
+      "train": 18,
+      "val": 300,
+      "oodTrain": 500,
+      "oodVal": 250
+    },
+    "solo": 17384,
+    "legacy": 80,
+    "engine": 40
+  },
+  "params": {
+    "temperature": 1,
+    "matchScale": 1.1,
+    "sourceWeight": {
+      "env": 0.7,
+      "pro": 0.7,
+      "historical": 0.45,
+      "starter": 0.7,
+      "external": 0.6,
+      "solo": 1.3
+    },
+    "rarityBonus": {
+      "legendary": 0.55,
+      "epic": 0.38,
+      "rare": 0.25,
+      "common": 0.12
+    },
+    "classBonus": 0.15,
+    "keyCardBonus": 0.3,
+    "rarityPenalty": {
+      "legendary": -1.5,
+      "epic": -1.1,
+      "rare": -0.8,
+      "common": -0.35
+    },
+    "classPenalty": -0.5,
+    "discoverableFactor": 0.5,
+    "unknownCardPenalty": -0.2,
+    "priorBlend": 0.35,
+    "priorPower": 1.2,
+    "cooccurBoost": 0.25,
+    "confidenceSharpness": 1,
+    "oodFullDeckSlots": 30,
+    "anchorThreshold": 0.25,
+    "priorFloor": 0.15,
+    "bandBias": 0.15
+  },
+  "metrics": {
+    "train": {
+      "n": 90,
+      "top1": 0.5667,
+      "top5": 0.9,
+      "logLik": -1.6276,
+      "entropy": 3.1867
+    },
+    "val": {
+      "n": 1500,
+      "top1": 0.898,
+      "top5": 1,
+      "logLik": -0.997,
+      "entropy": 2.7274
+    },
+    "oodTrain": {
+      "n": 2500,
+      "recall": 0.5206,
+      "jaccard": 0.3562,
+      "exact": 0,
+      "perStage": {
+        "N=1": {
+          "n": 500,
+          "recall": 0.3766,
+          "jaccard": 0.2397,
+          "exact": 0
+        },
+        "N=3": {
+          "n": 500,
+          "recall": 0.4336,
+          "jaccard": 0.2833,
+          "exact": 0
+        },
+        "N=5": {
+          "n": 500,
+          "recall": 0.5088,
+          "jaccard": 0.3415,
+          "exact": 0
+        },
+        "N=8": {
+          "n": 500,
+          "recall": 0.608,
+          "jaccard": 0.4254,
+          "exact": 0
+        },
+        "N=12": {
+          "n": 500,
+          "recall": 0.6762,
+          "jaccard": 0.491,
+          "exact": 0
+        }
+      }
+    },
+    "oodVal": {
+      "n": 1250,
+      "recall": 0.5062,
+      "jaccard": 0.3449,
+      "exact": 0,
+      "perStage": {
+        "N=1": {
+          "n": 250,
+          "recall": 0.3678,
+          "jaccard": 0.2341,
+          "exact": 0
+        },
+        "N=3": {
+          "n": 250,
+          "recall": 0.4227,
+          "jaccard": 0.2757,
+          "exact": 0
+        },
+        "N=5": {
+          "n": 250,
+          "recall": 0.4935,
+          "jaccard": 0.3305,
+          "exact": 0
+        },
+        "N=8": {
+          "n": 250,
+          "recall": 0.5903,
+          "jaccard": 0.4106,
+          "exact": 0
+        },
+        "N=12": {
+          "n": 250,
+          "recall": 0.6567,
+          "jaccard": 0.4738,
+          "exact": 0
+        }
+      }
+    }
+  },
+  "notes": "v7.2：后验校准 + 高置信锚定整局牌组 + 同职业牌频/共现/曲线牌型先验 + 期望副本最大余数分配；truth 仅作标签，特征全部来自公开观测。样本量有限，参数仅作先验缩放，不代表天梯真实胜率。"
+}

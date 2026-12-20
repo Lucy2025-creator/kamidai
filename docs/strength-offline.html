@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KAMIDAI 模型强度总览 / Strength</title>
+  <style>
+:root {
+  --bg: #17141f;
+  --panel: #221d2e;
+  --panel-2: #2b2438;
+  --line: #3a3150;
+  --text: #ece7f5;
+  --muted: #9c93b5;
+  --gold: #e8b64c;
+  --blue: #5aa9e6;
+  --red: #e06c6c;
+  --green: #6fc98a;
+  --purple: #a98ce0;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.topbar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: linear-gradient(180deg, #2a2338, #1d1928);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 20;
+}
+
+.brand { display: flex; gap: 12px; align-items: center; }
+.logo {
+  font-size: 28px; color: var(--gold);
+  width: 44px; height: 44px; display: grid; place-items: center;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+}
+.brand h1 { margin: 0; font-size: 17px; letter-spacing: 0.5px; }
+.brand .sub { color: var(--muted); font-size: 12px; }
+
+.topbar-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.strength-entry {
+  color: var(--gold); text-decoration: none; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--gold); border-radius: 8px; padding: 6px 12px;
+  background: var(--panel-2); white-space: nowrap;
+}
+.strength-entry:hover { background: var(--panel); }
+.switch { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; }
+.switch input { accent-color: var(--gold); }
+
+select, button {
+  background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 10px; font-size: 12px; cursor: pointer;
+}
+button:hover { border-color: var(--gold); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 1.25fr) minmax(300px, 1fr);
+  grid-template-areas:
+    "board decision"
+    "board metrics";
+  gap: 14px; padding: 14px 18px;
+  max-width: 1500px; margin: 0 auto;
+}
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px;
+  min-width: 0;
+}
+.board-panel { grid-area: board; }
+.decision-panel { grid-area: decision; }
+.metrics-panel { grid-area: metrics; }
+
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.panel-head h2 { margin: 0; font-size: 15px; }
+.subhead { margin: 14px 0 8px; font-size: 13px; color: var(--gold); }
+.subhead::before { content: "▸ "; }
+
+.badge {
+  background: var(--panel-2); border: 1px solid var(--line);
+  color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 11px;
+}
+.badge.live { color: var(--green); border-color: var(--green); }
+
+/* ---- 棋盘 ---- */
+.hero-row {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; padding: 6px 4px;
+}
+.hero-card { display: flex; gap: 10px; align-items: center; }
+.hero-portrait {
+  width: 46px; height: 46px; border-radius: 10px;
+  background: var(--panel-2); border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 20px; color: var(--gold);
+}
+.hero-name { font-weight: 600; }
+.hero-hp { display: flex; gap: 8px; align-items: center; margin-top: 2px; }
+.hp { color: var(--red); font-weight: 700; font-size: 15px; }
+.armor { color: var(--blue); font-size: 12px; }
+.hero-side { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.mana { font-variant-numeric: tabular-nums; color: var(--blue); font-weight: 600; }
+.weapon, .location {
+  font-size: 11px; background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 6px; padding: 2px 8px; color: var(--gold);
+}
+.secrets { display: flex; gap: 4px; flex-wrap: wrap; }
+.secrets .secret {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--purple); color: #fff; font-size: 10px;
+  display: grid; place-items: center;
+}
+
+.board {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  min-height: 86px; padding: 6px 2px;
+  border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line);
+}
+.minion {
+  width: 74px; min-height: 78px;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 6px; display: flex; flex-direction: column; gap: 4px;
+  position: relative;
+}
+.minion .m-name { font-size: 11px; line-height: 1.25; min-height: 28px; }
+.minion .m-kw { font-size: 9px; color: var(--purple); }
+.minion .m-stat {
+  margin-top: auto; display: flex; justify-content: space-between;
+  font-weight: 700;
+}
+.minion .m-atk { color: var(--gold); }
+.minion .m-hp { color: var(--red); }
+.minion.side-enemy { opacity: 0.92; }
+.minion.highlight { outline: 2px solid var(--gold); }
+
+.board-divider {
+  text-align: center; color: var(--muted); font-size: 11px; padding: 4px 0;
+}
+
+.hand-row { margin-top: 8px; }
+.hand-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.hand { display: flex; flex-wrap: wrap; gap: 6px; min-height: 62px; }
+.hand-card {
+  width: 62px; min-height: 58px;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 5px; display: flex; flex-direction: column; gap: 3px;
+}
+.hand-card .h-cost {
+  position: absolute; margin: -5px 0 0 -5px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--blue); color: #fff; font-size: 11px; font-weight: 700;
+  display: grid; place-items: center;
+}
+.hand-card .h-name { font-size: 10px; line-height: 1.2; }
+.hand-card.back {
+  background: repeating-linear-gradient(135deg, #332b45 0 6px, #2a2338 6px 12px);
+  border-color: var(--line);
+}
+
+.action-log {
+  margin-top: 10px; max-height: 130px; overflow-y: auto;
+  background: #14111c; border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 10px; font-size: 12px; line-height: 1.7;
+}
+.action-log .log-line { border-bottom: 1px dotted var(--line); }
+.action-log .log-line:last-child { border-bottom: none; }
+.log-side-player { color: var(--green); }
+.log-side-enemy { color: var(--red); }
+
+/* ---- 决策 ---- */
+.decision-summary {
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px;
+}
+.decision-summary .chosen { font-weight: 600; color: var(--gold); }
+.decision-summary .reason { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.muted { color: var(--muted); }
+
+.cand-table { display: flex; flex-direction: column; gap: 4px; }
+.cand-row {
+  display: grid; grid-template-columns: 1.7fr 0.8fr 0.8fr 0.7fr 0.7fr;
+  gap: 6px; font-size: 11px; padding: 6px 8px;
+  background: var(--panel-2); border-radius: 8px;
+}
+.cand-row.head { color: var(--muted); background: transparent; font-size: 10px; }
+.cand-row.best { outline: 1px solid var(--gold); }
+.cand-row .c-text { line-height: 1.25; }
+.cand-row .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.intel-box {
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.intel-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.intel-row .i-name { flex: 1; }
+.intel-bar {
+  height: 8px; border-radius: 4px; background: #14111c; overflow: hidden; min-width: 90px;
+}
+.intel-bar i { display: block; height: 100%; background: var(--purple); }
+.intel-threats { font-size: 11px; color: var(--muted); }
+
+/* ---- 指标 ---- */
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px;
+}
+.metric {
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px;
+}
+.metric .m-label { font-size: 11px; color: var(--muted); }
+.metric .m-value { font-size: 19px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.metric .m-foot { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.chart-card {
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px;
+}
+.chart-card h3 { margin: 0 0 8px; font-size: 12px; color: var(--gold); }
+canvas { width: 100%; height: 180px; display: block; }
+
+.replay-controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin-top: 12px; padding: 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+}
+.replay-controls input[type="range"] { flex: 1; accent-color: var(--gold); }
+#replayPos { color: var(--muted); font-size: 12px; }
+
+.replay-history { display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow: auto; }
+.replay-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  width: 100%; text-align: left; background: var(--panel-2); color: var(--text);
+  border: 1px solid transparent; border-radius: 8px; padding: 6px 8px; font-size: 11px; cursor: pointer;
+}
+.replay-item:hover { border-color: var(--line); }
+.replay-item.active { border-color: var(--gold); }
+.replay-item .r-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.replay-item .r-meta { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.footer {
+  text-align: center; color: var(--muted); font-size: 11px; padding: 14px 0 22px;
+}
+.footer code { color: var(--purple); }
+
+/* ---- 卡牌 / 词条 / 弹窗 ---- */
+.counts { display: flex; gap: 8px; font-size: 10px; color: var(--muted); }
+.m-art, .h-art {
+  width: 100%; height: 44px; object-fit: cover; border-radius: 6px; background: #14111c;
+}
+.hand-card .h-art { height: 34px; }
+.kw {
+  display: inline-block; font-size: 9px; color: var(--purple);
+  border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin: 1px 1px 0 0;
+}
+.minion.can-attack { border-color: #4a6a4a; }
+.minion.restrained { opacity: 0.75; }
+.chosen-card { margin-top: 10px; }
+.cand-row .stoch { color: var(--muted); }
+.i-arche { color: var(--muted); font-style: normal; font-size: 10px; margin-left: 6px; }
+.reason.note { color: var(--gold); }
+
+.modal {
+  position: fixed; inset: 0; background: rgba(10, 8, 16, 0.72);
+  display: grid; place-items: center; z-index: 50; padding: 16px;
+}
+.modal-card {
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px;
+  max-width: 340px; width: 100%; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.modal-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; background: #14111c; }
+.modal-body .m-title { font-size: 16px; font-weight: 700; color: var(--gold); }
+.modal-body .m-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.modal-body .m-text { font-size: 12px; line-height: 1.6; color: var(--text); }
+.modal-card button { align-self: flex-end; }
+
+/* ---- 移动端 ---- */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "board" "decision" "metrics";
+    padding: 10px;
+  }
+  .charts { grid-template-columns: 1fr; }
+  .brand h1 { font-size: 15px; }
+  .minion { width: 64px; }
+  .cand-row { grid-template-columns: 1.6fr 0.8fr 0.8fr 0.7fr 0.7fr; font-size: 10px; }
+  .cand-row .stoch { display: inline; }
+}
+/* ---- v7.1 / v8 SoloStone 100M + 开源对手 + 卡组理解力 ---- */
+.v71-extras { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 12px; }
+.progress-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.progress-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.progress-head h3 { font-size: 13px; color: var(--gold); margin: 0; }
+.progress-track { height: 10px; background: #1b1725; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.progress-track i { display: block; height: 100%; background: linear-gradient(90deg, #5aa9e6, #a98ce0); border-radius: 999px; transition: width .4s ease; }
+.progress-stats { margin-top: 8px; font-size: 11px; line-height: 1.7; color: var(--muted); }
+.progress-stats b { color: var(--text); font-weight: 600; }
+.v71-two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+.mini-table { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 11px; line-height: 1.7; }
+.mini-row { display: grid; grid-template-columns: 1.2fr .6fr .6fr .8fr 1fr; gap: 6px; padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,.06); align-items: center; }
+.mini-row:last-child { border-bottom: 0; }
+.mini-row.head { color: var(--muted); font-size: 10px; }
+.mini-row .ok { color: #6fc98a; }
+.mini-row .bad { color: #e06c6c; }
+.mini-kv { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.mini-kv span b { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) {
+  .v71-two-col { grid-template-columns: 1fr; }
+  .mini-row { grid-template-columns: 1.2fr .6fr .6fr .8fr 1fr; font-size: 10px; }
+}
+
+/* KAMIDAI 模型强度总览 · 深色监控面板协调风格 */
+
+.strength-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 18px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.back-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--panel-2);
+}
+.back-link:hover { border-color: var(--gold); }
+
+/* ---- 概览卡片 ---- */
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.ov-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.ov-card.deployed { border-color: var(--blue); }
+.ov-card.highest { border-color: var(--gold); }
+.ov-card .k { color: var(--muted); font-size: 12px; }
+.ov-card .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+.ov-card .sub { color: var(--muted); font-size: 11px; margin-top: 4px; line-height: 1.5; }
+.ov-card .tag {
+  display: inline-block; margin-left: 6px; font-size: 10px; color: var(--gold);
+  border: 1px solid var(--gold); border-radius: 999px; padding: 1px 8px;
+}
+
+.gate-rows { display: flex; flex-direction: column; gap: 8px; }
+.gate-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 130px 90px;
+  gap: 10px; align-items: center;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+}
+.gate-row .opp { font-weight: 600; }
+.gate-row .wr { font-variant-numeric: tabular-nums; }
+.gate-row .ci { color: var(--muted); font-size: 11px; }
+.gate-pass { color: var(--green); }
+.gate-fail { color: var(--red); }
+
+/* ---- 表格 ---- */
+.table-scroll { overflow-x: auto; }
+.strength-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.strength-table th, .strength-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: middle;
+}
+.strength-table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.strength-table td.num, .strength-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.node-name { font-weight: 600; }
+.node-kind { color: var(--muted); font-size: 11px; }
+.elo-bar { position: relative; height: 8px; background: var(--panel); border-radius: 6px; overflow: hidden; min-width: 80px; }
+.elo-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold); border-radius: 6px; }
+.ci-text { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.src-text { color: var(--muted); font-size: 11px; max-width: 220px; }
+.note-text { color: var(--muted); font-size: 11px; max-width: 260px; }
+
+/* ---- 热力图 ---- */
+.heatmap td.cell { text-align: center; padding: 10px 8px; border-radius: 8px; }
+.cell .wr { font-weight: 700; font-size: 13px; }
+.cell .ci { color: rgba(236,231,245,0.72); font-size: 10px; }
+.cell .gn { color: rgba(236,231,245,0.6); font-size: 10px; }
+
+/* ---- 分项条形图 ---- */
+.opp-bars { display: flex; flex-direction: column; gap: 14px; }
+.opp-block h3 { margin: 0 0 8px; font-size: 13px; color: var(--gold); }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 150px; gap: 10px; align-items: center; margin: 6px 0; }
+.bar-row .label { font-size: 12px; }
+.bar-track { position: relative; height: 18px; background: var(--panel-2); border-radius: 8px; border: 1px solid var(--line); }
+.bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; }
+.bar-fill.deployed { background: var(--blue); }
+.bar-fill.highest { background: var(--gold); }
+.bar-ci { position: absolute; top: -3px; bottom: -3px; border-left: 1px solid var(--text); border-right: 1px solid var(--text); opacity: 0.85; }
+.bar-value { font-size: 12px; font-variant-numeric: tabular-nums; }
+.bar-value .ci { color: var(--muted); font-size: 10px; }
+.legend { display: flex; gap: 14px; margin-bottom: 10px; font-size: 11px; color: var(--muted); }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 5px; vertical-align: -1px; }
+
+/* ---- 演进曲线 ---- */
+.chart-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+#evolutionChart { width: 100%; height: auto; display: block; }
+
+/* ---- 两栏 ---- */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.solo-panel, .deck-panel { display: flex; flex-direction: column; gap: 10px; }
+.metric-line { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.metric-line .k { color: var(--muted); }
+.metric-line .v { font-variant-numeric: tabular-nums; font-weight: 600; }
+.progress-track { height: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.progress-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--gold)); }
+.deck-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.deck-cell { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.deck-cell .k { color: var(--muted); font-size: 11px; }
+.deck-cell .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+
+/* ---- 局限 ---- */
+.limitations .note-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.limitations .note-list li { margin: 4px 0; }
+
+.muted { color: var(--muted); }
+
+/* ---- 移动端 ---- */
+@media (max-width: 760px) {
+  .strength-wrap { padding: 10px 12px; gap: 10px; }
+  .two-col { grid-template-columns: 1fr; }
+  .gate-row { grid-template-columns: 70px 1fr 80px; }
+  .gate-row .ci { display: none; }
+  .bar-row { grid-template-columns: 96px 1fr 110px; }
+  .overview-cards { grid-template-columns: 1fr; }
+  .strength-table { min-width: 560px; }
+}
+
+</style>
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⛨</span>
+      <div>
+        <h1>模型强度总览 / Strength</h1>
+        <span class="sub">SoloStone 真实规则 · Bradley-Terry / Elo · 胜率矩阵 · 版本演进 · 100M 进度 · 卡组理解力</span>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <span class="badge">离线快照</span>
+      <span id="metaBadge" class="badge">加载中…</span>
+    </div>
+  </header>
+
+  <main class="strength-wrap">
+    <!-- 部署版 / 最高版本 概览卡片 -->
+    <section class="panel" id="overviewPanel">
+      <div class="panel-head">
+        <h2>当前部署模型 vs 评测最高版本</h2>
+        <span id="gateBadge" class="badge">-</span>
+      </div>
+      <div class="overview-cards" id="overviewCards"></div>
+      <div class="gate-rows" id="gateRows"></div>
+    </section>
+
+    <!-- Elo 排行榜 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Elo 排行榜（模型版本与内置 bot 同表）</h2>
+        <span class="badge" id="anchorBadge">-</span>
+      </div>
+      <div class="table-scroll">
+        <table id="eloTable" class="strength-table">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>节点</th>
+              <th>类型</th>
+              <th class="num">Elo</th>
+              <th>95% CI</th>
+              <th class="num">对局数</th>
+              <th>来源 / 引擎</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 胜率矩阵热力图 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>胜率矩阵热力图（行=模型版本，列=内置 bot）</h2>
+        <span class="badge">格内：胜率 · CI · 局数</span>
+      </div>
+      <div class="table-scroll">
+        <table id="matrixTable" class="strength-table heatmap">
+          <thead><tr id="matrixHead"></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 各对手分项胜率 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>各对手分项胜率（v6.5 部署版 vs 评测最高版本，含 95% CI）</h2>
+      </div>
+      <div id="opponentBars" class="opp-bars"></div>
+    </section>
+
+    <!-- 版本演进曲线 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>版本强度演进曲线</h2>
+        <span class="badge">Elo · 95% CI 带</span>
+      </div>
+      <div class="chart-card">
+        <canvas id="evolutionChart" width="1100" height="320"></canvas>
+      </div>
+      <div id="evolutionTable" class="table-scroll"></div>
+    </section>
+
+    <!-- 100M 进度 + 卡组理解力 -->
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head"><h2>SoloStone 隐藏信息训练 · 100M</h2></div>
+        <div id="soloPanel" class="solo-panel"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>卡组理解力指标</h2></div>
+        <div id="deckPanel" class="deck-panel"></div>
+      </section>
+    </div>
+
+    <!-- 局限脚注 -->
+    <section class="panel limitations">
+      <div class="panel-head"><h2>方法与局限</h2></div>
+      <ul id="limitationsList" class="note-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>KAMIDAI monitor · 端口 5190 · 强度数据来自真实 SoloStone/HsBench 对局结果文件</span>
+  </footer>
+
+  <script>
+window.__STRENGTH__ = {"schema":1,"generatedAt":"2026-12-20T09:06:09.935Z","anchor":{"node":"random","elo":1000},"method":"Bradley-Terry MLE (MM) + Hessian/Wald 95% CI，锚定 random=1000","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","deployed":{"version":"v6.5","weightsTrainedAt":"2026-12-18T18:44:52.207Z","weightsFile":"src/v5/expert-weights.js (deployed v6.5)","gate":{"version":"v6.5","allPass":true,"rows":[{"opponent":"random","pass":true,"reason":"胜率 >0.5 且 CI 下界 >0.5、无桥接失败","winrate":0.9941,"ciLower":0.9873,"ciUpper":0.9973,"games":1024},{"opponent":"greedy","pass":true,"reason":"胜率 >0.5 且 CI 下界 >0.5、无桥接失败","winrate":0.8965,"ciLower":0.8763,"ciUpper":0.9137,"games":1024},{"opponent":"score","pass":true,"reason":"胜率 >0.5 且 CI 下界 >0.5、无桥接失败","winrate":0.5439,"ciLower":0.5133,"ciUpper":0.5742,"games":1024},{"opponent":"mcts","pass":true,"reason":"胜率 >0.5 且 CI 下界 >0.5、无桥接失败","winrate":0.8252,"ciLower":0.8007,"ciUpper":0.8472,"games":1024}]}},"highestVersion":{"id":"v6.4","elo":1045.8,"eloLower":1031.8,"eloUpper":1059.7},"nodes":[{"id":"v6.4","label":"v6.4（模型）","kind":"version","elo":1045.8,"eloLower":1031.8,"eloUpper":1059.7,"seElo":7.1,"beta":0.263564,"games":4096,"wins":3448.5,"losses":647.5,"draws":0,"source":"training\\v72\\strength\\solo-v6.4-random.json","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","dim":16,"note":"v6.4 为 16 维旧权重：当前 20 维特征下缺失权重按现有 positionLogit 行为补 0，并非原生 20 维口径。"},{"id":"v6.5","label":"v6.5（模型）","kind":"version","elo":1041.6,"eloLower":1027.7,"eloUpper":1055.5,"seElo":7.1,"beta":0.23934,"games":4096,"wins":3338,"losses":758,"draws":0,"source":"training\\v71\\eval\\hsbench-random.json","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","dim":null,"note":null},{"id":"v6.6","label":"v6.6（模型）","kind":"version","elo":1042,"eloLower":1028.1,"eloUpper":1055.9,"seElo":7.1,"beta":0.241783,"games":4096,"wins":3349,"losses":747,"draws":0,"source":"training\\v72\\strength\\solo-v6.6-random.json","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","dim":20,"note":"20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"},{"id":"v7.0","label":"v7.0（模型）","kind":"version","elo":1041.5,"eloLower":1027.6,"eloUpper":1055.4,"seElo":7.1,"beta":0.238895,"games":4096,"wins":3336,"losses":760,"draws":0,"source":"training\\v72\\strength\\solo-v7.0-random.json","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","dim":20,"note":"20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"},{"id":"v7.1","label":"v7.1（模型）","kind":"version","elo":1040.1,"eloLower":1026.2,"eloUpper":1054,"seElo":7.1,"beta":0.230733,"games":4096,"wins":3299.5,"losses":796.5,"draws":0,"source":"training\\v72\\strength\\solo-v7.1-random.json","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","dim":20,"note":"20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"},{"id":"random","label":"random（内置 bot）","kind":"bot","elo":1000,"eloLower":1000,"eloUpper":1000,"seElo":0,"beta":0,"games":5120,"wins":24,"losses":5096,"draws":0,"source":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","dim":null,"note":null},{"id":"greedy","label":"greedy（内置 bot）","kind":"bot","elo":853,"eloLower":838.5,"eloUpper":867.6,"seElo":7.4,"beta":-0.846098,"games":5120,"wins":553,"losses":4567,"draws":0,"source":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","dim":null,"note":null},{"id":"score","label":"score（内置 bot）","kind":"bot","elo":1003.7,"eloLower":990.2,"eloUpper":1017.3,"seElo":6.9,"beta":0.021377,"games":5120,"wins":2326.5,"losses":2793.5,"draws":0,"source":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","dim":null,"note":null},{"id":"mcts","label":"mcts（内置 bot）","kind":"bot","elo":890.8,"eloLower":876.7,"eloUpper":905,"seElo":7.2,"beta":-0.628361,"games":5120,"wins":805.5,"losses":4314.5,"draws":0,"source":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","engine":"SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）","dim":null,"note":null}],"matrix":{"v6.4":{"random":{"games":1024,"wins":1021,"losses":3,"draws":0,"winrate":0.9971,"ciLower":0.9914,"ciUpper":0.999,"seedStart":10000,"failures":0,"source":"training\\v72\\strength\\solo-v6.4-random.json"},"greedy":{"games":1024,"wins":940,"losses":84,"draws":0,"winrate":0.918,"ciLower":0.8996,"ciUpper":0.9333,"seedStart":10000,"failures":0,"source":"training\\v72\\strength\\solo-v6.4-greedy.json"},"score":{"games":1024,"wins":604,"losses":419,"draws":1,"winrate":0.5903,"ciLower":0.5599,"ciUpper":0.6201,"seedStart":10000,"failures":0,"source":"training\\v72\\strength\\solo-v6.4-score.json"},"mcts":{"games":1024,"wins":883,"losses":141,"draws":0,"winrate":0.8623,"ciLower":0.8398,"ciUpper":0.8821,"seedStart":10000,"failures":0,"source":"training\\v72\\strength\\solo-v6.4-mcts.json"}},"v6.5":{"random":{"games":1024,"wins":1018,"losses":6,"draws":0,"winrate":0.9941,"ciLower":0.9873,"ciUpper":0.9973,"seedStart":0,"failures":0,"source":"training\\v71\\eval\\hsbench-random.json"},"greedy":{"games":1024,"wins":918,"losses":106,"draws":0,"winrate":0.8965,"ciLower":0.8763,"ciUpper":0.9137,"seedStart":0,"failures":0,"source":"training\\v71\\eval\\hsbench-greedy.json"},"score":{"games":1024,"wins":557,"losses":467,"draws":0,"winrate":0.5439,"ciLower":0.5133,"ciUpper":0.5742,"seedStart":0,"failures":0,"source":"training\\v71\\eval\\hsbench-score.json"},"mcts":{"games":1024,"wins":845,"losses":179,"draws":0,"winrate":0.8252,"ciLower":0.8007,"ciUpper":0.8472,"seedStart":0,"failures":0,"source":"training\\v71\\eval\\hsbench-mcts.json"}},"v6.6":{"random":{"games":1024,"wins":1018,"losses":6,"draws":0,"winrate":0.9941,"ciLower":0.9873,"ciUpper":0.9973,"seedStart":20000,"failures":0,"source":"training\\v72\\strength\\solo-v6.6-random.json"},"greedy":{"games":1024,"wins":909,"losses":115,"draws":0,"winrate":0.8877,"ciLower":0.8669,"ciUpper":0.9056,"seedStart":20000,"failures":0,"source":"training\\v72\\strength\\solo-v6.6-greedy.json"},"score":{"games":1024,"wins":556,"losses":468,"draws":0,"winrate":0.543,"ciLower":0.5124,"ciUpper":0.5733,"seedStart":20000,"failures":0,"source":"training\\v72\\strength\\solo-v6.6-score.json"},"mcts":{"games":1024,"wins":866,"losses":158,"draws":0,"winrate":0.8457,"ciLower":0.8223,"ciUpper":0.8665,"seedStart":20000,"failures":0,"source":"training\\v72\\strength\\solo-v6.6-mcts.json"}},"v7.0":{"random":{"games":1024,"wins":1023,"losses":1,"draws":0,"winrate":0.999,"ciLower":0.9945,"ciUpper":0.9998,"seedStart":30000,"failures":0,"source":"training\\v72\\strength\\solo-v7.0-random.json"},"greedy":{"games":1024,"wins":904,"losses":120,"draws":0,"winrate":0.8828,"ciLower":0.8617,"ciUpper":0.9011,"seedStart":30000,"failures":0,"source":"training\\v72\\strength\\solo-v7.0-greedy.json"},"score":{"games":1024,"wins":542,"losses":482,"draws":0,"winrate":0.5293,"ciLower":0.4987,"ciUpper":0.5597,"seedStart":30000,"failures":0,"source":"training\\v72\\strength\\solo-v7.0-score.json"},"mcts":{"games":1024,"wins":867,"losses":157,"draws":0,"winrate":0.8467,"ciLower":0.8233,"ciUpper":0.8674,"seedStart":30000,"failures":0,"source":"training\\v72\\strength\\solo-v7.0-mcts.json"}},"v7.1":{"random":{"games":1024,"wins":1016,"losses":8,"draws":0,"winrate":0.9922,"ciLower":0.9847,"ciUpper":0.996,"seedStart":40000,"failures":0,"source":"training\\v72\\strength\\solo-v7.1-random.json"},"greedy":{"games":1024,"wins":896,"losses":128,"draws":0,"winrate":0.875,"ciLower":0.8533,"ciUpper":0.8939,"seedStart":40000,"failures":0,"source":"training\\v72\\strength\\solo-v7.1-greedy.json"},"score":{"games":1024,"wins":534,"losses":490,"draws":0,"winrate":0.5215,"ciLower":0.4909,"ciUpper":0.5519,"seedStart":40000,"failures":0,"source":"training\\v72\\strength\\solo-v7.1-score.json"},"mcts":{"games":1024,"wins":853,"losses":170,"draws":1,"winrate":0.8335,"ciLower":0.8094,"ciUpper":0.8551,"seedStart":40000,"failures":0,"source":"training\\v72\\strength\\solo-v7.1-mcts.json"}}},"evolution":[{"version":"v6.4","elo":1045.8,"eloLower":1031.8,"eloUpper":1059.7,"meanWinrate":0.841919,"meanCiLower":0.830427,"meanCiUpper":0.85277,"games":4096,"wins":3448.5,"perOpponent":{"random":{"games":1024,"winrate":0.9971,"ciLower":0.9914,"ciUpper":0.999},"greedy":{"games":1024,"winrate":0.918,"ciLower":0.8996,"ciUpper":0.9333},"score":{"games":1024,"winrate":0.5903,"ciLower":0.5599,"ciUpper":0.6201},"mcts":{"games":1024,"winrate":0.8623,"ciLower":0.8398,"ciUpper":0.8821}},"weightsTrainedAt":"2026-12-18T16:45:19.260Z","weightsDim":16,"note":"v6.4 为 16 维旧权重：当前 20 维特征下缺失权重按现有 positionLogit 行为补 0，并非原生 20 维口径。"},{"version":"v6.5","elo":1041.6,"eloLower":1027.7,"eloUpper":1055.5,"meanWinrate":0.814941,"meanCiLower":0.802755,"meanCiUpper":0.826537,"games":4096,"wins":3338,"perOpponent":{"random":{"games":1024,"winrate":0.9941,"ciLower":0.9873,"ciUpper":0.9973},"greedy":{"games":1024,"winrate":0.8965,"ciLower":0.8763,"ciUpper":0.9137},"score":{"games":1024,"winrate":0.5439,"ciLower":0.5133,"ciUpper":0.5742},"mcts":{"games":1024,"winrate":0.8252,"ciLower":0.8007,"ciUpper":0.8472}},"weightsTrainedAt":"2026-12-18T18:44:52.207Z","weightsDim":null,"note":null},{"version":"v6.6","elo":1042,"eloLower":1028.1,"eloUpper":1055.9,"meanWinrate":0.817627,"meanCiLower":0.805505,"meanCiUpper":0.829153,"games":4096,"wins":3349,"perOpponent":{"random":{"games":1024,"winrate":0.9941,"ciLower":0.9873,"ciUpper":0.9973},"greedy":{"games":1024,"winrate":0.8877,"ciLower":0.8669,"ciUpper":0.9056},"score":{"games":1024,"winrate":0.543,"ciLower":0.5124,"ciUpper":0.5733},"mcts":{"games":1024,"winrate":0.8457,"ciLower":0.8223,"ciUpper":0.8665}},"weightsTrainedAt":"2026-12-19T17:39:59.720Z","weightsDim":20,"note":"20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"},{"version":"v7.0","elo":1041.5,"eloLower":1027.6,"eloUpper":1055.4,"meanWinrate":0.814453,"meanCiLower":0.802255,"meanCiUpper":0.826062,"games":4096,"wins":3336,"perOpponent":{"random":{"games":1024,"winrate":0.999,"ciLower":0.9945,"ciUpper":0.9998},"greedy":{"games":1024,"winrate":0.8828,"ciLower":0.8617,"ciUpper":0.9011},"score":{"games":1024,"winrate":0.5293,"ciLower":0.4987,"ciUpper":0.5597},"mcts":{"games":1024,"winrate":0.8467,"ciLower":0.8233,"ciUpper":0.8674}},"weightsTrainedAt":"2026-12-19T19:59:58.147Z","weightsDim":20,"note":"20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"},{"version":"v7.1","elo":1040.1,"eloLower":1026.2,"eloUpper":1054,"meanWinrate":0.805542,"meanCiLower":0.793137,"meanCiUpper":0.817374,"games":4096,"wins":3299.5,"perOpponent":{"random":{"games":1024,"winrate":0.9922,"ciLower":0.9847,"ciUpper":0.996},"greedy":{"games":1024,"winrate":0.875,"ciLower":0.8533,"ciUpper":0.8939},"score":{"games":1024,"winrate":0.5215,"ciLower":0.4909,"ciUpper":0.5519},"mcts":{"games":1024,"winrate":0.8335,"ciLower":0.8094,"ciUpper":0.8551}},"weightsTrainedAt":"2026-12-20T05:17:49.918Z","weightsDim":20,"note":"20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"}],"vsDeployed":{"v6.4":{"diff":0.026978,"z":3.2383,"p":0.000758,"significant":true,"gamesA":4096,"scoreA":3448.5,"gamesB":4096,"scoreB":3338,"note":"合并胜率差异在 0.05 水平显著（指示性，对手池相同、对局相关）"},"v6.5":{"diff":0,"z":0,"p":1,"significant":false,"note":"部署版本本身"},"v6.6":{"diff":0.002686,"z":0.3138,"p":0.565849,"significant":false,"gamesA":4096,"scoreA":3349,"gamesB":4096,"scoreB":3338,"note":"合并胜率差异未达 0.05 显著水平"},"v7.0":{"diff":-0.000488,"z":-0.0569,"p":0.712806,"significant":false,"gamesA":4096,"scoreA":3336,"gamesB":4096,"scoreB":3338,"note":"合并胜率差异未达 0.05 显著水平"},"v7.1":{"diff":-0.009399,"z":-1.0848,"p":0.206377,"significant":false,"gamesA":4096,"scoreA":3299.5,"gamesB":4096,"scoreB":3338,"note":"合并胜率差异未达 0.05 显著水平"}},"solo100m":{"available":true,"targetGames":100000000,"totalGames":28001000,"percent":28.001,"gamesPerSec":3846.894,"processes":3,"workers":4,"failures":0,"etaSec":18724,"etaHuman":"5h 12m","updatedAt":"2026-12-20T09:06:08.278Z","source":"training/v71/solo/status.json","note":"SoloStone/HsSim/SabberStoneCore 隐藏信息对局；policy 为驱动策略，不是最终模型；样本口径：决策=actions 之和，局面=turns 之和。"},"deck":{"available":true,"source":"training\\v72\\deck\\eval.json","generatedAt":"2026-12-20T08:33:43.366Z","model":{"version":"v72-deck","trainedAt":"2026-12-20T08:17:22.041Z","nSamples":17504},"counts":{"solo":17384,"legacy":3100,"legacyWithTruth":80,"selfSupervised":3020,"engine":36,"variants":24,"library":17494,"ood":30,"heldOutDecks":62,"originalLibrary":30,"originalOod":17494,"originalHeldOut":62,"dbTotal":441,"scored":17500},"library":{"revealPoint":"N=12","top1":0.9939,"top5":0.9999,"recall":0.998,"jaccard":0.9968,"predRecall":0.9945,"predJaccard":0.991,"predAccuracy":0.9821,"strictRecall":0.9925,"strictJaccard":0.9895,"entropy":0.8432},"ood":{"revealPoint":"N=12","top1":0,"top5":0,"recall":0.2985,"jaccard":0.1407,"predRecall":0.6663,"predJaccard":0.4841,"predAccuracy":0,"strictRecall":0.5256,"strictJaccard":0.3227,"entropy":4.711},"oodN3":{"revealPoint":"N=3","top1":0,"top5":0,"recall":0.1554,"jaccard":0.0737,"predRecall":0.4321,"predJaccard":0.2834,"predAccuracy":0,"strictRecall":0.2094,"strictJaccard":0.1175,"entropy":4.9476},"legacyLibrary":{"revealPoint":"N=12","top1":0.7,"top5":0.9667,"recall":0.9649,"jaccard":0.9385,"predRecall":0.9191,"predJaccard":0.8207,"predAccuracy":0.0667,"strictRecall":0.9178,"strictJaccard":0.8188,"entropy":1.7427},"overall":{"revealPoint":"N=12","top1":0.9922,"top5":0.9982,"recall":0.9967,"jaccard":0.9953,"predRecall":0.9932,"predJaccard":0.9896,"predAccuracy":0.9804,"strictRecall":0.9912,"strictJaccard":0.9881,"entropy":0.8493},"note":"库内/新库 Top-1 与 30 张一致率来自新 441 库口径（17,494 条样本全部来自 8 套固定 Solo 模板，存在重复模板抬高，不代表全职业泛化）；泛化重点看旧 433 holdout OOD（n=17,494）：N=3 Jaccard 0.2834（≥0.25 达标）、N=12 Jaccard 0.4841、strict 0.3227、30 张完全一致率 0（真值模板被排除）。旧库内 n=30 的 N=12 30 张完全一致率 0.0667（v7.1 为 0）。","timing":{"samples":150,"median":0.0727,"p95":0.1246,"max":1.315},"gap":{"beliefWinrate":0.5833,"oracleWinrate":0.8542,"randomWinrate":0.6597,"gapOracleBelief":0.2709,"inferenceValue":-0.0764},"method":{"top1":"真实 deckId 出现在后验第 1 位（library 有效）","top5":"真实 deckId 出现在后验前 5 位（library 有效）","entropy":"-Σ p·log2 p（bits，全部候选卡组）","accuracy":"top-1 与真实 deckId 完全一致的比例","recall":"真实牌组独有卡牌被 top-1 库内候选牌组包含的 card-level 召回","jaccard":"真实牌组与 top-1 库内候选牌组独有卡牌集合的 Jaccard","predRecall":"v7.2 完整 30 张预测牌组（高置信锚定 × 后验模板混合 × 同职业先验混合）的 card-level 召回","predJaccard":"真实牌组与完整预测牌组独有卡牌集合的 Jaccard","predAccuracy":"完整预测牌组多重集与真实牌组完全一致的比例","strictRecall":"严格 ID（canonId）口径的完整预测召回","strictJaccard":"严格 ID（canonId）口径的完整预测 Jaccard","gapOracleBelief":"oracle 全知推演胜率 − 公开后验推演胜率","inferenceValue":"公开后验推演胜率 − 随机先验推演胜率","caliber":"新库口径=当前 DECK_DB 命中；旧口径=433 库签名快照命中；两口径分列，新入库样本不计入旧口径 OOD","ood":"留出牌组 + 合法变体 + 未匹配 obs；OOD 批次后验候选排除留出牌组","customDeck":"自定义卡组画像完整率/曲线类型正确率/协同缺口自洽率/建议合法率/分析耗时"}},"rawFiles":["training\\v72\\strength\\solo-v6.4-random.json","training\\v72\\strength\\solo-v6.4-greedy.json","training\\v72\\strength\\solo-v6.4-score.json","training\\v72\\strength\\solo-v6.4-mcts.json","training\\v71\\eval\\hsbench-random.json","training\\v71\\eval\\hsbench-greedy.json","training\\v71\\eval\\hsbench-score.json","training\\v71\\eval\\hsbench-mcts.json","training\\v72\\strength\\solo-v6.6-random.json","training\\v72\\strength\\solo-v6.6-greedy.json","training\\v72\\strength\\solo-v6.6-score.json","training\\v72\\strength\\solo-v6.6-mcts.json","training\\v72\\strength\\solo-v7.0-random.json","training\\v72\\strength\\solo-v7.0-greedy.json","training\\v72\\strength\\solo-v7.0-score.json","training\\v72\\strength\\solo-v7.0-mcts.json","training\\v72\\strength\\solo-v7.1-random.json","training\\v72\\strength\\solo-v7.1-greedy.json","training\\v72\\strength\\solo-v7.1-score.json","training\\v72\\strength\\solo-v7.1-mcts.json"],"missing":[],"limitations":["Elo/强度为有限对局下的 Bradley-Terry 近似估计；样本量不同导致 95% CI 宽度不同，不能跨版本直接当成精确排名。","当前评测只有“版本 vs 内置 bot”的对局，没有版本 vs 版本、bot vs bot 对局；版本间强弱由对同一组 bot 的表现间接推断，存在共同对手偏差。","v6.4 为 16 维旧权重：在当前 20 维特征下缺失权重按现有 positionLogit 行为补 0，并非原生 20 维口径，与 20 维版本的对比需谨慎。","v7.1 的 policyModel MLP 不被本 --weights 评测入口使用；本报告中的 v7.1 仅代表其 vModel 逻辑回归分量。","内置 bot（random/greedy/score/mcts）强度不等同于天梯真实玩家；卡组池为 8 套原版职业牌组，外推到其他牌组/环境需另行评测。","两比例 z 检验基于同一组对手、对局相关，仅作显著性指示，不替代独立头对头对局。","HearthPilot 离线权重可加载且 HP 自对弈 100 局 0 错误，但缺 KAMIDAI 状态编码/跨引擎桥接，未进行对局评估（docs/v72-hearthpilot.md），因此不进入本榜与胜率矩阵。"]};
+</script>
+<script>
+// KAMIDAI 模型强度总览 · 渲染逻辑
+// 在线：fetch /api/strength；离线快照：window.__STRENGTH__（由 strength-report.mjs 内嵌）。
+(function () {
+  'use strict';
+
+  const OPPONENTS = ['random', 'greedy', 'score', 'mcts'];
+
+  const $ = (id) => document.getElementById(id);
+  const pct = (x) => (x == null || Number.isNaN(x)) ? '-' : (x * 100).toFixed(1) + '%';
+  const f1 = (x) => (x == null || Number.isNaN(x)) ? '-' : Number(x).toFixed(1);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function heatColor(wr) {
+    // 0 → 暗红，0.5 → 暗紫，1 → 绿；返回 rgba 字符串。
+    if (wr == null) return '#2b2438';
+    const t = Math.max(0, Math.min(1, wr));
+    let r, g, b;
+    if (t < 0.5) {
+      const k = t / 0.5;
+      r = Math.round(0xe0 - (0xe0 - 0xa9) * k);
+      g = Math.round(0x6c + (0x8c - 0x6c) * k);
+      b = Math.round(0x6c + (0xe0 - 0x6c) * k);
+    } else {
+      const k = (t - 0.5) / 0.5;
+      r = Math.round(0xa9 - (0xa9 - 0x6f) * k);
+      g = Math.round(0x8c + (0xc9 - 0x8c) * k);
+      b = Math.round(0xe0 - (0xe0 - 0x8a) * k);
+    }
+    return `rgba(${r},${g},${b},0.55)`;
+  }
+
+  function renderOverview(S) {
+    const dep = S.deployed;
+    const high = S.highestVersion;
+    const gate = dep.gate;
+    $('gateBadge').textContent = gate.allPass ? '门禁全 PASS' : '门禁未全 PASS';
+    $('gateBadge').className = 'badge ' + (gate.allPass ? 'pass' : 'fail');
+
+    const cards = $('overviewCards');
+    const highIsDep = high && high.id === dep.version;
+    cards.innerHTML = `
+      <div class="ov-card deployed">
+        <div class="k">部署版本（当前线上权重）<span class="tag">DEPLOYED</span></div>
+        <div class="v">${esc(dep.version)}</div>
+        <div class="sub">权重生成：${esc(dep.weightsTrainedAt || '-')}<br>权重文件：${esc(dep.weightsFile || '-')}</div>
+      </div>
+      <div class="ov-card highest">
+        <div class="k">本次评测最高版本<span class="tag">TOP</span></div>
+        <div class="v">${esc(high ? high.id : '-')}</div>
+        <div class="sub">Elo ${f1(high && high.elo)}（95% CI [${f1(high && high.eloLower)}, ${f1(high && high.eloUpper)}]）${highIsDep ? '· 即当前部署版' : '· 与部署版不同，见排行榜'}</div>
+      </div>`;
+
+    const rows = $('gateRows');
+    rows.innerHTML = gate.rows.map((r) => `
+      <div class="gate-row">
+        <span class="opp">${esc(r.opponent)}</span>
+        <span class="wr ${r.pass ? 'gate-pass' : 'gate-fail'}">胜率 ${pct(r.winrate)} · ${r.pass ? 'PASS' : 'FAIL'}</span>
+        <span class="ci">CI [${pct(r.ciLower)}, ${pct(r.ciUpper)}] · n=${r.games}</span>
+        <span class="ci">${esc(r.reason)}</span>
+      </div>`).join('');
+  }
+
+  function renderEloTable(S) {
+    const tbody = $('eloTable').querySelector('tbody');
+    const sorted = [...S.nodes].sort((a, b) => b.elo - a.elo);
+    const eloMin = Math.min(...sorted.map((n) => n.eloLower));
+    const eloMax = Math.max(...sorted.map((n) => n.eloUpper));
+    const span = Math.max(1, eloMax - eloMin);
+    $('anchorBadge').textContent = `锚定 ${esc(S.anchor.node)} = ${S.anchor.elo} Elo`;
+
+    tbody.innerHTML = sorted.map((n, i) => {
+      const barW = Math.round(((n.elo - eloMin) / span) * 100);
+      const kind = n.kind === 'version' ? '模型版本' : '内置 bot';
+      return `
+        <tr>
+          <td class="num">${i + 1}</td>
+          <td><span class="node-name">${esc(n.id)}</span></td>
+          <td><span class="node-kind">${kind}</span></td>
+          <td class="num">
+            <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+              <span class="elo-bar"><i style="width:${barW}%"></i></span>
+              <strong>${f1(n.elo)}</strong>
+            </div>
+          </td>
+          <td class="ci-text">[${f1(n.eloLower)}, ${f1(n.eloUpper)}]</td>
+          <td class="num">${n.games}</td>
+          <td class="src-text">${esc(n.source || n.engine || '-')}</td>
+          <td class="note-text">${esc(n.note || '')}</td>
+        </tr>`;
+    }).join('');
+  }
+
+  function renderMatrix(S) {
+    const head = $('matrixHead');
+    const body = $('matrixBody');
+    head.innerHTML = '<th>版本 \\\\ 对手</th>' + OPPONENTS.map((o) => `<th class="num">${esc(o)}</th>`).join('');
+    body.innerHTML = S.evolution.map((e) => {
+      const cells = OPPONENTS.map((o) => {
+        const c = S.matrix[e.version]?.[o];
+        if (!c) return '<td class="cell muted">—</td>';
+        return `<td class="cell" style="background:${heatColor(c.winrate)}">
+          <div class="wr">${pct(c.winrate)}</div>
+          <div class="ci">[${pct(c.ciLower)}, ${pct(c.ciUpper)}]</div>
+          <div class="gn">n=${c.games}${c.failures ? ' · 失败' + c.failures : ''}</div>
+        </td>`;
+      }).join('');
+      return `<tr><td><span class="node-name">${esc(e.version)}</span></td>${cells}</tr>`;
+    }).join('');
+  }
+
+  function renderOpponentBars(S) {
+    const dep = S.deployed.version;
+    const high = S.highestVersion ? S.highestVersion.id : null;
+    const root = $('opponentBars');
+
+    const blocks = OPPONENTS.map((o) => {
+      const d = S.matrix[dep]?.[o];
+      const h = high && high !== dep ? S.matrix[high]?.[o] : null;
+      const row = (label, c, cls) => {
+        if (!c) return '';
+        const left = Math.max(0, c.ciLower * 100);
+        const right = Math.min(100, c.ciUpper * 100);
+        return `
+          <div class="bar-row">
+            <span class="label">${esc(label)}</span>
+            <div class="bar-track">
+              <div class="bar-fill ${cls}" style="width:${(c.winrate * 100).toFixed(1)}%"></div>
+              <div class="bar-ci" style="left:${left}%;width:${(right - left).toFixed(1)}%"></div>
+            </div>
+            <span class="bar-value">${pct(c.winrate)} <span class="ci">[${pct(c.ciLower)}, ${pct(c.ciUpper)}]</span></span>
+          </div>`;
+      };
+      return `<div class="opp-block">
+        <h3>对 ${esc(o)}</h3>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--blue)"></i>${esc(dep)} 部署版</span>
+          ${high && high !== dep ? `<span><i class="sw" style="background:var(--gold)"></i>${esc(high)} 最高版</span>` : ''}
+        </div>
+        ${row(dep + '（部署）', d, 'deployed')}
+        ${high && high !== dep ? row(high + '（最高）', h, 'highest') : ''}
+      </div>`;
+    }).join('');
+
+    root.innerHTML = blocks;
+  }
+
+  function renderEvolution(S) {
+    const ev = S.evolution.filter((e) => e.elo != null);
+    const canvas = $('evolutionChart');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    if (!ev.length) {
+      ctx.fillStyle = '#9c93b5';
+      ctx.font = '13px sans-serif';
+      ctx.fillText('暂无演进数据', 20, H / 2);
+      return;
+    }
+
+    const padL = 64, padR = 24, padT = 24, padB = 46;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const eloSorted = ev.flatMap((e) => [e.eloLower, e.eloUpper]);
+    let yMin = Math.min(...eloSorted), yMax = Math.max(...eloSorted);
+    const pad = (yMax - yMin) * 0.15 || 50;
+    yMin -= pad; yMax += pad;
+
+    const x = (i) => padL + (ev.length === 1 ? iw / 2 : (i / (ev.length - 1)) * iw);
+    const y = (v) => padT + ih - ((v - yMin) / (yMax - yMin)) * ih;
+
+    // 网格 + Y 轴
+    ctx.strokeStyle = '#3a3150';
+    ctx.fillStyle = '#9c93b5';
+    ctx.font = '11px sans-serif';
+    const ticks = 5;
+    for (let t = 0; t <= ticks; t++) {
+      const v = yMin + ((yMax - yMin) * t) / ticks;
+      const yy = y(v);
+      ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(W - padR, yy); ctx.stroke();
+      ctx.textAlign = 'right'; ctx.fillText(v.toFixed(0), padL - 8, yy + 4);
+    }
+
+    // CI 带
+    ctx.beginPath();
+    ev.forEach((e, i) => { i === 0 ? ctx.moveTo(x(i), y(e.eloUpper)) : ctx.lineTo(x(i), y(e.eloUpper)); });
+    for (let i = ev.length - 1; i >= 0; i--) ctx.lineTo(x(i), y(ev[i].eloLower));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(232,182,76,0.16)';
+    ctx.fill();
+
+    // 连线
+    ctx.beginPath();
+    ev.forEach((e, i) => { i === 0 ? ctx.moveTo(x(i), y(e.elo)) : ctx.lineTo(x(i), y(e.elo)); });
+    ctx.strokeStyle = '#e8b64c';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 点 + 标签
+    ev.forEach((e, i) => {
+      ctx.beginPath(); ctx.arc(x(i), y(e.elo), 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#e8b64c'; ctx.fill();
+      ctx.strokeStyle = '#17141f'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#ece7f5'; ctx.textAlign = 'center';
+      ctx.fillText(`${e.elo.toFixed(0)}`, x(i), y(e.elo) - 12);
+      ctx.fillStyle = '#9c93b5';
+      ctx.fillText(e.version, x(i), H - 18);
+    });
+
+    // 图例
+    ctx.fillStyle = '#9c93b5'; ctx.textAlign = 'left'; ctx.font = '11px sans-serif';
+    ctx.fillRect(padL, 8, 14, 4); ctx.fillText('Elo（点线）', padL + 20, 14);
+    ctx.fillStyle = 'rgba(232,182,76,0.16)'; ctx.fillRect(padL + 130, 8, 14, 4);
+    ctx.fillStyle = '#9c93b5'; ctx.fillText('95% CI 带', padL + 150, 14);
+
+    // 下方明细表
+    const tbl = $('evolutionTable');
+    tbl.innerHTML = `<table class="strength-table">
+      <thead><tr><th>版本</th><th class="num">Elo</th><th>95% CI</th><th class="num">4 bot 平均胜率</th><th>平均 CI</th><th class="num">总对局</th><th>权重时间</th></tr></thead>
+      <tbody>${ev.map((e) => `<tr>
+        <td><span class="node-name">${esc(e.version)}</span></td>
+        <td class="num">${f1(e.elo)}</td>
+        <td class="ci-text">[${f1(e.eloLower)}, ${f1(e.eloUpper)}]</td>
+        <td class="num">${pct(e.meanWinrate)}</td>
+        <td class="ci-text">[${pct(e.meanCiLower)}, ${pct(e.meanCiUpper)}]</td>
+        <td class="num">${e.games}</td>
+        <td class="src-text">${esc(e.weightsTrainedAt || '-')}</td>
+      </tr>`).join('')}</tbody></table>`;
+  }
+
+  function renderSolo(S) {
+    const s = S.solo100m;
+    const el = $('soloPanel');
+    if (!s.available) { el.innerHTML = `<p class="muted">${esc(s.note || '暂无 100M 进度数据')}</p>`; return; }
+    const pctVal = s.percent ?? 0;
+    el.innerHTML = `
+      <div class="progress-track"><i style="width:${Math.min(100, pctVal)}%"></i></div>
+      <div class="metric-line"><span class="k">累计对局</span><span class="v">${s.totalGames.toLocaleString()} / ${s.targetGames.toLocaleString()}（${pctVal}%）</span></div>
+      <div class="metric-line"><span class="k">速率</span><span class="v">${f1(s.gamesPerSec)} 局/秒</span></div>
+      <div class="metric-line"><span class="k">ETA</span><span class="v">${esc(s.etaHuman || '-')}</span></div>
+      <div class="metric-line"><span class="k">进程 × worker</span><span class="v">${esc(s.processes)} × ${esc(s.workers)}</span></div>
+      <div class="metric-line"><span class="k">失败</span><span class="v">${s.failures}</span></div>
+      <div class="metric-line"><span class="k">更新时间</span><span class="v">${esc(s.updatedAt || '-')}</span></div>
+      <div class="metric-line"><span class="k">来源</span><span class="v" style="font-weight:400">${esc(s.source || '-')}</span></div>
+      ${s.note ? `<p class="muted" style="font-size:11px;line-height:1.6">${esc(s.note)}</p>` : ''}`;
+  }
+
+  function renderDeck(S) {
+    const d = S.deck;
+    const el = $('deckPanel');
+    if (!d.available) { el.innerHTML = `<p class="muted">${esc(d.note || '暂无卡组评测数据')}</p>`; return; }
+    const lib = d.library || {}, ood = d.ood || {}, oodN3 = d.oodN3 || {}, legacyLib = d.legacyLibrary || {};
+    const cell = (k, v) => `<div class="deck-cell"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
+    el.innerHTML = `
+      <div class="metric-line"><span class="k">模型</span><span class="v">${esc(d.model.version || '-')}</span></div>
+      <div class="metric-line"><span class="k">训练时间 / 样本</span><span class="v">${esc(d.model.trainedAt || '-')} · n=${esc(d.model.nSamples ?? '-')}</span></div>
+      <div class="deck-grid">
+        ${cell('库内 Top-1（N=12·新441库）', pct(lib.top1))}
+        ${cell('库内 30 张一致（N=12·新441库）', pct(lib.predAccuracy))}
+        ${cell('OOD N=3 Jaccard（旧433·n=17494）', pct(oodN3.predJaccard))}
+        ${cell('OOD N=12 Jaccard（旧433·n=17494）', pct(ood.predJaccard))}
+        ${cell('OOD N=12 strict Jaccard', pct(ood.strictJaccard))}
+        ${cell('OOD N=12 predRecall', pct(ood.predRecall))}
+        ${cell('旧库内 n=30 30张一致（N=12）', pct(legacyLib.predAccuracy))}
+        ${cell('OOD 30张完全一致率', '0%（真值模板不在候选池）')}
+      </div>
+      ${d.note ? `<div class="metric-line"><span class="k">口径说明</span><span class="v" style="font-weight:400">${esc(d.note)}</span></div>` : ''}
+      ${d.timing ? `<div class="metric-line"><span class="k">推理耗时</span><span class="v">median ${d.timing.median}ms · p95 ${d.timing.p95}ms · max ${d.timing.max}ms（n=${d.timing.samples}）</span></div>` : ''}
+      <div class="metric-line"><span class="k">来源</span><span class="v" style="font-weight:400">${esc(d.source || '-')}</span></div>`;
+  }
+
+  function renderLimitations(S) {
+    $('limitationsList').innerHTML = S.limitations.map((l) => `<li>${esc(l)}</li>`).join('');
+  }
+
+  function renderMeta(S) {
+    $('metaBadge').textContent = `生成 ${S.generatedAt || '-'}`;
+  }
+
+  async function load() {
+    let S = window.__STRENGTH__ || null;
+    if (!S) {
+      try {
+        const res = await fetch('/api/strength', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        S = await res.json();
+      } catch (e) {
+        $('overviewCards').innerHTML = `<p class="muted">强度数据加载失败：${esc(e.message)}</p>`;
+        return;
+      }
+    }
+    renderMeta(S);
+    renderOverview(S);
+    renderEloTable(S);
+    renderMatrix(S);
+    renderOpponentBars(S);
+    renderEvolution(S);
+    renderSolo(S);
+    renderDeck(S);
+    renderLimitations(S);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
+  else load();
+})();
+
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { sanitizeEvent, readWeightsMeta, MAIN_ROOT } from './monitor-common.mjs';
+import { assembleStrength } from './v72-strength-model.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MONITOR_DIR = path.join(ROOT, 'monitor');
@@ -369,6 +370,16 @@ const server = http.createServer((req, res) => {
     if (!data) { res.writeHead(404); return res.end('replay not found'); }
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
     return res.end(JSON.stringify(data));
+  }
+  if (req.method === 'GET' && p === '/api/strength') {
+    let strength;
+    try { strength = assembleStrength(); }
+    catch (err) { res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify({ error: String(err && err.message || err) })); }
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+    return res.end(JSON.stringify(strength));
+  }
+  if (req.method === 'GET' && (p === '/strength' || p === '/strength.html')) {
+    return serveStatic(req, res, '/strength.html');
   }
   if (req.method === 'GET' && p === '/api/weights') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });

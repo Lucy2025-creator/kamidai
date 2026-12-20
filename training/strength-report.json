@@ -1,0 +1,904 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-20T09:06:09.935Z",
+  "anchor": {
+    "node": "random",
+    "elo": 1000
+  },
+  "method": "Bradley-Terry MLE (MM) + Hessian/Wald 95% CI，锚定 random=1000",
+  "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+  "deployed": {
+    "version": "v6.5",
+    "weightsTrainedAt": "2026-12-18T18:44:52.207Z",
+    "weightsFile": "src/v5/expert-weights.js (deployed v6.5)",
+    "gate": {
+      "version": "v6.5",
+      "allPass": true,
+      "rows": [
+        {
+          "opponent": "random",
+          "pass": true,
+          "reason": "胜率 >0.5 且 CI 下界 >0.5、无桥接失败",
+          "winrate": 0.9941,
+          "ciLower": 0.9873,
+          "ciUpper": 0.9973,
+          "games": 1024
+        },
+        {
+          "opponent": "greedy",
+          "pass": true,
+          "reason": "胜率 >0.5 且 CI 下界 >0.5、无桥接失败",
+          "winrate": 0.8965,
+          "ciLower": 0.8763,
+          "ciUpper": 0.9137,
+          "games": 1024
+        },
+        {
+          "opponent": "score",
+          "pass": true,
+          "reason": "胜率 >0.5 且 CI 下界 >0.5、无桥接失败",
+          "winrate": 0.5439,
+          "ciLower": 0.5133,
+          "ciUpper": 0.5742,
+          "games": 1024
+        },
+        {
+          "opponent": "mcts",
+          "pass": true,
+          "reason": "胜率 >0.5 且 CI 下界 >0.5、无桥接失败",
+          "winrate": 0.8252,
+          "ciLower": 0.8007,
+          "ciUpper": 0.8472,
+          "games": 1024
+        }
+      ]
+    }
+  },
+  "highestVersion": {
+    "id": "v6.4",
+    "elo": 1045.8,
+    "eloLower": 1031.8,
+    "eloUpper": 1059.7
+  },
+  "nodes": [
+    {
+      "id": "v6.4",
+      "label": "v6.4（模型）",
+      "kind": "version",
+      "elo": 1045.8,
+      "eloLower": 1031.8,
+      "eloUpper": 1059.7,
+      "seElo": 7.1,
+      "beta": 0.263564,
+      "games": 4096,
+      "wins": 3448.5,
+      "losses": 647.5,
+      "draws": 0,
+      "source": "training\\v72\\strength\\solo-v6.4-random.json",
+      "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "dim": 16,
+      "note": "v6.4 为 16 维旧权重：当前 20 维特征下缺失权重按现有 positionLogit 行为补 0，并非原生 20 维口径。"
+    },
+    {
+      "id": "v6.5",
+      "label": "v6.5（模型）",
+      "kind": "version",
+      "elo": 1041.6,
+      "eloLower": 1027.7,
+      "eloUpper": 1055.5,
+      "seElo": 7.1,
+      "beta": 0.23934,
+      "games": 4096,
+      "wins": 3338,
+      "losses": 758,
+      "draws": 0,
+      "source": "training\\v71\\eval\\hsbench-random.json",
+      "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "dim": null,
+      "note": null
+    },
+    {
+      "id": "v6.6",
+      "label": "v6.6（模型）",
+      "kind": "version",
+      "elo": 1042,
+      "eloLower": 1028.1,
+      "eloUpper": 1055.9,
+      "seElo": 7.1,
+      "beta": 0.241783,
+      "games": 4096,
+      "wins": 3349,
+      "losses": 747,
+      "draws": 0,
+      "source": "training\\v72\\strength\\solo-v6.6-random.json",
+      "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "dim": 20,
+      "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+    },
+    {
+      "id": "v7.0",
+      "label": "v7.0（模型）",
+      "kind": "version",
+      "elo": 1041.5,
+      "eloLower": 1027.6,
+      "eloUpper": 1055.4,
+      "seElo": 7.1,
+      "beta": 0.238895,
+      "games": 4096,
+      "wins": 3336,
+      "losses": 760,
+      "draws": 0,
+      "source": "training\\v72\\strength\\solo-v7.0-random.json",
+      "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "dim": 20,
+      "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+    },
+    {
+      "id": "v7.1",
+      "label": "v7.1（模型）",
+      "kind": "version",
+      "elo": 1040.1,
+      "eloLower": 1026.2,
+      "eloUpper": 1054,
+      "seElo": 7.1,
+      "beta": 0.230733,
+      "games": 4096,
+      "wins": 3299.5,
+      "losses": 796.5,
+      "draws": 0,
+      "source": "training\\v72\\strength\\solo-v7.1-random.json",
+      "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "dim": 20,
+      "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+    },
+    {
+      "id": "random",
+      "label": "random（内置 bot）",
+      "kind": "bot",
+      "elo": 1000,
+      "eloLower": 1000,
+      "eloUpper": 1000,
+      "seElo": 0,
+      "beta": 0,
+      "games": 5120,
+      "wins": 24,
+      "losses": 5096,
+      "draws": 0,
+      "source": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "dim": null,
+      "note": null
+    },
+    {
+      "id": "greedy",
+      "label": "greedy（内置 bot）",
+      "kind": "bot",
+      "elo": 853,
+      "eloLower": 838.5,
+      "eloUpper": 867.6,
+      "seElo": 7.4,
+      "beta": -0.846098,
+      "games": 5120,
+      "wins": 553,
+      "losses": 4567,
+      "draws": 0,
+      "source": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "dim": null,
+      "note": null
+    },
+    {
+      "id": "score",
+      "label": "score（内置 bot）",
+      "kind": "bot",
+      "elo": 1003.7,
+      "eloLower": 990.2,
+      "eloUpper": 1017.3,
+      "seElo": 6.9,
+      "beta": 0.021377,
+      "games": 5120,
+      "wins": 2326.5,
+      "losses": 2793.5,
+      "draws": 0,
+      "source": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "dim": null,
+      "note": null
+    },
+    {
+      "id": "mcts",
+      "label": "mcts（内置 bot）",
+      "kind": "bot",
+      "elo": 890.8,
+      "eloLower": 876.7,
+      "eloUpper": 905,
+      "seElo": 7.2,
+      "beta": -0.628361,
+      "games": 5120,
+      "wins": 805.5,
+      "losses": 4314.5,
+      "draws": 0,
+      "source": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+      "dim": null,
+      "note": null
+    }
+  ],
+  "matrix": {
+    "v6.4": {
+      "random": {
+        "games": 1024,
+        "wins": 1021,
+        "losses": 3,
+        "draws": 0,
+        "winrate": 0.9971,
+        "ciLower": 0.9914,
+        "ciUpper": 0.999,
+        "seedStart": 10000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v6.4-random.json"
+      },
+      "greedy": {
+        "games": 1024,
+        "wins": 940,
+        "losses": 84,
+        "draws": 0,
+        "winrate": 0.918,
+        "ciLower": 0.8996,
+        "ciUpper": 0.9333,
+        "seedStart": 10000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v6.4-greedy.json"
+      },
+      "score": {
+        "games": 1024,
+        "wins": 604,
+        "losses": 419,
+        "draws": 1,
+        "winrate": 0.5903,
+        "ciLower": 0.5599,
+        "ciUpper": 0.6201,
+        "seedStart": 10000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v6.4-score.json"
+      },
+      "mcts": {
+        "games": 1024,
+        "wins": 883,
+        "losses": 141,
+        "draws": 0,
+        "winrate": 0.8623,
+        "ciLower": 0.8398,
+        "ciUpper": 0.8821,
+        "seedStart": 10000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v6.4-mcts.json"
+      }
+    },
+    "v6.5": {
+      "random": {
+        "games": 1024,
+        "wins": 1018,
+        "losses": 6,
+        "draws": 0,
+        "winrate": 0.9941,
+        "ciLower": 0.9873,
+        "ciUpper": 0.9973,
+        "seedStart": 0,
+        "failures": 0,
+        "source": "training\\v71\\eval\\hsbench-random.json"
+      },
+      "greedy": {
+        "games": 1024,
+        "wins": 918,
+        "losses": 106,
+        "draws": 0,
+        "winrate": 0.8965,
+        "ciLower": 0.8763,
+        "ciUpper": 0.9137,
+        "seedStart": 0,
+        "failures": 0,
+        "source": "training\\v71\\eval\\hsbench-greedy.json"
+      },
+      "score": {
+        "games": 1024,
+        "wins": 557,
+        "losses": 467,
+        "draws": 0,
+        "winrate": 0.5439,
+        "ciLower": 0.5133,
+        "ciUpper": 0.5742,
+        "seedStart": 0,
+        "failures": 0,
+        "source": "training\\v71\\eval\\hsbench-score.json"
+      },
+      "mcts": {
+        "games": 1024,
+        "wins": 845,
+        "losses": 179,
+        "draws": 0,
+        "winrate": 0.8252,
+        "ciLower": 0.8007,
+        "ciUpper": 0.8472,
+        "seedStart": 0,
+        "failures": 0,
+        "source": "training\\v71\\eval\\hsbench-mcts.json"
+      }
+    },
+    "v6.6": {
+      "random": {
+        "games": 1024,
+        "wins": 1018,
+        "losses": 6,
+        "draws": 0,
+        "winrate": 0.9941,
+        "ciLower": 0.9873,
+        "ciUpper": 0.9973,
+        "seedStart": 20000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v6.6-random.json"
+      },
+      "greedy": {
+        "games": 1024,
+        "wins": 909,
+        "losses": 115,
+        "draws": 0,
+        "winrate": 0.8877,
+        "ciLower": 0.8669,
+        "ciUpper": 0.9056,
+        "seedStart": 20000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v6.6-greedy.json"
+      },
+      "score": {
+        "games": 1024,
+        "wins": 556,
+        "losses": 468,
+        "draws": 0,
+        "winrate": 0.543,
+        "ciLower": 0.5124,
+        "ciUpper": 0.5733,
+        "seedStart": 20000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v6.6-score.json"
+      },
+      "mcts": {
+        "games": 1024,
+        "wins": 866,
+        "losses": 158,
+        "draws": 0,
+        "winrate": 0.8457,
+        "ciLower": 0.8223,
+        "ciUpper": 0.8665,
+        "seedStart": 20000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v6.6-mcts.json"
+      }
+    },
+    "v7.0": {
+      "random": {
+        "games": 1024,
+        "wins": 1023,
+        "losses": 1,
+        "draws": 0,
+        "winrate": 0.999,
+        "ciLower": 0.9945,
+        "ciUpper": 0.9998,
+        "seedStart": 30000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v7.0-random.json"
+      },
+      "greedy": {
+        "games": 1024,
+        "wins": 904,
+        "losses": 120,
+        "draws": 0,
+        "winrate": 0.8828,
+        "ciLower": 0.8617,
+        "ciUpper": 0.9011,
+        "seedStart": 30000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v7.0-greedy.json"
+      },
+      "score": {
+        "games": 1024,
+        "wins": 542,
+        "losses": 482,
+        "draws": 0,
+        "winrate": 0.5293,
+        "ciLower": 0.4987,
+        "ciUpper": 0.5597,
+        "seedStart": 30000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v7.0-score.json"
+      },
+      "mcts": {
+        "games": 1024,
+        "wins": 867,
+        "losses": 157,
+        "draws": 0,
+        "winrate": 0.8467,
+        "ciLower": 0.8233,
+        "ciUpper": 0.8674,
+        "seedStart": 30000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v7.0-mcts.json"
+      }
+    },
+    "v7.1": {
+      "random": {
+        "games": 1024,
+        "wins": 1016,
+        "losses": 8,
+        "draws": 0,
+        "winrate": 0.9922,
+        "ciLower": 0.9847,
+        "ciUpper": 0.996,
+        "seedStart": 40000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v7.1-random.json"
+      },
+      "greedy": {
+        "games": 1024,
+        "wins": 896,
+        "losses": 128,
+        "draws": 0,
+        "winrate": 0.875,
+        "ciLower": 0.8533,
+        "ciUpper": 0.8939,
+        "seedStart": 40000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v7.1-greedy.json"
+      },
+      "score": {
+        "games": 1024,
+        "wins": 534,
+        "losses": 490,
+        "draws": 0,
+        "winrate": 0.5215,
+        "ciLower": 0.4909,
+        "ciUpper": 0.5519,
+        "seedStart": 40000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v7.1-score.json"
+      },
+      "mcts": {
+        "games": 1024,
+        "wins": 853,
+        "losses": 170,
+        "draws": 1,
+        "winrate": 0.8335,
+        "ciLower": 0.8094,
+        "ciUpper": 0.8551,
+        "seedStart": 40000,
+        "failures": 0,
+        "source": "training\\v72\\strength\\solo-v7.1-mcts.json"
+      }
+    }
+  },
+  "evolution": [
+    {
+      "version": "v6.4",
+      "elo": 1045.8,
+      "eloLower": 1031.8,
+      "eloUpper": 1059.7,
+      "meanWinrate": 0.841919,
+      "meanCiLower": 0.830427,
+      "meanCiUpper": 0.85277,
+      "games": 4096,
+      "wins": 3448.5,
+      "perOpponent": {
+        "random": {
+          "games": 1024,
+          "winrate": 0.9971,
+          "ciLower": 0.9914,
+          "ciUpper": 0.999
+        },
+        "greedy": {
+          "games": 1024,
+          "winrate": 0.918,
+          "ciLower": 0.8996,
+          "ciUpper": 0.9333
+        },
+        "score": {
+          "games": 1024,
+          "winrate": 0.5903,
+          "ciLower": 0.5599,
+          "ciUpper": 0.6201
+        },
+        "mcts": {
+          "games": 1024,
+          "winrate": 0.8623,
+          "ciLower": 0.8398,
+          "ciUpper": 0.8821
+        }
+      },
+      "weightsTrainedAt": "2026-12-18T16:45:19.260Z",
+      "weightsDim": 16,
+      "note": "v6.4 为 16 维旧权重：当前 20 维特征下缺失权重按现有 positionLogit 行为补 0，并非原生 20 维口径。"
+    },
+    {
+      "version": "v6.5",
+      "elo": 1041.6,
+      "eloLower": 1027.7,
+      "eloUpper": 1055.5,
+      "meanWinrate": 0.814941,
+      "meanCiLower": 0.802755,
+      "meanCiUpper": 0.826537,
+      "games": 4096,
+      "wins": 3338,
+      "perOpponent": {
+        "random": {
+          "games": 1024,
+          "winrate": 0.9941,
+          "ciLower": 0.9873,
+          "ciUpper": 0.9973
+        },
+        "greedy": {
+          "games": 1024,
+          "winrate": 0.8965,
+          "ciLower": 0.8763,
+          "ciUpper": 0.9137
+        },
+        "score": {
+          "games": 1024,
+          "winrate": 0.5439,
+          "ciLower": 0.5133,
+          "ciUpper": 0.5742
+        },
+        "mcts": {
+          "games": 1024,
+          "winrate": 0.8252,
+          "ciLower": 0.8007,
+          "ciUpper": 0.8472
+        }
+      },
+      "weightsTrainedAt": "2026-12-18T18:44:52.207Z",
+      "weightsDim": null,
+      "note": null
+    },
+    {
+      "version": "v6.6",
+      "elo": 1042,
+      "eloLower": 1028.1,
+      "eloUpper": 1055.9,
+      "meanWinrate": 0.817627,
+      "meanCiLower": 0.805505,
+      "meanCiUpper": 0.829153,
+      "games": 4096,
+      "wins": 3349,
+      "perOpponent": {
+        "random": {
+          "games": 1024,
+          "winrate": 0.9941,
+          "ciLower": 0.9873,
+          "ciUpper": 0.9973
+        },
+        "greedy": {
+          "games": 1024,
+          "winrate": 0.8877,
+          "ciLower": 0.8669,
+          "ciUpper": 0.9056
+        },
+        "score": {
+          "games": 1024,
+          "winrate": 0.543,
+          "ciLower": 0.5124,
+          "ciUpper": 0.5733
+        },
+        "mcts": {
+          "games": 1024,
+          "winrate": 0.8457,
+          "ciLower": 0.8223,
+          "ciUpper": 0.8665
+        }
+      },
+      "weightsTrainedAt": "2026-12-19T17:39:59.720Z",
+      "weightsDim": 20,
+      "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+    },
+    {
+      "version": "v7.0",
+      "elo": 1041.5,
+      "eloLower": 1027.6,
+      "eloUpper": 1055.4,
+      "meanWinrate": 0.814453,
+      "meanCiLower": 0.802255,
+      "meanCiUpper": 0.826062,
+      "games": 4096,
+      "wins": 3336,
+      "perOpponent": {
+        "random": {
+          "games": 1024,
+          "winrate": 0.999,
+          "ciLower": 0.9945,
+          "ciUpper": 0.9998
+        },
+        "greedy": {
+          "games": 1024,
+          "winrate": 0.8828,
+          "ciLower": 0.8617,
+          "ciUpper": 0.9011
+        },
+        "score": {
+          "games": 1024,
+          "winrate": 0.5293,
+          "ciLower": 0.4987,
+          "ciUpper": 0.5597
+        },
+        "mcts": {
+          "games": 1024,
+          "winrate": 0.8467,
+          "ciLower": 0.8233,
+          "ciUpper": 0.8674
+        }
+      },
+      "weightsTrainedAt": "2026-12-19T19:59:58.147Z",
+      "weightsDim": 20,
+      "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+    },
+    {
+      "version": "v7.1",
+      "elo": 1040.1,
+      "eloLower": 1026.2,
+      "eloUpper": 1054,
+      "meanWinrate": 0.805542,
+      "meanCiLower": 0.793137,
+      "meanCiUpper": 0.817374,
+      "games": 4096,
+      "wins": 3299.5,
+      "perOpponent": {
+        "random": {
+          "games": 1024,
+          "winrate": 0.9922,
+          "ciLower": 0.9847,
+          "ciUpper": 0.996
+        },
+        "greedy": {
+          "games": 1024,
+          "winrate": 0.875,
+          "ciLower": 0.8533,
+          "ciUpper": 0.8939
+        },
+        "score": {
+          "games": 1024,
+          "winrate": 0.5215,
+          "ciLower": 0.4909,
+          "ciUpper": 0.5519
+        },
+        "mcts": {
+          "games": 1024,
+          "winrate": 0.8335,
+          "ciLower": 0.8094,
+          "ciUpper": 0.8551
+        }
+      },
+      "weightsTrainedAt": "2026-12-20T05:17:49.918Z",
+      "weightsDim": 20,
+      "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+    }
+  ],
+  "vsDeployed": {
+    "v6.4": {
+      "diff": 0.026978,
+      "z": 3.2383,
+      "p": 0.000758,
+      "significant": true,
+      "gamesA": 4096,
+      "scoreA": 3448.5,
+      "gamesB": 4096,
+      "scoreB": 3338,
+      "note": "合并胜率差异在 0.05 水平显著（指示性，对手池相同、对局相关）"
+    },
+    "v6.5": {
+      "diff": 0,
+      "z": 0,
+      "p": 1,
+      "significant": false,
+      "note": "部署版本本身"
+    },
+    "v6.6": {
+      "diff": 0.002686,
+      "z": 0.3138,
+      "p": 0.565849,
+      "significant": false,
+      "gamesA": 4096,
+      "scoreA": 3349,
+      "gamesB": 4096,
+      "scoreB": 3338,
+      "note": "合并胜率差异未达 0.05 显著水平"
+    },
+    "v7.0": {
+      "diff": -0.000488,
+      "z": -0.0569,
+      "p": 0.712806,
+      "significant": false,
+      "gamesA": 4096,
+      "scoreA": 3336,
+      "gamesB": 4096,
+      "scoreB": 3338,
+      "note": "合并胜率差异未达 0.05 显著水平"
+    },
+    "v7.1": {
+      "diff": -0.009399,
+      "z": -1.0848,
+      "p": 0.206377,
+      "significant": false,
+      "gamesA": 4096,
+      "scoreA": 3299.5,
+      "gamesB": 4096,
+      "scoreB": 3338,
+      "note": "合并胜率差异未达 0.05 显著水平"
+    }
+  },
+  "solo100m": {
+    "available": true,
+    "targetGames": 100000000,
+    "totalGames": 28001000,
+    "percent": 28.001,
+    "gamesPerSec": 3846.894,
+    "processes": 3,
+    "workers": 4,
+    "failures": 0,
+    "etaSec": 18724,
+    "etaHuman": "5h 12m",
+    "updatedAt": "2026-12-20T09:06:08.278Z",
+    "source": "training/v71/solo/status.json",
+    "note": "SoloStone/HsSim/SabberStoneCore 隐藏信息对局；policy 为驱动策略，不是最终模型；样本口径：决策=actions 之和，局面=turns 之和。"
+  },
+  "deck": {
+    "available": true,
+    "source": "training\\v72\\deck\\eval.json",
+    "generatedAt": "2026-12-20T08:33:43.366Z",
+    "model": {
+      "version": "v72-deck",
+      "trainedAt": "2026-12-20T08:17:22.041Z",
+      "nSamples": 17504
+    },
+    "counts": {
+      "solo": 17384,
+      "legacy": 3100,
+      "legacyWithTruth": 80,
+      "selfSupervised": 3020,
+      "engine": 36,
+      "variants": 24,
+      "library": 17494,
+      "ood": 30,
+      "heldOutDecks": 62,
+      "originalLibrary": 30,
+      "originalOod": 17494,
+      "originalHeldOut": 62,
+      "dbTotal": 441,
+      "scored": 17500
+    },
+    "library": {
+      "revealPoint": "N=12",
+      "top1": 0.9939,
+      "top5": 0.9999,
+      "recall": 0.998,
+      "jaccard": 0.9968,
+      "predRecall": 0.9945,
+      "predJaccard": 0.991,
+      "predAccuracy": 0.9821,
+      "strictRecall": 0.9925,
+      "strictJaccard": 0.9895,
+      "entropy": 0.8432
+    },
+    "ood": {
+      "revealPoint": "N=12",
+      "top1": 0,
+      "top5": 0,
+      "recall": 0.2985,
+      "jaccard": 0.1407,
+      "predRecall": 0.6663,
+      "predJaccard": 0.4841,
+      "predAccuracy": 0,
+      "strictRecall": 0.5256,
+      "strictJaccard": 0.3227,
+      "entropy": 4.711
+    },
+    "oodN3": {
+      "revealPoint": "N=3",
+      "top1": 0,
+      "top5": 0,
+      "recall": 0.1554,
+      "jaccard": 0.0737,
+      "predRecall": 0.4321,
+      "predJaccard": 0.2834,
+      "predAccuracy": 0,
+      "strictRecall": 0.2094,
+      "strictJaccard": 0.1175,
+      "entropy": 4.9476
+    },
+    "legacyLibrary": {
+      "revealPoint": "N=12",
+      "top1": 0.7,
+      "top5": 0.9667,
+      "recall": 0.9649,
+      "jaccard": 0.9385,
+      "predRecall": 0.9191,
+      "predJaccard": 0.8207,
+      "predAccuracy": 0.0667,
+      "strictRecall": 0.9178,
+      "strictJaccard": 0.8188,
+      "entropy": 1.7427
+    },
+    "overall": {
+      "revealPoint": "N=12",
+      "top1": 0.9922,
+      "top5": 0.9982,
+      "recall": 0.9967,
+      "jaccard": 0.9953,
+      "predRecall": 0.9932,
+      "predJaccard": 0.9896,
+      "predAccuracy": 0.9804,
+      "strictRecall": 0.9912,
+      "strictJaccard": 0.9881,
+      "entropy": 0.8493
+    },
+    "note": "库内/新库 Top-1 与 30 张一致率来自新 441 库口径（17,494 条样本全部来自 8 套固定 Solo 模板，存在重复模板抬高，不代表全职业泛化）；泛化重点看旧 433 holdout OOD（n=17,494）：N=3 Jaccard 0.2834（≥0.25 达标）、N=12 Jaccard 0.4841、strict 0.3227、30 张完全一致率 0（真值模板被排除）。旧库内 n=30 的 N=12 30 张完全一致率 0.0667（v7.1 为 0）。",
+    "timing": {
+      "samples": 150,
+      "median": 0.0727,
+      "p95": 0.1246,
+      "max": 1.315
+    },
+    "gap": {
+      "beliefWinrate": 0.5833,
+      "oracleWinrate": 0.8542,
+      "randomWinrate": 0.6597,
+      "gapOracleBelief": 0.2709,
+      "inferenceValue": -0.0764
+    },
+    "method": {
+      "top1": "真实 deckId 出现在后验第 1 位（library 有效）",
+      "top5": "真实 deckId 出现在后验前 5 位（library 有效）",
+      "entropy": "-Σ p·log2 p（bits，全部候选卡组）",
+      "accuracy": "top-1 与真实 deckId 完全一致的比例",
+      "recall": "真实牌组独有卡牌被 top-1 库内候选牌组包含的 card-level 召回",
+      "jaccard": "真实牌组与 top-1 库内候选牌组独有卡牌集合的 Jaccard",
+      "predRecall": "v7.2 完整 30 张预测牌组（高置信锚定 × 后验模板混合 × 同职业先验混合）的 card-level 召回",
+      "predJaccard": "真实牌组与完整预测牌组独有卡牌集合的 Jaccard",
+      "predAccuracy": "完整预测牌组多重集与真实牌组完全一致的比例",
+      "strictRecall": "严格 ID（canonId）口径的完整预测召回",
+      "strictJaccard": "严格 ID（canonId）口径的完整预测 Jaccard",
+      "gapOracleBelief": "oracle 全知推演胜率 − 公开后验推演胜率",
+      "inferenceValue": "公开后验推演胜率 − 随机先验推演胜率",
+      "caliber": "新库口径=当前 DECK_DB 命中；旧口径=433 库签名快照命中；两口径分列，新入库样本不计入旧口径 OOD",
+      "ood": "留出牌组 + 合法变体 + 未匹配 obs；OOD 批次后验候选排除留出牌组",
+      "customDeck": "自定义卡组画像完整率/曲线类型正确率/协同缺口自洽率/建议合法率/分析耗时"
+    }
+  },
+  "rawFiles": [
+    "training\\v72\\strength\\solo-v6.4-random.json",
+    "training\\v72\\strength\\solo-v6.4-greedy.json",
+    "training\\v72\\strength\\solo-v6.4-score.json",
+    "training\\v72\\strength\\solo-v6.4-mcts.json",
+    "training\\v71\\eval\\hsbench-random.json",
+    "training\\v71\\eval\\hsbench-greedy.json",
+    "training\\v71\\eval\\hsbench-score.json",
+    "training\\v71\\eval\\hsbench-mcts.json",
+    "training\\v72\\strength\\solo-v6.6-random.json",
+    "training\\v72\\strength\\solo-v6.6-greedy.json",
+    "training\\v72\\strength\\solo-v6.6-score.json",
+    "training\\v72\\strength\\solo-v6.6-mcts.json",
+    "training\\v72\\strength\\solo-v7.0-random.json",
+    "training\\v72\\strength\\solo-v7.0-greedy.json",
+    "training\\v72\\strength\\solo-v7.0-score.json",
+    "training\\v72\\strength\\solo-v7.0-mcts.json",
+    "training\\v72\\strength\\solo-v7.1-random.json",
+    "training\\v72\\strength\\solo-v7.1-greedy.json",
+    "training\\v72\\strength\\solo-v7.1-score.json",
+    "training\\v72\\strength\\solo-v7.1-mcts.json"
+  ],
+  "missing": [],
+  "limitations": [
+    "Elo/强度为有限对局下的 Bradley-Terry 近似估计；样本量不同导致 95% CI 宽度不同，不能跨版本直接当成精确排名。",
+    "当前评测只有“版本 vs 内置 bot”的对局，没有版本 vs 版本、bot vs bot 对局；版本间强弱由对同一组 bot 的表现间接推断，存在共同对手偏差。",
+    "v6.4 为 16 维旧权重：在当前 20 维特征下缺失权重按现有 positionLogit 行为补 0，并非原生 20 维口径，与 20 维版本的对比需谨慎。",
+    "v7.1 的 policyModel MLP 不被本 --weights 评测入口使用；本报告中的 v7.1 仅代表其 vModel 逻辑回归分量。",
+    "内置 bot（random/greedy/score/mcts）强度不等同于天梯真实玩家；卡组池为 8 套原版职业牌组，外推到其他牌组/环境需另行评测。",
+    "两比例 z 检验基于同一组对手、对局相关，仅作显著性指示，不替代独立头对头对局。",
+    "HearthPilot 离线权重可加载且 HP 自对弈 100 局 0 错误，但缺 KAMIDAI 状态编码/跨引擎桥接，未进行对局评估（docs/v72-hearthpilot.md），因此不进入本榜与胜率矩阵。"
+  ]
+}

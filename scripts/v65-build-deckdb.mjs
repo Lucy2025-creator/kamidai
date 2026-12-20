@@ -130,6 +130,24 @@ try {
 } catch (e) { console.warn('external decks load failed:', e.message); }
 console.log('[deck-db] external +', out.length - beforeExternal);
 
+// 6) SoloStone 本地 truth 提取的真实牌组（data/decks/solo-decks.json，由 v72-deck-build-solo.mjs 生成）
+const beforeSolo = out.length;
+try {
+  const sp = path.join(ROOT, 'data', 'decks', 'solo-decks.json');
+  if (fs.existsSync(sp)) {
+    const solo = JSON.parse(fs.readFileSync(sp, 'utf8'));
+    for (const d of solo.decks || []) {
+      pushDeck({
+        id: d.id, name: d.name, nameEn: d.nameEn, heroId: d.heroId, archetype: d.archetype,
+        era: d.era || 'solo', format: d.format || 'standard', year: d.year || 2026,
+        source: 'solo', sourceUrl: d.sourceUrl, site: d.site, accessed: d.accessed,
+        origin: d.origin, tags: d.tags, cards: d.cards,
+      });
+    }
+  }
+} catch (e) { console.warn('solo decks load failed:', e.message); }
+console.log('[deck-db] solo +', out.length - beforeSolo);
+
 const byHero = {};
 for (const d of out) (byHero[d.heroId] = byHero[d.heroId] || []).push(d.id);
 const countsBySource = {};

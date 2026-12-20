@@ -1,0 +1,2202 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "cudaAvailable": false,
+    "device": "cpu"
+  },
+  "checkpoints": [
+    {
+      "name": "hearthpilot-r12-eotv3-18k.pt",
+      "sizeMB": 52.19,
+      "sha256": "fcae5f18b7381193c7e41c948f5145033ce35684bcf27d3c5e59f458768bc76a",
+      "sha256MatchesRelease": true,
+      "rawLoadWeightsOnly": true,
+      "topKeys": [
+        "config",
+        "vocab",
+        "state_dict",
+        "epoch"
+      ],
+      "config": {
+        "sem_dim": 256,
+        "emb_dim": 256,
+        "d_model": 256,
+        "n_heads": 8,
+        "ffn_dim": 1024,
+        "history_layers": 3,
+        "state_layers": 3,
+        "n_plan_tokens": 2,
+        "policy_hidden": 256,
+        "value_hidden": 192,
+        "dropout": 0.1,
+        "value_dropout": 0.3,
+        "max_events": 256,
+        "dense_dim": 128,
+        "tok_attr_dim": 44,
+        "max_comp": 6,
+        "event_delta_dim": 6,
+        "ev_type_vocab": 16,
+        "use_omniscient_critic": true,
+        "arch_version": 3,
+        "use_delta_head": true,
+        "delta_arch": 2,
+        "mask_eot_dead_features": true,
+        "history_mode": "none",
+        "eot_mask_version": 3
+      },
+      "vocabSize": 11084,
+      "stateDictKeys": 182,
+      "paramCount": 13600653,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "nonFiniteTensors": [],
+      "tensorShapes": {
+        "hist_bos": [
+          1,
+          1,
+          256
+        ],
+        "plan_tokens": [
+          1,
+          2,
+          256
+        ],
+        "sem_emb": [
+          11085,
+          256
+        ],
+        "dense_mean": [
+          128
+        ],
+        "dense_std": [
+          128
+        ],
+        "sem_proj.weight": [
+          256,
+          256
+        ],
+        "sem_proj.bias": [
+          256
+        ],
+        "sem_norm.weight": [
+          256
+        ],
+        "sem_norm.bias": [
+          256
+        ],
+        "card_delta.weight": [
+          11085,
+          256
+        ],
+        "comp_role_emb.weight": [
+          8,
+          256
+        ],
+        "comp_proj.weight": [
+          256,
+          256
+        ],
+        "comp_proj.bias": [
+          256
+        ],
+        "ev_type_emb.weight": [
+          16,
+          256
+        ],
+        "actor_emb.weight": [
+          2,
+          256
+        ],
+        "tgt_side_emb.weight": [
+          7,
+          256
+        ],
+        "turn_step_emb.weight": [
+          16,
+          256
+        ],
+        "turn_emb.weight": [
+          64,
+          256
+        ],
+        "ev_delta_proj.weight": [
+          256,
+          6
+        ],
+        "ev_delta_proj.bias": [
+          256
+        ],
+        "ev_src_proj.weight": [
+          256,
+          256
+        ],
+        "ev_src_proj.bias": [
+          256
+        ],
+        "ev_tgt_proj.weight": [
+          256,
+          256
+        ],
+        "ev_tgt_proj.bias": [
+          256
+        ],
+        "hist_proj.weight": [
+          256,
+          256
+        ],
+        "hist_proj.bias": [
+          256
+        ],
+        "history_blocks.0.attn_norm.weight": [
+          256
+        ],
+        "history_blocks.0.attn_norm.bias": [
+          256
+        ],
+        "history_blocks.0.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "history_blocks.0.attn.qkv.bias": [
+          768
+        ],
+        "history_blocks.0.attn.out.weight": [
+          256,
+          256
+        ],
+        "history_blocks.0.attn.out.bias": [
+          256
+        ],
+        "history_blocks.0.ffn_norm.weight": [
+          256
+        ],
+        "history_blocks.0.ffn_norm.bias": [
+          256
+        ],
+        "history_blocks.0.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "history_blocks.0.ffn.0.bias": [
+          1024
+        ],
+        "history_blocks.0.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "history_blocks.0.ffn.3.bias": [
+          256
+        ],
+        "history_blocks.1.attn_norm.weight": [
+          256
+        ],
+        "history_blocks.1.attn_norm.bias": [
+          256
+        ],
+        "history_blocks.1.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "history_blocks.1.attn.qkv.bias": [
+          768
+        ],
+        "history_blocks.1.attn.out.weight": [
+          256,
+          256
+        ],
+        "history_blocks.1.attn.out.bias": [
+          256
+        ],
+        "history_blocks.1.ffn_norm.weight": [
+          256
+        ],
+        "history_blocks.1.ffn_norm.bias": [
+          256
+        ],
+        "history_blocks.1.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "history_blocks.1.ffn.0.bias": [
+          1024
+        ],
+        "history_blocks.1.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "history_blocks.1.ffn.3.bias": [
+          256
+        ],
+        "history_blocks.2.attn_norm.weight": [
+          256
+        ],
+        "history_blocks.2.attn_norm.bias": [
+          256
+        ],
+        "history_blocks.2.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "history_blocks.2.attn.qkv.bias": [
+          768
+        ],
+        "history_blocks.2.attn.out.weight": [
+          256,
+          256
+        ],
+        "history_blocks.2.attn.out.bias": [
+          256
+        ],
+        "history_blocks.2.ffn_norm.weight": [
+          256
+        ],
+        "history_blocks.2.ffn_norm.bias": [
+          256
+        ],
+        "history_blocks.2.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "history_blocks.2.ffn.0.bias": [
+          1024
+        ],
+        "history_blocks.2.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "history_blocks.2.ffn.3.bias": [
+          256
+        ],
+        "history_norm.weight": [
+          256
+        ],
+        "history_norm.bias": [
+          256
+        ],
+        "cls_proj.weight": [
+          256,
+          896
+        ],
+        "cls_proj.bias": [
+          256
+        ],
+        "zone_attr_proj.weight": [
+          256,
+          44
+        ],
+        "zone_attr_proj.bias": [
+          256
+        ],
+        "tok_proj.weight": [
+          256,
+          256
+        ],
+        "tok_proj.bias": [
+          256
+        ],
+        "zone_emb.weight": [
+          9,
+          256
+        ],
+        "slot_emb.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.attn_norm.weight": [
+          256
+        ],
+        "state_blocks.0.attn_norm.bias": [
+          256
+        ],
+        "state_blocks.0.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "state_blocks.0.attn.qkv.bias": [
+          768
+        ],
+        "state_blocks.0.attn.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.attn.out.bias": [
+          256
+        ],
+        "state_blocks.0.cross.qkv.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.cross.qkv.bias": [
+          256
+        ],
+        "state_blocks.0.cross.kv.weight": [
+          512,
+          256
+        ],
+        "state_blocks.0.cross.kv.bias": [
+          512
+        ],
+        "state_blocks.0.cross.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.cross.out.bias": [
+          256
+        ],
+        "state_blocks.0.cross_norm.weight": [
+          256
+        ],
+        "state_blocks.0.cross_norm.bias": [
+          256
+        ],
+        "state_blocks.0.ffn_norm.weight": [
+          256
+        ],
+        "state_blocks.0.ffn_norm.bias": [
+          256
+        ],
+        "state_blocks.0.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "state_blocks.0.ffn.0.bias": [
+          1024
+        ],
+        "state_blocks.0.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "state_blocks.0.ffn.3.bias": [
+          256
+        ],
+        "state_blocks.1.attn_norm.weight": [
+          256
+        ],
+        "state_blocks.1.attn_norm.bias": [
+          256
+        ],
+        "state_blocks.1.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "state_blocks.1.attn.qkv.bias": [
+          768
+        ],
+        "state_blocks.1.attn.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.1.attn.out.bias": [
+          256
+        ],
+        "state_blocks.1.cross.qkv.weight": [
+          256,
+          256
+        ],
+        "state_blocks.1.cross.qkv.bias": [
+          256
+        ],
+        "state_blocks.1.cross.kv.weight": [
+          512,
+          256
+        ],
+        "state_blocks.1.cross.kv.bias": [
+          512
+        ],
+        "state_blocks.1.cross.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.1.cross.out.bias": [
+          256
+        ],
+        "state_blocks.1.cross_norm.weight": [
+          256
+        ],
+        "state_blocks.1.cross_norm.bias": [
+          256
+        ],
+        "state_blocks.1.ffn_norm.weight": [
+          256
+        ],
+        "state_blocks.1.ffn_norm.bias": [
+          256
+        ],
+        "state_blocks.1.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "state_blocks.1.ffn.0.bias": [
+          1024
+        ],
+        "state_blocks.1.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "state_blocks.1.ffn.3.bias": [
+          256
+        ],
+        "state_blocks.2.attn_norm.weight": [
+          256
+        ],
+        "state_blocks.2.attn_norm.bias": [
+          256
+        ],
+        "state_blocks.2.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "state_blocks.2.attn.qkv.bias": [
+          768
+        ],
+        "state_blocks.2.attn.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.2.attn.out.bias": [
+          256
+        ],
+        "state_blocks.2.cross.qkv.weight": [
+          256,
+          256
+        ],
+        "state_blocks.2.cross.qkv.bias": [
+          256
+        ],
+        "state_blocks.2.cross.kv.weight": [
+          512,
+          256
+        ],
+        "state_blocks.2.cross.kv.bias": [
+          512
+        ],
+        "state_blocks.2.cross.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.2.cross.out.bias": [
+          256
+        ],
+        "state_blocks.2.cross_norm.weight": [
+          256
+        ],
+        "state_blocks.2.cross_norm.bias": [
+          256
+        ],
+        "state_blocks.2.ffn_norm.weight": [
+          256
+        ],
+        "state_blocks.2.ffn_norm.bias": [
+          256
+        ],
+        "state_blocks.2.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "state_blocks.2.ffn.0.bias": [
+          1024
+        ],
+        "state_blocks.2.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "state_blocks.2.ffn.3.bias": [
+          256
+        ],
+        "state_norm.weight": [
+          256
+        ],
+        "state_norm.bias": [
+          256
+        ],
+        "pol_act.weight": [
+          256,
+          530
+        ],
+        "pol_act.bias": [
+          256
+        ],
+        "pol_head1.weight": [
+          256,
+          768
+        ],
+        "pol_head1.bias": [
+          256
+        ],
+        "pol_head2.weight": [
+          1,
+          256
+        ],
+        "pol_head2.bias": [
+          1
+        ],
+        "delta_head.weight": [
+          6,
+          256
+        ],
+        "delta_head.bias": [
+          6
+        ],
+        "value_head.0.weight": [
+          512
+        ],
+        "value_head.0.bias": [
+          512
+        ],
+        "value_head.2.weight": [
+          192,
+          512
+        ],
+        "value_head.2.bias": [
+          192
+        ],
+        "value_head.5.weight": [
+          3,
+          192
+        ],
+        "value_head.5.bias": [
+          3
+        ],
+        "priv_critic.0.weight": [
+          1024
+        ],
+        "priv_critic.0.bias": [
+          1024
+        ],
+        "priv_critic.1.weight": [
+          192,
+          1024
+        ],
+        "priv_critic.1.bias": [
+          192
+        ],
+        "priv_critic.3.weight": [
+          1,
+          192
+        ],
+        "priv_critic.3.bias": [
+          1
+        ],
+        "delta_adv_head.0.weight": [
+          1536
+        ],
+        "delta_adv_head.0.bias": [
+          1536
+        ],
+        "delta_adv_head.2.weight": [
+          192,
+          1536
+        ],
+        "delta_adv_head.2.bias": [
+          192
+        ],
+        "delta_adv_head.5.weight": [
+          1,
+          192
+        ],
+        "delta_adv_head.5.bias": [
+          1
+        ],
+        "delta_xattn.q_norm.weight": [
+          256
+        ],
+        "delta_xattn.q_norm.bias": [
+          256
+        ],
+        "delta_xattn.kv_norm.weight": [
+          256
+        ],
+        "delta_xattn.kv_norm.bias": [
+          256
+        ],
+        "delta_xattn.fwd_attn.qkv.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.fwd_attn.qkv.bias": [
+          256
+        ],
+        "delta_xattn.fwd_attn.kv.weight": [
+          512,
+          256
+        ],
+        "delta_xattn.fwd_attn.kv.bias": [
+          512
+        ],
+        "delta_xattn.fwd_attn.out.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.fwd_attn.out.bias": [
+          256
+        ],
+        "delta_xattn.bwd_attn.qkv.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.bwd_attn.qkv.bias": [
+          256
+        ],
+        "delta_xattn.bwd_attn.kv.weight": [
+          512,
+          256
+        ],
+        "delta_xattn.bwd_attn.kv.bias": [
+          512
+        ],
+        "delta_xattn.bwd_attn.out.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.bwd_attn.out.bias": [
+          256
+        ],
+        "delta_xattn.head.0.weight": [
+          1024
+        ],
+        "delta_xattn.head.0.bias": [
+          1024
+        ],
+        "delta_xattn.head.2.weight": [
+          192,
+          1024
+        ],
+        "delta_xattn.head.2.bias": [
+          192
+        ],
+        "delta_xattn.head.5.weight": [
+          1,
+          192
+        ],
+        "delta_xattn.head.5.bias": [
+          1
+        ]
+      },
+      "extraFields": {
+        "epoch": 3
+      },
+      "looseLoadWeightsOnlyFalse": true,
+      "looseTopLevelTypes": {
+        "config": "dict",
+        "vocab": "dict",
+        "state_dict": "OrderedDict",
+        "epoch": "int"
+      },
+      "officialReconstruct": true,
+      "modelConfig": {
+        "sem_dim": 256,
+        "emb_dim": 256,
+        "d_model": 256,
+        "n_heads": 8,
+        "ffn_dim": 1024,
+        "history_layers": 3,
+        "state_layers": 3,
+        "n_plan_tokens": 2,
+        "policy_hidden": 256,
+        "value_hidden": 192,
+        "dropout": 0.1,
+        "value_dropout": 0.3,
+        "max_events": 256,
+        "dense_dim": 128,
+        "tok_attr_dim": 44,
+        "max_comp": 6,
+        "event_delta_dim": 6,
+        "ev_type_vocab": 16,
+        "use_omniscient_critic": true,
+        "arch_version": 3,
+        "use_delta_head": true,
+        "delta_arch": 2,
+        "mask_eot_dead_features": true,
+        "use_clock_head": false,
+        "history_mode": "none",
+        "eot_mask_version": 3
+      },
+      "restoredParamCount": 10762637,
+      "forwardSmoke": {
+        "ok": true,
+        "note": "synthetic zero/placeholder input; not a real board judgment",
+        "outputKeys": [
+          "value_logit",
+          "aux_hp_diff",
+          "aux_turns_left",
+          "policy_logits"
+        ],
+        "policyLogitsShape": [
+          1,
+          1
+        ],
+        "valueLogitShape": [
+          1
+        ],
+        "finitePolicy": true,
+        "finiteValue": true,
+        "valueSample": [
+          1.4287
+        ]
+      }
+    },
+    {
+      "name": "hearthpilot-r12a-eotv3-mild-18k.pt",
+      "sizeMB": 52.19,
+      "sha256": "8409979e1b591e2bf92ecdcc135c8001a41d40419eb18275805179e3caa4022a",
+      "sha256MatchesRelease": true,
+      "rawLoadWeightsOnly": true,
+      "topKeys": [
+        "config",
+        "vocab",
+        "state_dict",
+        "epoch"
+      ],
+      "config": {
+        "sem_dim": 256,
+        "emb_dim": 256,
+        "d_model": 256,
+        "n_heads": 8,
+        "ffn_dim": 1024,
+        "history_layers": 3,
+        "state_layers": 3,
+        "n_plan_tokens": 2,
+        "policy_hidden": 256,
+        "value_hidden": 192,
+        "dropout": 0.1,
+        "value_dropout": 0.3,
+        "max_events": 256,
+        "dense_dim": 128,
+        "tok_attr_dim": 44,
+        "max_comp": 6,
+        "event_delta_dim": 6,
+        "ev_type_vocab": 16,
+        "use_omniscient_critic": true,
+        "arch_version": 3,
+        "use_delta_head": true,
+        "delta_arch": 2,
+        "mask_eot_dead_features": true,
+        "history_mode": "none",
+        "eot_mask_version": 3
+      },
+      "vocabSize": 11084,
+      "stateDictKeys": 182,
+      "paramCount": 13600653,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "nonFiniteTensors": [],
+      "tensorShapes": {
+        "hist_bos": [
+          1,
+          1,
+          256
+        ],
+        "plan_tokens": [
+          1,
+          2,
+          256
+        ],
+        "sem_emb": [
+          11085,
+          256
+        ],
+        "dense_mean": [
+          128
+        ],
+        "dense_std": [
+          128
+        ],
+        "sem_proj.weight": [
+          256,
+          256
+        ],
+        "sem_proj.bias": [
+          256
+        ],
+        "sem_norm.weight": [
+          256
+        ],
+        "sem_norm.bias": [
+          256
+        ],
+        "card_delta.weight": [
+          11085,
+          256
+        ],
+        "comp_role_emb.weight": [
+          8,
+          256
+        ],
+        "comp_proj.weight": [
+          256,
+          256
+        ],
+        "comp_proj.bias": [
+          256
+        ],
+        "ev_type_emb.weight": [
+          16,
+          256
+        ],
+        "actor_emb.weight": [
+          2,
+          256
+        ],
+        "tgt_side_emb.weight": [
+          7,
+          256
+        ],
+        "turn_step_emb.weight": [
+          16,
+          256
+        ],
+        "turn_emb.weight": [
+          64,
+          256
+        ],
+        "ev_delta_proj.weight": [
+          256,
+          6
+        ],
+        "ev_delta_proj.bias": [
+          256
+        ],
+        "ev_src_proj.weight": [
+          256,
+          256
+        ],
+        "ev_src_proj.bias": [
+          256
+        ],
+        "ev_tgt_proj.weight": [
+          256,
+          256
+        ],
+        "ev_tgt_proj.bias": [
+          256
+        ],
+        "hist_proj.weight": [
+          256,
+          256
+        ],
+        "hist_proj.bias": [
+          256
+        ],
+        "history_blocks.0.attn_norm.weight": [
+          256
+        ],
+        "history_blocks.0.attn_norm.bias": [
+          256
+        ],
+        "history_blocks.0.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "history_blocks.0.attn.qkv.bias": [
+          768
+        ],
+        "history_blocks.0.attn.out.weight": [
+          256,
+          256
+        ],
+        "history_blocks.0.attn.out.bias": [
+          256
+        ],
+        "history_blocks.0.ffn_norm.weight": [
+          256
+        ],
+        "history_blocks.0.ffn_norm.bias": [
+          256
+        ],
+        "history_blocks.0.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "history_blocks.0.ffn.0.bias": [
+          1024
+        ],
+        "history_blocks.0.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "history_blocks.0.ffn.3.bias": [
+          256
+        ],
+        "history_blocks.1.attn_norm.weight": [
+          256
+        ],
+        "history_blocks.1.attn_norm.bias": [
+          256
+        ],
+        "history_blocks.1.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "history_blocks.1.attn.qkv.bias": [
+          768
+        ],
+        "history_blocks.1.attn.out.weight": [
+          256,
+          256
+        ],
+        "history_blocks.1.attn.out.bias": [
+          256
+        ],
+        "history_blocks.1.ffn_norm.weight": [
+          256
+        ],
+        "history_blocks.1.ffn_norm.bias": [
+          256
+        ],
+        "history_blocks.1.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "history_blocks.1.ffn.0.bias": [
+          1024
+        ],
+        "history_blocks.1.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "history_blocks.1.ffn.3.bias": [
+          256
+        ],
+        "history_blocks.2.attn_norm.weight": [
+          256
+        ],
+        "history_blocks.2.attn_norm.bias": [
+          256
+        ],
+        "history_blocks.2.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "history_blocks.2.attn.qkv.bias": [
+          768
+        ],
+        "history_blocks.2.attn.out.weight": [
+          256,
+          256
+        ],
+        "history_blocks.2.attn.out.bias": [
+          256
+        ],
+        "history_blocks.2.ffn_norm.weight": [
+          256
+        ],
+        "history_blocks.2.ffn_norm.bias": [
+          256
+        ],
+        "history_blocks.2.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "history_blocks.2.ffn.0.bias": [
+          1024
+        ],
+        "history_blocks.2.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "history_blocks.2.ffn.3.bias": [
+          256
+        ],
+        "history_norm.weight": [
+          256
+        ],
+        "history_norm.bias": [
+          256
+        ],
+        "cls_proj.weight": [
+          256,
+          896
+        ],
+        "cls_proj.bias": [
+          256
+        ],
+        "zone_attr_proj.weight": [
+          256,
+          44
+        ],
+        "zone_attr_proj.bias": [
+          256
+        ],
+        "tok_proj.weight": [
+          256,
+          256
+        ],
+        "tok_proj.bias": [
+          256
+        ],
+        "zone_emb.weight": [
+          9,
+          256
+        ],
+        "slot_emb.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.attn_norm.weight": [
+          256
+        ],
+        "state_blocks.0.attn_norm.bias": [
+          256
+        ],
+        "state_blocks.0.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "state_blocks.0.attn.qkv.bias": [
+          768
+        ],
+        "state_blocks.0.attn.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.attn.out.bias": [
+          256
+        ],
+        "state_blocks.0.cross.qkv.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.cross.qkv.bias": [
+          256
+        ],
+        "state_blocks.0.cross.kv.weight": [
+          512,
+          256
+        ],
+        "state_blocks.0.cross.kv.bias": [
+          512
+        ],
+        "state_blocks.0.cross.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.cross.out.bias": [
+          256
+        ],
+        "state_blocks.0.cross_norm.weight": [
+          256
+        ],
+        "state_blocks.0.cross_norm.bias": [
+          256
+        ],
+        "state_blocks.0.ffn_norm.weight": [
+          256
+        ],
+        "state_blocks.0.ffn_norm.bias": [
+          256
+        ],
+        "state_blocks.0.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "state_blocks.0.ffn.0.bias": [
+          1024
+        ],
+        "state_blocks.0.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "state_blocks.0.ffn.3.bias": [
+          256
+        ],
+        "state_blocks.1.attn_norm.weight": [
+          256
+        ],
+        "state_blocks.1.attn_norm.bias": [
+          256
+        ],
+        "state_blocks.1.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "state_blocks.1.attn.qkv.bias": [
+          768
+        ],
+        "state_blocks.1.attn.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.1.attn.out.bias": [
+          256
+        ],
+        "state_blocks.1.cross.qkv.weight": [
+          256,
+          256
+        ],
+        "state_blocks.1.cross.qkv.bias": [
+          256
+        ],
+        "state_blocks.1.cross.kv.weight": [
+          512,
+          256
+        ],
+        "state_blocks.1.cross.kv.bias": [
+          512
+        ],
+        "state_blocks.1.cross.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.1.cross.out.bias": [
+          256
+        ],
+        "state_blocks.1.cross_norm.weight": [
+          256
+        ],
+        "state_blocks.1.cross_norm.bias": [
+          256
+        ],
+        "state_blocks.1.ffn_norm.weight": [
+          256
+        ],
+        "state_blocks.1.ffn_norm.bias": [
+          256
+        ],
+        "state_blocks.1.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "state_blocks.1.ffn.0.bias": [
+          1024
+        ],
+        "state_blocks.1.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "state_blocks.1.ffn.3.bias": [
+          256
+        ],
+        "state_blocks.2.attn_norm.weight": [
+          256
+        ],
+        "state_blocks.2.attn_norm.bias": [
+          256
+        ],
+        "state_blocks.2.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "state_blocks.2.attn.qkv.bias": [
+          768
+        ],
+        "state_blocks.2.attn.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.2.attn.out.bias": [
+          256
+        ],
+        "state_blocks.2.cross.qkv.weight": [
+          256,
+          256
+        ],
+        "state_blocks.2.cross.qkv.bias": [
+          256
+        ],
+        "state_blocks.2.cross.kv.weight": [
+          512,
+          256
+        ],
+        "state_blocks.2.cross.kv.bias": [
+          512
+        ],
+        "state_blocks.2.cross.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.2.cross.out.bias": [
+          256
+        ],
+        "state_blocks.2.cross_norm.weight": [
+          256
+        ],
+        "state_blocks.2.cross_norm.bias": [
+          256
+        ],
+        "state_blocks.2.ffn_norm.weight": [
+          256
+        ],
+        "state_blocks.2.ffn_norm.bias": [
+          256
+        ],
+        "state_blocks.2.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "state_blocks.2.ffn.0.bias": [
+          1024
+        ],
+        "state_blocks.2.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "state_blocks.2.ffn.3.bias": [
+          256
+        ],
+        "state_norm.weight": [
+          256
+        ],
+        "state_norm.bias": [
+          256
+        ],
+        "pol_act.weight": [
+          256,
+          530
+        ],
+        "pol_act.bias": [
+          256
+        ],
+        "pol_head1.weight": [
+          256,
+          768
+        ],
+        "pol_head1.bias": [
+          256
+        ],
+        "pol_head2.weight": [
+          1,
+          256
+        ],
+        "pol_head2.bias": [
+          1
+        ],
+        "delta_head.weight": [
+          6,
+          256
+        ],
+        "delta_head.bias": [
+          6
+        ],
+        "value_head.0.weight": [
+          512
+        ],
+        "value_head.0.bias": [
+          512
+        ],
+        "value_head.2.weight": [
+          192,
+          512
+        ],
+        "value_head.2.bias": [
+          192
+        ],
+        "value_head.5.weight": [
+          3,
+          192
+        ],
+        "value_head.5.bias": [
+          3
+        ],
+        "priv_critic.0.weight": [
+          1024
+        ],
+        "priv_critic.0.bias": [
+          1024
+        ],
+        "priv_critic.1.weight": [
+          192,
+          1024
+        ],
+        "priv_critic.1.bias": [
+          192
+        ],
+        "priv_critic.3.weight": [
+          1,
+          192
+        ],
+        "priv_critic.3.bias": [
+          1
+        ],
+        "delta_adv_head.0.weight": [
+          1536
+        ],
+        "delta_adv_head.0.bias": [
+          1536
+        ],
+        "delta_adv_head.2.weight": [
+          192,
+          1536
+        ],
+        "delta_adv_head.2.bias": [
+          192
+        ],
+        "delta_adv_head.5.weight": [
+          1,
+          192
+        ],
+        "delta_adv_head.5.bias": [
+          1
+        ],
+        "delta_xattn.q_norm.weight": [
+          256
+        ],
+        "delta_xattn.q_norm.bias": [
+          256
+        ],
+        "delta_xattn.kv_norm.weight": [
+          256
+        ],
+        "delta_xattn.kv_norm.bias": [
+          256
+        ],
+        "delta_xattn.fwd_attn.qkv.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.fwd_attn.qkv.bias": [
+          256
+        ],
+        "delta_xattn.fwd_attn.kv.weight": [
+          512,
+          256
+        ],
+        "delta_xattn.fwd_attn.kv.bias": [
+          512
+        ],
+        "delta_xattn.fwd_attn.out.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.fwd_attn.out.bias": [
+          256
+        ],
+        "delta_xattn.bwd_attn.qkv.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.bwd_attn.qkv.bias": [
+          256
+        ],
+        "delta_xattn.bwd_attn.kv.weight": [
+          512,
+          256
+        ],
+        "delta_xattn.bwd_attn.kv.bias": [
+          512
+        ],
+        "delta_xattn.bwd_attn.out.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.bwd_attn.out.bias": [
+          256
+        ],
+        "delta_xattn.head.0.weight": [
+          1024
+        ],
+        "delta_xattn.head.0.bias": [
+          1024
+        ],
+        "delta_xattn.head.2.weight": [
+          192,
+          1024
+        ],
+        "delta_xattn.head.2.bias": [
+          192
+        ],
+        "delta_xattn.head.5.weight": [
+          1,
+          192
+        ],
+        "delta_xattn.head.5.bias": [
+          1
+        ]
+      },
+      "extraFields": {
+        "epoch": 3
+      },
+      "looseLoadWeightsOnlyFalse": true,
+      "looseTopLevelTypes": {
+        "config": "dict",
+        "vocab": "dict",
+        "state_dict": "OrderedDict",
+        "epoch": "int"
+      },
+      "officialReconstruct": true,
+      "modelConfig": {
+        "sem_dim": 256,
+        "emb_dim": 256,
+        "d_model": 256,
+        "n_heads": 8,
+        "ffn_dim": 1024,
+        "history_layers": 3,
+        "state_layers": 3,
+        "n_plan_tokens": 2,
+        "policy_hidden": 256,
+        "value_hidden": 192,
+        "dropout": 0.1,
+        "value_dropout": 0.3,
+        "max_events": 256,
+        "dense_dim": 128,
+        "tok_attr_dim": 44,
+        "max_comp": 6,
+        "event_delta_dim": 6,
+        "ev_type_vocab": 16,
+        "use_omniscient_critic": true,
+        "arch_version": 3,
+        "use_delta_head": true,
+        "delta_arch": 2,
+        "mask_eot_dead_features": true,
+        "use_clock_head": false,
+        "history_mode": "none",
+        "eot_mask_version": 3
+      },
+      "restoredParamCount": 10762637,
+      "forwardSmoke": {
+        "ok": true,
+        "note": "synthetic zero/placeholder input; not a real board judgment",
+        "outputKeys": [
+          "value_logit",
+          "aux_hp_diff",
+          "aux_turns_left",
+          "policy_logits"
+        ],
+        "policyLogitsShape": [
+          1,
+          1
+        ],
+        "valueLogitShape": [
+          1
+        ],
+        "finitePolicy": true,
+        "finiteValue": true,
+        "valueSample": [
+          1.4017
+        ]
+      }
+    },
+    {
+      "name": "hearthpilot-v6-3722-baseline.pt",
+      "sizeMB": 52.17,
+      "sha256": "35bcf09e9d8e83cb151f7398e043521e77b63fc31a46d99a07628414481564a5",
+      "sha256MatchesRelease": true,
+      "rawLoadWeightsOnly": true,
+      "topKeys": [
+        "config",
+        "vocab",
+        "state_dict",
+        "epoch"
+      ],
+      "config": {
+        "sem_dim": 256,
+        "emb_dim": 256,
+        "d_model": 256,
+        "n_heads": 8,
+        "ffn_dim": 1024,
+        "history_layers": 3,
+        "state_layers": 3,
+        "n_plan_tokens": 2,
+        "policy_hidden": 256,
+        "value_hidden": 192,
+        "dropout": 0.1,
+        "value_dropout": 0.3,
+        "max_events": 256,
+        "dense_dim": 128,
+        "tok_attr_dim": 44,
+        "max_comp": 6,
+        "event_delta_dim": 6,
+        "ev_type_vocab": 16,
+        "use_omniscient_critic": true,
+        "arch_version": 3,
+        "use_delta_head": true,
+        "delta_arch": 2,
+        "mask_eot_dead_features": true
+      },
+      "vocabSize": 11076,
+      "stateDictKeys": 182,
+      "paramCount": 13596557,
+      "dtypes": [
+        "torch.float32"
+      ],
+      "nonFiniteTensors": [],
+      "tensorShapes": {
+        "hist_bos": [
+          1,
+          1,
+          256
+        ],
+        "plan_tokens": [
+          1,
+          2,
+          256
+        ],
+        "sem_emb": [
+          11077,
+          256
+        ],
+        "dense_mean": [
+          128
+        ],
+        "dense_std": [
+          128
+        ],
+        "sem_proj.weight": [
+          256,
+          256
+        ],
+        "sem_proj.bias": [
+          256
+        ],
+        "sem_norm.weight": [
+          256
+        ],
+        "sem_norm.bias": [
+          256
+        ],
+        "card_delta.weight": [
+          11077,
+          256
+        ],
+        "comp_role_emb.weight": [
+          8,
+          256
+        ],
+        "comp_proj.weight": [
+          256,
+          256
+        ],
+        "comp_proj.bias": [
+          256
+        ],
+        "ev_type_emb.weight": [
+          16,
+          256
+        ],
+        "actor_emb.weight": [
+          2,
+          256
+        ],
+        "tgt_side_emb.weight": [
+          7,
+          256
+        ],
+        "turn_step_emb.weight": [
+          16,
+          256
+        ],
+        "turn_emb.weight": [
+          64,
+          256
+        ],
+        "ev_delta_proj.weight": [
+          256,
+          6
+        ],
+        "ev_delta_proj.bias": [
+          256
+        ],
+        "ev_src_proj.weight": [
+          256,
+          256
+        ],
+        "ev_src_proj.bias": [
+          256
+        ],
+        "ev_tgt_proj.weight": [
+          256,
+          256
+        ],
+        "ev_tgt_proj.bias": [
+          256
+        ],
+        "hist_proj.weight": [
+          256,
+          256
+        ],
+        "hist_proj.bias": [
+          256
+        ],
+        "history_blocks.0.attn_norm.weight": [
+          256
+        ],
+        "history_blocks.0.attn_norm.bias": [
+          256
+        ],
+        "history_blocks.0.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "history_blocks.0.attn.qkv.bias": [
+          768
+        ],
+        "history_blocks.0.attn.out.weight": [
+          256,
+          256
+        ],
+        "history_blocks.0.attn.out.bias": [
+          256
+        ],
+        "history_blocks.0.ffn_norm.weight": [
+          256
+        ],
+        "history_blocks.0.ffn_norm.bias": [
+          256
+        ],
+        "history_blocks.0.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "history_blocks.0.ffn.0.bias": [
+          1024
+        ],
+        "history_blocks.0.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "history_blocks.0.ffn.3.bias": [
+          256
+        ],
+        "history_blocks.1.attn_norm.weight": [
+          256
+        ],
+        "history_blocks.1.attn_norm.bias": [
+          256
+        ],
+        "history_blocks.1.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "history_blocks.1.attn.qkv.bias": [
+          768
+        ],
+        "history_blocks.1.attn.out.weight": [
+          256,
+          256
+        ],
+        "history_blocks.1.attn.out.bias": [
+          256
+        ],
+        "history_blocks.1.ffn_norm.weight": [
+          256
+        ],
+        "history_blocks.1.ffn_norm.bias": [
+          256
+        ],
+        "history_blocks.1.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "history_blocks.1.ffn.0.bias": [
+          1024
+        ],
+        "history_blocks.1.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "history_blocks.1.ffn.3.bias": [
+          256
+        ],
+        "history_blocks.2.attn_norm.weight": [
+          256
+        ],
+        "history_blocks.2.attn_norm.bias": [
+          256
+        ],
+        "history_blocks.2.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "history_blocks.2.attn.qkv.bias": [
+          768
+        ],
+        "history_blocks.2.attn.out.weight": [
+          256,
+          256
+        ],
+        "history_blocks.2.attn.out.bias": [
+          256
+        ],
+        "history_blocks.2.ffn_norm.weight": [
+          256
+        ],
+        "history_blocks.2.ffn_norm.bias": [
+          256
+        ],
+        "history_blocks.2.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "history_blocks.2.ffn.0.bias": [
+          1024
+        ],
+        "history_blocks.2.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "history_blocks.2.ffn.3.bias": [
+          256
+        ],
+        "history_norm.weight": [
+          256
+        ],
+        "history_norm.bias": [
+          256
+        ],
+        "cls_proj.weight": [
+          256,
+          896
+        ],
+        "cls_proj.bias": [
+          256
+        ],
+        "zone_attr_proj.weight": [
+          256,
+          44
+        ],
+        "zone_attr_proj.bias": [
+          256
+        ],
+        "tok_proj.weight": [
+          256,
+          256
+        ],
+        "tok_proj.bias": [
+          256
+        ],
+        "zone_emb.weight": [
+          9,
+          256
+        ],
+        "slot_emb.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.attn_norm.weight": [
+          256
+        ],
+        "state_blocks.0.attn_norm.bias": [
+          256
+        ],
+        "state_blocks.0.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "state_blocks.0.attn.qkv.bias": [
+          768
+        ],
+        "state_blocks.0.attn.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.attn.out.bias": [
+          256
+        ],
+        "state_blocks.0.cross.qkv.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.cross.qkv.bias": [
+          256
+        ],
+        "state_blocks.0.cross.kv.weight": [
+          512,
+          256
+        ],
+        "state_blocks.0.cross.kv.bias": [
+          512
+        ],
+        "state_blocks.0.cross.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.0.cross.out.bias": [
+          256
+        ],
+        "state_blocks.0.cross_norm.weight": [
+          256
+        ],
+        "state_blocks.0.cross_norm.bias": [
+          256
+        ],
+        "state_blocks.0.ffn_norm.weight": [
+          256
+        ],
+        "state_blocks.0.ffn_norm.bias": [
+          256
+        ],
+        "state_blocks.0.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "state_blocks.0.ffn.0.bias": [
+          1024
+        ],
+        "state_blocks.0.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "state_blocks.0.ffn.3.bias": [
+          256
+        ],
+        "state_blocks.1.attn_norm.weight": [
+          256
+        ],
+        "state_blocks.1.attn_norm.bias": [
+          256
+        ],
+        "state_blocks.1.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "state_blocks.1.attn.qkv.bias": [
+          768
+        ],
+        "state_blocks.1.attn.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.1.attn.out.bias": [
+          256
+        ],
+        "state_blocks.1.cross.qkv.weight": [
+          256,
+          256
+        ],
+        "state_blocks.1.cross.qkv.bias": [
+          256
+        ],
+        "state_blocks.1.cross.kv.weight": [
+          512,
+          256
+        ],
+        "state_blocks.1.cross.kv.bias": [
+          512
+        ],
+        "state_blocks.1.cross.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.1.cross.out.bias": [
+          256
+        ],
+        "state_blocks.1.cross_norm.weight": [
+          256
+        ],
+        "state_blocks.1.cross_norm.bias": [
+          256
+        ],
+        "state_blocks.1.ffn_norm.weight": [
+          256
+        ],
+        "state_blocks.1.ffn_norm.bias": [
+          256
+        ],
+        "state_blocks.1.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "state_blocks.1.ffn.0.bias": [
+          1024
+        ],
+        "state_blocks.1.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "state_blocks.1.ffn.3.bias": [
+          256
+        ],
+        "state_blocks.2.attn_norm.weight": [
+          256
+        ],
+        "state_blocks.2.attn_norm.bias": [
+          256
+        ],
+        "state_blocks.2.attn.qkv.weight": [
+          768,
+          256
+        ],
+        "state_blocks.2.attn.qkv.bias": [
+          768
+        ],
+        "state_blocks.2.attn.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.2.attn.out.bias": [
+          256
+        ],
+        "state_blocks.2.cross.qkv.weight": [
+          256,
+          256
+        ],
+        "state_blocks.2.cross.qkv.bias": [
+          256
+        ],
+        "state_blocks.2.cross.kv.weight": [
+          512,
+          256
+        ],
+        "state_blocks.2.cross.kv.bias": [
+          512
+        ],
+        "state_blocks.2.cross.out.weight": [
+          256,
+          256
+        ],
+        "state_blocks.2.cross.out.bias": [
+          256
+        ],
+        "state_blocks.2.cross_norm.weight": [
+          256
+        ],
+        "state_blocks.2.cross_norm.bias": [
+          256
+        ],
+        "state_blocks.2.ffn_norm.weight": [
+          256
+        ],
+        "state_blocks.2.ffn_norm.bias": [
+          256
+        ],
+        "state_blocks.2.ffn.0.weight": [
+          1024,
+          256
+        ],
+        "state_blocks.2.ffn.0.bias": [
+          1024
+        ],
+        "state_blocks.2.ffn.3.weight": [
+          256,
+          1024
+        ],
+        "state_blocks.2.ffn.3.bias": [
+          256
+        ],
+        "state_norm.weight": [
+          256
+        ],
+        "state_norm.bias": [
+          256
+        ],
+        "pol_act.weight": [
+          256,
+          530
+        ],
+        "pol_act.bias": [
+          256
+        ],
+        "pol_head1.weight": [
+          256,
+          768
+        ],
+        "pol_head1.bias": [
+          256
+        ],
+        "pol_head2.weight": [
+          1,
+          256
+        ],
+        "pol_head2.bias": [
+          1
+        ],
+        "delta_head.weight": [
+          6,
+          256
+        ],
+        "delta_head.bias": [
+          6
+        ],
+        "value_head.0.weight": [
+          512
+        ],
+        "value_head.0.bias": [
+          512
+        ],
+        "value_head.2.weight": [
+          192,
+          512
+        ],
+        "value_head.2.bias": [
+          192
+        ],
+        "value_head.5.weight": [
+          3,
+          192
+        ],
+        "value_head.5.bias": [
+          3
+        ],
+        "priv_critic.0.weight": [
+          1024
+        ],
+        "priv_critic.0.bias": [
+          1024
+        ],
+        "priv_critic.1.weight": [
+          192,
+          1024
+        ],
+        "priv_critic.1.bias": [
+          192
+        ],
+        "priv_critic.3.weight": [
+          1,
+          192
+        ],
+        "priv_critic.3.bias": [
+          1
+        ],
+        "delta_adv_head.0.weight": [
+          1536
+        ],
+        "delta_adv_head.0.bias": [
+          1536
+        ],
+        "delta_adv_head.2.weight": [
+          192,
+          1536
+        ],
+        "delta_adv_head.2.bias": [
+          192
+        ],
+        "delta_adv_head.5.weight": [
+          1,
+          192
+        ],
+        "delta_adv_head.5.bias": [
+          1
+        ],
+        "delta_xattn.q_norm.weight": [
+          256
+        ],
+        "delta_xattn.q_norm.bias": [
+          256
+        ],
+        "delta_xattn.kv_norm.weight": [
+          256
+        ],
+        "delta_xattn.kv_norm.bias": [
+          256
+        ],
+        "delta_xattn.fwd_attn.qkv.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.fwd_attn.qkv.bias": [
+          256
+        ],
+        "delta_xattn.fwd_attn.kv.weight": [
+          512,
+          256
+        ],
+        "delta_xattn.fwd_attn.kv.bias": [
+          512
+        ],
+        "delta_xattn.fwd_attn.out.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.fwd_attn.out.bias": [
+          256
+        ],
+        "delta_xattn.bwd_attn.qkv.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.bwd_attn.qkv.bias": [
+          256
+        ],
+        "delta_xattn.bwd_attn.kv.weight": [
+          512,
+          256
+        ],
+        "delta_xattn.bwd_attn.kv.bias": [
+          512
+        ],
+        "delta_xattn.bwd_attn.out.weight": [
+          256,
+          256
+        ],
+        "delta_xattn.bwd_attn.out.bias": [
+          256
+        ],
+        "delta_xattn.head.0.weight": [
+          1024
+        ],
+        "delta_xattn.head.0.bias": [
+          1024
+        ],
+        "delta_xattn.head.2.weight": [
+          192,
+          1024
+        ],
+        "delta_xattn.head.2.bias": [
+          192
+        ],
+        "delta_xattn.head.5.weight": [
+          1,
+          192
+        ],
+        "delta_xattn.head.5.bias": [
+          1
+        ]
+      },
+      "extraFields": {
+        "epoch": 4
+      },
+      "looseLoadWeightsOnlyFalse": true,
+      "looseTopLevelTypes": {
+        "config": "dict",
+        "vocab": "dict",
+        "state_dict": "OrderedDict",
+        "epoch": "int"
+      },
+      "officialReconstruct": true,
+      "modelConfig": {
+        "sem_dim": 256,
+        "emb_dim": 256,
+        "d_model": 256,
+        "n_heads": 8,
+        "ffn_dim": 1024,
+        "history_layers": 3,
+        "state_layers": 3,
+        "n_plan_tokens": 2,
+        "policy_hidden": 256,
+        "value_hidden": 192,
+        "dropout": 0.1,
+        "value_dropout": 0.3,
+        "max_events": 256,
+        "dense_dim": 128,
+        "tok_attr_dim": 44,
+        "max_comp": 6,
+        "event_delta_dim": 6,
+        "ev_type_vocab": 16,
+        "use_omniscient_critic": true,
+        "arch_version": 3,
+        "use_delta_head": true,
+        "delta_arch": 2,
+        "mask_eot_dead_features": true,
+        "use_clock_head": false,
+        "history_mode": "full",
+        "eot_mask_version": 1
+      },
+      "restoredParamCount": 10760589,
+      "forwardSmoke": {
+        "ok": true,
+        "note": "synthetic zero/placeholder input; not a real board judgment",
+        "outputKeys": [
+          "value_logit",
+          "aux_hp_diff",
+          "aux_turns_left",
+          "policy_logits"
+        ],
+        "policyLogitsShape": [
+          1,
+          1
+        ],
+        "valueLogitShape": [
+          1
+        ],
+        "finitePolicy": true,
+        "finiteValue": true,
+        "valueSample": [
+          1.4763
+        ]
+      }
+    }
+  ]
+}

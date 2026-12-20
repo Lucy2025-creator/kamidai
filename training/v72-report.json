@@ -1,0 +1,4203 @@
+{
+  "generatedAt": "2026-12-20T09:06:27.482Z",
+  "version": "v7.2.0",
+  "structure": "v7.2 阶段报告由 scripts/v72-training-report.mjs 从真实产物生成；旧 v71 报告保留在 training/v71-report.md。",
+  "soloStone100m": {
+    "targetGames": 100000000,
+    "historicalGames": 32000,
+    "newGames": 28035000,
+    "totalGames": 28067000,
+    "progressPct": 28.067,
+    "deltaSinceV71": 22890000,
+    "decisionSamplesNew": 1640639984,
+    "positionSamplesNew": 472836820,
+    "deckSamples": 1114984,
+    "checkpoint": {
+      "nextSeed": 28035001,
+      "lastBatchId": "b0000302",
+      "completedBatches": 300
+    },
+    "failures": 0,
+    "running": true,
+    "gamesPerSec": 3747.658,
+    "etaSec": 19203,
+    "workers": {
+      "processes": 3,
+      "perProcess": 4
+    },
+    "orchestrator": "scripts/v72-solo-persist.mjs（常驻 worker 优化版；旧 v71-solo-train.mjs 保留）",
+    "note": "真实 SoloStone 隐藏信息对局；v7.2 已切换常驻 worker 优化版（v72-solo-persist.mjs），行为逐字段等价 diff=0；驱动策略为引擎内 greedy/random（非最终模型），truth 不进公开流；不计 JS 自对弈。"
+  },
+  "strength": {
+    "source": "training/strength-report.json",
+    "generatedAt": "2026-12-20T09:06:09.935Z",
+    "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+    "method": "Bradley-Terry MLE (MM) + Hessian/Wald 95% CI，锚定 random=1000",
+    "anchor": {
+      "node": "random",
+      "elo": 1000
+    },
+    "deployed": {
+      "version": "v6.5",
+      "weightsTrainedAt": "2026-12-18T18:44:52.207Z",
+      "weightsFile": "src/v5/expert-weights.js (deployed v6.5)",
+      "gate": {
+        "version": "v6.5",
+        "allPass": true,
+        "rows": [
+          {
+            "opponent": "random",
+            "pass": true,
+            "reason": "胜率 >0.5 且 CI 下界 >0.5、无桥接失败",
+            "winrate": 0.9941,
+            "ciLower": 0.9873,
+            "ciUpper": 0.9973,
+            "games": 1024
+          },
+          {
+            "opponent": "greedy",
+            "pass": true,
+            "reason": "胜率 >0.5 且 CI 下界 >0.5、无桥接失败",
+            "winrate": 0.8965,
+            "ciLower": 0.8763,
+            "ciUpper": 0.9137,
+            "games": 1024
+          },
+          {
+            "opponent": "score",
+            "pass": true,
+            "reason": "胜率 >0.5 且 CI 下界 >0.5、无桥接失败",
+            "winrate": 0.5439,
+            "ciLower": 0.5133,
+            "ciUpper": 0.5742,
+            "games": 1024
+          },
+          {
+            "opponent": "mcts",
+            "pass": true,
+            "reason": "胜率 >0.5 且 CI 下界 >0.5、无桥接失败",
+            "winrate": 0.8252,
+            "ciLower": 0.8007,
+            "ciUpper": 0.8472,
+            "games": 1024
+          }
+        ]
+      }
+    },
+    "highestVersion": {
+      "id": "v6.4",
+      "elo": 1045.8,
+      "eloLower": 1031.8,
+      "eloUpper": 1059.7
+    },
+    "nodes": [
+      {
+        "id": "v6.4",
+        "label": "v6.4（模型）",
+        "kind": "version",
+        "elo": 1045.8,
+        "eloLower": 1031.8,
+        "eloUpper": 1059.7,
+        "seElo": 7.1,
+        "beta": 0.263564,
+        "games": 4096,
+        "wins": 3448.5,
+        "losses": 647.5,
+        "draws": 0,
+        "source": "training\\v72\\strength\\solo-v6.4-random.json",
+        "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "dim": 16,
+        "note": "v6.4 为 16 维旧权重：当前 20 维特征下缺失权重按现有 positionLogit 行为补 0，并非原生 20 维口径。"
+      },
+      {
+        "id": "v6.5",
+        "label": "v6.5（模型）",
+        "kind": "version",
+        "elo": 1041.6,
+        "eloLower": 1027.7,
+        "eloUpper": 1055.5,
+        "seElo": 7.1,
+        "beta": 0.23934,
+        "games": 4096,
+        "wins": 3338,
+        "losses": 758,
+        "draws": 0,
+        "source": "training\\v71\\eval\\hsbench-random.json",
+        "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "dim": null,
+        "note": null
+      },
+      {
+        "id": "v6.6",
+        "label": "v6.6（模型）",
+        "kind": "version",
+        "elo": 1042,
+        "eloLower": 1028.1,
+        "eloUpper": 1055.9,
+        "seElo": 7.1,
+        "beta": 0.241783,
+        "games": 4096,
+        "wins": 3349,
+        "losses": 747,
+        "draws": 0,
+        "source": "training\\v72\\strength\\solo-v6.6-random.json",
+        "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "dim": 20,
+        "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+      },
+      {
+        "id": "v7.0",
+        "label": "v7.0（模型）",
+        "kind": "version",
+        "elo": 1041.5,
+        "eloLower": 1027.6,
+        "eloUpper": 1055.4,
+        "seElo": 7.1,
+        "beta": 0.238895,
+        "games": 4096,
+        "wins": 3336,
+        "losses": 760,
+        "draws": 0,
+        "source": "training\\v72\\strength\\solo-v7.0-random.json",
+        "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "dim": 20,
+        "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+      },
+      {
+        "id": "v7.1",
+        "label": "v7.1（模型）",
+        "kind": "version",
+        "elo": 1040.1,
+        "eloLower": 1026.2,
+        "eloUpper": 1054,
+        "seElo": 7.1,
+        "beta": 0.230733,
+        "games": 4096,
+        "wins": 3299.5,
+        "losses": 796.5,
+        "draws": 0,
+        "source": "training\\v72\\strength\\solo-v7.1-random.json",
+        "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "dim": 20,
+        "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+      },
+      {
+        "id": "random",
+        "label": "random（内置 bot）",
+        "kind": "bot",
+        "elo": 1000,
+        "eloLower": 1000,
+        "eloUpper": 1000,
+        "seElo": 0,
+        "beta": 0,
+        "games": 5120,
+        "wins": 24,
+        "losses": 5096,
+        "draws": 0,
+        "source": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "dim": null,
+        "note": null
+      },
+      {
+        "id": "greedy",
+        "label": "greedy（内置 bot）",
+        "kind": "bot",
+        "elo": 853,
+        "eloLower": 838.5,
+        "eloUpper": 867.6,
+        "seElo": 7.4,
+        "beta": -0.846098,
+        "games": 5120,
+        "wins": 553,
+        "losses": 4567,
+        "draws": 0,
+        "source": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "dim": null,
+        "note": null
+      },
+      {
+        "id": "score",
+        "label": "score（内置 bot）",
+        "kind": "bot",
+        "elo": 1003.7,
+        "eloLower": 990.2,
+        "eloUpper": 1017.3,
+        "seElo": 6.9,
+        "beta": 0.021377,
+        "games": 5120,
+        "wins": 2326.5,
+        "losses": 2793.5,
+        "draws": 0,
+        "source": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "dim": null,
+        "note": null
+      },
+      {
+        "id": "mcts",
+        "label": "mcts（内置 bot）",
+        "kind": "bot",
+        "elo": 890.8,
+        "eloLower": 876.7,
+        "eloUpper": 905,
+        "seElo": 7.2,
+        "beta": -0.628361,
+        "games": 5120,
+        "wins": 805.5,
+        "losses": 4314.5,
+        "draws": 0,
+        "source": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "engine": "SoloStone/HsSim/SabberStoneCore（HsBench 隐藏信息模式）",
+        "dim": null,
+        "note": null
+      }
+    ],
+    "matrix": {
+      "v6.4": {
+        "random": {
+          "games": 1024,
+          "wins": 1021,
+          "losses": 3,
+          "draws": 0,
+          "winrate": 0.9971,
+          "ciLower": 0.9914,
+          "ciUpper": 0.999,
+          "seedStart": 10000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v6.4-random.json"
+        },
+        "greedy": {
+          "games": 1024,
+          "wins": 940,
+          "losses": 84,
+          "draws": 0,
+          "winrate": 0.918,
+          "ciLower": 0.8996,
+          "ciUpper": 0.9333,
+          "seedStart": 10000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v6.4-greedy.json"
+        },
+        "score": {
+          "games": 1024,
+          "wins": 604,
+          "losses": 419,
+          "draws": 1,
+          "winrate": 0.5903,
+          "ciLower": 0.5599,
+          "ciUpper": 0.6201,
+          "seedStart": 10000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v6.4-score.json"
+        },
+        "mcts": {
+          "games": 1024,
+          "wins": 883,
+          "losses": 141,
+          "draws": 0,
+          "winrate": 0.8623,
+          "ciLower": 0.8398,
+          "ciUpper": 0.8821,
+          "seedStart": 10000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v6.4-mcts.json"
+        }
+      },
+      "v6.5": {
+        "random": {
+          "games": 1024,
+          "wins": 1018,
+          "losses": 6,
+          "draws": 0,
+          "winrate": 0.9941,
+          "ciLower": 0.9873,
+          "ciUpper": 0.9973,
+          "seedStart": 0,
+          "failures": 0,
+          "source": "training\\v71\\eval\\hsbench-random.json"
+        },
+        "greedy": {
+          "games": 1024,
+          "wins": 918,
+          "losses": 106,
+          "draws": 0,
+          "winrate": 0.8965,
+          "ciLower": 0.8763,
+          "ciUpper": 0.9137,
+          "seedStart": 0,
+          "failures": 0,
+          "source": "training\\v71\\eval\\hsbench-greedy.json"
+        },
+        "score": {
+          "games": 1024,
+          "wins": 557,
+          "losses": 467,
+          "draws": 0,
+          "winrate": 0.5439,
+          "ciLower": 0.5133,
+          "ciUpper": 0.5742,
+          "seedStart": 0,
+          "failures": 0,
+          "source": "training\\v71\\eval\\hsbench-score.json"
+        },
+        "mcts": {
+          "games": 1024,
+          "wins": 845,
+          "losses": 179,
+          "draws": 0,
+          "winrate": 0.8252,
+          "ciLower": 0.8007,
+          "ciUpper": 0.8472,
+          "seedStart": 0,
+          "failures": 0,
+          "source": "training\\v71\\eval\\hsbench-mcts.json"
+        }
+      },
+      "v6.6": {
+        "random": {
+          "games": 1024,
+          "wins": 1018,
+          "losses": 6,
+          "draws": 0,
+          "winrate": 0.9941,
+          "ciLower": 0.9873,
+          "ciUpper": 0.9973,
+          "seedStart": 20000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v6.6-random.json"
+        },
+        "greedy": {
+          "games": 1024,
+          "wins": 909,
+          "losses": 115,
+          "draws": 0,
+          "winrate": 0.8877,
+          "ciLower": 0.8669,
+          "ciUpper": 0.9056,
+          "seedStart": 20000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v6.6-greedy.json"
+        },
+        "score": {
+          "games": 1024,
+          "wins": 556,
+          "losses": 468,
+          "draws": 0,
+          "winrate": 0.543,
+          "ciLower": 0.5124,
+          "ciUpper": 0.5733,
+          "seedStart": 20000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v6.6-score.json"
+        },
+        "mcts": {
+          "games": 1024,
+          "wins": 866,
+          "losses": 158,
+          "draws": 0,
+          "winrate": 0.8457,
+          "ciLower": 0.8223,
+          "ciUpper": 0.8665,
+          "seedStart": 20000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v6.6-mcts.json"
+        }
+      },
+      "v7.0": {
+        "random": {
+          "games": 1024,
+          "wins": 1023,
+          "losses": 1,
+          "draws": 0,
+          "winrate": 0.999,
+          "ciLower": 0.9945,
+          "ciUpper": 0.9998,
+          "seedStart": 30000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v7.0-random.json"
+        },
+        "greedy": {
+          "games": 1024,
+          "wins": 904,
+          "losses": 120,
+          "draws": 0,
+          "winrate": 0.8828,
+          "ciLower": 0.8617,
+          "ciUpper": 0.9011,
+          "seedStart": 30000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v7.0-greedy.json"
+        },
+        "score": {
+          "games": 1024,
+          "wins": 542,
+          "losses": 482,
+          "draws": 0,
+          "winrate": 0.5293,
+          "ciLower": 0.4987,
+          "ciUpper": 0.5597,
+          "seedStart": 30000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v7.0-score.json"
+        },
+        "mcts": {
+          "games": 1024,
+          "wins": 867,
+          "losses": 157,
+          "draws": 0,
+          "winrate": 0.8467,
+          "ciLower": 0.8233,
+          "ciUpper": 0.8674,
+          "seedStart": 30000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v7.0-mcts.json"
+        }
+      },
+      "v7.1": {
+        "random": {
+          "games": 1024,
+          "wins": 1016,
+          "losses": 8,
+          "draws": 0,
+          "winrate": 0.9922,
+          "ciLower": 0.9847,
+          "ciUpper": 0.996,
+          "seedStart": 40000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v7.1-random.json"
+        },
+        "greedy": {
+          "games": 1024,
+          "wins": 896,
+          "losses": 128,
+          "draws": 0,
+          "winrate": 0.875,
+          "ciLower": 0.8533,
+          "ciUpper": 0.8939,
+          "seedStart": 40000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v7.1-greedy.json"
+        },
+        "score": {
+          "games": 1024,
+          "wins": 534,
+          "losses": 490,
+          "draws": 0,
+          "winrate": 0.5215,
+          "ciLower": 0.4909,
+          "ciUpper": 0.5519,
+          "seedStart": 40000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v7.1-score.json"
+        },
+        "mcts": {
+          "games": 1024,
+          "wins": 853,
+          "losses": 170,
+          "draws": 1,
+          "winrate": 0.8335,
+          "ciLower": 0.8094,
+          "ciUpper": 0.8551,
+          "seedStart": 40000,
+          "failures": 0,
+          "source": "training\\v72\\strength\\solo-v7.1-mcts.json"
+        }
+      }
+    },
+    "evolution": [
+      {
+        "version": "v6.4",
+        "elo": 1045.8,
+        "eloLower": 1031.8,
+        "eloUpper": 1059.7,
+        "meanWinrate": 0.841919,
+        "meanCiLower": 0.830427,
+        "meanCiUpper": 0.85277,
+        "games": 4096,
+        "wins": 3448.5,
+        "perOpponent": {
+          "random": {
+            "games": 1024,
+            "winrate": 0.9971,
+            "ciLower": 0.9914,
+            "ciUpper": 0.999
+          },
+          "greedy": {
+            "games": 1024,
+            "winrate": 0.918,
+            "ciLower": 0.8996,
+            "ciUpper": 0.9333
+          },
+          "score": {
+            "games": 1024,
+            "winrate": 0.5903,
+            "ciLower": 0.5599,
+            "ciUpper": 0.6201
+          },
+          "mcts": {
+            "games": 1024,
+            "winrate": 0.8623,
+            "ciLower": 0.8398,
+            "ciUpper": 0.8821
+          }
+        },
+        "weightsTrainedAt": "2026-12-18T16:45:19.260Z",
+        "weightsDim": 16,
+        "note": "v6.4 为 16 维旧权重：当前 20 维特征下缺失权重按现有 positionLogit 行为补 0，并非原生 20 维口径。"
+      },
+      {
+        "version": "v6.5",
+        "elo": 1041.6,
+        "eloLower": 1027.7,
+        "eloUpper": 1055.5,
+        "meanWinrate": 0.814941,
+        "meanCiLower": 0.802755,
+        "meanCiUpper": 0.826537,
+        "games": 4096,
+        "wins": 3338,
+        "perOpponent": {
+          "random": {
+            "games": 1024,
+            "winrate": 0.9941,
+            "ciLower": 0.9873,
+            "ciUpper": 0.9973
+          },
+          "greedy": {
+            "games": 1024,
+            "winrate": 0.8965,
+            "ciLower": 0.8763,
+            "ciUpper": 0.9137
+          },
+          "score": {
+            "games": 1024,
+            "winrate": 0.5439,
+            "ciLower": 0.5133,
+            "ciUpper": 0.5742
+          },
+          "mcts": {
+            "games": 1024,
+            "winrate": 0.8252,
+            "ciLower": 0.8007,
+            "ciUpper": 0.8472
+          }
+        },
+        "weightsTrainedAt": "2026-12-18T18:44:52.207Z",
+        "weightsDim": null,
+        "note": null
+      },
+      {
+        "version": "v6.6",
+        "elo": 1042,
+        "eloLower": 1028.1,
+        "eloUpper": 1055.9,
+        "meanWinrate": 0.817627,
+        "meanCiLower": 0.805505,
+        "meanCiUpper": 0.829153,
+        "games": 4096,
+        "wins": 3349,
+        "perOpponent": {
+          "random": {
+            "games": 1024,
+            "winrate": 0.9941,
+            "ciLower": 0.9873,
+            "ciUpper": 0.9973
+          },
+          "greedy": {
+            "games": 1024,
+            "winrate": 0.8877,
+            "ciLower": 0.8669,
+            "ciUpper": 0.9056
+          },
+          "score": {
+            "games": 1024,
+            "winrate": 0.543,
+            "ciLower": 0.5124,
+            "ciUpper": 0.5733
+          },
+          "mcts": {
+            "games": 1024,
+            "winrate": 0.8457,
+            "ciLower": 0.8223,
+            "ciUpper": 0.8665
+          }
+        },
+        "weightsTrainedAt": "2026-12-19T17:39:59.720Z",
+        "weightsDim": 20,
+        "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+      },
+      {
+        "version": "v7.0",
+        "elo": 1041.5,
+        "eloLower": 1027.6,
+        "eloUpper": 1055.4,
+        "meanWinrate": 0.814453,
+        "meanCiLower": 0.802255,
+        "meanCiUpper": 0.826062,
+        "games": 4096,
+        "wins": 3336,
+        "perOpponent": {
+          "random": {
+            "games": 1024,
+            "winrate": 0.999,
+            "ciLower": 0.9945,
+            "ciUpper": 0.9998
+          },
+          "greedy": {
+            "games": 1024,
+            "winrate": 0.8828,
+            "ciLower": 0.8617,
+            "ciUpper": 0.9011
+          },
+          "score": {
+            "games": 1024,
+            "winrate": 0.5293,
+            "ciLower": 0.4987,
+            "ciUpper": 0.5597
+          },
+          "mcts": {
+            "games": 1024,
+            "winrate": 0.8467,
+            "ciLower": 0.8233,
+            "ciUpper": 0.8674
+          }
+        },
+        "weightsTrainedAt": "2026-12-19T19:59:58.147Z",
+        "weightsDim": 20,
+        "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+      },
+      {
+        "version": "v7.1",
+        "elo": 1040.1,
+        "eloLower": 1026.2,
+        "eloUpper": 1054,
+        "meanWinrate": 0.805542,
+        "meanCiLower": 0.793137,
+        "meanCiUpper": 0.817374,
+        "games": 4096,
+        "wins": 3299.5,
+        "perOpponent": {
+          "random": {
+            "games": 1024,
+            "winrate": 0.9922,
+            "ciLower": 0.9847,
+            "ciUpper": 0.996
+          },
+          "greedy": {
+            "games": 1024,
+            "winrate": 0.875,
+            "ciLower": 0.8533,
+            "ciUpper": 0.8939
+          },
+          "score": {
+            "games": 1024,
+            "winrate": 0.5215,
+            "ciLower": 0.4909,
+            "ciUpper": 0.5519
+          },
+          "mcts": {
+            "games": 1024,
+            "winrate": 0.8335,
+            "ciLower": 0.8094,
+            "ciUpper": 0.8551
+          }
+        },
+        "weightsTrainedAt": "2026-12-20T05:17:49.918Z",
+        "weightsDim": 20,
+        "note": "20 维逻辑回归；v7.1 的 policyModel MLP 不被本 --weights 入口使用。"
+      }
+    ],
+    "vsDeployed": {
+      "v6.4": {
+        "diff": 0.026978,
+        "z": 3.2383,
+        "p": 0.000758,
+        "significant": true,
+        "gamesA": 4096,
+        "scoreA": 3448.5,
+        "gamesB": 4096,
+        "scoreB": 3338,
+        "note": "合并胜率差异在 0.05 水平显著（指示性，对手池相同、对局相关）"
+      },
+      "v6.5": {
+        "diff": 0,
+        "z": 0,
+        "p": 1,
+        "significant": false,
+        "note": "部署版本本身"
+      },
+      "v6.6": {
+        "diff": 0.002686,
+        "z": 0.3138,
+        "p": 0.565849,
+        "significant": false,
+        "gamesA": 4096,
+        "scoreA": 3349,
+        "gamesB": 4096,
+        "scoreB": 3338,
+        "note": "合并胜率差异未达 0.05 显著水平"
+      },
+      "v7.0": {
+        "diff": -0.000488,
+        "z": -0.0569,
+        "p": 0.712806,
+        "significant": false,
+        "gamesA": 4096,
+        "scoreA": 3336,
+        "gamesB": 4096,
+        "scoreB": 3338,
+        "note": "合并胜率差异未达 0.05 显著水平"
+      },
+      "v7.1": {
+        "diff": -0.009399,
+        "z": -1.0848,
+        "p": 0.206377,
+        "significant": false,
+        "gamesA": 4096,
+        "scoreA": 3299.5,
+        "gamesB": 4096,
+        "scoreB": 3338,
+        "note": "合并胜率差异未达 0.05 显著水平"
+      }
+    },
+    "rawFiles": [
+      "training\\v72\\strength\\solo-v6.4-random.json",
+      "training\\v72\\strength\\solo-v6.4-greedy.json",
+      "training\\v72\\strength\\solo-v6.4-score.json",
+      "training\\v72\\strength\\solo-v6.4-mcts.json",
+      "training\\v71\\eval\\hsbench-random.json",
+      "training\\v71\\eval\\hsbench-greedy.json",
+      "training\\v71\\eval\\hsbench-score.json",
+      "training\\v71\\eval\\hsbench-mcts.json",
+      "training\\v72\\strength\\solo-v6.6-random.json",
+      "training\\v72\\strength\\solo-v6.6-greedy.json",
+      "training\\v72\\strength\\solo-v6.6-score.json",
+      "training\\v72\\strength\\solo-v6.6-mcts.json",
+      "training\\v72\\strength\\solo-v7.0-random.json",
+      "training\\v72\\strength\\solo-v7.0-greedy.json",
+      "training\\v72\\strength\\solo-v7.0-score.json",
+      "training\\v72\\strength\\solo-v7.0-mcts.json",
+      "training\\v72\\strength\\solo-v7.1-random.json",
+      "training\\v72\\strength\\solo-v7.1-greedy.json",
+      "training\\v72\\strength\\solo-v7.1-score.json",
+      "training\\v72\\strength\\solo-v7.1-mcts.json"
+    ],
+    "missing": [],
+    "limitations": [
+      "Elo/强度为有限对局下的 Bradley-Terry 近似估计；样本量不同导致 95% CI 宽度不同，不能跨版本直接当成精确排名。",
+      "当前评测只有“版本 vs 内置 bot”的对局，没有版本 vs 版本、bot vs bot 对局；版本间强弱由对同一组 bot 的表现间接推断，存在共同对手偏差。",
+      "v6.4 为 16 维旧权重：在当前 20 维特征下缺失权重按现有 positionLogit 行为补 0，并非原生 20 维口径，与 20 维版本的对比需谨慎。",
+      "v7.1 的 policyModel MLP 不被本 --weights 评测入口使用；本报告中的 v7.1 仅代表其 vModel 逻辑回归分量。",
+      "内置 bot（random/greedy/score/mcts）强度不等同于天梯真实玩家；卡组池为 8 套原版职业牌组，外推到其他牌组/环境需另行评测。",
+      "两比例 z 检验基于同一组对手、对局相关，仅作显著性指示，不替代独立头对头对局。",
+      "HearthPilot 离线权重可加载且 HP 自对弈 100 局 0 错误，但缺 KAMIDAI 状态编码/跨引擎桥接，未进行对局评估（docs/v72-hearthpilot.md），因此不进入本榜与胜率矩阵。"
+    ]
+  },
+  "speed": {
+    "generatedAt": "2026-12-20T07:30:00+08:00",
+    "baseline": {
+      "totalGames": 12000,
+      "totalWallSec": 26.502,
+      "gamesPerSec": 452.796,
+      "perGameMs": 2.208,
+      "avgWaveWallSec": 13.251,
+      "perWave": [
+        {
+          "wave": 1,
+          "games": 6000,
+          "gamesPerSec": 498.878,
+          "perGameMs": 2.004,
+          "wallSec": 12.03
+        },
+        {
+          "wave": 2,
+          "games": 6000,
+          "gamesPerSec": 414.508,
+          "perGameMs": 2.413,
+          "wallSec": 14.47
+        }
+      ],
+      "productionRollingGps": 682.4,
+      "source": "training/v72/speed/baseline/bench-result.json"
+    },
+    "optimized": {
+      "config": {
+        "processes": 3,
+        "workers": 4,
+        "batch": 2000,
+        "policy": "mix(3:1 greedy/random)",
+        "decks": 8,
+        "mode": "serve 常驻协议：HsSim 单进程跨批复用 CardDB/卡组列表/序列化器",
+        "gc": "Server GC + Concurrent GC（runtimeconfig System.GC.Server=true, System.GC.Concurrent=true）",
+        "pgroEnv": "DOTNET_TieredPGO=1",
+        "obsGames": 10,
+        "deckEvery": 25
+      },
+      "benchmark": {
+        "source": "training/v72/speed/serve-3x4-server/serve-result.json",
+        "totalGames": 18000,
+        "totalWallSec": 19.508,
+        "gamesPerSec": 922.698,
+        "perGameMs": 1.084,
+        "waves": [
+          {
+            "wave": 1,
+            "games": 6000,
+            "wallSec": 10.098,
+            "gamesPerSec": 594.177,
+            "note": "冷启动/JIT 暖机"
+          },
+          {
+            "wave": 2,
+            "games": 6000,
+            "wallSec": 4.982,
+            "gamesPerSec": 1204.336
+          },
+          {
+            "wave": 3,
+            "games": 6000,
+            "wallSec": 4.427,
+            "gamesPerSec": 1355.32
+          }
+        ],
+        "warmWavesGps": 1275.4
+      },
+      "partitions": {
+        "scope": "18000 局 / 1,228,235 决策，多线程累计 ms；ms/game 按 18000 局折算",
+        "rows": [
+          {
+            "partition": "process",
+            "totalMs": 139113.382,
+            "msPerGame": 7.728,
+            "share": "63.0%",
+            "desc": "引擎任务推进/结算（SabberStoneCore Process 链路）"
+          },
+          {
+            "partition": "gameCreate",
+            "totalMs": 35524.16,
+            "msPerGame": 1.974,
+            "share": "16.1%",
+            "desc": "Game 构造、洗牌、卡组实体生成"
+          },
+          {
+            "partition": "legal",
+            "totalMs": 23354.833,
+            "msPerGame": 1.297,
+            "share": "10.6%",
+            "desc": "合法动作生成 Legal"
+          },
+          {
+            "partition": "decide",
+            "totalMs": 1232.78,
+            "msPerGame": 0.0685,
+            "share": "0.56%",
+            "desc": "greedy/random 策略评分"
+          },
+          {
+            "partition": "obsJson",
+            "totalMs": 402.292,
+            "msPerGame": 0.0223,
+            "share": "0.18%",
+            "desc": "抽样局公开观测 JSON 序列化"
+          },
+          {
+            "partition": "specBuild",
+            "totalMs": 3.767,
+            "msPerGame": 0.0002,
+            "share": "<0.01%",
+            "desc": "批次套牌/seed 规格构造"
+          }
+        ],
+        "hotPathAllocations": "未抽样局不再构造公开观测/truth 大对象（greedy/random 决策不读 obs）；抽样局观测构造与序列化口径与基线逐字段一致。"
+      },
+      "parallelismComparison": [
+        {
+          "label": "serve-3x4 workstation GC",
+          "processes": 3,
+          "workers": 4,
+          "gamesPerSec": 685.714,
+          "perGameMs": 1.458,
+          "warmWavesGps": 896.9,
+          "source": "training/v72/speed/serve-3x4/serve-result.json"
+        },
+        {
+          "label": "serve-3x4 server GC",
+          "processes": 3,
+          "workers": 4,
+          "gamesPerSec": 922.698,
+          "perGameMs": 1.084,
+          "warmWavesGps": 1275.4,
+          "source": "training/v72/speed/serve-3x4-server/serve-result.json"
+        },
+        {
+          "label": "serve-2x4 server GC",
+          "processes": 2,
+          "workers": 4,
+          "gamesPerSec": 716.932,
+          "perGameMs": 1.395,
+          "warmWavesGps": 1074,
+          "source": "training/v72/speed/serve-2x4-server/serve-result.json"
+        },
+        {
+          "label": "serve-4x4 server GC",
+          "processes": 4,
+          "workers": 4,
+          "gamesPerSec": 1047.669,
+          "perGameMs": 0.955,
+          "warmWavesGps": 1735.4,
+          "source": "training/v72/speed/serve-4x4-server/serve-result.json"
+        }
+      ],
+      "memory": {
+        "rssPerChildMB": [
+          294,
+          358,
+          326
+        ],
+        "rssPerChildMaxMB": [
+          335,
+          369,
+          343
+        ],
+        "note": "Server GC 下每个常驻 HsSim 约 294-369MB；3 进程合计约 1.0-1.1GB，8GB+ 可用内存内安全。"
+      },
+      "r2r": {
+        "attempted": true,
+        "status": "unavailable",
+        "reason": "离线 NuGet 无法下载 crossgen2/RID runtime 包（缓存访问被拒绝 + 网络受限），R2R 发布失败；按任务要求回退到运行时 GC/PGO 配置，未做长时间 AOT 尝试。",
+        "command": "dotnet publish -c Release -r win-x64 --self-contained false -p:PublishReadyToRun=true"
+      }
+    },
+    "qualityEquivalence": {
+      "method": "同一组固定 seed、同一 8 套牌、greedy/random 分别跑基线与优化版独立完整对局；逐局对比 winner/turns/actions/playedCards/failure，逐行按 gameId+decisionIndex 对比公开观测与牌组摘要 JSON。",
+      "cases": [
+        {
+          "policy": "greedy",
+          "games": 400,
+          "baseGames": 400,
+          "optGames": 400,
+          "gameDiffs": 0,
+          "obsDiffs": 0,
+          "deckDiffs": 0,
+          "baseWallSec": 4.958,
+          "optWallSec": 4.717,
+          "failures": 0
+        },
+        {
+          "policy": "random",
+          "games": 400,
+          "baseGames": 400,
+          "optGames": 400,
+          "gameDiffs": 0,
+          "obsDiffs": 0,
+          "deckDiffs": 0,
+          "baseWallSec": 6.035,
+          "optWallSec": 5.883,
+          "failures": 0
+        }
+      ],
+      "totalGames": 800,
+      "totalDiffs": 0,
+      "leakCheck": {
+        "script": "scripts/v71-solo-observe-check.mjs",
+        "independentObsLines": 1676,
+        "leaks": 0,
+        "note": "独立 obs 经 truth 剥离后 0 泄漏；本地复现规则见 training/v72/speed/leak-check-local.mjs。正式 deck-obs.jsonl 同时通过 0 泄漏扫描。",
+        "source": "training/v72/speed/equiv/equiv-report.json"
+      },
+      "samplingPolicyUnchanged": "公开观测抽样、truth 不进公开流、4% 牌组摘要口径均未改动；本次未改变任何采样率。"
+    },
+    "cutover": {
+      "before": {
+        "cumGames": 7257000,
+        "nextSeed": 7257001,
+        "failures": 0,
+        "orchestratorPid": 7896,
+        "source": "training/v72/speed/pre-cutover/state.json"
+      },
+      "stopMethod": "SIGTERM 优雅停止旧编排器；等待当前 wave/子进程退出并写完 state；未使用 kill -9。",
+      "after": {
+        "cumGames": 7257000,
+        "nextSeed": 7257001,
+        "failures": 0,
+        "batches": 300
+      },
+      "launched": {
+        "orchestratorPid": 37588,
+        "engine": "v72-persist",
+        "children": [
+          2620,
+          5244,
+          28404
+        ],
+        "command": "node scripts/v72-solo-persist.mjs --resume --processes 3 --workers 4 --batch 2000",
+        "log": ".tmp/solo-v72.out.log / .tmp/solo-v72.err.log"
+      },
+      "continuityCheck": "新进程累计局数从 7,257,000 继续增长；nextSeed 连续不重不漏；failures 保持 0；批次 seed 区间 [startSeed, startSeed+batch-1] 与 v71 编排器一致。",
+      "liveSnapshot": {
+        "cumGames": 7911000,
+        "totalGames": 7943000,
+        "nextSeed": 7911001,
+        "rollingGps": 3273.501,
+        "etaSec": 28132,
+        "failures": 0
+      }
+    },
+    "eta": {
+      "targetGames": 100000000,
+      "remainingAtSnapshot": 92089000,
+      "byBaselineGps452.8": {
+        "etaSec": 203377,
+        "etaHours": 56.5
+      },
+      "byContendedOptimizedGps922.7": {
+        "etaSec": 99804,
+        "etaHours": 27.7
+      },
+      "byPostCutoverObservedGps3273.5": {
+        "etaSec": 28132,
+        "etaHours": 7.81
+      },
+      "note": "post-cutover 近独占观测速率偏高；与其它子任务并存时以 contended optimized 922.7 gps 为保守规划口径。"
+    },
+    "changedFiles": {
+      "csharp": [
+        "third_party/SoloStone/sim/HsSim/ProfileTimer.cs（新增：SS_PROFILE 分区计时，默认零开销）",
+        "third_party/SoloStone/sim/HsSim/HiddenRunner.cs（热路径跳过未抽样局观测构造；分区计时；RecordsOut 验收导出）",
+        "third_party/SoloStone/sim/HsSim/Program.cs（新增 serve 常驻批量协议；records-out；profile 汇总）",
+        ".tmp/hssim-opt/.../HsSim.runtimeconfig.json（Server GC + Concurrent GC；workstation 变体存于 speed/HsSim.runtimeconfig.workstation.json）"
+      ],
+      "node": [
+        "scripts/v72-solo-persist.mjs（新增：常驻 worker 编排器，state/ledger/status/pids 格式与 v71 兼容，支持 --resume 断点续跑）"
+      ],
+      "artifacts": [
+        "training/v72/speed/（基准/等价/serve 结果、对比与采样脚本、备份、pre-cutover 快照）"
+      ],
+      "untouched": [
+        "monitor 前端（monitor/）、expert-weights.js、README、package.json、训练账本生成器、deck、RL、HsBench 目录；未 commit/push。"
+      ]
+    },
+    "limitations": [
+      "基准与优化对照期间存在其它子任务并发，绝对 gps 有抖动；报告同时给出 contended 对照与 post-cutover 观测值。",
+      "分区计时仅在 SS_PROFILE=1 时累计，生产运行默认关闭以避免热路径开销。",
+      "等价验收覆盖 greedy/random 各 400 局；oracle/model 桥接路径未在训练 mix 中使用，未纳入本轮对照。"
+    ]
+  },
+  "hsbench": {
+    "source": "training/v72/hsbench/summary.json",
+    "engine": "third_party/SoloStone/engine/SabberStoneCore（HsBench 隐藏信息模式）",
+    "weightsVersion": "v6.5",
+    "config": {
+      "width": 50,
+      "rolloutDepth": 1,
+      "modelWeight": 0.65,
+      "boardWeight": 0.35,
+      "minimax": 0,
+      "enriched": 0,
+      "note": "未找到相对 v7.1 的稳健提升，保留 v7.1 默认配置（width 50 / rollout 1 / 0.65·model + 0.35·board）；minimax 与增强盘面为默认关闭的实验分支。"
+    },
+    "gamesPerOpponent": 1024,
+    "totalGames": 4096,
+    "gate": {
+      "minGames": 1000,
+      "minWinrate": 0.5,
+      "minCiLower": 0.5
+    },
+    "matchups": [
+      {
+        "opponent": "random",
+        "ourPolicy": "model",
+        "games": 1024,
+        "wins": 1018,
+        "losses": 6,
+        "draws": 0,
+        "winrate": 0.9941,
+        "ci95": {
+          "lower": 0.9873,
+          "upper": 0.9973
+        },
+        "avgTurns": 16.23,
+        "avgDecisionMs": 4.25,
+        "avgDepth": 1,
+        "avgRollouts": 9.829,
+        "avgWidth": 9.829,
+        "failures": 0,
+        "decisions": 30810,
+        "wallSeconds": 117.551,
+        "weightsVersion": "v6.5",
+        "source": "training/v72/hsbench/hsbench-random.json",
+        "v71": {
+          "winrate": 0.9941,
+          "ci95": {
+            "lower": 0.9873,
+            "upper": 0.9973
+          },
+          "deltaWinrate": 0
+        },
+        "gate": {
+          "pass": true,
+          "reason": "对局 1024≥1000；CI 下界 0.9873>0.50；胜率 0.9941>0.50"
+        }
+      },
+      {
+        "opponent": "greedy",
+        "ourPolicy": "model",
+        "games": 1024,
+        "wins": 918,
+        "losses": 106,
+        "draws": 0,
+        "winrate": 0.8965,
+        "ci95": {
+          "lower": 0.8763,
+          "upper": 0.9137
+        },
+        "avgTurns": 17.43,
+        "avgDecisionMs": 5.445,
+        "avgDepth": 1,
+        "avgRollouts": 10.134,
+        "avgWidth": 10.134,
+        "failures": 0,
+        "decisions": 32316,
+        "wallSeconds": 178.724,
+        "weightsVersion": "v6.5",
+        "source": "training/v72/hsbench/hsbench-greedy.json",
+        "v71": {
+          "winrate": 0.8965,
+          "ci95": {
+            "lower": 0.8763,
+            "upper": 0.9137
+          },
+          "deltaWinrate": 0
+        },
+        "gate": {
+          "pass": true,
+          "reason": "对局 1024≥1000；CI 下界 0.8763>0.50；胜率 0.8965>0.50"
+        }
+      },
+      {
+        "opponent": "score",
+        "ourPolicy": "model",
+        "games": 1024,
+        "wins": 557,
+        "losses": 467,
+        "draws": 0,
+        "winrate": 0.5439,
+        "ci95": {
+          "lower": 0.5133,
+          "upper": 0.5742
+        },
+        "avgTurns": 22.52,
+        "avgDecisionMs": 4.877,
+        "avgDepth": 1,
+        "avgRollouts": 9.507,
+        "avgWidth": 9.507,
+        "failures": 0,
+        "decisions": 41640,
+        "wallSeconds": 215.554,
+        "weightsVersion": "v6.5",
+        "source": "training/v72/hsbench/hsbench-score.json",
+        "v71": {
+          "winrate": 0.5439,
+          "ci95": {
+            "lower": 0.5133,
+            "upper": 0.5742
+          },
+          "deltaWinrate": 0
+        },
+        "gate": {
+          "pass": true,
+          "reason": "对局 1024≥1000；CI 下界 0.5133>0.50；胜率 0.5439>0.50"
+        }
+      },
+      {
+        "opponent": "mcts",
+        "ourPolicy": "model",
+        "games": 1024,
+        "wins": 845,
+        "losses": 179,
+        "draws": 0,
+        "winrate": 0.8252,
+        "ci95": {
+          "lower": 0.8007,
+          "upper": 0.8472
+        },
+        "avgTurns": 22.64,
+        "avgDecisionMs": 8.476,
+        "avgDepth": 1,
+        "avgRollouts": 9.837,
+        "avgWidth": 9.837,
+        "failures": 0,
+        "decisions": 44242,
+        "wallSeconds": 353.519,
+        "weightsVersion": "v6.5",
+        "source": "training/v72/hsbench/hsbench-mcts.json",
+        "v71": {
+          "winrate": 0.8252,
+          "ci95": {
+            "lower": 0.8007,
+            "upper": 0.8472
+          },
+          "deltaWinrate": 0
+        },
+        "gate": {
+          "pass": true,
+          "reason": "对局 1024≥1000；CI 下界 0.8007>0.50；胜率 0.8252>0.50"
+        }
+      }
+    ],
+    "probes": [
+      {
+        "tag": "mix35-s1",
+        "config": "0.35/0.65，rollout 0",
+        "seed": 0,
+        "games": 512,
+        "wins": 294,
+        "losses": 218,
+        "draws": 0,
+        "winrate": 0.5742,
+        "ci95": {
+          "lower": 0.531,
+          "upper": 0.6163
+        },
+        "avgTurns": 23.4,
+        "avgDecisionMs": 5.565,
+        "failures": 0,
+        "wallSeconds": 124.248
+      },
+      {
+        "tag": "board65",
+        "config": "0.35·model + 0.65·board，rollout 1",
+        "seed": 0,
+        "games": 512,
+        "wins": 293,
+        "losses": 219,
+        "draws": 0,
+        "winrate": 0.5723,
+        "ci95": {
+          "lower": 0.529,
+          "upper": 0.6144
+        },
+        "avgTurns": 22.96,
+        "avgDecisionMs": 3.074,
+        "failures": 0,
+        "wallSeconds": 70.412
+      },
+      {
+        "tag": "mix25",
+        "config": "0.25·model + 0.75·board，rollout 0",
+        "seed": 0,
+        "games": 512,
+        "wins": 293,
+        "losses": 219,
+        "draws": 0,
+        "winrate": 0.5723,
+        "ci95": {
+          "lower": 0.529,
+          "upper": 0.6144
+        },
+        "avgTurns": 23.07,
+        "avgDecisionMs": 6.698,
+        "failures": 0,
+        "wallSeconds": 149.94
+      },
+      {
+        "tag": "mix40",
+        "config": "0.40·model + 0.60·board，rollout 0",
+        "seed": 0,
+        "games": 512,
+        "wins": 293,
+        "losses": 219,
+        "draws": 0,
+        "winrate": 0.5723,
+        "ci95": {
+          "lower": 0.529,
+          "upper": 0.6144
+        },
+        "avgTurns": 23.37,
+        "avgDecisionMs": 5.227,
+        "failures": 0,
+        "wallSeconds": 112.557
+      },
+      {
+        "tag": "mix30",
+        "config": "0.30·model + 0.70·board，rollout 0",
+        "seed": 0,
+        "games": 512,
+        "wins": 292,
+        "losses": 220,
+        "draws": 0,
+        "winrate": 0.5703,
+        "ci95": {
+          "lower": 0.5271,
+          "upper": 0.6125
+        },
+        "avgTurns": 23.42,
+        "avgDecisionMs": 1.636,
+        "failures": 0,
+        "wallSeconds": 38.943
+      },
+      {
+        "tag": "mix50",
+        "config": "0.5/0.5，rollout 1",
+        "seed": 0,
+        "games": 512,
+        "wins": 284,
+        "losses": 228,
+        "draws": 0,
+        "winrate": 0.5547,
+        "ci95": {
+          "lower": 0.5114,
+          "upper": 0.5972
+        },
+        "avgTurns": 22.86,
+        "avgDecisionMs": 7.718,
+        "failures": 0,
+        "wallSeconds": 169.674
+      },
+      {
+        "tag": "mm1-k5",
+        "config": "2-ply minimax，对手分支 K=5，0.35/0.65，rollout 0",
+        "seed": 0,
+        "games": 512,
+        "wins": 284,
+        "losses": 228,
+        "draws": 0,
+        "winrate": 0.5547,
+        "ci95": {
+          "lower": 0.5114,
+          "upper": 0.5972
+        },
+        "avgTurns": 23.24,
+        "avgDecisionMs": 3.771,
+        "failures": 0,
+        "wallSeconds": 88.007
+      },
+      {
+        "tag": "base-score",
+        "config": "v7.1 默认 0.65·model + 0.35·board，rollout 1",
+        "seed": 0,
+        "games": 512,
+        "wins": 281,
+        "losses": 231,
+        "draws": 0,
+        "winrate": 0.5488,
+        "ci95": {
+          "lower": 0.5055,
+          "upper": 0.5914
+        },
+        "avgTurns": 22.87,
+        "avgDecisionMs": 2.368,
+        "failures": 0,
+        "wallSeconds": 54.77
+      },
+      {
+        "tag": "mm1-k3",
+        "config": "2-ply minimax，对手分支 K=3，0.35/0.65，rollout 0",
+        "seed": 0,
+        "games": 512,
+        "wins": 278,
+        "losses": 234,
+        "draws": 0,
+        "winrate": 0.543,
+        "ci95": {
+          "lower": 0.4997,
+          "upper": 0.5856
+        },
+        "avgTurns": 23.23,
+        "avgDecisionMs": 3.507,
+        "failures": 0,
+        "wallSeconds": 80.29
+      },
+      {
+        "tag": "base-seed2",
+        "config": "v7.1 默认（换 seed 1000 复核）",
+        "seed": 1000,
+        "games": 512,
+        "wins": 274,
+        "losses": 238,
+        "draws": 0,
+        "winrate": 0.5352,
+        "ci95": {
+          "lower": 0.4919,
+          "upper": 0.5779
+        },
+        "avgTurns": 22.6,
+        "avgDecisionMs": 4.555,
+        "failures": 0,
+        "wallSeconds": 104.576
+      },
+      {
+        "tag": "mm1-k8",
+        "config": "2-ply minimax，对手分支 K=8，0.35/0.65，rollout 0",
+        "seed": 0,
+        "games": 512,
+        "wins": 273,
+        "losses": 239,
+        "draws": 0,
+        "winrate": 0.5332,
+        "ci95": {
+          "lower": 0.4899,
+          "upper": 0.576
+        },
+        "avgTurns": 23.75,
+        "avgDecisionMs": 1.836,
+        "failures": 0,
+        "wallSeconds": 43.981
+      },
+      {
+        "tag": "boardOnly",
+        "config": "纯盘面（model 0 / board 1）",
+        "seed": 0,
+        "games": 512,
+        "wins": 264,
+        "losses": 248,
+        "draws": 0,
+        "winrate": 0.5156,
+        "ci95": {
+          "lower": 0.4724,
+          "upper": 0.5586
+        },
+        "avgTurns": 23.93,
+        "avgDecisionMs": 2.669,
+        "failures": 0,
+        "wallSeconds": 63.972
+      },
+      {
+        "tag": "mix35-ro2",
+        "config": "0.35/0.65，rollout 2",
+        "seed": 0,
+        "games": 512,
+        "wins": 259,
+        "losses": 253,
+        "draws": 0,
+        "winrate": 0.5059,
+        "ci95": {
+          "lower": 0.4627,
+          "upper": 0.549
+        },
+        "avgTurns": 22.78,
+        "avgDecisionMs": 6.722,
+        "failures": 0,
+        "wallSeconds": 141.697
+      },
+      {
+        "tag": "ro2",
+        "config": "0.65/0.35，rollout 2",
+        "seed": 0,
+        "games": 512,
+        "wins": 256,
+        "losses": 256,
+        "draws": 0,
+        "winrate": 0.5,
+        "ci95": {
+          "lower": 0.4569,
+          "upper": 0.5431
+        },
+        "avgTurns": 22.48,
+        "avgDecisionMs": 2.701,
+        "failures": 0,
+        "wallSeconds": 60.702
+      },
+      {
+        "tag": "modelOnly",
+        "config": "纯模型（model 1 / board 0）",
+        "seed": 0,
+        "games": 512,
+        "wins": 252,
+        "losses": 260,
+        "draws": 0,
+        "winrate": 0.4922,
+        "ci95": {
+          "lower": 0.4491,
+          "upper": 0.5354
+        },
+        "avgTurns": 22.61,
+        "avgDecisionMs": 2.505,
+        "failures": 0,
+        "wallSeconds": 55.811
+      },
+      {
+        "tag": "mix35-s1-seed2",
+        "config": "0.35/0.65，rollout 0（换 seed 1000 复核）",
+        "seed": 1000,
+        "games": 512,
+        "wins": 249,
+        "losses": 263,
+        "draws": 0,
+        "winrate": 0.4863,
+        "ci95": {
+          "lower": 0.4433,
+          "upper": 0.5296
+        },
+        "avgTurns": 23.26,
+        "avgDecisionMs": 3.666,
+        "failures": 0,
+        "wallSeconds": 84.489
+      },
+      {
+        "tag": "ro3",
+        "config": "0.65/0.35，rollout 3",
+        "seed": 0,
+        "games": 512,
+        "wins": 237,
+        "losses": 275,
+        "draws": 0,
+        "winrate": 0.4629,
+        "ci95": {
+          "lower": 0.4201,
+          "upper": 0.5062
+        },
+        "avgTurns": 22.74,
+        "avgDecisionMs": 4.176,
+        "failures": 0,
+        "wallSeconds": 94.306
+      },
+      {
+        "tag": "enr-base",
+        "config": "增强盘面（关键词加成）+ 默认混合",
+        "seed": 0,
+        "games": 512,
+        "wins": 227,
+        "losses": 285,
+        "draws": 0,
+        "winrate": 0.4434,
+        "ci95": {
+          "lower": 0.4009,
+          "upper": 0.4867
+        },
+        "avgTurns": 20.74,
+        "avgDecisionMs": 5.255,
+        "failures": 0,
+        "wallSeconds": 105.88
+      },
+      {
+        "tag": "enr-mix35",
+        "config": "增强盘面 + 0.35/0.65，rollout 0",
+        "seed": 0,
+        "games": 512,
+        "wins": 202,
+        "losses": 310,
+        "draws": 0,
+        "winrate": 0.3945,
+        "ci95": {
+          "lower": 0.3531,
+          "upper": 0.4375
+        },
+        "avgTurns": 20.57,
+        "avgDecisionMs": 4.706,
+        "failures": 0,
+        "wallSeconds": 96.204
+      }
+    ],
+    "note": "未找到相对 v7.1 的稳健提升，保留 v7.1 默认配置（width 50 / rollout 1 / 0.65·model + 0.35·board）；minimax 与增强盘面为默认关闭的实验分支。",
+    "decision": "未找到相对 v7.1 默认的稳健提升（换 seed 后混合比优势不复现），保留 v7.1 默认 ModelPolicy 配置；四项 1024 局全 PASS，Δ=0。"
+  },
+  "jsRl": {
+    "source": "training/v72/rl/summary.json",
+    "lineage": "模型热启动自 training/v71/train/candidate.json（v71 累计 600,000 局）；本目录累计为 v7.2 新增对局。",
+    "targetGames": 1000000,
+    "cumGames": 200000,
+    "iterations": 4,
+    "elapsedSec": 2215,
+    "cumSamples": 160000,
+    "decisions": 6999018,
+    "searched": 280016,
+    "gamesPerSec": 90.3,
+    "search": {
+      "depth": 2,
+      "width": 6,
+      "worlds": 2,
+      "budget": 5,
+      "puctC": 1.25,
+      "determinize": "belief"
+    },
+    "opponentMix": {
+      "self": 0.35,
+      "random": 0.15,
+      "greedy": 0.2,
+      "score": 0.2,
+      "mcts": 0.1
+    },
+    "buffer": {
+      "value": 20000,
+      "policy": 10000
+    },
+    "evalMlp": {
+      "file": "training/v71/eval/v72-candidate.json",
+      "policyKind": "mlp",
+      "policyModelUsed": true,
+      "mlpParams": 1442,
+      "results": [
+        {
+          "name": "random",
+          "games": 1000,
+          "wins": 436,
+          "losses": 527,
+          "draws": 37,
+          "winrate": 0.4545
+        },
+        {
+          "name": "greedy",
+          "games": 1000,
+          "wins": 53,
+          "losses": 941,
+          "draws": 6,
+          "winrate": 0.056
+        },
+        {
+          "name": "score",
+          "games": 1000,
+          "wins": 21,
+          "losses": 976,
+          "draws": 3,
+          "winrate": 0.0225
+        },
+        {
+          "name": "mcts",
+          "games": 1000,
+          "wins": 213,
+          "losses": 766,
+          "draws": 21,
+          "winrate": 0.2235
+        },
+        {
+          "name": "prev-model",
+          "games": 1000,
+          "wins": 18,
+          "losses": 981,
+          "draws": 1,
+          "winrate": 0.0185
+        }
+      ],
+      "gate": {
+        "replace": false,
+        "checks": [
+          {
+            "name": "random",
+            "kind": "bot",
+            "pass": false,
+            "reason": "对局 1000≥1000；CI下界 0.4239≤0.50；胜率 0.4545<0.9"
+          },
+          {
+            "name": "greedy",
+            "kind": "bot",
+            "pass": false,
+            "reason": "对局 1000≥1000；CI下界 0.0434≤0.50；胜率 0.056<0.6"
+          },
+          {
+            "name": "score",
+            "kind": "bot",
+            "pass": false,
+            "reason": "对局 1000≥1000；CI下界 0.015≤0.50；胜率 0.0225<0.5"
+          },
+          {
+            "name": "mcts",
+            "kind": "bot",
+            "pass": false,
+            "reason": "对局 1000≥1000；CI下界 0.1988≤0.50；胜率 0.2235<0.65"
+          },
+          {
+            "name": "prev-model",
+            "kind": "prev",
+            "pass": false,
+            "reason": "未过线：对局 1000（需≥1000），胜率 0.0185（需≥0.55），CI下界 0.0118（需>0.50）"
+          }
+        ],
+        "thresholdTable": {
+          "random": 0.9,
+          "greedy": 0.6,
+          "score": 0.5,
+          "mcts": 0.65,
+          "prev": 0.55,
+          "minGames": 1000,
+          "minCiLower": 0.5
+        }
+      }
+    },
+    "evalVmodel": {
+      "file": "training/v71/eval/v72-candidate-vmodel2.json",
+      "policyKind": "mlp",
+      "policyModelUsed": true,
+      "mlpParams": 1442,
+      "results": [
+        {
+          "name": "random",
+          "games": 1000,
+          "wins": 436,
+          "losses": 527,
+          "draws": 37,
+          "winrate": 0.4545
+        },
+        {
+          "name": "greedy",
+          "games": 1000,
+          "wins": 53,
+          "losses": 941,
+          "draws": 6,
+          "winrate": 0.056
+        },
+        {
+          "name": "score",
+          "games": 1000,
+          "wins": 21,
+          "losses": 976,
+          "draws": 3,
+          "winrate": 0.0225
+        },
+        {
+          "name": "mcts",
+          "games": 1000,
+          "wins": 213,
+          "losses": 766,
+          "draws": 21,
+          "winrate": 0.2235
+        },
+        {
+          "name": "prev-model",
+          "games": 1000,
+          "wins": 18,
+          "losses": 981,
+          "draws": 1,
+          "winrate": 0.0185
+        }
+      ],
+      "gate": {
+        "replace": false,
+        "checks": [
+          {
+            "name": "random",
+            "kind": "bot",
+            "pass": false,
+            "reason": "对局 1000≥1000；CI下界 0.4239≤0.50；胜率 0.4545<0.9"
+          },
+          {
+            "name": "greedy",
+            "kind": "bot",
+            "pass": false,
+            "reason": "对局 1000≥1000；CI下界 0.0434≤0.50；胜率 0.056<0.6"
+          },
+          {
+            "name": "score",
+            "kind": "bot",
+            "pass": false,
+            "reason": "对局 1000≥1000；CI下界 0.015≤0.50；胜率 0.0225<0.5"
+          },
+          {
+            "name": "mcts",
+            "kind": "bot",
+            "pass": false,
+            "reason": "对局 1000≥1000；CI下界 0.1988≤0.50；胜率 0.2235<0.65"
+          },
+          {
+            "name": "prev-model",
+            "kind": "prev",
+            "pass": false,
+            "reason": "未过线：对局 1000（需≥1000），胜率 0.0185（需≥0.55），CI下界 0.0118（需>0.50）"
+          }
+        ],
+        "thresholdTable": {
+          "random": 0.9,
+          "greedy": 0.6,
+          "score": 0.5,
+          "mcts": 0.65,
+          "prev": 0.55,
+          "minGames": 1000,
+          "minCiLower": 0.5
+        }
+      }
+    },
+    "deployReady": false,
+    "gate": {
+      "replace": false,
+      "checks": [
+        {
+          "name": "random",
+          "kind": "bot",
+          "pass": false,
+          "reason": "对局 1000≥1000；CI下界 0.4239≤0.50；胜率 0.4545<0.9"
+        },
+        {
+          "name": "greedy",
+          "kind": "bot",
+          "pass": false,
+          "reason": "对局 1000≥1000；CI下界 0.0434≤0.50；胜率 0.056<0.6"
+        },
+        {
+          "name": "score",
+          "kind": "bot",
+          "pass": false,
+          "reason": "对局 1000≥1000；CI下界 0.015≤0.50；胜率 0.0225<0.5"
+        },
+        {
+          "name": "mcts",
+          "kind": "bot",
+          "pass": false,
+          "reason": "对局 1000≥1000；CI下界 0.1988≤0.50；胜率 0.2235<0.65"
+        },
+        {
+          "name": "prev-model",
+          "kind": "prev",
+          "pass": false,
+          "reason": "未过线：对局 1000（需≥1000），胜率 0.0185（需≥0.55），CI下界 0.0118（需>0.50）"
+        }
+      ],
+      "thresholdTable": {
+        "random": 0.9,
+        "greedy": 0.6,
+        "score": 0.5,
+        "mcts": 0.65,
+        "prev": 0.55,
+        "minGames": 1000,
+        "minCiLower": 0.5
+      }
+    },
+    "notes": [
+      "独立 1000 局头对头评测（双向换边、隐藏信息）：候选在 MLP 策略头与 vModel(LR) 两分支均接近随机水平，对部署 v6.5 权重 0.0185，未达门禁，保留 expert-weights.js 不替换。",
+      "训练内对手分项记录（opp）与独立评测结果方向不一致：训练侧记高分胜 greedy/score/mcts，但独立评测同口径 bot 近零胜率；本 summary 以独立评测为准，该偏差列为未决问题，未据此声称训练增益。",
+      "续训未跑满目标：预算 2400s 内完成 200,000 局（+v71 600,000 谱系）；iter5 批次未在预算内完成检查点，其部分对局未计入 cumGames。",
+      "replay buffer 已随 state.json 落盘并可 resume 恢复（vF/pF 计数见上）；旧结构向后兼容。"
+    ]
+  },
+  "deckIntel": {
+    "source": "training/v72/deck/eval.json",
+    "generatedAt": "2026-12-20T08:33:43.366Z",
+    "model": {
+      "version": "v72-deck",
+      "trainedAt": "2026-12-20T08:17:22.041Z",
+      "nSamples": 17504,
+      "params": {
+        "temperature": 1,
+        "matchScale": 1.1,
+        "sourceWeight": {
+          "env": 0.7,
+          "pro": 0.7,
+          "historical": 0.45,
+          "starter": 0.7,
+          "external": 0.6,
+          "solo": 1.3
+        },
+        "rarityBonus": {
+          "legendary": 0.55,
+          "epic": 0.38,
+          "rare": 0.25,
+          "common": 0.12
+        },
+        "classBonus": 0.15,
+        "keyCardBonus": 0.3,
+        "rarityPenalty": {
+          "legendary": -1.5,
+          "epic": -1.1,
+          "rare": -0.8,
+          "common": -0.35
+        },
+        "classPenalty": -0.5,
+        "discoverableFactor": 0.5,
+        "unknownCardPenalty": -0.2,
+        "priorBlend": 0.35,
+        "priorPower": 1.2,
+        "cooccurBoost": 0.25,
+        "confidenceSharpness": 1,
+        "oodFullDeckSlots": 30,
+        "anchorThreshold": 0.25,
+        "priorFloor": 0.15,
+        "bandBias": 0.15
+      },
+      "metrics": {
+        "train": {
+          "n": 90,
+          "top1": 0.5667,
+          "top5": 0.9,
+          "logLik": -1.6276,
+          "entropy": 3.1867
+        },
+        "val": {
+          "n": 1500,
+          "top1": 0.898,
+          "top5": 1,
+          "logLik": -0.997,
+          "entropy": 2.7274
+        },
+        "oodTrain": {
+          "n": 2500,
+          "recall": 0.5206,
+          "jaccard": 0.3562,
+          "exact": 0,
+          "perStage": {
+            "N=1": {
+              "n": 500,
+              "recall": 0.3766,
+              "jaccard": 0.2397,
+              "exact": 0
+            },
+            "N=3": {
+              "n": 500,
+              "recall": 0.4336,
+              "jaccard": 0.2833,
+              "exact": 0
+            },
+            "N=5": {
+              "n": 500,
+              "recall": 0.5088,
+              "jaccard": 0.3415,
+              "exact": 0
+            },
+            "N=8": {
+              "n": 500,
+              "recall": 0.608,
+              "jaccard": 0.4254,
+              "exact": 0
+            },
+            "N=12": {
+              "n": 500,
+              "recall": 0.6762,
+              "jaccard": 0.491,
+              "exact": 0
+            }
+          }
+        },
+        "oodVal": {
+          "n": 1250,
+          "recall": 0.5062,
+          "jaccard": 0.3449,
+          "exact": 0,
+          "perStage": {
+            "N=1": {
+              "n": 250,
+              "recall": 0.3678,
+              "jaccard": 0.2341,
+              "exact": 0
+            },
+            "N=3": {
+              "n": 250,
+              "recall": 0.4227,
+              "jaccard": 0.2757,
+              "exact": 0
+            },
+            "N=5": {
+              "n": 250,
+              "recall": 0.4935,
+              "jaccard": 0.3305,
+              "exact": 0
+            },
+            "N=8": {
+              "n": 250,
+              "recall": 0.5903,
+              "jaccard": 0.4106,
+              "exact": 0
+            },
+            "N=12": {
+              "n": 250,
+              "recall": 0.6567,
+              "jaccard": 0.4738,
+              "exact": 0
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "solo": 17384,
+      "legacy": 3100,
+      "legacyWithTruth": 80,
+      "selfSupervised": 3020,
+      "engine": 36,
+      "variants": 24,
+      "library": 17494,
+      "ood": 30,
+      "heldOutDecks": 62,
+      "originalLibrary": 30,
+      "originalOod": 17494,
+      "originalHeldOut": 62,
+      "dbTotal": 441,
+      "scored": 17500
+    },
+    "library": {
+      "N=1": {
+        "top1": {
+          "baseline": 0.0086,
+          "new": 0.6287,
+          "diff": 0.6201
+        },
+        "top5": {
+          "baseline": 0.1818,
+          "new": 0.9993,
+          "diff": 0.8175
+        },
+        "entropy": {
+          "baseline": 5.243,
+          "new": 5.1711,
+          "diff": -0.0719
+        },
+        "accuracy": {
+          "baseline": 0.0086,
+          "new": 0.6287,
+          "diff": 0.6201
+        },
+        "recall": {
+          "baseline": 0.0803,
+          "new": 0.815,
+          "diff": 0.7347
+        },
+        "jaccard": {
+          "baseline": 0.0446,
+          "new": 0.7553,
+          "diff": 0.7107
+        },
+        "predRecall": {
+          "baseline": 0.3831,
+          "new": 0.386,
+          "diff": 0.0029
+        },
+        "predJaccard": {
+          "baseline": 0.246,
+          "new": 0.2494,
+          "diff": 0.0034
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0.0049,
+          "diff": 0.0049
+        },
+        "strictRecall": {
+          "baseline": 0.1274,
+          "new": 0.1302,
+          "diff": 0.0028
+        },
+        "strictJaccard": {
+          "baseline": 0.0701,
+          "new": 0.0739,
+          "diff": 0.0038
+        }
+      },
+      "N=3": {
+        "top1": {
+          "baseline": 0.6701,
+          "new": 0.8242,
+          "diff": 0.1541
+        },
+        "top5": {
+          "baseline": 0.8835,
+          "new": 0.9997,
+          "diff": 0.1162
+        },
+        "entropy": {
+          "baseline": 5.095,
+          "new": 4.3759,
+          "diff": -0.7191
+        },
+        "accuracy": {
+          "baseline": 0.6701,
+          "new": 0.8242,
+          "diff": 0.1541
+        },
+        "recall": {
+          "baseline": 0.7956,
+          "new": 0.9104,
+          "diff": 0.1148
+        },
+        "jaccard": {
+          "baseline": 0.7461,
+          "new": 0.8839,
+          "diff": 0.1378
+        },
+        "predRecall": {
+          "baseline": 0.4369,
+          "new": 0.6513,
+          "diff": 0.2144
+        },
+        "predJaccard": {
+          "baseline": 0.2895,
+          "new": 0.5594,
+          "diff": 0.2699
+        },
+        "predAccuracy": {
+          "baseline": 0.0054,
+          "new": 0.3846,
+          "diff": 0.3792
+        },
+        "strictRecall": {
+          "baseline": 0.2148,
+          "new": 0.529,
+          "diff": 0.3142
+        },
+        "strictJaccard": {
+          "baseline": 0.1235,
+          "new": 0.4707,
+          "diff": 0.3472
+        }
+      },
+      "N=5": {
+        "top1": {
+          "baseline": 0.9173,
+          "new": 0.929,
+          "diff": 0.0117
+        },
+        "top5": {
+          "baseline": 0.9963,
+          "new": 0.9998,
+          "diff": 0.0035
+        },
+        "entropy": {
+          "baseline": 4.2594,
+          "new": 2.858,
+          "diff": -1.4014
+        },
+        "accuracy": {
+          "baseline": 0.9173,
+          "new": 0.929,
+          "diff": 0.0117
+        },
+        "recall": {
+          "baseline": 0.954,
+          "new": 0.9645,
+          "diff": 0.0105
+        },
+        "jaccard": {
+          "baseline": 0.9426,
+          "new": 0.9537,
+          "diff": 0.0111
+        },
+        "predRecall": {
+          "baseline": 0.6648,
+          "new": 0.9416,
+          "diff": 0.2768
+        },
+        "predJaccard": {
+          "baseline": 0.5444,
+          "new": 0.9214,
+          "diff": 0.377
+        },
+        "predAccuracy": {
+          "baseline": 0.3024,
+          "new": 0.8775,
+          "diff": 0.5751
+        },
+        "strictRecall": {
+          "baseline": 0.5233,
+          "new": 0.929,
+          "diff": 0.4057
+        },
+        "strictJaccard": {
+          "baseline": 0.4285,
+          "new": 0.9118,
+          "diff": 0.4833
+        }
+      },
+      "N=8": {
+        "top1": {
+          "baseline": 0.9859,
+          "new": 0.9881,
+          "diff": 0.0022
+        },
+        "top5": {
+          "baseline": 0.999,
+          "new": 0.9999,
+          "diff": 0.0009
+        },
+        "entropy": {
+          "baseline": 2.3709,
+          "new": 1.3064,
+          "diff": -1.0645
+        },
+        "accuracy": {
+          "baseline": 0.9859,
+          "new": 0.9881,
+          "diff": 0.0022
+        },
+        "recall": {
+          "baseline": 0.9932,
+          "new": 0.9953,
+          "diff": 0.0021
+        },
+        "jaccard": {
+          "baseline": 0.9909,
+          "new": 0.993,
+          "diff": 0.0021
+        },
+        "predRecall": {
+          "baseline": 0.9378,
+          "new": 0.9918,
+          "diff": 0.054
+        },
+        "predJaccard": {
+          "baseline": 0.9044,
+          "new": 0.9876,
+          "diff": 0.0832
+        },
+        "predAccuracy": {
+          "baseline": 0.834,
+          "new": 0.9765,
+          "diff": 0.1425
+        },
+        "strictRecall": {
+          "baseline": 0.9059,
+          "new": 0.9897,
+          "diff": 0.0838
+        },
+        "strictJaccard": {
+          "baseline": 0.8766,
+          "new": 0.9859,
+          "diff": 0.1093
+        }
+      },
+      "N=12": {
+        "top1": {
+          "baseline": 0.9921,
+          "new": 0.9939,
+          "diff": 0.0018
+        },
+        "top5": {
+          "baseline": 0.9992,
+          "new": 0.9999,
+          "diff": 0.0007
+        },
+        "entropy": {
+          "baseline": 1.4559,
+          "new": 0.8432,
+          "diff": -0.6127
+        },
+        "accuracy": {
+          "baseline": 0.9921,
+          "new": 0.9939,
+          "diff": 0.0018
+        },
+        "recall": {
+          "baseline": 0.9962,
+          "new": 0.998,
+          "diff": 0.0018
+        },
+        "jaccard": {
+          "baseline": 0.9949,
+          "new": 0.9968,
+          "diff": 0.0019
+        },
+        "predRecall": {
+          "baseline": 0.9541,
+          "new": 0.9945,
+          "diff": 0.0404
+        },
+        "predJaccard": {
+          "baseline": 0.9297,
+          "new": 0.991,
+          "diff": 0.0613
+        },
+        "predAccuracy": {
+          "baseline": 0.8786,
+          "new": 0.9821,
+          "diff": 0.1035
+        },
+        "strictRecall": {
+          "baseline": 0.9308,
+          "new": 0.9925,
+          "diff": 0.0617
+        },
+        "strictJaccard": {
+          "baseline": 0.9096,
+          "new": 0.9895,
+          "diff": 0.0799
+        }
+      }
+    },
+    "ood": {
+      "N=1": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.9845,
+          "new": 5.0221,
+          "diff": 0.0376
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.2151,
+          "new": 0.1783,
+          "diff": -0.0368
+        },
+        "jaccard": {
+          "baseline": 0.1337,
+          "new": 0.1111,
+          "diff": -0.0226
+        },
+        "predRecall": {
+          "baseline": 0.1177,
+          "new": 0.1177,
+          "diff": 0
+        },
+        "predJaccard": {
+          "baseline": 0.0745,
+          "new": 0.0745,
+          "diff": 0
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.1143,
+          "new": 0.1143,
+          "diff": 0
+        },
+        "strictJaccard": {
+          "baseline": 0.0725,
+          "new": 0.0725,
+          "diff": 0
+        }
+      },
+      "N=3": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.7198,
+          "new": 4.7691,
+          "diff": 0.0493
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.2326,
+          "new": 0.1958,
+          "diff": -0.0368
+        },
+        "jaccard": {
+          "baseline": 0.1491,
+          "new": 0.1265,
+          "diff": -0.0226
+        },
+        "predRecall": {
+          "baseline": 0.1547,
+          "new": 0.1646,
+          "diff": 0.0099
+        },
+        "predJaccard": {
+          "baseline": 0.1001,
+          "new": 0.1074,
+          "diff": 0.0073
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.1514,
+          "new": 0.1613,
+          "diff": 0.0099
+        },
+        "strictJaccard": {
+          "baseline": 0.098,
+          "new": 0.1054,
+          "diff": 0.0074
+        }
+      },
+      "N=5": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.5439,
+          "new": 4.5736,
+          "diff": 0.0297
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.2557,
+          "new": 0.2189,
+          "diff": -0.0368
+        },
+        "jaccard": {
+          "baseline": 0.1718,
+          "new": 0.1492,
+          "diff": -0.0226
+        },
+        "predRecall": {
+          "baseline": 0.2045,
+          "new": 0.2042,
+          "diff": -0.0003
+        },
+        "predJaccard": {
+          "baseline": 0.14,
+          "new": 0.1405,
+          "diff": 0.0005
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.2011,
+          "new": 0.2009,
+          "diff": -0.0002
+        },
+        "strictJaccard": {
+          "baseline": 0.138,
+          "new": 0.1385,
+          "diff": 0.0005
+        }
+      },
+      "N=8": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.3831,
+          "new": 4.4095,
+          "diff": 0.0264
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.2557,
+          "new": 0.2189,
+          "diff": -0.0368
+        },
+        "jaccard": {
+          "baseline": 0.1718,
+          "new": 0.1492,
+          "diff": -0.0226
+        },
+        "predRecall": {
+          "baseline": 0.2175,
+          "new": 0.2136,
+          "diff": -0.0039
+        },
+        "predJaccard": {
+          "baseline": 0.1505,
+          "new": 0.1475,
+          "diff": -0.003
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.2141,
+          "new": 0.2102,
+          "diff": -0.0039
+        },
+        "strictJaccard": {
+          "baseline": 0.1485,
+          "new": 0.1455,
+          "diff": -0.003
+        }
+      },
+      "N=12": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.3626,
+          "new": 4.3803,
+          "diff": 0.0177
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.2637,
+          "new": 0.2269,
+          "diff": -0.0368
+        },
+        "jaccard": {
+          "baseline": 0.1759,
+          "new": 0.1533,
+          "diff": -0.0226
+        },
+        "predRecall": {
+          "baseline": 0.2281,
+          "new": 0.232,
+          "diff": 0.0039
+        },
+        "predJaccard": {
+          "baseline": 0.1602,
+          "new": 0.1585,
+          "diff": -0.0017
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.2247,
+          "new": 0.2286,
+          "diff": 0.0039
+        },
+        "strictJaccard": {
+          "baseline": 0.1582,
+          "new": 0.1565,
+          "diff": -0.0017
+        }
+      }
+    },
+    "legacyCaliber": {
+      "library": {
+        "N=1": {
+          "top1": {
+            "baseline": 0.3667,
+            "new": 0.3667,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0.5667,
+            "new": 0.5667,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 4.8064,
+            "new": 4.8337,
+            "diff": 0.0273
+          },
+          "accuracy": {
+            "baseline": 0.3667,
+            "new": 0.3667,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.6236,
+            "new": 0.6236,
+            "diff": 0
+          },
+          "jaccard": {
+            "baseline": 0.5592,
+            "new": 0.5592,
+            "diff": 0
+          },
+          "predRecall": {
+            "baseline": 0.4247,
+            "new": 0.4195,
+            "diff": -0.0052
+          },
+          "predJaccard": {
+            "baseline": 0.375,
+            "new": 0.368,
+            "diff": -0.007
+          },
+          "predAccuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "strictRecall": {
+            "baseline": 0.4229,
+            "new": 0.4178,
+            "diff": -0.0051
+          },
+          "strictJaccard": {
+            "baseline": 0.3739,
+            "new": 0.3669,
+            "diff": -0.007
+          }
+        },
+        "N=3": {
+          "top1": {
+            "baseline": 0.5333,
+            "new": 0.5333,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0.8333,
+            "new": 0.8333,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 3.6313,
+            "new": 3.661,
+            "diff": 0.0297
+          },
+          "accuracy": {
+            "baseline": 0.5333,
+            "new": 0.5333,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.8995,
+            "new": 0.8995,
+            "diff": 0
+          },
+          "jaccard": {
+            "baseline": 0.8393,
+            "new": 0.8393,
+            "diff": 0
+          },
+          "predRecall": {
+            "baseline": 0.712,
+            "new": 0.6982,
+            "diff": -0.0138
+          },
+          "predJaccard": {
+            "baseline": 0.6762,
+            "new": 0.6586,
+            "diff": -0.0176
+          },
+          "predAccuracy": {
+            "baseline": 0.1667,
+            "new": 0.1333,
+            "diff": -0.0334
+          },
+          "strictRecall": {
+            "baseline": 0.7102,
+            "new": 0.6982,
+            "diff": -0.012
+          },
+          "strictJaccard": {
+            "baseline": 0.6748,
+            "new": 0.6586,
+            "diff": -0.0162
+          }
+        },
+        "N=5": {
+          "top1": {
+            "baseline": 0.6333,
+            "new": 0.6333,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0.8667,
+            "new": 0.8667,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 2.5886,
+            "new": 2.6215,
+            "diff": 0.0329
+          },
+          "accuracy": {
+            "baseline": 0.6333,
+            "new": 0.6333,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.9329,
+            "new": 0.9329,
+            "diff": 0
+          },
+          "jaccard": {
+            "baseline": 0.8884,
+            "new": 0.8884,
+            "diff": 0
+          },
+          "predRecall": {
+            "baseline": 0.7535,
+            "new": 0.7899,
+            "diff": 0.0364
+          },
+          "predJaccard": {
+            "baseline": 0.7112,
+            "new": 0.7428,
+            "diff": 0.0316
+          },
+          "predAccuracy": {
+            "baseline": 0.1333,
+            "new": 0.1333,
+            "diff": 0
+          },
+          "strictRecall": {
+            "baseline": 0.7535,
+            "new": 0.7899,
+            "diff": 0.0364
+          },
+          "strictJaccard": {
+            "baseline": 0.7112,
+            "new": 0.7428,
+            "diff": 0.0316
+          }
+        },
+        "N=8": {
+          "top1": {
+            "baseline": 0.7,
+            "new": 0.7,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0.9333,
+            "new": 0.9333,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 1.9761,
+            "new": 1.9799,
+            "diff": 0.0038
+          },
+          "accuracy": {
+            "baseline": 0.7,
+            "new": 0.7,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.9521,
+            "new": 0.9521,
+            "diff": 0
+          },
+          "jaccard": {
+            "baseline": 0.9202,
+            "new": 0.9202,
+            "diff": 0
+          },
+          "predRecall": {
+            "baseline": 0.8474,
+            "new": 0.8794,
+            "diff": 0.032
+          },
+          "predJaccard": {
+            "baseline": 0.7817,
+            "new": 0.8013,
+            "diff": 0.0196
+          },
+          "predAccuracy": {
+            "baseline": 0.1,
+            "new": 0.1,
+            "diff": 0
+          },
+          "strictRecall": {
+            "baseline": 0.8474,
+            "new": 0.8781,
+            "diff": 0.0307
+          },
+          "strictJaccard": {
+            "baseline": 0.7817,
+            "new": 0.7994,
+            "diff": 0.0177
+          }
+        },
+        "N=12": {
+          "top1": {
+            "baseline": 0.7,
+            "new": 0.7,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0.9667,
+            "new": 0.9667,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 1.7395,
+            "new": 1.7427,
+            "diff": 0.0032
+          },
+          "accuracy": {
+            "baseline": 0.7,
+            "new": 0.7,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.9649,
+            "new": 0.9649,
+            "diff": 0
+          },
+          "jaccard": {
+            "baseline": 0.9385,
+            "new": 0.9385,
+            "diff": 0
+          },
+          "predRecall": {
+            "baseline": 0.8601,
+            "new": 0.9191,
+            "diff": 0.059
+          },
+          "predJaccard": {
+            "baseline": 0.7848,
+            "new": 0.8207,
+            "diff": 0.0359
+          },
+          "predAccuracy": {
+            "baseline": 0.0667,
+            "new": 0.0667,
+            "diff": 0
+          },
+          "strictRecall": {
+            "baseline": 0.8601,
+            "new": 0.9178,
+            "diff": 0.0577
+          },
+          "strictJaccard": {
+            "baseline": 0.7848,
+            "new": 0.8188,
+            "diff": 0.034
+          }
+        }
+      },
+      "ood": {
+        "N=1": {
+          "top1": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 4.9425,
+            "new": 4.9872,
+            "diff": 0.0447
+          },
+          "accuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.0713,
+            "new": 0.0713,
+            "diff": 0
+          },
+          "jaccard": {
+            "baseline": 0.0356,
+            "new": 0.0356,
+            "diff": 0
+          },
+          "predRecall": {
+            "baseline": 0.379,
+            "new": 0.379,
+            "diff": 0
+          },
+          "predJaccard": {
+            "baseline": 0.2428,
+            "new": 0.2428,
+            "diff": 0
+          },
+          "predAccuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "strictRecall": {
+            "baseline": 0.1233,
+            "new": 0.1233,
+            "diff": 0
+          },
+          "strictJaccard": {
+            "baseline": 0.0677,
+            "new": 0.0677,
+            "diff": 0
+          }
+        },
+        "N=3": {
+          "top1": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 4.9121,
+            "new": 4.9476,
+            "diff": 0.0355
+          },
+          "accuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.1553,
+            "new": 0.1554,
+            "diff": 0.0001
+          },
+          "jaccard": {
+            "baseline": 0.0736,
+            "new": 0.0737,
+            "diff": 0.0001
+          },
+          "predRecall": {
+            "baseline": 0.4323,
+            "new": 0.4321,
+            "diff": -0.0002
+          },
+          "predJaccard": {
+            "baseline": 0.283,
+            "new": 0.2834,
+            "diff": 0.0004
+          },
+          "predAccuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "strictRecall": {
+            "baseline": 0.2096,
+            "new": 0.2094,
+            "diff": -0.0002
+          },
+          "strictJaccard": {
+            "baseline": 0.1174,
+            "new": 0.1175,
+            "diff": 0.0001
+          }
+        },
+        "N=5": {
+          "top1": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 4.8635,
+            "new": 4.8896,
+            "diff": 0.0261
+          },
+          "accuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.2396,
+            "new": 0.2397,
+            "diff": 0.0001
+          },
+          "jaccard": {
+            "baseline": 0.1136,
+            "new": 0.1137,
+            "diff": 0.0001
+          },
+          "predRecall": {
+            "baseline": 0.5041,
+            "new": 0.5039,
+            "diff": -0.0002
+          },
+          "predJaccard": {
+            "baseline": 0.3393,
+            "new": 0.3391,
+            "diff": -0.0002
+          },
+          "predAccuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "strictRecall": {
+            "baseline": 0.3085,
+            "new": 0.3083,
+            "diff": -0.0002
+          },
+          "strictJaccard": {
+            "baseline": 0.1772,
+            "new": 0.1771,
+            "diff": -0.0001
+          }
+        },
+        "N=8": {
+          "top1": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 4.7656,
+            "new": 4.7837,
+            "diff": 0.0181
+          },
+          "accuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.2914,
+            "new": 0.2914,
+            "diff": 0
+          },
+          "jaccard": {
+            "baseline": 0.1372,
+            "new": 0.1372,
+            "diff": 0
+          },
+          "predRecall": {
+            "baseline": 0.5998,
+            "new": 0.5994,
+            "diff": -0.0004
+          },
+          "predJaccard": {
+            "baseline": 0.4193,
+            "new": 0.4194,
+            "diff": 0.0001
+          },
+          "predAccuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "strictRecall": {
+            "baseline": 0.4309,
+            "new": 0.4303,
+            "diff": -0.0006
+          },
+          "strictJaccard": {
+            "baseline": 0.2555,
+            "new": 0.2553,
+            "diff": -0.0002
+          }
+        },
+        "N=12": {
+          "top1": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "top5": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "entropy": {
+            "baseline": 4.6941,
+            "new": 4.711,
+            "diff": 0.0169
+          },
+          "accuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "recall": {
+            "baseline": 0.2984,
+            "new": 0.2985,
+            "diff": 0.0001
+          },
+          "jaccard": {
+            "baseline": 0.1406,
+            "new": 0.1407,
+            "diff": 0.0001
+          },
+          "predRecall": {
+            "baseline": 0.6662,
+            "new": 0.6663,
+            "diff": 0.0001
+          },
+          "predJaccard": {
+            "baseline": 0.4837,
+            "new": 0.4841,
+            "diff": 0.0004
+          },
+          "predAccuracy": {
+            "baseline": 0,
+            "new": 0,
+            "diff": 0
+          },
+          "strictRecall": {
+            "baseline": 0.5259,
+            "new": 0.5256,
+            "diff": -0.0003
+          },
+          "strictJaccard": {
+            "baseline": 0.3228,
+            "new": 0.3227,
+            "diff": -0.0001
+          }
+        }
+      }
+    },
+    "gap": {
+      "baseline": {
+        "beliefWinrate": 0.5625,
+        "oracleWinrate": 0.8333,
+        "randomWinrate": 0.625,
+        "gapOracleBelief": 0.2708,
+        "inferenceValue": -0.0625
+      },
+      "new": {
+        "beliefWinrate": 0.5833,
+        "oracleWinrate": 0.8542,
+        "randomWinrate": 0.6597,
+        "gapOracleBelief": 0.2709,
+        "inferenceValue": -0.0764
+      },
+      "diff": {
+        "gapOracleBelief": 0.0001,
+        "inferenceValue": -0.0139
+      },
+      "note": "贪心静态策略推演到终局的小样本胜率；oracle 为真实牌表对填上界，belief 为公开后验确定化，random 为职业回退池随机。gap 为推断质量代理指标，不等同天梯真实胜率。"
+    },
+    "timing": {
+      "baseline": {
+        "samples": 150,
+        "median": 0.0847,
+        "p95": 0.1581,
+        "max": 1.4341
+      },
+      "new": {
+        "samples": 150,
+        "median": 0.0727,
+        "p95": 0.1246,
+        "max": 1.315
+      },
+      "diff": {
+        "median": -0.012,
+        "p95": -0.0335
+      }
+    },
+    "customDeck": {
+      "decks": 34,
+      "fieldCompleteness": 1,
+      "curveAccuracy": 1,
+      "typeAccuracy": 1,
+      "synergySupportRate": 0.8143,
+      "gapSupportRate": 0.8421,
+      "recommendationLegalRate": 1,
+      "archetypeConsistency": 0.4118,
+      "timingMs": {
+        "samples": 34,
+        "median": 0.1064,
+        "p95": 0.2978,
+        "max": 2.2167
+      },
+      "rows": [
+        {
+          "label": "reference",
+          "heroId": "druid",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "value"
+          ],
+          "gaps": [
+            "高费占比过高，前期易卡手"
+          ],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "druid",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [
+            "value"
+          ],
+          "gaps": [
+            "缺少解牌/AOE，面对铺场返场手段不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "shaman",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "缺少解牌/AOE，面对铺场返场手段不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "shaman",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "缺少解牌/AOE，面对铺场返场手段不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "shaman",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "value"
+          ],
+          "gaps": [
+            "缺少回血/护甲，对快攻血量承压"
+          ],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "shaman",
+          "requestedCount": 28,
+          "validCount": 28,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "rogue",
+          "requestedCount": 28,
+          "validCount": 28,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [
+            "value"
+          ],
+          "gaps": [
+            "缺少回血/护甲，对快攻血量承压"
+          ],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "warrior",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "warrior",
+          "requestedCount": 28,
+          "validCount": 28,
+          "matchedArchetype": "control",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "warrior",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "缺少回血/护甲，对快攻血量承压"
+          ],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "demonhunter",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [],
+          "missing": []
+        },
+        {
+          "label": "reference",
+          "heroId": "demonhunter",
+          "requestedCount": 28,
+          "validCount": 28,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "value"
+          ],
+          "gaps": [
+            "缺少回血/护甲，对快攻血量承压"
+          ],
+          "missing": []
+        },
+        {
+          "label": "aggro",
+          "heroId": "warrior",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [
+            "spell-burst",
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "中期断档：3~4 费中坚不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "control",
+          "heroId": "warrior",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "midrange",
+          "expectedArchetype": "control",
+          "synergies": [
+            "board"
+          ],
+          "gaps": [
+            "前期空窗：缺 0~2 费站场/解牌",
+            "中期断档：3~4 费中坚不足",
+            "高费占比过高，前期易卡手"
+          ],
+          "missing": []
+        },
+        {
+          "label": "gap-early",
+          "heroId": "warrior",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "midrange",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "前期空窗：缺 0~2 费站场/解牌",
+            "缺少解牌/AOE，面对铺场返场手段不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "aggro",
+          "heroId": "paladin",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "中期断档：3~4 费中坚不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "control",
+          "heroId": "paladin",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "midrange",
+          "expectedArchetype": "control",
+          "synergies": [
+            "board"
+          ],
+          "gaps": [
+            "前期空窗：缺 0~2 费站场/解牌",
+            "中期断档：3~4 费中坚不足",
+            "高费占比过高，前期易卡手"
+          ],
+          "missing": []
+        },
+        {
+          "label": "gap-early",
+          "heroId": "paladin",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "midrange",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board"
+          ],
+          "gaps": [
+            "前期空窗：缺 0~2 费站场/解牌"
+          ],
+          "missing": []
+        },
+        {
+          "label": "aggro",
+          "heroId": "priest",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [],
+          "gaps": [
+            "中期断档：3~4 费中坚不足",
+            "缺少解牌/AOE，面对铺场返场手段不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "control",
+          "heroId": "priest",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "midrange",
+          "expectedArchetype": "control",
+          "synergies": [
+            "board"
+          ],
+          "gaps": [
+            "前期空窗：缺 0~2 费站场/解牌",
+            "中期断档：3~4 费中坚不足",
+            "高费占比过高，前期易卡手"
+          ],
+          "missing": []
+        },
+        {
+          "label": "gap-early",
+          "heroId": "priest",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "midrange",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "前期空窗：缺 0~2 费站场/解牌",
+            "缺少解牌/AOE，面对铺场返场手段不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "aggro",
+          "heroId": "mage",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [
+            "spell-burst",
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "中期断档：3~4 费中坚不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "control",
+          "heroId": "mage",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "midrange",
+          "expectedArchetype": "control",
+          "synergies": [
+            "board"
+          ],
+          "gaps": [
+            "前期空窗：缺 0~2 费站场/解牌",
+            "中期断档：3~4 费中坚不足",
+            "高费占比过高，前期易卡手"
+          ],
+          "missing": []
+        },
+        {
+          "label": "gap-early",
+          "heroId": "mage",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "midrange",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "spell-burst",
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "前期空窗：缺 0~2 费站场/解牌"
+          ],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "druid",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "control",
+          "synergies": [
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "高费占比过高，前期易卡手"
+          ],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "druid",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "value"
+          ],
+          "gaps": [
+            "缺少解牌/AOE，面对铺场返场手段不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "shaman",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "高费占比过高，前期易卡手",
+            "缺少解牌/AOE，面对铺场返场手段不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "shaman",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [
+            "缺少解牌/AOE，面对铺场返场手段不足"
+          ],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "shaman",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "value"
+          ],
+          "gaps": [
+            "缺少回血/护甲，对快攻血量承压"
+          ],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "shaman",
+          "requestedCount": 28,
+          "validCount": 28,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "rogue",
+          "requestedCount": 28,
+          "validCount": 28,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [
+            "value"
+          ],
+          "gaps": [
+            "缺少回血/护甲，对快攻血量承压"
+          ],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "warrior",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "aggro",
+          "synergies": [
+            "spell-burst",
+            "board",
+            "value"
+          ],
+          "gaps": [],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "warrior",
+          "requestedCount": 28,
+          "validCount": 28,
+          "matchedArchetype": "control",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [],
+          "missing": []
+        },
+        {
+          "label": "variant",
+          "heroId": "warrior",
+          "requestedCount": 30,
+          "validCount": 30,
+          "matchedArchetype": "aggro",
+          "expectedArchetype": "midrange",
+          "synergies": [
+            "tempo",
+            "board",
+            "value"
+          ],
+          "gaps": [],
+          "missing": []
+        }
+      ]
+    }
+  },
+  "hearthpilot": {
+    "source": "training/v72/hearthpilot/feasibility.json",
+    "bridgeStatus": "partial",
+    "bridgeDimensions": {
+      "hpSelfPlay": "works",
+      "kamidaiOpponent": "blocked",
+      "explanation": "已验证：加载的 HP 权重可驱动 HP 自家引擎完成真实对局（HP 自对弈）。未完成：HP 权重尚未与 KAMIDAI SoloStone AI 对接；两套模拟器之间没有桥接适配器，本次没有运行任何 KAMIDAI-vs-HP 对局，也没有产出 KAMIDAI 对 HP 的胜率。"
+    },
+    "weights": [
+      {
+        "name": "hearthpilot-r12-eotv3-18k.pt",
+        "sizeMB": 52.19,
+        "sha256": "fcae5f18b7381193c7e41c948f5145033ce35684bcf27d3c5e59f458768bc76a",
+        "sha256MatchesRelease": true,
+        "loadable": true,
+        "keys": 182,
+        "paramCount": 13600653,
+        "restoredParamCount": 10762637,
+        "vocabSize": 11084,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "nonFiniteTensors": [],
+        "config": {
+          "sem_dim": 256,
+          "emb_dim": 256,
+          "d_model": 256,
+          "n_heads": 8,
+          "ffn_dim": 1024,
+          "history_layers": 3,
+          "state_layers": 3,
+          "n_plan_tokens": 2,
+          "policy_hidden": 256,
+          "value_hidden": 192,
+          "dropout": 0.1,
+          "value_dropout": 0.3,
+          "max_events": 256,
+          "dense_dim": 128,
+          "tok_attr_dim": 44,
+          "max_comp": 6,
+          "event_delta_dim": 6,
+          "ev_type_vocab": 16,
+          "use_omniscient_critic": true,
+          "arch_version": 3,
+          "use_delta_head": true,
+          "delta_arch": 2,
+          "mask_eot_dead_features": true,
+          "history_mode": "none",
+          "eot_mask_version": 3
+        },
+        "looseUnpickleWeightsOnlyFalse": true,
+        "forwardSmokeOnSyntheticInput": {
+          "ok": true,
+          "note": "synthetic zero/placeholder input; not a real board judgment",
+          "outputKeys": [
+            "value_logit",
+            "aux_hp_diff",
+            "aux_turns_left",
+            "policy_logits"
+          ],
+          "policyLogitsShape": [
+            1,
+            1
+          ],
+          "valueLogitShape": [
+            1
+          ],
+          "finitePolicy": true,
+          "finiteValue": true,
+          "valueSample": [
+            1.4287
+          ]
+        },
+        "representativeShapes": {
+          "sem_emb": [
+            11085,
+            256
+          ],
+          "card_delta.weight": [
+            11085,
+            256
+          ],
+          "hist_bos": [
+            1,
+            1,
+            256
+          ],
+          "plan_tokens": [
+            1,
+            2,
+            256
+          ],
+          "tok_proj.weight": [
+            256,
+            256
+          ],
+          "pol_act.weight": [
+            256,
+            530
+          ],
+          "pol_head2.weight": [
+            1,
+            256
+          ],
+          "value_head.5.weight": [
+            3,
+            192
+          ],
+          "priv_critic.3.weight": [
+            1,
+            192
+          ],
+          "delta_adv_head.5.weight": [
+            1,
+            192
+          ]
+        }
+      },
+      {
+        "name": "hearthpilot-r12a-eotv3-mild-18k.pt",
+        "sizeMB": 52.19,
+        "sha256": "8409979e1b591e2bf92ecdcc135c8001a41d40419eb18275805179e3caa4022a",
+        "sha256MatchesRelease": true,
+        "loadable": true,
+        "keys": 182,
+        "paramCount": 13600653,
+        "restoredParamCount": 10762637,
+        "vocabSize": 11084,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "nonFiniteTensors": [],
+        "config": {
+          "sem_dim": 256,
+          "emb_dim": 256,
+          "d_model": 256,
+          "n_heads": 8,
+          "ffn_dim": 1024,
+          "history_layers": 3,
+          "state_layers": 3,
+          "n_plan_tokens": 2,
+          "policy_hidden": 256,
+          "value_hidden": 192,
+          "dropout": 0.1,
+          "value_dropout": 0.3,
+          "max_events": 256,
+          "dense_dim": 128,
+          "tok_attr_dim": 44,
+          "max_comp": 6,
+          "event_delta_dim": 6,
+          "ev_type_vocab": 16,
+          "use_omniscient_critic": true,
+          "arch_version": 3,
+          "use_delta_head": true,
+          "delta_arch": 2,
+          "mask_eot_dead_features": true,
+          "history_mode": "none",
+          "eot_mask_version": 3
+        },
+        "looseUnpickleWeightsOnlyFalse": true,
+        "forwardSmokeOnSyntheticInput": {
+          "ok": true,
+          "note": "synthetic zero/placeholder input; not a real board judgment",
+          "outputKeys": [
+            "value_logit",
+            "aux_hp_diff",
+            "aux_turns_left",
+            "policy_logits"
+          ],
+          "policyLogitsShape": [
+            1,
+            1
+          ],
+          "valueLogitShape": [
+            1
+          ],
+          "finitePolicy": true,
+          "finiteValue": true,
+          "valueSample": [
+            1.4017
+          ]
+        },
+        "representativeShapes": {
+          "sem_emb": [
+            11085,
+            256
+          ],
+          "card_delta.weight": [
+            11085,
+            256
+          ],
+          "hist_bos": [
+            1,
+            1,
+            256
+          ],
+          "plan_tokens": [
+            1,
+            2,
+            256
+          ],
+          "tok_proj.weight": [
+            256,
+            256
+          ],
+          "pol_act.weight": [
+            256,
+            530
+          ],
+          "pol_head2.weight": [
+            1,
+            256
+          ],
+          "value_head.5.weight": [
+            3,
+            192
+          ],
+          "priv_critic.3.weight": [
+            1,
+            192
+          ],
+          "delta_adv_head.5.weight": [
+            1,
+            192
+          ]
+        }
+      },
+      {
+        "name": "hearthpilot-v6-3722-baseline.pt",
+        "sizeMB": 52.17,
+        "sha256": "35bcf09e9d8e83cb151f7398e043521e77b63fc31a46d99a07628414481564a5",
+        "sha256MatchesRelease": true,
+        "loadable": true,
+        "keys": 182,
+        "paramCount": 13596557,
+        "restoredParamCount": 10760589,
+        "vocabSize": 11076,
+        "dtypes": [
+          "torch.float32"
+        ],
+        "nonFiniteTensors": [],
+        "config": {
+          "sem_dim": 256,
+          "emb_dim": 256,
+          "d_model": 256,
+          "n_heads": 8,
+          "ffn_dim": 1024,
+          "history_layers": 3,
+          "state_layers": 3,
+          "n_plan_tokens": 2,
+          "policy_hidden": 256,
+          "value_hidden": 192,
+          "dropout": 0.1,
+          "value_dropout": 0.3,
+          "max_events": 256,
+          "dense_dim": 128,
+          "tok_attr_dim": 44,
+          "max_comp": 6,
+          "event_delta_dim": 6,
+          "ev_type_vocab": 16,
+          "use_omniscient_critic": true,
+          "arch_version": 3,
+          "use_delta_head": true,
+          "delta_arch": 2,
+          "mask_eot_dead_features": true
+        },
+        "looseUnpickleWeightsOnlyFalse": true,
+        "forwardSmokeOnSyntheticInput": {
+          "ok": true,
+          "note": "synthetic zero/placeholder input; not a real board judgment",
+          "outputKeys": [
+            "value_logit",
+            "aux_hp_diff",
+            "aux_turns_left",
+            "policy_logits"
+          ],
+          "policyLogitsShape": [
+            1,
+            1
+          ],
+          "valueLogitShape": [
+            1
+          ],
+          "finitePolicy": true,
+          "finiteValue": true,
+          "valueSample": [
+            1.4763
+          ]
+        },
+        "representativeShapes": {
+          "sem_emb": [
+            11077,
+            256
+          ],
+          "card_delta.weight": [
+            11077,
+            256
+          ],
+          "hist_bos": [
+            1,
+            1,
+            256
+          ],
+          "plan_tokens": [
+            1,
+            2,
+            256
+          ],
+          "tok_proj.weight": [
+            256,
+            256
+          ],
+          "pol_act.weight": [
+            256,
+            530
+          ],
+          "pol_head2.weight": [
+            1,
+            256
+          ],
+          "value_head.5.weight": [
+            3,
+            192
+          ],
+          "priv_critic.3.weight": [
+            1,
+            192
+          ],
+          "delta_adv_head.5.weight": [
+            1,
+            192
+          ]
+        }
+      }
+    ],
+    "depsMissing": [
+      {
+        "id": "dotnet-sdk",
+        "item": ".NET 10 SDK 10.0.402+",
+        "status": "satisfied-via-cached-sdk",
+        "evidence": "本机缓存 SDK 位于 .tmp\\dotnet-sdk（dotnet.exe），通过 .tmp\\ss-env.ps1 设置 DOTNET_ROOT/PATH 后 `dotnet --list-sdks` 显示 10.0.402。系统 dotnet 仅有 runtime 10.0.12。构建命令：先 `dotnet restore`，再 `dotnet build --no-restore -p:NuGetAudit=false`；`dotnet build` 隐式 restore 在陈旧 obj 上会报“当文件已存在时，无法创建该文件”，NuGet 漏洞审计缓存访问被拒（NU1900），用 `-p:NuGetAudit=false` 规避。"
+      },
+      {
+        "id": "engine-binary",
+        "item": "FasterStone/SabberStone 引擎与 Experiment 宿主",
+        "status": "built-locally",
+        "evidence": "实验构建产物：exp\\bin\\Release\\net10.0 下 Experiment.dll(3.22MB)/Experiment.exe、HsSim.dll、SabberStoneCore.dll(6.97MB)。产物仅在本地 third_party 研究克隆与 .tmp 中，未复制进 kamidai 发布产物；11 条警告（CS0618 过时 API、CS0649 未赋值字段），0 错误。"
+      },
+      {
+        "id": "state-encoder",
+        "item": "把 KAMIDAI 棋盘快照编码成模型输入的纯 Python 适配器",
+        "status": "missing",
+        "evidence": "模型输入（Dense128、Tokens[Attrs 44 维/CompIds 6]、Events 最多 256）由上游 .NET 宿主 BuildLiveSnapshot 生成；本次真实对局走的就是该上游宿主。克隆内没有可从 KAMIDAI 对局状态构造 encode_state 行的编码器，HP 引擎与 KAMIDAI SoloStone 是两套独立模拟器。"
+      },
+      {
+        "id": "cuda",
+        "item": "CUDA / BF16 / CUDA Graph 快速推理路径",
+        "status": "unavailable",
+        "evidence": "torch.cuda.is_available()=False；BF16 与 CUDA Graph 快路径需要匹配驱动的 CUDA 版 PyTorch。本次在 CPU eager（--device cpu）上完成加载、合成前向与 HP 自对弈对局；torch.set_num_threads(1)，单线程 CPU 推理。"
+      },
+      {
+        "id": "native-validate-extension",
+        "item": "可选 C 扩展 autostone_native_validate.c（gcc 编译）",
+        "status": "not-built",
+        "evidence": "未编译；模块在缺失时返回 NotImplemented 并走 Python 打包/校验回退，非推理必需。"
+      },
+      {
+        "id": "card-text-embeddings",
+        "item": "card_text_emb_256.json（26.86 MB 文本向量）",
+        "status": "not-downloaded",
+        "evidence": "据上游 README，发布检查点已自带嵌入权重，加载不依赖该文件；本次未下载。"
+      },
+      {
+        "id": "python-core-deps",
+        "item": "Python 核心推理依赖",
+        "status": "satisfied",
+        "evidence": "Python 3.12.10 / torch 2.15.0+cpu / numpy 2.5.4 已满足；lightgbm、scikit-learn 仅为历史 rerank 实验可选，推理路径不需要。"
+      }
+    ],
+    "smokeEvidence": {
+      "advisorLiveSmoke": "advisor-live-smoke 全部通过，退出码 0；覆盖快照导入、计划绑定/换目标、武器载荷、历史回合、体型组合、溢出保护、任务进度、token 别名、组装伤害再入、37.2.0/37.2.2 平衡等用例。",
+      "gpuServer": "autostone_gpu_server.py --ckpt0 hearthpilot-r12a-eotv3-mild-18k.pt --device cpu --port 8765，启动后输出 READY 8765 并监听 127.0.0.1:8765。",
+      "rolloutBatches": [
+        {
+          "file": "selfplay-smoke.jsonl",
+          "games": 2,
+          "winner1": 0,
+          "winner2": 2,
+          "avgTurns": 14,
+          "avgDecisions": 59,
+          "maxTurns": 16,
+          "minTurns": 12
+        },
+        {
+          "file": "selfplay-50.jsonl",
+          "games": 50,
+          "winner1": 29,
+          "winner2": 21,
+          "avgTurns": 19.58,
+          "avgDecisions": 96.36,
+          "maxTurns": 35,
+          "minTurns": 11
+        },
+        {
+          "file": "selfplay-100.jsonl",
+          "games": 100,
+          "winner1": 54,
+          "winner2": 46,
+          "avgTurns": 18.29,
+          "avgDecisions": 91,
+          "maxTurns": 35,
+          "minTurns": 9
+        }
+      ],
+      "rolloutNote": "全部为 HP-vs-HP 自对弈（opp_model=self）；100 局批次 errors=0，9100 决策，平均 18.29 回合/91 决策；50 局批次 4818 决策。局数统计见 rollout-stats.json，原始 jsonl 在 .tmp\\hp-out（gitignored）。"
+    },
+    "claimsBoundary": "HP 权重已能驱动 HP 引擎自对弈；但未接入为 KAMIDAI 陪练，没有进行 KAMIDAI-vs-HP 对局或胜率评测，不能声称已战胜（或跑平）HearthPilot。",
+    "nextSteps": [
+      "若要把 HP 作为 KAMIDAI 陪练：先在两套模拟器之间建桥接——方案 A 由 HP 宿主出决策、回传给 KAMIDAI UI/对局流程；方案 B 把 HP 的状态编码（Dense128/Tokens/Events）移植到 KAMIDAI 快照后再对局。",
+      "桥接打通后做配对 rollout：交换先后手、固定牌组、扩大样本（≥数百局），再报告配对胜率；在此之前不得声称 HP 已被战胜或跑平。",
+      "CPU 单线程推理较慢；如需大规模对局，补装匹配 CUDA 的 PyTorch 以启用 BF16/CUDA Graph 快路径，或在多 worker 下排队 RPC。",
+      "保持 AGPL 边界：检查点与上游源码仅留本地研究缓存（.tmp，已 gitignore），禁止打包进 kamidai Web/Android Release。"
+    ]
+  },
+  "recommendation": {
+    "replaceExpertWeights": false,
+    "deployedWeights": "v6.5（src/v5/expert-weights.js，2026-12-18T18:44:52.207Z）",
+    "reason": "v7.2 候选 JS 门禁仍为 false（fix 后独立评测 5 项全 FAIL，对部署权重仅 1.85%）；按“统计显著提升才替换”规则保留 v6.5 部署权重。SoloStone 4 个可接入 bot 全 PASS 但 score 裕度最小。",
+    "jsGate": false,
+    "openOpponentsAllPass": null,
+    "soloStone100mReached": false
+  },
+  "limitations": [
+    "SoloStone 100M 尚未达成，后台常驻优化版继续运行；驱动的策略为引擎内 greedy/random，不是最终模型强度；ETA 随并发负载波动。",
+    "Elo 为基于有限真实对局的 Bradley–Terry 近似；v6.4 为 16 维旧权重在 20 维特征下后 4 维补 0，v7.1 仅代表 vModel 分量（MLP 策略头不被 --weights 入口使用）；版本间差异须结合 CI 与 z 检验谨慎解读。",
+    "Js RL v7.2 新增 200,000 局（未跑满 1M），MLP 策略头修复并完成真正前向后评测塌陷，候选未过门禁；训练内对手分项与独立评测存在未决偏差，以独立评测为准。",
+    "卡组理解力新库 441 套使新库口径库内样本增至 17,494，但其中大量来自 8 套固定 Solo 模板，代表性有限；旧 433 库 holdout 口径 OOD 仍是指标重点，OOD 30 张完全一致 predAccuracy 仍为 0。",
+    "HearthPilot 仅完成权重加载与 HP 自对弈冒烟，缺 KAMIDAI 状态编码/跨引擎桥接，未进行对局评测，不能声称已战胜或跑赢 HearthPilot。"
+  ]
+}

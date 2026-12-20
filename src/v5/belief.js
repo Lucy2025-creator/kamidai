@@ -33,6 +33,10 @@ const DEFAULT_MODEL = {
   cooccurBoost: 0.25,    // 与已见牌共现加成
   confidenceSharpness: 1.0, // 后验置信（top deck 质量）对 DB 混合权重的放大
   oodFullDeckSlots: 30,  // 完整预测牌组张数
+  // v7.2 · 高置信锚定 + 曲线/原型先验 + 期望副本最大余数分配
+  anchorThreshold: 0.34,  // top deck 后验 ≥ 该阈值时锚定该牌组多重集（库内精确识别）
+  priorFloor: 0.25,      //  diffuse 后验下先验份额下限（避免低质量后验过度带偏）
+  bandBias: 0.15,         // 原型曲线偏好加成（快攻偏低费 / 控制偏高费）
 };
 
 let modelParams = cloneModel(DEFAULT_MODEL);
@@ -691,6 +695,7 @@ export function predictFullDeck(belief, opts = {}) {
   const heroId = belief.heroId;
   const slots = Math.max(1, opts.slots || P.oodFullDeckSlots);
   const prior = buildClassPrior(heroId);
+  const mix = belief.archetypeMix || uniformMix();
 
   // 后验库内模板混合：每张牌的加权副本数占比
   const dbMass = new Map();
@@ -713,57 +718,147 @@ export function predictFullDeck(belief, opts = {}) {
   }
 
   // 后验置信：top deck 质量（库内后验集中度）
-  const topMass = all[0] ? all[0].probability : 0;
-  const confidence = Math.min(1, topMass * P.confidenceSharpness);
-  const wDb = P.priorBlend + (1 - P.priorBlend) * confidence;
+  const top = all[0] || null;
+  const confidence = Math.min(1, (top?.probability || 0) * P.confidenceSharpness);
+  const anchored = !!(top && confidence >= P.anchorThreshold);
+
+  // 原型曲线偏好：快攻偏低费带、控制偏高费带
+  const aggroBias = mix.aggro || 0;
+  const controlBias = mix.control || 0;
+  const bandPref = (band) => {
+    let b = 0;
+    if (band <= 1) b += aggroBias;
+    if (band >= 4) b += controlBias;
+    return 1 + P.bandBias * b;
+  };
+
+  const wDb = P.priorFloor + (1 - P.priorFloor) * confidence;
   const wPrior = 1 - wDb;
 
-  const scored = [];
-  for (const id of prior.pool) {
+  const legalMaxOf = (id) => {
     const meta = cardMeta(id);
-    if (!meta) continue;
+    return meta && meta.rarity === 'legendary' ? 1 : 2;
+  };
+
+  const scoreCard = (id) => {
+    const meta = cardMeta(id);
+    if (!meta) return 0;
     const db = dbTotal > 0 ? (dbMass.get(id) || 0) / dbTotal : 0;
     const freq = prior.freq.get(id) || 0;
     const co = prior.maxCooccur > 0 ? (boost.get(id) || 0) / prior.maxCooccur : 0;
-    const priorScore = Math.pow(Math.max(0, freq), P.priorPower) * (1 + P.cooccurBoost * co);
-    const score = wDb * db + wPrior * priorScore;
-    scored.push({ id, score, db, priorScore, co, source: db >= priorScore ? 'db' : 'prior' });
-  }
-  scored.sort((a, b) => b.score - a.score);
+    const band = Math.min(5, Math.floor((meta.c.cost ?? 0) / 2));
+    const priorScore = Math.pow(Math.max(0, freq), P.priorPower) * (1 + P.cooccurBoost * co) * bandPref(band);
+    return wDb * db + wPrior * priorScore;
+  };
 
-  // 整数分配：已见牌保底（跳过 token/幸运币），再按分数依次补副本，遵守传说 1 / 其他 2；
-  // 同名多版本只保留一张，避免重复占用槽位。
   const counts = new Map();
   const countNames = new Set();
+  // 已见牌保底（跳过 token/幸运币；同名多版本只保留一张）
   for (const [id, n] of seenCount) {
     const c = V5_CARDS[id];
     if (!c || cardIsCoin(c)) continue;
     if (c.name && countNames.has(c.name)) continue;
-    counts.set(id, Math.min(n, legalMax(id)));
+    counts.set(id, Math.min(n, legalMaxOf(id)));
     if (c.name) countNames.add(c.name);
   }
   let total = [...counts.values()].reduce((a, b) => a + b, 0);
+
+  if (anchored && top) {
+    // 高置信锚定 top deck 多重集：以该牌组副本数为准（库内精确识别）。
+    // 同名归并：保底阶段可能用了另一版本 ID，或观察次数 < 真实副本数；锚定时按牌名回填副本数。
+    const nameToId = new Map();
+    for (const [id, n] of counts) {
+      const nm = V5_CARDS[id]?.name;
+      if (nm) nameToId.set(nm, id);
+    }
+    for (const id of top.unique) {
+      const c = V5_CARDS[id];
+      if (!c || cardIsCoin(c)) continue;
+      const copies = Math.min(top.count.get(id) || 1, legalMaxOf(id));
+      const existingId = nameToId.get(c.name);
+      if (existingId) {
+        const copies0 = Math.max(counts.get(existingId) || 0, copies);
+        if (existingId !== id) {
+          counts.delete(existingId);
+          counts.set(id, copies0);
+        } else {
+          counts.set(id, copies0);
+        }
+        nameToId.set(c.name, id);
+      } else {
+        counts.set(id, Math.max(counts.get(id) || 0, copies));
+        nameToId.set(c.name, id);
+      }
+      if (c.name) countNames.add(c.name);
+    }
+    total = [...counts.values()].reduce((a, b) => a + b, 0);
+  }
+
+  // 池内评分排序（diffuse 最大余数分配 / 锚定缺口补位共用）
+  const scored = prior.pool
+    .filter((id) => cardMeta(id))
+    .map((id) => ({ id, score: scoreCard(id) }))
+    .sort((a, b) => b.score - a.score);
+
   const addOne = (id) => {
     const c = V5_CARDS[id];
     if (!c || cardIsCoin(c)) return false;
     if (c.name && countNames.has(c.name)) return false;
     const cur = counts.get(id) || 0;
-    if (cur >= legalMax(id)) return false;
+    if (cur >= legalMaxOf(id)) return false;
     counts.set(id, cur + 1);
     if (c.name) countNames.add(c.name);
     total += 1;
     return true;
   };
+
+  if (!anchored) {
+    // diffuse：期望副本 = 分数 × 剩余预算；最大余数分配，单牌 ≤ 法定上限，同名去重
+    const budget = Math.max(0, slots - total);
+    const rows = scored
+      .map(({ id, score }) => {
+        const cur = counts.get(id) || 0;
+        const room = legalMaxOf(id) - cur;
+        return { id, score, cur, room, expect: score * budget };
+      })
+      .filter((r) => r.room > 0);
+    rows.sort((a, b) => b.expect - a.expect);
+    let remain = budget;
+    for (const r of rows) {
+      if (remain <= 0) break;
+      const add = Math.min(r.room, Math.floor(r.expect + 1e-9));
+      if (add > 0) { counts.set(r.id, r.cur + add); total += add; remain -= add; }
+    }
+    for (const r of rows) {
+      if (remain <= 0) break;
+      const cur = counts.get(r.id) || 0;
+      if (cur < legalMaxOf(r.id)) { counts.set(r.id, cur + 1); total += 1; remain -= 1; }
+    }
+  }
+
+  // 缺口补位（锚定后不足 / 池内极端情况）
   for (const s of scored) {
     if (total >= slots) break;
     addOne(s.id);
   }
-  // 池内仍不足（罕见）：职业回退池补位
   if (total < slots) {
     for (const id of prior.pool) {
       if (total >= slots) break;
       addOne(id);
     }
+  }
+  // 超出 slots（理论上不会）：按低分截断非已见牌
+  while (total > slots) {
+    let worst = null, worstScore = Infinity;
+    for (const [id, n] of counts) {
+      if (seenCount.get(id)) continue;
+      const sc = scoreCard(id);
+      if (sc < worstScore) { worst = id; worstScore = sc; }
+    }
+    if (!worst) break;
+    const n = counts.get(worst) - 1;
+    if (n <= 0) counts.delete(worst); else counts.set(worst, n);
+    total -= 1;
   }
 
   const cards = [];
@@ -790,6 +885,7 @@ export function predictFullDeck(belief, opts = {}) {
       heroId, slots, distinctCards: cards.length,
       posteriorDeckCount: all.length,
       confidence: +confidence.toFixed(4),
+      anchored,
       dbWeight: +wDb.toFixed(4), priorWeight: +wPrior.toFixed(4),
       observedCount: observed.length,
     },

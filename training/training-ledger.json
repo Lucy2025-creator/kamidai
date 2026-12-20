@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T06:35:53.518Z",
+  "generatedAt": "2026-12-20T09:06:27.481Z",
   "sampleDefinition": {
     "decisionSample": "每局 actions 数之和（每次选定一个合法任务）—— SoloStone 引擎口径",
     "positionSample": "每局 turns 数之和（每个回合一个局面）—— SoloStone 引擎口径",
@@ -149,16 +149,49 @@
         "jsRlV71": 1344000
       },
       "notes": "SoloStone 分项只统计真实 SoloStone/HsSim/SabberStoneCore 隐藏信息对局：历史 32,000 局（v67 已计入）+ 本轮新增 5,145,000 局 = 5,177,000 局，目标 100,000,000 局。 JS 引擎自对弈/RL 对局单列为 jsRlV71，不计入 SoloStone 局数，不冒充 SoloStone 训练。 100M 里程碑尚未达到，后台常驻管线仍在运行；本账本为阶段快照（updatedAt 见文件）。"
+    },
+    "v72": {
+      "version": "v7.2",
+      "sources": [
+        "training/v71/solo/ledger.json",
+        "training/v72/rl/summary.json",
+        "training/v72/hsbench/summary.json",
+        "training/v72/deck/eval.json",
+        "training/strength-report.json",
+        "training/v72/speed/report.json",
+        "training/v72/hearthpilot/feasibility.json"
+      ],
+      "trainingGames": {
+        "jsRlV72": 200000,
+        "soloStoneHiddenV72New": 22890000
+      },
+      "ablationGames": 0,
+      "evalGames": {
+        "v72StrengthNew": 16384,
+        "v72HsbenchReeval": 4096,
+        "v72JsEvalMlp": 5000,
+        "v72JsEvalVmodel": 5000
+      },
+      "decisionSamples": {
+        "soloStoneHiddenV72New": 1332271445
+      },
+      "positionSamples": {
+        "soloStoneHiddenV72New": 383961532
+      },
+      "valueSamples": {
+        "jsRlV72": 160000
+      },
+      "notes": "SoloStone 增量按当前 newGames(28,035,000) - v71 快照(5,145,000) = 22,890,000 局计入 v72；JS RL v72 新增 200,000 局单列；真实引擎局与 JS 对局不混算。"
     }
   },
   "totals": {
-    "trainingGamesTotal": 30241383,
+    "trainingGamesTotal": 53331383,
     "ablationGamesTotal": 900000,
-    "evalGamesTotal": 21600,
-    "cumulativeGames": 31162983,
-    "decisionSamplesTotal": 311417491,
-    "positionSamplesTotal": 89718741,
-    "valueSamplesTotal": 6768638,
+    "evalGamesTotal": 52080,
+    "cumulativeGames": 54283463,
+    "decisionSamplesTotal": 1643688936,
+    "positionSamplesTotal": 473680273,
+    "valueSamplesTotal": 6928638,
     "breakdown": {
       "training": {
         "rl": 20307273,
@@ -170,7 +203,9 @@
         "jsSparringPostTrain": 160,
         "jsRlV71": 600000,
         "soloStoneHiddenV71New": 5145000,
-        "total": 30241383
+        "jsRlV72": 200000,
+        "soloStoneHiddenV72New": 22890000,
+        "total": 53331383
       },
       "eval": {
         "solostoneHeldOut": 1800,
@@ -188,21 +223,27 @@
         "jsBaselineDeployed": 4000,
         "jsIter15Vs14": 1000,
         "soloStoneOpenOpponents": 4096,
-        "total": 21600
+        "v72StrengthNew": 16384,
+        "v72HsbenchReeval": 4096,
+        "v72JsEvalMlp": 5000,
+        "v72JsEvalVmodel": 5000,
+        "total": 52080
       },
       "decisionSamples": {
         "solostoneLoop": 1185141,
         "solostoneHiddenA": 115764,
         "solostoneHiddenExpanded": 1748047,
         "soloStoneHiddenV71New": 308368539,
-        "total": 311417491
+        "soloStoneHiddenV72New": 1332271445,
+        "total": 1643688936
       },
       "positionSamples": {
         "solostoneLoop": 306392,
         "solostoneHiddenA": 33353,
         "solostoneHiddenExpanded": 503708,
         "soloStoneHiddenV71New": 88875288,
-        "total": 89718741
+        "soloStoneHiddenV72New": 383961532,
+        "total": 473680273
       },
       "valueSamples": {
         "rl": 3350000,
@@ -210,7 +251,8 @@
         "rlExpanded": 1200000,
         "jsSparringPostTrain": 160,
         "jsRlV71": 1344000,
-        "total": 6768638
+        "jsRlV72": 160000,
+        "total": 6928638
       }
     }
   },
@@ -220,31 +262,32 @@
     "v70 分节由 scripts/v70-training-report.mjs 追加；SoloStone 模型策略局数仅在 ss-model-stats.json 存在时计入。",
     "v70 分节由 scripts/v70-training-report.mjs 追加；SoloStone 模型策略局数仅在 ss-model-stats.json 存在时计入。",
     "v70 分节由 scripts/v70-training-report.mjs 追加；SoloStone 模型策略局数仅在 ss-model-stats.json 存在时计入。",
-    "v71 分节由 scripts/v71-training-report.mjs 生成：SoloStone 分项单列（历史 32,000 + 新增），JS RL 单列，不互相冒充；100M 未达成时为后台运行中快照。"
+    "v71 分节由 scripts/v71-training-report.mjs 生成：SoloStone 分项单列（历史 32,000 + 新增），JS RL 单列，不互相冒充；100M 未达成时为后台运行中快照。",
+    "v72 分节由 scripts/v72-training-report.mjs 生成：SoloStone 真实引擎局数增量单列（与 v71 快照相接），JS RL 单列；强度评测/卡组评测/速度优化/HearthPilot 状态另见 training/v72-report.md。"
   ],
   "soloStoneHidden": {
     "engine": "SoloStone/HsSim/SabberStoneCore hidden-info",
     "source": "training/v71/solo/ledger.json",
-    "updatedAt": "2026-12-20T06:35:46.974Z",
+    "updatedAt": "2026-12-20T09:06:26.186Z",
     "historicalGames": 32000,
     "historicalSamples": {
       "decisions": 1863811,
       "positions": 537061
     },
-    "newGames": 5145000,
-    "totalGames": 5177000,
+    "newGames": 28035000,
+    "totalGames": 28067000,
     "targetGames": 100000000,
-    "progressPct": 5.177,
-    "decisionSamplesNew": 308368539,
-    "positionSamplesNew": 88875288,
-    "decisionSamplesTotal": 310232350,
-    "positionSamplesTotal": 89412349,
-    "deckSamples": 199384,
+    "progressPct": 28.067,
+    "decisionSamplesNew": 1640639984,
+    "positionSamplesNew": 472836820,
+    "decisionSamplesTotal": 1642503795,
+    "positionSamplesTotal": 473373881,
+    "deckSamples": 1114984,
     "policyBreakdown": {
       "greedy": {
-        "games": 4988900,
-        "decisions": 290363328,
-        "positions": 83682772
+        "games": 27878900,
+        "decisions": 1622634773,
+        "positions": 467644304
       },
       "random": {
         "games": 156100,
@@ -254,20 +297,20 @@
     },
     "daily": {
       "2026-12-20": {
-        "games": 5145000,
-        "decisions": 306504728,
-        "positions": 88338227
+        "games": 28035000,
+        "decisions": 1638776173,
+        "positions": 472299759
       }
     },
     "checkpoint": {
-      "nextSeed": 5145001,
+      "nextSeed": 28035001,
       "lastBatchId": "b0000302",
       "completedBatches": 300
     },
     "failures": 0,
     "running": true,
-    "gamesPerSec": 792.822,
-    "etaSec": 119642,
-    "note": "真实 SoloStone 隐藏信息对局；驱动策略为引擎内 greedy/random（非最终模型），观测流已脱敏，truth 不进公开流；本分项不计 JS 自对弈。"
+    "gamesPerSec": 3747.658,
+    "etaSec": 19203,
+    "note": "真实 SoloStone 隐藏信息对局；v7.2 已切换常驻 worker 优化版（v72-solo-persist.mjs），行为逐字段等价 diff=0；驱动策略为引擎内 greedy/random（非最终模型），truth 不进公开流；不计 JS 自对弈。"
   }
 }

@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "title": "KAMIDAI v72 SoloStone 隐藏信息训练速度优化报告",
+  "generatedAt": "2026-12-20T07:30:00+08:00",
+  "environment": {
+    "os": "Windows",
+    "cpu": "Intel Core Ultra 9 275HX, 24 逻辑处理器",
+    "ramFreeGB": 9.7,
+    "dotnetSdk": "10.0.402 (.tmp/dotnet-sdk)",
+    "runtime": "net10.0 框架依赖",
+    "coexistingLoad": "其它子任务并存（python / qemu-system / node RL / HsBench 评测等）；前后对比在相同并发条件下进行，post-cutover 观测为近独占条件。",
+    "note": "基准与优化对照均在隔离目录完成，未写入正式 state/ledger/obs-stream；仅最终 cutover 步骤优雅停旧启新。"
+  },
+  "baseline": {
+    "config": {
+      "processes": 3,
+      "workers": 4,
+      "batch": 2000,
+      "policy": "mix(3:1 greedy/random)",
+      "decks": 8,
+      "mode": "hidden 子命令，每 wave 重新拉起 HsSim 进程",
+      "gc": "Workstation GC（默认）",
+      "obsGames": 10,
+      "deckEvery": 25
+    },
+    "benchmark": {
+      "totalGames": 12000,
+      "totalWallSec": 26.502,
+      "gamesPerSec": 452.796,
+      "perGameMs": 2.208,
+      "avgWaveWallSec": 13.251,
+      "perWave": [
+        { "wave": 1, "games": 6000, "gamesPerSec": 498.878, "perGameMs": 2.004, "wallSec": 12.03 },
+        { "wave": 2, "games": 6000, "gamesPerSec": 414.508, "perGameMs": 2.413, "wallSec": 14.47 }
+      ],
+      "productionRollingGps": 682.4,
+      "source": "training/v72/speed/baseline/bench-result.json"
+    },
+    "coldStartupProbe": {
+      "oneGameWallSec": [2.813, 2.966, 2.931],
+      "oneGameEngineWallSec": [2.577, 2.681, 2.715],
+      "note": "单局进程墙钟≈2.8-3.0s，含进程拉起、Cards 静态初始化与冷 JIT；每批新进程重复支付。",
+      "source": "training/v72/speed/baseline/startup-probe.json"
+    },
+    "partitionProfileMsPerGame": {
+      "process": null,
+      "gameCreate": null,
+      "legal": null,
+      "decide": null,
+      "obsJson": null,
+      "note": "基线未内置分区计时；分区分解来自优化版同口径 SS_PROFILE 采样（见 optimized.partitions）。"
+    }
+  },
+  "optimized": {
+    "config": {
+      "processes": 3,
+      "workers": 4,
+      "batch": 2000,
+      "policy": "mix(3:1 greedy/random)",
+      "decks": 8,
+      "mode": "serve 常驻协议：HsSim 单进程跨批复用 CardDB/卡组列表/序列化器",
+      "gc": "Server GC + Concurrent GC（runtimeconfig System.GC.Server=true, System.GC.Concurrent=true）",
+      "pgroEnv": "DOTNET_TieredPGO=1",
+      "obsGames": 10,
+      "deckEvery": 25
+    },
+    "benchmark": {
+      "source": "training/v72/speed/serve-3x4-server/serve-result.json",
+      "totalGames": 18000,
+      "totalWallSec": 19.508,
+      "gamesPerSec": 922.698,
+      "perGameMs": 1.084,
+      "waves": [
+        { "wave": 1, "games": 6000, "wallSec": 10.098, "gamesPerSec": 594.177, "note": "冷启动/JIT 暖机" },
+        { "wave": 2, "games": 6000, "wallSec": 4.982, "gamesPerSec": 1204.336 },
+        { "wave": 3, "games": 6000, "wallSec": 4.427, "gamesPerSec": 1355.32 }
+      ],
+      "warmWavesGps": 1275.4
+    },
+    "partitions": {
+      "scope": "18000 局 / 1,228,235 决策，多线程累计 ms；ms/game 按 18000 局折算",
+      "rows": [
+        { "partition": "process", "totalMs": 139113.382, "msPerGame": 7.728, "share": "63.0%", "desc": "引擎任务推进/结算（SabberStoneCore Process 链路）" },
+        { "partition": "gameCreate", "totalMs": 35524.16, "msPerGame": 1.974, "share": "16.1%", "desc": "Game 构造、洗牌、卡组实体生成" },
+        { "partition": "legal", "totalMs": 23354.833, "msPerGame": 1.297, "share": "10.6%", "desc": "合法动作生成 Legal" },
+        { "partition": "decide", "totalMs": 1232.78, "msPerGame": 0.0685, "share": "0.56%", "desc": "greedy/random 策略评分" },
+        { "partition": "obsJson", "totalMs": 402.292, "msPerGame": 0.0223, "share": "0.18%", "desc": "抽样局公开观测 JSON 序列化" },
+        { "partition": "specBuild", "totalMs": 3.767, "msPerGame": 0.0002, "share": "<0.01%", "desc": "批次套牌/seed 规格构造" }
+      ],
+      "hotPathAllocations": "未抽样局不再构造公开观测/truth 大对象（greedy/random 决策不读 obs）；抽样局观测构造与序列化口径与基线逐字段一致。"
+    },
+    "parallelismComparison": [
+      { "label": "serve-3x4 workstation GC", "processes": 3, "workers": 4, "gamesPerSec": 685.714, "perGameMs": 1.458, "warmWavesGps": 896.9, "source": "training/v72/speed/serve-3x4/serve-result.json" },
+      { "label": "serve-3x4 server GC", "processes": 3, "workers": 4, "gamesPerSec": 922.698, "perGameMs": 1.084, "warmWavesGps": 1275.4, "source": "training/v72/speed/serve-3x4-server/serve-result.json" },
+      { "label": "serve-2x4 server GC", "processes": 2, "workers": 4, "gamesPerSec": 716.932, "perGameMs": 1.395, "warmWavesGps": 1074.0, "source": "training/v72/speed/serve-2x4-server/serve-result.json" },
+      { "label": "serve-4x4 server GC", "processes": 4, "workers": 4, "gamesPerSec": 1047.669, "perGameMs": 0.955, "warmWavesGps": 1735.4, "source": "training/v72/speed/serve-4x4-server/serve-result.json" }
+    ],
+    "memory": {
+      "rssPerChildMB": [294, 358, 326],
+      "rssPerChildMaxMB": [335, 369, 343],
+      "note": "Server GC 下每个常驻 HsSim 约 294-369MB；3 进程合计约 1.0-1.1GB，8GB+ 可用内存内安全。"
+    },
+    "r2r": {
+      "attempted": true,
+      "status": "unavailable",
+      "reason": "离线 NuGet 无法下载 crossgen2/RID runtime 包（缓存访问被拒绝 + 网络受限），R2R 发布失败；按任务要求回退到运行时 GC/PGO 配置，未做长时间 AOT 尝试。",
+      "command": "dotnet publish -c Release -r win-x64 --self-contained false -p:PublishReadyToRun=true"
+    }
+  },
+  "qualityEquivalence": {
+    "method": "同一组固定 seed、同一 8 套牌、greedy/random 分别跑基线与优化版独立完整对局；逐局对比 winner/turns/actions/playedCards/failure，逐行按 gameId+decisionIndex 对比公开观测与牌组摘要 JSON。",
+    "cases": [
+      { "policy": "greedy", "games": 400, "baseGames": 400, "optGames": 400, "gameDiffs": 0, "obsDiffs": 0, "deckDiffs": 0, "baseWallSec": 4.958, "optWallSec": 4.717, "failures": 0 },
+      { "policy": "random", "games": 400, "baseGames": 400, "optGames": 400, "gameDiffs": 0, "obsDiffs": 0, "deckDiffs": 0, "baseWallSec": 6.035, "optWallSec": 5.883, "failures": 0 }
+    ],
+    "totalGames": 800,
+    "totalDiffs": 0,
+    "leakCheck": {
+      "script": "scripts/v71-solo-observe-check.mjs",
+      "independentObsLines": 1676,
+      "leaks": 0,
+      "note": "独立 obs 经 truth 剥离后 0 泄漏；本地复现规则见 training/v72/speed/leak-check-local.mjs。正式 deck-obs.jsonl 同时通过 0 泄漏扫描。",
+      "source": "training/v72/speed/equiv/equiv-report.json"
+    },
+    "samplingPolicyUnchanged": "公开观测抽样、truth 不进公开流、4% 牌组摘要口径均未改动；本次未改变任何采样率。"
+  },
+  "cutover": {
+    "before": { "cumGames": 7257000, "nextSeed": 7257001, "failures": 0, "orchestratorPid": 7896, "source": "training/v72/speed/pre-cutover/state.json" },
+    "stopMethod": "SIGTERM 优雅停止旧编排器；等待当前 wave/子进程退出并写完 state；未使用 kill -9。",
+    "after": { "cumGames": 7257000, "nextSeed": 7257001, "failures": 0, "batches": 300 },
+    "launched": {
+      "orchestratorPid": 37588,
+      "engine": "v72-persist",
+      "children": [2620, 5244, 28404],
+      "command": "node scripts/v72-solo-persist.mjs --resume --processes 3 --workers 4 --batch 2000",
+      "log": ".tmp/solo-v72.out.log / .tmp/solo-v72.err.log"
+    },
+    "continuityCheck": "新进程累计局数从 7,257,000 继续增长；nextSeed 连续不重不漏；failures 保持 0；批次 seed 区间 [startSeed, startSeed+batch-1] 与 v71 编排器一致。",
+    "liveSnapshot": { "cumGames": 7911000, "totalGames": 7943000, "nextSeed": 7911001, "rollingGps": 3273.501, "etaSec": 28132, "failures": 0 }
+  },
+  "eta": {
+    "targetGames": 100000000,
+    "remainingAtSnapshot": 92089000,
+    "byBaselineGps452.8": { "etaSec": 203377, "etaHours": 56.5 },
+    "byContendedOptimizedGps922.7": { "etaSec": 99804, "etaHours": 27.7 },
+    "byPostCutoverObservedGps3273.5": { "etaSec": 28132, "etaHours": 7.81 },
+    "note": "post-cutover 近独占观测速率偏高；与其它子任务并存时以 contended optimized 922.7 gps 为保守规划口径。"
+  },
+  "changedFiles": {
+    "csharp": [
+      "third_party/SoloStone/sim/HsSim/ProfileTimer.cs（新增：SS_PROFILE 分区计时，默认零开销）",
+      "third_party/SoloStone/sim/HsSim/HiddenRunner.cs（热路径跳过未抽样局观测构造；分区计时；RecordsOut 验收导出）",
+      "third_party/SoloStone/sim/HsSim/Program.cs（新增 serve 常驻批量协议；records-out；profile 汇总）",
+      ".tmp/hssim-opt/.../HsSim.runtimeconfig.json（Server GC + Concurrent GC；workstation 变体存于 speed/HsSim.runtimeconfig.workstation.json）"
+    ],
+    "node": [
+      "scripts/v72-solo-persist.mjs（新增：常驻 worker 编排器，state/ledger/status/pids 格式与 v71 兼容，支持 --resume 断点续跑）"
+    ],
+    "artifacts": [
+      "training/v72/speed/（基准/等价/serve 结果、对比与采样脚本、备份、pre-cutover 快照）"
+    ],
+    "untouched": [
+      "monitor 前端（monitor/）、expert-weights.js、README、package.json、训练账本生成器、deck、RL、HsBench 目录；未 commit/push。"
+    ]
+  },
+  "remainingBottlenecks": [
+    "process（引擎任务推进/结算）占约 63%，legal 约 11%，gameCreate 约 16%：均为 SabberStoneCore 引擎内部，本次未做语义改写，避免引入行为差异。",
+    "持久进程复用消除了每批进程拉起/Cards 重复加载/冷 JIT 重复成本；常驻后冷启动仅发生一次。",
+    "Server GC 在 3 进程下吞吐提升明显；4×4 吞吐更高但 16 线程会挤占其它子任务，cutover 保守选择 3×4。",
+    "R2R/AOT 在本机离线 NuGet 条件下不可用；如后续可恢复 SDK 包，可再验证 ReadyToRun 对常驻进程冷启动的边际收益。"
+  ],
+  "limitations": [
+    "基准与优化对照期间存在其它子任务并发，绝对 gps 有抖动；报告同时给出 contended 对照与 post-cutover 观测值。",
+    "分区计时仅在 SS_PROFILE=1 时累计，生产运行默认关闭以避免热路径开销。",
+    "等价验收覆盖 greedy/random 各 400 局；oracle/model 桥接路径未在训练 mix 中使用，未纳入本轮对照。"
+  ]
+}

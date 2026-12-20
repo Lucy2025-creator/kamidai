@@ -1,0 +1,131 @@
+/* KAMIDAI 模型强度总览 · 深色监控面板协调风格 */
+
+.strength-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 18px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.back-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--panel-2);
+}
+.back-link:hover { border-color: var(--gold); }
+
+/* ---- 概览卡片 ---- */
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.ov-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.ov-card.deployed { border-color: var(--blue); }
+.ov-card.highest { border-color: var(--gold); }
+.ov-card .k { color: var(--muted); font-size: 12px; }
+.ov-card .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+.ov-card .sub { color: var(--muted); font-size: 11px; margin-top: 4px; line-height: 1.5; }
+.ov-card .tag {
+  display: inline-block; margin-left: 6px; font-size: 10px; color: var(--gold);
+  border: 1px solid var(--gold); border-radius: 999px; padding: 1px 8px;
+}
+
+.gate-rows { display: flex; flex-direction: column; gap: 8px; }
+.gate-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 130px 90px;
+  gap: 10px; align-items: center;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+}
+.gate-row .opp { font-weight: 600; }
+.gate-row .wr { font-variant-numeric: tabular-nums; }
+.gate-row .ci { color: var(--muted); font-size: 11px; }
+.gate-pass { color: var(--green); }
+.gate-fail { color: var(--red); }
+
+/* ---- 表格 ---- */
+.table-scroll { overflow-x: auto; }
+.strength-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.strength-table th, .strength-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: middle;
+}
+.strength-table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.strength-table td.num, .strength-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.node-name { font-weight: 600; }
+.node-kind { color: var(--muted); font-size: 11px; }
+.elo-bar { position: relative; height: 8px; background: var(--panel); border-radius: 6px; overflow: hidden; min-width: 80px; }
+.elo-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold); border-radius: 6px; }
+.ci-text { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.src-text { color: var(--muted); font-size: 11px; max-width: 220px; }
+.note-text { color: var(--muted); font-size: 11px; max-width: 260px; }
+
+/* ---- 热力图 ---- */
+.heatmap td.cell { text-align: center; padding: 10px 8px; border-radius: 8px; }
+.cell .wr { font-weight: 700; font-size: 13px; }
+.cell .ci { color: rgba(236,231,245,0.72); font-size: 10px; }
+.cell .gn { color: rgba(236,231,245,0.6); font-size: 10px; }
+
+/* ---- 分项条形图 ---- */
+.opp-bars { display: flex; flex-direction: column; gap: 14px; }
+.opp-block h3 { margin: 0 0 8px; font-size: 13px; color: var(--gold); }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 150px; gap: 10px; align-items: center; margin: 6px 0; }
+.bar-row .label { font-size: 12px; }
+.bar-track { position: relative; height: 18px; background: var(--panel-2); border-radius: 8px; border: 1px solid var(--line); }
+.bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; }
+.bar-fill.deployed { background: var(--blue); }
+.bar-fill.highest { background: var(--gold); }
+.bar-ci { position: absolute; top: -3px; bottom: -3px; border-left: 1px solid var(--text); border-right: 1px solid var(--text); opacity: 0.85; }
+.bar-value { font-size: 12px; font-variant-numeric: tabular-nums; }
+.bar-value .ci { color: var(--muted); font-size: 10px; }
+.legend { display: flex; gap: 14px; margin-bottom: 10px; font-size: 11px; color: var(--muted); }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 5px; vertical-align: -1px; }
+
+/* ---- 演进曲线 ---- */
+.chart-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+#evolutionChart { width: 100%; height: auto; display: block; }
+
+/* ---- 两栏 ---- */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.solo-panel, .deck-panel { display: flex; flex-direction: column; gap: 10px; }
+.metric-line { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.metric-line .k { color: var(--muted); }
+.metric-line .v { font-variant-numeric: tabular-nums; font-weight: 600; }
+.progress-track { height: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.progress-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--gold)); }
+.deck-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.deck-cell { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.deck-cell .k { color: var(--muted); font-size: 11px; }
+.deck-cell .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+
+/* ---- 局限 ---- */
+.limitations .note-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.limitations .note-list li { margin: 4px 0; }
+
+.muted { color: var(--muted); }
+
+/* ---- 移动端 ---- */
+@media (max-width: 760px) {
+  .strength-wrap { padding: 10px 12px; gap: 10px; }
+  .two-col { grid-template-columns: 1fr; }
+  .gate-row { grid-template-columns: 70px 1fr 80px; }
+  .gate-row .ci { display: none; }
+  .bar-row { grid-template-columns: 96px 1fr 110px; }
+  .overview-cards { grid-template-columns: 1fr; }
+  .strength-table { min-width: 560px; }
+}

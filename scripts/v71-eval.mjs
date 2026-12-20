@@ -105,14 +105,30 @@ function wilson(games, score) {
   };
 }
 
+/** 统计 MLP 头参数量（W1 行×列 + b1 + W2 + b2，价值/策略各一）。 */
+function countMlpParams(pm) {
+  if (!pm || !pm.value || !pm.policy) return 0;
+  const one = (h) => (h.W1 || []).reduce((s, r) => s + r.length, 0) + (h.b1 || []).length + (h.W2 || []).length + 1;
+  return one(pm.value) + one(pm.policy);
+}
+
 function normalizeModel(m, source) {
   const v = (m && m.vModel) || m || {};
   const w = Array.isArray(v.w) ? v.w.slice(0, 20).map(Number) : [];
   while (w.length < 20) w.push(0);
-  const pm = m && m.policyModel && Array.isArray(m.policyModel.w)
-    ? { bias: Number(m.policyModel.bias) || 0, w: m.policyModel.w.slice(0, 20).map(Number) }
+  const rawPm = m && m.policyModel;
+  // MLP 结构（arch=mlp-2layer，含 value/policy 分支）原样保留，供真正的策略头前向
+  const policyModelMlp = rawPm && rawPm.arch === 'mlp-2layer' && rawPm.value && rawPm.policy ? rawPm : null;
+  // 旧 LR 结构 {bias,w}（向后兼容）
+  const policyModel = rawPm && !policyModelMlp && Array.isArray(rawPm.w)
+    ? { bias: Number(rawPm.bias) || 0, w: rawPm.w.slice(0, 20).map(Number) }
     : null;
-  return { vModel: { bias: Number(v.bias) || 0, w }, policyModel: pm, source };
+  return {
+    vModel: { bias: Number(v.bias) || 0, w },
+    policyModel, policyModelMlp,
+    mlpParams: countMlpParams(policyModelMlp),
+    source,
+  };
 }
 
 async function loadDeployedModel() {
@@ -148,16 +164,12 @@ try {
   process.exit(2);
 }
 
-// 解析实际使用的策略模型
+// 解析实际使用的策略模型（优先真正的 MLP 策略头，其次旧 LR，最后 vModel 适配器）
 function resolvePolicyModel(model) {
-  if (cfg.policyMode === 'vModel') return { mode: 'vModel', model: model.vModel };
-  if (cfg.policyMode === 'policyModel') {
-    if (model.policyModel) return { mode: 'policyModel', model: model.policyModel };
-    return { mode: 'vModel', model: model.vModel };
-  }
-  // auto
-  if (model.policyModel) return { mode: 'policyModel', model: model.policyModel };
-  return { mode: 'vModel', model: model.vModel };
+  if (cfg.policyMode === 'vModel') return { mode: 'vModel', kind: 'vModel', model: model.vModel };
+  if (model.policyModelMlp) return { mode: 'policyModel', kind: 'mlp', model: model.policyModelMlp };
+  if (model.policyModel) return { mode: 'policyModel', kind: 'lr', model: model.policyModel };
+  return { mode: 'vModel', kind: 'vModel', model: model.vModel };
 }
 const oursPolicyRes = resolvePolicyModel(oursModel);
 const prevPolicyRes = prevModel ? resolvePolicyModel(prevModel) : null;
@@ -201,6 +213,14 @@ function selfChecks() {
   } else {
     notes.push('隐藏信息运行时校验跳过（建局失败）');
   }
+  // 3) MLP 策略头：参数量与候选文件一致、结构维度完整（若候选含 MLP）
+  if (oursModel.policyModelMlp) {
+    const recomputed = countMlpParams(oursModel.policyModelMlp);
+    if (recomputed !== oursModel.mlpParams) throw new Error(`MLP 参数量不一致: 文件 ${oursModel.mlpParams} / 重算 ${recomputed}`);
+    const pm = oursModel.policyModelMlp;
+    if (pm.stateDim !== 20 || pm.actionDim !== 16 || !pm.value || !pm.policy) throw new Error('MLP 策略头结构维度不完整');
+    notes.push(`MLP 策略头校验通过：arch=${pm.arch}，参数量 ${recomputed}，stateDim=${pm.stateDim} actionDim=${pm.actionDim} hidden=${pm.hidden}`);
+  }
   return notes;
 }
 const selfCheckNotes = selfChecks();
@@ -215,6 +235,7 @@ const { parentPort, workerData } = require('node:worker_threads');
   const exp = await import(d.rootUrl + 'src/v5/expert.js');
   const bots = await import(d.rootUrl + 'src/v5/v70-bots.js');
   const rl = await import(d.rootUrl + 'src/v5/rl-reward.js');
+  const mv = await import(d.rootUrl + 'src/v5/v71-model.js');
 
   const stateFeatures = exp.stateFeatures;
   const quickPolicyAction = exp.quickPolicyAction;
@@ -238,8 +259,25 @@ const { parentPort, workerData } = require('node:worker_threads');
     return rlSigmoid(z);
   }
 
-  // 模型策略：quickPolicy 为基线，在候选动作上按模型价值选期望最优
+  // 模型策略：MLP 策略头真正前向（forwardPolicy）选动作；无 MLP 时退回 LR/vModel 价值 1-ply 选择
   function modelPolicy(model, mode, rng) {
+    if (model.policyModelMlp && mode === 'policyModel') {
+      const internal = { value: model.policyModelMlp.value, policy: model.policyModelMlp.policy };
+      return (st, side, rng) => {
+        if (st.winner || side !== st.active) return { type: 'end' };
+        let acts = [];
+        try { acts = eng.enumerateActions(st, side, { positions: false }); } catch (e) { acts = []; }
+        if (!acts.length) { try { return quickPolicyAction(st, side, rng); } catch (e) { return { type: 'end' }; } }
+        const f = stateFeatures(st, side);
+        const af = acts.map((a) => mv.actionVector(st, side, a));
+        let probs;
+        try { ({ probs } = mv.forwardPolicy(internal, f, af)); }
+        catch (e) { probs = acts.map(() => 1 / acts.length); }
+        let best = 0, bestS = -1e18;
+        for (let i = 0; i < acts.length; i++) { const s = probs[i] + (rng() - 0.5) * 0.03; if (s > bestS) { bestS = s; best = i; } }
+        return acts[best];
+      };
+    }
     const m = mode === 'policyModel' && model.policyModel ? model.policyModel : model.vModel;
     return (st, side, rng) => {
       if (st.winner || side !== st.active) return { type: 'end' };
@@ -464,7 +502,10 @@ const summary = {
   model: {
     source: oursModel.source,
     policyMode: oursPolicyRes.mode,
-    policyModelUsed: oursPolicyRes.mode === 'policyModel',
+    policyKind: oursPolicyRes.kind,
+    policyModelUsed: oursPolicyRes.mode === 'policyModel' && oursPolicyRes.kind === 'mlp',
+    mlpArch: oursModel.policyModelMlp ? oursModel.policyModelMlp.arch : null,
+    mlpParams: oursModel.mlpParams,
     bias: oursModel.vModel.bias,
     wLen: oursModel.vModel.w.length,
   },

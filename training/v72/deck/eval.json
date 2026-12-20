@@ -1,0 +1,2213 @@
+{
+  "generatedAt": "2026-12-20T08:33:43.366Z",
+  "counts": {
+    "solo": 17384,
+    "legacy": 3100,
+    "legacyWithTruth": 80,
+    "selfSupervised": 3020,
+    "engine": 36,
+    "variants": 24,
+    "library": 17494,
+    "ood": 30,
+    "heldOutDecks": 62,
+    "originalLibrary": 30,
+    "originalOod": 17494,
+    "originalHeldOut": 62,
+    "dbTotal": 441,
+    "scored": 17500
+  },
+  "revealPoints": [
+    "N=1",
+    "N=3",
+    "N=5",
+    "N=8",
+    "N=12"
+  ],
+  "overall": {
+    "N=1": {
+      "top1": {
+        "baseline": 0.0086,
+        "new": 0.6276,
+        "diff": 0.619
+      },
+      "top5": {
+        "baseline": 0.1815,
+        "new": 0.9975,
+        "diff": 0.816
+      },
+      "entropy": {
+        "baseline": 5.2425,
+        "new": 5.1708,
+        "diff": -0.0717
+      },
+      "accuracy": {
+        "baseline": 0.0086,
+        "new": 0.6276,
+        "diff": 0.619
+      },
+      "recall": {
+        "baseline": 0.0806,
+        "new": 0.8139,
+        "diff": 0.7333
+      },
+      "jaccard": {
+        "baseline": 0.0447,
+        "new": 0.7542,
+        "diff": 0.7095
+      },
+      "predRecall": {
+        "baseline": 0.3827,
+        "new": 0.3855,
+        "diff": 0.0028
+      },
+      "predJaccard": {
+        "baseline": 0.2457,
+        "new": 0.2491,
+        "diff": 0.0034
+      },
+      "predAccuracy": {
+        "baseline": 0,
+        "new": 0.0049,
+        "diff": 0.0049
+      },
+      "strictRecall": {
+        "baseline": 0.1273,
+        "new": 0.1302,
+        "diff": 0.0029
+      },
+      "strictJaccard": {
+        "baseline": 0.0701,
+        "new": 0.0739,
+        "diff": 0.0038
+      }
+    },
+    "N=3": {
+      "top1": {
+        "baseline": 0.669,
+        "new": 0.8228,
+        "diff": 0.1538
+      },
+      "top5": {
+        "baseline": 0.882,
+        "new": 0.998,
+        "diff": 0.116
+      },
+      "entropy": {
+        "baseline": 5.0944,
+        "new": 4.3766,
+        "diff": -0.7178
+      },
+      "accuracy": {
+        "baseline": 0.669,
+        "new": 0.8228,
+        "diff": 0.1538
+      },
+      "recall": {
+        "baseline": 0.7946,
+        "new": 0.9092,
+        "diff": 0.1146
+      },
+      "jaccard": {
+        "baseline": 0.745,
+        "new": 0.8826,
+        "diff": 0.1376
+      },
+      "predRecall": {
+        "baseline": 0.4364,
+        "new": 0.6504,
+        "diff": 0.214
+      },
+      "predJaccard": {
+        "baseline": 0.2892,
+        "new": 0.5586,
+        "diff": 0.2694
+      },
+      "predAccuracy": {
+        "baseline": 0.0054,
+        "new": 0.384,
+        "diff": 0.3786
+      },
+      "strictRecall": {
+        "baseline": 0.2147,
+        "new": 0.5284,
+        "diff": 0.3137
+      },
+      "strictJaccard": {
+        "baseline": 0.1235,
+        "new": 0.4701,
+        "diff": 0.3466
+      }
+    },
+    "N=5": {
+      "top1": {
+        "baseline": 0.9158,
+        "new": 0.9274,
+        "diff": 0.0116
+      },
+      "top5": {
+        "baseline": 0.9946,
+        "new": 0.9981,
+        "diff": 0.0035
+      },
+      "entropy": {
+        "baseline": 4.2599,
+        "new": 2.8609,
+        "diff": -1.399
+      },
+      "accuracy": {
+        "baseline": 0.9158,
+        "new": 0.9274,
+        "diff": 0.0116
+      },
+      "recall": {
+        "baseline": 0.9528,
+        "new": 0.9632,
+        "diff": 0.0104
+      },
+      "jaccard": {
+        "baseline": 0.9413,
+        "new": 0.9524,
+        "diff": 0.0111
+      },
+      "predRecall": {
+        "baseline": 0.664,
+        "new": 0.9404,
+        "diff": 0.2764
+      },
+      "predJaccard": {
+        "baseline": 0.5437,
+        "new": 0.9201,
+        "diff": 0.3764
+      },
+      "predAccuracy": {
+        "baseline": 0.3019,
+        "new": 0.876,
+        "diff": 0.5741
+      },
+      "strictRecall": {
+        "baseline": 0.5228,
+        "new": 0.9278,
+        "diff": 0.405
+      },
+      "strictJaccard": {
+        "baseline": 0.428,
+        "new": 0.9105,
+        "diff": 0.4825
+      }
+    },
+    "N=8": {
+      "top1": {
+        "baseline": 0.9842,
+        "new": 0.9864,
+        "diff": 0.0022
+      },
+      "top5": {
+        "baseline": 0.9973,
+        "new": 0.9982,
+        "diff": 0.0009
+      },
+      "entropy": {
+        "baseline": 2.3743,
+        "new": 1.3117,
+        "diff": -1.0626
+      },
+      "accuracy": {
+        "baseline": 0.9842,
+        "new": 0.9864,
+        "diff": 0.0022
+      },
+      "recall": {
+        "baseline": 0.992,
+        "new": 0.9939,
+        "diff": 0.0019
+      },
+      "jaccard": {
+        "baseline": 0.9895,
+        "new": 0.9916,
+        "diff": 0.0021
+      },
+      "predRecall": {
+        "baseline": 0.9366,
+        "new": 0.9905,
+        "diff": 0.0539
+      },
+      "predJaccard": {
+        "baseline": 0.9031,
+        "new": 0.9861,
+        "diff": 0.083
+      },
+      "predAccuracy": {
+        "baseline": 0.8326,
+        "new": 0.9748,
+        "diff": 0.1422
+      },
+      "strictRecall": {
+        "baseline": 0.9047,
+        "new": 0.9883,
+        "diff": 0.0836
+      },
+      "strictJaccard": {
+        "baseline": 0.8753,
+        "new": 0.9845,
+        "diff": 0.1092
+      }
+    },
+    "N=12": {
+      "top1": {
+        "baseline": 0.9904,
+        "new": 0.9922,
+        "diff": 0.0018
+      },
+      "top5": {
+        "baseline": 0.9975,
+        "new": 0.9982,
+        "diff": 0.0007
+      },
+      "entropy": {
+        "baseline": 1.4608,
+        "new": 0.8493,
+        "diff": -0.6115
+      },
+      "accuracy": {
+        "baseline": 0.9904,
+        "new": 0.9922,
+        "diff": 0.0018
+      },
+      "recall": {
+        "baseline": 0.995,
+        "new": 0.9967,
+        "diff": 0.0017
+      },
+      "jaccard": {
+        "baseline": 0.9935,
+        "new": 0.9953,
+        "diff": 0.0018
+      },
+      "predRecall": {
+        "baseline": 0.9528,
+        "new": 0.9932,
+        "diff": 0.0404
+      },
+      "predJaccard": {
+        "baseline": 0.9284,
+        "new": 0.9896,
+        "diff": 0.0612
+      },
+      "predAccuracy": {
+        "baseline": 0.8771,
+        "new": 0.9804,
+        "diff": 0.1033
+      },
+      "strictRecall": {
+        "baseline": 0.9296,
+        "new": 0.9912,
+        "diff": 0.0616
+      },
+      "strictJaccard": {
+        "baseline": 0.9084,
+        "new": 0.9881,
+        "diff": 0.0797
+      }
+    }
+  },
+  "library": {
+    "N=1": {
+      "top1": {
+        "baseline": 0.0086,
+        "new": 0.6287,
+        "diff": 0.6201
+      },
+      "top5": {
+        "baseline": 0.1818,
+        "new": 0.9993,
+        "diff": 0.8175
+      },
+      "entropy": {
+        "baseline": 5.243,
+        "new": 5.1711,
+        "diff": -0.0719
+      },
+      "accuracy": {
+        "baseline": 0.0086,
+        "new": 0.6287,
+        "diff": 0.6201
+      },
+      "recall": {
+        "baseline": 0.0803,
+        "new": 0.815,
+        "diff": 0.7347
+      },
+      "jaccard": {
+        "baseline": 0.0446,
+        "new": 0.7553,
+        "diff": 0.7107
+      },
+      "predRecall": {
+        "baseline": 0.3831,
+        "new": 0.386,
+        "diff": 0.0029
+      },
+      "predJaccard": {
+        "baseline": 0.246,
+        "new": 0.2494,
+        "diff": 0.0034
+      },
+      "predAccuracy": {
+        "baseline": 0,
+        "new": 0.0049,
+        "diff": 0.0049
+      },
+      "strictRecall": {
+        "baseline": 0.1274,
+        "new": 0.1302,
+        "diff": 0.0028
+      },
+      "strictJaccard": {
+        "baseline": 0.0701,
+        "new": 0.0739,
+        "diff": 0.0038
+      }
+    },
+    "N=3": {
+      "top1": {
+        "baseline": 0.6701,
+        "new": 0.8242,
+        "diff": 0.1541
+      },
+      "top5": {
+        "baseline": 0.8835,
+        "new": 0.9997,
+        "diff": 0.1162
+      },
+      "entropy": {
+        "baseline": 5.095,
+        "new": 4.3759,
+        "diff": -0.7191
+      },
+      "accuracy": {
+        "baseline": 0.6701,
+        "new": 0.8242,
+        "diff": 0.1541
+      },
+      "recall": {
+        "baseline": 0.7956,
+        "new": 0.9104,
+        "diff": 0.1148
+      },
+      "jaccard": {
+        "baseline": 0.7461,
+        "new": 0.8839,
+        "diff": 0.1378
+      },
+      "predRecall": {
+        "baseline": 0.4369,
+        "new": 0.6513,
+        "diff": 0.2144
+      },
+      "predJaccard": {
+        "baseline": 0.2895,
+        "new": 0.5594,
+        "diff": 0.2699
+      },
+      "predAccuracy": {
+        "baseline": 0.0054,
+        "new": 0.3846,
+        "diff": 0.3792
+      },
+      "strictRecall": {
+        "baseline": 0.2148,
+        "new": 0.529,
+        "diff": 0.3142
+      },
+      "strictJaccard": {
+        "baseline": 0.1235,
+        "new": 0.4707,
+        "diff": 0.3472
+      }
+    },
+    "N=5": {
+      "top1": {
+        "baseline": 0.9173,
+        "new": 0.929,
+        "diff": 0.0117
+      },
+      "top5": {
+        "baseline": 0.9963,
+        "new": 0.9998,
+        "diff": 0.0035
+      },
+      "entropy": {
+        "baseline": 4.2594,
+        "new": 2.858,
+        "diff": -1.4014
+      },
+      "accuracy": {
+        "baseline": 0.9173,
+        "new": 0.929,
+        "diff": 0.0117
+      },
+      "recall": {
+        "baseline": 0.954,
+        "new": 0.9645,
+        "diff": 0.0105
+      },
+      "jaccard": {
+        "baseline": 0.9426,
+        "new": 0.9537,
+        "diff": 0.0111
+      },
+      "predRecall": {
+        "baseline": 0.6648,
+        "new": 0.9416,
+        "diff": 0.2768
+      },
+      "predJaccard": {
+        "baseline": 0.5444,
+        "new": 0.9214,
+        "diff": 0.377
+      },
+      "predAccuracy": {
+        "baseline": 0.3024,
+        "new": 0.8775,
+        "diff": 0.5751
+      },
+      "strictRecall": {
+        "baseline": 0.5233,
+        "new": 0.929,
+        "diff": 0.4057
+      },
+      "strictJaccard": {
+        "baseline": 0.4285,
+        "new": 0.9118,
+        "diff": 0.4833
+      }
+    },
+    "N=8": {
+      "top1": {
+        "baseline": 0.9859,
+        "new": 0.9881,
+        "diff": 0.0022
+      },
+      "top5": {
+        "baseline": 0.999,
+        "new": 0.9999,
+        "diff": 0.0009
+      },
+      "entropy": {
+        "baseline": 2.3709,
+        "new": 1.3064,
+        "diff": -1.0645
+      },
+      "accuracy": {
+        "baseline": 0.9859,
+        "new": 0.9881,
+        "diff": 0.0022
+      },
+      "recall": {
+        "baseline": 0.9932,
+        "new": 0.9953,
+        "diff": 0.0021
+      },
+      "jaccard": {
+        "baseline": 0.9909,
+        "new": 0.993,
+        "diff": 0.0021
+      },
+      "predRecall": {
+        "baseline": 0.9378,
+        "new": 0.9918,
+        "diff": 0.054
+      },
+      "predJaccard": {
+        "baseline": 0.9044,
+        "new": 0.9876,
+        "diff": 0.0832
+      },
+      "predAccuracy": {
+        "baseline": 0.834,
+        "new": 0.9765,
+        "diff": 0.1425
+      },
+      "strictRecall": {
+        "baseline": 0.9059,
+        "new": 0.9897,
+        "diff": 0.0838
+      },
+      "strictJaccard": {
+        "baseline": 0.8766,
+        "new": 0.9859,
+        "diff": 0.1093
+      }
+    },
+    "N=12": {
+      "top1": {
+        "baseline": 0.9921,
+        "new": 0.9939,
+        "diff": 0.0018
+      },
+      "top5": {
+        "baseline": 0.9992,
+        "new": 0.9999,
+        "diff": 0.0007
+      },
+      "entropy": {
+        "baseline": 1.4559,
+        "new": 0.8432,
+        "diff": -0.6127
+      },
+      "accuracy": {
+        "baseline": 0.9921,
+        "new": 0.9939,
+        "diff": 0.0018
+      },
+      "recall": {
+        "baseline": 0.9962,
+        "new": 0.998,
+        "diff": 0.0018
+      },
+      "jaccard": {
+        "baseline": 0.9949,
+        "new": 0.9968,
+        "diff": 0.0019
+      },
+      "predRecall": {
+        "baseline": 0.9541,
+        "new": 0.9945,
+        "diff": 0.0404
+      },
+      "predJaccard": {
+        "baseline": 0.9297,
+        "new": 0.991,
+        "diff": 0.0613
+      },
+      "predAccuracy": {
+        "baseline": 0.8786,
+        "new": 0.9821,
+        "diff": 0.1035
+      },
+      "strictRecall": {
+        "baseline": 0.9308,
+        "new": 0.9925,
+        "diff": 0.0617
+      },
+      "strictJaccard": {
+        "baseline": 0.9096,
+        "new": 0.9895,
+        "diff": 0.0799
+      }
+    }
+  },
+  "ood": {
+    "N=1": {
+      "top1": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "top5": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "entropy": {
+        "baseline": 4.9845,
+        "new": 5.0221,
+        "diff": 0.0376
+      },
+      "accuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "recall": {
+        "baseline": 0.2151,
+        "new": 0.1783,
+        "diff": -0.0368
+      },
+      "jaccard": {
+        "baseline": 0.1337,
+        "new": 0.1111,
+        "diff": -0.0226
+      },
+      "predRecall": {
+        "baseline": 0.1177,
+        "new": 0.1177,
+        "diff": 0
+      },
+      "predJaccard": {
+        "baseline": 0.0745,
+        "new": 0.0745,
+        "diff": 0
+      },
+      "predAccuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "strictRecall": {
+        "baseline": 0.1143,
+        "new": 0.1143,
+        "diff": 0
+      },
+      "strictJaccard": {
+        "baseline": 0.0725,
+        "new": 0.0725,
+        "diff": 0
+      }
+    },
+    "N=3": {
+      "top1": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "top5": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "entropy": {
+        "baseline": 4.7198,
+        "new": 4.7691,
+        "diff": 0.0493
+      },
+      "accuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "recall": {
+        "baseline": 0.2326,
+        "new": 0.1958,
+        "diff": -0.0368
+      },
+      "jaccard": {
+        "baseline": 0.1491,
+        "new": 0.1265,
+        "diff": -0.0226
+      },
+      "predRecall": {
+        "baseline": 0.1547,
+        "new": 0.1646,
+        "diff": 0.0099
+      },
+      "predJaccard": {
+        "baseline": 0.1001,
+        "new": 0.1074,
+        "diff": 0.0073
+      },
+      "predAccuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "strictRecall": {
+        "baseline": 0.1514,
+        "new": 0.1613,
+        "diff": 0.0099
+      },
+      "strictJaccard": {
+        "baseline": 0.098,
+        "new": 0.1054,
+        "diff": 0.0074
+      }
+    },
+    "N=5": {
+      "top1": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "top5": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "entropy": {
+        "baseline": 4.5439,
+        "new": 4.5736,
+        "diff": 0.0297
+      },
+      "accuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "recall": {
+        "baseline": 0.2557,
+        "new": 0.2189,
+        "diff": -0.0368
+      },
+      "jaccard": {
+        "baseline": 0.1718,
+        "new": 0.1492,
+        "diff": -0.0226
+      },
+      "predRecall": {
+        "baseline": 0.2045,
+        "new": 0.2042,
+        "diff": -0.0003
+      },
+      "predJaccard": {
+        "baseline": 0.14,
+        "new": 0.1405,
+        "diff": 0.0005
+      },
+      "predAccuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "strictRecall": {
+        "baseline": 0.2011,
+        "new": 0.2009,
+        "diff": -0.0002
+      },
+      "strictJaccard": {
+        "baseline": 0.138,
+        "new": 0.1385,
+        "diff": 0.0005
+      }
+    },
+    "N=8": {
+      "top1": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "top5": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "entropy": {
+        "baseline": 4.3831,
+        "new": 4.4095,
+        "diff": 0.0264
+      },
+      "accuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "recall": {
+        "baseline": 0.2557,
+        "new": 0.2189,
+        "diff": -0.0368
+      },
+      "jaccard": {
+        "baseline": 0.1718,
+        "new": 0.1492,
+        "diff": -0.0226
+      },
+      "predRecall": {
+        "baseline": 0.2175,
+        "new": 0.2136,
+        "diff": -0.0039
+      },
+      "predJaccard": {
+        "baseline": 0.1505,
+        "new": 0.1475,
+        "diff": -0.003
+      },
+      "predAccuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "strictRecall": {
+        "baseline": 0.2141,
+        "new": 0.2102,
+        "diff": -0.0039
+      },
+      "strictJaccard": {
+        "baseline": 0.1485,
+        "new": 0.1455,
+        "diff": -0.003
+      }
+    },
+    "N=12": {
+      "top1": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "top5": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "entropy": {
+        "baseline": 4.3626,
+        "new": 4.3803,
+        "diff": 0.0177
+      },
+      "accuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "recall": {
+        "baseline": 0.2637,
+        "new": 0.2269,
+        "diff": -0.0368
+      },
+      "jaccard": {
+        "baseline": 0.1759,
+        "new": 0.1533,
+        "diff": -0.0226
+      },
+      "predRecall": {
+        "baseline": 0.2281,
+        "new": 0.232,
+        "diff": 0.0039
+      },
+      "predJaccard": {
+        "baseline": 0.1602,
+        "new": 0.1585,
+        "diff": -0.0017
+      },
+      "predAccuracy": {
+        "baseline": 0,
+        "new": 0,
+        "diff": 0
+      },
+      "strictRecall": {
+        "baseline": 0.2247,
+        "new": 0.2286,
+        "diff": 0.0039
+      },
+      "strictJaccard": {
+        "baseline": 0.1582,
+        "new": 0.1565,
+        "diff": -0.0017
+      }
+    }
+  },
+  "legacyCaliber": {
+    "library": {
+      "N=1": {
+        "top1": {
+          "baseline": 0.3667,
+          "new": 0.3667,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0.5667,
+          "new": 0.5667,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.8064,
+          "new": 4.8337,
+          "diff": 0.0273
+        },
+        "accuracy": {
+          "baseline": 0.3667,
+          "new": 0.3667,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.6236,
+          "new": 0.6236,
+          "diff": 0
+        },
+        "jaccard": {
+          "baseline": 0.5592,
+          "new": 0.5592,
+          "diff": 0
+        },
+        "predRecall": {
+          "baseline": 0.4247,
+          "new": 0.4195,
+          "diff": -0.0052
+        },
+        "predJaccard": {
+          "baseline": 0.375,
+          "new": 0.368,
+          "diff": -0.007
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.4229,
+          "new": 0.4178,
+          "diff": -0.0051
+        },
+        "strictJaccard": {
+          "baseline": 0.3739,
+          "new": 0.3669,
+          "diff": -0.007
+        }
+      },
+      "N=3": {
+        "top1": {
+          "baseline": 0.5333,
+          "new": 0.5333,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0.8333,
+          "new": 0.8333,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 3.6313,
+          "new": 3.661,
+          "diff": 0.0297
+        },
+        "accuracy": {
+          "baseline": 0.5333,
+          "new": 0.5333,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.8995,
+          "new": 0.8995,
+          "diff": 0
+        },
+        "jaccard": {
+          "baseline": 0.8393,
+          "new": 0.8393,
+          "diff": 0
+        },
+        "predRecall": {
+          "baseline": 0.712,
+          "new": 0.6982,
+          "diff": -0.0138
+        },
+        "predJaccard": {
+          "baseline": 0.6762,
+          "new": 0.6586,
+          "diff": -0.0176
+        },
+        "predAccuracy": {
+          "baseline": 0.1667,
+          "new": 0.1333,
+          "diff": -0.0334
+        },
+        "strictRecall": {
+          "baseline": 0.7102,
+          "new": 0.6982,
+          "diff": -0.012
+        },
+        "strictJaccard": {
+          "baseline": 0.6748,
+          "new": 0.6586,
+          "diff": -0.0162
+        }
+      },
+      "N=5": {
+        "top1": {
+          "baseline": 0.6333,
+          "new": 0.6333,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0.8667,
+          "new": 0.8667,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 2.5886,
+          "new": 2.6215,
+          "diff": 0.0329
+        },
+        "accuracy": {
+          "baseline": 0.6333,
+          "new": 0.6333,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.9329,
+          "new": 0.9329,
+          "diff": 0
+        },
+        "jaccard": {
+          "baseline": 0.8884,
+          "new": 0.8884,
+          "diff": 0
+        },
+        "predRecall": {
+          "baseline": 0.7535,
+          "new": 0.7899,
+          "diff": 0.0364
+        },
+        "predJaccard": {
+          "baseline": 0.7112,
+          "new": 0.7428,
+          "diff": 0.0316
+        },
+        "predAccuracy": {
+          "baseline": 0.1333,
+          "new": 0.1333,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.7535,
+          "new": 0.7899,
+          "diff": 0.0364
+        },
+        "strictJaccard": {
+          "baseline": 0.7112,
+          "new": 0.7428,
+          "diff": 0.0316
+        }
+      },
+      "N=8": {
+        "top1": {
+          "baseline": 0.7,
+          "new": 0.7,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0.9333,
+          "new": 0.9333,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 1.9761,
+          "new": 1.9799,
+          "diff": 0.0038
+        },
+        "accuracy": {
+          "baseline": 0.7,
+          "new": 0.7,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.9521,
+          "new": 0.9521,
+          "diff": 0
+        },
+        "jaccard": {
+          "baseline": 0.9202,
+          "new": 0.9202,
+          "diff": 0
+        },
+        "predRecall": {
+          "baseline": 0.8474,
+          "new": 0.8794,
+          "diff": 0.032
+        },
+        "predJaccard": {
+          "baseline": 0.7817,
+          "new": 0.8013,
+          "diff": 0.0196
+        },
+        "predAccuracy": {
+          "baseline": 0.1,
+          "new": 0.1,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.8474,
+          "new": 0.8781,
+          "diff": 0.0307
+        },
+        "strictJaccard": {
+          "baseline": 0.7817,
+          "new": 0.7994,
+          "diff": 0.0177
+        }
+      },
+      "N=12": {
+        "top1": {
+          "baseline": 0.7,
+          "new": 0.7,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0.9667,
+          "new": 0.9667,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 1.7395,
+          "new": 1.7427,
+          "diff": 0.0032
+        },
+        "accuracy": {
+          "baseline": 0.7,
+          "new": 0.7,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.9649,
+          "new": 0.9649,
+          "diff": 0
+        },
+        "jaccard": {
+          "baseline": 0.9385,
+          "new": 0.9385,
+          "diff": 0
+        },
+        "predRecall": {
+          "baseline": 0.8601,
+          "new": 0.9191,
+          "diff": 0.059
+        },
+        "predJaccard": {
+          "baseline": 0.7848,
+          "new": 0.8207,
+          "diff": 0.0359
+        },
+        "predAccuracy": {
+          "baseline": 0.0667,
+          "new": 0.0667,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.8601,
+          "new": 0.9178,
+          "diff": 0.0577
+        },
+        "strictJaccard": {
+          "baseline": 0.7848,
+          "new": 0.8188,
+          "diff": 0.034
+        }
+      }
+    },
+    "ood": {
+      "N=1": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.9425,
+          "new": 4.9872,
+          "diff": 0.0447
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.0713,
+          "new": 0.0713,
+          "diff": 0
+        },
+        "jaccard": {
+          "baseline": 0.0356,
+          "new": 0.0356,
+          "diff": 0
+        },
+        "predRecall": {
+          "baseline": 0.379,
+          "new": 0.379,
+          "diff": 0
+        },
+        "predJaccard": {
+          "baseline": 0.2428,
+          "new": 0.2428,
+          "diff": 0
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.1233,
+          "new": 0.1233,
+          "diff": 0
+        },
+        "strictJaccard": {
+          "baseline": 0.0677,
+          "new": 0.0677,
+          "diff": 0
+        }
+      },
+      "N=3": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.9121,
+          "new": 4.9476,
+          "diff": 0.0355
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.1553,
+          "new": 0.1554,
+          "diff": 0.0001
+        },
+        "jaccard": {
+          "baseline": 0.0736,
+          "new": 0.0737,
+          "diff": 0.0001
+        },
+        "predRecall": {
+          "baseline": 0.4323,
+          "new": 0.4321,
+          "diff": -0.0002
+        },
+        "predJaccard": {
+          "baseline": 0.283,
+          "new": 0.2834,
+          "diff": 0.0004
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.2096,
+          "new": 0.2094,
+          "diff": -0.0002
+        },
+        "strictJaccard": {
+          "baseline": 0.1174,
+          "new": 0.1175,
+          "diff": 0.0001
+        }
+      },
+      "N=5": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.8635,
+          "new": 4.8896,
+          "diff": 0.0261
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.2396,
+          "new": 0.2397,
+          "diff": 0.0001
+        },
+        "jaccard": {
+          "baseline": 0.1136,
+          "new": 0.1137,
+          "diff": 0.0001
+        },
+        "predRecall": {
+          "baseline": 0.5041,
+          "new": 0.5039,
+          "diff": -0.0002
+        },
+        "predJaccard": {
+          "baseline": 0.3393,
+          "new": 0.3391,
+          "diff": -0.0002
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.3085,
+          "new": 0.3083,
+          "diff": -0.0002
+        },
+        "strictJaccard": {
+          "baseline": 0.1772,
+          "new": 0.1771,
+          "diff": -0.0001
+        }
+      },
+      "N=8": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.7656,
+          "new": 4.7837,
+          "diff": 0.0181
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.2914,
+          "new": 0.2914,
+          "diff": 0
+        },
+        "jaccard": {
+          "baseline": 0.1372,
+          "new": 0.1372,
+          "diff": 0
+        },
+        "predRecall": {
+          "baseline": 0.5998,
+          "new": 0.5994,
+          "diff": -0.0004
+        },
+        "predJaccard": {
+          "baseline": 0.4193,
+          "new": 0.4194,
+          "diff": 0.0001
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.4309,
+          "new": 0.4303,
+          "diff": -0.0006
+        },
+        "strictJaccard": {
+          "baseline": 0.2555,
+          "new": 0.2553,
+          "diff": -0.0002
+        }
+      },
+      "N=12": {
+        "top1": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "top5": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "entropy": {
+          "baseline": 4.6941,
+          "new": 4.711,
+          "diff": 0.0169
+        },
+        "accuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "recall": {
+          "baseline": 0.2984,
+          "new": 0.2985,
+          "diff": 0.0001
+        },
+        "jaccard": {
+          "baseline": 0.1406,
+          "new": 0.1407,
+          "diff": 0.0001
+        },
+        "predRecall": {
+          "baseline": 0.6662,
+          "new": 0.6663,
+          "diff": 0.0001
+        },
+        "predJaccard": {
+          "baseline": 0.4837,
+          "new": 0.4841,
+          "diff": 0.0004
+        },
+        "predAccuracy": {
+          "baseline": 0,
+          "new": 0,
+          "diff": 0
+        },
+        "strictRecall": {
+          "baseline": 0.5259,
+          "new": 0.5256,
+          "diff": -0.0003
+        },
+        "strictJaccard": {
+          "baseline": 0.3228,
+          "new": 0.3227,
+          "diff": -0.0001
+        }
+      }
+    }
+  },
+  "gap": {
+    "baseline": {
+      "beliefWinrate": 0.5625,
+      "oracleWinrate": 0.8333,
+      "randomWinrate": 0.625,
+      "gapOracleBelief": 0.2708,
+      "inferenceValue": -0.0625
+    },
+    "new": {
+      "beliefWinrate": 0.5833,
+      "oracleWinrate": 0.8542,
+      "randomWinrate": 0.6597,
+      "gapOracleBelief": 0.2709,
+      "inferenceValue": -0.0764
+    },
+    "diff": {
+      "gapOracleBelief": 0.0001,
+      "inferenceValue": -0.0139
+    },
+    "note": "贪心静态策略推演到终局的小样本胜率；oracle 为真实牌表对填上界，belief 为公开后验确定化，random 为职业回退池随机。gap 为推断质量代理指标，不等同天梯真实胜率。"
+  },
+  "timing": {
+    "baseline": {
+      "samples": 150,
+      "median": 0.0847,
+      "p95": 0.1581,
+      "max": 1.4341
+    },
+    "new": {
+      "samples": 150,
+      "median": 0.0727,
+      "p95": 0.1246,
+      "max": 1.315
+    },
+    "diff": {
+      "median": -0.012,
+      "p95": -0.0335
+    }
+  },
+  "customDeck": {
+    "decks": 34,
+    "fieldCompleteness": 1,
+    "curveAccuracy": 1,
+    "typeAccuracy": 1,
+    "synergySupportRate": 0.8143,
+    "gapSupportRate": 0.8421,
+    "recommendationLegalRate": 1,
+    "archetypeConsistency": 0.4118,
+    "timingMs": {
+      "samples": 34,
+      "median": 0.1064,
+      "p95": 0.2978,
+      "max": 2.2167
+    },
+    "rows": [
+      {
+        "label": "reference",
+        "heroId": "druid",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "druid",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "shaman",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "rogue",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "warrior",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "control",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "demonhunter",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "reference",
+        "heroId": "demonhunter",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "aggro",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "spell-burst",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "中期断档：3~4 费中坚不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "control",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "中期断档：3~4 费中坚不足",
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "gap-early",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "aggro",
+        "heroId": "paladin",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "中期断档：3~4 费中坚不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "control",
+        "heroId": "paladin",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "中期断档：3~4 费中坚不足",
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "gap-early",
+        "heroId": "paladin",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌"
+        ],
+        "missing": []
+      },
+      {
+        "label": "aggro",
+        "heroId": "priest",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [],
+        "gaps": [
+          "中期断档：3~4 费中坚不足",
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "control",
+        "heroId": "priest",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "中期断档：3~4 费中坚不足",
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "gap-early",
+        "heroId": "priest",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "aggro",
+        "heroId": "mage",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "spell-burst",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "中期断档：3~4 费中坚不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "control",
+        "heroId": "mage",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌",
+          "中期断档：3~4 费中坚不足",
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "gap-early",
+        "heroId": "mage",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "midrange",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "spell-burst",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "前期空窗：缺 0~2 费站场/解牌"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "druid",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "control",
+        "synergies": [
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "高费占比过高，前期易卡手"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "druid",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "高费占比过高，前期易卡手",
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [
+          "缺少解牌/AOE，面对铺场返场手段不足"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "shaman",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "shaman",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "rogue",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "value"
+        ],
+        "gaps": [
+          "缺少回血/护甲，对快攻血量承压"
+        ],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "aggro",
+        "synergies": [
+          "spell-burst",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "warrior",
+        "requestedCount": 28,
+        "validCount": 28,
+        "matchedArchetype": "control",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      },
+      {
+        "label": "variant",
+        "heroId": "warrior",
+        "requestedCount": 30,
+        "validCount": 30,
+        "matchedArchetype": "aggro",
+        "expectedArchetype": "midrange",
+        "synergies": [
+          "tempo",
+          "board",
+          "value"
+        ],
+        "gaps": [],
+        "missing": []
+      }
+    ]
+  },
+  "model": {
+    "version": "v72-deck",
+    "trainedAt": "2026-12-20T08:17:22.041Z",
+    "nSamples": 17504,
+    "params": {
+      "temperature": 1,
+      "matchScale": 1.1,
+      "sourceWeight": {
+        "env": 0.7,
+        "pro": 0.7,
+        "historical": 0.45,
+        "starter": 0.7,
+        "external": 0.6,
+        "solo": 1.3
+      },
+      "rarityBonus": {
+        "legendary": 0.55,
+        "epic": 0.38,
+        "rare": 0.25,
+        "common": 0.12
+      },
+      "classBonus": 0.15,
+      "keyCardBonus": 0.3,
+      "rarityPenalty": {
+        "legendary": -1.5,
+        "epic": -1.1,
+        "rare": -0.8,
+        "common": -0.35
+      },
+      "classPenalty": -0.5,
+      "discoverableFactor": 0.5,
+      "unknownCardPenalty": -0.2,
+      "priorBlend": 0.35,
+      "priorPower": 1.2,
+      "cooccurBoost": 0.25,
+      "confidenceSharpness": 1,
+      "oodFullDeckSlots": 30,
+      "anchorThreshold": 0.25,
+      "priorFloor": 0.15,
+      "bandBias": 0.15
+    },
+    "metrics": {
+      "train": {
+        "n": 90,
+        "top1": 0.5667,
+        "top5": 0.9,
+        "logLik": -1.6276,
+        "entropy": 3.1867
+      },
+      "val": {
+        "n": 1500,
+        "top1": 0.898,
+        "top5": 1,
+        "logLik": -0.997,
+        "entropy": 2.7274
+      },
+      "oodTrain": {
+        "n": 2500,
+        "recall": 0.5206,
+        "jaccard": 0.3562,
+        "exact": 0,
+        "perStage": {
+          "N=1": {
+            "n": 500,
+            "recall": 0.3766,
+            "jaccard": 0.2397,
+            "exact": 0
+          },
+          "N=3": {
+            "n": 500,
+            "recall": 0.4336,
+            "jaccard": 0.2833,
+            "exact": 0
+          },
+          "N=5": {
+            "n": 500,
+            "recall": 0.5088,
+            "jaccard": 0.3415,
+            "exact": 0
+          },
+          "N=8": {
+            "n": 500,
+            "recall": 0.608,
+            "jaccard": 0.4254,
+            "exact": 0
+          },
+          "N=12": {
+            "n": 500,
+            "recall": 0.6762,
+            "jaccard": 0.491,
+            "exact": 0
+          }
+        }
+      },
+      "oodVal": {
+        "n": 1250,
+        "recall": 0.5062,
+        "jaccard": 0.3449,
+        "exact": 0,
+        "perStage": {
+          "N=1": {
+            "n": 250,
+            "recall": 0.3678,
+            "jaccard": 0.2341,
+            "exact": 0
+          },
+          "N=3": {
+            "n": 250,
+            "recall": 0.4227,
+            "jaccard": 0.2757,
+            "exact": 0
+          },
+          "N=5": {
+            "n": 250,
+            "recall": 0.4935,
+            "jaccard": 0.3305,
+            "exact": 0
+          },
+          "N=8": {
+            "n": 250,
+            "recall": 0.5903,
+            "jaccard": 0.4106,
+            "exact": 0
+          },
+          "N=12": {
+            "n": 250,
+            "recall": 0.6567,
+            "jaccard": 0.4738,
+            "exact": 0
+          }
+        }
+      }
+    }
+  },
+  "method": {
+    "top1": "真实 deckId 出现在后验第 1 位（library 有效）",
+    "top5": "真实 deckId 出现在后验前 5 位（library 有效）",
+    "entropy": "-Σ p·log2 p（bits，全部候选卡组）",
+    "accuracy": "top-1 与真实 deckId 完全一致的比例",
+    "recall": "真实牌组独有卡牌被 top-1 库内候选牌组包含的 card-level 召回",
+    "jaccard": "真实牌组与 top-1 库内候选牌组独有卡牌集合的 Jaccard",
+    "predRecall": "v7.2 完整 30 张预测牌组（高置信锚定 × 后验模板混合 × 同职业先验混合）的 card-level 召回",
+    "predJaccard": "真实牌组与完整预测牌组独有卡牌集合的 Jaccard",
+    "predAccuracy": "完整预测牌组多重集与真实牌组完全一致的比例",
+    "strictRecall": "严格 ID（canonId）口径的完整预测召回",
+    "strictJaccard": "严格 ID（canonId）口径的完整预测 Jaccard",
+    "gapOracleBelief": "oracle 全知推演胜率 − 公开后验推演胜率",
+    "inferenceValue": "公开后验推演胜率 − 随机先验推演胜率",
+    "caliber": "新库口径=当前 DECK_DB 命中；旧口径=433 库签名快照命中；两口径分列，新入库样本不计入旧口径 OOD",
+    "ood": "留出牌组 + 合法变体 + 未匹配 obs；OOD 批次后验候选排除留出牌组",
+    "customDeck": "自定义卡组画像完整率/曲线类型正确率/协同缺口自洽率/建议合法率/分析耗时"
+  }
+}

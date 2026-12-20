@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KAMIDAI 模型强度总览 / Strength</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./strength.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⛨</span>
+      <div>
+        <h1>模型强度总览 / Strength</h1>
+        <span class="sub">SoloStone 真实规则 · Bradley-Terry / Elo · 胜率矩阵 · 版本演进 · 100M 进度 · 卡组理解力</span>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <a class="back-link" href="/">← 返回实时监控</a>
+      <span id="metaBadge" class="badge">加载中…</span>
+    </div>
+  </header>
+
+  <main class="strength-wrap">
+    <!-- 部署版 / 最高版本 概览卡片 -->
+    <section class="panel" id="overviewPanel">
+      <div class="panel-head">
+        <h2>当前部署模型 vs 评测最高版本</h2>
+        <span id="gateBadge" class="badge">-</span>
+      </div>
+      <div class="overview-cards" id="overviewCards"></div>
+      <div class="gate-rows" id="gateRows"></div>
+    </section>
+
+    <!-- Elo 排行榜 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Elo 排行榜（模型版本与内置 bot 同表）</h2>
+        <span class="badge" id="anchorBadge">-</span>
+      </div>
+      <div class="table-scroll">
+        <table id="eloTable" class="strength-table">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>节点</th>
+              <th>类型</th>
+              <th class="num">Elo</th>
+              <th>95% CI</th>
+              <th class="num">对局数</th>
+              <th>来源 / 引擎</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 胜率矩阵热力图 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>胜率矩阵热力图（行=模型版本，列=内置 bot）</h2>
+        <span class="badge">格内：胜率 · CI · 局数</span>
+      </div>
+      <div class="table-scroll">
+        <table id="matrixTable" class="strength-table heatmap">
+          <thead><tr id="matrixHead"></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 各对手分项胜率 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>各对手分项胜率（v6.5 部署版 vs 评测最高版本，含 95% CI）</h2>
+      </div>
+      <div id="opponentBars" class="opp-bars"></div>
+    </section>
+
+    <!-- 版本演进曲线 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>版本强度演进曲线</h2>
+        <span class="badge">Elo · 95% CI 带</span>
+      </div>
+      <div class="chart-card">
+        <canvas id="evolutionChart" width="1100" height="320"></canvas>
+      </div>
+      <div id="evolutionTable" class="table-scroll"></div>
+    </section>
+
+    <!-- 100M 进度 + 卡组理解力 -->
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head"><h2>SoloStone 隐藏信息训练 · 100M</h2></div>
+        <div id="soloPanel" class="solo-panel"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>卡组理解力指标</h2></div>
+        <div id="deckPanel" class="deck-panel"></div>
+      </section>
+    </div>
+
+    <!-- 局限脚注 -->
+    <section class="panel limitations">
+      <div class="panel-head"><h2>方法与局限</h2></div>
+      <ul id="limitationsList" class="note-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>KAMIDAI monitor · 端口 5190 · 强度数据来自真实 SoloStone/HsBench 对局结果文件</span>
+  </footer>
+
+  <script src="./strength.js"></script>
+</body>
+</html>
