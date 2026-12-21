@@ -150,3 +150,26 @@ scripts/__pycache__/
 training/v77/reanalysis-validate/*.log
 training/v77/reanalysis-validate/*.err
 training/v77/train-v77-full.launched
+
+# v7.8：V77 data-v3、RL 轨迹、候选权重与 HP 大体积数据本地保留不入库（摘要/脚本/文档入库）
+training/v77/data-v3/
+training/v78-ppo/*.jsonl
+training/v78-ppo/*.pt
+training/v78-ppo/checkpoints/
+training/v78-ppo/candidate-rl*/
+!training/v78-ppo/candidate-rl*/ppo-summary.json
+training/v78-open/episode-log.jsonl
+training/v78-open/m6-db-catalog.json
+# 临时/测试在仓库根生成的 8 位随机名空文件
+/[0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_][0-9a-z_]
+!/training/
+
+# v7.8：清理不应入库的运行态/调试产物
+training/v77/l1/*.pid
+training/v77/l1/*.err
+training/v77/l1/*.bak
+training/v77/l1/onpolicy-dump.jsonl
+training/v77/l1-root/v77-native-*.jsonl
+training/v77/reanalysis-validate/full10m/*.pt
+training/v77/reanalysis-validate/full10m/debug-*.json
+training/v78-open/episode-log*.jsonl

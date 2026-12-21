@@ -28,6 +28,7 @@ CHECKPOINT = ROOT / ".tmp" / "hp-checkpoints" / "hearthpilot-r12-eotv3-18k.pt"
 DEFAULT_FIXTURES = [
     ".tmp/hp-out/selfplay-smoke.jsonl",
     ".tmp/hp-out/selfplay-50.jsonl",
+    ".tmp/hp-out/selfplay-100.jsonl",
 ]
 
 

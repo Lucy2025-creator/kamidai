@@ -28,6 +28,12 @@ from typing import Any, Mapping
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
+
+# 协议 blocked 槽：t0–t4（84–88）对手手牌 age/mulligan 身份，t11（95）DeckInference 后验。
+# 这些槽在隐藏信息协议下不可重建，不计入"协议合规可达通道"缺口。
+BLOCKED_TEMPORAL_SLOTS = {84, 85, 86, 87, 88, 95}
+# 公开动作历史中"打出一张牌"的动作类型（用于 t10 己方出牌计数的最佳努力重建）。
+PLAY_CARD_ACTION_TYPES = {0, 6, 7, 8}
 EXP = ROOT / "third_party" / "external-ai" / "amazingambundance-HearthPilot" / "exp"
 if str(EXP) not in sys.path:
     sys.path.insert(0, str(EXP))
@@ -178,7 +184,7 @@ def _effect_atoms(tokens: list[dict[str, Any]], zone: int) -> list[dict[str, Any
     return out
 
 
-def reconstruct_obs(step: Mapping[str, Any]) -> dict[str, Any]:
+def reconstruct_obs(step: Mapping[str, Any], own_played: list[str] | None = None) -> dict[str, Any]:
     """从 oracle State 重建桥接观测（Self/Opponent 两种 schema 归一化到 CamelCase）。"""
     state = step["State"]
     tokens = state.get("Tokens") or []
@@ -193,7 +199,7 @@ def reconstruct_obs(step: Mapping[str, Any]) -> dict[str, Any]:
     own_hero, own_hero_ptr = hero(ZONE_OWN_HERO)
     opp_hero, opp_hero_ptr = hero(ZONE_ENEMY_HERO)
 
-    def facts(h: Mapping[str, Any], dense_own: bool, hero_ptr: int) -> dict[str, Any]:
+    def facts(h: Mapping[str, Any], dense_own: bool, hero_ptr: int) -> dict[str, Any]:  # noqa: ARG001
         effect_zone = ZONE_OWN_EFFECT if dense_own else ZONE_ENEMY_EFFECT
         atoms = _effect_atoms(tokens, effect_zone)
         if dense_own:
@@ -203,14 +209,18 @@ def reconstruct_obs(step: Mapping[str, Any]) -> dict[str, Any]:
             spell_pw, cards_played, spells_cast, schools, dr_summons, died, rewards, portal = (
                 dense[101] * 5, dense[100] * 5, dense[116] * 10, dense[118] * 7,
                 dense[114] * 10, dense[120] * 15, dense[122] * 3, bool(dense[124]))
+            cthun, herald, imbue = dense[108] * 4, dense[110] * 4, dense[112] * 5
+            coin, jade = dense[96], dense[97]
             max_mana = dense[64] * 10
         else:
             hp, armor = dense[37] * 10, dense[35] * 10
-            base_mana, deck, hand, fatigue, corpses, secret = dense[20] * 5, dense[22] * 10, dense[17], dense[69] * 10, dense[75] * 10, 0.0
+            base_mana, deck, hand, fatigue, corpses, secret = dense[20] * 5, dense[22] * 10, dense[17], dense[69] * 10, dense[75] * 10, dense[83] * 5
             owe, lock, mana, hero_atk, frozen, immune = dense[72] * 5, dense[73] * 5, 0.0, dense[78] * 5, dense[80], dense[82]
             spell_pw, cards_played, spells_cast, schools, dr_summons, died, rewards, portal = (
                 dense[102] * 5, 0.0, dense[117] * 10, dense[119] * 7,
                 dense[115] * 10, dense[121] * 15, dense[123] * 3, bool(dense[125]))
+            cthun, herald, imbue = dense[109] * 4, dense[111] * 4, dense[113] * 5
+            coin, jade = dense[98], dense[99]
             max_mana = dense[65] * 10
         return {
             "HeroId": h.get("CardId", ""),
@@ -231,20 +241,47 @@ def reconstruct_obs(step: Mapping[str, Any]) -> dict[str, Any]:
             "CurrentSpellPower": spell_pw, "NumCardsPlayedThisTurn": cards_played,
             "SpellsCast": spells_cast, "Schools": schools, "DrSummons": dr_summons,
             "NumMinionsDiedThisGame": died, "PendingRewardsCount": rewards, "HeroPortal": portal,
+            "CthunPop": cthun, "Herald": herald, "Imbue": imbue,
+            "CoinReplacement": coin, "JadeGolem": jade,
             "Effects": atoms,
             "Hand": [hand_card(t, i) for i, t in enumerate(tokens, 1) if t["Zone"] == ZONE_OWN_HAND] if dense_own else [],
             "Board": [board_card(t, i) for i, t in enumerate(tokens, 1) if t["Zone"] == (ZONE_OWN_BOARD if dense_own else ZONE_ENEMY_BOARD)],
             "Choice": [hand_card(t, i) for i, t in enumerate(tokens, 1) if t["Zone"] == ZONE_CHOICE] if dense_own else [],
-            "ChoicePending": bool(any(t["Zone"] == ZONE_CHOICE for t in tokens)) if dense_own else False,
+            # pending 标志与上游 controller.Choice!=null 对齐：合法动作里存在 CHOOSE(type 4) 即待选择；
+            # 选择选项实体若为未知身份则不发 zone-8 token，但 pending 位本身属公开观测。
+            "ChoicePending": bool(any(a.get("ActionType") == 4 for a in step.get("Actions", []))) if dense_own else False,
             "Locations": [],
             "Quests": [],
             "Deck": [d.get("Id") for d in state.get("OwnDeck", [])] if dense_own else [],
-            "Played": [d.get("Id") for d in state.get("OppPlayed", [])],
+            # 对手已打出序列来自引擎记录 OppPlayed；己方出牌序列按公开动作历史最佳努力累积，
+            # 记录未持久化 OwnPlayed 时 t10 为已知重建限制。
+            "Played": list(own_played or []) if dense_own else [d.get("Id") for d in state.get("OppPlayed", [])],
         }
 
     own = facts(own_hero, True, own_hero_ptr)
     opp = facts(opp_hero, False, opp_hero_ptr)
     return {"Self": own, "Opponent": opp}
+
+
+def _prev_snapshot(step: Mapping[str, Any], obs: Mapping[str, Any]) -> dict[str, float]:
+    """抽取 t5–t8 所需的血量/场面攻击快照（不含对手手牌身份）。
+
+    血量优先取 step 顶层 OwnHp/OppHp（引擎直出，含护甲）；场面攻击由公开观测 Board 求和。
+    """
+    own = obs["Self"]
+    opp = obs["Opponent"]
+
+    def _atk(side: Mapping[str, Any]) -> float:
+        return sum(float(m.get("Atk", m.get("atk")) or 0) for m in (side.get("Board") or []))
+
+    own_hp = float(step.get("OwnHp", own.get("Hp", 0) or 0) or 0)
+    opp_hp = float(step.get("OppHp", opp.get("Hp", 0) or 0) or 0)
+    return {
+        "own_hp": own_hp,
+        "opp_hp": opp_hp,
+        "own_atk": _atk(own),
+        "opp_atk": _atk(opp),
+    }
 
 
 def reconstruct_legal(step: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -307,6 +344,8 @@ def main() -> int:
 
     dense_mae_sum = 0.0
     dense_slot_diff = np.zeros(128)
+    dense_bridge_zero_slot = np.zeros(128)
+    dense_oracle_zero_slot = np.zeros(128)
     dense_nz_mismatch_bridge_zero = 0
     dense_nz_mismatch_oracle_zero = 0
     dense_sentinel_cells = 0
@@ -329,6 +368,17 @@ def main() -> int:
     act_choose_agree = 0
     act_total = 0
     tgt_mismatch_detail: list[dict[str, Any]] = []
+    # t5–t8 快照按"己方回合边界"维护：prev = 上一己方回合结束时的血量/场面攻击，
+    # 不是相邻 intra-turn 步的快照；首轮无 prev 置 0。
+    snap_last_turn: dict[int, int] = {}
+    snap_prev: dict[int, dict[str, float]] = {}
+    snap_cur: dict[int, dict[str, float]] = {}
+    # 己方出牌公开动作历史（按 seat 累积），供 t10 最佳努力重建。
+    own_played_by_seat: dict[int, list[str]] = {}
+    # 协议合规可达通道天花板统计。
+    ceil_steps = 0
+    ceil_reachable_clean = 0
+    ceil_agree_clean = 0
 
     with open(args.fixture, encoding="utf-8") as fh:
         for line in fh:
@@ -350,14 +400,28 @@ def main() -> int:
                     oracle = ta.mask_eot_dead_features_row(oracle, version=cfg.eot_mask_version,
                                                             strip_ids=eot_ids, global_strip_ids=global_ids)
 
+                # 累积当前 seat 的公开出牌动作历史（t10 最佳努力重建）。
+                seat = int(step.get("Seat", state.get("Seat", 1)))
+                own_list = own_played_by_seat.setdefault(seat, [])
+                for act in step.get("Actions", []):
+                    if act.get("ActionType") in PLAY_CARD_ACTION_TYPES and act.get("SourceCardId"):
+                        own_list.append(act["SourceCardId"])
                 # Bridge 行（从同一 oracle State 重建公开观测后编码）。
                 # 与 oracle 行走完全相同的 strip / EOT 掩码，保证 apples-to-apples。
-                obs = reconstruct_obs(step)
+                obs = reconstruct_obs(step, own_played=own_list)
                 legal = reconstruct_legal(step)
+                turn = int(state.get("Turn", 0))
+                if turn > snap_last_turn.get(seat, 0):
+                    # 进入己方新回合：上一回合结束快照成为 prev。
+                    snap_prev[seat] = snap_cur.get(seat)
+                    snap_last_turn[seat] = turn
+                prev_snap = snap_prev.get(seat)
                 encoded = enc.encode_observation(obs, legal, vocab,
-                                                 turn=int(state.get("Turn", 0)),
-                                                 player_id=int(state.get("Seat", step.get("Seat", 1))))
+                                                 turn=turn,
+                                                 player_id=seat,
+                                                 prev_snapshot=prev_snap)
                 bridge = encoded.row
+                snap_cur[seat] = _prev_snapshot(step, obs)
                 bridge = ta.strip_global_dead_tags_row(bridge, global_ids, version=cfg.eot_mask_version)
                 if cfg.mask_eot_dead_features:
                     bridge = ta.mask_eot_dead_features_row(bridge, version=cfg.eot_mask_version,
@@ -372,6 +436,8 @@ def main() -> int:
                 # 处理：不计入 MAE 与缺口统计，单独登记，避免污染保真数字。
                 od = np.asarray(oracle["dense"], dtype=np.float64)
                 bd = np.asarray(bridge["dense"], dtype=np.float64)
+                step_reachable_zero = False
+                step_blocked_zero = False
                 sentinel = np.abs(od) > 100.0
                 dense_sentinel_cells += int(sentinel.sum())
                 dense_sentinel_slots += sentinel.astype(float)
@@ -383,7 +449,12 @@ def main() -> int:
                     if sentinel[i]:
                         continue
                     if abs(od[i]) > 1e-6 and abs(bd[i]) <= 1e-6:
+                        dense_bridge_zero_slot[i] += 1
                         dense_nz_mismatch_bridge_zero += 1
+                        if i in BLOCKED_TEMPORAL_SLOTS:
+                            step_blocked_zero = True
+                        else:
+                            step_reachable_zero = True
                         if i <= 63:
                             dense_gap_region["0-63 FillDense64"] += 1
                         elif i <= 83:
@@ -393,6 +464,7 @@ def main() -> int:
                         else:
                             dense_gap_region["96-127 aura/progress/class"] += 1
                     elif abs(od[i]) <= 1e-6 and abs(bd[i]) > 1e-6:
+                        dense_oracle_zero_slot[i] += 1
                         dense_nz_mismatch_oracle_zero += 1
 
                 # ── Token 逐区逐属性 diff（按区内槽位顺序对齐，不依赖记录里的 slot 字段） ──
@@ -481,13 +553,25 @@ def main() -> int:
                         rank_corr_sum += rc
                         rank_corr_n += 1
                     value_bias_sum += float(b_value - o_value)
-                    if int(np.argmax(o_scores)) == int(np.argmax(b_scores)):
+                    agree = int(np.argmax(o_scores)) == int(np.argmax(b_scores))
+                    if agree:
                         top1_agree += 1
+
+                    # 协议合规可达通道：排除 blocked 槽后，其余 dense 通道 + 已 100% 对齐的
+                    # token/动作通道。可达通道无未解释 bridge-zero 的决策步记为 reachable_clean。
+                    ceil_steps += 1
+                    if not step_reachable_zero:
+                        ceil_reachable_clean += 1
+                        if agree:
+                            ceil_agree_clean += 1
 
     def pct(n: int, d: int) -> float:
         return round(100.0 * n / d, 2) if d else float("nan")
 
     dense_slot_top = sorted(((float(dense_slot_diff[i]), i) for i in range(128)), reverse=True)[:15]
+    gap_slot_top = sorted(
+        ((int(dense_bridge_zero_slot[i]), float(dense_slot_diff[i]), i) for i in range(128)
+         if dense_bridge_zero_slot[i] > 0), reverse=True)[:25]
 
     report = {
         "fixture": str(args.fixture),
@@ -503,6 +587,8 @@ def main() -> int:
             "dense_slot_diff_top": [{"slot": i, "meanAbsDiff": round(d, 5)} for d, i in dense_slot_top],
             "dense_nz_mismatch_bridge_zero": dense_nz_mismatch_bridge_zero,
             "dense_nz_mismatch_oracle_zero": dense_nz_mismatch_oracle_zero,
+            "dense_gap_slot_top": [{"slot": i, "bridge_zero": n, "meanAbsDiff": round(d, 5)}
+                                   for n, d, i in gap_slot_top],
             "dense_sentinel_cells": dense_sentinel_cells,
             "dense_gap_by_region": dense_gap_region,
             "token_count_match_pct": pct(token_count_match, steps),
@@ -528,6 +614,18 @@ def main() -> int:
             "target_mismatch_detail": tgt_mismatch_detail,
         },
         "masked_channels": encoded.masked_channels,
+        "ceiling": {
+            "blocked_slots": sorted(BLOCKED_TEMPORAL_SLOTS),
+            "blocked_reason": "t0–t4 对手手牌 age/mulligan 身份、t11 DeckInference 后验，隐藏信息协议下不可重建。",
+            "steps": ceil_steps,
+            "reachable_clean_steps": ceil_reachable_clean,
+            "reachable_dirty_steps": ceil_steps - ceil_reachable_clean,
+            "agree_on_reachable_clean": ceil_agree_clean,
+            # 可达通道口径天花板：可达通道已对齐的决策步中 top1 一致数 / 全部决策步。
+            "reachable_ceiling_pct": pct(ceil_agree_clean, ceil_steps),
+            # 条件一致率：仅在可达通道已对齐的步里，top1 一致占比。
+            "clean_conditional_agree_pct": pct(ceil_agree_clean, ceil_reachable_clean),
+        },
     }
 
     # 保真分级（对照 docs/v74-hp-fidelity-sa.md）。

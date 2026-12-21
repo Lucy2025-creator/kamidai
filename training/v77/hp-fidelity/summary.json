@@ -1,27 +1,27 @@
 {
   "schema_version": "v7.7",
-  "generated_at": "2026-12-20T22:07:48.277442+00:00",
+  "generated_at": "2026-12-21T07:02:31.059274+00:00",
   "failures": 0,
   "fallback_count": 0,
   "checkpoint": "D:\\DSH\\Future\\kamidai\\.tmp\\hp-checkpoints\\hearthpilot-r12-eotv3-18k.pt",
-  "fixture_count": 2,
+  "fixture_count": 3,
   "fixtures": [
     {
-      "fixture": "D:\\DSH\\Future\\kamidai\\.tmp\\hp-out\\selfplay-50.jsonl",
-      "steps": 4818,
-      "actions": 42353,
-      "replay_top1_pct": 86.16,
-      "score_mae": 0.64725,
-      "rank_correlation": 0.90925,
-      "value_bias": -0.13847,
-      "dense_mae": 0.06673,
-      "token_attr_mae": 0.00768,
+      "fixture": ".tmp\\hp-out\\selfplay-100.jsonl",
+      "steps": 9100,
+      "actions": 73262,
+      "replay_top1_pct": 84.82,
+      "score_mae": 0.68031,
+      "rank_correlation": 0.90483,
+      "value_bias": -0.23724,
+      "dense_mae": 0.06202,
+      "token_attr_mae": 0.00798,
       "token_count_match_pct": 100.0,
       "dense_gap_by_region": {
-        "0-63 FillDense64": 1942,
-        "64-83 LiveGlobalRules20": 127,
-        "84-95 temporal history": 48567,
-        "96-127 aura/progress/class": 3005
+        "0-63 FillDense64": 0,
+        "64-83 LiveGlobalRules20": 0,
+        "84-95 temporal history": 48749,
+        "96-127 aura/progress/class": 0
       },
       "action_field_hit": {
         "type": 100.0,
@@ -41,28 +41,45 @@
       "grade": "B",
       "grading_notes": {
         "action_aligned": true,
-        "unexplained_dense_zero": 5074,
+        "unexplained_dense_zero": 0,
         "token_set_reconciled": true,
-        "registered_temporal_gap_84_95": 48567
+        "registered_temporal_gap_84_95": 48749
+      },
+      "ceiling": {
+        "blocked_slots": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          95
+        ],
+        "blocked_reason": "t0–t4 对手手牌 age/mulligan 身份、t11 DeckInference 后验，隐藏信息协议下不可重建。",
+        "steps": 9100,
+        "reachable_clean_steps": 7679,
+        "reachable_dirty_steps": 1421,
+        "agree_on_reachable_clean": 6548,
+        "reachable_ceiling_pct": 71.96,
+        "clean_conditional_agree_pct": 85.27
       },
       "failures": 0,
       "fallback_count": 0
     },
     {
-      "fixture": "D:\\DSH\\Future\\kamidai\\.tmp\\hp-out\\selfplay-smoke.jsonl",
-      "steps": 118,
-      "actions": 597,
-      "replay_top1_pct": 89.83,
-      "score_mae": 0.55011,
-      "rank_correlation": 0.90837,
-      "value_bias": -0.12,
-      "dense_mae": 0.03571,
-      "token_attr_mae": 0.0044,
+      "fixture": ".tmp\\hp-out\\selfplay-50.jsonl",
+      "steps": 4818,
+      "actions": 42353,
+      "replay_top1_pct": 85.24,
+      "score_mae": 0.72361,
+      "rank_correlation": 0.90115,
+      "value_bias": -0.16547,
+      "dense_mae": 0.07627,
+      "token_attr_mae": 0.00767,
       "token_count_match_pct": 100.0,
       "dense_gap_by_region": {
         "0-63 FillDense64": 2,
         "64-83 LiveGlobalRules20": 0,
-        "84-95 temporal history": 1031,
+        "84-95 temporal history": 26151,
         "96-127 aura/progress/class": 0
       },
       "action_field_hit": {
@@ -85,21 +102,97 @@
         "action_aligned": true,
         "unexplained_dense_zero": 2,
         "token_set_reconciled": true,
-        "registered_temporal_gap_84_95": 1031
+        "registered_temporal_gap_84_95": 26151
+      },
+      "ceiling": {
+        "blocked_slots": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          95
+        ],
+        "blocked_reason": "t0–t4 对手手牌 age/mulligan 身份、t11 DeckInference 后验，隐藏信息协议下不可重建。",
+        "steps": 4818,
+        "reachable_clean_steps": 4292,
+        "reachable_dirty_steps": 526,
+        "agree_on_reachable_clean": 3652,
+        "reachable_ceiling_pct": 75.8,
+        "clean_conditional_agree_pct": 85.09
+      },
+      "failures": 0,
+      "fallback_count": 0
+    },
+    {
+      "fixture": ".tmp\\hp-out\\selfplay-smoke.jsonl",
+      "steps": 118,
+      "actions": 597,
+      "replay_top1_pct": 91.53,
+      "score_mae": 0.49518,
+      "rank_correlation": 0.92826,
+      "value_bias": 0.00182,
+      "dense_mae": 0.0386,
+      "token_attr_mae": 0.0044,
+      "token_count_match_pct": 100.0,
+      "dense_gap_by_region": {
+        "0-63 FillDense64": 0,
+        "64-83 LiveGlobalRules20": 0,
+        "84-95 temporal history": 527,
+        "96-127 aura/progress/class": 0
+      },
+      "action_field_hit": {
+        "type": 100.0,
+        "source_ptr": 100.0,
+        "target_ptr": 100.0,
+        "source_entity": 100.0,
+        "target_entity": 100.0,
+        "flags": {
+          "HasTarget": 100.0,
+          "TargetIsOwnHero": 100.0,
+          "TargetIsEnemyHero": 100.0,
+          "IsMinionPlayWithBoard": 100.0
+        },
+        "position": 100.0,
+        "choose_one": 100.0
+      },
+      "grade": "A",
+      "grading_notes": {
+        "action_aligned": true,
+        "unexplained_dense_zero": 0,
+        "token_set_reconciled": true,
+        "registered_temporal_gap_84_95": 527
+      },
+      "ceiling": {
+        "blocked_slots": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          95
+        ],
+        "blocked_reason": "t0–t4 对手手牌 age/mulligan 身份、t11 DeckInference 后验，隐藏信息协议下不可重建。",
+        "steps": 118,
+        "reachable_clean_steps": 101,
+        "reachable_dirty_steps": 17,
+        "agree_on_reachable_clean": 92,
+        "reachable_ceiling_pct": 77.97,
+        "clean_conditional_agree_pct": 91.09
       },
       "failures": 0,
       "fallback_count": 0
     }
   ],
   "aggregate": {
-    "steps": 4936,
-    "actions": 42950,
-    "replay_top1_agreement_pct": 86.21,
-    "score_mae": 0.6459,
-    "rank_correlation_mean": 0.90924,
-    "value_bias_mean": -0.13821,
-    "dense_mae": 0.0663,
-    "token_attr_mae": 0.00763,
+    "steps": 14036,
+    "actions": 116212,
+    "replay_top1_agreement_pct": 85.01,
+    "score_mae": 0.69514,
+    "rank_correlation_mean": 0.90361,
+    "value_bias_mean": -0.20986,
+    "dense_mae": 0.06709,
+    "token_attr_mae": 0.00785,
     "field_hit_pct": {
       "action_type": 100.0,
       "source_ptr": 100.0,
@@ -116,27 +209,58 @@
       }
     },
     "dense_gap": {
-      "unexplained_bridge_zero": 5076,
-      "registered_temporal_slots_84_95": 49598
+      "unexplained_bridge_zero": 2,
+      "registered_temporal_slots_84_95": 75427
+    },
+    "protocol_compliant_ceiling": {
+      "blocked_slots": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        95
+      ],
+      "blocked_reason": "t0–t4 对手手牌 age/mulligan 身份、t11 DeckInference 后验，隐藏信息协议下不可重建。",
+      "steps": 14036,
+      "reachable_clean_steps": 12072,
+      "reachable_dirty_steps": 1964,
+      "agree_on_reachable_clean": 10292,
+      "reachable_ceiling_pct": 73.33,
+      "clean_conditional_agree_pct": 85.26,
+      "formula": "ceiling = agree(reachable_clean) / steps；reachable_clean = 未在排除 blocked 槽后的任何可达 dense 槽出现 bridge/oracle 偏差的决策步；token/动作通道已 100% 对齐，不计入可达缺口。"
     },
     "token_set_reconciled": true,
     "unmatched_oracle_tokens": 0,
     "unmatched_bridge_tokens": 0
   },
   "fidelity_grade": "B",
+  "calibers": {
+    "full_channel": {
+      "replay_top1_pct": 85.01,
+      "threshold_a": 90.0,
+      "note": "全通道口径：含协议 blocked 槽 t0–t4(84–88)、t11(95)。这些槽在隐藏信息协议下不可补齐，全通道 A 在协议前提下不可达；不得用私有对手手牌/后验伪造。"
+    },
+    "reachable_channel": {
+      "reachable_ceiling_pct": 73.33,
+      "threshold_a": 90.0,
+      "note": "协议合规可达通道口径：排除 blocked 槽后的可达 dense 通道 + 已 100% 对齐的 token/动作通道；天花板 = 可达通道已对齐步中 top1 一致数 / 全部决策步。"
+    }
+  },
   "old_caliber_reference": {
     "note": "HP checkpoint argmax vs recorded sampled ChosenIdx self-determinism; NOT bridge encoder fidelity",
     "selfplay-smoke-118": 74.58,
     "selfplay-50-300": 66.33
   },
   "grade_thresholds": {
-    "A": "replay>=90% 且动作映射 1:1、失败 0、剩余缺口已登记",
-    "S": "replay>=95% 且动作空间/隐藏信息协议一致、事实层无置零、夹具 diff 无未解释缺口、无 fallback"
+    "A_full_channel": "全通道 replay>=90% 且动作映射 1:1、失败 0、剩余缺口已登记（含 blocked 槽，协议下不可达）",
+    "A_reachable_channel": "协议合规可达通道天花板>=90%，动作映射 1:1、失败 0、可达通道无未解释置零",
+    "S": "replay>=95% 且动作空间/隐藏信息协议一致、事实层无置零、夹具 diff 无未解释缺口、无 fallback（协议 blocked，不可达）"
   },
   "blockers_to_higher": [
     "S 级 blocked（隐藏信息协议内在冲突）：t0–t4 依赖对手手牌 age/mulligan 身份、t11 依赖搜索推理后验，协议一致前提下禁止输入，不可重建；不得用私有对手手牌数据伪造。",
-    "t5–t8 需上一回合 snapshot（host 维护 prev 血量/攻击），静态记录不含；t9/t10 已用公开 PlayHistory 尾部计数补齐。",
-    "非时间通道残余缺口（0–63 / 64–83 / 96–127 的 AutoProgress 历史计数器与少量 token 差异）待逐槽位清零或逐条登记。",
+    "t5–t8（89–92）已按己方回合边界维护 prev 血量/场面攻击快照（审计与 Python 桥接同口径）；残余少量缺口来自回合边界处静态记录缺少上一回合 Board/Health 快照；t9/t10（93/94）用公开 PlayHistory 尾部计数，己方出牌序列记录不全（无 OwnPlayed）。",
+    "非时间通道仅剩 2 处未解释置零（50 局 slot 30 ready 潜力边界槽）；slot 105 ChoicePending 已由合法 CHOOSE 动作判定补齐，0–63 / 64–83 / 96–127 其余槽位清零，token 集 100% 对齐。",
     "temporal 通道在训练 history_mode=none（空历史一致）下对前向的实际影响待更大夹具复核。"
   ],
   "s_blocked_reason": "对手手牌身份/推理后验与隐藏信息协议不可同时满足；S 级协议一致性在此前提下不可达。"

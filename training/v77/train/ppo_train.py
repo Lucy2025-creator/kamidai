@@ -51,7 +51,7 @@ def _afs(rec):
     return np.zeros((k, ACTION_DIM), dtype=np.float32)
 
 
-def load_trajectories(path):
+def _load_file(path):
     episodes, current, ep_id = [], [], None
     with open(path, "r", encoding="utf-8") as fh:
         for line in fh:
@@ -70,6 +70,11 @@ def load_trajectories(path):
                 current, ep_id = [], None
     if current:
         episodes.append(current)
+    return episodes
+
+
+def load_trajectories(path):
+    episodes = _load_file(path)
     if not episodes:
         raise ValueError(f"轨迹文件为空或无有效记录: {path}")
     return episodes
@@ -105,6 +110,7 @@ class IsoActorCritic(nn.Module):
     def __init__(self, hidden=HIDDEN):
         super().__init__()
         H = hidden
+        self.hidden = hidden
         # 价值头：head20 线性锚点 + MLP 残差
         self.head_w = nn.Parameter(torch.zeros(STATE_DIM))
         self.head_b = nn.Parameter(torch.zeros(1))
@@ -122,8 +128,9 @@ class IsoActorCritic(nn.Module):
     def _init(self):
         for w in (self.v_w1, self.p_w1):
             nn.init.kaiming_uniform_(w, a=np.sqrt(5))
-        nn.init.uniform_(self.v_w2, -1 / np.sqrt(HIDDEN), 1 / np.sqrt(HIDDEN))
-        nn.init.uniform_(self.p_w2, -1 / np.sqrt(HIDDEN), 1 / np.sqrt(HIDDEN))
+        s = 1 / np.sqrt(self.hidden)
+        nn.init.uniform_(self.v_w2, -s, s)
+        nn.init.uniform_(self.p_w2, -s, s)
 
     def value(self, f):
         # f: [N,20]
@@ -159,7 +166,7 @@ class IsoActorCritic(nn.Module):
                 "W1": self.p_w1.tolist(), "b1": self.p_b1.tolist(),
                 "W2": self.p_w2.tolist(), "b2": float(self.p_b2.item()),
             },
-            "meta": meta or {"featureDim": STATE_DIM, "actionDim": ACTION_DIM, "hidden": HIDDEN},
+            "meta": meta or {"featureDim": STATE_DIM, "actionDim": ACTION_DIM, "hidden": self.hidden},
         }
 
     @torch.no_grad()
@@ -173,7 +180,7 @@ class IsoActorCritic(nn.Module):
             "vModel": {"bias": snap["head20"]["bias"], "w": snap["head20"]["w"], "baseMix": 0.45},
             "policyModel": {
                 "arch": "mlp-2layer", "stateDim": STATE_DIM, "actionDim": ACTION_DIM,
-                "hidden": HIDDEN, "value": snap["value"], "policy": snap["policy"],
+                "hidden": self.hidden, "value": snap["value"], "policy": snap["policy"],
             },
             "meta": snap["meta"],
         }
@@ -195,12 +202,17 @@ def train(args):
     print(f"[v77-ppo] device={device} cuda_available={torch.cuda.is_available()}")
 
     episodes = load_trajectories(args.traj)
+    replay_paths = [p for p in (args.replay_traj or "").split(":") if p and os.path.exists(p)]
+    replay_episodes = []
+    for p in replay_paths:
+        replay_episodes.extend(_load_file(p))
     n_dec = sum(len(e) for e in episodes)
-    print(f"[v77-ppo] episodes={len(episodes)} decisions={n_dec} state_dim={STATE_DIM} action_dim={ACTION_DIM} hidden={HIDDEN}")
+    n_replay = sum(len(e) for e in replay_episodes)
+    print(f"[v77-ppo] episodes={len(episodes)} decisions={n_dec} replay_episodes={len(replay_episodes)} replay_decisions={n_replay} state_dim={STATE_DIM} action_dim={ACTION_DIM} hidden={args.hidden}")
 
-    # 展开成记录数组
-    feats, afs_list, actions, old_logp, rewards, values, dones = [], [], [], [], [], [], []
-    for ep in episodes:
+    # 展开成记录数组；replay 轨迹只做 BC 监督（防遗忘），不参与 PPO 优势更新。
+    feats, afs_list, actions, old_logp, rewards, values, dones, replay_flag = [], [], [], [], [], [], [], []
+    for is_replay, ep in ((False, e) for e in episodes):
         for r in ep:
             feats.append(_feature(r))
             afs_list.append(_afs(r))
@@ -209,12 +221,24 @@ def train(args):
             rewards.append(float(r.get("reward", 0.0)))
             values.append(float(r.get("value", 0.0)))
             dones.append(1.0 if r.get("done") else 0.0)
+            replay_flag.append(0.0)
+    for ep in replay_episodes:
+        for r in ep:
+            feats.append(_feature(r))
+            afs_list.append(_afs(r))
+            actions.append(int(r.get("action", 0)))
+            old_logp.append(float(r.get("oldLogp", 0.0)))
+            rewards.append(float(r.get("reward", 0.0)))
+            values.append(float(r.get("value", 0.0)))
+            dones.append(1.0 if r.get("done") else 0.0)
+            replay_flag.append(1.0)
     feats = np.asarray(feats, dtype=np.float32)
     actions = np.asarray(actions, dtype=np.int64)
     old_logp = np.asarray(old_logp, dtype=np.float32)
     rewards = np.asarray(rewards, dtype=np.float32)
     values = np.asarray(values, dtype=np.float32)
     dones = np.asarray(dones, dtype=np.float32)
+    replay_flag = np.asarray(replay_flag, dtype=np.float32)
 
     adv_np, ret_np = compute_gae(rewards, values, dones, args.gamma, args.lam)
 
@@ -230,13 +254,18 @@ def train(args):
         (val_idx if ei in val_eps else train_idx).extend(range(cursor, cursor + ln))
         cursor += ln
     train_idx = np.asarray(train_idx, dtype=np.int64)
+    # replay 轨迹只进训练集（BC 防遗忘），不进验证集。
+    replay_start = int(sum(ep_lens))
+    if replay_start < len(actions):
+        train_idx = np.concatenate([train_idx, np.arange(replay_start, len(actions), dtype=np.int64)])
     val_idx = np.asarray(val_idx, dtype=np.int64) if val_idx else None
 
     # 优势归一化 + 裁剪（回报不归一，与 JS sigmoid 输出空间一致）
     adv = adv_np.copy()
     adv = (adv - adv[train_idx].mean()) / (adv[train_idx].std() + 1e-8)
     adv = np.clip(adv, -args.adv_clip, args.adv_clip)
-    ret = ret_np
+    # 价值目标回归到 sigmoid 0~1 空间（与 JS predictValue 一致）；优势仍用未裁剪前的 GAE。
+    ret = np.clip(ret_np, 0.0, 1.0)
 
     feats_t = torch.tensor(feats, dtype=torch.float32, device=device)
     afs_t = [torch.tensor(a, dtype=torch.float32, device=device) for a in afs_list]
@@ -244,11 +273,25 @@ def train(args):
     oldlp_t = torch.tensor(old_logp, dtype=torch.float32, device=device)
     adv_t = torch.tensor(adv, dtype=torch.float32, device=device)
     ret_t = torch.tensor(ret, dtype=torch.float32, device=device)
+    replay_t = torch.tensor(replay_flag, dtype=torch.float32, device=device)
     tr = torch.tensor(train_idx, dtype=torch.long, device=device)
     va = torch.tensor(val_idx, dtype=torch.long, device=device) if val_idx is not None else None
 
-    model = IsoActorCritic(HIDDEN).to(device)
-    anchor = IsoActorCritic(HIDDEN).to(device)
+    model = IsoActorCritic(args.hidden).to(device)
+    anchor = IsoActorCritic(args.hidden).to(device)
+    # 跨轮 warm start：从上一轮检查点续训，避免每轮从随机网初始化（不改前向/架构，不影响 JS 一致性）。
+    warm_start = None
+    if args.init_ckpt and os.path.exists(args.init_ckpt):
+        ck = torch.load(args.init_ckpt, map_location=device, weights_only=False)
+        old = ck["state_dict"]
+        # 形状一致才拷贝（隐藏层扩容/跳轮不报错；不匹配的参数保留初始化）。
+        with torch.no_grad():
+            for name, p in model.named_parameters():
+                if name in old and old[name].shape == p.shape:
+                    p.copy_(old[name])
+        anchor.load_state_dict(model.state_dict())
+        warm_start = os.path.basename(args.init_ckpt)
+        print(f"[v77-ppo] warm-start from {warm_start}")
     anchor.load_state_dict(model.state_dict())
     for p in anchor.parameters():
         p.requires_grad_(False)
@@ -298,12 +341,13 @@ def train(args):
                 surr2 = torch.clamp(ratio, 1 - args.clip, 1 + args.clip) * advi
                 ppo = -torch.min(surr1, surr2)
                 bc = -lpi[ai]
+                rp = replay_t[bi]  # 1 = replay 轨迹：只做 BC 防遗忘
                 if args.policy_mode == "bc":
                     pl = bc
                 elif args.policy_mode == "ppo":
-                    pl = ppo
+                    pl = (1 - rp) * ppo
                 else:
-                    pl = (1 - args.bc_coef) * ppo + args.bc_coef * bc
+                    pl = (1 - rp) * (1 - args.bc_coef) * ppo + args.bc_coef * bc
                 pol_loss = pol_loss + pl
 
                 probs = lpi.exp()
@@ -347,7 +391,14 @@ def train(args):
             "val_policy_ce": val_metrics["val_policy_ce"],
             "val_top1": val_metrics["val_top1"],
             "val_value_mse": val_metrics["val_value_mse"],
+            "earlyStop": False,
         }
+        # anchor KL 上限防漂移：超过阈值即停止后续 epoch，避免策略被推离起始网过远。
+        if m["anchor_kl"] > args.kl_cap:
+            m["earlyStop"] = True
+            metrics.append(m)
+            print(f"[v77-ppo] anchor KL {m['anchor_kl']:.4f} > cap {args.kl_cap}，早停本轮。")
+            break
         metrics.append(m)
         top1 = f" top1={m['val_top1']:.3f}" if m['val_top1'] is not None else ""
         print(f"[v77-ppo] epoch {epoch}/{args.epochs} pol={m['policy_loss']:.4f} val={m['value_loss']:.4f} "
@@ -356,7 +407,7 @@ def train(args):
     # ---- 导出 JS 可回灌权重 ----
     os.makedirs(args.out, exist_ok=True)
     meta = {
-        "featureDim": STATE_DIM, "actionDim": ACTION_DIM, "hidden": HIDDEN,
+        "featureDim": STATE_DIM, "actionDim": ACTION_DIM, "hidden": args.hidden,
         "trainedGames": len(episodes), "samples": n_dec, "decisions": n_dec,
     }
     snap = model.export_snapshot(meta)
@@ -369,7 +420,7 @@ def train(args):
         json.dump(model_cand, fh, ensure_ascii=False, indent=2)
 
     ckpt = os.path.join(args.out, "ppo-checkpoint.pt")
-    torch.save({"state_dict": model.state_dict(), "hidden": HIDDEN, "config": vars(args), "metrics": metrics}, ckpt)
+    torch.save({"state_dict": model.state_dict(), "hidden": args.hidden, "config": vars(args), "metrics": metrics}, ckpt)
     with open(os.path.join(args.out, "ppo-metrics.jsonl"), "w", encoding="utf-8") as fh:
         for m in metrics:
             fh.write(json.dumps(m, ensure_ascii=False) + "\n")
@@ -399,8 +450,11 @@ def train(args):
     summary = {
         "schema": "v77-ppo/2", "finishedAt": time.strftime("%Y-%m-%dT%H:%M:%S"), "device": str(device),
         "episodes": len(episodes), "decisions": n_dec, "state_dim": STATE_DIM, "action_dim": ACTION_DIM,
-        "hidden": HIDDEN, "policy_mode": args.policy_mode, "bc_coef": args.bc_coef,
-        "epochs": args.epochs, "final": metrics[-1] if metrics else None,
+        "hidden": args.hidden, "policy_mode": args.policy_mode, "bc_coef": args.bc_coef,
+        "epochs": args.epochs, "warmStart": warm_start,
+        "replayEpisodes": len(replay_episodes), "replayDecisions": n_replay,
+        "klCap": args.kl_cap, "earlyStop": bool(metrics and metrics[-1].get("earlyStop")),
+        "final": metrics[-1] if metrics else None,
         "weightsPath": weights_path, "modelPath": model_path,
         "note": "v77 同构 pointer 头；训练后权重可直接回灌 JS 引擎。大样本 1000w 局级为框架口径，未跑完不伪造胜率。",
     }
@@ -429,6 +483,10 @@ def main():
     ap.add_argument("--val-ratio", type=float, default=0.2)
     ap.add_argument("--seed", type=int, default=7701)
     ap.add_argument("--round-tag", default="001")
+    ap.add_argument("--hidden", type=int, default=32, help="策略/价值隐层宽度（与 JS 快照 hidden 一致）")
+    ap.add_argument("--init-ckpt", default=None, help="上一轮 ppo-checkpoint.pt，续训 warm start")
+    ap.add_argument("--kl-cap", type=float, default=0.05, help="anchor KL 上限，超过即早停本轮")
+    ap.add_argument("--replay-traj", default=None, help="冒号分隔的历史轨迹 JSONL，replay 只做 BC 防遗忘")
     ap.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"])
     ap.add_argument("--ref-out", default=None)
     ap.add_argument("--smoke", action="store_true")

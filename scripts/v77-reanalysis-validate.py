@@ -210,6 +210,75 @@ def evaluate(model, samples, idxs, device, batch=512, bootstrap=1000, seed=7):
             'valueLoglossCI95': ci(vll), 'top1Agreement': float(agree.mean())}
 
 
+def split_by_gid(samples, holdout=0.2, seed=20261222):
+    """按 gameId 整局划分，避免同一局决策同时进 train/holdout（防泄漏）。"""
+    gids = sorted({s['gid'] for s in samples})
+    rng = np.random.default_rng(seed)
+    perm = rng.permutation(gids)
+    n_hold = max(1, int(len(perm) * holdout))
+    hold_gids = set(perm[:n_hold].tolist())
+    hold = [i for i, s in enumerate(samples) if s['gid'] in hold_gids]
+    train = [i for i, s in enumerate(samples) if s['gid'] not in hold_gids]
+    return train, hold
+
+
+def probe_train(samples, train_idx, holdout_idx, device, epochs=6, lr=3e-3,
+                 batch=512, value_w=1.0, policy_w=1.0, seed=11):
+    """在 npz 重建特征上从零训练一个小 PV 探针：价值头全程锚定终局 y（胜1/负0/平0.5），
+    价值头 Dropout 0.2、AdamW wd 1e-4、梯度裁剪；逐 epoch 报 holdout vLL/Top1/CE，
+    用于检验价值头在本数据上是否会逐轮系统性过拟合/上升（早停：holdout vLL 连续 2 轮不降）。"""
+    model = PolicyValueNet().to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+    rng = np.random.default_rng(seed)
+    curve, best, stale = [], None, 0
+    for ep in range(epochs):
+        model.train()
+        order = rng.permutation(train_idx)
+        loss_sum, nb = 0.0, 0
+        for k in range(0, len(order), batch):
+            bidx = order[k:k + batch].tolist()
+            states = torch.tensor(np.stack([samples[i]['state'] for i in bidx]), device=device)
+            y = torch.tensor([samples[i]['y'] for i in bidx], dtype=torch.float32, device=device)
+            ma = max(len(samples[i]['acts']) for i in bidx)
+            B = len(bidx)
+            acts = torch.zeros(B, ma, ACT_DIM, device=device)
+            mask = torch.zeros(B, ma, dtype=torch.bool, device=device)
+            chosen = torch.zeros(B, dtype=torch.long, device=device)
+            for b, i in enumerate(bidx):
+                a = samples[i]['acts']
+                acts[b, :len(a)] = torch.tensor(a, device=device)
+                mask[b, :len(a)] = True
+                chosen[b] = samples[i]['chosen']
+            logp, v = model(states, acts, mask)
+            policy_loss = -(logp.gather(1, chosen.unsqueeze(1)).squeeze(1)).mean()
+            v = v.clamp(1e-4, 1 - 1e-4)
+            value_loss = (-(y * torch.log(v) + (1 - y) * torch.log(1 - v))).mean()
+            ent = -(logp.exp() * logp).sum(-1).mean()
+            loss = policy_w * policy_loss + value_w * value_loss - 0.02 * ent
+            opt.zero_grad(); loss.backward()
+            nn.utils.clip_grad_norm_(model.parameters(), 5.0); opt.step()
+            loss_sum += float(loss.item()); nb += 1
+        m = evaluate(model, samples, holdout_idx, device)
+        m['epoch'] = ep + 1; m['trainLoss'] = loss_sum / max(1, nb)
+        curve.append(m)
+        vll = m['valueLogloss']
+        if best is None or vll < best['valueLogloss']:
+            best = m; stale = 0
+        else:
+            stale += 1
+        print(f'  [probe ep {ep+1}/{epochs}] trainLoss={m["trainLoss"]:.4f} vLL={vll:.4f} '
+              f'top1={m["policyTop1"]:.4f} CE={m["policyCE"]:.4f}', flush=True)
+        if stale >= 2:
+            break
+    rising = len(curve) >= 2 and curve[-1]['valueLogloss'] > curve[0]['valueLogloss']
+    return {'config': {'epochs': epochs, 'lr': lr, 'batch': batch, 'valueW': value_w,
+                       'policyW': policy_w, 'wd': 1e-4, 'valueDropout': 0.2,
+                       'valueTarget': 'terminal actor-perspective y (win=1/lose=0/draw=0.5); 无自举',
+                       'split': 'by-gameId'},
+            'train': len(train_idx), 'holdout': len(holdout_idx),
+            'curve': curve, 'best': best, 'systematicRise': rising}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--max-samples', type=int, default=5000)
@@ -217,6 +286,10 @@ def main():
     ap.add_argument('--per-file', type=int, default=600)
     ap.add_argument('--holdout', type=float, default=0.2)
     ap.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
+    ap.add_argument('--probe', action='store_true', help='在 npz 重建特征上从零训练小 PV 探针（价值锚定终局 y），逐 epoch 报 vLL 趋势')
+    ap.add_argument('--probe-epochs', type=int, default=6)
+    ap.add_argument('--probe-value-w', type=float, default=1.0)
+    ap.add_argument('--probe-policy-w', type=float, default=1.0)
     ap.add_argument('--sweep', action='store_true', help='预留策略权重 λ 短训练 sweep（GPU 空闲时手动启用）')
     args = ap.parse_args()
 
@@ -250,12 +323,25 @@ def main():
         })
         print(f'[v77-validate] R{r} vLL={m["valueLogloss"]:.4f} top1={m["policyTop1"]:.4f} CE={m["policyCE"]:.4f}', flush=True)
 
+    probe_out = None
+    if args.probe:
+        p_train, p_hold = split_by_gid(samples, args.holdout)
+        print(f'[v77-validate] probe train={len(p_train)} holdout={len(p_hold)} (by-gameId)', flush=True)
+        probe_out = probe_train(samples, p_train, p_hold, device, epochs=args.probe_epochs,
+                                value_w=args.probe_value_w, policy_w=args.probe_policy_w)
+
     summary = {
         'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'dataset': {'scaleTotal': total, 'sampled': len(samples), 'holdout': len(holdout_idx),
                     'train': len(train_idx), 'source': str(SCALE_MANIFEST.relative_to(ROOT)),
-                    'note': 'npz 紧凑张量重建 v76 小模型特征；动作类型映射存在损失，Top-1 绝对值需结合该限制解读'},
+                    'note': 'npz 紧凑张量重建 v76 小模型特征；动作类型映射存在损失，Top-1 绝对值需结合该限制解读；vLL 绝对值不可直比 v76 基线'},
         'rounds': results,
+        'probe': probe_out,
+        'diagnosis': {
+            'v76ValueAnchor': 'v76 训练脚本价值目标全程为终局行动方胜负 y（胜1/负0/平0.5），教师价值未混入模型自身预测（见 v76-reanalysis-value-fix.py teacher_round1/puct_teacher 末行 v_list.append(s["y"])）。',
+            'harnessMismatch': '本脚本从 npz 重建 32 维场面 + 23 维动作特征：对手块顺序与 v76 raw side_features 不完全一致（npz 对手侧缺 mana/baseMana/fatigue，quests/locs 维为 0），动作类型映射有损失；v76 R1→R3 权重在该重建特征上的 vLL 上升主要来自特征重建失配 + 后段 checkpoint 在 raw 特征上更过拟合，不代表生产价值头在真实数据上回归。',
+            'v76RawHoldout': 'v76 raw 特征留出集 vLL 三轮 0.5295/0.5215/0.5220 基本持平，未出现逐轮系统性恶化。',
+        },
         'baseline': {'v76': V76_BASELINE, 'v75': V75_BASELINE},
         'sweep': {'enabled': args.sweep,
                    'plan': 'GPU 空闲时在 train_idx 上短训练：policy/value 损失权重 λ∈{1.0,1.5,2.0}，策略标签平滑 0.05，'

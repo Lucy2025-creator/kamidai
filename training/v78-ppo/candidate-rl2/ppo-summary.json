@@ -1,0 +1,112 @@
+{
+  "schema": "v78-rl-ppo/1",
+  "generatedAt": "2026-12-21T23:09:38",
+  "sourceWeights": "training/v78-ppo/candidate-rl/candidate.pt",
+  "candidate": "training\\v78-ppo\\candidate-rl2\\candidate.pt",
+  "records": 179820,
+  "train": 144172,
+  "val": 35648,
+  "config": {
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip": 0.2,
+    "lr": 3e-05,
+    "epochs": 6,
+    "batch": 128,
+    "entCoef": 0.01,
+    "valueCoef": 0.5,
+    "bcCoef": 0.3,
+    "valueTarget": "lambda_return",
+    "valueMix": 1.0,
+    "klStop": 0.08,
+    "maxGradNorm": 1.0
+  },
+  "valueTargetFormula": "G_t = GAE_t + V_old(s_t)；标签 = clip(G_t, 0, 1)，价值头 BCE",
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 1.0305,
+      "ppo": 0.7793,
+      "value": 0.3442,
+      "entropy": 0.2946,
+      "approxKL": 0.0177,
+      "val": {
+        "n": 35648,
+        "CE": 0.2857,
+        "top1": 0.8753,
+        "valueLogloss": 0.346
+      }
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 1.017,
+      "ppo": 0.768,
+      "value": 0.3298,
+      "entropy": 0.3349,
+      "approxKL": 0.0356,
+      "val": {
+        "n": 35648,
+        "CE": 0.2913,
+        "top1": 0.8715,
+        "valueLogloss": 0.3453
+      }
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 1.0045,
+      "ppo": 0.7569,
+      "value": 0.32,
+      "entropy": 0.3549,
+      "approxKL": 0.0479,
+      "val": {
+        "n": 35648,
+        "CE": 0.3122,
+        "top1": 0.8691,
+        "valueLogloss": 0.3489
+      }
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.9936,
+      "ppo": 0.7452,
+      "value": 0.311,
+      "entropy": 0.3922,
+      "approxKL": 0.0671,
+      "val": {
+        "n": 35648,
+        "CE": 0.3312,
+        "top1": 0.866,
+        "valueLogloss": 0.3566
+      }
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.9829,
+      "ppo": 0.7368,
+      "value": 0.3011,
+      "entropy": 0.4117,
+      "approxKL": 0.0764,
+      "val": {
+        "n": 35648,
+        "CE": 0.3242,
+        "top1": 0.8661,
+        "valueLogloss": 0.3542
+      }
+    },
+    {
+      "epoch": 6,
+      "trainLoss": 0.9739,
+      "ppo": 0.7311,
+      "value": 0.2911,
+      "entropy": 0.4253,
+      "approxKL": 0.0826,
+      "val": {
+        "n": 35648,
+        "CE": 0.3308,
+        "top1": 0.8659,
+        "valueLogloss": 0.3648
+      }
+    }
+  ],
+  "note": "PPO on-policy 回灌；价值目标按 λ-return 对齐；BC 项为课程 bcWeight 模仿被选动作；未覆盖源权重。"
+}

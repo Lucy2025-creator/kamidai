@@ -1,0 +1,431 @@
+{
+  "schema": "v78-rl-compare/1",
+  "protocol": {
+    "device": "cuda",
+    "sideSwap": "g1 player / g2 enemy",
+    "seedBase": 782201,
+    "gamesPerDeck": 3,
+    "decks": 50,
+    "deterministic": true
+  },
+  "labels": {
+    "before": "r1",
+    "after": "r2"
+  },
+  "sourceWeights": "training/v78-ppo/candidate-rl/candidate.pt",
+  "candidate": "training/v78-ppo/candidate-rl2/candidate.pt",
+  "opponents": {
+    "score": {
+      "before": {
+        "games": 300,
+        "wins": 96,
+        "losses": 204,
+        "draws": 0,
+        "winrate": 0.32,
+        "wilson95": {
+          "winrate": 0.32,
+          "lower": 0.2698,
+          "upper": 0.3748,
+          "n": 300,
+          "wins": 96
+        },
+        "decisions": 17440,
+        "failures": 0,
+        "bridgeErrors": 0,
+        "pairedBootstrap95": {
+          "meanDelta": -0.36,
+          "ci95": [
+            -0.4667,
+            -0.2533
+          ],
+          "n": 300,
+          "B": 2000
+        },
+        "signTest": {
+          "pos": 96,
+          "neg": 204,
+          "tie": 0,
+          "n": 300,
+          "pTwoSided": 0
+        }
+      },
+      "after": {
+        "games": 300,
+        "wins": 96,
+        "losses": 204,
+        "draws": 0,
+        "winrate": 0.32,
+        "wilson95": {
+          "winrate": 0.32,
+          "lower": 0.2698,
+          "upper": 0.3748,
+          "n": 300,
+          "wins": 96
+        },
+        "decisions": 17664,
+        "failures": 0,
+        "bridgeErrors": 0,
+        "pairedBootstrap95": {
+          "meanDelta": -0.36,
+          "ci95": [
+            -0.4667,
+            -0.2467
+          ],
+          "n": 300,
+          "B": 2000
+        },
+        "signTest": {
+          "pos": 96,
+          "neg": 204,
+          "tie": 0,
+          "n": 300,
+          "pTwoSided": 0
+        }
+      },
+      "deltaAfterMinusBefore": 0.0,
+      "deltaWald95": [
+        -0.0747,
+        0.0747
+      ],
+      "significantAt05": false
+    },
+    "greedy": {
+      "before": {
+        "games": 300,
+        "wins": 130,
+        "losses": 170,
+        "draws": 0,
+        "winrate": 0.4333,
+        "wilson95": {
+          "winrate": 0.4333,
+          "lower": 0.3785,
+          "upper": 0.4899,
+          "n": 300,
+          "wins": 130
+        },
+        "decisions": 18226,
+        "failures": 0,
+        "bridgeErrors": 0,
+        "pairedBootstrap95": {
+          "meanDelta": -0.1333,
+          "ci95": [
+            -0.2467,
+            -0.0133
+          ],
+          "n": 300,
+          "B": 2000
+        },
+        "signTest": {
+          "pos": 130,
+          "neg": 170,
+          "tie": 0,
+          "n": 300,
+          "pTwoSided": 0.0209
+        }
+      },
+      "after": {
+        "games": 300,
+        "wins": 126,
+        "losses": 174,
+        "draws": 0,
+        "winrate": 0.42,
+        "wilson95": {
+          "winrate": 0.42,
+          "lower": 0.3655,
+          "upper": 0.4765,
+          "n": 300,
+          "wins": 126
+        },
+        "decisions": 18189,
+        "failures": 0,
+        "bridgeErrors": 0,
+        "pairedBootstrap95": {
+          "meanDelta": -0.16,
+          "ci95": [
+            -0.2667,
+            -0.0533
+          ],
+          "n": 300,
+          "B": 2000
+        },
+        "signTest": {
+          "pos": 126,
+          "neg": 174,
+          "tie": 0,
+          "n": 300,
+          "pTwoSided": 0.0056
+        }
+      },
+      "deltaAfterMinusBefore": -0.0133,
+      "deltaWald95": [
+        -0.0924,
+        0.0658
+      ],
+      "significantAt05": false
+    },
+    "uct-strong": {
+      "before": {
+        "games": 300,
+        "wins": 72,
+        "losses": 228,
+        "draws": 0,
+        "winrate": 0.24,
+        "wilson95": {
+          "winrate": 0.24,
+          "lower": 0.1952,
+          "upper": 0.2914,
+          "n": 300,
+          "wins": 72
+        },
+        "decisions": 17578,
+        "failures": 0,
+        "bridgeErrors": 0,
+        "pairedBootstrap95": {
+          "meanDelta": -0.52,
+          "ci95": [
+            -0.6133,
+            -0.42
+          ],
+          "n": 300,
+          "B": 2000
+        },
+        "signTest": {
+          "pos": 72,
+          "neg": 228,
+          "tie": 0,
+          "n": 300,
+          "pTwoSided": 0
+        }
+      },
+      "after": {
+        "games": 300,
+        "wins": 71,
+        "losses": 229,
+        "draws": 0,
+        "winrate": 0.2367,
+        "wilson95": {
+          "winrate": 0.2367,
+          "lower": 0.1921,
+          "upper": 0.2879,
+          "n": 300,
+          "wins": 71
+        },
+        "decisions": 17479,
+        "failures": 0,
+        "bridgeErrors": 0,
+        "pairedBootstrap95": {
+          "meanDelta": -0.5267,
+          "ci95": [
+            -0.62,
+            -0.4267
+          ],
+          "n": 300,
+          "B": 2000
+        },
+        "signTest": {
+          "pos": 71,
+          "neg": 229,
+          "tie": 0,
+          "n": 300,
+          "pTwoSided": 0
+        }
+      },
+      "deltaAfterMinusBefore": -0.0033,
+      "deltaWald95": [
+        -0.0715,
+        0.0649
+      ],
+      "significantAt05": false
+    }
+  },
+  "note": "前后两次独立对局，未逐局配对；差 CI 为两比例 Wald 近似。",
+  "rollout": {
+    "episodes": 6000,
+    "decisions": 179820,
+    "missingLogp": 0,
+    "opponentHandLeak": 0,
+    "logpCoverage": 1,
+    "perOpponent": {
+      "score": {
+        "games": 2000,
+        "winrate": 0.301,
+        "wilson95": {
+          "winrate": 0.301,
+          "lower": 0.2813,
+          "upper": 0.3215,
+          "n": 2000,
+          "wins": 602
+        }
+      },
+      "greedy": {
+        "games": 2000,
+        "winrate": 0.4085,
+        "wilson95": {
+          "winrate": 0.4085,
+          "lower": 0.3872,
+          "upper": 0.4302,
+          "n": 2000,
+          "wins": 817
+        }
+      },
+      "uct-strong": {
+        "games": 2000,
+        "winrate": 0.2305,
+        "wilson95": {
+          "winrate": 0.2305,
+          "lower": 0.2126,
+          "upper": 0.2495,
+          "n": 2000,
+          "wins": 461
+        }
+      }
+    },
+    "curriculum": {
+      "activeStage": "C-后期",
+      "externalWeights": {
+        "greedy": 0.079908,
+        "score": 0.114761,
+        "mcts": 0.065557,
+        "lookahead": 0.092209,
+        "uct-strong": 0.147565
+      },
+      "opponentCounts": {
+        "score": 2000,
+        "greedy": 2000,
+        "uct-strong": 2000
+      },
+      "rewardStats": {
+        "wins": 1880,
+        "draws": 0,
+        "losses": 4120,
+        "bonusTotal": 287.2499999999959
+      },
+      "bcConfig": {
+        "opponents": [
+          "uct-strong",
+          "score",
+          "greedy"
+        ],
+        "bcWeight": 0.3,
+        "maxTrajectoryRatio": 0.25,
+        "recordFields": [
+          "turn",
+          "phase",
+          "self",
+          "foe",
+          "legalActions",
+          "chosenActionId",
+          "opponentId",
+          "result"
+        ],
+        "hiddenInfoCompliance": "轨迹只含公开观测；对手手牌/牌库仅记录张数，不记录内容。"
+      }
+    }
+  },
+  "ppo": {
+    "records": 179820,
+    "train": 144172,
+    "val": 35648,
+    "config": {
+      "gamma": 0.99,
+      "lam": 0.95,
+      "clip": 0.2,
+      "lr": 3e-05,
+      "epochs": 6,
+      "batch": 128,
+      "entCoef": 0.01,
+      "valueCoef": 0.5,
+      "bcCoef": 0.3,
+      "valueTarget": "lambda_return",
+      "valueMix": 1.0,
+      "klStop": 0.08,
+      "maxGradNorm": 1.0
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "trainLoss": 1.0305,
+        "ppo": 0.7793,
+        "value": 0.3442,
+        "entropy": 0.2946,
+        "approxKL": 0.0177,
+        "val": {
+          "n": 35648,
+          "CE": 0.2857,
+          "top1": 0.8753,
+          "valueLogloss": 0.346
+        }
+      },
+      {
+        "epoch": 2,
+        "trainLoss": 1.017,
+        "ppo": 0.768,
+        "value": 0.3298,
+        "entropy": 0.3349,
+        "approxKL": 0.0356,
+        "val": {
+          "n": 35648,
+          "CE": 0.2913,
+          "top1": 0.8715,
+          "valueLogloss": 0.3453
+        }
+      },
+      {
+        "epoch": 3,
+        "trainLoss": 1.0045,
+        "ppo": 0.7569,
+        "value": 0.32,
+        "entropy": 0.3549,
+        "approxKL": 0.0479,
+        "val": {
+          "n": 35648,
+          "CE": 0.3122,
+          "top1": 0.8691,
+          "valueLogloss": 0.3489
+        }
+      },
+      {
+        "epoch": 4,
+        "trainLoss": 0.9936,
+        "ppo": 0.7452,
+        "value": 0.311,
+        "entropy": 0.3922,
+        "approxKL": 0.0671,
+        "val": {
+          "n": 35648,
+          "CE": 0.3312,
+          "top1": 0.866,
+          "valueLogloss": 0.3566
+        }
+      },
+      {
+        "epoch": 5,
+        "trainLoss": 0.9829,
+        "ppo": 0.7368,
+        "value": 0.3011,
+        "entropy": 0.4117,
+        "approxKL": 0.0764,
+        "val": {
+          "n": 35648,
+          "CE": 0.3242,
+          "top1": 0.8661,
+          "valueLogloss": 0.3542
+        }
+      },
+      {
+        "epoch": 6,
+        "trainLoss": 0.9739,
+        "ppo": 0.7311,
+        "value": 0.2911,
+        "entropy": 0.4253,
+        "approxKL": 0.0826,
+        "val": {
+          "n": 35648,
+          "CE": 0.3308,
+          "top1": 0.8659,
+          "valueLogloss": 0.3648
+        }
+      }
+    ]
+  }
+}

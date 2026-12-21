@@ -1,50 +1,46 @@
 {
-  "fixture": "D:\\DSH\\Future\\kamidai\\.tmp\\hp-out\\selfplay-smoke.jsonl",
-  "checkpoint": "D:\\DSH\\Future\\kamidai\\.tmp\\hp-checkpoints\\hearthpilot-r12-eotv3-18k.pt",
+  "fixture": ".tmp\\hp-out\\selfplay-smoke.jsonl",
+  "checkpoint": ".tmp\\hp-checkpoints\\hearthpilot-r12-eotv3-18k.pt",
   "steps": 118,
   "steps_with_actions": 118,
   "metrics": {
-    "replay_top1_agreement_pct": 89.83,
-    "score_mae": 0.55011,
-    "rank_correlation_mean": 0.90837,
-    "value_bias_mean": -0.12,
-    "dense_mae": 0.03571,
+    "replay_top1_agreement_pct": 91.53,
+    "score_mae": 0.49518,
+    "rank_correlation_mean": 0.92826,
+    "value_bias_mean": 0.00182,
+    "dense_mae": 0.0386,
     "dense_slot_diff_top": [
       {
-        "slot": 10,
-        "meanAbsDiff": 105.4
+        "slot": 94,
+        "meanAbsDiff": 188.0
       },
       {
         "slot": 95,
         "meanAbsDiff": 89.6963
       },
       {
-        "slot": 9,
-        "meanAbsDiff": 60.6
+        "slot": 93,
+        "meanAbsDiff": 58.4
+      },
+      {
+        "slot": 90,
+        "meanAbsDiff": 50.86667
       },
       {
         "slot": 86,
         "meanAbsDiff": 41.0
       },
       {
-        "slot": 94,
-        "meanAbsDiff": 40.2
+        "slot": 89,
+        "meanAbsDiff": 40.93333
       },
       {
-        "slot": 93,
-        "meanAbsDiff": 39.2
-      },
-      {
-        "slot": 90,
-        "meanAbsDiff": 30.86667
+        "slot": 91,
+        "meanAbsDiff": 30.66667
       },
       {
         "slot": 87,
         "meanAbsDiff": 29.4
-      },
-      {
-        "slot": 91,
-        "meanAbsDiff": 28.53333
       },
       {
         "slot": 88,
@@ -52,11 +48,7 @@
       },
       {
         "slot": 92,
-        "meanAbsDiff": 17.93333
-      },
-      {
-        "slot": 89,
-        "meanAbsDiff": 17.66667
+        "meanAbsDiff": 15.2
       },
       {
         "slot": 84,
@@ -69,15 +61,65 @@
       {
         "slot": 127,
         "meanAbsDiff": 0.0
+      },
+      {
+        "slot": 126,
+        "meanAbsDiff": 0.0
+      },
+      {
+        "slot": 125,
+        "meanAbsDiff": 0.0
       }
     ],
-    "dense_nz_mismatch_bridge_zero": 1033,
-    "dense_nz_mismatch_oracle_zero": 48,
+    "dense_nz_mismatch_bridge_zero": 527,
+    "dense_nz_mismatch_oracle_zero": 70,
+    "dense_gap_slot_top": [
+      {
+        "slot": 95,
+        "bridge_zero": 118,
+        "meanAbsDiff": 89.6963
+      },
+      {
+        "slot": 87,
+        "bridge_zero": 107,
+        "meanAbsDiff": 29.4
+      },
+      {
+        "slot": 88,
+        "bridge_zero": 107,
+        "meanAbsDiff": 20.20167
+      },
+      {
+        "slot": 86,
+        "bridge_zero": 78,
+        "meanAbsDiff": 41.0
+      },
+      {
+        "slot": 84,
+        "bridge_zero": 69,
+        "meanAbsDiff": 14.9
+      },
+      {
+        "slot": 85,
+        "bridge_zero": 30,
+        "meanAbsDiff": 3.7
+      },
+      {
+        "slot": 90,
+        "bridge_zero": 13,
+        "meanAbsDiff": 50.86667
+      },
+      {
+        "slot": 91,
+        "bridge_zero": 5,
+        "meanAbsDiff": 30.66667
+      }
+    ],
     "dense_sentinel_cells": 0,
     "dense_gap_by_region": {
-      "0-63 FillDense64": 2,
+      "0-63 FillDense64": 0,
       "64-83 LiveGlobalRules20": 0,
-      "84-95 temporal history": 1031,
+      "84-95 temporal history": 527,
       "96-127 aura/progress/class": 0
     },
     "token_count_match_pct": 100.0,
@@ -108,14 +150,31 @@
     "enemy hand content / enemy deck remaining identities (hidden, intentionally omitted)",
     "reward entity chain for active quest; aura provenance of temporary stats",
     "effect-atom aura/public-tag internals (zone6/7 Val1/Val2 partially reconstructed)",
-    "dense temporal slots 84–95 (intra-turn event history; not reconstructable from public obs)",
+    "dense temporal 84–88 / 95 (opp hand age/mulligan identity, deck posterior; hidden, blocked); 89–92 (prev-turn hp/atk deltas; need host prev-turn snapshot); 93–94 public PlayHistory plays",
     "dense AutoProgress counters without engine tag exposure (CthunPop/Herald/Imbue/DrSummons half, PendingRewards/HeroPortal where Controller tags absent)"
   ],
-  "fidelity_grade": "B",
+  "ceiling": {
+    "blocked_slots": [
+      84,
+      85,
+      86,
+      87,
+      88,
+      95
+    ],
+    "blocked_reason": "t0–t4 对手手牌 age/mulligan 身份、t11 DeckInference 后验，隐藏信息协议下不可重建。",
+    "steps": 118,
+    "reachable_clean_steps": 101,
+    "reachable_dirty_steps": 17,
+    "agree_on_reachable_clean": 92,
+    "reachable_ceiling_pct": 77.97,
+    "clean_conditional_agree_pct": 91.09
+  },
+  "fidelity_grade": "A",
   "grading_notes": {
     "action_aligned": true,
-    "unexplained_dense_zero": 2,
+    "unexplained_dense_zero": 0,
     "token_set_reconciled": true,
-    "registered_temporal_gap_84_95": 1031
+    "registered_temporal_gap_84_95": 527
   }
 }

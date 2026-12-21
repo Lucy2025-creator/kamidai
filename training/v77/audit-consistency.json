@@ -1,0 +1,631 @@
+{
+ "schema": "v77-consistency-audit/1",
+ "weights": "D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v77-full-best.pt",
+ "nCoverageRows": 600,
+ "nForwardRows": 30,
+ "chainA": "raw obs -> encode_row（训练/数据集入口）",
+ "chainB": "raw obs -> sidecar.build_item 重构 row -> encode_row",
+ "encodingEquivalence": {
+  "arrayMaxAbsDiffMax": 478.0,
+  "arrayMaxAbsDiffMean": 3.903333,
+  "logitMaxAbsDiffMax": 0.0,
+  "logitMaxAbsDiffMean": 0.0,
+  "argmaxAgree": "30/30",
+  "chainATop1Teacher": "29/30",
+  "note": "两条 Python 链路共享 encode_row/make_batch；若数组与 logits 差异≈0，说明侧车转录无字段错位。"
+ },
+ "coverage": {
+  "board": {
+   "entities": 1979,
+   "oov": 0,
+   "oovPct": 0.0
+  },
+  "hand": {
+   "entities": 2681,
+   "oov": 0,
+   "oovPct": 0.0
+  },
+  "played": {
+   "entities": 6515,
+   "oov": 0,
+   "oovPct": 0.0
+  },
+  "actionSrc": {
+   "oov": 0,
+   "actions": 6396,
+   "oovPct": 0.0
+  },
+  "actionTgt": {
+   "oov": 0,
+   "actions": 6396,
+   "oovPct": 0.0
+  }
+ },
+ "setLength": {
+  "hand": {
+   "mean": 4.468,
+   "p95": 7.0
+  },
+  "board": {
+   "mean": 3.298,
+   "p95": 7.0
+  },
+  "played": {
+   "mean": 10.858,
+   "p95": 27.049999999999955
+  }
+ },
+ "selfClassDist": {
+  "OTHER": 316,
+  "PRIEST": 84,
+  "WARRIOR": 32,
+  "PALADIN": 65,
+  "MAGE": 103
+ },
+ "foeClassDist": {
+  "OTHER": 328,
+  "MAGE": 88,
+  "PRIEST": 125,
+  "PALADIN": 43,
+  "WARRIOR": 16
+ },
+ "actionTypeMix": {
+  "PLAY_CARD": 2974,
+  "MINION_ATTACK": 1162,
+  "HERO_POWER": 1059,
+  "END_TURN": 574,
+  "CHOOSE": 496,
+  "HERO_ATTACK": 131
+ },
+ "globalFeature": {
+  "names": [
+   "self_hp",
+   "self_armor",
+   "self_mana",
+   "self_baseMana",
+   "self_fatigue",
+   "self_handCount",
+   "self_deckCount",
+   "self_secretCount",
+   "self_secretsFired",
+   "foe_hp",
+   "foe_armor",
+   "foe_handCount",
+   "foe_deckCount",
+   "foe_secretCount",
+   "turn",
+   "side"
+  ],
+  "mean": [
+   0.7751,
+   0.0113,
+   0.2272,
+   0.519,
+   0.0,
+   0.4468,
+   0.6805,
+   0.0,
+   0.0,
+   0.7604,
+   0.0089,
+   0.4313,
+   0.6982,
+   0.0,
+   0.3359,
+   0.4767
+  ],
+  "var": [
+   0.0629,
+   0.0034,
+   0.0774,
+   0.0748,
+   0.0,
+   0.0278,
+   0.0159,
+   0.0,
+   0.0,
+   0.0677,
+   0.0027,
+   0.0278,
+   0.0149,
+   0.0,
+   0.0353,
+   0.2495
+  ]
+ },
+ "diffSamples": [
+  {
+   "gid": "classic-paladin-control-vs-mage-frost-s8801218-greedy-hidden",
+   "turn": 20,
+   "playerSide": "opponent",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 2,
+   "argmaxB": 2,
+   "teacherIdx": 2,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_007",
+     "sourceName": "Acolyte of Pain",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_561",
+     "sourceName": "Alexstrasza",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    }
+   ]
+  },
+  {
+   "gid": "classic-warrior-vs-warrior-control-s8801211-greedy-hidden",
+   "turn": 9,
+   "playerSide": "player",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 1,
+   "argmaxB": 1,
+   "teacherIdx": 1,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_556",
+     "sourceName": "Harvest Golem",
+     "targetId": "HERO_01",
+     "targetName": "Garrosh Hellscream"
+    }
+   ]
+  },
+  {
+   "gid": "classic-priest-vs-mage-s8801207-greedy-hidden",
+   "turn": 8,
+   "playerSide": "opponent",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 1,
+   "argmaxB": 1,
+   "teacherIdx": 1,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_556",
+     "sourceName": "Harvest Golem",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    }
+   ]
+  },
+  {
+   "gid": "classic-paladin-vs-warrior-control-s8801187-greedy-hidden",
+   "turn": 16,
+   "playerSide": "opponent",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 1,
+   "argmaxB": 1,
+   "teacherIdx": 1,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_110",
+     "sourceName": "Cairne Bloodhoof",
+     "targetId": "HERO_04",
+     "targetName": "Uther Lightbringer"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_110",
+     "sourceName": "Cairne Bloodhoof",
+     "targetId": "CS2_200",
+     "targetName": "Boulderfist Ogre"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_110",
+     "sourceName": "Cairne Bloodhoof",
+     "targetId": "CS2_222",
+     "targetName": "Stormwind Champion"
+    }
+   ]
+  },
+  {
+   "gid": "classic-priest-combo-vs-warrior-control-s8801176-greedy-hidden",
+   "turn": 14,
+   "playerSide": "opponent",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 24,
+   "argmaxB": 24,
+   "teacherIdx": 24,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "HERO_POWER"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_110",
+     "sourceName": "Cairne Bloodhoof",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_110",
+     "sourceName": "Cairne Bloodhoof",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "CS2_108",
+     "sourceName": "Execute",
+     "targetId": "CS2_235",
+     "targetName": "Northshire Cleric"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "CS2_108",
+     "sourceName": "Execute",
+     "targetId": "EX1_335",
+     "targetName": "Lightspawn"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "CS2_108",
+     "sourceName": "Execute",
+     "targetId": "NEW1_020",
+     "targetName": "Wild Pyromancer"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "CS2_108",
+     "sourceName": "Execute",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    }
+   ]
+  },
+  {
+   "gid": "classic-priest-combo-vs-priest-s8801214-greedy-hidden",
+   "turn": 11,
+   "playerSide": "player",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 2,
+   "argmaxB": 2,
+   "teacherIdx": 3,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_007",
+     "sourceName": "Acolyte of Pain",
+     "targetId": "HERO_09",
+     "targetName": "Anduin Wrynn"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_007",
+     "sourceName": "Acolyte of Pain",
+     "targetId": "DS1_055",
+     "targetName": "Darkscale Healer"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_007",
+     "sourceName": "Acolyte of Pain",
+     "targetId": "CS2_182",
+     "targetName": "Chillwind Yeti"
+    }
+   ]
+  },
+  {
+   "gid": "classic-warrior-control-vs-priest-combo-s8801212-greedy-hidden",
+   "turn": 15,
+   "playerSide": "player",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 7,
+   "argmaxB": 7,
+   "teacherIdx": 7,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "HERO_09",
+     "targetName": "Anduin Wrynn"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "CS2_181",
+     "targetName": "Injured Blademaster"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "NEW1_020",
+     "targetName": "Wild Pyromancer"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "NEW1_020",
+     "targetName": "Wild Pyromancer"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "CS2_117",
+     "targetName": "Earthen Ring Farseer"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "EX1_007",
+     "targetName": "Acolyte of Pain"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "EX1_414",
+     "sourceName": "Grommash Hellscream",
+     "targetId": "HERO_09",
+     "targetName": "Anduin Wrynn"
+    }
+   ]
+  },
+  {
+   "gid": "classic-paladin-vs-priest-combo-s8801213-greedy-hidden",
+   "turn": 14,
+   "playerSide": "opponent",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 13,
+   "argmaxB": 13,
+   "teacherIdx": 13,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "HERO_04",
+     "targetName": "Uther Lightbringer"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "HERO_09",
+     "targetName": "Anduin Wrynn"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "CS2_088",
+     "targetName": "Guardian of Kings"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "CS2_179",
+     "sourceName": "Sen'jin Shieldmasta",
+     "targetId": "HERO_04",
+     "targetName": "Uther Lightbringer"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "CS2_179",
+     "sourceName": "Sen'jin Shieldmasta",
+     "targetId": "CS2_088",
+     "targetName": "Guardian of Kings"
+    }
+   ]
+  },
+  {
+   "gid": "classic-warrior-control-vs-priest-combo-s8801212-greedy-hidden",
+   "turn": 15,
+   "playerSide": "player",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 27,
+   "argmaxB": 27,
+   "teacherIdx": 27,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "HERO_09",
+     "targetName": "Anduin Wrynn"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "CS2_181",
+     "targetName": "Injured Blademaster"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "NEW1_020",
+     "targetName": "Wild Pyromancer"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "NEW1_020",
+     "targetName": "Wild Pyromancer"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "CS2_117",
+     "targetName": "Earthen Ring Farseer"
+    },
+    {
+     "type": "HERO_ATTACK",
+     "targetId": "EX1_007",
+     "targetName": "Acolyte of Pain"
+    },
+    {
+     "type": "HERO_POWER"
+    }
+   ]
+  },
+  {
+   "gid": "classic-warrior-control-vs-priest-combo-s8801212-greedy-hidden",
+   "turn": 14,
+   "playerSide": "opponent",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 23,
+   "argmaxB": 23,
+   "teacherIdx": 23,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "HERO_01",
+     "targetName": "Garrosh Hellscream"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "HERO_09",
+     "targetName": "Anduin Wrynn"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "CS2_203",
+     "targetName": "Ironbeak Owl"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "CS2_181",
+     "targetName": "Injured Blademaster"
+    },
+    {
+     "type": "HERO_POWER",
+     "targetId": "CS2_117",
+     "targetName": "Earthen Ring Farseer"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "CS2_117",
+     "sourceName": "Earthen Ring Farseer",
+     "targetId": "HERO_01",
+     "targetName": "Garrosh Hellscream"
+    },
+    {
+     "type": "MINION_ATTACK",
+     "sourceId": "CS2_117",
+     "sourceName": "Earthen Ring Farseer",
+     "targetId": "CS2_203",
+     "targetName": "Ironbeak Owl"
+    }
+   ]
+  },
+  {
+   "gid": "classic-warrior-control-vs-priest-s8801190-greedy-hidden",
+   "turn": 2,
+   "playerSide": "opponent",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 1,
+   "argmaxB": 1,
+   "teacherIdx": 1,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "GAME_005",
+     "sourceName": "The Coin"
+    }
+   ]
+  },
+  {
+   "gid": "classic-paladin-control-vs-paladin-s8801184-greedy-hidden",
+   "turn": 12,
+   "playerSide": "opponent",
+   "arrayWorst": 1.0,
+   "logitMaxAbsDiff": 0.0,
+   "argmaxA": 1,
+   "argmaxB": 1,
+   "teacherIdx": 1,
+   "actions": [
+    {
+     "type": "END_TURN"
+    },
+    {
+     "type": "HERO_POWER"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "EX1_360",
+     "sourceName": "Humility",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "EX1_360",
+     "sourceName": "Humility",
+     "targetId": "CS2_200",
+     "targetName": "Boulderfist Ogre"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "EX1_371",
+     "sourceName": "Hand of Protection",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "EX1_371",
+     "sourceName": "Hand of Protection",
+     "targetId": "CS2_200",
+     "targetName": "Boulderfist Ogre"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "EX1_371",
+     "sourceName": "Hand of Protection",
+     "targetId": "CS2_179",
+     "targetName": "Sen'jin Shieldmasta"
+    },
+    {
+     "type": "PLAY_CARD",
+     "sourceId": "EX1_371",
+     "sourceName": "Hand of Protection",
+     "targetId": "CS2_200",
+     "targetName": "Boulderfist Ogre"
+    }
+   ]
+  }
+ ]
+}

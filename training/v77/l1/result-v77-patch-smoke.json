@@ -1,0 +1,150 @@
+{
+  "schema": "v77-l1-result/1",
+  "generatedAt": "2026-12-21T03:18:38.205Z",
+  "weights": {
+    "file": "training/v77/weights-v77-full-best.pt",
+    "tag": "v77-patch-smoke",
+    "source": "命令行 --weights 指定"
+  },
+  "protocol": {
+    "hiddenInfo": true,
+    "sideSwap": "每套牌 g1 网络先手 / g2 网络后手",
+    "seedBase": 771101,
+    "gamesPerDeck": 1,
+    "opponents": {
+      "net": "v77-patch-smoke",
+      "anchor": "v65-anchor (expert.quickPolicyAction)"
+    }
+  },
+  "decks": {
+    "total": 4,
+    "subsetIndex": 0,
+    "subsetSize": 0,
+    "deckIds": [
+      "ladder_wild_quest-druid",
+      "ladder_wild_quest-warlock",
+      "ext_npc_npc-warrior-egg",
+      "hist_053"
+    ]
+  },
+  "games": {
+    "valid": 8,
+    "wins": 4,
+    "losses": 4,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 489,
+    "netFirst": 4,
+    "netSecond": 4
+  },
+  "winrate": 0.5,
+  "wilson95": {
+    "winrate": 0.5,
+    "lower": 0.2152,
+    "upper": 0.7848,
+    "n": 8,
+    "wins": 4
+  },
+  "pairedBootstrap95": {
+    "meanDelta": 0,
+    "ci95": [
+      -0.75,
+      0.75
+    ],
+    "n": 8,
+    "B": 2000
+  },
+  "signTest": {
+    "pos": 4,
+    "neg": 4,
+    "tie": 0,
+    "n": 8,
+    "pTwoSided": 1
+  },
+  "sideSplit": {
+    "first": {
+      "n": 4,
+      "score": 2,
+      "winrate": 0.5
+    },
+    "second": {
+      "n": 4,
+      "score": 2,
+      "winrate": 0.5
+    }
+  },
+  "byHero": {
+    "warlock": {
+      "n": 2,
+      "score": 0,
+      "winrate": 0
+    },
+    "druid": {
+      "n": 2,
+      "score": 2,
+      "winrate": 1
+    },
+    "warrior": {
+      "n": 2,
+      "score": 0,
+      "winrate": 0
+    },
+    "priest": {
+      "n": 2,
+      "score": 2,
+      "winrate": 1
+    }
+  },
+  "byDeck": [
+    {
+      "id": "ladder_wild_quest-warlock",
+      "heroId": "warlock",
+      "n": 2,
+      "score": 0,
+      "winrate": 0
+    },
+    {
+      "id": "ladder_wild_quest-druid",
+      "heroId": "druid",
+      "n": 2,
+      "score": 2,
+      "winrate": 1
+    },
+    {
+      "id": "ext_npc_npc-warrior-egg",
+      "heroId": "warrior",
+      "n": 2,
+      "score": 0,
+      "winrate": 0
+    },
+    {
+      "id": "hist_053",
+      "heroId": "priest",
+      "n": 2,
+      "score": 2,
+      "winrate": 1
+    }
+  ],
+  "gate": {
+    "passPoint": 0.55,
+    "passLower": 0.5,
+    "decision": "hold",
+    "reason": "CI 跨阈值：胜率 50.00%，Wilson [0.2152, 0.7848]，样本不足或优势不显著",
+    "thresholds": {
+      "targetWinrate": 0.55,
+      "wilsonLower": 0.5
+    }
+  },
+  "timing": {
+    "wallSec": 26.1,
+    "concurrency": 2,
+    "decisions": 252,
+    "avgDecisionMs": 204.8,
+    "maxDecisionMs": 20561,
+    "note": "L1 对手为锚点启发式，未调用 mcts/强搜索；不存在 15 分钟搜索卡死路径。"
+  },
+  "knownLimitations": [
+    "V77 权重训练于 HsSim(SabberStone) hidden greedy 观测；本评测在 JS 引擎内对局，规则实现存在口径差，卡 ID/特征尽量对齐，残余分布差需在报告标注。",
+    "对手手牌仅张数；网络未见对手手牌内容（隐藏信息合规）。"
+  ]
+}

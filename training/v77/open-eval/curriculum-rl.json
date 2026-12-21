@@ -1,0 +1,140 @@
+{
+  "schema": "v77-curriculum-rl/1",
+  "generatedAt": "2026-12-21T02:55:00+00:00",
+  "source": "training/v77/open-eval/curriculum.json; training/v77/open-eval/summary.json; training/strength/elo-round-3.json",
+  "basis": "round-3 扩样：14m-v3best 对 6 个内建对手各 1024 局（16 套牌 × 32 局/牌组 × 双向换边，Wilson 95%CI，0 失败）。Elo 锚 random=1000，K=32。",
+  "opponentWeakness": [
+    {
+      "id": "uct-strong",
+      "tier": "hard",
+      "winrate14m": 0.3301,
+      "eloRound3": 1412,
+      "note": "本批最强对手与模型最大短板；后手胜率 0.3164。"
+    },
+    {
+      "id": "score",
+      "tier": "mid",
+      "winrate14m": 0.4297,
+      "eloRound3": 1338,
+      "note": "后手胜率 0.3877，中后期判断偏弱。"
+    },
+    {
+      "id": "greedy",
+      "tier": "mid",
+      "winrate14m": 0.4551,
+      "eloRound3": 1320,
+      "note": "后手胜率 0.4395，基础交换与场面交换处理偏弱。"
+    },
+    {
+      "id": "lookahead",
+      "tier": "parity",
+      "winrate14m": 0.4961,
+      "eloRound3": 1292,
+      "note": "小样本曾判占优，扩样后为持平；按均衡对手处理。"
+    },
+    {
+      "id": "mcts",
+      "tier": "strong-for-us",
+      "winrate14m": 0.6035,
+      "eloRound3": 1216,
+      "note": "模型占优，维持少量对照以防过拟合。"
+    },
+    {
+      "id": "random",
+      "tier": "strong-for-us",
+      "winrate14m": 0.8413,
+      "eloRound3": 1000,
+      "note": "仅 A 阶段兜底；B/C 阶段权重 0。"
+    }
+  ],
+  "weaknessTilt": {
+    "policy": "在 round-3 基线配比之上叠加弱项倾斜：不对基线配比做替换，只通过过采样倍数、模仿轨迹权重与结果奖励配比提升 uct-strong/score/greedy 的暴露与优化信号。",
+    "overSamplingMultiplier": {
+      "uct-strong": 1.6,
+      "score": 1.4,
+      "greedy": 1.3,
+      "lookahead": 1.0,
+      "mcts": 0.8,
+      "random": 0.5
+    },
+    "imitationTrajectory": {
+      "opponents": ["uct-strong", "score", "greedy"],
+      "description": "收集与这些对手对局中的 (公开观测, 合法动作全集, 被选动作) 轨迹，用于行为克隆/模仿预训练与离线校正。",
+      "bcWeight": 0.3,
+      "maxTrajectoryRatio": 0.25,
+      "hiddenInfoCompliance": "轨迹只含公开观测；对手手牌/牌库仅记录张数，不记录内容。",
+      "recordFields": ["turn", "phase", "self", "foe", "legalActions", "chosenActionId", "opponentId", "result"]
+    },
+    "resultReward": {
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": -1.0,
+      "difficultyBonus": {
+        "uct-strong": 0.25,
+        "score": 0.15,
+        "greedy": 0.10
+      },
+      "note": "困难对手获胜在基础胜负奖励外追加难度加成；加成只作用于胜利，不放大失败惩罚。后手对局不额外加权，避免偏向先手策略。"
+    }
+  },
+  "stages": [
+    {
+      "id": "A-基础期",
+      "goal": "规则/场面基础，建立合法动作与交换直觉",
+      "selfPlay": 0.0,
+      "external": {"random": 0.25, "greedy": 0.5, "score": 0.25},
+      "excluded": ["mcts", "lookahead", "uct-strong"],
+      "tiltApplied": false,
+      "note": "冷启动阶段不启用强搜索；random 仅早期兜底。弱项倾斜从 B 阶段起叠加。"
+    },
+    {
+      "id": "B-中期",
+      "goal": "引入外部强对手与自对弈，提升局面判断",
+      "selfPlay": 0.3,
+      "external": {"greedy": 0.2, "score": 0.2, "mcts": 0.15, "lookahead": 0.125, "uct-strong": 0.125},
+      "excluded": ["random"],
+      "tiltApplied": true,
+      "note": "按 weaknessTilt.overSamplingMultiplier 对外部对手加权后再归一化；random=0。"
+    },
+    {
+      "id": "C-后期",
+      "goal": "对外挑战为主，压测稳健性与终局处理",
+      "selfPlay": 0.5,
+      "externalBase": {"greedy": 0.15, "score": 0.2, "mcts": 0.2, "lookahead": 0.225, "uct-strong": 0.225},
+      "excluded": ["random"],
+      "tiltApplied": true,
+      "tiltAdjustedExternal": {
+        "greedy": 0.1598,
+        "score": 0.2295,
+        "mcts": 0.1311,
+        "lookahead": 0.1844,
+        "uct-strong": 0.2951
+      },
+      "note": "50% 自对弈 + 50% 外部对手；externalBase 为 round-3 基线，tiltAdjustedExternal 为过采样倍数归一化后的 C 阶段外部配比。"
+    }
+  ],
+  "consumption": {
+    "opponentSelection": "每个训练回合先按当前阶段 selfPlay 比例抽取自对弈，否则按 external（或 tiltAdjustedExternal）权重抽取对手；权重在同一阶段内归一化。",
+    "imitationOffline": "behavior cloning / 离线校正分支读取 imitationTrajectory.recordFields 落盘的轨迹；bcWeight 为模仿损失在总损失中的配比，maxTrajectoryRatio 限制单批轨迹占比。",
+    "reward": "环境返回回合结果后，按 resultReward 计算：基础胜负分 + difficultyBonus（仅胜利且对手在难度表内）。",
+    "hiddenInfo": "所有进入策略/价值网络的状态必须来自公开观测；禁止读取对手手牌内容、牌库内容或隐藏选牌。"
+  },
+  "openSourceBridge": {
+    "SabberStone-Modern": {
+      "status": "oracle-sidecar-compiled-smoke",
+      "evidence": "隔离目录 .tmp/opensource-v77/modern-oracle（C# .NET 8 侧车，引用 Modern Core/BasicAI/Silverfish/Console）；便携 SDK .tmp/dotnet-sdk 10.0.402 编译 0 错误；stdin/stdout JSONL 协议跑通一局完整对局（62 决策，outcome completed，WinnerPlayerId=2，stderr 空）。",
+      "remaining": "尚未接入 KAMIDAI 评测/训练主循环；AGPL 产物仅留 .tmp，不并入 Web/APK 发布树。"
+    },
+    "TavernLab-HSsim": {
+      "status": "bridge-mapped-one-match",
+      "evidence": "映射模块 .tmp/opensource-v77/tavern_bridge.py（Fireplace 观测 ↔ SoloStone 侧车 req，含 entity-id→card-id 索引）；无头驱动 tavern_headless.py 完成一局 heuristic(seat0) vs 14M 权重(seat1)，58 决策，ended=true，KAMIDAI 侧 0 桥接错误；另完成 heuristic vs mcts 73 决策对照局。",
+      "remaining": "奥秘/亡语/buff/复制/光环等规则差异尚未逐张校准；CHOOSE/MULLIGAN 选项编码与 played 历史仍是表面缺口；跨引擎胜率不能与自研引擎直接相减。"
+    }
+  },
+  "caveats": [
+    "对局在自研 JS 引擎内；与 HsSim(SabberStone)/Fireplace 规则口径差未消除。",
+    "第三方开源权重模型未接入：Modern 无随仓 NN 权重；Fireplace 内建 heuristic/radical/mcts 非第三方权重。",
+    "未跑对手-对手全矩阵；heuristic-heuristic 仅经 H2H 间接进入 Elo。",
+    "14m v3-best 为在途训练快照；acceptedRef 更新后须按本配置重跑 matchup 并追加 Elo 榜。"
+  ]
+}

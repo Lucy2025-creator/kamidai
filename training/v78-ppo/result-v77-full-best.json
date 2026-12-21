@@ -1,0 +1,478 @@
+{
+  "schema": "v78-v77net-result/1",
+  "generatedAt": "2026-12-21T06:59:49.039Z",
+  "weights": {
+    "file": "D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v77-full-best.pt",
+    "tag": "v77-full-best",
+    "source": "V77Net best 权重（侧车只读推理）"
+  },
+  "protocol": {
+    "hiddenInfo": true,
+    "sideSwap": "每套牌 g1 网络执 player / g2 网络执 enemy",
+    "seedBase": 781101,
+    "gamesPerDeck": 3,
+    "workers": 2,
+    "device": "cpu",
+    "sidecar": "training/v78-ppo/v77_sidecar.py（只读复用 v77 模型/编码）",
+    "note": "对手手牌仅张数；网络未见对手手牌内容；不读取 truth。"
+  },
+  "opponents": {
+    "score": {
+      "games": 96,
+      "wins": 40,
+      "losses": 56,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 5263,
+      "bridgeErrors": 0,
+      "winrate": 0.4167,
+      "wilson95": {
+        "winrate": 0.4167,
+        "lower": 0.3231,
+        "upper": 0.5166,
+        "n": 96,
+        "wins": 40
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.1667,
+        "ci95": [
+          -0.375,
+          0.0208
+        ],
+        "n": 96,
+        "B": 2000
+      },
+      "signTest": {
+        "pos": 40,
+        "neg": 56,
+        "tie": 0,
+        "n": 96,
+        "pTwoSided": 0.1025
+      },
+      "byDeck": [
+        {
+          "id": "ladder_wild_quest-warlock",
+          "heroId": "warlock",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_wild_quest-druid",
+          "heroId": "druid",
+          "n": 6,
+          "score": 1,
+          "winrate": 0.1667
+        },
+        {
+          "id": "ext_npc_npc-warrior-egg",
+          "heroId": "warrior",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "hist_053",
+          "heroId": "priest",
+          "n": 6,
+          "score": 5,
+          "winrate": 0.8333
+        },
+        {
+          "id": "solo_7",
+          "heroId": "mage",
+          "n": 6,
+          "score": 4,
+          "winrate": 0.6667
+        },
+        {
+          "id": "ladder_standard_ramp-cthun-druid-2",
+          "heroId": "druid",
+          "n": 6,
+          "score": 1,
+          "winrate": 0.1667
+        },
+        {
+          "id": "starter_demonhunter",
+          "heroId": "demonhunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_wild_tony-druid",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_beast-chef-druid-2",
+          "heroId": "druid",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "pro_002",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "pro_006",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_wild_small-beast-hunter",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_standard_nzoth-mech-hunter",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 4,
+          "winrate": 0.6667
+        },
+        {
+          "id": "starter_hunter",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "ext_npc_npc-hunter-quest",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 1,
+          "winrate": 0.1667
+        },
+        {
+          "id": "ext_casual_npc-casual-beast-stampede",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        }
+      ]
+    },
+    "greedy": {
+      "games": 96,
+      "wins": 41,
+      "losses": 55,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 5686,
+      "bridgeErrors": 0,
+      "winrate": 0.4271,
+      "wilson95": {
+        "winrate": 0.4271,
+        "lower": 0.3328,
+        "upper": 0.527,
+        "n": 96,
+        "wins": 41
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.1458,
+        "ci95": [
+          -0.3542,
+          0.0625
+        ],
+        "n": 96,
+        "B": 2000
+      },
+      "signTest": {
+        "pos": 41,
+        "neg": 55,
+        "tie": 0,
+        "n": 96,
+        "pTwoSided": 0.153
+      },
+      "byDeck": [
+        {
+          "id": "ladder_wild_quest-druid",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_wild_quest-warlock",
+          "heroId": "warlock",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ext_npc_npc-warrior-egg",
+          "heroId": "warrior",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "hist_053",
+          "heroId": "priest",
+          "n": 6,
+          "score": 5,
+          "winrate": 0.8333
+        },
+        {
+          "id": "solo_7",
+          "heroId": "mage",
+          "n": 6,
+          "score": 5,
+          "winrate": 0.8333
+        },
+        {
+          "id": "starter_demonhunter",
+          "heroId": "demonhunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_standard_ramp-cthun-druid-2",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_wild_tony-druid",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_beast-chef-druid-2",
+          "heroId": "druid",
+          "n": 6,
+          "score": 5,
+          "winrate": 0.8333
+        },
+        {
+          "id": "pro_002",
+          "heroId": "druid",
+          "n": 6,
+          "score": 1,
+          "winrate": 0.1667
+        },
+        {
+          "id": "pro_006",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_nzoth-mech-hunter",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_wild_small-beast-hunter",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 5,
+          "winrate": 0.8333
+        },
+        {
+          "id": "starter_hunter",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "ext_npc_npc-hunter-quest",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 2,
+          "winrate": 0.3333
+        },
+        {
+          "id": "ext_casual_npc-casual-beast-stampede",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        }
+      ]
+    },
+    "uct-strong": {
+      "games": 96,
+      "wins": 50,
+      "losses": 46,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 5297,
+      "bridgeErrors": 0,
+      "winrate": 0.5208,
+      "wilson95": {
+        "winrate": 0.5208,
+        "lower": 0.422,
+        "upper": 0.618,
+        "n": 96,
+        "wins": 50
+      },
+      "pairedBootstrap95": {
+        "meanDelta": 0.0417,
+        "ci95": [
+          -0.1458,
+          0.2292
+        ],
+        "n": 96,
+        "B": 2000
+      },
+      "signTest": {
+        "pos": 50,
+        "neg": 46,
+        "tie": 0,
+        "n": 96,
+        "pTwoSided": 0.6831
+      },
+      "byDeck": [
+        {
+          "id": "ladder_wild_quest-druid",
+          "heroId": "druid",
+          "n": 6,
+          "score": 1,
+          "winrate": 0.1667
+        },
+        {
+          "id": "ladder_wild_quest-warlock",
+          "heroId": "warlock",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ext_npc_npc-warrior-egg",
+          "heroId": "warrior",
+          "n": 6,
+          "score": 1,
+          "winrate": 0.1667
+        },
+        {
+          "id": "hist_053",
+          "heroId": "priest",
+          "n": 6,
+          "score": 4,
+          "winrate": 0.6667
+        },
+        {
+          "id": "solo_7",
+          "heroId": "mage",
+          "n": 6,
+          "score": 4,
+          "winrate": 0.6667
+        },
+        {
+          "id": "ladder_standard_ramp-cthun-druid-2",
+          "heroId": "druid",
+          "n": 6,
+          "score": 3,
+          "winrate": 0.5
+        },
+        {
+          "id": "starter_demonhunter",
+          "heroId": "demonhunter",
+          "n": 6,
+          "score": 5,
+          "winrate": 0.8333
+        },
+        {
+          "id": "ladder_wild_tony-druid",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_beast-chef-druid-2",
+          "heroId": "druid",
+          "n": 6,
+          "score": 4,
+          "winrate": 0.6667
+        },
+        {
+          "id": "pro_002",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "pro_006",
+          "heroId": "druid",
+          "n": 6,
+          "score": 0,
+          "winrate": 0
+        },
+        {
+          "id": "ladder_standard_nzoth-mech-hunter",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "ladder_wild_small-beast-hunter",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "starter_hunter",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "ext_npc_npc-hunter-quest",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 6,
+          "winrate": 1
+        },
+        {
+          "id": "ext_casual_npc-casual-beast-stampede",
+          "heroId": "hunter",
+          "n": 6,
+          "score": 4,
+          "winrate": 0.6667
+        }
+      ]
+    }
+  },
+  "audit": {
+    "opponentHandLeak": 0,
+    "decisions": 8338,
+    "checked": 8338
+  },
+  "timing": {
+    "wallSec": 2012.2,
+    "decisions": 8338,
+    "avgDecisionMs": 470.25,
+    "maxDecisionMs": 3822
+  },
+  "trajectoryDump": "D:\\DSH\\Future\\kamidai\\training\\v78-ppo\\trajectories.jsonl",
+  "knownLimitations": [
+    "V77 权重训练于 HsSim hidden greedy 观测；本评测在 JS 引擎内对局，规则实现存在口径差，卡 ID/特征尽量对齐，残余分布差需在报告标注。",
+    "侧车只推理不训练；本轮未改写任何 V77 权重。"
+  ]
+}

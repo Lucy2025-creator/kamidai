@@ -1,0 +1,60 @@
+{
+ "tag": "iter4-smoke",
+ "params": 11116836,
+ "initCheckpoint": "training\\v77\\hp-train\\checkpoints\\weights-iter3-best.pt",
+ "episodes": 120,
+ "steps": 2462,
+ "files": [
+  ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-hist_053.jsonl.rl.jsonl",
+  ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-hist_053.jsonl.rl.jsonl",
+  ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-hist_053.jsonl.rl.jsonl",
+  ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-hist_053.jsonl.rl.jsonl",
+  ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-collect-hist_053.jsonl.rl.jsonl",
+  ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-hist_053.jsonl.rl.jsonl"
+ ],
+ "daggerExamples": 400,
+ "daggerFiles": [
+  "training\\v77\\hp-train\\data\\dagger-iter3.jsonl"
+ ],
+ "daggerCoef": 0.5,
+ "daggerValueCoef": 0.3,
+ "wins": 1,
+ "losses": 119,
+ "draws": 0,
+ "winrate": 0.0083,
+ "rewardMean": 0.0004,
+ "healthDiffMean": -0.6266,
+ "valueMean": 0.0001,
+ "gamma": 0.99,
+ "lam": 0.95,
+ "clip": 0.2,
+ "lr": 0.0001,
+ "valueCoef": 0.5,
+ "entCoef": 0.01,
+ "bcCoef": 0.5,
+ "klRefCoef": 0.05,
+ "shapeCoef": 0.3,
+ "boardCoef": 0.15,
+ "pressureCoef": 0.1,
+ "epochs": 1,
+ "batch": 16,
+ "device": "cpu",
+ "curve": [
+  {
+   "epoch": 1,
+   "steps": 3,
+   "policyLoss": 0.0004,
+   "valueLoss": 0.0,
+   "entropy": 0.03,
+   "bcLoss": 0.0152,
+   "klRef": 0.0001,
+   "daggerCe": 0.0153,
+   "daggerKl": 0.0053,
+   "daggerValue": 0.0022,
+   "loss": 0.0174
+  }
+ ],
+ "wallSeconds": 23.0,
+ "checkpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-iter4-smoke-best.pt",
+ "note": "HP 闭环 PPO+DAgger；输入仅公开 obs，不含对手隐藏手牌/牌库/奥秘身份。HP 第三方 AGPL 源码/权重不并入发布产物。"
+}

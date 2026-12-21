@@ -1,0 +1,93 @@
+{
+ "tag": "v78-full",
+ "params": 11116836,
+ "files": 234,
+ "totalExamplesApprox": 10227843,
+ "gamesApprox": 175500,
+ "valShards": [
+  0,
+  47,
+  93,
+  140,
+  186,
+  233
+ ],
+ "epochs": 2,
+ "startEpoch": 1,
+ "batch": 512,
+ "lr": 0.0002,
+ "wd": 0.0001,
+ "dropout": 0.1,
+ "valueWeight": 0.5,
+ "deckWeight": 0.2,
+ "bagWeight": 0.1,
+ "labelSmooth": 0.0,
+ "gradClip": 1.0,
+ "device": "cuda",
+ "curve": [
+  {
+   "epoch": 1,
+   "epochLr": 0.0002,
+   "sec": 3333.6,
+   "samplesSeen": 8130560,
+   "samplesPerSec": 2439.0,
+   "trainLoss": 0.563,
+   "trainNLL": 0.3548,
+   "trainValueLoss": 0.4132,
+   "trainTypeCE": 0.0204,
+   "trainTypeTop1": 0.9939,
+   "val": {
+    "n": 55458,
+    "CE": 0.344,
+    "top1": 0.9854,
+    "typeCE": 0.0127,
+    "typeTop1": 0.9958,
+    "valueLogloss": 0.4448,
+    "deckAcc": 1.0,
+    "bagBCE": 0.002
+   },
+   "peakAllocMB": 4457.8,
+   "rssMB": 223.4
+  },
+  {
+   "epoch": 2,
+   "epochLr": 2e-05,
+   "sec": 2696.5,
+   "samplesSeen": 8130560,
+   "samplesPerSec": 3015.2,
+   "trainLoss": 0.5353,
+   "trainNLL": 0.3279,
+   "trainValueLoss": 0.4144,
+   "trainTypeCE": 0.0059,
+   "trainTypeTop1": 0.9979,
+   "val": {
+    "n": 55458,
+    "CE": 0.328,
+    "top1": 0.9916,
+    "typeCE": 0.0052,
+    "typeTop1": 0.998,
+    "valueLogloss": 0.4181,
+    "deckAcc": 1.0,
+    "bagBCE": 0.0018
+   },
+   "peakAllocMB": 4457.8,
+   "rssMB": 230.8
+  }
+ ],
+ "best": {
+  "epoch": 2,
+  "score": 0.53705,
+  "n": 55458,
+  "CE": 0.328,
+  "top1": 0.9916,
+  "typeCE": 0.0052,
+  "typeTop1": 0.998,
+  "valueLogloss": 0.4181,
+  "deckAcc": 1.0,
+  "bagBCE": 0.0018
+ },
+ "note": "v7.7 v2 表征；val 按 gameId 哈希整局 holdout；输入仅公开 obs（己方手牌+双方公开场面+合法动作+胜负），不含对手隐藏手牌/牌库/奥秘/truth。",
+ "noImp": 0,
+ "done": true,
+ "updatedAt": "2026-12-21 16:46:53"
+}

@@ -24,7 +24,94 @@
  "labelSmooth": 0.0,
  "gradClip": 1.0,
  "device": "cuda",
- "curve": [],
- "best": null,
- "note": "v7.7 v2 表征；val 按 gameId 哈希整局 holdout；输入仅公开 obs（己方手牌+双方公开场面+合法动作+胜负），不含对手隐藏手牌/牌库/奥秘/truth。"
+ "curve": [
+  {
+   "epoch": 1,
+   "epochLr": 0.0002,
+   "sec": 5671.6,
+   "samplesSeen": 8130560,
+   "samplesPerSec": 1433.6,
+   "trainLoss": 0.6113,
+   "trainNLL": 0.3994,
+   "trainValueLoss": 0.4198,
+   "trainTypeCE": 0.0354,
+   "trainTypeTop1": 0.9873,
+   "val": {
+    "n": 55458,
+    "CE": 0.3618,
+    "top1": 0.9806,
+    "typeCE": 0.0174,
+    "typeTop1": 0.9942,
+    "valueLogloss": 0.475,
+    "deckAcc": 1.0,
+    "bagBCE": 0.0022
+   },
+   "peakAllocMB": 4406.8,
+   "rssMB": 0.0
+  },
+  {
+   "epoch": 2,
+   "epochLr": 0.00011,
+   "sec": 3304.0,
+   "samplesSeen": 8130560,
+   "samplesPerSec": 2460.8,
+   "trainLoss": 0.5436,
+   "trainNLL": 0.3446,
+   "trainValueLoss": 0.3977,
+   "trainTypeCE": 0.0125,
+   "trainTypeTop1": 0.9956,
+   "val": {
+    "n": 55458,
+    "CE": 0.3401,
+    "top1": 0.988,
+    "typeCE": 0.0104,
+    "typeTop1": 0.9965,
+    "valueLogloss": 0.4474,
+    "deckAcc": 0.9999,
+    "bagBCE": 0.002
+   },
+   "peakAllocMB": 4406.8,
+   "rssMB": 413.5
+  },
+  {
+   "epoch": 3,
+   "epochLr": 2e-05,
+   "sec": 3478.3,
+   "samplesSeen": 8130560,
+   "samplesPerSec": 2337.5,
+   "trainLoss": 0.5364,
+   "trainNLL": 0.3302,
+   "trainValueLoss": 0.412,
+   "trainTypeCE": 0.0064,
+   "trainTypeTop1": 0.9977,
+   "val": {
+    "n": 55458,
+    "CE": 0.3305,
+    "top1": 0.9909,
+    "typeCE": 0.0063,
+    "typeTop1": 0.9979,
+    "valueLogloss": 0.4123,
+    "deckAcc": 1.0,
+    "bagBCE": 0.0018
+   },
+   "peakAllocMB": 4406.8,
+   "rssMB": 415.1
+  }
+ ],
+ "best": {
+  "epoch": 3,
+  "score": 0.53665,
+  "n": 55458,
+  "CE": 0.3305,
+  "top1": 0.9909,
+  "typeCE": 0.0063,
+  "typeTop1": 0.9979,
+  "valueLogloss": 0.4123,
+  "deckAcc": 1.0,
+  "bagBCE": 0.0018
+ },
+ "note": "v7.7 v2 表征；val 按 gameId 哈希整局 holdout；输入仅公开 obs（己方手牌+双方公开场面+合法动作+胜负），不含对手隐藏手牌/牌库/奥秘/truth。",
+ "noImp": 0,
+ "done": true,
+ "updatedAt": "2026-12-21 10:13:03"
 }

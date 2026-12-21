@@ -26,7 +26,7 @@ import torch.nn.functional as F
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from training.v77.dataset import load_shard, make_batch, type_metrics, split_by_gid
-from training.v77.model_v77 import V77Net, count_params
+from training.v77.model_v77 import V77Net, count_params, load_compatible
 
 V77_DIR = Path(__file__).resolve().parent
 DATA_DIR = V77_DIR / "data-v2"
@@ -111,6 +111,8 @@ def main():
     ap.add_argument("--deck-weight", type=float, default=0.2)
     ap.add_argument("--bag-weight", type=float, default=0.1)
     ap.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
+    ap.add_argument("--data-dir", default="", help="训练分片目录（默认 data-v2；v7.8 用 data-v3）")
+    ap.add_argument("--init-ckpt", default="", help="旧 checkpoint 按形状兼容加载（加宽层跳过）")
     ap.add_argument("--warmup", type=int, default=200)
     ap.add_argument("--log-every", type=int, default=200)
     a = ap.parse_args()
@@ -119,7 +121,8 @@ def main():
     device = torch.device(a.device)
     torch.set_num_threads(4)
 
-    files = sorted(DATA_DIR.glob("*.npz"))
+    data_dir = Path(a.data_dir) if a.data_dir else DATA_DIR
+    files = sorted(data_dir.glob("*.npz"))
 
     def _valid(p: Path) -> bool:
         try:
@@ -137,7 +140,7 @@ def main():
         files = files[:a.max_files]
     nf = len(files)
     if nf == 0:
-        raise SystemExit(f"[v77] 无数据分片于 {DATA_DIR}，请先运行 build_data_v2.py")
+        raise SystemExit(f"[v77] 无数据分片于 {data_dir}，请先运行 build_data_v2.py")
 
     if a.val_shards >= nf:
         val_shards = list(range(nf))
@@ -150,6 +153,13 @@ def main():
     n_decks = len(vocab["classes"])
     model = V77Net(vocab, n_decks, dropout=a.dropout).to(device)
     npar = count_params(model)
+    init_report = None
+    if a.init_ckpt and Path(a.init_ckpt).exists():
+        ck = torch.load(a.init_ckpt, map_location=device, weights_only=False)
+        init_report = load_compatible(model, ck.get("stateDict", ck))
+        print(f"[v77] init-ckpt {a.init_ckpt}: loaded {len(init_report['loaded'])} "
+              f"skipped {len(init_report['skipped'])} missing {len(init_report['missing'])}", flush=True)
+        print(f"[v77] skipped keys: {init_report['skipped'][:12]}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd)
 
     res_path = V77_DIR / f"result-{a.tag}.json"

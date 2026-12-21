@@ -1,0 +1,136 @@
+{
+  "schema": "v77-hp-adapter-dryrun/2",
+  "sourceFiles": [
+    "collect-ext_npc_npc-warrior-egg.jsonl",
+    "collect-hist_053.jsonl",
+    "collect-ladder_wild_quest-druid.jsonl",
+    "collect-ladder_wild_quest-warlock.jsonl",
+    "collect-solo_7.jsonl",
+    "collect-starter_demonhunter.jsonl",
+    "expand-ext_npc_npc-warrior-egg.jsonl",
+    "expand-hist_053.jsonl",
+    "expand-ladder_wild_quest-druid.jsonl",
+    "expand-ladder_wild_quest-warlock.jsonl",
+    "expand-solo_7.jsonl",
+    "expand-starter_demonhunter.jsonl",
+    "host-eval-ext_npc_npc-warrior-egg.jsonl",
+    "host-eval-hist_053.jsonl",
+    "host-eval-ladder_wild_quest-druid.jsonl",
+    "host-eval-ladder_wild_quest-warlock.jsonl",
+    "host-eval-solo_7.jsonl",
+    "host-eval-starter_demonhunter.jsonl",
+    "host-eval-v77-hp-r3-ext_npc_npc-warrior-egg.jsonl",
+    "host-eval-v77-hp-r3-hist_053.jsonl",
+    "host-eval-v77-hp-r3-ladder_wild_quest-druid.jsonl",
+    "host-eval-v77-hp-r3-ladder_wild_quest-warlock.jsonl",
+    "host-eval-v77-hp-r3-solo_7.jsonl",
+    "host-eval-v77-hp-r3-starter_demonhunter.jsonl"
+  ],
+  "repeatSnapshotFilesExcluded": [
+    "host-eval-v77-hp-r3-model-ext_npc_npc-warrior-egg.jsonl",
+    "host-eval-v77-hp-r3-model-hist_053.jsonl",
+    "host-eval-v77-hp-r3-model-ladder_wild_quest-druid.jsonl",
+    "host-eval-v77-hp-r3-model-ladder_wild_quest-warlock.jsonl",
+    "host-eval-v77-hp-r3-model-solo_7.jsonl",
+    "host-eval-v77-hp-r3-model-starter_demonhunter.jsonl",
+    "host-eval-v77-hp-r4-fix-model-ext_npc_npc-warrior-egg.jsonl",
+    "host-eval-v77-hp-r4-fix-model-hist_053.jsonl",
+    "host-eval-v77-hp-r4-fix-model-ladder_wild_quest-druid.jsonl",
+    "host-eval-v77-hp-r4-fix-model-ladder_wild_quest-warlock.jsonl",
+    "host-eval-v77-hp-r4-fix-model-solo_7.jsonl",
+    "host-eval-v77-hp-r4-fix-model-starter_demonhunter.jsonl",
+    "host-eval-v77-hp-r4-latest-model-ext_npc_npc-warrior-egg.jsonl",
+    "host-eval-v77-hp-r4-latest-model-hist_053.jsonl",
+    "host-eval-v77-hp-r4-latest-model-ladder_wild_quest-druid.jsonl",
+    "host-eval-v77-hp-r4-latest-model-ladder_wild_quest-warlock.jsonl",
+    "host-eval-v77-hp-r4-latest-model-solo_7.jsonl",
+    "host-eval-v77-hp-r4-latest-model-starter_demonhunter.jsonl",
+    "host-eval-v77-hp-r4-model-ext_npc_npc-warrior-egg.jsonl",
+    "host-eval-v77-hp-r4-model-hist_053.jsonl",
+    "host-eval-v77-hp-r4-model-ladder_wild_quest-druid.jsonl",
+    "host-eval-v77-hp-r4-model-ladder_wild_quest-warlock.jsonl",
+    "host-eval-v77-hp-r4-model-solo_7.jsonl",
+    "host-eval-v77-hp-r4-model-starter_demonhunter.jsonl"
+  ],
+  "recordedAt": "2026-12-21T03:13:47Z",
+  "stats": {
+    "records": 20184,
+    "encoded": 20157,
+    "skipped": {
+      "failure": 27
+    }
+  },
+  "games": 564,
+  "perDeck": {
+    "ext_npc_npc-warrior-egg": {
+      "rows": 5092,
+      "wins": 1244
+    },
+    "hist_053": {
+      "rows": 1701,
+      "wins": 0
+    },
+    "ladder_wild_quest-druid": {
+      "rows": 4071,
+      "wins": 543
+    },
+    "ladder_wild_quest-warlock": {
+      "rows": 4812,
+      "wins": 677
+    },
+    "solo_7": {
+      "rows": 2012,
+      "wins": 0
+    },
+    "starter_demonhunter": {
+      "rows": 2469,
+      "wins": 53
+    }
+  },
+  "leakage": {
+    "clean": true,
+    "hitCount": 0,
+    "hits": []
+  },
+  "actionLen": {
+    "min": 1,
+    "max": 93,
+    "mean": 10.52
+  },
+  "sampleDims": {
+    "self": {
+      "hp": 30.0,
+      "armor": 0.0,
+      "mana": 1.0,
+      "baseMana": 1.0,
+      "fatigue": 0.0,
+      "handCount": 6.0,
+      "deckCount": 27.0,
+      "secretCount": 0.0,
+      "wAtk": 0.0,
+      "wDur": 0.0,
+      "board": 0,
+      "hand": 6,
+      "played": 0
+    },
+    "foe": {
+      "hp": 30.0,
+      "armor": 0.0,
+      "mana": 1.0,
+      "baseMana": 0.0,
+      "handCount": 4.0,
+      "deckCount": 28.0,
+      "secretCount": 0.0,
+      "wAtk": 0.0,
+      "wDur": 0.0,
+      "board": 0
+    },
+    "actions": 2,
+    "actIdx": 1,
+    "value": 0.0,
+    "foeDeck": "WARRIOR"
+  },
+  "npz": "training\\v77\\data-teacher\\thp_adapter-0.npz",
+  "note": "dry-run 未写 npz/manifest；--write 仅在 clean=true 且编码对齐通过后启用。重复模型快照已排除；规范源记录口径与 HP 自有 build_dataset 对齐；HP 自有目录保持只读。",
+  "elapsedSec": 5.1
+}

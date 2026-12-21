@@ -427,50 +427,427 @@
       `<div class="ra-gate-row"><span>L2 · ${esc(l2.label || '满血 HP 对局门禁')}</span><span class="badge badge-no">${esc(l2.status || 'blocked')}</span><span class="muted">${esc(l2.reason || '')}</span></div>` +
       `<div class="ra-gate-row"><span>L3 · ${esc(l3.label || '理解力 vs HP')}</span><span class="badge badge-no">${esc(l3.status || 'not-started')}</span><span class="muted">${esc(l3.reason || '')}</span></div></div>`;
 
-    // HP 保真等级（replay 一致率）
-    html += '<div class="ra-gate"><div class="ra-gate-head">HP 保真等级 / 重放一致率</div>';
+    // HP 保真 / HP 训练 / 开源 AI 的完整区块由 renderV78 渲染（v7.8 状态卡）
+
+    box.innerHTML = html;
+  }
+
+  function renderV78(data) {
+    const box = $('v78Summary');
+    if (!box) return;
+    const ds = data?.dataset || null;
+    const v77 = data?.v77Training || null;
+    const v77L1 = data?.v77L1 || null;
+    const hpFid = data?.hpFidelity || null;
+    const hpTrain = data?.hpTraining || null;
+    const openAi = data?.openAi || null;
+    const t100 = data?.training100m || null;
+    const loop = data?.loop || null;
+    const v78 = data?.v78Training || null;
+    const v77net = data?.v77net || null;
+    const openSource = data?.openSource || null;
+    let html = '';
+
+    // 数据规模（缩放集 + 教师集，目标 20M）
+    if (ds) {
+      const p = ds.progressPct == null ? null : Math.min(100, ds.progressPct * 100);
+      html += `<div class="dual-row"><div class="dual-head"><span>训练数据规模（缩放集 + 教师集 · 目标 20M）</span><b>${ds.currentExamples == null ? '—' : num(ds.currentExamples)} / ${num(ds.targetExamples)}</b></div>` +
+        `<div class="progress-track"><i style="width:${p == null ? 0 : p.toFixed(2)}%"></i></div>` +
+        `<div class="dual-pipe muted">缩放集 ${num(ds.scalingExamples)} · 教师集 ${num(ds.teacherExamples)}（${num(ds.teacherGames)} 局 / ${num(ds.teacherFiles)} npz） · 缺口 ${num(ds.gapExamples)}${ds.updatedAt ? ' · 更新 ' + esc(ds.updatedAt) : ''}</div></div>`;
+    }
+
+    // V77 全量训练 epoch / val
+    html += '<div class="ra-gate"><div class="ra-gate-head">V77 全量训练（result-v77-full.json + train-v77-full.log）</div>';
+    if (!v77?.available) {
+      html += `<div class="ra-gate-row"><span>未产出（not-available）</span><span class="muted">${esc(v77?.source || 'training/v77/result-v77-full.json')}</span></div>`;
+    } else {
+      const lv = v77.live || {};
+      html += `<div class="ra-gate-row"><span>状态</span><span class="badge ${v77.alive ? 'badge-ok' : 'badge-no'}">${esc(v77.status || '—')}</span><span class="muted">${num(v77.params)} 参数 · ${num(v77.files)} 文件 · ${num(v77.totalExamplesApprox)} 例 / ${num(v77.gamesApprox)} 局</span></div>`;
+      if (lv.lastStep != null) {
+        html += `<div class="ra-gate-row"><span>实时进度</span><span>ep ${lv.lastEpoch} step ${lv.lastStep}/${lv.stepsPerEpoch} · trainLoss=${fmt(lv.loss, 3)} · NLL=${fmt(lv.nll, 3)} · valueLoss=${fmt(lv.valueLoss, 3)} · ${num(lv.samplesPerSec)} s/s · 已用 ${lv.elapsedSec}s</span></div>`;
+      }
+      const curve = Array.isArray(v77.curve) ? v77.curve : [];
+      if (curve.length) {
+        html += '<div class="ra-table"><div class="ra-row head"><span>ep</span><span>val CE</span><span>val Top-1</span><span>type CE/Top1</span><span>val vLL</span></div>';
+        html += curve.map((c) => `<div class="ra-row"><span>${c.epoch}</span><span>${fmt(c.val?.CE, 4)}</span><span>${pct(c.val?.top1)}</span><span>${fmt(c.val?.typeCE, 4)} / ${pct(c.val?.typeTop1)}</span><span>${fmt(c.val?.valueLogloss, 4)}</span></div>`).join('');
+        html += '</div>';
+      } else {
+        html += '<div class="ra-gate-row"><span>val</span><span class="muted">尚无完整 epoch 落盘的 val 指标（训练进行中，不伪造）。</span></div>';
+      }
+      if (v77.note) html += `<div class="ra-gate-row"><span>口径</span><span class="muted">${esc(v77.note)}</span></div>`;
+    }
+    html += '</div>';
+
+    // V77 v78 最终训练（completed）+ v78 L1 门禁 + data-v3 审计
+    html += '<div class="ra-gate"><div class="ra-gate-head">V77 v78 训练（result-v78-full.json · 最终 completed）</div>';
+    if (!v78?.available) {
+      html += `<div class="ra-gate-row"><span>未产出（not-available）</span><span class="muted">${esc(v78?.source || 'training/v77/result-v78-full.json')}</span></div>`;
+    } else {
+      const lv = v78.live || {};
+      html += `<div class="ra-gate-row"><span>状态</span><span class="badge ${v78.running ? 'badge-ok' : 'badge-no'}">${esc(v78.status || '—')}</span><span class="muted">ep ${lv.epoch}/${lv.targetEpoch} · ${num(v78.params)} 参数 · ${num(v78.files)} 文件 · ${num(v78.totalExamplesApprox)} 例 / ${num(v78.gamesApprox)} 局</span></div>`;
+      const curve = Array.isArray(v78.curve) ? v78.curve : [];
+      if (curve.length) {
+        html += '<div class="ra-table"><div class="ra-row head"><span>ep</span><span>val CE</span><span>val Top-1</span><span>type CE/Top1</span><span>val vLL</span></div>';
+        html += curve.map((c) => `<div class="ra-row"><span>${c.epoch}</span><span>${fmt(c.val?.CE, 4)}</span><span>${pct(c.val?.top1)}</span><span>${fmt(c.val?.typeCE, 4)} / ${pct(c.val?.typeTop1)}</span><span>${fmt(c.val?.valueLogloss, 4)}</span></div>`).join('');
+        html += '</div>';
+      }
+      if (v78.best) {
+        html += `<div class="ra-gate-row"><span>best（ep ${v78.best.epoch}）</span><span class="muted">CE ${fmt(v78.best.CE, 4)} · Top-1 ${pct(v78.best.top1)} · typeCE ${fmt(v78.best.typeCE, 4)} · typeTop1 ${pct(v78.best.typeTop1)} · vLL ${fmt(v78.best.valueLogloss, 4)} · score ${fmt(v78.best.score, 5)}</span></div>`;
+      }
+      // v78 L1 门禁
+      const l1v = v78.l1;
+      if (l1v?.available) {
+        const g = l1v.gate || {};
+        const wr = l1v.winrate == null ? '—' : pct(l1v.winrate);
+        const ci = l1v.wilson95?.lower == null ? '—' : `${fmt(l1v.wilson95.lower)}–${fmt(l1v.wilson95.upper)}`;
+        const pb = l1v.pairedBootstrap95;
+        const dci = pb?.ci95?.[0] == null ? '—' : `${fmt(pb.meanDelta)} [${fmt(pb.ci95[0])}, ${fmt(pb.ci95[1])}]`;
+        const side = l1v.sideSplit;
+        html += `<div class="ra-gate-row"><span>v78 L1 门禁</span><span>${num(l1v.games?.wins)}/${num(l1v.games?.losses)} · ${wr} · CI ${ci} · Δ ${dci} · 失败 ${num(l1v.games?.failures)}</span><span class="badge badge-no">${esc(g.decision || '—')}</span></div>`;
+        if (side) html += `<div class="ra-gate-row"><span>先后手</span><span class="muted">先手 ${pct(side.first?.winrate)}（${num(side.first?.score)}/${num(side.first?.n)}）· 后手 ${pct(side.second?.winrate)}（${num(side.second?.score)}/${num(side.second?.n)}）</span></div>`;
+        if (v78.comparison) html += `<div class="ra-gate-row"><span>对照旧 ep3</span><span class="muted">${esc(v78.comparison.note || '')}</span></div>`;
+      } else {
+        html += `<div class="ra-gate-row"><span>v78 L1 门禁</span><span class="muted">未产出（not-available）</span></div>`;
+      }
+      // data-v3 审计
+      const da = v78.dataAudit;
+      if (da) {
+        const al = da.activateLocationAction;
+        html += `<div class="ra-gate-row"><span>data-v3 编码</span><span class="muted">${num(da.shards)} 片 / ${num(da.rows)} 行 / ${num(da.games)} 局 · global ${num(da.globalWidth)} 维 · self/foe OTHER ${num(da.selfOtherPct)}%/${num(da.foeOtherPct)}% · OOV ${num(da.oovTokenCount)} · 武器在场 ${pct(da.weaponRowsPct / 100)} · ACTIVATE_LOCATION ${al && al.zeroShot ? '零样本' : '—'}</span></div>`;
+      }
+      if (v78.rlStage) html += `<div class="ra-gate-row"><span>RL 阶段</span><span class="muted">${esc(v78.rlStage.note || '')}</span></div>`;
+    }
+    html += '</div>';
+
+    // V77 L1 门禁（latest=修复后桥接+ep3 全量；before=修复前全量；subset=320 局参考；smoke=n=8 回归）
+    html += '<div class="ra-gate"><div class="ra-gate-head">V77 L1 门禁（修复后 ep3 全量 vs v6.5 锚点，Wilson 95% CI）</div>';
+    if (!v77L1?.available) {
+      html += `<div class="ra-gate-row"><span>未产出（not-available）</span><span class="muted">${esc(v77L1?.source || 'training/v77/l1/result-v77-patch-full.json')}</span></div>`;
+    } else {
+      const g = v77L1.games || {};
+      const wr = v77L1.winrate == null ? '—' : pct(v77L1.winrate);
+      const ci = v77L1.wilson95?.lower == null ? '—' : `${fmt(v77L1.wilson95.lower)}–${fmt(v77L1.wilson95.upper)}`;
+      const pb = v77L1.pairedBootstrap95?.meanDelta == null ? '—' : `Δ ${fmt(v77L1.pairedBootstrap95.meanDelta, 3)} [${fmt(v77L1.pairedBootstrap95.ci95[0], 3)}, ${fmt(v77L1.pairedBootstrap95.ci95[1], 3)}]`;
+      const pass = v77L1.gate?.decision === 'pass';
+      html += `<div class="ra-gate-row"><span>最新全量（修复后）</span><span>${num(g.wins)}/${num(g.losses)} · ${wr} · CI ${ci}</span><span>${pb}</span><span class="badge ${pass ? 'badge-ok' : 'badge-no'}">${esc(v77L1.gate?.decision || '—')}</span><span class="muted">${esc(v77L1.gate?.reason || '')}</span></div>`;
+      if (v77L1.weights?.tag) html += `<div class="ra-gate-row"><span>权重</span><span class="muted">${esc(v77L1.weights.tag)}</span></div>`;
+      const b4 = v77L1.before;
+      if (b4?.available) {
+        const bw = b4.winrate == null ? '—' : pct(b4.winrate);
+        const bci = b4.wilson95?.lower == null ? '—' : `${fmt(b4.wilson95.lower)}–${fmt(b4.wilson95.upper)}`;
+        const bpb = b4.pairedBootstrap95?.meanDelta == null ? '—' : `Δ ${fmt(b4.pairedBootstrap95.meanDelta, 3)} [${fmt(b4.pairedBootstrap95.ci95[0], 3)}, ${fmt(b4.pairedBootstrap95.ci95[1], 3)}]`;
+        html += `<div class="ra-gate-row"><span>修复前全量（保留对照）</span><span>${num(b4.games.wins)}/${num(b4.games.losses)} · ${bw} · CI ${bci}</span><span>${bpb}</span><span class="badge badge-no">${esc(b4.gate?.decision || '—')}</span></div>`;
+      }
+      const sub = v77L1.subset;
+      if (sub?.available) {
+        const sw = sub.winrate == null ? '—' : pct(sub.winrate);
+        const sci = sub.wilson95?.lower == null ? '—' : `${fmt(sub.wilson95.lower)}–${fmt(sub.wilson95.upper)}`;
+        html += `<div class="ra-gate-row"><span>20 套 320 局子集（参考）</span><span>${num(sub.wins)}/${num(sub.losses)} · ${sw} · CI ${sci}</span><span class="badge badge-no">偏斜/混淆</span><span class="muted">${esc(sub.note || '')}</span></div>`;
+      }
+      const smk = v77L1.smoke;
+      if (smk?.available) {
+        const sw = smk.winrate == null ? '—' : pct(smk.winrate);
+        const sci = smk.wilson95?.lower == null ? '—' : `${fmt(smk.wilson95.lower)}–${fmt(smk.wilson95.upper)}`;
+        html += `<div class="ra-gate-row"><span>n=8 链路回归 smoke</span><span>${num(smk.wins)}/${num(smk.losses)} · ${sw} · CI ${sci}</span><span class="badge badge-no">hold</span><span class="muted">${esc(smk.note || '')}</span></div>`;
+      }
+    }
+    html += '</div>';
+
+    // HP 保真目标 A
+    html += '<div class="ra-gate"><div class="ra-gate-head">HP 保真等级 / 重放一致率（目标 A）</div>';
     if (!hpFid?.available) {
       html += `<div class="ra-gate-row"><span>未产出（not-available）</span><span class="muted">${esc(hpFid?.source || 'training/v77/hp-fidelity/summary.json')}</span></div>`;
     } else {
       const rc = hpFid.replayConsistency == null ? '—' : pct(hpFid.replayConsistency);
-      html += `<div class="ra-gate-row"><span>等级</span><span>${esc(hpFid.grade || '—')}</span></div>` +
-        `<div class="ra-gate-row"><span>重放一致率</span><span>${rc}</span></div>` +
-        `<div class="ra-gate-row"><span>夹具 / 失败</span><span>${num(hpFid.fixtures)} / ${num(hpFid.failures)}</span></div>` +
+      const meets = hpFid.meetsTarget == null ? '—' : (hpFid.meetsTarget ? '已达 A' : '未达 A');
+      html += `<div class="ra-gate-row"><span>等级</span><span>${esc(hpFid.grade || '—')} / 目标 ${esc(hpFid.targetGrade || 'A')}</span><span class="badge ${hpFid.meetsTarget ? 'badge-ok' : 'badge-no'}">${meets}</span></div>` +
+        `<div class="ra-gate-row"><span>全通道一致率</span><span>${rc}（A 门槛 90%）</span></div>`;
+      if (hpFid.reachableCeilingPct != null) {
+        const cond = hpFid.cleanConditionalAgreePct == null ? '—' : pct(hpFid.cleanConditionalAgreePct);
+        html += `<div class="ra-gate-row"><span>协议合规可达天花板</span><span>${pct(hpFid.reachableCeilingPct)}（条件一致率 ${cond}，A 门槛 90%；两口径分离，禁止混用）</span><span class="badge badge-no">A 不可达</span></div>`;
+      }
+        `<div class="ra-gate-row"><span>夹具 / 失败 / fallback</span><span>${num(hpFid.fixtures)} / ${num(hpFid.failures)} / ${num(hpFid.fallbackCount)}</span></div>` +
+        `<div class="ra-gate-row"><span>步数 / 动作</span><span>${num(hpFid.steps)} / ${num(hpFid.actions)}</span></div>` +
+        `<div class="ra-gate-row"><span>待消除阻塞</span><span class="muted">${Array.isArray(hpFid.blockers) ? hpFid.blockers.length : 0} 条</span></div>` +
         `<div class="ra-gate-row"><span>更新</span><span class="muted">${esc(hpFid.updatedAt || '—')}</span></div>`;
+      const sm = hpFid.hostRuntimeSmoke;
+      if (sm?.available) {
+        html += `<div class="ra-gate-row"><span>C# 运行时冒烟</span><span>${num(sm.wins)}/${num(sm.losses)} 局 · exit ${num(sm.exitCode)} · HP 决策 ${num(sm.hpDecisions)} · HP 失败 ${num(sm.hpFailures)} · 编译错误 ${num(sm.compileErrors)} · 墙钟 ${fmt(sm.wallSeconds, 2)}s</span><span class="badge badge-no">小样本</span></div>`;
+      }
+      const oldRef = hpFid.oldCaliberReference;
+      if (oldRef) {
+        html += `<div class="ra-gate-row"><span>旧口径对照</span><span class="muted">${esc(oldRef.note || '非桥接保真口径')} · smoke-118 ${oldRef['selfplay-smoke-118'] ?? '—'}% · 50-300 ${oldRef['selfplay-50-300'] ?? '—'}%</span></div>`;
+      }
     }
     html += '</div>';
 
-    // HP 训练：轨迹数 / 弱项牌组 / 最新对 HP 胜率 CI
-    html += '<div class="ra-gate"><div class="ra-gate-head">HP 训练（轨迹 · 弱项牌组 · 对 HP 胜率）</div>';
+    // HP 模型闭环真实胜率（区分 Node 专家 sanity）
+    html += '<div class="ra-gate"><div class="ra-gate-head">HP 训练闭环胜率（轨迹 · 弱项牌组 · 对 HP）</div>';
     if (!hpTrain?.available) {
       html += `<div class="ra-gate-row"><span>未产出（not-available）</span><span class="muted">${esc(hpTrain?.source || 'training/v77/hp-train/summary.json')}</span></div>`;
     } else {
+      if (hpTrain.fidelity?.level) html += `<div class="ra-gate-row"><span>保真口径</span><span class="muted">${esc(hpTrain.fidelity.level)}</span></div>`;
       html += `<div class="ra-gate-row"><span>轨迹数</span><span>${num(hpTrain.trajectories)}</span></div>`;
+      // 模型闭环序列：r3 / r4-best / r4-latest（真实模型出决策）
+      if (hpTrain.closedLoopSeries?.length) {
+        html += '<div class="ra-table"><div class="ra-row head"><span>闭环版本</span><span>胜/局</span><span>胜率</span><span>Wilson CI</span><span>归属</span></div>';
+        html += hpTrain.closedLoopSeries.map((c) => {
+          const wr = c.winrate == null ? '—' : pct(c.winrate);
+          const ci = c.wilson95?.lower == null ? '—' : `${fmt(c.wilson95.lower)}–${fmt(c.wilson95.upper)}`;
+          const badge = c.modelClosedLoop ? 'badge-ok' : 'badge-no';
+          const badgeTxt = c.modelClosedLoop ? '模型闭环' : '专家 sanity';
+          return `<div class="ra-row"><span>${esc(c.tag || '—')}</span><span>${num(c.wins)}/${num(c.games)}</span><span>${wr}</span><span>${ci}</span><span class="badge ${badge}">${badgeTxt}</span></div>`;
+        }).join('');
+        html += '</div>';
+      }
+      if (hpTrain.latestRl) {
+        const lr = hpTrain.latestRl;
+        const daggerTotal = lr.daggerExamplesTotal != null ? `（磁盘 ${num(lr.daggerExamplesTotal)}）` : '';
+        const trainWr = lr.trainWinrate == null ? '—' : pct(lr.trainWinrate);
+        html += `<div class="ra-gate-row"><span>最新 RL 迭代</span><span>${esc(lr.tag || '—')} · 闭环 ${lr.winrate == null ? '—' : pct(lr.winrate)}（${num(lr.wins)}/${num(lr.games)}）· 训练 ${num(lr.episodes)} 局 / ${num(lr.steps)} 步 · 训练胜率 ${trainWr} · DAgger 载入 ${num(lr.daggerExamples)}${daggerTotal} · 未达标</span><span class="muted">样本 240 局，CI 与基线/前序迭代重叠，仅可观测上行信号、非统计显著；距 65.23% 锚点仍远。</span></div>`;
+        if (lr.valueLoss != null || lr.daggerValue != null) {
+          html += `<div class="ra-gate-row"><span>训练损失（末轮）</span><span class="muted">valueLoss ${fmt(lr.valueLoss, 4)} · daggerValue ${fmt(lr.daggerValue, 4)} · bc ${lr.bcCoef ?? '—'} · kl ${lr.klRefCoef ?? '—'} · 设备 ${esc(lr.device || '—')}</span></div>`;
+        }
+      }
+      const vc = hpTrain.valueCalibration;
+      if (vc) {
+        html += `<div class="ra-gate-row"><span>纯价值校准</span><span class="muted">val MSE ${fmt(vc.valMSE0, 4)} → ${fmt(vc.valMSE, 4)} · ECE ${fmt(vc.ece, 4)} · ${num(vc.examples)} 例 · 冻结策略/编码器</span></div>`;
+      }
+      const rc = hpTrain.rlIter1Collect;
+      if (rc?.available) {
+        const rwr = rc.winrate == null ? '—' : pct(rc.winrate);
+        html += `<div class="ra-gate-row"><span>RL iter1 采集基线</span><span>${num(rc.wins)}/${num(rc.games)} · ${rwr} · 我方失败 ${num(rc.ourFailures)}</span><span class="badge badge-no">非模型战绩</span><span class="muted">${esc(rc.note || '')}</span></div>`;
+      }
+      const i5 = hpTrain.iter5;
+      if (i5) {
+        const badge = i5.closedLoopEvalLanded ? 'badge-ok' : 'badge-no';
+        const badgeTxt = i5.closedLoopEvalLanded ? '闭环评估已落盘' : '训练/采集中';
+        html += `<div class="ra-gate-row"><span>HP iter5</span><span class="badge ${badge}">${badgeTxt}</span><span class="muted">${esc(i5.note || '')}</span></div>`;
+        if (i5.train) {
+          const t = i5.train;
+          html += `<div class="ra-gate-row"><span>iter5 训练</span><span class="muted">episodes ${num(t.episodes)} · steps ${num(t.steps)} · 胜 ${num(t.wins)} / 负 ${num(t.losses)} / 平 ${num(t.draws)} · 训练胜率 ${pct(t.winrate)} · epochs ${num(t.epochs)} · bc ${t.bcCoef ?? '—'} · kl ${t.klRefCoef ?? '—'} · valueLoss ${fmt(t.valueLoss, 4)} · daggerValue ${fmt(t.daggerValue, 4)} · DAgger ${num(t.daggerExamples)}（磁盘 ${num(t.daggerExamplesTotal)}）</span></div>`;
+        }
+        if (i5.collect?.length) {
+          html += '<div class="ra-table"><div class="ra-row head"><span>iter5 采集（非闭环战绩）</span><span>胜/局</span><span>胜率</span><span>Wilson CI</span><span>我方失败</span></div>';
+          html += i5.collect.map((m) => {
+            const ci = m.wilsonCI?.lower == null ? '—' : `${fmt(m.wilsonCI.lower)}–${fmt(m.wilsonCI.upper)}`;
+            return `<div class="ra-row"><span>${esc(m.deck || '—')}</span><span>${num(m.wins)}/${num(m.games)}</span><span>${pct(m.winrate)}</span><span>${ci}</span><span>${num(m.ourFailures)}</span></div>`;
+          }).join('');
+          html += '</div>';
+        }
+      }
       if (hpTrain.weakDecks?.length) {
-        html += '<div class="ra-gate-row"><span>弱项牌组</span><span>' + hpTrain.weakDecks.map((d) => `${esc(d.id || '—')} ${d.winrate == null ? '—' : pct(d.winrate)} (${num(d.games)} 局)`).join('；') + '</span></div>';
+        html += '<div class="ra-gate-row"><span>弱项牌组离线 Top-1</span><span>' + hpTrain.weakDecks.map((d) => `${esc(d.id || '—')} ${d.offlineTop1 == null ? '—' : pct(d.offlineTop1)}`).join('；') + '</span></div>';
+      }
+      const off = hpTrain.offline;
+      if (off) {
+        html += `<div class="ra-gate-row"><span>r4 离线</span><span>best Top-1 ${off.bestTop1 == null ? '—' : pct(off.bestTop1)}（ep ${off.bestEpoch ?? '—'}）· 全量 Top-1 ${off.offlineTop1 == null ? '—' : pct(off.offlineTop1)} · CE ${fmt(off.offlineCE, 4)} · vLL ${fmt(off.offlineValueLogloss, 4)} · n ${num(off.offlineN)}</span></div>`;
       }
       const lh = hpTrain.latestVsHp;
       if (lh) {
         const wr = lh.winrate == null ? '—' : pct(lh.winrate);
         const ci = lh.wilson95?.lower == null ? '—' : `${fmt(lh.wilson95.lower)}–${fmt(lh.wilson95.upper)}`;
-        html += `<div class="ra-gate-row"><span>最新对 HP</span><span>${wr} · CI ${ci}</span></div>`;
+        const qualified = hpTrain.closedLoopQualified;
+        const badge = qualified ? 'badge-ok' : 'badge-no';
+        const badgeTxt = lh.modelClosedLoop ? (qualified ? '模型闭环达标' : '模型闭环·未达标') : '专家 sanity · 非模型战绩';
+        html += `<div class="ra-gate-row"><span>最新对 HP（${esc(lh.tag || lh.policy || '—')}）</span><span>${wr} · CI ${ci} · ${num(lh.wins)}/${num(lh.games)} 局</span><span class="badge ${badge}">${badgeTxt}</span></div>`;
+        html += `<div class="ra-gate-row"><span>决策归属</span><span class="muted">我方决策 ${num(lh.ourDecisions)} · HP 决策 ${num(lh.hpDecisions)} · 我方失败 ${num(lh.ourFailures)} · host 失败 ${num(lh.hpFailures)} · sampleSufficient=${lh.sampleSufficient ?? '—'}</span></div>`;
+        const best = hpTrain.bestClosedLoop;
+        if (best && best.winrate !== lh.winrate) {
+          const bwr = best.winrate == null ? '—' : pct(best.winrate);
+          const bci = best.wilson95?.lower == null ? '—' : `${fmt(best.wilson95.lower)}–${fmt(best.wilson95.upper)}`;
+          html += `<div class="ra-gate-row"><span>best / 部署建议（${esc(best.tag || '—')}）</span><span>${bwr} · CI ${bci} · ${num(best.wins)}/${num(best.games)} 局</span><span class="badge badge-no">历史最高权重</span><span class="muted">latest 为最新迭代；当前回撤，部署建议沿用 best 权重</span></div>`;
+        }
+        if (Array.isArray(lh.matchups) && lh.matchups.length) {
+          const deckTxt = lh.matchups.map((m) => `${esc(m.id || '—')} ${num(m.wins)}/${num(m.games)} ${m.winrate == null ? '—' : pct(m.winrate)}`).join('；');
+          html += `<div class="ra-gate-row"><span>分套战绩</span><span class="muted">${deckTxt}</span></div>`;
+        }
       }
+      if (hpTrain.caution) html += `<div class="ra-gate-row"><span>诚实提示</span><span class="muted">${esc(hpTrain.caution)}</span></div>`;
     }
     html += '</div>';
 
-    // 开源 AI 对战胜率 / CI / elo
-    html += '<div class="ra-gate"><div class="ra-gate-head">开源 AI 对战胜率（Wilson 95% CI / Elo）</div>';
+    // V77 PPO 在线闭环（loop/status.json）：轮次 / 门禁 / acceptedRef，动态读取
+    if (loop?.available) {
+      const g = loop.gate;
+      const b = loop.base;
+      const gwr = g?.winrate == null ? '—' : pct(g.winrate);
+      const gci = g?.ci95?.[0] == null ? '—' : `${fmt(g.ci95[0], 3)}–${fmt(g.ci95[1], 3)}`;
+      const gateBadge = g?.decision === 'accept' ? 'badge-ok' : 'badge-no';
+      html += `<div class="ra-gate"><div class="ra-gate-head">V77 PPO 在线闭环（loop/status.json）</div>` +
+        `<div class="ra-gate-row"><span>运行状态</span><span class="badge ${loop.running ? 'badge-ok' : 'badge-no'}">${loop.running ? '运行中' : '未运行'}</span><span class="muted">round ${num(loop.round)} · phase ${esc(loop.phase || '—')} · acceptedRef ${loop.acceptedRef == null ? 'null（未回灌）' : esc(loop.acceptedRef)}</span></div>` +
+        `<div class="ra-gate-row"><span>门禁（round ${num(g?.atRound)}）</span><span>胜率 ${gwr} · Δ CI ${gci}</span><span class="badge ${gateBadge}">${esc(g?.decision || '—')}</span></div>` +
+        `<div class="ra-gate-row"><span>累计基线</span><span class="muted">${num(b?.games)} 局 · ${num(b?.decisions)} 决策 · 失败 ${num(b?.failures)}</span></div>` +
+        (loop.lastCheckpoint ? `<div class="ra-gate-row"><span>最近检查点</span><span class="muted">round ${num(loop.lastCheckpoint.round)} · ${esc(loop.lastCheckpoint.gate || '—')} · ${num(loop.lastCheckpoint.decisions)} 决策</span></div>` : '') +
+        `<div class="ra-gate-row"><span>更新</span><span class="muted">${esc(loop.updatedAt || '—')}</span></div></div>`;
+    }
+
+    // 开源 AI 对战胜率 / CI / Elo + 1024 局进度（进行中对手不计完成）
+    html += '<div class="ra-gate"><div class="ra-gate-head">开源 AI 对战胜率（Wilson 95% CI / Elo · 每对手目标 1024 局）</div>';
     if (!openAi?.available || !openAi.opponents?.length) {
       html += `<div class="ra-gate-row"><span>未产出（not-available）</span><span class="muted">${esc(openAi?.source || 'training/v77/open-eval/summary.json')}</span></div>`;
     } else {
+      const totPct = openAi.progressPct == null ? null : Math.min(100, openAi.progressPct * 100);
+      html += `<div class="ra-gate-row"><span>受测方</span><span class="muted">${esc(openAi.subject || '—')}</span><span>已完成 ${num(openAi.totalWins)}/${num(openAi.totalGames)} 局 · 目标 ${num(openAi.targetGamesPerOpponent)}/对手${openAi.pending?.length ? ` · 进行中：${openAi.pending.map(esc).join('、')}` : ''}</span></div>` +
+        `<div class="progress-track"><i style="width:${totPct == null ? 0 : totPct.toFixed(2)}%"></i></div>`;
       html += openAi.opponents.map((o) => {
+        if (o.status !== 'completed') {
+          return `<div class="ra-gate-row"><span>${esc(o.id || '—')}</span><span class="muted">独立进程运行中，暂不计完成</span><span class="badge badge-no">running</span></div>`;
+        }
         const wr = o.winrate == null ? '—' : pct(o.winrate);
         const ci = o.wilsonCI?.lower == null ? '—' : `${fmt(o.wilsonCI.lower)}–${fmt(o.wilsonCI.upper)}`;
         const elo = o.elo == null ? '—' : fmt(o.elo, 1);
-        return `<div class="ra-gate-row"><span>${esc(o.id || '—')}</span><span>${num(o.wins)}/${num(o.games)} · ${wr} · CI ${ci}</span><span class="muted">Elo ${elo}</span></div>`;
+        const suff = o.sampleSufficient === false ? ' · 样本不足' : '';
+        return `<div class="ra-gate-row"><span>${esc(o.id || '—')}</span><span>${num(o.wins)}/${num(o.games)} · ${wr} · CI ${ci}</span><span class="muted">Elo ${elo}${suff}</span></div>`;
       }).join('');
     }
     html += '</div>';
+
+    // 100M 训练（SoloStone 真实隐藏信息 1 亿局达成；协议口径 0 泄漏）
+    if (t100) {
+      const pct100 = t100.totalGames != null && t100.targetGames ? Math.min(100, t100.totalGames / t100.targetGames * 100) : null;
+      const fp = t100.fastPolicy;
+      const ms = t100.milestone;
+      const done = ms?.reached === true;
+      html += `<div class="dual-row"><div class="dual-head"><span>100M 训练（SoloStone 真实隐藏信息 1 亿局）</span><b>${t100.totalGames == null ? '—' : num(t100.totalGames)} / ${num(t100.targetGames)}</b></div>` +
+        `<div class="progress-track"><i style="width:${pct100 == null ? 0 : pct100.toFixed(2)}%"></i></div>` +
+        `<div class="dual-pipe muted">${done ? '已达成 · ' : ''}生产滚动 gps ${t100.rollingGamesPerSec == null ? '—' : fmt(t100.rollingGamesPerSec, 1)}${t100.completedAt ? ' · 完成于 ' + esc(t100.completedAt) : ''} · 失败 ${num(t100.failures)} · 决策 ${num(t100.decisionSamples)} · 局面 ${num(t100.positionSamples)}` +
+        `${fp ? ` · fast ${num(fp.games)} 局 · 胜率 ${pct(fp.winrate)}${fp.ci95?.lower != null ? ` [${fmt(fp.ci95.lower)}–${fmt(fp.ci95.upper)}]` : ''} · ${fmt(fp.gps, 0)} gps` : ''}</div>`;
+      if (ms) {
+        const idle = ms.gpsIdleRetest;
+        const exit = ms.processExit;
+        html += `<div class="dual-pipe muted">协议口径 ${ms.leakageCount == null ? '—' : ms.leakageCount} 泄漏（HsSim hidden + 公开特征；本轮 fast 仅聚合统计、无 obs-stream 逐局扫描）${idle ? ` · 空闲 JS 基准均值 ${fmt(idle.meanGamesPerSec, 2)} g/s（口径不同不可直比）` : ''}${exit ? ` · 残留进程 ${num(exit.residualProcesses)}（${esc(exit.verifiedAt || '—')}）` : ''}</div>`;
+      }
+      html += `</div>`;
+    }
+
+    // V77Net 接管 SoloStone 完整对局（Python 侧车只读推理，区别于旧 16 维 loop）
+    if (v77net?.available) {
+      html += '<div class="ra-gate"><div class="ra-gate-head">V77Net 接管对局（training/v78-ppo · 每对手 96 局 · 旧基线）</div>';
+      const aud = v77net.audit;
+      html += `<div class="ra-gate-row"><span>审计</span><span class="muted">决策 ${num(aud?.decisions)} · 对手手牌泄漏 ${num(aud?.handLeakCount)} · 轨迹 ${v77net.trajectorySizeMB == null ? '—' : v77net.trajectorySizeMB + ' MB'}</span></div>`;
+      if (v77net.opponents?.length) {
+        html += '<div class="ra-table"><div class="ra-row head"><span>对手</span><span>胜/局</span><span>胜率</span><span>Wilson CI</span><span>失败/桥接错误</span></div>';
+        html += v77net.opponents.map((o) => {
+          const wr = o.winrate == null ? '—' : pct(o.winrate);
+          const ci = o.wilsonCI?.lower == null ? '—' : `${fmt(o.wilsonCI.lower)}–${fmt(o.wilsonCI.upper)}`;
+          return `<div class="ra-row"><span>${esc(o.id || '—')}</span><span>${num(o.wins)}/${num(o.games)}</span><span>${wr}</span><span>${ci}</span><span>${num(o.failures)} / ${num(o.bridgeErrors)}</span></div>`;
+        }).join('');
+        html += '</div>';
+      }
+      const fc = v77net.finetuneCheck;
+      if (fc) {
+        html += `<div class="ra-gate-row"><span>轨迹回报微调验证</span><span class="muted">val ${num(fc.valN)} · CE ${fmt(fc.valCE, 4)} · Top-1 ${pct(fc.valTop1)} · vLL ${fmt(fc.valValueLogloss, 4)} · 权重写回 ${fc.weightsWritten ? '是' : '否（未写回权重）'}</span></div>`;
+      }
+      html += `<div class="ra-gate-row"><span>口径</span><span class="muted">${esc(v77net.note || '')}</span></div></div>`;
+
+      // 真 RL 轮次（round1/round2 动态读取；与旧 96 局基线分列，不混写）
+      const rl = v77net.rl;
+      if (rl) {
+        const sigBadge = rl.significant ? 'badge-ok' : 'badge-no';
+        const sigTxt = rl.significant ? '检出显著提升' : '未检出显著提升';
+        const baLabels = rl.beforeAfter?.labels || {};
+        const baHeadBefore = esc(baLabels.before || '前');
+        const baHeadAfter = esc(baLabels.after || '后');
+        html += '<div class="ra-gate"><div class="ra-gate-head">真 RL 链路（rlIteration=' + num(rl.rlIteration) + ' · ' + baHeadBefore + '→' + baHeadAfter + '）</div>';
+        const ro = rl.rollout;
+        if (ro) {
+          html += `<div class="ra-gate-row"><span>采样探索</span><span class="muted">episodes ${num(ro.episodes)} · 决策 ${num(ro.decisions)} · old-logp 缺失 ${num(ro.missingLogp)} · 手牌泄漏 ${num(ro.handLeakCount)} · 覆盖率 ${num(ro.logpCoverage)}</span></div>`;
+          if (ro.opponents?.length) {
+            html += '<div class="ra-table"><div class="ra-row head"><span>对手</span><span>采样局</span><span>胜率</span><span>Wilson CI</span></div>';
+            html += ro.opponents.map((o) => {
+              const wr = o.winrate == null ? '—' : pct(o.winrate);
+              const ci = o.wilsonCI?.lower == null ? '—' : `${fmt(o.wilsonCI.lower)}–${fmt(o.wilsonCI.upper)}`;
+              return `<div class="ra-row"><span>${esc(o.id || '—')}</span><span>${num(o.games)}</span><span>${wr}</span><span>${ci}</span></div>`;
+            }).join('');
+            html += '</div>';
+          }
+        }
+        const cur = rl.curriculum;
+        if (cur) {
+          const rs = cur.rewardStats ?? {};
+          html += `<div class="ra-gate-row"><span>课程配置</span><span class="muted">阶段 ${esc(cur.activeStage || '—')} · episodes ${num(cur.consumedConfig)} · 奖励 胜 ${num(rs.wins)} / 平 ${num(rs.draws)} / 负 ${num(rs.losses)} · bonusTotal ${num(rs.bonusTotal, 2)} · bcWeight ${cur.bcConfig?.bcWeight ?? '—'} · maxTraj ${cur.bcConfig?.maxTrajectoryRatio ?? '—'}</span></div>`;
+        }
+        const pp = rl.ppo;
+        if (pp) {
+          const last = pp.history?.length ? pp.history[pp.history.length - 1] : null;
+          const vTarget = pp.config?.valueTarget ?? 'gae';
+          html += `<div class="ra-gate-row"><span>PPO 回灌</span><span class="muted">records ${num(pp.records)} · train ${num(pp.train)} · val ${num(pp.val)} · epochs ${pp.config?.epochs ?? '—'} · lr ${pp.config?.lr ?? '—'} · 价值目标 ${esc(vTarget)} · KL 早停 ${pp.config?.klStop ?? '—'} · 末轮 Top-1 ${last?.val?.top1 == null ? '—' : pct(last.val.top1)} · vLL ${last?.val?.valueLogloss == null ? '—' : fmt(last.val.valueLogloss, 4)} · KL ${last?.approxKL == null ? '—' : fmt(last.approxKL, 4)} · 熵 ${last?.entropy == null ? '—' : fmt(last.entropy, 4)}</span></div>`;
+        }
+        if (rl.risk) {
+          const rk = rl.risk;
+          html += `<div class="ra-gate-row"><span>偏离风险</span><span class="muted">熵 ${fmt(rk.entropyFirst, 4)}→${fmt(rk.entropyLast, 4)} · KL ${fmt(rk.approxKLLast, 4)} / 早停阈值 ${fmt(rk.klStop, 4)} · ${rk.klEarlyStopTriggered ? '已触发早停' : '未触发'} · ${esc(rk.note || '')}</span></div>`;
+        }
+        const ba = rl.beforeAfter;
+        if (ba?.opponents?.length) {
+          html += `<div class="ra-table"><div class="ra-row head"><span>对手（前后同口径 argmax）</span><span>${baHeadBefore}</span><span>${baHeadAfter}</span><span>Δ</span><span>Wald 95% CI</span><span>显著</span></div>`;
+          html += ba.opponents.map((o) => {
+            const f = o.before, a = o.after;
+            const fCell = f == null ? '—' : `${num(f.wins)}/${num(f.games)} · ${f.winrate == null ? '—' : pct(f.winrate)}`;
+            const aCell = a == null ? '—' : `${num(a.wins)}/${num(a.games)} · ${a.winrate == null ? '—' : pct(a.winrate)}`;
+            const d = o.deltaAfterMinusBefore == null ? '—' : `${o.deltaAfterMinusBefore >= 0 ? '+' : ''}${(o.deltaAfterMinusBefore * 100).toFixed(2)}pp`;
+            const ci = o.deltaWald95?.length === 2 ? `${fmt(o.deltaWald95[0])}–${fmt(o.deltaWald95[1])}` : '—';
+            return `<div class="ra-row"><span>${esc(o.id || '—')}</span><span>${fCell}</span><span>${aCell}</span><span>${d}</span><span>${ci}</span><span class="badge ${sigBadge}">${sigTxt}</span></div>`;
+          }).join('');
+          html += '</div>';
+        }
+        const r1 = rl.round1;
+        if (r1?.opponents?.length) {
+          html += '<div class="ra-gate-row"><span>round1 历史 96 局</span><span class="muted">v78-best→r1，与本轮 300 局口径分列、不混比</span></div>';
+          html += '<div class="ra-table"><div class="ra-row head"><span>对手</span><span>前 v78-best</span><span>后 r1</span><span>Δ</span><span>Wald 95% CI</span><span>显著</span></div>';
+          html += r1.opponents.map((o) => {
+            const f = o.before, a = o.after;
+            const fCell = f == null ? '—' : `${num(f.wins)}/${num(f.games)} · ${f.winrate == null ? '—' : pct(f.winrate)}`;
+            const aCell = a == null ? '—' : `${num(a.wins)}/${num(a.games)} · ${a.winrate == null ? '—' : pct(a.winrate)}`;
+            const d = o.deltaAfterMinusBefore == null ? '—' : `${o.deltaAfterMinusBefore >= 0 ? '+' : ''}${(o.deltaAfterMinusBefore * 100).toFixed(2)}pp`;
+            const ci = o.deltaWald95?.length === 2 ? `${fmt(o.deltaWald95[0])}–${fmt(o.deltaWald95[1])}` : '—';
+            return `<div class="ra-row"><span>${esc(o.id || '—')}</span><span>${fCell}</span><span>${aCell}</span><span>${d}</span><span>${ci}</span><span class="badge ${sigBadge}">${sigTxt}</span></div>`;
+          }).join('');
+          html += '</div>';
+          if (r1.ppo) {
+            const r1last = r1.ppo.history?.length ? r1.ppo.history[r1.ppo.history.length - 1] : null;
+            html += `<div class="ra-gate-row"><span>round1 PPO</span><span class="muted">records ${num(r1.ppo.records)} · train ${num(r1.ppo.train)} · val ${num(r1.ppo.val)} · epochs ${r1.ppo.config?.epochs ?? '—'} · 末轮 Top-1 ${r1last?.val?.top1 == null ? '—' : pct(r1last.val.top1)} · vLL ${r1last?.val?.valueLogloss == null ? '—' : fmt(r1last.val.valueLogloss, 4)} · KL ${r1last?.approxKL == null ? '—' : fmt(r1last.approxKL, 4)} · 熵 ${r1last?.entropy == null ? '—' : fmt(r1last.entropy, 4)}</span></div>`;
+          }
+        }
+        html += `<div class="ra-gate-row"><span>判定</span><span class="muted">significant=${rl.significant ? 'true' : 'false'} · qualified=${rl.qualified ? 'true' : 'false'} · ${esc(rl.note || '')}</span></div></div>`;
+      }
+    }
+
+    // 开源 AI 校准 / 改进曲线 / 课程控制器（基线 1024 vs 接线检查点 64，权重未变不构成提升）
+    if (openSource?.available) {
+      const cal = openSource.calibration;
+      const imp = openSource.improvementCurve;
+      const cur = openSource.curriculum;
+      html += '<div class="ra-gate"><div class="ra-gate-head">开源 AI 规则校准 / 改进曲线 / 课程控制器（training/v78-open）</div>';
+      if (cal) {
+        const bk = cal.m6Buckets;
+        const m6Txt = bk ? ` · M6 ${num(bk.consistent)} 一致 / ${num(bk.inconsistent)} 不一致 / ${num(bk.partial)} 部分可比 / ${num(bk.notComparable)} 不可比（partial/notComparable ≠ 等价）` : '';
+        html += `<div class="ra-gate-row"><span>规则校准</span><span class="muted">机制 ${num(cal.mechanicsRows)} · 抽样卡 ${num(cal.sampledKeyCards)} · 已解决 ${num(cal.resolvedMismatches)} · open ${num(cal.openMismatches)} · blocked ${num(cal.blockedMismatches)}${m6Txt}</span></div>`;
+        if (cal.engineSmoke?.length) {
+          html += '<div class="ra-table"><div class="ra-row head"><span>开源引擎主评测</span><span>局</span><span>完成</span><span>决策</span><span>错误</span><span>返回码</span></div>';
+          html += cal.engineSmoke.map((e) => `<div class="ra-row"><span>${esc(e.engine || '—')}</span><span>${num(e.games)}</span><span>${num(e.completed)}</span><span>${num(e.decisions)}</span><span>${num(e.errors)}</span><span>${num(e.returnCode)}</span></div>`).join('');
+          html += '</div>';
+        }
+      }
+      if (imp?.points?.length) {
+        html += '<div class="ra-table"><div class="ra-row head"><span>对手</span><span>旧基线 1024</span><span>接线检查点 64</span><span>v78-best 基线 1024</span><span>备注</span></div>';
+        html += imp.points.map((p) => {
+          const b = p.baseline, c = p.checkpoint, v = p.v78Baseline;
+          const bwr = b?.winrate == null ? '—' : pct(b.winrate);
+          const cwr = c?.winrate == null ? '—' : pct(c.winrate);
+          const vwr = v?.winrate == null ? '—' : pct(v.winrate);
+          const vci = v?.ci?.lower == null ? '—' : `${fmt(v.ci.lower)}–${fmt(v.ci.upper)}`;
+          return `<div class="ra-row"><span>${esc(p.opponent || '—')}</span><span>${num(b?.wins)}/${num(b?.n)} · ${bwr}</span><span>${num(c?.wins)}/${num(c?.n)} · ${cwr}</span><span>${num(v?.wins)}/${num(v?.n)} · ${vwr} · ${vci}</span><span class="muted">权重未更新 · 小样本检查点</span></div>`;
+        }).join('');
+        html += '</div>';
+        html += `<div class="ra-gate-row"><span>改进判定</span><span class="muted">postTrainingComplete=${imp.status?.postTrainingComplete ? 'true' : 'false'} · postTrainingGames=${num(imp.status?.postTrainingGames)}；${esc(imp.note || '')}</span></div>`;
+      }
+      if (cur) {
+        const rs = cur.rewardStats ?? {};
+        html += `<div class="ra-gate-row"><span>课程控制器</span><span class="muted">阶段 ${esc(cur.activeStage || '—')} · episodes ${num(cur.episodes)} · 奖励 胜 ${num(rs.wins)} / 平 ${num(rs.draws)} / 负 ${num(rs.losses)} · bonusTotal ${num(rs.bonusTotal, 2)} · bcWeight ${cur.bc?.bcWeight ?? '—'} · maxTraj ${cur.bc?.maxTrajectoryRatio ?? '—'} · 采样/奖励/BC 已接通，未接进 V77 梯度步</span></div>`;
+      }
+      html += '</div>';
+    }
 
     box.innerHTML = html;
   }
@@ -483,6 +860,7 @@
     $('lpBadge').className = `badge ${badge.cls}`;
     renderV76(data?.v76 || null);
     renderL1Gates(data?.l1 || null, data?.training100m || null, data?.hpFidelity || null, data?.hpTraining || null, data?.openAi || null);
+    renderV78(data);
 
     if (!st || (!st.games && !status)) {
       $('lpSummary').innerHTML = '<p class="muted">暂无在线策略训练数据（等待 policy-live 写入 events.jsonl / status.json）。</p>';
@@ -493,6 +871,7 @@
       renderLpReanalysis(data?.reanalysis || null);
       renderV76(data?.v76 || null);
       renderL1Gates(data?.l1 || null, data?.training100m || null, data?.hpFidelity || null, data?.hpTraining || null, data?.openAi || null);
+      renderV78(data);
       drawLpCharts([]);
       return;
     }

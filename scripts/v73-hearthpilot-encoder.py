@@ -407,6 +407,7 @@ def encode_observation(
     turn: int = 0,
     player_id: int = 1,
     max_comp: int = 6,
+    prev_snapshot: Mapping[str, Any] | None = None,
 ) -> EncodedRow:
     """把 SoloStone 公开观测编码为 HP 模型行。
 
@@ -514,26 +515,47 @@ def encode_observation(
     opp_shields = sum(1 for m in opp_board if m.get("DivineShield", m.get("divineShield")))
     own_hand_cost = sum(min(10.0, _num(c.get("Cost", c.get("cost")))) for c in own_hand)
 
+    def _weapon_atom_val(atoms: list[dict[str, Any]]) -> float:
+        for atom in atoms:
+            if int(_num(atom.get("Kind", atom.get("kind")))) == 5:
+                atk = _num(atom.get("Val1", atom.get("val1"))) * 5.0
+                dur = _num(atom.get("Val2", atom.get("val2"))) * 5.0
+                return atk * dur
+        return 0.0
+
     own_weapon = f(self_side, "Weapon", "weapon") or {}
     opp_weapon = f(opp_side, "Weapon", "weapon") or {}
     own_weapon_val = _num(own_weapon.get("Atk", own_weapon.get("atk"))) * _num(
         own_weapon.get("Durability", own_weapon.get("durability")))
+    if own_weapon_val <= 0:
+        own_weapon_val = _weapon_atom_val(self_atoms)
     opp_weapon_val = _num(opp_weapon.get("Atk", opp_weapon.get("atk"))) * _num(
         opp_weapon.get("Durability", opp_weapon.get("durability")))
+    if opp_weapon_val <= 0:
+        opp_weapon_val = _weapon_atom_val(opp_atoms)
 
     def _count_flag(side: Mapping[str, Any], key: str) -> int:
         return sum(1 for m in _board_list(side) if m.get(key, m.get(key.lower())))
 
+    def _weapon_atk(atoms: list[dict[str, Any]]) -> float:
+        for atom in atoms:
+            if int(_num(atom.get("Kind", atom.get("kind")))) == 5:
+                return _num(atom.get("Val1", atom.get("val1"))) * 5.0
+        return 0.0
+
+    own_w_atk = _num(own_weapon.get("Atk", own_weapon.get("atk"))) or _weapon_atk(self_atoms)
+    opp_w_atk = _num(opp_weapon.get("Atk", opp_weapon.get("atk"))) or _weapon_atk(opp_atoms)
+
     own_dr = _count_flag(self_side, "Deathrattle")
     opp_dr = _count_flag(opp_side, "Deathrattle")
-    own_frozen = _count_flag(self_side, "Frozen")
-    opp_frozen = _count_flag(opp_side, "Frozen")
-    own_immune = _count_flag(self_side, "Immune")
-    opp_immune = _count_flag(opp_side, "Immune")
-    own_ready = sum(_atk(m) for m in own_board if not m.get("Frozen", m.get("frozen"))) + _num(
-        own_weapon.get("Atk", own_weapon.get("atk")))
-    opp_ready = sum(_atk(m) for m in opp_board if not m.get("Frozen", m.get("frozen"))) + _num(
-        opp_weapon.get("Atk", opp_weapon.get("atk")))
+    # dense[79/80/81/82] 为英雄自身 Frozen/Immune（对照 FillLiveGlobalRules20 rules[15-18]），
+    # 不是场面随从计数；场面 Frozen 仍用于 ready 潜力剔除。
+    own_frozen = 1.0 if f(self_side, "HeroFrozen", "heroFrozen") else 0.0
+    opp_frozen = 1.0 if f(opp_side, "HeroFrozen", "heroFrozen") else 0.0
+    own_immune = 1.0 if f(self_side, "HeroImmune", "heroImmune") else 0.0
+    opp_immune = 1.0 if f(opp_side, "HeroImmune", "heroImmune") else 0.0
+    own_ready = sum(_atk(m) for m in own_board if not m.get("Frozen", m.get("frozen"))) + own_w_atk
+    opp_ready = sum(_atk(m) for m in opp_board if not m.get("Frozen", m.get("frozen"))) + opp_w_atk
     own_cost_sum = sum(_num(m.get("Cost", m.get("cost"))) for m in own_board)
     opp_cost_sum = sum(_num(m.get("Cost", m.get("cost"))) for m in opp_board)
     def _quests(side: Mapping[str, Any], atoms: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -640,6 +662,12 @@ def encode_observation(
     dense[107] = min(15.0, max(0.0, _num(f(self_side, "IntraTurnStep", "intraTurnStep")))) / 10.0
 
     # AutoProgress 历史进度通道（观测可读部分填写；其余登记不可得）。
+    dense[108] = min(4.0, max(0.0, _num(f(self_side, "CthunPop", "cthunPop")))) / 4.0
+    dense[109] = min(4.0, max(0.0, _num(f(opp_side, "CthunPop", "cthunPop")))) / 4.0
+    dense[110] = min(8.0, max(0.0, _num(f(self_side, "Herald", "herald")))) / 4.0
+    dense[111] = min(8.0, max(0.0, _num(f(opp_side, "Herald", "herald")))) / 4.0
+    dense[112] = min(10.0, max(0.0, _num(f(self_side, "Imbue", "imbue")))) / 5.0
+    dense[113] = min(10.0, max(0.0, _num(f(opp_side, "Imbue", "imbue")))) / 5.0
     dense[114] = min(20.0, max(0.0, _num(f(self_side, "DrSummons", "drSummons")))) / 10.0
     dense[115] = min(20.0, max(0.0, _num(f(opp_side, "DrSummons", "drSummons")))) / 10.0
     dense[116] = min(30.0, max(0.0, _num(f(self_side, "SpellsCast", "spellsCast")))) / 10.0
@@ -655,13 +683,27 @@ def encode_observation(
     dense[126] = min(14.0, max(0.0, _class_code(self_side, own_hero_id))) / 14.0
     dense[127] = min(14.0, max(0.0, _class_code(opp_side, opp_hero_id))) / 14.0
 
-    # temporal t9/t10：最近 2 回合出牌频率（公开 PlayHistory）。
-    # 记录未带回合戳，按序列尾部计数折算；t5–t8 需上一回合快照（host 维护 prev 状态），
-    # t0–t4 对手手牌 age/mulligan 与 t11 推理后验属隐藏信息，协议一致前提下不可重建，登记 blocked。
+    # temporal t0–t11 → dense[84..95]（对照 MetaLab.ComputeTemporalBase / WithActionTemporal）。
+    # t0–t4（84–88）：对手手牌 age/mulligan 身份，隐藏信息协议下不可重建，置 0 登记。
+    # t5–t8（89–92）：相对上一回合血量/场面攻击差，需 host 维护上一回合快照
+    #   （prevOwnHp/prevOppHp/prevOwnAtk/prevOppAtk）；观测未带快照时置 0 登记。
+    # t9（93）：最近 2 回合对手出牌数 /5；t10（94）：最近 2 回合己方出牌数 /5（公开 PlayHistory）。
+    # t11（95）：DeckInference 后验最大值，隐藏信息协议下不可重建，置 0 登记。
     opp_played_ids = f(opp_side, "Played", "played") or []
     own_played_ids = f(self_side, "Played", "played") or []
-    dense[10] = min(10.0, max(0.0, len(opp_played_ids))) / 5.0
-    dense[9] = min(10.0, max(0.0, len(own_played_ids))) / 5.0
+    dense[93] = min(10.0, max(0.0, len(opp_played_ids))) / 5.0
+    dense[94] = min(10.0, max(0.0, len(own_played_ids))) / 5.0
+
+    prev = prev_snapshot or {}
+    if prev:
+        prev_own_hp = _num(prev.get("own_hp", prev.get("ownHp")))
+        prev_opp_hp = _num(prev.get("opp_hp", prev.get("oppHp")))
+        prev_own_atk = _num(prev.get("own_atk", prev.get("ownAtk")))
+        prev_opp_atk = _num(prev.get("opp_atk", prev.get("oppAtk")))
+        dense[89] = max(-3.0, min(3.0, (own_life - prev_own_hp) / 15.0))
+        dense[90] = max(-3.0, min(3.0, (opp_life - prev_opp_hp) / 15.0))
+        dense[91] = max(-3.0, min(3.0, (own_atk - prev_own_atk) / 15.0))
+        dense[92] = max(-3.0, min(3.0, (opp_atk - prev_opp_atk) / 15.0))
 
     # ---- 词表索引 ----
     def vid(card_id: str | None) -> int:
@@ -768,7 +810,8 @@ def encode_observation(
         "enemy hand content / enemy deck remaining identities (hidden, intentionally omitted)",
         "reward entity chain for active quest; aura provenance of temporary stats",
         "effect-atom aura/public-tag internals (zone6/7 Val1/Val2 partially reconstructed)",
-        "dense temporal slots 84–95 (intra-turn event history; not reconstructable from public obs)",
+        "dense temporal 84–88 / 95 (opp hand age/mulligan identity, deck posterior; hidden, blocked); "
+        "89–92 (prev-turn hp/atk deltas; need host prev-turn snapshot); 93–94 public PlayHistory plays",
         "dense AutoProgress counters without engine tag exposure (CthunPop/Herald/Imbue/DrSummons half, "
         "PendingRewards/HeroPortal where Controller tags absent)",
     ]

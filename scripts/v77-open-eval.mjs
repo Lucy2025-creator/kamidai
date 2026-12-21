@@ -40,6 +40,8 @@ const ARGS = parseArgs(process.argv);
 
 const PY = process.env.KAMIDAI_PYTHON || path.join(ROOT, '.tmp', 'torch-cuda-venv', 'Scripts', 'python.exe');
 const OUT_DIR = path.join(ROOT, 'training', 'v77', 'open-eval');
+const OUT_FILE = ARGS.out || 'summary.json';
+const OUT_PATH = path.join(OUT_DIR, OUT_FILE);
 const SCALING = path.join(ROOT, 'training', 'v75', 'scaling');
 
 const GAMES_PER_PAIR = Number(ARGS['games-per-pair'] || 8);
@@ -55,7 +57,14 @@ const OPPONENTS = String(ARGS.opponents || 'random,greedy,score,mcts,lookahead,u
 const WEIGHTS = {
   '14m-v3best': path.join(SCALING, 'weights-14m-full-v3-best.pt'),
   '14m-full-best': path.join(SCALING, 'weights-14m-full-best.pt'),
+  'v78-best': path.join(ROOT, 'training', 'v77', 'weights-v78-full-best.pt'),
 };
+
+// 侧车脚本分流：v78/v77 权重走 V77Net 侧车（l1_sidecar.py），14M 走旧架构侧车。
+function sidecarScript(weightsTag) {
+  if (weightsTag === 'v78-best') return path.join(ROOT, 'training', 'v77', 'l1_sidecar.py');
+  return path.join(ROOT, 'training', 'v75', 'l1', 'net_sidecar.py');
+}
 
 const CURRICULUM = {
   note: '分阶段课程配比；random 在后期占比为 0；后期 50% 自对弈 + 50% 对外挑战。',
@@ -102,13 +111,14 @@ const OPEN_SOURCE = [
     url: 'https://github.com/Hanqi-b/TavernLab-HSsim',
     commit: 'd6ca7dcc6554c143858a9dba4c01592e55a317fa',
     license: 'AGPL-3.0-or-later',
-    status: 'blocked-connector-gap',
+    status: 'smoke-pass-blocked-adapter',
     entry: 'fireplace/ 内置 heuristic_agent / mcts_agent / radical_agent / codex_agent / agent_factory / agent_api；无随仓 NN 权重。',
     gaps: [
-      '需建隔离 venv 安装 setup.py 依赖并跑通自有引擎对局；再做 Fireplace 局面/动作 ↔ SoloStone 公开观测适配。',
+      '需做 Fireplace 局面/动作 ↔ SoloStone 公开观测适配（隐藏信息合法动作全集映射）后才能上桌。',
       '两套规则覆盖需抽样核对（奥秘/亡语/buff/复制/光环），差异未校准前不能作为 KAMIDAI 跨引擎对手。',
+      'codex 策略仅经 transport 接入；heuristic/radical/mcts 为内建策略，非第三方权重模型。',
     ],
-    evidence: '本批浅克隆 .tmp/opensource-v77/TavernLab-HSsim；fireplace 目录含上述 agent 模块；无 .pt/.onnx/.h5/.pkl 训练产物。',
+    evidence: '隔离 venv .tmp/opensource-v77/tavern-venv（py3.12，--system-site-packages）；hearthstone-data 251952.1，hearthstone 9.23.0（仓库 pin 9.21.1，版本偏差已记录）；Scholomance.xml 因 autocrlf CRLF→LF 修正后 sha256 对齐 28de30…9998；无头冒烟：cards.db.initialize() + 一局 play_full_game(seed=771201) 正常 GameOver，heuristic/radical/mcts 工厂构造 PASS（.tmp/opensource-v77/tavern_smoke.py）。',
   },
 ];
 
@@ -198,7 +208,7 @@ class SidecarClient {
     this.ready = new Promise((resolve, reject) => { this._resolve = resolve; this._reject = reject; });
     this.weightsFile = WEIGHTS[weightsTag];
     if (!fs.existsSync(this.weightsFile)) throw new Error(`权重不存在: ${this.weightsFile}`);
-    this.proc = spawn(PY, [path.join(ROOT, 'training', 'v75', 'l1', 'net_sidecar.py'), '--weights', this.weightsFile, '--tag', weightsTag, '--device', DEVICE, '--vram-frac', String(VRAM_FRAC)], {
+    this.proc = spawn(PY, [sidecarScript(weightsTag), '--weights', this.weightsFile, '--tag', weightsTag, '--device', DEVICE, '--vram-frac', String(VRAM_FRAC)], {
       stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, TEMP: path.join(ROOT, '.tmp'), TMP: path.join(ROOT, '.tmp') },
     });
     let buf = '';
@@ -351,8 +361,20 @@ async function main() {
       : C.getPolicy(o, { mctsPlayouts: MCTS_PLAYOUTS }),
   ]));
 
+  // 断点续跑：读入已落盘 matchup，跳过已完成的 subject::opponent
   const matchups = [];
   const h2h = {};
+  const done = new Set();
+  if (fs.existsSync(OUT_PATH)) {
+    try {
+      const prior = JSON.parse(fs.readFileSync(OUT_PATH, 'utf-8'));
+      for (const m of prior.matchups || []) {
+        matchups.push(m);
+        h2h[`${m.subject}::${m.opponent}`] = m;
+        done.add(`${m.subject}::${m.opponent}`);
+      }
+    } catch (e) { console.error('[open-eval] 续跑读取失败，按空批次处理:', e?.message); }
+  }
   const t0 = Date.now();
 
   const flushSummary = () => {
@@ -365,13 +387,13 @@ async function main() {
         hiddenInfo: true, sideSwap: '每牌组 g1 受测方先手 / g2 受测方后手（同种子）',
         seedBase: SEED_BASE, gamesPerPair: GAMES_PER_PAIR, decks: N, deckPoolSource: pool.source,
         opponents: OPPONENTS, subjects: SUBJECTS, mctsPlayouts: MCTS_PLAYOUTS,
-        device: DEVICE, vramFrac: VRAM_FRAC,
+        device: DEVICE, vramFrac: VRAM_FRAC, outFile: OUT_FILE,
       },
       matchups,
       elo: {
         anchored: elo.anchored,
         raw: Object.fromEntries(Object.entries(elo.raw).map(([k, v]) => [k, +v.toFixed(2)])),
-        mean: elo.mean,
+        anchor: elo.anchor,
         source: '基于本批 H2H 对局迭代 Elo（K=32），以 random=1000 为锚平移；样本小，仅作相对强弱参考。',
       },
       curriculum: CURRICULUM,
@@ -379,11 +401,12 @@ async function main() {
       limitations: LIMITATIONS,
       timing: { wallSec: +((Date.now() - t0) / 1000).toFixed(1) },
     };
-    C.atomicWrite(path.join(OUT_DIR, 'summary.json'), partial);
+    C.atomicWrite(OUT_PATH, partial);
   };
 
   for (const subj of SUBJECTS) {
     for (const opp of OPPONENTS) {
+      if (done.has(`${subj}::${opp}`)) { console.log(`[open-eval] 跳过已完成 ${subj} vs ${opp}`); continue; }
       const games = [];
       for (let di = 0; di < N; di++) {
         const dA = decks[di];
@@ -438,7 +461,7 @@ async function main() {
 
   flushSummary();
   for (const c of Object.values(sidecars)) c.stop();
-  console.log(`[open-eval] DONE matchups=${matchups.length} wall=${((Date.now() - t0) / 1000).toFixed(1)}s -> ${path.join(OUT_DIR, 'summary.json')}`);
+  console.log(`[open-eval] DONE matchups=${matchups.length} wall=${((Date.now() - t0) / 1000).toFixed(1)}s -> ${OUT_PATH}`);
 }
 
 main().catch((e) => { console.error('[open-eval] 错误:', e?.stack || e); process.exit(1); });

@@ -1,0 +1,520 @@
+{
+  "schema": "v77-stage-result/1",
+  "stage": "v7.8",
+  "finishedAt": "2026-12-21T04:58:02.800Z",
+  "scope": "training/v77/loop 闭环；未改动 training/v75/*、assistant-desktop、src/、README、版本号；未 git push；未改写 src/v5/expert-weights.js",
+  "config": {
+    "hidden": 128,
+    "stateDim": 20,
+    "actionDim": 16,
+    "workers": 2,
+    "device": "cpu",
+    "gamesPerRound": 4000,
+    "evalGamesPerBaseline": 240,
+    "gateMinGames": 240,
+    "weakFrac": 0.5,
+    "replayRounds": 2,
+    "bcCoef": 0.6,
+    "klCap": 0.05,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "lr": 0.0001,
+    "epochs": 2,
+    "opponentMix": {
+      "uct-strong": 0.3,
+      "score": 0.3,
+      "greedy": 0.25,
+      "mcts": 0.075,
+      "lookahead": 0.075
+    },
+    "weakHeroes": [
+      "hunter",
+      "paladin",
+      "shaman",
+      "deathknight"
+    ],
+    "rewardShaping": "potential-based gamma=0.97 phi diff; terminal outcome added; value target clipped [0,1]"
+  },
+  "teacherWarmStart": {
+    "attempted": false,
+    "reason": "V77Net(11.1M card-token Transformer, 8405 vocab, 64-slot action) 与同构网(20/16 特征, H128)层名/形状/动作空间无任何匹配，state_dict 不可直接加载；蒸馏所需 JS局面→V77Net token 编码层、教师64槽动作→学生合法动作对齐层均不存在。未破坏 iso 12/12，未触碰 v3/100M。",
+    "availableArtifacts": [
+      "training/v77/weights-v77-full-best.pt",
+      "training/v77/data-v2/",
+      "training/v77/data-teacher/"
+    ]
+  },
+  "baselineOpenEval": {
+    "source": "training/v77/open-eval/summary.json",
+    "subject": "14m-v3best",
+    "greedy": 0.4551,
+    "score": 0.4297,
+    "uctStrong": 0.3301
+  },
+  "rounds": [
+    {
+      "round": 9,
+      "games": 4000,
+      "decisions": 79581,
+      "failures": 0,
+      "wallSec": 1521.9,
+      "gate": "reject",
+      "ppo": "skipped",
+      "trainVal": null,
+      "eval": {
+        "greedy": {
+          "games": 240,
+          "winrate": 0.3625,
+          "wilson95": {
+            "winrate": 0.3625,
+            "lower": 0.3043,
+            "upper": 0.425,
+            "n": 240,
+            "wins": 87
+          },
+          "pairedCI95": [
+            -0.4,
+            -0.1583
+          ],
+          "signTest": {
+            "pos": 87,
+            "neg": 153,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "score": {
+          "games": 240,
+          "winrate": 0.3104,
+          "wilson95": {
+            "winrate": 0.3083,
+            "lower": 0.2533,
+            "upper": 0.3694,
+            "n": 240,
+            "wins": 74
+          },
+          "pairedCI95": [
+            -0.4917,
+            -0.2542
+          ],
+          "signTest": {
+            "pos": 74,
+            "neg": 165,
+            "tie": 1,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "uct": {
+          "games": 240,
+          "winrate": 0.3375,
+          "wilson95": {
+            "winrate": 0.3375,
+            "lower": 0.2807,
+            "upper": 0.3995,
+            "n": 240,
+            "wins": 81
+          },
+          "pairedCI95": [
+            -0.4417,
+            -0.2
+          ],
+          "signTest": {
+            "pos": 81,
+            "neg": 159,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "prev": {
+          "games": 240,
+          "winrate": 0.475,
+          "wilson95": {
+            "winrate": 0.475,
+            "lower": 0.4127,
+            "upper": 0.5381,
+            "n": 240,
+            "wins": 114
+          },
+          "pairedCI95": [
+            -0.175,
+            0.075
+          ],
+          "signTest": {
+            "pos": 114,
+            "neg": 126,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0.4386
+          }
+        }
+      }
+    },
+    {
+      "round": 10,
+      "games": 4000,
+      "decisions": 75390,
+      "failures": 0,
+      "wallSec": 2107.3,
+      "gate": "reject",
+      "ppo": "trained",
+      "trainVal": {
+        "train_n": 209992,
+        "val_n": 14835,
+        "train_policy_loss": 0.9198651534620398,
+        "train_value_loss": 0.03802058573285575,
+        "val_policy_ce": 1.5371029639348543,
+        "val_top1": 0.331917762049208,
+        "val_value_mse": 0.0351443774998188,
+        "approx_kl": 0.014081675684423454,
+        "anchor_kl": -4.554648192387809e-11,
+        "clipfrac": 0.12758036258379038,
+        "entropy": 1.5368383662283676,
+        "warmStart": "ppo-checkpoint.pt",
+        "earlyStop": false,
+        "replayDecisions": 149437,
+        "klCap": 0.05
+      },
+      "eval": {
+        "greedy": {
+          "games": 240,
+          "winrate": 0.3792,
+          "wilson95": {
+            "winrate": 0.3792,
+            "lower": 0.3201,
+            "upper": 0.442,
+            "n": 240,
+            "wins": 91
+          },
+          "pairedCI95": [
+            -0.3583,
+            -0.125
+          ],
+          "signTest": {
+            "pos": 91,
+            "neg": 149,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0.0002
+          }
+        },
+        "score": {
+          "games": 240,
+          "winrate": 0.3208,
+          "wilson95": {
+            "winrate": 0.3208,
+            "lower": 0.265,
+            "upper": 0.3823,
+            "n": 240,
+            "wins": 77
+          },
+          "pairedCI95": [
+            -0.475,
+            -0.2417
+          ],
+          "signTest": {
+            "pos": 77,
+            "neg": 163,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "uct": {
+          "games": 240,
+          "winrate": 0.3604,
+          "wilson95": {
+            "winrate": 0.3583,
+            "lower": 0.3003,
+            "upper": 0.4208,
+            "n": 240,
+            "wins": 86
+          },
+          "pairedCI95": [
+            -0.3917,
+            -0.1667
+          ],
+          "signTest": {
+            "pos": 86,
+            "neg": 153,
+            "tie": 1,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "prev": {
+          "games": 240,
+          "winrate": 0.5167,
+          "wilson95": {
+            "winrate": 0.5167,
+            "lower": 0.4537,
+            "upper": 0.5791,
+            "n": 240,
+            "wins": 124
+          },
+          "pairedCI95": [
+            -0.1,
+            0.1667
+          ],
+          "signTest": {
+            "pos": 124,
+            "neg": 116,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0.6056
+          }
+        }
+      }
+    },
+    {
+      "round": 11,
+      "games": 4000,
+      "decisions": 75917,
+      "failures": 0,
+      "wallSec": 2181.4,
+      "gate": "reject",
+      "ppo": "trained",
+      "trainVal": {
+        "train_n": 216069,
+        "val_n": 14819,
+        "train_policy_loss": 0.9314660959459813,
+        "train_value_loss": 0.029422417425017982,
+        "val_policy_ce": 1.562391845375044,
+        "val_top1": 0.3210742965112356,
+        "val_value_mse": 0.02895449474453926,
+        "approx_kl": 0.014085899133026724,
+        "anchor_kl": 6.102080878229967e-10,
+        "clipfrac": 0.12843777761326622,
+        "entropy": 1.5463333263671148,
+        "warmStart": "ppo-checkpoint.pt",
+        "earlyStop": false,
+        "replayDecisions": 154971,
+        "klCap": 0.05
+      },
+      "eval": {
+        "greedy": {
+          "games": 240,
+          "winrate": 0.4333,
+          "wilson95": {
+            "winrate": 0.4333,
+            "lower": 0.3722,
+            "upper": 0.4966,
+            "n": 240,
+            "wins": 104
+          },
+          "pairedCI95": [
+            -0.2583,
+            -0.0083
+          ],
+          "signTest": {
+            "pos": 104,
+            "neg": 136,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0.0389
+          }
+        },
+        "score": {
+          "games": 240,
+          "winrate": 0.3271,
+          "wilson95": {
+            "winrate": 0.3167,
+            "lower": 0.2611,
+            "upper": 0.378,
+            "n": 240,
+            "wins": 76
+          },
+          "pairedCI95": [
+            -0.4542,
+            -0.225
+          ],
+          "signTest": {
+            "pos": 76,
+            "neg": 159,
+            "tie": 5,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "uct": {
+          "games": 240,
+          "winrate": 0.3292,
+          "wilson95": {
+            "winrate": 0.3292,
+            "lower": 0.2728,
+            "upper": 0.3909,
+            "n": 240,
+            "wins": 79
+          },
+          "pairedCI95": [
+            -0.45,
+            -0.225
+          ],
+          "signTest": {
+            "pos": 79,
+            "neg": 161,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "prev": {
+          "games": 240,
+          "winrate": 0.5667,
+          "wilson95": {
+            "winrate": 0.5667,
+            "lower": 0.5034,
+            "upper": 0.6278,
+            "n": 240,
+            "wins": 136
+          },
+          "pairedCI95": [
+            0.0083,
+            0.25
+          ],
+          "signTest": {
+            "pos": 136,
+            "neg": 104,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0.0389
+          }
+        }
+      }
+    },
+    {
+      "round": 12,
+      "games": 4000,
+      "decisions": 76202,
+      "failures": 0,
+      "wallSec": 1832.8,
+      "gate": "reject",
+      "ppo": "trained",
+      "trainVal": {
+        "train_n": 212446,
+        "val_n": 15063,
+        "train_policy_loss": 0.9269924862377615,
+        "train_value_loss": 0.02763411105324301,
+        "val_policy_ce": 1.5388074359483535,
+        "val_top1": 0.32609705901878777,
+        "val_value_mse": 0.024920141324400902,
+        "approx_kl": 0.014048040051398477,
+        "anchor_kl": 2.252322109483775e-10,
+        "clipfrac": 0.12782567771084338,
+        "entropy": 1.540596168263849,
+        "warmStart": "ppo-checkpoint.pt",
+        "earlyStop": false,
+        "replayDecisions": 151307,
+        "klCap": 0.05
+      },
+      "eval": {
+        "greedy": {
+          "games": 240,
+          "winrate": 0.3292,
+          "wilson95": {
+            "winrate": 0.3292,
+            "lower": 0.2728,
+            "upper": 0.3909,
+            "n": 240,
+            "wins": 79
+          },
+          "pairedCI95": [
+            -0.4667,
+            -0.2167
+          ],
+          "signTest": {
+            "pos": 79,
+            "neg": 161,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "score": {
+          "games": 240,
+          "winrate": 0.3187,
+          "wilson95": {
+            "winrate": 0.3167,
+            "lower": 0.2611,
+            "upper": 0.378,
+            "n": 240,
+            "wins": 76
+          },
+          "pairedCI95": [
+            -0.4708,
+            -0.2417
+          ],
+          "signTest": {
+            "pos": 76,
+            "neg": 163,
+            "tie": 1,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "uct": {
+          "games": 240,
+          "winrate": 0.3146,
+          "wilson95": {
+            "winrate": 0.3125,
+            "lower": 0.2572,
+            "upper": 0.3737,
+            "n": 240,
+            "wins": 75
+          },
+          "pairedCI95": [
+            -0.4833,
+            -0.2542
+          ],
+          "signTest": {
+            "pos": 75,
+            "neg": 164,
+            "tie": 1,
+            "n": 240,
+            "pTwoSided": 0
+          }
+        },
+        "prev": {
+          "games": 240,
+          "winrate": 0.4667,
+          "wilson95": {
+            "winrate": 0.4667,
+            "lower": 0.4046,
+            "upper": 0.5298,
+            "n": 240,
+            "wins": 112
+          },
+          "pairedCI95": [
+            -0.1917,
+            0.05
+          ],
+          "signTest": {
+            "pos": 112,
+            "neg": 128,
+            "tie": 0,
+            "n": 240,
+            "pTwoSided": 0.3017
+          }
+        }
+      }
+    }
+  ],
+  "gateVerdict": {
+    "primary": "score",
+    "passAll": false,
+    "acceptedRef": null,
+    "expertWeightsWritten": false,
+    "acceptedSnapshots": []
+  },
+  "regression": {
+    "isoTest": "PASS=12 FAIL=0",
+    "v75EvalTestWithPpo": "PASS=42 FAIL=0"
+  },
+  "cumulative": {
+    "games": 34600,
+    "decisions": 618835,
+    "failures": 0
+  }
+}

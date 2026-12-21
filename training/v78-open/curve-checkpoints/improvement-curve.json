@@ -1,0 +1,223 @@
+{
+  "schema": "v78-improvement-curve/1",
+  "generatedAt": "2026-12-21T13:55:56.542Z",
+  "subject": "v78-best（weights-v78-full-best.pt）",
+  "targets": [
+    "uct-strong",
+    "score",
+    "greedy"
+  ],
+  "protocol": {
+    "hiddenInfo": true,
+    "sideSwap": "每牌组 g1 受测方先手 / g2 受测方后手（同种子）",
+    "ci": "Wilson 95%",
+    "baselineSeedBase": 771201,
+    "checkpointSeedBase": 772301,
+    "v78BaselineSeedBase": 771101,
+    "baselineDevice": "cuda",
+    "checkpointDevice": "cpu",
+    "v78BaselineDevice": "cuda"
+  },
+  "points": [
+    {
+      "opponent": "uct-strong",
+      "baseline": {
+        "label": "接入课程前基线（round-3，14m-v3best/CUDA）",
+        "n": 1024,
+        "wins": 337,
+        "draws": 2,
+        "losses": 685,
+        "winrate": 0.3301,
+        "ci": {
+          "winrate": 0.3301,
+          "lower": 0.302,
+          "upper": 0.3595,
+          "n": 1024,
+          "wins": 338
+        },
+        "failures": 0,
+        "smallSample": false,
+        "source": "training/v77/open-eval/summary.json",
+        "caveat": "协议差异：round-3 受测侧为 14m-v3best、CUDA 侧车；与本轮 v78-best/CPU 权重不同，胜率不可直接相减。"
+      },
+      "checkpoint": {
+        "label": "控制器接线检查点（权重未更新，非训练提升）",
+        "n": 64,
+        "wins": 30,
+        "draws": 0,
+        "losses": 34,
+        "winrate": 0.4688,
+        "ci": {
+          "winrate": 0.4688,
+          "lower": 0.3518,
+          "upper": 0.5893,
+          "n": 64,
+          "wins": 30
+        },
+        "failures": 0,
+        "smallSample": true,
+        "source": "training/v77/open-eval/v78-wiring-ckpt.json",
+        "caveat": "本检查点由既有 v77 评测 harness 在 v78 接线路径下驱动真实 SoloStone 对局；受保护 V77 训练主循环尚未调用课程控制器，无 PPO/权重更新。胜率与基线的差不构成提升证据；192 局未走控制器采样。"
+      },
+      "v78Baseline": {
+        "label": "v78-best 当前权重基线（本轮）",
+        "n": 1024,
+        "wins": 344,
+        "draws": 1,
+        "losses": 679,
+        "winrate": 0.3364,
+        "ci": {
+          "winrate": 0.3364,
+          "lower": 0.3081,
+          "upper": 0.3659,
+          "n": 1024,
+          "wins": 344.5
+        },
+        "failures": 0,
+        "smallSample": false,
+        "source": "training/v77/open-eval/v78-baseline.json",
+        "caveat": "受测侧为 V77Net weights-v78-full-best.pt；局数以实际完赛为准，未达 1024/对手 标 smallSample=true，不做显著判定。"
+      },
+      "pendingPostTraining": true,
+      "pendingNote": "训练若干轮、权重实际更新并经评测 ≥1024 局/对手后，再追加 post-training 曲线点；当前不得用离线指标或小样本冒充。"
+    },
+    {
+      "opponent": "score",
+      "baseline": {
+        "label": "接入课程前基线（round-3，14m-v3best/CUDA）",
+        "n": 1024,
+        "wins": 437,
+        "draws": 6,
+        "losses": 581,
+        "winrate": 0.4297,
+        "ci": {
+          "winrate": 0.4297,
+          "lower": 0.3997,
+          "upper": 0.4602,
+          "n": 1024,
+          "wins": 440
+        },
+        "failures": 0,
+        "smallSample": false,
+        "source": "training/v77/open-eval/summary.json",
+        "caveat": "协议差异：round-3 受测侧为 14m-v3best、CUDA 侧车；与本轮 v78-best/CPU 权重不同，胜率不可直接相减。"
+      },
+      "checkpoint": {
+        "label": "控制器接线检查点（权重未更新，非训练提升）",
+        "n": 64,
+        "wins": 24,
+        "draws": 0,
+        "losses": 40,
+        "winrate": 0.375,
+        "ci": {
+          "winrate": 0.375,
+          "lower": 0.2667,
+          "upper": 0.4975,
+          "n": 64,
+          "wins": 24
+        },
+        "failures": 0,
+        "smallSample": true,
+        "source": "training/v77/open-eval/v78-wiring-ckpt.json",
+        "caveat": "本检查点由既有 v77 评测 harness 在 v78 接线路径下驱动真实 SoloStone 对局；受保护 V77 训练主循环尚未调用课程控制器，无 PPO/权重更新。胜率与基线的差不构成提升证据；192 局未走控制器采样。"
+      },
+      "v78Baseline": {
+        "label": "v78-best 当前权重基线（本轮）",
+        "n": 1024,
+        "wins": 379,
+        "draws": 6,
+        "losses": 639,
+        "winrate": 0.373,
+        "ci": {
+          "winrate": 0.373,
+          "lower": 0.344,
+          "upper": 0.4031,
+          "n": 1024,
+          "wins": 382
+        },
+        "failures": 0,
+        "smallSample": false,
+        "source": "training/v77/open-eval/v78-baseline.json",
+        "caveat": "受测侧为 V77Net weights-v78-full-best.pt；局数以实际完赛为准，未达 1024/对手 标 smallSample=true，不做显著判定。"
+      },
+      "pendingPostTraining": true,
+      "pendingNote": "训练若干轮、权重实际更新并经评测 ≥1024 局/对手后，再追加 post-training 曲线点；当前不得用离线指标或小样本冒充。"
+    },
+    {
+      "opponent": "greedy",
+      "baseline": {
+        "label": "接入课程前基线（round-3，14m-v3best/CUDA）",
+        "n": 1024,
+        "wins": 466,
+        "draws": 0,
+        "losses": 558,
+        "winrate": 0.4551,
+        "ci": {
+          "winrate": 0.4551,
+          "lower": 0.4248,
+          "upper": 0.4857,
+          "n": 1024,
+          "wins": 466
+        },
+        "failures": 0,
+        "smallSample": false,
+        "source": "training/v77/open-eval/summary.json",
+        "caveat": "协议差异：round-3 受测侧为 14m-v3best、CUDA 侧车；与本轮 v78-best/CPU 权重不同，胜率不可直接相减。"
+      },
+      "checkpoint": {
+        "label": "控制器接线检查点（权重未更新，非训练提升）",
+        "n": 64,
+        "wins": 23,
+        "draws": 0,
+        "losses": 41,
+        "winrate": 0.3594,
+        "ci": {
+          "winrate": 0.3594,
+          "lower": 0.2529,
+          "upper": 0.4818,
+          "n": 64,
+          "wins": 23
+        },
+        "failures": 0,
+        "smallSample": true,
+        "source": "training/v77/open-eval/v78-wiring-ckpt.json",
+        "caveat": "本检查点由既有 v77 评测 harness 在 v78 接线路径下驱动真实 SoloStone 对局；受保护 V77 训练主循环尚未调用课程控制器，无 PPO/权重更新。胜率与基线的差不构成提升证据；192 局未走控制器采样。"
+      },
+      "v78Baseline": {
+        "label": "v78-best 当前权重基线（本轮）",
+        "n": 1024,
+        "wins": 453,
+        "draws": 1,
+        "losses": 570,
+        "winrate": 0.4429,
+        "ci": {
+          "winrate": 0.4429,
+          "lower": 0.4127,
+          "upper": 0.4735,
+          "n": 1024,
+          "wins": 453.5
+        },
+        "failures": 0,
+        "smallSample": false,
+        "source": "training/v77/open-eval/v78-baseline.json",
+        "caveat": "受测侧为 V77Net weights-v78-full-best.pt；局数以实际完赛为准，未达 1024/对手 标 smallSample=true，不做显著判定。"
+      },
+      "pendingPostTraining": true,
+      "pendingNote": "训练若干轮、权重实际更新并经评测 ≥1024 局/对手后，再追加 post-training 曲线点；当前不得用离线指标或小样本冒充。"
+    }
+  ],
+  "status": {
+    "baselineComplete": true,
+    "checkpointAvailable": true,
+    "v78BaselineComplete": true,
+    "v78BaselineGames": {
+      "uct-strong": 1024,
+      "score": 1024,
+      "greedy": 1024
+    },
+    "postTrainingComplete": false,
+    "postTrainingGames": 0,
+    "postCandidateWeights": [],
+    "note": "基线 round-3 为 14m-v3best/CUDA（协议不同，不可直接相减）；v78-best 基线为本轮当前权重；post-training 曲线点待真实训练轮次产出候选权重后补采，当前无 candidate .pt。"
+  }
+}

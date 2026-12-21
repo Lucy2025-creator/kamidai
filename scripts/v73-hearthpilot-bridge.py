@@ -56,6 +56,25 @@ class BridgeService:
     def __init__(self, device: str = "cpu"):
         self.device = torch.device(device)
         self.slots: dict[int, tuple[Any, dict[str, int], Any, str]] = {}
+        # t5–t8 快照按回合边界维护：prev = 上一己方回合结束快照；cur = 最新观测。
+        self.prev_by_slot: dict[int, dict[str, float]] = {}
+        self.cur_by_slot: dict[int, dict[str, float]] = {}
+        self.last_turn_by_slot: dict[int, int] = {}
+
+    @staticmethod
+    def _snapshot(obs: dict[str, Any]) -> dict[str, float]:
+        own = obs.get("Self", {}) or {}
+        opp = obs.get("Opponent", {}) or {}
+
+        def _atk(side: dict[str, Any]) -> float:
+            return sum(float(m.get("Atk", m.get("atk")) or 0) for m in (side.get("Board") or []))
+
+        return {
+            "own_hp": float(own.get("Hp", 0) or 0) + float(own.get("Armor", 0) or 0),
+            "opp_hp": float(opp.get("Hp", 0) or 0) + float(opp.get("Armor", 0) or 0),
+            "own_atk": _atk(own),
+            "opp_atk": _atk(opp),
+        }
 
     def reload(self, slot: int, path: str) -> dict[str, Any]:
         model, vocab = ta.load_checkpoint(path, str(self.device))
@@ -75,8 +94,15 @@ class BridgeService:
         turn = int(payload.get("turn", 0))
         player_id = int(payload.get("playerId", 1))
 
-        encoded = enc.encode_observation(obs, legal, vocab, turn=turn, player_id=player_id)
+        if turn > self.last_turn_by_slot.get(slot, 0):
+            # 进入己方新回合：上一回合结束快照成为 prev。
+            self.prev_by_slot[slot] = self.cur_by_slot.get(slot)
+            self.last_turn_by_slot[slot] = turn
+        prev_snap = self.prev_by_slot.get(slot)
+        encoded = enc.encode_observation(obs, legal, vocab, turn=turn, player_id=player_id,
+                                         prev_snapshot=prev_snap)
         row = encoded.row
+        self.cur_by_slot[slot] = self._snapshot(obs)
         hist = enc.empty_history()
 
         # EOT / 全局死标签掩码（按 checkpoint config；与上游训练打包口径一致）。

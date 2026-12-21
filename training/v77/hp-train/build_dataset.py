@@ -54,16 +54,33 @@ def remap_chosen(legal: List[Dict[str, Any]], scores: List[float], idx: int):
     return [chosen, *keep], [scores[idx], *keep_scores], 0
 
 
+def _alignment_map() -> Dict[tuple, Dict[str, Any]]:
+    """加载回放对齐标签（recover_labels.py 产物）；按 gameId/seat/turn/playerId 关联。"""
+    align_path = DATA_DIR / "alignment.jsonl"
+    if not align_path.exists():
+        return {}
+    out: Dict[tuple, Dict[str, Any]] = {}
+    for line in align_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        out[(r.get("seq"),)] = r
+    return out
+
+
 def build(source_files: List[Path], out_dir: Path, max_rows: int = 0) -> Dict[str, Any]:
     vocab = load_vocab()
     classes = vocab["classes"]
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    align = _alignment_map()
     rows: List[Dict[str, Any]] = []
     per_deck: Dict[str, Dict[str, int]] = {}
     skipped = {"no_winner": 0, "encode_none": 0, "bad_index": 0, "failure": 0, "misaligned": 0}
     games: set[str] = set()
     masked_seen: set[str] = set()
+    recovered_rows = 0
+    align_seq = 0
 
     for fp in source_files:
         if not fp.exists():
@@ -73,18 +90,28 @@ def build(source_files: List[Path], out_dir: Path, max_rows: int = 0) -> Dict[st
                 if not line.strip():
                     continue
                 rec = json.loads(line)
+                align_seq += 1
                 won = actor_won(rec)
                 if won is None:
                     skipped["no_winner"] += 1
                     continue
                 # 桥接超时/失败行：无 HP 标签，不进入训练集。
-                if rec.get("failure") or not rec.get("hpScores"):
+                if rec.get("failure"):
                     skipped["failure"] += 1
                     continue
                 obs = normalize_obs(rec.get("obs", {}) or {})
                 legal = normalize_legal(rec.get("legalActions", []) or [])
-                scores = list(rec.get("hpScores", []) or [])
-                idx = int(rec.get("hpIndex", 0))
+                aligned = align.get((align_seq,))
+                if aligned is not None:
+                    # 回放对齐标签：分数/下标已对齐到 legalActions。
+                    scores = list(aligned.get("hpScores", []) or [])
+                    idx = int(aligned.get("hpIndex", 0))
+                    hp_value = aligned.get("hpValue", 0.0)
+                    recovered_rows += 1
+                else:
+                    scores = list(rec.get("hpScores", []) or [])
+                    idx = int(rec.get("hpIndex", 0))
+                    hp_value = rec.get("hpValue", 0.0)
                 if idx < 0 or idx >= len(legal):
                     skipped["bad_index"] += 1
                     idx = 0
@@ -116,7 +143,7 @@ def build(source_files: List[Path], out_dir: Path, max_rows: int = 0) -> Dict[st
 
                 ex["hp_index"] = np.int64(idx)
                 ex["hp_soft"] = softmax(scores)
-                ex["hp_value"] = np.float32(rec.get("hpValue", 0.0))
+                ex["hp_value"] = np.float32(hp_value)
                 deck_id = rec.get("deckB") or rec.get("deckA") or "unknown"
                 ex["deck_id"] = deck_id
                 ex["value"] = np.float32(1.0 if won else 0.0)
@@ -168,6 +195,7 @@ def build(source_files: List[Path], out_dir: Path, max_rows: int = 0) -> Dict[st
         "sourceFiles": [str(p) for p in source_files],
         "totalExamples": len(rows),
         "games": len(games),
+        "recoveredRows": recovered_rows,
         "perDeck": per_deck,
         "skipped": skipped,
         "hpCheckpoint": str(HP_CHECKPOINT),

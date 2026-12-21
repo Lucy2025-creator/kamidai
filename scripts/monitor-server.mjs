@@ -264,6 +264,7 @@ function buildLivePolicy(limit = 100) {
 
   const gpu = readGpu(status);
   const reanalysis = readReanalysis();
+  const v78TrainingBlock = buildV78Training();
 
   const payload = {
     schema: LIVE_POLICY_SCHEMA,
@@ -299,10 +300,18 @@ function buildLivePolicy(limit = 100) {
     files,
     v76: buildV76Training(),
     l1: buildL1Gates(),
+    v77L1: buildV77L1(),
     training100m: buildTraining100M(),
     hpFidelity: buildHpFidelity(),
     hpTraining: buildHpTraining(),
     openAi: buildOpenAi(),
+    v77Training: buildV77Training(),
+    dataset: buildDataset(),
+    loop: buildLoop(),
+    v77net: buildV77Net(),
+    openSource: buildOpenSource(),
+    v78Training: v78TrainingBlock,
+    v78Retrain: v78TrainingBlock,
     generatedAt: new Date().toISOString(),
   };
   livePolicyCache = { at: Date.now(), payload, sig };
@@ -368,28 +377,193 @@ function buildL1Gates() {
   };
 }
 
+// V77 L1 门禁：latest=修复后桥接+ep3 全量（result-v77-patch-full.json），before=修复前全量，
+// subset=20 套 320 局参考批次，smoke=8 局链路回归；容错读取，缺失不伪造
+function normalizeL1(s, source) {
+  if (!s) return null;
+  const g = s.games ?? {};
+  const gate = s.gate ?? null;
+  return {
+    source,
+    tag: s.weights?.tag ?? null,
+    weights: s.weights ? { tag: s.weights.tag ?? null, file: s.weights.file ?? null } : null,
+    games: {
+      valid: numOrNull(g.valid), wins: numOrNull(g.wins), losses: numOrNull(g.losses),
+      draws: numOrNull(g.draws), failures: numOrNull(g.failures), decisions: numOrNull(g.decisions),
+    },
+    winrate: numOrNull(s.winrate),
+    wilson95: s.wilson95 ?? null,
+    pairedBootstrap95: s.pairedBootstrap95 ?? null,
+    signTest: s.signTest ?? null,
+    sideSplit: s.sideSplit ?? null,
+    byHero: s.byHero ?? null,
+    gate: gate ? { decision: gate.decision ?? null, reason: gate.reason ?? null, thresholds: gate.thresholds ?? null } : null,
+    avgDecisionMs: numOrNull(s.timing?.avgDecisionMs),
+    generatedAt: s.generatedAt ?? null,
+  };
+}
+
+function buildV77L1() {
+  const dir = path.join(ROOT, 'training', 'v77', 'l1');
+  const latestFile = path.join(dir, 'result-v77-patch-full.json');
+  const beforeFile = path.join(dir, 'result-v77-full-best.json');
+  const subsetFile = path.join(dir, 'result-v77-patch-after.json');
+  const smokeFile = path.join(dir, 'result-v77-patch-smoke.json');
+
+  let latest = normalizeL1(readJsonSafe(latestFile), path.relative(ROOT, latestFile));
+  if (!latest) latest = normalizeL1(readJsonSafe(beforeFile), path.relative(ROOT, beforeFile));
+  const before = normalizeL1(readJsonSafe(beforeFile), path.relative(ROOT, beforeFile));
+
+  const subsetRaw = readJsonSafe(subsetFile);
+  let subset = { available: false, source: path.relative(ROOT, subsetFile), referenceOnly: true };
+  if (subsetRaw) {
+    const sg = subsetRaw.games ?? {};
+    subset = {
+      available: true, source: path.relative(ROOT, subsetFile),
+      tag: subsetRaw.weights?.tag ?? null,
+      games: numOrNull(sg.valid), wins: numOrNull(sg.wins), losses: numOrNull(sg.losses),
+      failures: numOrNull(sg.failures), decisions: numOrNull(sg.decisions),
+      winrate: numOrNull(subsetRaw.winrate),
+      wilson95: subsetRaw.wilson95 ?? null,
+      pairedBootstrap95: subsetRaw.pairedBootstrap95 ?? null,
+      signTest: subsetRaw.signTest ?? null,
+      referenceOnly: true,
+      beforeWinrate: null, beforeWins: null, beforeGames: null,
+      note: '20 套 × 8 = 320 子集，牌组分布偏斜；旧 ep2 vs 新 ep3 权重存在口径混淆，仅作参考，不与全量直接比较；修复前同子集未落盘 JSON，before 侧留空。',
+      generatedAt: subsetRaw.generatedAt ?? null,
+    };
+  }
+
+  const smkRaw = readJsonSafe(smokeFile);
+  let smoke = { available: false, source: path.relative(ROOT, smokeFile) };
+  if (smkRaw) {
+    const sg = smkRaw.games ?? {};
+    smoke = {
+      available: true, source: path.relative(ROOT, smokeFile),
+      tag: smkRaw.weights?.tag ?? null,
+      games: numOrNull(sg.valid), wins: numOrNull(sg.wins), losses: numOrNull(sg.losses),
+      draws: numOrNull(sg.draws), failures: numOrNull(sg.failures), decisions: numOrNull(sg.decisions),
+      winrate: numOrNull(smkRaw.winrate),
+      wilson95: smkRaw.wilson95 ?? null,
+      pairedBootstrap95: smkRaw.pairedBootstrap95 ?? null,
+      signTest: smkRaw.signTest ?? null,
+      smoke: true,
+      note: 'n=8 链路回归 smoke，样本小（Wilson 区间宽），不是最新全量结果；全量以 latest 为准。',
+      generatedAt: smkRaw.generatedAt ?? null,
+    };
+  }
+
+  if (!latest) {
+    return { available: false, source: path.relative(ROOT, latestFile), status: null, games: null, winrate: null, gate: null, before, subset, smoke };
+  }
+
+  return {
+    available: true, source: latest.source,
+    weights: latest.weights,
+    status: latest.gate?.decision ?? null,
+    games: latest.games,
+    winrate: latest.winrate,
+    wilson95: latest.wilson95,
+    pairedBootstrap95: latest.pairedBootstrap95,
+    signTest: latest.signTest,
+    sideSplit: latest.sideSplit,
+    byHero: latest.byHero,
+    gate: latest.gate,
+    avgDecisionMs: latest.avgDecisionMs,
+    before,
+    subset,
+    smoke,
+    generatedAt: latest.generatedAt,
+  };
+}
+
 // HP 保真等级 / HP 训练 / 开源 AI 对战胜率：容错读取，文件缺失一律 not-available，不伪造
 function buildHpFidelity() {
   const p = path.join(ROOT, 'training', 'v77', 'hp-fidelity', 'summary.json');
   const s = readJsonSafe(p);
   if (!s) {
-    return { available: false, source: path.relative(ROOT, p), grade: null, replayConsistency: null, fixtures: null, failures: null, updatedAt: null };
+    return { available: false, source: path.relative(ROOT, p), targetGrade: 'A', meetsTarget: null, grade: null, replayConsistency: null, fixtures: null, failures: null, fallbackCount: null, updatedAt: null };
   }
   const agg = (s.aggregate && typeof s.aggregate === 'object') ? s.aggregate : {};
   const fx = Array.isArray(s.fixtures) ? s.fixtures : [];
   const failSum = fx.reduce((a, f) => a + (Number.isFinite(Number(f?.failures)) ? Number(f.failures) : 0), 0);
+  const grade = s.fidelity_grade ?? s.grade ?? null;
+  const ceiling = agg.protocol_compliant_ceiling ?? null;
+  const cal = s.calibers ?? null;
+  const denseGap = agg.dense_gap ?? null;
+
+  // C# 宿主运行时协议冒烟（区别于仅编译通过；样本小，不计保真率）
+  const smokeFile = path.join(ROOT, 'training', 'v77', 'hp-fidelity', 'host-runtime-smoke-v78.json');
+  const sm = readJsonSafe(smokeFile);
+  const hostRuntimeSmoke = sm ? {
+    available: true,
+    source: path.relative(ROOT, smokeFile),
+    games: numOrNull(sm.match?.games),
+    wins: numOrNull(sm.result?.wins),
+    losses: numOrNull(sm.result?.losses),
+    draws: numOrNull(sm.result?.draws),
+    exitCode: numOrNull(sm.result?.exit_code),
+    wallSeconds: numOrNull(sm.result?.wall_seconds),
+    hpDecisions: numOrNull(sm.result?.hp_decisions_total),
+    hpFailures: numOrNull(sm.result?.hp_failures),
+    compileErrors: numOrNull(sm.host?.compile?.errors),
+    smallSample: true,
+    note: sm.protocol_check ?? null,
+    limitations: Array.isArray(sm.limitations) ? sm.limitations : [],
+    recordedAt: sm.recorded_at ?? null,
+  } : { available: false, source: path.relative(ROOT, smokeFile) };
+
   return {
     available: true, source: path.relative(ROOT, p),
-    grade: s.fidelity_grade ?? s.grade ?? null,
+    targetGrade: 'A',
+    meetsTarget: grade === 'A',
+    grade,
     replayConsistency: numOrNull(s.replayConsistency)
       ?? numOrNull(agg.replay_top1_agreement_pct) ?? numOrNull(s.consistency) ?? null,
     fixtures: numOrNull(s.fixture_count) ?? fx.length ?? null,
     failures: numOrNull(s.failures) ?? failSum,
+    fallbackCount: numOrNull(s.fallback_count) ?? numOrNull(agg.fallback_count) ?? null,
+    csharpErrors: numOrNull(s.csharpCompileErrors) ?? numOrNull(s.csharp_errors) ?? hostRuntimeSmoke.compileErrors,
     steps: numOrNull(agg.steps), actions: numOrNull(agg.actions),
     scoreMAE: numOrNull(agg.score_mae), rankCorrelation: numOrNull(agg.rank_correlation_mean),
     tokenSetReconciled: typeof agg.token_set_reconciled === 'boolean' ? agg.token_set_reconciled : null,
+    reachableCeilingPct: numOrNull(ceiling?.reachable_ceiling_pct),
+    cleanConditionalAgreePct: numOrNull(ceiling?.clean_conditional_agree_pct),
+    blockedSlots: Array.isArray(ceiling?.blocked_slots) ? ceiling.blocked_slots : [],
+    denseGap: denseGap ? {
+      unexplained: numOrNull(denseGap.unexplained_bridge_zero),
+      registeredTemporalSlots: numOrNull(denseGap.registered_temporal_slots_84_95),
+    } : null,
+    calibers: cal ? {
+      fullChannel: cal.full_channel ?? null,
+      reachableChannel: cal.reachable_channel ?? null,
+    } : null,
     blockers: Array.isArray(s.blockers_to_higher) ? s.blockers_to_higher : [],
+    oldCaliberReference: s.old_caliber_reference ?? null,
+    hostRuntimeSmoke,
     updatedAt: s.updatedAt ?? s.generated_at ?? s.generatedAt ?? null,
+  };
+}
+
+function normalizeClosedLoop(cl) {
+  if (!cl) return null;
+  const our = numOrNull(cl.ourDecisions);
+  const kind = cl.kind ?? (our != null && our > 0 ? 'modelClosedLoop' : 'expertSanity');
+  return {
+    tag: cl.subject ?? cl.id ?? null,
+    kind,
+    policy: cl.policy ?? null,
+    weights: cl.v77Weights ?? cl.weights ?? null,
+    games: numOrNull(cl.games), wins: numOrNull(cl.wins),
+    losses: numOrNull(cl.losses), draws: numOrNull(cl.draws),
+    decisions: numOrNull(cl.decisions), ourDecisions: our, ourFailures: numOrNull(cl.ourFailures),
+    hpDecisions: numOrNull(cl.hpDecisions), hpFailures: numOrNull(cl.hpFailures),
+    winrate: numOrNull(cl.winrate),
+    wilson95: cl.wilson95 ?? wilsonCI(numOrNull(cl.wins), numOrNull(cl.games)),
+    sampleSufficient: cl.sampleSufficient ?? null,
+    matchups: Array.isArray(cl.matchups) ? cl.matchups : null,
+    modelClosedLoop: kind === 'modelClosedLoop' && our != null && our > 0,
+    expertSanity: kind !== 'modelClosedLoop',
   };
 }
 
@@ -397,50 +571,279 @@ function buildHpTraining() {
   const p = path.join(ROOT, 'training', 'v77', 'hp-train', 'summary.json');
   const s = readJsonSafe(p);
   if (!s) {
-    return { available: false, source: path.relative(ROOT, p), trajectories: null, weakDecks: [], latestVsHp: null };
+    return { available: false, source: path.relative(ROOT, p), trajectories: null, weakDecks: [], latestVsHp: null,
+      closedLoopSeries: [], offline: null, fidelity: null, closedLoopQualified: null, caution: null };
   }
   const weakRaw = Array.isArray(s.weakDecks) ? s.weakDecks
     : (Array.isArray(s.weakDeckList) ? s.weakDeckList : (Array.isArray(s.weak) ? s.weak : []));
+
+  // 模型闭环序列：r3 / r4-best(修复前) / r4-latest / r4-best(修复后) + RL iter1/2/3；与专家 Node sanity 严格区分
+  const tr = s.training ?? {};
+  const closedLoopSeries = [
+    { ...(normalizeClosedLoop(tr.r3?.modelClosedLoop) || {}), tag: 'r3' },
+    { ...(normalizeClosedLoop(tr.r4?.modelClosedLoop) || {}), tag: 'r4-best(修复前)' },
+    { ...(normalizeClosedLoop(tr.r4?.modelClosedLoopR4Latest) || {}), tag: 'r4-latest' },
+    { ...(normalizeClosedLoop(tr.r4?.modelClosedLoopR4Fix) || {}), tag: 'r4-best(修复后)' },
+  ].filter((x) => x.games != null);
+
+  // 动态扫描 results/ 下真闭环 eval（eval-hp-v77-hp-rl-iterN.json）；缺省回退 summary
+  const resultsDir = path.join(ROOT, 'training', 'v77', 'hp-train', 'results');
+  const closedLoopFiles = fs.existsSync(resultsDir)
+    ? fs.readdirSync(resultsDir).filter((n) => /^eval-hp-v77-hp-rl-iter(\d+)\.json$/i.test(n))
+    : [];
+  const scannedLoops = closedLoopFiles.map((n) => {
+    const iter = Number(n.match(/iter(\d+)\.json$/i)[1]);
+    const raw = readJsonSafe(path.join(resultsDir, n));
+    const nrm = normalizeClosedLoop(raw?.host ?? raw);
+    return { iter, file: n, ...nrm };
+  }).sort((a, b) => a.iter - b.iter);
+
+  // RL 闭环迭代（iter1/2/3/4/5，真模型出决策）；基线 collect 另列，不计为模型战绩
+  const rlMap = s.rl ?? {};
+  const rlKeys = ['iter1', 'iter2', 'iter3', 'iter4', 'iter5'];
+  const daggerLineCount = (files) => {
+    if (!Array.isArray(files)) return null;
+    let total = 0;
+    for (const f of files) {
+      if (!f) continue;
+      const fp = path.isAbsolute(f) ? f : path.join(ROOT, f);
+      try {
+        if (fs.existsSync(fp)) {
+          const txt = fs.readFileSync(fp, 'utf8');
+          total += txt.split(/\r?\n/).filter((x) => x.trim().length > 0).length;
+        }
+      } catch { /* 单文件缺失不计入 */ }
+    }
+    return total;
+  };
+  const rlIterations = rlKeys.map((k, i) => {
+    const raw = rlMap[k] ?? {};
+    const c = raw.closedLoop ?? raw;
+    const n = normalizeClosedLoop(c);
+    const train = raw.train ?? {};
+    const lastCurve = Array.isArray(train.curve) && train.curve.length ? train.curve[train.curve.length - 1] : {};
+    return n ? {
+      ...n,
+      tag: `RL iter${i + 1}`,
+      daggerExamples: numOrNull(train.daggerExamples),
+      daggerExamplesTotal: daggerLineCount(train.daggerFiles),
+      episodes: numOrNull(train.episodes),
+      steps: numOrNull(train.steps),
+      trainWins: numOrNull(train.wins),
+      trainLosses: numOrNull(train.losses),
+      trainWinrate: numOrNull(train.winrate),
+      bcCoef: numOrNull(train.bcCoef),
+      klRefCoef: numOrNull(train.klRefCoef),
+      device: train.device ?? null,
+      checkpoint: train.checkpoint ?? null,
+      valueLoss: numOrNull(lastCurve.valueLoss),
+      daggerValue: numOrNull(lastCurve.daggerValue),
+      daggerFiles: Array.isArray(train.daggerFiles) ? train.daggerFiles : [],
+    } : null;
+  }).filter(Boolean);
+  for (const r of rlIterations) closedLoopSeries.push(r);
+  const latestRl = rlIterations.length ? rlIterations[rlIterations.length - 1] : null;
+  // best/部署建议：历史模型闭环胜率最高的一轮（latest 为最新迭代，二者分列）
+  const bestClosedLoop = rlIterations
+    .filter((r) => r.modelClosedLoop)
+    .reduce((a, b) => ((a?.winrate ?? -1) >= (b?.winrate ?? -1) ? a : b), null);
+
+  // 纯价值头校准（value-iter4.json；冻结策略/编码器，回报 [0,1] 口径）
+  const valueFile = path.join(ROOT, 'training', 'v77', 'hp-train', 'results', 'value-iter4.json');
+  const valueRaw = readJsonSafe(valueFile);
+  const valueCalibration = valueRaw ? {
+    tag: valueRaw.tag ?? null,
+    episodes: numOrNull(valueRaw.episodes),
+    examples: numOrNull(valueRaw.examples),
+    trainMSE0: numOrNull(valueRaw.trainMSE0),
+    valMSE0: numOrNull(valueRaw.valMSE0),
+    trainMSE: numOrNull(valueRaw.trainMSE),
+    valMSE: numOrNull(valueRaw.valMSE),
+    ece: numOrNull(valueRaw.ece),
+    valueMeanBefore: numOrNull(valueRaw.valueMeanBefore),
+    source: path.relative(ROOT, valueFile),
+  } : null;
+
+  // RL iter1 采集基线（baseline collect）：非模型闭环战绩；迭代 1 闭环结果尚未产出，不得写成提升
+  const collectFile = path.join(ROOT, 'training', 'v77', 'hp-train', 'results', 'eval-hp-rl-iter1-collect.json');
+  const collect = readJsonSafe(collectFile);
+  let rlIter1Collect = { available: false, source: path.relative(ROOT, collectFile) };
+  if (collect?.host) {
+    const m = Array.isArray(collect.host.matchups) ? collect.host.matchups : [];
+    const games = m.reduce((a, x) => a + (Number.isFinite(Number(x?.games)) ? Number(x.games) : 0), 0);
+    const wins = m.reduce((a, x) => a + (Number.isFinite(Number(x?.wins)) ? Number(x.wins) : 0), 0);
+    const losses = m.reduce((a, x) => a + (Number.isFinite(Number(x?.losses)) ? Number(x.losses) : 0), 0);
+    const ourFailures = m.reduce((a, x) => a + (Number.isFinite(Number(x?.ourFailures ?? x?.failures)) ? Number(x.ourFailures ?? x.failures) : 0), 0);
+    rlIter1Collect = {
+      available: true, source: path.relative(ROOT, collectFile),
+      kind: 'baselineCollect',
+      games: numOrNull(games), wins: numOrNull(wins), losses: numOrNull(losses),
+      winrate: games ? Number((wins / games).toFixed(4)) : null,
+      ourFailures,
+      ourPolicy: collect.host.ourPolicy ?? null,
+      weights: collect.host.v77Weights ?? null,
+      generatedAt: collect.generatedAt ?? null,
+      note: 'RL iter1 采集基线（baseline collect），非模型闭环战绩；迭代 1 真模型闭环结果尚未产出，不代表提升。',
+    };
+  }
+
+  const lh = s.latestVsHp ?? s.latest ?? null;
+
+  // iter5 采集/训练（真闭环评估未落盘时保留上一迭代 latest，标注 training）
+  const collectIter5 = [];
+  if (fs.existsSync(resultsDir)) {
+    for (const n of fs.readdirSync(resultsDir).filter((x) => /^eval-hp-iter5-collect-[^.]+\.json$/i.test(x))) {
+      const raw = readJsonSafe(path.join(resultsDir, n));
+      for (const m of (raw?.host?.matchups ?? [])) {
+        collectIter5.push({
+          deck: m.deck ?? null, games: numOrNull(m.games), wins: numOrNull(m.wins), losses: numOrNull(m.losses),
+          winrate: numOrNull(m.winrate), wilsonCI: m.wilson95 ? { lower: numOrNull(m.wilson95.lower), upper: numOrNull(m.wilson95.upper) } : null,
+          ourDecisions: numOrNull(m.ourDecisions), ourFailures: numOrNull(m.ourFailures),
+          hpDecisions: numOrNull(m.hpDecisions), hpFailures: numOrNull(m.hpFailures),
+        });
+      }
+    }
+  }
+  let iter5Train = null;
+  const iter5SummaryTrain = rlMap.iter5?.train ?? {};
+  const iter5Log = path.join(resultsDir, 'train-iter5.log');
+  if (iter5SummaryTrain.episodes != null) {
+    const lastCurve = Array.isArray(iter5SummaryTrain.curve) && iter5SummaryTrain.curve.length
+      ? iter5SummaryTrain.curve[iter5SummaryTrain.curve.length - 1] : {};
+    iter5Train = {
+      episodes: numOrNull(iter5SummaryTrain.episodes), steps: numOrNull(iter5SummaryTrain.steps),
+      wins: numOrNull(iter5SummaryTrain.wins), losses: numOrNull(iter5SummaryTrain.losses),
+      draws: numOrNull(iter5SummaryTrain.draws), winrate: numOrNull(iter5SummaryTrain.winrate),
+      epochs: numOrNull(iter5SummaryTrain.epochs), bcCoef: numOrNull(iter5SummaryTrain.bcCoef),
+      klRefCoef: numOrNull(iter5SummaryTrain.klRefCoef), valueLoss: numOrNull(lastCurve.valueLoss),
+      daggerValue: numOrNull(lastCurve.daggerValue), daggerExamples: numOrNull(iter5SummaryTrain.daggerExamples),
+      daggerExamplesTotal: daggerLineCount(iter5SummaryTrain.daggerFiles),
+      source: 'summary.json:rl.iter5.train',
+    };
+  } else if (fs.existsSync(iter5Log)) {
+    const txt = fs.readFileSync(iter5Log, 'utf8');
+    const m = txt.match(/episodes=(\d+)\s+steps=(\d+)\s+wins=(\d+)\s+losses=(\d+)\s+draws=(\d+)\s+winrate=([0-9.]+)/);
+    if (m) iter5Train = {
+      episodes: Number(m[1]), steps: Number(m[2]), wins: Number(m[3]), losses: Number(m[4]), draws: Number(m[5]),
+      winrate: Number(m[6]), source: path.relative(ROOT, iter5Log),
+    };
+  }
+  const iter5ClosedLoop = scannedLoops.find((x) => x.iter === 5) || null;
+  const iter5 = {
+    collect: collectIter5, train: iter5Train,
+    closedLoopEvalLanded: !!iter5ClosedLoop,
+    note: iter5ClosedLoop
+      ? 'iter5 真闭环 240 局已落盘；latest 指向 iter5（回撤），best/部署建议保留历史最高权重（iter4 17.50%）。'
+      : 'iter5 训练/采集中；真闭环 240 局未落盘，当前 latest 保留上一迭代。',
+  };
+
+  const latest = normalizeClosedLoop(lh);
+  // 达标门槛：必须是我方模型真实闭环，且胜率达到 65.23% 锚点；当前 13.33% 不计达标
+  const ANCHOR_WR = 0.6523;
+  const closedLoopQualified = !!(latest && latest.modelClosedLoop && latest.winrate != null && latest.winrate >= ANCHOR_WR);
+  const offline = tr.r4 ? {
+    bestTop1: numOrNull(tr.r4.best?.top1),
+    bestEpoch: numOrNull(tr.r4.best?.epoch),
+    offlineTop1: numOrNull(tr.r4.offline?.top1),
+    offlineCE: numOrNull(tr.r4.offline?.CE),
+    offlineValueLogloss: numOrNull(tr.r4.offline?.valueLogloss),
+    offlineN: numOrNull(tr.r4.offline?.n),
+    checkpoint: tr.r4.offline?.checkpoint ?? tr.r4.best?.weights ?? null,
+  } : null;
+  const wrTxt = latest?.winrate != null ? `${(latest.winrate * 100).toFixed(2)}%` : '—';
+  const gamesTxt = latest?.games != null ? `${latest.games} 局` : '样本不足';
+  const bestWr = bestClosedLoop?.winrate;
+  const retracement = latest?.modelClosedLoop && bestWr != null && latest.winrate < bestWr;
+  const retraceTxt = retracement ? `；较历史最高 best ${(bestWr * 100).toFixed(2)}% 回撤 ${((bestWr - latest.winrate) * 100).toFixed(2)}pp，部署建议沿用 best 权重` : '';
+  const caution = closedLoopQualified
+    ? '模型闭环达标；仍为 HP 桥接掩码口径，非满血 HP 强度。'
+    : latest?.modelClosedLoop
+      ? `模型闭环胜率 ${wrTxt}（${gamesTxt}），CI 与基线/前序迭代重叠，非统计显著稳定爬升${retraceTxt}；距 65.23% 锚点仍远，当前闭环不计达标。离线 Top-1 不代表实战，专家 Node sanity 另列。`
+      : '本轮闭环 sanity 受测侧为专家 Node 策略；v77 权重完整闭环待下一轮，当前对局不计为模型战绩。';
+
   return {
     available: true, source: path.relative(ROOT, p),
     trajectories: numOrNull(s.trajectories) ?? numOrNull(s.trajectoryCount),
     weakDecks: weakRaw.map((d) => ({
-      id: d.id ?? d.deck ?? null, winrate: numOrNull(d.winrate),
-      games: numOrNull(d.games), wins: numOrNull(d.wins),
+      id: d.id ?? d.deck ?? null,
+      baselineWinrate: numOrNull(d.baselineWinrate),
+      offlineTop1: numOrNull(d.offlineTop1),
+      closedLoop: normalizeClosedLoop(d.closedLoop),
     })),
-    latestVsHp: s.latestVsHp ?? s.latest ?? null,
+    latestVsHp: latest,
+    bestClosedLoop,
+    closedLoopSeries,
+    rlIterations,
+    latestRl,
+    rlIter1Collect,
+    iter5,
+    offline,
+    valueCalibration,
+    fidelity: s.fidelity ? { level: s.fidelity.level ?? null, encoderUpgradeInProgress: s.fidelity.encoderUpgradeInProgress ?? null, note: s.fidelity.note ?? null } : null,
+    closedLoopQualified,
+    caution,
   };
 }
 
 function buildOpenAi() {
-  const p = path.join(ROOT, 'training', 'v77', 'open-eval', 'summary.json');
-  const s = readJsonSafe(p);
-  if (!s) {
-    return { available: false, source: path.relative(ROOT, p), opponents: [] };
+  const TARGET_GAMES = 1024;
+  const dir = path.join(ROOT, 'training', 'v77', 'open-eval');
+  // 容错：优先 summary.json，缺失时回退最新 summary-round*.json（round1/round2 …）
+  const candidates = ['summary.json'];
+  try {
+    candidates.push(...fs.readdirSync(dir).filter((f) => /^summary-round.*\.json$/.test(f)).sort().reverse());
+  } catch { /* 目录缺失 */ }
+  let p = null, s = null;
+  for (const name of candidates) {
+    const f = path.join(dir, name);
+    const parsed = readJsonSafe(f);
+    if (parsed) { p = f; s = parsed; break; }
   }
-  const oppRaw = Array.isArray(s.opponents) ? s.opponents
-    : Object.entries(s.opponents || {}).map(([k, v]) => ({ id: k, ...v }));
-  // v7.7 open-eval 实际 schema 是 matchups[]（subject × opponent）；取最新受测方（14m-v3best）展示
-  let rows = oppRaw;
-  let subject = null;
-  if (!rows.length && Array.isArray(s.matchups)) {
-    const subjects = Array.isArray(s.protocol?.subjects) ? s.protocol.subjects : [];
-    subject = subjects.length ? subjects[subjects.length - 1] : (s.matchups[s.matchups.length - 1]?.subject ?? null);
-    rows = s.matchups.filter((m) => m.subject === subject);
-    if (!rows.length) rows = s.matchups;
+  if (!s) {
+    return { available: false, source: path.relative(ROOT, path.join(dir, 'summary.json')), subject: null, opponents: [], targetGamesPerOpponent: TARGET_GAMES,
+      totalGames: null, totalWins: null, progressPct: null, meetsTarget: null, limitations: [] };
   }
   const eloMap = (s.elo && (s.elo.anchored || s.elo.raw)) || {};
+  const subjects = Array.isArray(s.protocol?.subjects) ? s.protocol.subjects : [];
+  const subject = subjects.length ? subjects[subjects.length - 1] : (Array.isArray(s.matchups) && s.matchups.length ? s.matchups[s.matchups.length - 1].subject : null);
+  let rows = Array.isArray(s.matchups) ? s.matchups.filter((m) => m.subject === subject) : [];
+  if (!rows.length && Array.isArray(s.matchups)) rows = s.matchups;
+
+  const rowById = new Map(rows.map((o) => [o.opponent ?? o.id ?? o.name, o]));
+  // protocol 声明的对手池；未出现在 matchups 的对手（如 uct-strong 独立进程运行中）标 pending，不计完成
+  const listed = Array.isArray(s.protocol?.opponents) && s.protocol.opponents.length ? s.protocol.opponents : [...rowById.keys()];
+  const opponents = listed.map((id) => {
+    const o = rowById.get(id);
+    if (!o) {
+      return { id, subject, wins: null, games: 0, winrate: null, wilsonCI: null, elo: null,
+        failures: null, sampleSufficient: false, status: 'running' };
+    }
+    const w = numOrNull(o.wins), g = numOrNull(o.games);
+    const wi = o.wilson95 ?? o.wilsonCI ?? o.ci95 ?? null;
+    return {
+      id: o.id ?? o.opponent ?? o.name ?? id,
+      subject: o.subject ?? subject ?? null,
+      wins: w, games: g,
+      winrate: numOrNull(o.winrate),
+      wilsonCI: wi ? { lower: wi.lower ?? wi[0] ?? null, upper: wi.upper ?? wi[1] ?? null } : null,
+      elo: numOrNull(o.elo) ?? numOrNull(eloMap[id]),
+      failures: numOrNull(o.failures),
+      sampleSufficient: o.sampleSufficient ?? null,
+      status: (g ?? 0) >= TARGET_GAMES ? 'completed' : 'running',
+    };
+  });
+  const done = opponents.filter((o) => o.status === 'completed');
+  const totalGames = done.reduce((a, o) => a + (o.games ?? 0), 0);
+  const totalWins = done.reduce((a, o) => a + (o.wins ?? 0), 0);
+  const targetTotal = opponents.length * TARGET_GAMES;
   return {
     available: true, source: path.relative(ROOT, p), subject,
-    opponents: rows.map((o) => ({
-      id: o.id ?? o.opponent ?? o.name ?? null,
-      subject: o.subject ?? subject ?? null,
-      wins: numOrNull(o.wins), games: numOrNull(o.games),
-      winrate: numOrNull(o.winrate),
-      wilsonCI: o.wilsonCI ?? o.wilson95 ?? o.ci95 ?? null,
-      elo: numOrNull(o.elo) ?? numOrNull(eloMap[o.id ?? o.opponent ?? o.name]),
-      failures: numOrNull(o.failures),
-    })),
+    opponents,
+    targetGamesPerOpponent: TARGET_GAMES,
+    totalGames, totalWins,
+    progressPct: targetTotal ? Number((totalGames / targetTotal).toFixed(4)) : null,
+    meetsTarget: opponents.length > 0 && done.length === opponents.length,
+    pending: opponents.filter((o) => o.status !== 'completed').map((o) => o.id),
     elo: s.elo ?? null,
     curriculum: s.curriculum ?? null,
     limitations: Array.isArray(s.limitations) ? s.limitations : [],
@@ -448,17 +851,515 @@ function buildOpenAi() {
 }
 
 function buildTraining100M() {
+  const ledger = readJsonSafe(path.join(ROOT, 'training', 'v71', 'solo', 'ledger.json'));
+  const milestone = readJsonSafe(path.join(ROOT, 'training', 'v78-100m-milestone.json'));
   const st = readJsonSafe(path.join(ROOT, 'training', 'v71', 'solo', 'status.json'));
+  const lp = readJsonSafe(path.join(ROOT, 'training', 'v74', 'live-policy', 'status.json'));
   const TARGET = 100_000_000;
-  const total = numOrNull(st?.totalGames) ?? numOrNull(st?.cumGames);
-  const rolling = numOrNull(st?.rollingGamesPerSec) ?? numOrNull(st?.gamesPerSec);
+  const total = numOrNull(ledger?.totalGames) ?? numOrNull(st?.totalGames) ?? numOrNull(st?.cumGames) ?? numOrNull(lp?.status?.totalGames) ?? numOrNull(lp?.totalGames);
+  const running = ledger ? ledger.running === true : !!(st?.running ?? lp?.status?.running ?? lp?.running);
   const remaining = total != null ? Math.max(0, TARGET - total) : null;
+  const completedAt = ledger?.completedAt ?? milestone?.finalCounters?.completedAt ?? null;
+  const failures = numOrNull(ledger?.failures) ?? numOrNull(st?.failures);
+  const decisionSamples = numOrNull(ledger?.decisionSamples) ?? numOrNull(st?.decisionSamples);
+  const positionSamples = numOrNull(ledger?.positionSamples) ?? numOrNull(st?.positionSamples);
+  const fp = ledger?.fastPolicy ?? lp?.status?.fastPolicy ?? lp?.fastPolicy ?? null;
+  const rolling = numOrNull(fp?.gps) ?? numOrNull(st?.rollingGamesPerSec) ?? numOrNull(st?.gamesPerSec) ?? numOrNull(lp?.status?.rollingGamesPerSec);
   const etaSec = remaining != null && rolling && rolling > 0 ? Number((remaining / rolling).toFixed(1)) : null;
+
+  const proto = milestone?.protocol ?? null;
+  const idle = milestone?.gpsIdleRetest ?? null;
+  const exit = milestone?.processExit ?? null;
+  const milestoneBlock = milestone || ledger ? {
+    reached: milestone?.reached ?? (running === false && total === TARGET),
+    hiddenInformation: proto?.hiddenInformation ?? null,
+    leakageCount: numOrNull(proto?.leakageCount),
+    leakageBasis: proto?.basis ?? null,
+    leakCheckStatus: proto?.leakCheck?.status ?? null,
+    leakCheckNote: proto?.leakCheck?.note ?? null,
+    gpsIdleRetest: idle ? {
+      meanGamesPerSec: numOrNull(idle.meanGamesPerSec),
+      runs: Array.isArray(idle.runs) ? idle.runs.length : null,
+      note: idle.note ?? null,
+    } : null,
+    processExit: exit ? {
+      residualProcesses: numOrNull(exit.verification?.matchingResidualProcesses),
+      verifiedAt: exit.verification?.verifiedAt ?? null,
+    } : null,
+    constraintsHonored: milestone?.constraintsHonored ?? null,
+  } : null;
+
   return {
     targetGames: TARGET, totalGames: total, remainingGames: remaining,
-    rollingGamesPerSec: rolling, sessionGamesPerSec: numOrNull(st?.sessionGamesPerSec),
-    etaSec, running: !!st?.running, workers: numOrNull(st?.workers), processes: numOrNull(st?.processes),
-    updatedAt: st?.updatedAt ?? null, source: 'training/v71/solo/status.json（100M 常驻训练）',
+    rollingGamesPerSec: rolling, sessionGamesPerSec: numOrNull(st?.sessionGamesPerSec) ?? numOrNull(lp?.status?.sessionGamesPerSec),
+    etaSec, running, completedAt, failures, decisionSamples, positionSamples,
+    workers: numOrNull(st?.workers) ?? numOrNull(lp?.status?.workers),
+    processes: numOrNull(st?.processes) ?? numOrNull(lp?.status?.processes),
+    fastPolicy: fp ? {
+      games: numOrNull(fp.games), decisions: numOrNull(fp.decisions),
+      winrate: numOrNull(fp.winrate),
+      ci95: fp.ci95 ? { lower: fp.ci95.low ?? fp.ci95.lower ?? null, upper: fp.ci95.high ?? fp.ci95.upper ?? null } : null,
+      gps: numOrNull(fp.gps), procs: numOrNull(fp.procs), threads: numOrNull(fp.threads),
+    } : null,
+    milestone: milestoneBlock,
+    updatedAt: ledger?.completedAt ?? ledger?.updatedAt ?? st?.updatedAt ?? lp?.status?.updatedAt ?? lp?.updatedAt ?? null,
+    source: 'training/v71/solo/ledger.json（100M 达成台账）；training/v78-100m-milestone.json（协议口径）；status.json 为回退',
+  };
+}
+
+// V77 全量训练（result-v77-full.json + train-v77-full.log）：容错读取，未出 val 不伪造
+function buildV77Training() {
+  const resFile = path.join(ROOT, 'training', 'v77', 'result-v77-full.json');
+  const logFile = path.join(ROOT, 'training', 'v77', 'train-v77-full.log');
+  const res = readJsonSafe(resFile);
+  if (!res && !fs.existsSync(logFile)) {
+    return { available: false, source: path.relative(ROOT, resFile), status: null, live: null, curve: [], best: null };
+  }
+  const live = { lastEpoch: null, lastStep: null, stepsPerEpoch: null, loss: null, nll: null, valueLoss: null, samplesPerSec: null, elapsedSec: null, done: false };
+  let raw = '';
+  try { raw = fs.readFileSync(logFile, 'utf8'); } catch { /* 无日志 */ }
+  const stepRe = /ep(\d+) step(\d+)(?:\/(\d+))? loss=([\d.]+) nll=([\d.]+) v=([\d.]+) ([\d.]+) smp\/s elapsed=(\d+)s/;
+  for (const line of raw.split('\n')) {
+    const m = stepRe.exec(line);
+    if (m) {
+      live.lastEpoch = Number(m[1]); live.lastStep = Number(m[2]); live.stepsPerEpoch = m[3] ? Number(m[3]) : null;
+      live.loss = Number(m[4]); live.nll = Number(m[5]); live.valueLoss = Number(m[6]);
+      live.samplesPerSec = Number(m[7]); live.elapsedSec = Number(m[8]);
+      continue;
+    }
+    if (line.includes('DONE') || line.includes('early stop')) live.done = true;
+  }
+  const pid = (() => { try { return parseInt(fs.readFileSync(path.join(ROOT, 'training', 'v77', 'train-v77-full.pid'), 'utf8').trim(), 10) || 0; } catch { return 0; } })();
+  const alive = pidAlive(pid);
+  const status = res?.done === true ? 'completed' : (alive ? 'running' : (live.lastStep != null ? 'stopped-after-step' : 'stopped-before-epoch'));
+  return {
+    available: true, source: path.relative(ROOT, resFile),
+    tag: res?.tag ?? 'v77-full', params: numOrNull(res?.params), files: numOrNull(res?.files),
+    totalExamplesApprox: numOrNull(res?.totalExamplesApprox), gamesApprox: numOrNull(res?.gamesApprox),
+    epochs: numOrNull(res?.epochs), batch: numOrNull(res?.batch), lr: numOrNull(res?.lr),
+    curve: Array.isArray(res?.curve) ? res.curve : [],
+    best: res?.best || null,
+    live, pid, alive, status,
+    updatedAt: res?.updatedAt ?? null, note: res?.note ?? null,
+  };
+}
+
+// 训练数据规模：data-v2 缩放集 + data-teacher 教师集；目标 20M，缺口由真实样本推导
+function buildDataset() {
+  const v2File = path.join(ROOT, 'training', 'v77', 'data-v2', 'manifest.json');
+  const teacherFile = path.join(ROOT, 'training', 'v77', 'data-teacher', 'manifest.json');
+  const v2 = readJsonSafe(v2File);
+  const teacher = readJsonSafe(teacherFile);
+  const v2Examples = numOrNull(v2?.totalExamples) ?? null;
+  const teacherFileSum = Array.isArray(teacher?.files) ? teacher.files.reduce((a, f) => a + (Number.isFinite(Number(f?.n)) ? Number(f.n) : 0), 0) : null;
+  const teacherExamples = numOrNull(teacher?.totalExamples) ?? teacherFileSum;
+  const teacherGames = numOrNull(teacher?.totalGamesEncoded) ?? numOrNull(teacher?.games) ?? null;
+  const current = v2Examples != null && teacherExamples != null ? v2Examples + teacherExamples : v2Examples;
+  const TARGET = 20_000_000;
+  const gap = current != null ? Math.max(0, TARGET - current) : null;
+  return {
+    available: v2Examples != null || teacherExamples != null,
+    source: [path.relative(ROOT, v2File), path.relative(ROOT, teacherFile)],
+    targetExamples: TARGET,
+    currentExamples: current,
+    scalingExamples: v2Examples,
+    teacherExamples,
+    teacherGames,
+    teacherFiles: Array.isArray(teacher?.files) ? teacher.files.length : null,
+    gapExamples: gap,
+    progressPct: current != null && TARGET ? Number((current / TARGET).toFixed(4)) : null,
+    updatedAt: teacher?.generatedAt ?? v2?.updatedAt ?? null,
+  };
+}
+
+// V77 PPO 在线闭环（training/v77/loop/status.json）：动态读取轮次/门禁/ acceptedRef，缺失降级 not-available
+function buildLoop() {
+  const p = path.join(ROOT, 'training', 'v77', 'loop', 'status.json');
+  const s = readJsonSafe(p);
+  if (!s) {
+    return { available: false, source: path.relative(ROOT, p), running: null, round: null, phase: null,
+      acceptedRef: null, gate: null, base: null, lastCheckpoint: null, updatedAt: null };
+  }
+  const gate = s.gate ?? null;
+  const base = s.base ?? null;
+  const lc = s.lastCheckpoint ?? null;
+  return {
+    available: true, source: path.relative(ROOT, p),
+    running: typeof s.running === 'boolean' ? s.running : null,
+    round: numOrNull(s.round),
+    phase: s.phase ?? null,
+    acceptedRef: s.acceptedRef ?? null,
+    gate: gate ? {
+      decision: gate.decision ?? null,
+      winrate: numOrNull(gate.winrate),
+      ci95: Array.isArray(gate.ci95) ? gate.ci95.map(numOrNull) : (gate.ci95 ?? null),
+      atRound: numOrNull(gate.atRound),
+    } : null,
+    base: base ? {
+      games: numOrNull(base.games), decisions: numOrNull(base.decisions), failures: numOrNull(base.failures),
+    } : null,
+    lastCheckpoint: lc ? {
+      round: numOrNull(lc.round), file: lc.file ?? null,
+      decisions: numOrNull(lc.decisions), gate: lc.gate ?? null,
+    } : null,
+    workingSnap: s.workingSnap ?? null,
+    updatedAt: s.updatedAt ?? s.finishedAt ?? null,
+  };
+}
+
+// V77Net 真 RL 轮次：round1（v78-best→r1，96 局前后复评）；round2（r1→r2，300 局前后复评，λ-return/KL 早停）
+// 动态探测 candidate-rl2 与 compare-r1-r2-300；缺失回退 round1。两轮口径分列、不混比。
+function loadV77NetRl() {
+  const dir = path.join(ROOT, 'training', 'v78-ppo');
+  const baR1 = readJsonSafe(path.join(dir, 'result-v78-rl-before-after.json'));
+  const cmp = readJsonSafe(path.join(dir, 'result-v78-rl-compare-r1-r2-300.json'));
+  const evalR1 = readJsonSafe(path.join(dir, 'result-v78-rl-eval-r1-300.json'));
+  const evalR2 = readJsonSafe(path.join(dir, 'result-v78-rl-eval-r2-300.json'));
+  const rl2Dir = path.join(dir, 'candidate-rl2');
+  let rl2Ppo = null, rl2Roll = null;
+  if (fs.existsSync(rl2Dir)) {
+    let names = [];
+    try { names = fs.readdirSync(rl2Dir); } catch { names = []; }
+    const f = (re) => names.find((n) => re.test(n));
+    const ppoN = f(/ppo-summary/i), rollN = f(/rollout/i);
+    if (ppoN) rl2Ppo = readJsonSafe(path.join(rl2Dir, ppoN));
+    if (rollN) rl2Roll = readJsonSafe(path.join(rl2Dir, rollN));
+  }
+  const round = (cmp || rl2Ppo || rl2Roll) ? 2 : 1;
+  if (!baR1 && !cmp && !rl2Ppo && !rl2Roll) return null;
+
+  const baSide = (s) => s ? {
+    games: numOrNull(s.games), wins: numOrNull(s.wins), losses: numOrNull(s.losses), draws: numOrNull(s.draws),
+    winrate: numOrNull(s.winrate), decisions: numOrNull(s.decisions), failures: numOrNull(s.failures),
+    bridgeErrors: numOrNull(s.bridgeErrors),
+    wilsonCI: s.wilson95 ? { lower: numOrNull(s.wilson95.lower), upper: numOrNull(s.wilson95.upper) } : null,
+  } : null;
+  const oppList = (oppMap) => Object.entries(oppMap ?? {}).map(([id, o]) => ({
+    id,
+    before: baSide(o.before), after: baSide(o.after),
+    deltaAfterMinusBefore: numOrNull(o.deltaAfterMinusBefore),
+    deltaWald95: Array.isArray(o.deltaWald95) ? o.deltaWald95.map(numOrNull) : null,
+    significantAt05: o.significantAt05 === true,
+  }));
+  const rollOppList = (perOpp) => perOpp ? Object.entries(perOpp).map(([id, o]) => ({
+    id, games: numOrNull(o.games), wins: numOrNull(o.wins), winrate: numOrNull(o.winrate),
+    wilsonCI: o.wilson95 ? { lower: numOrNull(o.wilson95.lower), upper: numOrNull(o.wilson95.upper) } : null,
+  })) : [];
+  const ppoHistory = (history) => Array.isArray(history) ? history.map((h) => ({
+    epoch: numOrNull(h.epoch), trainLoss: numOrNull(h.trainLoss), ppo: numOrNull(h.ppo),
+    value: numOrNull(h.value), entropy: numOrNull(h.entropy), approxKL: numOrNull(h.approxKL),
+    val: h.val ? { n: numOrNull(h.val.n), CE: numOrNull(h.val.CE), top1: numOrNull(h.val.top1), valueLogloss: numOrNull(h.val.valueLogloss) } : null,
+  })) : [];
+  const ppoBlock = (pp) => pp ? {
+    records: numOrNull(pp.records), train: numOrNull(pp.train), val: numOrNull(pp.val),
+    config: pp.config ?? null, history: ppoHistory(pp.history),
+  } : null;
+  const evalSummary = (ev) => ev ? {
+    tag: ev.tag ?? ev.weights?.tag ?? null,
+    protocol: ev.protocol ?? null,
+    opponents: Object.entries(ev.opponents ?? {}).map(([id, o]) => ({
+      id, games: numOrNull(o.games), wins: numOrNull(o.wins), losses: numOrNull(o.losses), draws: numOrNull(o.draws),
+      winrate: numOrNull(o.winrate), decisions: numOrNull(o.decisions), failures: numOrNull(o.failures),
+      bridgeErrors: numOrNull(o.bridgeErrors),
+      wilsonCI: o.wilson95 ? { lower: numOrNull(o.wilson95.lower), upper: numOrNull(o.wilson95.upper) } : null,
+    })),
+  } : null;
+
+  const cur = cmp || baR1;
+  const ro = cmp?.rollout ?? rl2Roll ?? baR1?.rollout ?? null;
+  const pp = cmp?.ppo ?? rl2Ppo ?? baR1?.ppo ?? null;
+  const opponents = oppList(cur?.opponents);
+  const significant = opponents.some((o) => o.significantAt05);
+
+  // round1 历史 96 局块（v78-best→r1），与 round2 的 300 局口径分列
+  const round1 = baR1 ? {
+    protocol: baR1.protocol ?? null,
+    labels: baR1.labels ?? null,
+    opponents: oppList(baR1.opponents),
+    rollout: baR1.rollout ? {
+      episodes: numOrNull(baR1.rollout.episodes), decisions: numOrNull(baR1.rollout.decisions),
+      missingLogp: numOrNull(baR1.rollout.missingLogp), handLeakCount: numOrNull(baR1.rollout.opponentHandLeak),
+      logpCoverage: numOrNull(baR1.rollout.logpCoverage), opponents: rollOppList(baR1.rollout.perOpponent),
+    } : null,
+    ppo: ppoBlock(baR1.ppo),
+    note: 'round1 为 v78-best→r1 的 96 局前后复评；与 round2 的 300 局口径分列，不混比。',
+  } : null;
+
+  // R2 偏离风险：熵升 / KL 逼近早停阈值
+  const cfg = pp?.config ?? null;
+  const hist = Array.isArray(pp?.history) ? pp.history : [];
+  const lastHist = hist.length ? hist[hist.length - 1] : null;
+  const firstHist = hist.length ? hist[0] : null;
+  const risk = round === 2 ? {
+    entropyFirst: numOrNull(firstHist?.entropy),
+    entropyLast: numOrNull(lastHist?.entropy),
+    approxKLLast: numOrNull(lastHist?.approxKL),
+    klStop: numOrNull(cfg?.klStop),
+    klEarlyStopTriggered: lastHist && cfg?.klStop != null && Number.isFinite(lastHist.approxKL)
+      ? lastHist.approxKL >= cfg.klStop : false,
+    note: 'R2 价值目标 λ-return（G_t=GAE_t+V_old(s_t)，clip 0..1，BCE；三模式可配）；KL 早停 0.08 在 ep6 触发；熵由 .2946 升至 .4253、KL 逼近早停阈值，存在策略偏离风险。',
+  } : null;
+
+  return {
+    rlIteration: round,
+    source: cmp ? 'result-v78-rl-compare-r1-r2-300.json' : (baR1 ? 'result-v78-rl-before-after.json' : 'candidate-rl2/ppo-summary'),
+    rollout: ro ? {
+      episodes: numOrNull(ro.episodes), decisions: numOrNull(ro.decisions),
+      missingLogp: numOrNull(ro.missingLogp), handLeakCount: numOrNull(ro.opponentHandLeak),
+      logpCoverage: numOrNull(ro.logpCoverage), opponents: rollOppList(ro.perOpponent),
+    } : null,
+    curriculum: ro?.curriculum ? {
+      activeStage: ro.curriculum.activeStage ?? null,
+      externalWeights: ro.curriculum.externalWeights ?? null,
+      opponentCounts: ro.curriculum.opponentCounts ?? null,
+      rewardStats: ro.curriculum.rewardStats ?? null,
+      bcConfig: ro.curriculum.bcConfig ?? null,
+      consumedConfig: numOrNull(ro.curriculum.consumedConfig) ?? numOrNull(ro.episodes),
+    } : null,
+    ppo: ppoBlock(pp),
+    beforeAfter: {
+      protocol: cur?.protocol ?? null,
+      labels: cmp?.labels ?? null,
+      opponents,
+      note: cur?.note ?? null,
+    },
+    round1,
+    evalR1: evalSummary(evalR1),
+    evalR2: evalSummary(evalR2),
+    risk,
+    significant,
+    qualified: false,
+    note: '真 RL 链路两轮打通（GAE/λ-return 价值目标、KL 早停、课程实消费），但两轮均未检出显著提升，且 R2 有熵升/KL 逼近早停的偏离风险。',
+  };
+}
+
+// V77Net 接管 SoloStone 完整对局（training/v78-ppo）：Python 侧车只读推理，区别于旧 16 维 loop
+function buildV77Net() {
+  const p = path.join(ROOT, 'training', 'v78-ppo', 'result-v77-full-best.json');
+  const s = readJsonSafe(p);
+  if (!s) {
+    return { available: false, source: path.relative(ROOT, p), opponents: [], audit: null, trajectoryDump: null, finetuneCheck: null, limitations: [] };
+  }
+  const opp = s.opponents && typeof s.opponents === 'object' ? s.opponents : {};
+  const opponents = Object.entries(opp).map(([id, o]) => ({
+    id,
+    games: numOrNull(o.games), wins: numOrNull(o.wins), losses: numOrNull(o.losses),
+    winrate: numOrNull(o.winrate),
+    failures: numOrNull(o.failures), bridgeErrors: numOrNull(o.bridgeErrors),
+    wilsonCI: o.wilson95 ? { lower: numOrNull(o.wilson95.lower), upper: numOrNull(o.wilson95.upper) } : null,
+    pairedBootstrap95: o.pairedBootstrap95 ?? null,
+    signTest: o.signTest ?? null,
+  }));
+
+  const finFile = path.join(ROOT, 'training', 'v78-ppo', 'finetune-check.json');
+  const fin = readJsonSafe(finFile);
+  let trajSizeMB = null;
+  try {
+    if (s.trajectoryDump && fs.existsSync(s.trajectoryDump)) trajSizeMB = Math.round(fs.statSync(s.trajectoryDump).size / 1048576 * 10) / 10;
+  } catch { /* 无轨迹文件 */ }
+
+  const audit = s.audit ?? null;
+  return {
+    available: true, source: path.relative(ROOT, p),
+    weights: s.weights ? { tag: s.weights.tag ?? null, file: s.weights.file ?? null } : null,
+    opponents,
+    audit: audit ? {
+      decisions: numOrNull(audit.decisions), checked: numOrNull(audit.checked),
+      handLeakCount: numOrNull(audit.opponentHandLeak),
+    } : null,
+    trajectoryDump: s.trajectoryDump ?? null,
+    trajectorySizeMB: trajSizeMB,
+    finetuneCheck: fin ? {
+      records: numOrNull(fin.records), trainN: numOrNull(fin.train), valN: numOrNull(fin.val),
+      epochs: numOrNull(fin.epochs),
+      valCE: numOrNull(fin.finalVal?.CE), valTop1: numOrNull(fin.finalVal?.top1),
+      valValueLogloss: numOrNull(fin.finalVal?.valueLogloss),
+      weightsWritten: fin.weightsWritten === true,
+      consistencyNote: fin.consistencyNote ?? null,
+    } : null,
+    protocol: s.protocol ?? null,
+    limitations: Array.isArray(s.knownLimitations) ? s.knownLimitations : [],
+    note: 'V77Net 经 Python 侧车接管 SoloStone 完整对局；每对手 96 局、0 失败/0 桥接错误；Wilson CI 跨 0.5，未显著领先；侧车只读推理，未改写权重；区别于旧 16 维 loop。',
+    rl: loadV77NetRl(),
+    generatedAt: s.generatedAt ?? null,
+  };
+}
+
+// 开源 AI 校准 / 改进曲线 / 课程控制器（training/v78-open）：基线 1024 vs 接线检查点 64，权重未变不构成提升
+function buildOpenSource() {
+  const calFile = path.join(ROOT, 'training', 'v78-open', 'rule-calibration.json');
+  const impFile = path.join(ROOT, 'training', 'v78-open', 'curve-checkpoints', 'improvement-curve.json');
+  const cfgFile = path.join(ROOT, 'training', 'v78-open', 'consumed-config.json');
+  const m6File = path.join(ROOT, 'training', 'v78-open', 'm6-golden-diff.json');
+  const engFile = path.join(ROOT, 'training', 'v78-open', 'open-engines-report.json');
+  const cal = readJsonSafe(calFile);
+  const imp = readJsonSafe(impFile);
+  const cfg = readJsonSafe(cfgFile);
+  const m6 = readJsonSafe(m6File);
+  const eng = readJsonSafe(engFile);
+
+  const tavern = cal?.evidence?.fireplace ?? null;
+  const calibration = cal ? {
+    mechanicsRows: numOrNull(cal.counts?.mechanicsRows),
+    sampledKeyCards: numOrNull(cal.counts?.sampledKeyCards),
+    resolvedMismatches: numOrNull(cal.counts?.resolvedMismatches),
+    openMismatches: numOrNull(cal.counts?.openMismatches),
+    blockedMismatches: numOrNull(cal.counts?.blockedMismatches),
+    partialPass: numOrNull(cal.counts?.partialPass),
+    m6ComparedCards: numOrNull(cal.counts?.m6ComparedCards),
+    mismatches: Array.isArray(cal.mismatches) ? cal.mismatches.map((m) => ({ id: m.id ?? null, area: m.area ?? null, status: m.status ?? null, detail: m.detail ?? null })) : [],
+    m6Buckets: m6?.summary ? {
+      consistent: numOrNull(m6.summary.consistent), inconsistent: numOrNull(m6.summary.inconsistent),
+      partial: numOrNull(m6.summary.partial), notComparable: numOrNull(m6.summary.notComparable),
+    } : null,
+    engineSmoke: Array.isArray(eng?.engines) ? eng.engines.map((x) => ({
+      engine: x.engine ?? null, games: numOrNull(x.games), completed: numOrNull(x.completed),
+      decisions: numOrNull(x.totalDecisions), errors: numOrNull(x.totalErrors), returnCode: numOrNull(x.hostReturnCode),
+    })) : [],
+    tavernLab: tavern ? {
+      source: tavern.source ?? null, decisions: numOrNull(tavern.decisions),
+      bridgeErrors: numOrNull(tavern.bridgeErrors), phaseCounts: tavern.phaseCounts ?? null,
+    } : null,
+  } : null;
+
+  const improvementCurve = imp ? {
+    subject: imp.subject ?? null,
+    status: imp.status ? {
+      baselineComplete: imp.status.baselineComplete === true,
+      checkpointAvailable: imp.status.checkpointAvailable === true,
+      v78BaselineComplete: imp.status.v78BaselineComplete === true,
+      postTrainingComplete: imp.status.postTrainingComplete === true,
+      postTrainingGames: numOrNull(imp.status.postTrainingGames),
+      v78BaselineGames: imp.status.v78BaselineGames ?? null,
+      note: imp.status.note ?? null,
+    } : null,
+    postTrainingComplete: imp.status?.postTrainingComplete === true,
+    points: Array.isArray(imp.points) ? imp.points.map((p) => ({
+      opponent: p.opponent ?? null,
+      baseline: p.baseline ? { wins: numOrNull(p.baseline.wins), n: numOrNull(p.baseline.n), winrate: numOrNull(p.baseline.winrate),
+        ci: p.baseline.ci ? { lower: numOrNull(p.baseline.ci.lower), upper: numOrNull(p.baseline.ci.upper) } : null, smallSample: p.baseline.smallSample ?? null } : null,
+      checkpoint: p.checkpoint ? { wins: numOrNull(p.checkpoint.wins), n: numOrNull(p.checkpoint.n), winrate: numOrNull(p.checkpoint.winrate),
+        ci: p.checkpoint.ci ? { lower: numOrNull(p.checkpoint.ci.lower), upper: numOrNull(p.checkpoint.ci.upper) } : null, smallSample: p.checkpoint.smallSample ?? null, caveat: p.checkpoint.caveat ?? null } : null,
+      v78Baseline: p.v78Baseline ? { wins: numOrNull(p.v78Baseline.wins), n: numOrNull(p.v78Baseline.n), winrate: numOrNull(p.v78Baseline.winrate),
+        ci: p.v78Baseline.ci ? { lower: numOrNull(p.v78Baseline.ci.lower), upper: numOrNull(p.v78Baseline.ci.upper) } : null, smallSample: p.v78Baseline.smallSample ?? null, caveat: p.v78Baseline.caveat ?? null } : null,
+      pendingPostTraining: p.pendingPostTraining === true,
+    })) : [],
+    note: '基线为 1024 局/对手；接线检查点仅 64 局/对手且权重未更新，不构成训练提升证据；post-training 曲线待真实训练轮次后补采。',
+  } : null;
+
+  const curriculum = cfg ? {
+    activeStage: cfg.activeStage ?? null,
+    stageGoal: cfg.stageGoal ?? null,
+    episodes: numOrNull(cfg.episodeCount),
+    opponentCounts: cfg.opponentCounts ?? null,
+    rewardStats: cfg.rewardStats ?? null,
+    resolvedExternalWeights: cfg.resolvedExternalWeights ?? null,
+    selfPlayWeight: numOrNull(cfg.selfPlayWeight),
+    overSamplingMultiplier: cfg.weaknessTilt?.overSamplingMultiplier ?? null,
+    resultReward: cfg.weaknessTilt?.resultReward ?? null,
+    bc: cfg.bc ?? cfg.weaknessTilt?.imitationTrajectory ?? null,
+    excluded: Array.isArray(cfg.excluded) ? cfg.excluded : [],
+    integrationLayer: cfg.integrationLayer ?? null,
+    note: '课程控制器已接通采样/奖励/BC 配置，但未接进受保护 V77 训练主循环的梯度步。',
+  } : null;
+
+  return {
+    available: !!(cal || imp || cfg),
+    source: [path.relative(ROOT, calFile), path.relative(ROOT, impFile), path.relative(ROOT, cfgFile)],
+    calibration, improvementCurve, curriculum,
+  };
+}
+
+// V77 v78 最终训练（result-v78-full.json）+ v78 L1 门禁（l1/result-v78-full.json）+ data-v3 审计
+function buildV78Training() {
+  const p = path.join(ROOT, 'training', 'v77', 'result-v78-full.json');
+  const res = readJsonSafe(p);
+  if (!res) {
+    return { available: false, source: path.relative(ROOT, p), status: null, curve: [], best: null, l1: null, dataAudit: null };
+  }
+  const epochs = numOrNull(res.epochs);
+  const curve = Array.isArray(res.curve) ? res.curve : [];
+  const running = !(res.done === true) && epochs != null && curve.length < epochs;
+  const status = running ? 'running' : 'completed';
+
+  // v78 L1 门禁（vs v6.5 锚点）；与旧 ep3 L1 37.86% 持平，未提升
+  const l1File = path.join(ROOT, 'training', 'v77', 'l1', 'result-v78-full.json');
+  const l1Raw = readJsonSafe(l1File);
+  const l1 = l1Raw ? {
+    available: true, source: path.relative(ROOT, l1File),
+    weights: l1Raw.weights ? { tag: l1Raw.weights.tag ?? null, file: l1Raw.weights.file ?? null } : null,
+    games: l1Raw.games ? {
+      valid: numOrNull(l1Raw.games.valid), wins: numOrNull(l1Raw.games.wins), losses: numOrNull(l1Raw.games.losses),
+      draws: numOrNull(l1Raw.games.draws), failures: numOrNull(l1Raw.games.failures), decisions: numOrNull(l1Raw.games.decisions),
+      netFirst: numOrNull(l1Raw.games.netFirst), netSecond: numOrNull(l1Raw.games.netSecond),
+    } : null,
+    winrate: numOrNull(l1Raw.winrate),
+    wilson95: l1Raw.wilson95 ? {
+      winrate: numOrNull(l1Raw.wilson95.winrate), lower: numOrNull(l1Raw.wilson95.lower), upper: numOrNull(l1Raw.wilson95.upper),
+      n: numOrNull(l1Raw.wilson95.n), wins: numOrNull(l1Raw.wilson95.wins),
+    } : null,
+    pairedBootstrap95: l1Raw.pairedBootstrap95 ?? null,
+    signTest: l1Raw.signTest ?? null,
+    gate: l1Raw.gate ? {
+      passPoint: numOrNull(l1Raw.gate.passPoint), passLower: numOrNull(l1Raw.gate.passLower),
+      decision: l1Raw.gate.decision ?? null, reason: l1Raw.gate.reason ?? null,
+    } : null,
+    sideSplit: l1Raw.sideSplit ?? null,
+    timing: l1Raw.timing ?? null,
+    knownLimitations: Array.isArray(l1Raw.knownLimitations) ? l1Raw.knownLimitations : [],
+  } : { available: false, source: path.relative(ROOT, l1File) };
+
+  // data-v3 编码/泄漏审计
+  const auditFile = path.join(ROOT, 'training', 'v77', 'data-v3', 'audit.json');
+  const manifestFile = path.join(ROOT, 'training', 'v77', 'data-v3', 'manifest.json');
+  const auditRaw = readJsonSafe(auditFile);
+  const manifestRaw = readJsonSafe(manifestFile);
+  const encoding = manifestRaw?.encoding ?? null;
+  const actLocIdx = Array.isArray(encoding?.actionTypes) ? encoding.actionTypes.indexOf('ACTIVATE_LOCATION') : -1;
+  const actLocDist = auditRaw?.actionTypeDist ?? {};
+  const actLocCount = actLocIdx >= 0 ? numOrNull(actLocDist[String(actLocIdx)]) : null;
+  const dataAudit = auditRaw ? {
+    shards: numOrNull(auditRaw.shards), rows: numOrNull(auditRaw.rows),
+    globalWidth: numOrNull(auditRaw.globalWidth),
+    selfOtherPct: numOrNull(auditRaw.selfOtherPct), foeOtherPct: numOrNull(auditRaw.foeOtherPct),
+    oovTokenCount: numOrNull(auditRaw.oovTokenCount), oovPct: numOrNull(auditRaw.oovPct),
+    weaponRowsPct: numOrNull(auditRaw.weaponRowsPct), weaponRows: numOrNull(auditRaw.weaponRows),
+    activateLocationAction: actLocIdx >= 0 ? { index: actLocIdx, count: actLocCount, zeroShot: actLocCount == null || actLocCount === 0 } : null,
+    actionTypeDist: actLocDist,
+    leakageAudit: manifestRaw?.leakageAudit ? {
+      rowsChecked: numOrNull(manifestRaw.leakageAudit.rowsChecked),
+      issues: Array.isArray(manifestRaw.leakageAudit.issues) ? manifestRaw.leakageAudit.issues : [],
+      truthEncoded: manifestRaw.leakageAudit.truthEncoded ?? null,
+      forbiddenFieldsRedacted: true,
+    } : null,
+    games: numOrNull(manifestRaw?.games),
+  } : null;
+
+  // RL 阶段未做：off-policy 轨迹缺 old-logp/GAE，如实标注
+  const rlStage = {
+    done: false,
+    note: '本轮未做 RL：off-policy 轨迹缺 old-logp / GAE，无法直接接 PPO/策略梯度；待轨迹补齐后再训。',
+  };
+
+  const l1Wr = numOrNull(l1Raw?.winrate);
+  return {
+    available: true, source: path.relative(ROOT, p),
+    tag: res.tag ?? 'v78-full', params: numOrNull(res.params), files: numOrNull(res.files),
+    totalExamplesApprox: numOrNull(res.totalExamplesApprox), gamesApprox: numOrNull(res.gamesApprox),
+    epochs, batch: numOrNull(res.batch), lr: numOrNull(res.lr),
+    curve, best: res.best || null,
+    status, running, final: status === 'completed',
+    live: { epoch: curve.length, targetEpoch: epochs },
+    l1, dataAudit, rlStage,
+    comparison: {
+      oldEp3Winrate: 0.3786,
+      v78Winrate: l1Wr,
+      delta: l1Wr == null ? null : Number((l1Wr - 0.3786).toFixed(4)),
+      note: '与旧 ep3 37.86% 持平，未提升；不是回归，也不代表桥接修复有效。',
+    },
+    note: res.note ?? null,
+    noImprovement: res.noImp === 1,
+    updatedAt: res.updatedAt ?? null,
   };
 }
 
@@ -905,9 +1806,11 @@ const server = http.createServer((req, res) => {
   }
   if (req.method === 'GET' && p === '/api/live-policy') {
     const limit = Math.min(500, Math.max(1, Number(u.searchParams.get('limit')) || 100));
-    lastLivePolicy = buildLivePolicy(limit);
+    const lpPayload = buildLivePolicy(limit);
+    // 广播快照保留全量视图；?limit=N 仅作分页返回，不缩小 SSE 快照
+    if (!u.searchParams.has('limit')) lastLivePolicy = lpPayload;
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
-    return res.end(JSON.stringify(lastLivePolicy));
+    return res.end(JSON.stringify(lpPayload));
   }
   if (req.method === 'GET' && p === '/api/showcase') return handleShowcaseList(req, res, u);
   if (req.method === 'POST' && p === '/api/showcase/ingest') return handleShowcaseIngest(req, res);

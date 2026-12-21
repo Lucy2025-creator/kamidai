@@ -1,0 +1,981 @@
+{
+  "schema": "v78-tavern-kamidai-bridge/1",
+  "generatedAt": "2026-12-21T21:15:08",
+  "engine": "TavernLab-HSsim fireplace",
+  "weights": "D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v78-full-best.pt",
+  "weightsTag": "v78-best",
+  "device": "cpu",
+  "mulliganPolicy": "keep-all",
+  "games": 1,
+  "totalDecisions": 29,
+  "totalErrors": 0,
+  "wallSec": 2.7,
+  "sidecarReady": {
+    "ready": true,
+    "weights": "D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v78-full-best.pt",
+    "device": "cpu",
+    "nDecks": 13,
+    "tag": "v78-best"
+  },
+  "gamesReport": [
+    {
+      "game": 0,
+      "seed": 771801,
+      "decisions": 29,
+      "outcome": {
+        "Completed": true,
+        "WinnerPlayerId": 0,
+        "heroHp": {
+          "p0": 30,
+          "p1": -1
+        }
+      },
+      "failure": null,
+      "agentErrors": [],
+      "phaseCounts": {
+        "MULLIGAN": 1,
+        "MAIN": 28
+      },
+      "played": [
+        "BOT_906",
+        "BOT_020",
+        "AT_075",
+        "ICC_071",
+        "EX1_048",
+        "EX1_614",
+        "GVG_111"
+      ],
+      "perDecision": [
+        {
+          "turn": 0,
+          "phase": "MULLIGAN",
+          "chosenType": "MULLIGAN",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.6976,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MULLIGAN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.125
+            },
+            {
+              "actionIndex": 1,
+              "type": "MULLIGAN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.125
+            },
+            {
+              "actionIndex": 2,
+              "type": "MULLIGAN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.125
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "phase": "MAIN",
+          "chosenType": "PLAY_CARD",
+          "sourceId": "BOT_906",
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.6743,
+          "top": [
+            {
+              "actionIndex": 1,
+              "type": "PLAY_CARD",
+              "sourceId": "BOT_906",
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 0,
+              "type": "PLAY_CARD",
+              "sourceId": "BOT_020",
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 2,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "phase": "MAIN",
+          "chosenType": "END_TURN",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.6463,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 1,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 2,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "phase": "MAIN",
+          "chosenType": "PLAY_CARD",
+          "sourceId": "BOT_020",
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.6047,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "PLAY_CARD",
+              "sourceId": "BOT_020",
+              "targetId": null,
+              "prob": 0.5
+            },
+            {
+              "actionIndex": 1,
+              "type": "PLAY_CARD",
+              "sourceId": "BOT_020",
+              "targetId": null,
+              "prob": 0.5
+            },
+            {
+              "actionIndex": 3,
+              "type": "HERO_POWER",
+              "sourceId": "HERO",
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.5865,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 1,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 2,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "phase": "MAIN",
+          "chosenType": "END_TURN",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.5974,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 1,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 2,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "phase": "MAIN",
+          "chosenType": "PLAY_CARD",
+          "sourceId": "AT_075",
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.6196,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "PLAY_CARD",
+              "sourceId": "AT_075",
+              "targetId": null,
+              "prob": 0.5
+            },
+            {
+              "actionIndex": 1,
+              "type": "PLAY_CARD",
+              "sourceId": "AT_075",
+              "targetId": null,
+              "prob": 0.5
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.7279,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.5
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.5
+            },
+            {
+              "actionIndex": 2,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "phase": "MAIN",
+          "chosenType": "END_TURN",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.7493,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 1,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 2,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 7,
+          "phase": "MAIN",
+          "chosenType": "PLAY_CARD",
+          "sourceId": "ICC_071",
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.8701,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "PLAY_CARD",
+              "sourceId": "ICC_071",
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 1,
+              "type": "PLAY_CARD",
+              "sourceId": "EX1_048",
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 2,
+              "type": "PLAY_CARD",
+              "sourceId": "EX1_048",
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 7,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9095,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1667
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1667
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1667
+            }
+          ]
+        },
+        {
+          "turn": 7,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.916,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.25
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.25
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.25
+            }
+          ]
+        },
+        {
+          "turn": 7,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9234,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.5
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.5
+            },
+            {
+              "actionIndex": 2,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 7,
+          "phase": "MAIN",
+          "chosenType": "END_TURN",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9295,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 1,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 2,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 9,
+          "phase": "MAIN",
+          "chosenType": "PLAY_CARD",
+          "sourceId": "EX1_048",
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9653,
+          "top": [
+            {
+              "actionIndex": 8,
+              "type": "PLAY_CARD",
+              "sourceId": "EX1_048",
+              "targetId": null,
+              "prob": 0.0833
+            },
+            {
+              "actionIndex": 3,
+              "type": "PLAY_CARD",
+              "sourceId": "EX1_048",
+              "targetId": null,
+              "prob": 0.0833
+            },
+            {
+              "actionIndex": 4,
+              "type": "PLAY_CARD",
+              "sourceId": "EX1_048",
+              "targetId": null,
+              "prob": 0.0833
+            }
+          ]
+        },
+        {
+          "turn": 9,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9838,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1111
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1111
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1111
+            }
+          ]
+        },
+        {
+          "turn": 9,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9854,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1667
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1667
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1667
+            }
+          ]
+        },
+        {
+          "turn": 9,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9869,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.3333
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.3333
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.3333
+            }
+          ]
+        },
+        {
+          "turn": 9,
+          "phase": "MAIN",
+          "chosenType": "END_TURN",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9883,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 1,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 2,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 11,
+          "phase": "MAIN",
+          "chosenType": "PLAY_CARD",
+          "sourceId": "EX1_614",
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9942,
+          "top": [
+            {
+              "actionIndex": 4,
+              "type": "PLAY_CARD",
+              "sourceId": "EX1_614",
+              "targetId": null,
+              "prob": 0.2499
+            },
+            {
+              "actionIndex": 5,
+              "type": "PLAY_CARD",
+              "sourceId": "EX1_614",
+              "targetId": null,
+              "prob": 0.2499
+            },
+            {
+              "actionIndex": 6,
+              "type": "PLAY_CARD",
+              "sourceId": "EX1_614",
+              "targetId": null,
+              "prob": 0.2499
+            }
+          ]
+        },
+        {
+          "turn": 11,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9982,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0833
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0833
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0833
+            }
+          ]
+        },
+        {
+          "turn": 11,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9985,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1111
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1111
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1111
+            }
+          ]
+        },
+        {
+          "turn": 11,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9988,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1667
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1667
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1667
+            }
+          ]
+        },
+        {
+          "turn": 11,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9993,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.3333
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.3333
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.3333
+            }
+          ]
+        },
+        {
+          "turn": 11,
+          "phase": "MAIN",
+          "chosenType": "END_TURN",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9995,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "END_TURN",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 1,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 2,
+              "type": null,
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 13,
+          "phase": "MAIN",
+          "chosenType": "PLAY_CARD",
+          "sourceId": "GVG_111",
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9992,
+          "top": [
+            {
+              "actionIndex": 8,
+              "type": "PLAY_CARD",
+              "sourceId": "GVG_111",
+              "targetId": null,
+              "prob": 0.1591
+            },
+            {
+              "actionIndex": 9,
+              "type": "PLAY_CARD",
+              "sourceId": "GVG_111",
+              "targetId": null,
+              "prob": 0.1591
+            },
+            {
+              "actionIndex": 10,
+              "type": "PLAY_CARD",
+              "sourceId": "GVG_111",
+              "targetId": null,
+              "prob": 0.1591
+            }
+          ]
+        },
+        {
+          "turn": 13,
+          "phase": "MAIN",
+          "chosenType": "HERO_POWER",
+          "sourceId": "HERO",
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9998,
+          "top": [
+            {
+              "actionIndex": 12,
+              "type": "HERO_POWER",
+              "sourceId": "HERO",
+              "targetId": null,
+              "prob": 1.0
+            },
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0
+            }
+          ]
+        },
+        {
+          "turn": 13,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9997,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0833
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0833
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.0833
+            }
+          ]
+        },
+        {
+          "turn": 13,
+          "phase": "MAIN",
+          "chosenType": "MINION_ATTACK",
+          "sourceId": null,
+          "targetId": null,
+          "optionId": null,
+          "sidecarValue": 0.9997,
+          "top": [
+            {
+              "actionIndex": 0,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1111
+            },
+            {
+              "actionIndex": 1,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1111
+            },
+            {
+              "actionIndex": 2,
+              "type": "MINION_ATTACK",
+              "sourceId": null,
+              "targetId": null,
+              "prob": 0.1111
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "KAMIDAI(V77Net v78-best) 逐决策回喂 Fireplace；侧车只推理不训练；对手为内建 RandomAgent；mulligan 全留。"
+}

@@ -1,544 +1,5518 @@
 {
- "schema": "v77-hp-train/1",
- "generatedAt": "2026-12-21 06:40:46",
+ "schema": "v77-hp-train/2",
+ "generatedAt": "2026-12-21 22:46:31",
  "fidelity": {
   "level": "B+ HP 桥接口径（公开观测掩码，非 A 级满血）",
   "encoderUpgradeInProgress": true,
   "note": "HP 编码器/桥接由另一条线升级中；本批轨迹与对局经 v73 桥接掩码观测采集，胜率与蒸馏指标只反映本桥接工程口径，不代表 HP 满血强度。"
  },
- "trajectories": 19263,
- "trajectoryCount": 19263,
- "hpDecisions": 19236,
+ "trajectories": 27142,
+ "trajectoryCount": 27142,
+ "hpDecisions": 27115,
  "hpFailures": 27,
- "softLabelCoverage": 0.9986,
+ "softLabelCoverage": 0.999,
  "leakRows": 0,
+ "recovery": {
+  "recoveredRows": 20451,
+  "unrecovered": 0,
+  "failure": 27,
+  "reasons": {},
+  "perDeck": {
+   "ext_npc_npc-warrior-egg": {
+    "recovered": 5092,
+    "unrecovered": 0,
+    "failure": 4
+   },
+   "hist_053": {
+    "recovered": 1701,
+    "unrecovered": 0,
+    "failure": 3
+   },
+   "ladder_wild_quest-druid": {
+    "recovered": 4071,
+    "unrecovered": 0,
+    "failure": 9
+   },
+   "ladder_wild_quest-warlock": {
+    "recovered": 4812,
+    "unrecovered": 0,
+    "failure": 3
+   },
+   "solo_7": {
+    "recovered": 2306,
+    "unrecovered": 0,
+    "failure": 3
+   },
+   "starter_demonhunter": {
+    "recovered": 2469,
+    "unrecovered": 0,
+    "failure": 5
+   }
+  }
+ },
  "weakDecks": [
   {
    "id": "ladder_wild_quest-druid",
    "baselineWinrate": 0.4075,
    "baselineGames": 400,
-   "auditRows": 3887,
+   "auditRows": 5152,
    "leaks": 0,
    "failures": 9,
    "misaligned": 3158,
-   "offlineTop1": 0.6667,
+   "offlineTop1": 0.8082,
    "closedLoop": {
     "id": "ladder_wild_quest-druid",
-    "games": 4,
-    "wins": 4,
-    "losses": 0,
+    "games": 40,
+    "wins": 6,
+    "losses": 34,
     "draws": 0,
     "failures": 0,
-    "decisions": 393,
-    "winrate": 1.0,
+    "decisions": 3602,
+    "winrate": 0.15,
     "wilson95": {
-     "winrate": 1.0,
-     "lower": 0.5101,
-     "upper": 1.0,
-     "n": 4,
-     "wins": 4.0
+     "winrate": 0.15,
+     "lower": 0.0706,
+     "upper": 0.2907,
+     "n": 40,
+     "wins": 6.0
     },
     "first": {
-     "n": 2,
-     "wins": 2.0,
+     "n": 20,
+     "wins": 3.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.15
     },
     "second": {
-     "n": 2,
-     "wins": 2.0,
+     "n": 20,
+     "wins": 3.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.15
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 1437,
     "ourFailures": 0,
-    "hpDecisions": 193,
+    "hpDecisions": 2165,
     "hpFailures": 0,
     "ourLastError": null
    },
-   "winrate": 1.0,
-   "games": 4,
-   "wins": 4
+   "closedLoopKind": "model",
+   "closedLoopR4Latest": {
+    "id": "ladder_wild_quest-druid",
+    "games": 20,
+    "wins": 1,
+    "losses": 19,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 1858,
+    "winrate": 0.05,
+    "wilson95": {
+     "winrate": 0.05,
+     "lower": 0.0089,
+     "upper": 0.2361,
+     "n": 20,
+     "wins": 1.0
+    },
+    "first": {
+     "n": 10,
+     "wins": 1.0,
+     "draws": 0,
+     "winrate": 0.1
+    },
+    "second": {
+     "n": 10,
+     "wins": 0.0,
+     "draws": 0,
+     "winrate": 0.0
+    },
+    "sampleSufficient": false,
+    "ourDecisions": 744,
+    "ourFailures": 0,
+    "hpDecisions": 1114,
+    "hpFailures": 0,
+    "ourLastError": null
+   },
+   "winrate": 0.15,
+   "games": 40,
+   "wins": 6
   },
   {
    "id": "ladder_wild_quest-warlock",
    "baselineWinrate": 0.44,
    "baselineGames": 400,
-   "auditRows": 4588,
+   "auditRows": 6019,
    "leaks": 0,
    "failures": 3,
    "misaligned": 3748,
-   "offlineTop1": 0.6607,
+   "offlineTop1": 0.8419,
    "closedLoop": {
     "id": "ladder_wild_quest-warlock",
-    "games": 4,
-    "wins": 2,
-    "losses": 2,
+    "games": 40,
+    "wins": 12,
+    "losses": 28,
     "draws": 0,
     "failures": 0,
-    "decisions": 447,
-    "winrate": 0.5,
+    "decisions": 3532,
+    "winrate": 0.3,
     "wilson95": {
-     "winrate": 0.5,
-     "lower": 0.15,
-     "upper": 0.85,
-     "n": 4,
-     "wins": 2.0
+     "winrate": 0.3,
+     "lower": 0.1807,
+     "upper": 0.4543,
+     "n": 40,
+     "wins": 12.0
     },
     "first": {
-     "n": 2,
-     "wins": 1.0,
+     "n": 20,
+     "wins": 6.0,
      "draws": 0,
-     "winrate": 0.5
+     "winrate": 0.3
     },
     "second": {
-     "n": 2,
-     "wins": 1.0,
+     "n": 20,
+     "wins": 6.0,
      "draws": 0,
-     "winrate": 0.5
+     "winrate": 0.3
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 1435,
     "ourFailures": 0,
-    "hpDecisions": 227,
+    "hpDecisions": 2097,
     "hpFailures": 0,
     "ourLastError": null
    },
-   "winrate": 0.5,
-   "games": 4,
-   "wins": 2
+   "closedLoopKind": "model",
+   "closedLoopR4Latest": {
+    "id": "ladder_wild_quest-warlock",
+    "games": 20,
+    "wins": 9,
+    "losses": 11,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 2173,
+    "winrate": 0.45,
+    "wilson95": {
+     "winrate": 0.45,
+     "lower": 0.2582,
+     "upper": 0.6579,
+     "n": 20,
+     "wins": 9.0
+    },
+    "first": {
+     "n": 10,
+     "wins": 3.0,
+     "draws": 0,
+     "winrate": 0.3
+    },
+    "second": {
+     "n": 10,
+     "wins": 6.0,
+     "draws": 0,
+     "winrate": 0.6
+    },
+    "sampleSufficient": false,
+    "ourDecisions": 895,
+    "ourFailures": 0,
+    "hpDecisions": 1278,
+    "hpFailures": 0,
+    "ourLastError": null
+   },
+   "winrate": 0.3,
+   "games": 40,
+   "wins": 12
   },
   {
    "id": "ext_npc_npc-warrior-egg",
    "baselineWinrate": 0.5025,
    "baselineGames": 400,
-   "auditRows": 4854,
+   "auditRows": 6378,
    "leaks": 0,
    "failures": 4,
    "misaligned": 4125,
-   "offlineTop1": 0.6359,
+   "offlineTop1": 0.7482,
    "closedLoop": {
     "id": "ext_npc_npc-warrior-egg",
-    "games": 4,
-    "wins": 3,
-    "losses": 1,
+    "games": 40,
+    "wins": 5,
+    "losses": 35,
     "draws": 0,
     "failures": 0,
-    "decisions": 475,
-    "winrate": 0.75,
+    "decisions": 4453,
+    "winrate": 0.125,
     "wilson95": {
-     "winrate": 0.75,
-     "lower": 0.3006,
-     "upper": 0.9544,
-     "n": 4,
-     "wins": 3.0
+     "winrate": 0.125,
+     "lower": 0.0546,
+     "upper": 0.2611,
+     "n": 40,
+     "wins": 5.0
     },
     "first": {
-     "n": 2,
+     "n": 20,
      "wins": 2.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.1
     },
     "second": {
-     "n": 2,
-     "wins": 1.0,
+     "n": 20,
+     "wins": 3.0,
      "draws": 0,
-     "winrate": 0.5
+     "winrate": 0.15
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 1809,
     "ourFailures": 0,
-    "hpDecisions": 242,
+    "hpDecisions": 2644,
     "hpFailures": 0,
     "ourLastError": null
    },
-   "winrate": 0.75,
-   "games": 4,
-   "wins": 3
+   "closedLoopKind": "model",
+   "closedLoopR4Latest": {
+    "id": "ext_npc_npc-warrior-egg",
+    "games": 20,
+    "wins": 3,
+    "losses": 17,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 2394,
+    "winrate": 0.15,
+    "wilson95": {
+     "winrate": 0.15,
+     "lower": 0.0524,
+     "upper": 0.3604,
+     "n": 20,
+     "wins": 3.0
+    },
+    "first": {
+     "n": 10,
+     "wins": 1.0,
+     "draws": 0,
+     "winrate": 0.1
+    },
+    "second": {
+     "n": 10,
+     "wins": 2.0,
+     "draws": 0,
+     "winrate": 0.2
+    },
+    "sampleSufficient": false,
+    "ourDecisions": 954,
+    "ourFailures": 0,
+    "hpDecisions": 1440,
+    "hpFailures": 0,
+    "ourLastError": null
+   },
+   "winrate": 0.125,
+   "games": 40,
+   "wins": 5
   },
   {
    "id": "hist_053",
    "baselineWinrate": 0.54,
    "baselineGames": 400,
-   "auditRows": 1581,
+   "auditRows": 2499,
    "leaks": 0,
    "failures": 3,
    "misaligned": 1291,
-   "offlineTop1": 0.8014,
+   "offlineTop1": 0.8618,
    "closedLoop": {
     "id": "hist_053",
-    "games": 4,
-    "wins": 4,
-    "losses": 0,
+    "games": 40,
+    "wins": 1,
+    "losses": 39,
     "draws": 0,
     "failures": 0,
-    "decisions": 291,
-    "winrate": 1.0,
+    "decisions": 2564,
+    "winrate": 0.025,
     "wilson95": {
-     "winrate": 1.0,
-     "lower": 0.5101,
-     "upper": 1.0,
-     "n": 4,
-     "wins": 4.0
+     "winrate": 0.025,
+     "lower": 0.0044,
+     "upper": 0.1288,
+     "n": 40,
+     "wins": 1.0
     },
     "first": {
-     "n": 2,
-     "wins": 2.0,
+     "n": 20,
+     "wins": 1.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.05
     },
     "second": {
-     "n": 2,
-     "wins": 2.0,
+     "n": 20,
+     "wins": 0.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.0
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 838,
     "ourFailures": 0,
-    "hpDecisions": 123,
+    "hpDecisions": 1726,
     "hpFailures": 0,
     "ourLastError": null
    },
-   "winrate": 1.0,
-   "games": 4,
-   "wins": 4
+   "closedLoopKind": "model",
+   "closedLoopR4Latest": {
+    "id": "hist_053",
+    "games": 20,
+    "wins": 0,
+    "losses": 20,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 1281,
+    "winrate": 0.0,
+    "wilson95": {
+     "winrate": 0.0,
+     "lower": 0.0,
+     "upper": 0.1611,
+     "n": 20,
+     "wins": 0.0
+    },
+    "first": {
+     "n": 10,
+     "wins": 0.0,
+     "draws": 0,
+     "winrate": 0.0
+    },
+    "second": {
+     "n": 10,
+     "wins": 0.0,
+     "draws": 0,
+     "winrate": 0.0
+    },
+    "sampleSufficient": false,
+    "ourDecisions": 405,
+    "ourFailures": 0,
+    "hpDecisions": 876,
+    "hpFailures": 0,
+    "ourLastError": null
+   },
+   "winrate": 0.025,
+   "games": 40,
+   "wins": 1
   },
   {
    "id": "solo_7",
    "baselineWinrate": 0.5475,
    "baselineGames": 400,
-   "auditRows": 2067,
+   "auditRows": 3171,
    "leaks": 0,
    "failures": 3,
    "misaligned": 1482,
-   "offlineTop1": 0.8196,
+   "offlineTop1": 0.882,
    "closedLoop": {
     "id": "solo_7",
-    "games": 4,
-    "wins": 4,
-    "losses": 0,
+    "games": 40,
+    "wins": 2,
+    "losses": 38,
     "draws": 0,
     "failures": 0,
-    "decisions": 292,
-    "winrate": 1.0,
+    "decisions": 2574,
+    "winrate": 0.05,
     "wilson95": {
-     "winrate": 1.0,
-     "lower": 0.5101,
-     "upper": 1.0,
-     "n": 4,
-     "wins": 4.0
+     "winrate": 0.05,
+     "lower": 0.0138,
+     "upper": 0.165,
+     "n": 40,
+     "wins": 2.0
     },
     "first": {
-     "n": 2,
-     "wins": 2.0,
+     "n": 20,
+     "wins": 0.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.0
     },
     "second": {
-     "n": 2,
+     "n": 20,
      "wins": 2.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.1
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 926,
     "ourFailures": 0,
-    "hpDecisions": 148,
+    "hpDecisions": 1648,
     "hpFailures": 0,
     "ourLastError": null
    },
-   "winrate": 1.0,
-   "games": 4,
-   "wins": 4
+   "closedLoopKind": "model",
+   "closedLoopR4Latest": {
+    "id": "solo_7",
+    "games": 20,
+    "wins": 0,
+    "losses": 20,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 1320,
+    "winrate": 0.0,
+    "wilson95": {
+     "winrate": 0.0,
+     "lower": 0.0,
+     "upper": 0.1611,
+     "n": 20,
+     "wins": 0.0
+    },
+    "first": {
+     "n": 10,
+     "wins": 0.0,
+     "draws": 0,
+     "winrate": 0.0
+    },
+    "second": {
+     "n": 10,
+     "wins": 0.0,
+     "draws": 0,
+     "winrate": 0.0
+    },
+    "sampleSufficient": false,
+    "ourDecisions": 490,
+    "ourFailures": 0,
+    "hpDecisions": 830,
+    "hpFailures": 0,
+    "ourLastError": null
+   },
+   "winrate": 0.05,
+   "games": 40,
+   "wins": 2
   },
   {
    "id": "starter_demonhunter",
    "baselineWinrate": 0.545,
    "baselineGames": 400,
-   "auditRows": 2286,
+   "auditRows": 3923,
    "leaks": 0,
    "failures": 5,
    "misaligned": 1861,
-   "offlineTop1": 0.5571,
+   "offlineTop1": 0.8161,
    "closedLoop": {
     "id": "starter_demonhunter",
-    "games": 4,
-    "wins": 3,
-    "losses": 1,
-    "draws": 0,
-    "failures": 0,
-    "decisions": 384,
-    "winrate": 0.75,
-    "wilson95": {
-     "winrate": 0.75,
-     "lower": 0.3006,
-     "upper": 0.9544,
-     "n": 4,
-     "wins": 3.0
-    },
-    "first": {
-     "n": 2,
-     "wins": 1.0,
-     "draws": 0,
-     "winrate": 0.5
-    },
-    "second": {
-     "n": 2,
-     "wins": 2.0,
-     "draws": 0,
-     "winrate": 1.0
-    },
-    "sampleSufficient": false,
-    "ourDecisions": 0,
-    "ourFailures": 0,
-    "hpDecisions": 188,
-    "hpFailures": 0,
-    "ourLastError": null
-   },
-   "winrate": 0.75,
-   "games": 4,
-   "wins": 3
-  }
- ],
- "latestVsHp": {
-  "subject": "v77-hp-r3",
-  "hostPolicy": "node",
-  "v77Weights": "",
-  "games": 24,
-  "wins": 20,
-  "losses": 4,
-  "draws": 0,
-  "failures": 0,
-  "decisions": 2282,
-  "ourDecisions": 0,
-  "ourFailures": 0,
-  "hpDecisions": 1121,
-  "hpFailures": 0,
-  "winrate": 0.8333,
-  "matchups": [
-   {
-    "id": "ladder_wild_quest-druid",
-    "games": 4,
+    "games": 40,
     "wins": 4,
-    "losses": 0,
+    "losses": 36,
     "draws": 0,
     "failures": 0,
-    "decisions": 393,
-    "winrate": 1.0,
+    "decisions": 4548,
+    "winrate": 0.1,
     "wilson95": {
-     "winrate": 1.0,
-     "lower": 0.5101,
-     "upper": 1.0,
-     "n": 4,
+     "winrate": 0.1,
+     "lower": 0.0396,
+     "upper": 0.2305,
+     "n": 40,
      "wins": 4.0
     },
     "first": {
-     "n": 2,
+     "n": 20,
      "wins": 2.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.1
     },
     "second": {
-     "n": 2,
+     "n": 20,
      "wins": 2.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.1
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 1700,
     "ourFailures": 0,
-    "hpDecisions": 193,
+    "hpDecisions": 2848,
+    "hpFailures": 0,
+    "ourLastError": null
+   },
+   "closedLoopKind": "model",
+   "closedLoopR4Latest": {
+    "id": "starter_demonhunter",
+    "games": 20,
+    "wins": 0,
+    "losses": 20,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 1902,
+    "winrate": 0.0,
+    "wilson95": {
+     "winrate": 0.0,
+     "lower": 0.0,
+     "upper": 0.1611,
+     "n": 20,
+     "wins": 0.0
+    },
+    "first": {
+     "n": 10,
+     "wins": 0.0,
+     "draws": 0,
+     "winrate": 0.0
+    },
+    "second": {
+     "n": 10,
+     "wins": 0.0,
+     "draws": 0,
+     "winrate": 0.0
+    },
+    "sampleSufficient": false,
+    "ourDecisions": 712,
+    "ourFailures": 0,
+    "hpDecisions": 1190,
+    "hpFailures": 0,
+    "ourLastError": null
+   },
+   "winrate": 0.1,
+   "games": 40,
+   "wins": 4
+  }
+ ],
+ "latestVsHp": {
+  "kind": "modelClosedLoop",
+  "subject": "v77-hp-rl-iter5",
+  "policy": "v77",
+  "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-iter5-best.pt",
+  "games": 240,
+  "wins": 30,
+  "losses": 210,
+  "draws": 0,
+  "decisions": 21273,
+  "ourDecisions": 8145,
+  "ourFailures": 0,
+  "hpDecisions": 13128,
+  "hpFailures": 0,
+  "winrate": 0.125,
+  "matchups": [
+   {
+    "id": "ladder_wild_quest-druid",
+    "games": 40,
+    "wins": 6,
+    "losses": 34,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 3602,
+    "winrate": 0.15,
+    "wilson95": {
+     "winrate": 0.15,
+     "lower": 0.0706,
+     "upper": 0.2907,
+     "n": 40,
+     "wins": 6.0
+    },
+    "first": {
+     "n": 20,
+     "wins": 3.0,
+     "draws": 0,
+     "winrate": 0.15
+    },
+    "second": {
+     "n": 20,
+     "wins": 3.0,
+     "draws": 0,
+     "winrate": 0.15
+    },
+    "sampleSufficient": false,
+    "ourDecisions": 1437,
+    "ourFailures": 0,
+    "hpDecisions": 2165,
     "hpFailures": 0,
     "ourLastError": null
    },
    {
     "id": "ladder_wild_quest-warlock",
-    "games": 4,
-    "wins": 2,
-    "losses": 2,
+    "games": 40,
+    "wins": 12,
+    "losses": 28,
     "draws": 0,
     "failures": 0,
-    "decisions": 447,
-    "winrate": 0.5,
+    "decisions": 3532,
+    "winrate": 0.3,
     "wilson95": {
-     "winrate": 0.5,
-     "lower": 0.15,
-     "upper": 0.85,
-     "n": 4,
-     "wins": 2.0
+     "winrate": 0.3,
+     "lower": 0.1807,
+     "upper": 0.4543,
+     "n": 40,
+     "wins": 12.0
     },
     "first": {
-     "n": 2,
-     "wins": 1.0,
+     "n": 20,
+     "wins": 6.0,
      "draws": 0,
-     "winrate": 0.5
+     "winrate": 0.3
     },
     "second": {
-     "n": 2,
-     "wins": 1.0,
+     "n": 20,
+     "wins": 6.0,
      "draws": 0,
-     "winrate": 0.5
+     "winrate": 0.3
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 1435,
     "ourFailures": 0,
-    "hpDecisions": 227,
+    "hpDecisions": 2097,
     "hpFailures": 0,
     "ourLastError": null
    },
    {
     "id": "ext_npc_npc-warrior-egg",
-    "games": 4,
-    "wins": 3,
-    "losses": 1,
+    "games": 40,
+    "wins": 5,
+    "losses": 35,
     "draws": 0,
     "failures": 0,
-    "decisions": 475,
-    "winrate": 0.75,
+    "decisions": 4453,
+    "winrate": 0.125,
     "wilson95": {
-     "winrate": 0.75,
-     "lower": 0.3006,
-     "upper": 0.9544,
-     "n": 4,
-     "wins": 3.0
+     "winrate": 0.125,
+     "lower": 0.0546,
+     "upper": 0.2611,
+     "n": 40,
+     "wins": 5.0
     },
     "first": {
-     "n": 2,
+     "n": 20,
      "wins": 2.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.1
     },
     "second": {
-     "n": 2,
-     "wins": 1.0,
+     "n": 20,
+     "wins": 3.0,
      "draws": 0,
-     "winrate": 0.5
+     "winrate": 0.15
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 1809,
     "ourFailures": 0,
-    "hpDecisions": 242,
+    "hpDecisions": 2644,
     "hpFailures": 0,
     "ourLastError": null
    },
    {
     "id": "hist_053",
-    "games": 4,
-    "wins": 4,
-    "losses": 0,
+    "games": 40,
+    "wins": 1,
+    "losses": 39,
     "draws": 0,
     "failures": 0,
-    "decisions": 291,
-    "winrate": 1.0,
+    "decisions": 2564,
+    "winrate": 0.025,
     "wilson95": {
-     "winrate": 1.0,
-     "lower": 0.5101,
-     "upper": 1.0,
-     "n": 4,
-     "wins": 4.0
+     "winrate": 0.025,
+     "lower": 0.0044,
+     "upper": 0.1288,
+     "n": 40,
+     "wins": 1.0
     },
     "first": {
-     "n": 2,
-     "wins": 2.0,
+     "n": 20,
+     "wins": 1.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.05
     },
     "second": {
-     "n": 2,
-     "wins": 2.0,
+     "n": 20,
+     "wins": 0.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.0
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 838,
     "ourFailures": 0,
-    "hpDecisions": 123,
+    "hpDecisions": 1726,
     "hpFailures": 0,
     "ourLastError": null
    },
    {
     "id": "solo_7",
-    "games": 4,
-    "wins": 4,
-    "losses": 0,
+    "games": 40,
+    "wins": 2,
+    "losses": 38,
     "draws": 0,
     "failures": 0,
-    "decisions": 292,
-    "winrate": 1.0,
+    "decisions": 2574,
+    "winrate": 0.05,
     "wilson95": {
-     "winrate": 1.0,
-     "lower": 0.5101,
-     "upper": 1.0,
-     "n": 4,
-     "wins": 4.0
+     "winrate": 0.05,
+     "lower": 0.0138,
+     "upper": 0.165,
+     "n": 40,
+     "wins": 2.0
     },
     "first": {
-     "n": 2,
-     "wins": 2.0,
+     "n": 20,
+     "wins": 0.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.0
     },
     "second": {
-     "n": 2,
+     "n": 20,
      "wins": 2.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.1
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 926,
     "ourFailures": 0,
-    "hpDecisions": 148,
+    "hpDecisions": 1648,
     "hpFailures": 0,
     "ourLastError": null
    },
    {
     "id": "starter_demonhunter",
-    "games": 4,
-    "wins": 3,
-    "losses": 1,
+    "games": 40,
+    "wins": 4,
+    "losses": 36,
     "draws": 0,
     "failures": 0,
-    "decisions": 384,
-    "winrate": 0.75,
+    "decisions": 4548,
+    "winrate": 0.1,
     "wilson95": {
-     "winrate": 0.75,
-     "lower": 0.3006,
-     "upper": 0.9544,
-     "n": 4,
-     "wins": 3.0
+     "winrate": 0.1,
+     "lower": 0.0396,
+     "upper": 0.2305,
+     "n": 40,
+     "wins": 4.0
     },
     "first": {
-     "n": 2,
-     "wins": 1.0,
-     "draws": 0,
-     "winrate": 0.5
-    },
-    "second": {
-     "n": 2,
+     "n": 20,
      "wins": 2.0,
      "draws": 0,
-     "winrate": 1.0
+     "winrate": 0.1
+    },
+    "second": {
+     "n": 20,
+     "wins": 2.0,
+     "draws": 0,
+     "winrate": 0.1
     },
     "sampleSufficient": false,
-    "ourDecisions": 0,
+    "ourDecisions": 1700,
     "ourFailures": 0,
-    "hpDecisions": 188,
+    "hpDecisions": 2848,
     "hpFailures": 0,
     "ourLastError": null
    }
   ],
-  "note": "样本未达 100 局/牌组时 sampleSufficient=false，不作显著压制结论。"
+  "modelR4Best": {
+   "policy": "v77",
+   "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4-best.pt",
+   "games": 120,
+   "wins": 16,
+   "losses": 104,
+   "draws": 0,
+   "decisions": 10803,
+   "ourDecisions": 4124,
+   "ourFailures": 0,
+   "hpDecisions": 6679,
+   "hpFailures": 0,
+   "winrate": 0.1333,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1703,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 663,
+     "ourFailures": 0,
+     "hpDecisions": 1040,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 20,
+     "wins": 8,
+     "losses": 12,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2034,
+     "winrate": 0.4,
+     "wilson95": {
+      "winrate": 0.4,
+      "lower": 0.2188,
+      "upper": 0.6134,
+      "n": 20,
+      "wins": 8.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.3
+     },
+     "second": {
+      "n": 10,
+      "wins": 5.0,
+      "draws": 0,
+      "winrate": 0.5
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 796,
+     "ourFailures": 0,
+     "hpDecisions": 1238,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 20,
+     "wins": 2,
+     "losses": 18,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2268,
+     "winrate": 0.1,
+     "wilson95": {
+      "winrate": 0.1,
+      "lower": 0.0279,
+      "upper": 0.301,
+      "n": 20,
+      "wins": 2.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 928,
+     "ourFailures": 0,
+     "hpDecisions": 1340,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1273,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 426,
+     "ourFailures": 0,
+     "hpDecisions": 847,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 20,
+     "wins": 3,
+     "losses": 17,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1541,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0524,
+      "upper": 0.3604,
+      "n": 20,
+      "wins": 3.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 596,
+     "ourFailures": 0,
+     "hpDecisions": 945,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 20,
+     "wins": 3,
+     "losses": 17,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1984,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0524,
+      "upper": 0.3604,
+      "n": 20,
+      "wins": 3.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 715,
+     "ourFailures": 0,
+     "hpDecisions": 1269,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "modelR4Latest": {
+   "policy": "v77",
+   "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4.pt",
+   "games": 120,
+   "wins": 13,
+   "losses": 107,
+   "draws": 0,
+   "decisions": 10928,
+   "ourDecisions": 4200,
+   "ourFailures": 0,
+   "hpDecisions": 6728,
+   "hpFailures": 0,
+   "winrate": 0.1083,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 20,
+     "wins": 1,
+     "losses": 19,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1858,
+     "winrate": 0.05,
+     "wilson95": {
+      "winrate": 0.05,
+      "lower": 0.0089,
+      "upper": 0.2361,
+      "n": 20,
+      "wins": 1.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 744,
+     "ourFailures": 0,
+     "hpDecisions": 1114,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 20,
+     "wins": 9,
+     "losses": 11,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2173,
+     "winrate": 0.45,
+     "wilson95": {
+      "winrate": 0.45,
+      "lower": 0.2582,
+      "upper": 0.6579,
+      "n": 20,
+      "wins": 9.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.3
+     },
+     "second": {
+      "n": 10,
+      "wins": 6.0,
+      "draws": 0,
+      "winrate": 0.6
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 895,
+     "ourFailures": 0,
+     "hpDecisions": 1278,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 20,
+     "wins": 3,
+     "losses": 17,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2394,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0524,
+      "upper": 0.3604,
+      "n": 20,
+      "wins": 3.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 954,
+     "ourFailures": 0,
+     "hpDecisions": 1440,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1281,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 405,
+     "ourFailures": 0,
+     "hpDecisions": 876,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1320,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 490,
+     "ourFailures": 0,
+     "hpDecisions": 830,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1902,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 712,
+     "ourFailures": 0,
+     "hpDecisions": 1190,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "modelR4Fix": {
+   "policy": "v77",
+   "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4-best.pt",
+   "games": 120,
+   "wins": 17,
+   "losses": 103,
+   "draws": 0,
+   "decisions": 10841,
+   "ourDecisions": 4146,
+   "ourFailures": 0,
+   "hpDecisions": 6695,
+   "hpFailures": 0,
+   "winrate": 0.1417,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1735,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 668,
+     "ourFailures": 0,
+     "hpDecisions": 1067,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 20,
+     "wins": 7,
+     "losses": 13,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1900,
+     "winrate": 0.35,
+     "wilson95": {
+      "winrate": 0.35,
+      "lower": 0.1812,
+      "upper": 0.5671,
+      "n": 20,
+      "wins": 7.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 5.0,
+      "draws": 0,
+      "winrate": 0.5
+     },
+     "second": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 740,
+     "ourFailures": 0,
+     "hpDecisions": 1160,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 20,
+     "wins": 4,
+     "losses": 16,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2412,
+     "winrate": 0.2,
+     "wilson95": {
+      "winrate": 0.2,
+      "lower": 0.0807,
+      "upper": 0.416,
+      "n": 20,
+      "wins": 4.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "second": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 966,
+     "ourFailures": 0,
+     "hpDecisions": 1446,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1244,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 407,
+     "ourFailures": 0,
+     "hpDecisions": 837,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 20,
+     "wins": 2,
+     "losses": 18,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1518,
+     "winrate": 0.1,
+     "wilson95": {
+      "winrate": 0.1,
+      "lower": 0.0279,
+      "upper": 0.301,
+      "n": 20,
+      "wins": 2.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 597,
+     "ourFailures": 0,
+     "hpDecisions": 921,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 20,
+     "wins": 4,
+     "losses": 16,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2032,
+     "winrate": 0.2,
+     "wilson95": {
+      "winrate": 0.2,
+      "lower": 0.0807,
+      "upper": 0.416,
+      "n": 20,
+      "wins": 4.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 10,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.3
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 768,
+     "ourFailures": 0,
+     "hpDecisions": 1264,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "modelRlIter1": {
+   "policy": "v77",
+   "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-rl-iter1-best.pt",
+   "games": 120,
+   "wins": 17,
+   "losses": 103,
+   "draws": 0,
+   "decisions": 10624,
+   "ourDecisions": 4134,
+   "ourFailures": 0,
+   "hpDecisions": 6490,
+   "hpFailures": 0,
+   "winrate": 0.1417,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1808,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 722,
+     "ourFailures": 0,
+     "hpDecisions": 1086,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 20,
+     "wins": 9,
+     "losses": 11,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1849,
+     "winrate": 0.45,
+     "wilson95": {
+      "winrate": 0.45,
+      "lower": 0.2582,
+      "upper": 0.6579,
+      "n": 20,
+      "wins": 9.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 4.0,
+      "draws": 0,
+      "winrate": 0.4
+     },
+     "second": {
+      "n": 10,
+      "wins": 5.0,
+      "draws": 0,
+      "winrate": 0.5
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 743,
+     "ourFailures": 0,
+     "hpDecisions": 1106,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1988,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 811,
+     "ourFailures": 0,
+     "hpDecisions": 1177,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 20,
+     "wins": 1,
+     "losses": 19,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1323,
+     "winrate": 0.05,
+     "wilson95": {
+      "winrate": 0.05,
+      "lower": 0.0089,
+      "upper": 0.2361,
+      "n": 20,
+      "wins": 1.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 479,
+     "ourFailures": 0,
+     "hpDecisions": 844,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 20,
+     "wins": 2,
+     "losses": 18,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1331,
+     "winrate": 0.1,
+     "wilson95": {
+      "winrate": 0.1,
+      "lower": 0.0279,
+      "upper": 0.301,
+      "n": 20,
+      "wins": 2.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 487,
+     "ourFailures": 0,
+     "hpDecisions": 844,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 20,
+     "wins": 5,
+     "losses": 15,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2325,
+     "winrate": 0.25,
+     "wilson95": {
+      "winrate": 0.25,
+      "lower": 0.1119,
+      "upper": 0.4687,
+      "n": 20,
+      "wins": 5.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 10,
+      "wins": 4.0,
+      "draws": 0,
+      "winrate": 0.4
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 892,
+     "ourFailures": 0,
+     "hpDecisions": 1433,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "modelRlIter2": {
+   "policy": "v77",
+   "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-rl-iter2-best.pt",
+   "games": 120,
+   "wins": 16,
+   "losses": 104,
+   "draws": 0,
+   "decisions": 11194,
+   "ourDecisions": 4276,
+   "ourFailures": 0,
+   "hpDecisions": 6918,
+   "hpFailures": 0,
+   "winrate": 0.1333,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 20,
+     "wins": 3,
+     "losses": 17,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2013,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0524,
+      "upper": 0.3604,
+      "n": 20,
+      "wins": 3.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "second": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 780,
+     "ourFailures": 0,
+     "hpDecisions": 1233,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 20,
+     "wins": 7,
+     "losses": 13,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2006,
+     "winrate": 0.35,
+     "wilson95": {
+      "winrate": 0.35,
+      "lower": 0.1812,
+      "upper": 0.5671,
+      "n": 20,
+      "wins": 7.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.3
+     },
+     "second": {
+      "n": 10,
+      "wins": 4.0,
+      "draws": 0,
+      "winrate": 0.4
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 819,
+     "ourFailures": 0,
+     "hpDecisions": 1187,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2157,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 853,
+     "ourFailures": 0,
+     "hpDecisions": 1304,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1312,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 421,
+     "ourFailures": 0,
+     "hpDecisions": 891,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 20,
+     "wins": 4,
+     "losses": 16,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1531,
+     "winrate": 0.2,
+     "wilson95": {
+      "winrate": 0.2,
+      "lower": 0.0807,
+      "upper": 0.416,
+      "n": 20,
+      "wins": 4.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 4.0,
+      "draws": 0,
+      "winrate": 0.4
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 586,
+     "ourFailures": 0,
+     "hpDecisions": 945,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 20,
+     "wins": 2,
+     "losses": 18,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2175,
+     "winrate": 0.1,
+     "wilson95": {
+      "winrate": 0.1,
+      "lower": 0.0279,
+      "upper": 0.301,
+      "n": 20,
+      "wins": 2.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 817,
+     "ourFailures": 0,
+     "hpDecisions": 1358,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "modelRlIter3": {
+   "policy": "v77",
+   "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-iter3-best.pt",
+   "games": 240,
+   "wins": 33,
+   "losses": 206,
+   "draws": 1,
+   "decisions": 21171,
+   "ourDecisions": 8217,
+   "ourFailures": 0,
+   "hpDecisions": 12954,
+   "hpFailures": 0,
+   "winrate": 0.1396,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 40,
+     "wins": 2,
+     "losses": 38,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 3519,
+     "winrate": 0.05,
+     "wilson95": {
+      "winrate": 0.05,
+      "lower": 0.0138,
+      "upper": 0.165,
+      "n": 40,
+      "wins": 2.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.05
+     },
+     "second": {
+      "n": 20,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.05
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1384,
+     "ourFailures": 0,
+     "hpDecisions": 2135,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 40,
+     "wins": 15,
+     "losses": 24,
+     "draws": 1,
+     "failures": 0,
+     "decisions": 3942,
+     "winrate": 0.3875,
+     "wilson95": {
+      "winrate": 0.3875,
+      "lower": 0.2528,
+      "upper": 0.5419,
+      "n": 40,
+      "wins": 15.5
+     },
+     "first": {
+      "n": 20,
+      "wins": 8.0,
+      "draws": 1,
+      "winrate": 0.4
+     },
+     "second": {
+      "n": 20,
+      "wins": 7.0,
+      "draws": 0,
+      "winrate": 0.35
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1636,
+     "ourFailures": 0,
+     "hpDecisions": 2306,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 40,
+     "wins": 6,
+     "losses": 34,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 4443,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0706,
+      "upper": 0.2907,
+      "n": 40,
+      "wins": 6.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 5.0,
+      "draws": 0,
+      "winrate": 0.25
+     },
+     "second": {
+      "n": 20,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.05
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1853,
+     "ourFailures": 0,
+     "hpDecisions": 2590,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 40,
+     "wins": 0,
+     "losses": 40,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2425,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.0876,
+      "n": 40,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 20,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 787,
+     "ourFailures": 0,
+     "hpDecisions": 1638,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 40,
+     "wins": 4,
+     "losses": 36,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2696,
+     "winrate": 0.1,
+     "wilson95": {
+      "winrate": 0.1,
+      "lower": 0.0396,
+      "upper": 0.2305,
+      "n": 40,
+      "wins": 4.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 20,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 988,
+     "ourFailures": 0,
+     "hpDecisions": 1708,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 40,
+     "wins": 6,
+     "losses": 34,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 4146,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0706,
+      "upper": 0.2907,
+      "n": 40,
+      "wins": 6.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.05
+     },
+     "second": {
+      "n": 20,
+      "wins": 5.0,
+      "draws": 0,
+      "winrate": 0.25
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1569,
+     "ourFailures": 0,
+     "hpDecisions": 2577,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "modelRlIter4": {
+   "policy": "v77",
+   "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-iter4-best.pt",
+   "games": 240,
+   "wins": 42,
+   "losses": 198,
+   "draws": 0,
+   "decisions": 22091,
+   "ourDecisions": 8526,
+   "ourFailures": 0,
+   "hpDecisions": 13565,
+   "hpFailures": 0,
+   "winrate": 0.175,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 40,
+     "wins": 8,
+     "losses": 32,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 3337,
+     "winrate": 0.2,
+     "wilson95": {
+      "winrate": 0.2,
+      "lower": 0.105,
+      "upper": 0.3476,
+      "n": 40,
+      "wins": 8.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 5.0,
+      "draws": 0,
+      "winrate": 0.25
+     },
+     "second": {
+      "n": 20,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.15
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1324,
+     "ourFailures": 0,
+     "hpDecisions": 2013,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 40,
+     "wins": 19,
+     "losses": 21,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 3765,
+     "winrate": 0.475,
+     "wilson95": {
+      "winrate": 0.475,
+      "lower": 0.3294,
+      "upper": 0.625,
+      "n": 40,
+      "wins": 19.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 9.0,
+      "draws": 0,
+      "winrate": 0.45
+     },
+     "second": {
+      "n": 20,
+      "wins": 10.0,
+      "draws": 0,
+      "winrate": 0.5
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1547,
+     "ourFailures": 0,
+     "hpDecisions": 2218,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 40,
+     "wins": 6,
+     "losses": 34,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 4573,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0706,
+      "upper": 0.2907,
+      "n": 40,
+      "wins": 6.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 20,
+      "wins": 4.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1823,
+     "ourFailures": 0,
+     "hpDecisions": 2750,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 40,
+     "wins": 0,
+     "losses": 40,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2810,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.0876,
+      "n": 40,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 20,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 951,
+     "ourFailures": 0,
+     "hpDecisions": 1859,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 40,
+     "wins": 6,
+     "losses": 34,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 3098,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0706,
+      "upper": 0.2907,
+      "n": 40,
+      "wins": 6.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 20,
+      "wins": 4.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1180,
+     "ourFailures": 0,
+     "hpDecisions": 1918,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 40,
+     "wins": 3,
+     "losses": 37,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 4508,
+     "winrate": 0.075,
+     "wilson95": {
+      "winrate": 0.075,
+      "lower": 0.0258,
+      "upper": 0.1986,
+      "n": 40,
+      "wins": 3.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 20,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.15
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1701,
+     "ourFailures": 0,
+     "hpDecisions": 2807,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "modelRlIter5": {
+   "policy": "v77",
+   "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-iter5-best.pt",
+   "games": 240,
+   "wins": 30,
+   "losses": 210,
+   "draws": 0,
+   "decisions": 21273,
+   "ourDecisions": 8145,
+   "ourFailures": 0,
+   "hpDecisions": 13128,
+   "hpFailures": 0,
+   "winrate": 0.125,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 40,
+     "wins": 6,
+     "losses": 34,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 3602,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0706,
+      "upper": 0.2907,
+      "n": 40,
+      "wins": 6.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.15
+     },
+     "second": {
+      "n": 20,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.15
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1437,
+     "ourFailures": 0,
+     "hpDecisions": 2165,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 40,
+     "wins": 12,
+     "losses": 28,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 3532,
+     "winrate": 0.3,
+     "wilson95": {
+      "winrate": 0.3,
+      "lower": 0.1807,
+      "upper": 0.4543,
+      "n": 40,
+      "wins": 12.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 6.0,
+      "draws": 0,
+      "winrate": 0.3
+     },
+     "second": {
+      "n": 20,
+      "wins": 6.0,
+      "draws": 0,
+      "winrate": 0.3
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1435,
+     "ourFailures": 0,
+     "hpDecisions": 2097,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 40,
+     "wins": 5,
+     "losses": 35,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 4453,
+     "winrate": 0.125,
+     "wilson95": {
+      "winrate": 0.125,
+      "lower": 0.0546,
+      "upper": 0.2611,
+      "n": 40,
+      "wins": 5.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 20,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.15
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1809,
+     "ourFailures": 0,
+     "hpDecisions": 2644,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 40,
+     "wins": 1,
+     "losses": 39,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2564,
+     "winrate": 0.025,
+     "wilson95": {
+      "winrate": 0.025,
+      "lower": 0.0044,
+      "upper": 0.1288,
+      "n": 40,
+      "wins": 1.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.05
+     },
+     "second": {
+      "n": 20,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 838,
+     "ourFailures": 0,
+     "hpDecisions": 1726,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 40,
+     "wins": 2,
+     "losses": 38,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2574,
+     "winrate": 0.05,
+     "wilson95": {
+      "winrate": 0.05,
+      "lower": 0.0138,
+      "upper": 0.165,
+      "n": 40,
+      "wins": 2.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 20,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 926,
+     "ourFailures": 0,
+     "hpDecisions": 1648,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 40,
+     "wins": 4,
+     "losses": 36,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 4548,
+     "winrate": 0.1,
+     "wilson95": {
+      "winrate": 0.1,
+      "lower": 0.0396,
+      "upper": 0.2305,
+      "n": 40,
+      "wins": 4.0
+     },
+     "first": {
+      "n": 20,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 20,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 1700,
+     "ourFailures": 0,
+     "hpDecisions": 2848,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "modelR3": {
+   "policy": "v77",
+   "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r3-best.pt",
+   "games": 120,
+   "wins": 18,
+   "losses": 102,
+   "draws": 0,
+   "decisions": 10839,
+   "ourDecisions": 4175,
+   "ourFailures": 0,
+   "hpDecisions": 6664,
+   "hpFailures": 0,
+   "winrate": 0.15,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 20,
+     "wins": 1,
+     "losses": 19,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1726,
+     "winrate": 0.05,
+     "wilson95": {
+      "winrate": 0.05,
+      "lower": 0.0089,
+      "upper": 0.2361,
+      "n": 20,
+      "wins": 1.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 654,
+     "ourFailures": 0,
+     "hpDecisions": 1072,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 20,
+     "wins": 7,
+     "losses": 13,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1992,
+     "winrate": 0.35,
+     "wilson95": {
+      "winrate": 0.35,
+      "lower": 0.1812,
+      "upper": 0.5671,
+      "n": 20,
+      "wins": 7.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 4.0,
+      "draws": 0,
+      "winrate": 0.4
+     },
+     "second": {
+      "n": 10,
+      "wins": 3.0,
+      "draws": 0,
+      "winrate": 0.3
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 788,
+     "ourFailures": 0,
+     "hpDecisions": 1204,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 20,
+     "wins": 3,
+     "losses": 17,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2143,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0524,
+      "upper": 0.3604,
+      "n": 20,
+      "wins": 3.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "second": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 861,
+     "ourFailures": 0,
+     "hpDecisions": 1282,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 20,
+     "wins": 0,
+     "losses": 20,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1182,
+     "winrate": 0.0,
+     "wilson95": {
+      "winrate": 0.0,
+      "lower": 0.0,
+      "upper": 0.1611,
+      "n": 20,
+      "wins": 0.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "second": {
+      "n": 10,
+      "wins": 0.0,
+      "draws": 0,
+      "winrate": 0.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 387,
+     "ourFailures": 0,
+     "hpDecisions": 795,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 20,
+     "wins": 3,
+     "losses": 17,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 1403,
+     "winrate": 0.15,
+     "wilson95": {
+      "winrate": 0.15,
+      "lower": 0.0524,
+      "upper": 0.3604,
+      "n": 20,
+      "wins": 3.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.1
+     },
+     "second": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 541,
+     "ourFailures": 0,
+     "hpDecisions": 862,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 20,
+     "wins": 4,
+     "losses": 16,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 2393,
+     "winrate": 0.2,
+     "wilson95": {
+      "winrate": 0.2,
+      "lower": 0.0807,
+      "upper": 0.416,
+      "n": 20,
+      "wins": 4.0
+     },
+     "first": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "second": {
+      "n": 10,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 0.2
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 944,
+     "ourFailures": 0,
+     "hpDecisions": 1449,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "expertSanity": {
+   "policy": "node",
+   "v77Weights": "",
+   "games": 24,
+   "wins": 20,
+   "losses": 4,
+   "draws": 0,
+   "decisions": 2282,
+   "ourDecisions": 0,
+   "ourFailures": 0,
+   "hpDecisions": 1121,
+   "hpFailures": 0,
+   "winrate": 0.8333,
+   "matchups": [
+    {
+     "id": "ladder_wild_quest-druid",
+     "games": 4,
+     "wins": 4,
+     "losses": 0,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 393,
+     "winrate": 1.0,
+     "wilson95": {
+      "winrate": 1.0,
+      "lower": 0.5101,
+      "upper": 1.0,
+      "n": 4,
+      "wins": 4.0
+     },
+     "first": {
+      "n": 2,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 1.0
+     },
+     "second": {
+      "n": 2,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 1.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 0,
+     "ourFailures": 0,
+     "hpDecisions": 193,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ladder_wild_quest-warlock",
+     "games": 4,
+     "wins": 2,
+     "losses": 2,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 447,
+     "winrate": 0.5,
+     "wilson95": {
+      "winrate": 0.5,
+      "lower": 0.15,
+      "upper": 0.85,
+      "n": 4,
+      "wins": 2.0
+     },
+     "first": {
+      "n": 2,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.5
+     },
+     "second": {
+      "n": 2,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.5
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 0,
+     "ourFailures": 0,
+     "hpDecisions": 227,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "ext_npc_npc-warrior-egg",
+     "games": 4,
+     "wins": 3,
+     "losses": 1,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 475,
+     "winrate": 0.75,
+     "wilson95": {
+      "winrate": 0.75,
+      "lower": 0.3006,
+      "upper": 0.9544,
+      "n": 4,
+      "wins": 3.0
+     },
+     "first": {
+      "n": 2,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 1.0
+     },
+     "second": {
+      "n": 2,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.5
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 0,
+     "ourFailures": 0,
+     "hpDecisions": 242,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "hist_053",
+     "games": 4,
+     "wins": 4,
+     "losses": 0,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 291,
+     "winrate": 1.0,
+     "wilson95": {
+      "winrate": 1.0,
+      "lower": 0.5101,
+      "upper": 1.0,
+      "n": 4,
+      "wins": 4.0
+     },
+     "first": {
+      "n": 2,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 1.0
+     },
+     "second": {
+      "n": 2,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 1.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 0,
+     "ourFailures": 0,
+     "hpDecisions": 123,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "solo_7",
+     "games": 4,
+     "wins": 4,
+     "losses": 0,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 292,
+     "winrate": 1.0,
+     "wilson95": {
+      "winrate": 1.0,
+      "lower": 0.5101,
+      "upper": 1.0,
+      "n": 4,
+      "wins": 4.0
+     },
+     "first": {
+      "n": 2,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 1.0
+     },
+     "second": {
+      "n": 2,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 1.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 0,
+     "ourFailures": 0,
+     "hpDecisions": 148,
+     "hpFailures": 0,
+     "ourLastError": null
+    },
+    {
+     "id": "starter_demonhunter",
+     "games": 4,
+     "wins": 3,
+     "losses": 1,
+     "draws": 0,
+     "failures": 0,
+     "decisions": 384,
+     "winrate": 0.75,
+     "wilson95": {
+      "winrate": 0.75,
+      "lower": 0.3006,
+      "upper": 0.9544,
+      "n": 4,
+      "wins": 3.0
+     },
+     "first": {
+      "n": 2,
+      "wins": 1.0,
+      "draws": 0,
+      "winrate": 0.5
+     },
+     "second": {
+      "n": 2,
+      "wins": 2.0,
+      "draws": 0,
+      "winrate": 1.0
+     },
+     "sampleSufficient": false,
+     "ourDecisions": 0,
+     "ourFailures": 0,
+     "hpDecisions": 188,
+     "hpFailures": 0,
+     "ourLastError": null
+    }
+   ]
+  },
+  "note": "样本未达 100 局/牌组时 sampleSufficient=false，不作显著压制结论；模型闭环战绩不得与专家 sanity 混用。"
+ },
+ "diagnosis": {
+  "source": "results/diagnose-r4-best.json",
+  "total": 6679,
+  "hit": 5000,
+  "offlineReplayTop1": 0.7486,
+  "preFixTensorMismatch": 6679,
+  "postFixKeyDiff": 0,
+  "byType": {
+   "PLAY_CARD": {
+    "n": 2238,
+    "hit": 1525,
+    "srcMatch": 1650,
+    "tgtMatch": 1845,
+    "chooseOne": 2238,
+    "hpSrcOov": 11,
+    "hpTgtOov": 104,
+    "top1": 0.6814,
+    "srcMatchRate": 0.7373,
+    "tgtMatchRate": 0.8244
+   },
+   "END_TURN": {
+    "n": 1377,
+    "hit": 1240,
+    "srcMatch": 1289,
+    "tgtMatch": 1247,
+    "chooseOne": 0,
+    "hpSrcOov": 0,
+    "hpTgtOov": 0,
+    "top1": 0.9005,
+    "srcMatchRate": 0.9361,
+    "tgtMatchRate": 0.9056
+   },
+   "HERO_POWER": {
+    "n": 809,
+    "hit": 668,
+    "srcMatch": 718,
+    "tgtMatch": 701,
+    "chooseOne": 0,
+    "hpSrcOov": 0,
+    "hpTgtOov": 0,
+    "top1": 0.8257,
+    "srcMatchRate": 0.8875,
+    "tgtMatchRate": 0.8665
+   },
+   "HERO_ATTACK": {
+    "n": 268,
+    "hit": 226,
+    "srcMatch": 252,
+    "tgtMatch": 238,
+    "chooseOne": 0,
+    "hpSrcOov": 0,
+    "hpTgtOov": 9,
+    "top1": 0.8433,
+    "srcMatchRate": 0.9403,
+    "tgtMatchRate": 0.8881
+   },
+   "MINION_ATTACK": {
+    "n": 1742,
+    "hit": 1159,
+    "srcMatch": 1243,
+    "tgtMatch": 1367,
+    "chooseOne": 0,
+    "hpSrcOov": 265,
+    "hpTgtOov": 30,
+    "top1": 0.6653,
+    "srcMatchRate": 0.7135,
+    "tgtMatchRate": 0.7847
+   },
+   "ACTIVATE_LOCATION": {
+    "n": 65,
+    "hit": 10,
+    "srcMatch": 25,
+    "tgtMatch": 13,
+    "chooseOne": 0,
+    "hpSrcOov": 0,
+    "hpTgtOov": 48,
+    "top1": 0.1538,
+    "srcMatchRate": 0.3846,
+    "tgtMatchRate": 0.2
+   },
+   "CHOOSE": {
+    "n": 180,
+    "hit": 172,
+    "srcMatch": 180,
+    "tgtMatch": 180,
+    "chooseOne": 0,
+    "hpSrcOov": 0,
+    "hpTgtOov": 0,
+    "top1": 0.9556,
+    "srcMatchRate": 1.0,
+    "tgtMatchRate": 1.0
+   }
+  },
+  "byDeck": {
+   "ext_npc_npc-warrior-egg": {
+    "n": 1340,
+    "hit": 893,
+    "srcMatch": 1003,
+    "tgtMatch": 992,
+    "top1": 0.6664,
+    "srcMatchRate": 0.7485,
+    "tgtMatchRate": 0.7403
+   },
+   "hist_053": {
+    "n": 847,
+    "hit": 571,
+    "srcMatch": 594,
+    "tgtMatch": 720,
+    "top1": 0.6741,
+    "srcMatchRate": 0.7013,
+    "tgtMatchRate": 0.8501
+   },
+   "ladder_wild_quest-druid": {
+    "n": 1040,
+    "hit": 859,
+    "srcMatch": 901,
+    "tgtMatch": 933,
+    "top1": 0.826,
+    "srcMatchRate": 0.8663,
+    "tgtMatchRate": 0.8971
+   },
+   "ladder_wild_quest-warlock": {
+    "n": 1238,
+    "hit": 1100,
+    "srcMatch": 1112,
+    "tgtMatch": 1177,
+    "top1": 0.8885,
+    "srcMatchRate": 0.8982,
+    "tgtMatchRate": 0.9507
+   },
+   "solo_7": {
+    "n": 945,
+    "hit": 712,
+    "srcMatch": 777,
+    "tgtMatch": 780,
+    "top1": 0.7534,
+    "srcMatchRate": 0.8222,
+    "tgtMatchRate": 0.8254
+   },
+   "starter_demonhunter": {
+    "n": 1269,
+    "hit": 865,
+    "srcMatch": 970,
+    "tgtMatch": 989,
+    "top1": 0.6816,
+    "srcMatchRate": 0.7644,
+    "tgtMatchRate": 0.7794
+   }
+  },
+  "fix": "policy_server 归一化 wrapper 修复：己方手牌/场面/已打出曾被清空；修复后 probe_skew 50 条逐键 diff keys={}。",
+  "remainingGaps": [
+   "ACTIVATE_LOCATION：hp-train 适配层已本地补类型并兼容旧 checkpoint 加载（单测通过）；共享 v75 词表未改，全量类型头扩容/重训待拍板。",
+   "部分攻击/卡牌 source/target id OOV 回落 embedding 1；卡牌 id 词表未扩容（需同步 V/embedding/bag_head 与 cards.npz 快照）。",
+   "iter4 闭环 17.50%（Wilson[13.22%,22.81%]）较 iter3 13.96% 点估上行，但 CI 仍与基线重叠；价值头已对齐 [0,1]，valueLoss 0.0089、daggerValue 0.077；hist_053 仍 0/40、DH 7.5% 待突破。",
+   "iter5 闭环 12.50%（Wilson[8.90%,17.28%]）较 iter4 回落 5.00pp；hist_053 形式破零 1/40（下界 0.44% 仍在零区），DH 4/40=10.0%；AWR/正样本过采样+教师价值引导本轮净增益为负，短搜索/rollout 估值尚未实现。"
+  ]
+ },
+ "rl": {
+  "loop": "on-policy 采集 → PPO/GAE（warm start r4-best）→ 120 局闭环验收；BC-KL 锚 + 参考模型 KL 护栏。",
+  "iter1": {
+   "train": {
+    "tag": "v77-hp-rl-iter1",
+    "params": 11115620,
+    "initCheckpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4-best.pt",
+    "episodes": 60,
+    "steps": 1975,
+    "files": [
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-starter_demonhunter.jsonl.rl.jsonl"
+    ],
+    "wins": 3,
+    "losses": 57,
+    "draws": 0,
+    "winrate": 0.05,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip": 0.2,
+    "lr": 0.0001,
+    "valueCoef": 0.5,
+    "entCoef": 0.01,
+    "bcCoef": 0.5,
+    "klRefCoef": 0.05,
+    "shapeCoef": 0.3,
+    "epochs": 2,
+    "batch": 32,
+    "device": "cpu",
+    "curve": [
+     {
+      "epoch": 1,
+      "steps": 61,
+      "policyLoss": 0.0175,
+      "valueLoss": 0.354,
+      "entropy": 1.2382,
+      "bcLoss": 0.9869,
+      "klRef": 0.0295,
+      "loss": 0.6771
+     },
+     {
+      "epoch": 2,
+      "steps": 122,
+      "policyLoss": -0.029,
+      "valueLoss": 0.3516,
+      "entropy": 1.2511,
+      "bcLoss": 0.9957,
+      "klRef": 0.0334,
+      "loss": 0.6338
+     }
+    ],
+    "wallSeconds": 1291.9,
+    "checkpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-v77-hp-rl-iter1-best.pt",
+    "note": "HP 闭环 PPO；输入仅公开 obs，不含对手隐藏手牌/牌库/奥秘身份。HP 第三方 AGPL 源码/权重不并入发布产物。"
+   },
+   "closedLoop": {
+    "policy": "v77",
+    "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-rl-iter1-best.pt",
+    "games": 120,
+    "wins": 17,
+    "losses": 103,
+    "draws": 0,
+    "decisions": 10624,
+    "ourDecisions": 4134,
+    "ourFailures": 0,
+    "hpDecisions": 6490,
+    "hpFailures": 0,
+    "winrate": 0.1417,
+    "matchups": [
+     {
+      "id": "ladder_wild_quest-druid",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1808,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 722,
+      "ourFailures": 0,
+      "hpDecisions": 1086,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ladder_wild_quest-warlock",
+      "games": 20,
+      "wins": 9,
+      "losses": 11,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1849,
+      "winrate": 0.45,
+      "wilson95": {
+       "winrate": 0.45,
+       "lower": 0.2582,
+       "upper": 0.6579,
+       "n": 20,
+       "wins": 9.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 4.0,
+       "draws": 0,
+       "winrate": 0.4
+      },
+      "second": {
+       "n": 10,
+       "wins": 5.0,
+       "draws": 0,
+       "winrate": 0.5
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 743,
+      "ourFailures": 0,
+      "hpDecisions": 1106,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ext_npc_npc-warrior-egg",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1988,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 811,
+      "ourFailures": 0,
+      "hpDecisions": 1177,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "hist_053",
+      "games": 20,
+      "wins": 1,
+      "losses": 19,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1323,
+      "winrate": 0.05,
+      "wilson95": {
+       "winrate": 0.05,
+       "lower": 0.0089,
+       "upper": 0.2361,
+       "n": 20,
+       "wins": 1.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 479,
+      "ourFailures": 0,
+      "hpDecisions": 844,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "solo_7",
+      "games": 20,
+      "wins": 2,
+      "losses": 18,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1331,
+      "winrate": 0.1,
+      "wilson95": {
+       "winrate": 0.1,
+       "lower": 0.0279,
+       "upper": 0.301,
+       "n": 20,
+       "wins": 2.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 487,
+      "ourFailures": 0,
+      "hpDecisions": 844,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "starter_demonhunter",
+      "games": 20,
+      "wins": 5,
+      "losses": 15,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2325,
+      "winrate": 0.25,
+      "wilson95": {
+       "winrate": 0.25,
+       "lower": 0.1119,
+       "upper": 0.4687,
+       "n": 20,
+       "wins": 5.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 10,
+       "wins": 4.0,
+       "draws": 0,
+       "winrate": 0.4
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 892,
+      "ourFailures": 0,
+      "hpDecisions": 1433,
+      "hpFailures": 0,
+      "ourLastError": null
+     }
+    ]
+   }
+  },
+  "iter2": {
+   "train": {
+    "tag": "v77-hp-rl-iter2",
+    "params": 11115620,
+    "initCheckpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4-best.pt",
+    "episodes": 118,
+    "steps": 3913,
+    "files": [
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-starter_demonhunter.jsonl.rl.jsonl"
+    ],
+    "wins": 11,
+    "losses": 107,
+    "draws": 0,
+    "winrate": 0.0932,
+    "rewardMean": -0.0305,
+    "healthDiffMean": -0.5928,
+    "valueMean": 0.0845,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip": 0.2,
+    "lr": 0.0002,
+    "valueCoef": 0.5,
+    "entCoef": 0.03,
+    "bcCoef": 0.25,
+    "klRefCoef": 0.02,
+    "shapeCoef": 0.3,
+    "epochs": 3,
+    "batch": 32,
+    "device": "cpu",
+    "curve": [
+     {
+      "epoch": 1,
+      "steps": 122,
+      "policyLoss": 0.1274,
+      "valueLoss": 0.3571,
+      "entropy": 1.2737,
+      "bcLoss": 1.0951,
+      "klRef": 0.0921,
+      "loss": 0.5434
+     },
+     {
+      "epoch": 2,
+      "steps": 244,
+      "policyLoss": 0.0294,
+      "valueLoss": 0.3525,
+      "entropy": 1.283,
+      "bcLoss": 1.049,
+      "klRef": 0.075,
+      "loss": 0.4309
+     },
+     {
+      "epoch": 3,
+      "steps": 366,
+      "policyLoss": -0.0013,
+      "valueLoss": 0.352,
+      "entropy": 1.2949,
+      "bcLoss": 1.0424,
+      "klRef": 0.0593,
+      "loss": 0.3977
+     }
+    ],
+    "wallSeconds": 2731.4,
+    "checkpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-v77-hp-rl-iter2-best.pt",
+    "note": "HP 闭环 PPO；输入仅公开 obs，不含对手隐藏手牌/牌库/奥秘身份。HP 第三方 AGPL 源码/权重不并入发布产物。"
+   },
+   "closedLoop": {
+    "policy": "v77",
+    "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-rl-iter2-best.pt",
+    "games": 120,
+    "wins": 16,
+    "losses": 104,
+    "draws": 0,
+    "decisions": 11194,
+    "ourDecisions": 4276,
+    "ourFailures": 0,
+    "hpDecisions": 6918,
+    "hpFailures": 0,
+    "winrate": 0.1333,
+    "matchups": [
+     {
+      "id": "ladder_wild_quest-druid",
+      "games": 20,
+      "wins": 3,
+      "losses": 17,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2013,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0524,
+       "upper": 0.3604,
+       "n": 20,
+       "wins": 3.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "second": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 780,
+      "ourFailures": 0,
+      "hpDecisions": 1233,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ladder_wild_quest-warlock",
+      "games": 20,
+      "wins": 7,
+      "losses": 13,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2006,
+      "winrate": 0.35,
+      "wilson95": {
+       "winrate": 0.35,
+       "lower": 0.1812,
+       "upper": 0.5671,
+       "n": 20,
+       "wins": 7.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.3
+      },
+      "second": {
+       "n": 10,
+       "wins": 4.0,
+       "draws": 0,
+       "winrate": 0.4
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 819,
+      "ourFailures": 0,
+      "hpDecisions": 1187,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ext_npc_npc-warrior-egg",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2157,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 853,
+      "ourFailures": 0,
+      "hpDecisions": 1304,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "hist_053",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1312,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 421,
+      "ourFailures": 0,
+      "hpDecisions": 891,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "solo_7",
+      "games": 20,
+      "wins": 4,
+      "losses": 16,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1531,
+      "winrate": 0.2,
+      "wilson95": {
+       "winrate": 0.2,
+       "lower": 0.0807,
+       "upper": 0.416,
+       "n": 20,
+       "wins": 4.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 4.0,
+       "draws": 0,
+       "winrate": 0.4
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 586,
+      "ourFailures": 0,
+      "hpDecisions": 945,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "starter_demonhunter",
+      "games": 20,
+      "wins": 2,
+      "losses": 18,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2175,
+      "winrate": 0.1,
+      "wilson95": {
+       "winrate": 0.1,
+       "lower": 0.0279,
+       "upper": 0.301,
+       "n": 20,
+       "wins": 2.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 817,
+      "ourFailures": 0,
+      "hpDecisions": 1358,
+      "hpFailures": 0,
+      "ourLastError": null
+     }
+    ]
+   }
+  },
+  "iter3": {
+   "train": {
+    "tag": "iter3",
+    "params": 11116836,
+    "initCheckpoint": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-rl-iter2-best.pt",
+    "episodes": 137,
+    "steps": 3923,
+    "files": [
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-hist_053.jsonl.rl.jsonl"
+    ],
+    "daggerExamples": 400,
+    "daggerFiles": [
+     "training\\v77\\hp-train\\data\\dagger-iter3.jsonl"
+    ],
+    "daggerCoef": 0.3,
+    "daggerValueCoef": 0.3,
+    "wins": 5,
+    "losses": 132,
+    "draws": 0,
+    "winrate": 0.0365,
+    "rewardMean": -0.045,
+    "healthDiffMean": -0.6402,
+    "valueMean": 0.0089,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip": 0.2,
+    "lr": 0.0002,
+    "valueCoef": 0.5,
+    "entCoef": 0.03,
+    "bcCoef": 0.25,
+    "klRefCoef": 0.02,
+    "shapeCoef": 0.3,
+    "boardCoef": 0.15,
+    "pressureCoef": 0.1,
+    "epochs": 2,
+    "batch": 32,
+    "device": "cpu",
+    "curve": [
+     {
+      "epoch": 1,
+      "steps": 122,
+      "policyLoss": 0.0231,
+      "valueLoss": 0.5437,
+      "entropy": 1.2381,
+      "bcLoss": 1.0399,
+      "klRef": 0.041,
+      "daggerCe": 0.8399,
+      "daggerKl": 0.1895,
+      "daggerValue": 5.4282,
+      "loss": 2.4275
+     },
+     {
+      "epoch": 2,
+      "steps": 244,
+      "policyLoss": 0.0081,
+      "valueLoss": 0.5435,
+      "entropy": 1.2255,
+      "bcLoss": 1.0129,
+      "klRef": 0.0481,
+      "daggerCe": 0.7796,
+      "daggerKl": 0.1992,
+      "daggerValue": 5.2971,
+      "loss": 2.3502
+     }
+    ],
+    "wallSeconds": 2669.5,
+    "checkpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-iter3-best.pt",
+    "note": "HP 闭环 PPO+DAgger；输入仅公开 obs，不含对手隐藏手牌/牌库/奥秘身份。HP 第三方 AGPL 源码/权重不并入发布产物。"
+   },
+   "closedLoop": {
+    "policy": "v77",
+    "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-iter3-best.pt",
+    "games": 240,
+    "wins": 33,
+    "losses": 206,
+    "draws": 1,
+    "decisions": 21171,
+    "ourDecisions": 8217,
+    "ourFailures": 0,
+    "hpDecisions": 12954,
+    "hpFailures": 0,
+    "winrate": 0.1396,
+    "matchups": [
+     {
+      "id": "ladder_wild_quest-druid",
+      "games": 40,
+      "wins": 2,
+      "losses": 38,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 3519,
+      "winrate": 0.05,
+      "wilson95": {
+       "winrate": 0.05,
+       "lower": 0.0138,
+       "upper": 0.165,
+       "n": 40,
+       "wins": 2.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.05
+      },
+      "second": {
+       "n": 20,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.05
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1384,
+      "ourFailures": 0,
+      "hpDecisions": 2135,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ladder_wild_quest-warlock",
+      "games": 40,
+      "wins": 15,
+      "losses": 24,
+      "draws": 1,
+      "failures": 0,
+      "decisions": 3942,
+      "winrate": 0.3875,
+      "wilson95": {
+       "winrate": 0.3875,
+       "lower": 0.2528,
+       "upper": 0.5419,
+       "n": 40,
+       "wins": 15.5
+      },
+      "first": {
+       "n": 20,
+       "wins": 8.0,
+       "draws": 1,
+       "winrate": 0.4
+      },
+      "second": {
+       "n": 20,
+       "wins": 7.0,
+       "draws": 0,
+       "winrate": 0.35
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1636,
+      "ourFailures": 0,
+      "hpDecisions": 2306,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ext_npc_npc-warrior-egg",
+      "games": 40,
+      "wins": 6,
+      "losses": 34,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 4443,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0706,
+       "upper": 0.2907,
+       "n": 40,
+       "wins": 6.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 5.0,
+       "draws": 0,
+       "winrate": 0.25
+      },
+      "second": {
+       "n": 20,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.05
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1853,
+      "ourFailures": 0,
+      "hpDecisions": 2590,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "hist_053",
+      "games": 40,
+      "wins": 0,
+      "losses": 40,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2425,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.0876,
+       "n": 40,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 20,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 787,
+      "ourFailures": 0,
+      "hpDecisions": 1638,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "solo_7",
+      "games": 40,
+      "wins": 4,
+      "losses": 36,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2696,
+      "winrate": 0.1,
+      "wilson95": {
+       "winrate": 0.1,
+       "lower": 0.0396,
+       "upper": 0.2305,
+       "n": 40,
+       "wins": 4.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 20,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 988,
+      "ourFailures": 0,
+      "hpDecisions": 1708,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "starter_demonhunter",
+      "games": 40,
+      "wins": 6,
+      "losses": 34,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 4146,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0706,
+       "upper": 0.2907,
+       "n": 40,
+       "wins": 6.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.05
+      },
+      "second": {
+       "n": 20,
+       "wins": 5.0,
+       "draws": 0,
+       "winrate": 0.25
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1569,
+      "ourFailures": 0,
+      "hpDecisions": 2577,
+      "hpFailures": 0,
+      "ourLastError": null
+     }
+    ]
+   }
+  },
+  "iter4": {
+   "train": {
+    "tag": "iter4",
+    "params": 11116836,
+    "initCheckpoint": "training\\v77\\hp-train\\checkpoints\\weights-iter3-best.pt",
+    "episodes": 720,
+    "steps": 20340,
+    "files": [
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter4-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter4-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter4-collect2-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter4-collect2-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\smoke-rl-warlock.rl.jsonl"
+    ],
+    "daggerExamples": 2511,
+    "daggerFiles": [
+     "training\\v77\\hp-train\\data\\dagger-iter4.jsonl",
+     "training\\v77\\hp-train\\data\\dagger-iter4b.jsonl"
+    ],
+    "daggerCoef": 0.3,
+    "daggerValueCoef": 0.1,
+    "wins": 38,
+    "losses": 682,
+    "draws": 0,
+    "winrate": 0.0528,
+    "rewardMean": 0.0019,
+    "healthDiffMean": -0.5996,
+    "valueMean": 0.0234,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip": 0.2,
+    "lr": 0.0002,
+    "valueCoef": 0.5,
+    "entCoef": 0.03,
+    "bcCoef": 0.15,
+    "klRefCoef": 0.01,
+    "shapeCoef": 0.3,
+    "boardCoef": 0.15,
+    "pressureCoef": 0.1,
+    "epochs": 2,
+    "batch": 32,
+    "device": "cpu",
+    "curve": [
+     {
+      "epoch": 1,
+      "steps": 300,
+      "policyLoss": 0.0284,
+      "valueLoss": 0.0089,
+      "entropy": 0.5342,
+      "bcLoss": 0.4701,
+      "klRef": 0.0282,
+      "daggerCe": 0.4227,
+      "daggerKl": 0.2008,
+      "daggerValue": 0.0768,
+      "loss": 0.2523
+     }
+    ],
+    "wallSeconds": 542.8,
+    "checkpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-iter4-best.pt",
+    "note": "HP 闭环 PPO+DAgger；输入仅公开 obs，不含对手隐藏手牌/牌库/奥秘身份。HP 第三方 AGPL 源码/权重不并入发布产物。"
+   },
+   "closedLoop": {
+    "policy": "v77",
+    "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-iter4-best.pt",
+    "games": 240,
+    "wins": 42,
+    "losses": 198,
+    "draws": 0,
+    "decisions": 22091,
+    "ourDecisions": 8526,
+    "ourFailures": 0,
+    "hpDecisions": 13565,
+    "hpFailures": 0,
+    "winrate": 0.175,
+    "matchups": [
+     {
+      "id": "ladder_wild_quest-druid",
+      "games": 40,
+      "wins": 8,
+      "losses": 32,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 3337,
+      "winrate": 0.2,
+      "wilson95": {
+       "winrate": 0.2,
+       "lower": 0.105,
+       "upper": 0.3476,
+       "n": 40,
+       "wins": 8.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 5.0,
+       "draws": 0,
+       "winrate": 0.25
+      },
+      "second": {
+       "n": 20,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.15
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1324,
+      "ourFailures": 0,
+      "hpDecisions": 2013,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ladder_wild_quest-warlock",
+      "games": 40,
+      "wins": 19,
+      "losses": 21,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 3765,
+      "winrate": 0.475,
+      "wilson95": {
+       "winrate": 0.475,
+       "lower": 0.3294,
+       "upper": 0.625,
+       "n": 40,
+       "wins": 19.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 9.0,
+       "draws": 0,
+       "winrate": 0.45
+      },
+      "second": {
+       "n": 20,
+       "wins": 10.0,
+       "draws": 0,
+       "winrate": 0.5
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1547,
+      "ourFailures": 0,
+      "hpDecisions": 2218,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ext_npc_npc-warrior-egg",
+      "games": 40,
+      "wins": 6,
+      "losses": 34,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 4573,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0706,
+       "upper": 0.2907,
+       "n": 40,
+       "wins": 6.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 20,
+       "wins": 4.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1823,
+      "ourFailures": 0,
+      "hpDecisions": 2750,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "hist_053",
+      "games": 40,
+      "wins": 0,
+      "losses": 40,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2810,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.0876,
+       "n": 40,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 20,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 951,
+      "ourFailures": 0,
+      "hpDecisions": 1859,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "solo_7",
+      "games": 40,
+      "wins": 6,
+      "losses": 34,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 3098,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0706,
+       "upper": 0.2907,
+       "n": 40,
+       "wins": 6.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 20,
+       "wins": 4.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1180,
+      "ourFailures": 0,
+      "hpDecisions": 1918,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "starter_demonhunter",
+      "games": 40,
+      "wins": 3,
+      "losses": 37,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 4508,
+      "winrate": 0.075,
+      "wilson95": {
+       "winrate": 0.075,
+       "lower": 0.0258,
+       "upper": 0.1986,
+       "n": 40,
+       "wins": 3.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 20,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.15
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1701,
+      "ourFailures": 0,
+      "hpDecisions": 2807,
+      "hpFailures": 0,
+      "ourLastError": null
+     }
+    ]
+   }
+  },
+  "iter5": {
+   "train": {
+    "tag": "iter5",
+    "params": 11116836,
+    "initCheckpoint": "training\\v77\\hp-train\\checkpoints\\weights-iter4-best.pt",
+    "episodes": 1600,
+    "steps": 51227,
+    "files": [
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter4-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter4-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter4-collect2-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter4-collect2-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter5-collect-dh-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-iter5-collect-hist-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter1-collect-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-rl-iter2-collect-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter1-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter2-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-collect-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-collect-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter3-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter4-ext_npc_npc-warrior-egg.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter4-hist_053.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter4-ladder_wild_quest-druid.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter4-ladder_wild_quest-warlock.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter4-solo_7.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\host-eval-v77-hp-rl-iter4-starter_demonhunter.jsonl.rl.jsonl",
+     ".tmp\\hp-v77-out\\trajectories\\smoke-rl-warlock.rl.jsonl"
+    ],
+    "daggerExamples": 7200,
+    "daggerFiles": [
+     "training\\v77\\hp-train\\data\\dagger-iter4.jsonl",
+     "training\\v77\\hp-train\\data\\dagger-iter4b.jsonl",
+     "training\\v77\\hp-train\\data\\dagger-iter5.jsonl",
+     "training\\v77\\hp-train\\data\\dagger-iter5-hist.jsonl"
+    ],
+    "daggerCoef": 0.3,
+    "daggerValueCoef": 0.1,
+    "daggerGuide": 0.5,
+    "wins": 159,
+    "losses": 1440,
+    "draws": 1,
+    "winrate": 0.0997,
+    "positiveSamples": 18471,
+    "winningEpisodes": 159,
+    "meanWeight": 1.0,
+    "winOversample": 2.0,
+    "leadOversample": 0.5,
+    "awrWeight": 1.0,
+    "posCap": 3.0,
+    "rewardMean": 0.0031,
+    "healthDiffMean": -0.5195,
+    "valueMean": 0.1,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip": 0.2,
+    "lr": 0.0002,
+    "valueCoef": 0.5,
+    "entCoef": 0.03,
+    "bcCoef": 0.15,
+    "klRefCoef": 0.01,
+    "shapeCoef": 0.3,
+    "boardCoef": 0.15,
+    "pressureCoef": 0.1,
+    "epochs": 1,
+    "batch": 32,
+    "device": "cpu",
+    "curve": [
+     {
+      "epoch": 1,
+      "steps": 450,
+      "policyLoss": 0.0102,
+      "valueLoss": 0.0093,
+      "entropy": 0.329,
+      "bcLoss": 0.2902,
+      "klRef": 0.0103,
+      "daggerCe": 0.2317,
+      "daggerKl": 0.106,
+      "daggerValue": 0.0235,
+      "loss": 0.1364
+     }
+    ],
+    "wallSeconds": 1021.9,
+    "checkpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-iter5-best.pt",
+    "note": "HP 闭环 PPO+DAgger；输入仅公开 obs，不含对手隐藏手牌/牌库/奥秘身份。HP 第三方 AGPL 源码/权重不并入发布产物。"
+   },
+   "closedLoop": {
+    "policy": "v77",
+    "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-iter5-best.pt",
+    "games": 240,
+    "wins": 30,
+    "losses": 210,
+    "draws": 0,
+    "decisions": 21273,
+    "ourDecisions": 8145,
+    "ourFailures": 0,
+    "hpDecisions": 13128,
+    "hpFailures": 0,
+    "winrate": 0.125,
+    "matchups": [
+     {
+      "id": "ladder_wild_quest-druid",
+      "games": 40,
+      "wins": 6,
+      "losses": 34,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 3602,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0706,
+       "upper": 0.2907,
+       "n": 40,
+       "wins": 6.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.15
+      },
+      "second": {
+       "n": 20,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.15
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1437,
+      "ourFailures": 0,
+      "hpDecisions": 2165,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ladder_wild_quest-warlock",
+      "games": 40,
+      "wins": 12,
+      "losses": 28,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 3532,
+      "winrate": 0.3,
+      "wilson95": {
+       "winrate": 0.3,
+       "lower": 0.1807,
+       "upper": 0.4543,
+       "n": 40,
+       "wins": 12.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 6.0,
+       "draws": 0,
+       "winrate": 0.3
+      },
+      "second": {
+       "n": 20,
+       "wins": 6.0,
+       "draws": 0,
+       "winrate": 0.3
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1435,
+      "ourFailures": 0,
+      "hpDecisions": 2097,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ext_npc_npc-warrior-egg",
+      "games": 40,
+      "wins": 5,
+      "losses": 35,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 4453,
+      "winrate": 0.125,
+      "wilson95": {
+       "winrate": 0.125,
+       "lower": 0.0546,
+       "upper": 0.2611,
+       "n": 40,
+       "wins": 5.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 20,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.15
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1809,
+      "ourFailures": 0,
+      "hpDecisions": 2644,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "hist_053",
+      "games": 40,
+      "wins": 1,
+      "losses": 39,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2564,
+      "winrate": 0.025,
+      "wilson95": {
+       "winrate": 0.025,
+       "lower": 0.0044,
+       "upper": 0.1288,
+       "n": 40,
+       "wins": 1.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.05
+      },
+      "second": {
+       "n": 20,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 838,
+      "ourFailures": 0,
+      "hpDecisions": 1726,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "solo_7",
+      "games": 40,
+      "wins": 2,
+      "losses": 38,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2574,
+      "winrate": 0.05,
+      "wilson95": {
+       "winrate": 0.05,
+       "lower": 0.0138,
+       "upper": 0.165,
+       "n": 40,
+       "wins": 2.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 20,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 926,
+      "ourFailures": 0,
+      "hpDecisions": 1648,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "starter_demonhunter",
+      "games": 40,
+      "wins": 4,
+      "losses": 36,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 4548,
+      "winrate": 0.1,
+      "wilson95": {
+       "winrate": 0.1,
+       "lower": 0.0396,
+       "upper": 0.2305,
+       "n": 40,
+       "wins": 4.0
+      },
+      "first": {
+       "n": 20,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 20,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 1700,
+      "ourFailures": 0,
+      "hpDecisions": 2848,
+      "hpFailures": 0,
+      "ourLastError": null
+     }
+    ]
+   }
+  }
  },
  "training": {
-  "latestTag": "v77-hp-r3",
-  "latest": {
-   "examples": 3571,
-   "trainExamples": 2888,
-   "valExamples": 683,
+  "latestTag": "v77-hp-r4",
+  "r4": {
+   "examples": 20451,
    "epochs": 3,
    "device": "cpu",
+   "best": {
+    "epoch": 1,
+    "score": 1.11885,
+    "n": 3457,
+    "CE": 0.8618,
+    "top1": 0.7946,
+    "KL": 0.1995,
+    "valueLogloss": 0.3146,
+    "deckAcc": 1.0,
+    "bagBCE": 0.015,
+    "perDeck": {
+     "hist_053": {
+      "rows": 329,
+      "top1": 0.8237
+     },
+     "ladder_wild_quest-druid": {
+      "rows": 889,
+      "top1": 0.7807
+     },
+     "solo_7": {
+      "rows": 379,
+      "top1": 0.8047
+     },
+     "starter_demonhunter": {
+      "rows": 590,
+      "top1": 0.8
+     },
+     "ext_npc_npc-warrior-egg": {
+      "rows": 479,
+      "top1": 0.7704
+     },
+     "ladder_wild_quest-warlock": {
+      "rows": 791,
+      "top1": 0.804
+     }
+    }
+   },
+   "offline": {
+    "checkpoint": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4-best.pt",
+    "split": "all",
+    "n": 20451,
+    "CE": 0.869,
+    "top1": 0.8149,
+    "KL": 0.2221,
+    "valueLogloss": 0.2389,
+    "perDeck": {
+     "ext_npc_npc-warrior-egg": {
+      "rows": 5092,
+      "top1": 0.7482
+     },
+     "hist_053": {
+      "rows": 1701,
+      "top1": 0.8618
+     },
+     "ladder_wild_quest-druid": {
+      "rows": 4071,
+      "top1": 0.8082
+     },
+     "ladder_wild_quest-warlock": {
+      "rows": 4812,
+      "top1": 0.8419
+     },
+     "solo_7": {
+      "rows": 2306,
+      "top1": 0.882
+     },
+     "starter_demonhunter": {
+      "rows": 2469,
+      "top1": 0.8161
+     }
+    }
+   },
+   "modelClosedLoop": {
+    "policy": "v77",
+    "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4-best.pt",
+    "games": 120,
+    "wins": 16,
+    "losses": 104,
+    "draws": 0,
+    "decisions": 10803,
+    "ourDecisions": 4124,
+    "ourFailures": 0,
+    "hpDecisions": 6679,
+    "hpFailures": 0,
+    "winrate": 0.1333,
+    "matchups": [
+     {
+      "id": "ladder_wild_quest-druid",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1703,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 663,
+      "ourFailures": 0,
+      "hpDecisions": 1040,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ladder_wild_quest-warlock",
+      "games": 20,
+      "wins": 8,
+      "losses": 12,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2034,
+      "winrate": 0.4,
+      "wilson95": {
+       "winrate": 0.4,
+       "lower": 0.2188,
+       "upper": 0.6134,
+       "n": 20,
+       "wins": 8.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.3
+      },
+      "second": {
+       "n": 10,
+       "wins": 5.0,
+       "draws": 0,
+       "winrate": 0.5
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 796,
+      "ourFailures": 0,
+      "hpDecisions": 1238,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ext_npc_npc-warrior-egg",
+      "games": 20,
+      "wins": 2,
+      "losses": 18,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2268,
+      "winrate": 0.1,
+      "wilson95": {
+       "winrate": 0.1,
+       "lower": 0.0279,
+       "upper": 0.301,
+       "n": 20,
+       "wins": 2.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 928,
+      "ourFailures": 0,
+      "hpDecisions": 1340,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "hist_053",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1273,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 426,
+      "ourFailures": 0,
+      "hpDecisions": 847,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "solo_7",
+      "games": 20,
+      "wins": 3,
+      "losses": 17,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1541,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0524,
+       "upper": 0.3604,
+       "n": 20,
+       "wins": 3.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 596,
+      "ourFailures": 0,
+      "hpDecisions": 945,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "starter_demonhunter",
+      "games": 20,
+      "wins": 3,
+      "losses": 17,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1984,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0524,
+       "upper": 0.3604,
+       "n": 20,
+       "wins": 3.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 715,
+      "ourFailures": 0,
+      "hpDecisions": 1269,
+      "hpFailures": 0,
+      "ourLastError": null
+     }
+    ]
+   },
+   "modelClosedLoopR4Latest": {
+    "policy": "v77",
+    "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4.pt",
+    "games": 120,
+    "wins": 13,
+    "losses": 107,
+    "draws": 0,
+    "decisions": 10928,
+    "ourDecisions": 4200,
+    "ourFailures": 0,
+    "hpDecisions": 6728,
+    "hpFailures": 0,
+    "winrate": 0.1083,
+    "matchups": [
+     {
+      "id": "ladder_wild_quest-druid",
+      "games": 20,
+      "wins": 1,
+      "losses": 19,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1858,
+      "winrate": 0.05,
+      "wilson95": {
+       "winrate": 0.05,
+       "lower": 0.0089,
+       "upper": 0.2361,
+       "n": 20,
+       "wins": 1.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 744,
+      "ourFailures": 0,
+      "hpDecisions": 1114,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ladder_wild_quest-warlock",
+      "games": 20,
+      "wins": 9,
+      "losses": 11,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2173,
+      "winrate": 0.45,
+      "wilson95": {
+       "winrate": 0.45,
+       "lower": 0.2582,
+       "upper": 0.6579,
+       "n": 20,
+       "wins": 9.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.3
+      },
+      "second": {
+       "n": 10,
+       "wins": 6.0,
+       "draws": 0,
+       "winrate": 0.6
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 895,
+      "ourFailures": 0,
+      "hpDecisions": 1278,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ext_npc_npc-warrior-egg",
+      "games": 20,
+      "wins": 3,
+      "losses": 17,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2394,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0524,
+       "upper": 0.3604,
+       "n": 20,
+       "wins": 3.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 954,
+      "ourFailures": 0,
+      "hpDecisions": 1440,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "hist_053",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1281,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 405,
+      "ourFailures": 0,
+      "hpDecisions": 876,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "solo_7",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1320,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 490,
+      "ourFailures": 0,
+      "hpDecisions": 830,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "starter_demonhunter",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1902,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 712,
+      "ourFailures": 0,
+      "hpDecisions": 1190,
+      "hpFailures": 0,
+      "ourLastError": null
+     }
+    ]
+   },
+   "modelClosedLoopR4Fix": {
+    "policy": "v77",
+    "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4-best.pt",
+    "games": 120,
+    "wins": 17,
+    "losses": 103,
+    "draws": 0,
+    "decisions": 10841,
+    "ourDecisions": 4146,
+    "ourFailures": 0,
+    "hpDecisions": 6695,
+    "hpFailures": 0,
+    "winrate": 0.1417,
+    "matchups": [
+     {
+      "id": "ladder_wild_quest-druid",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1735,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 668,
+      "ourFailures": 0,
+      "hpDecisions": 1067,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ladder_wild_quest-warlock",
+      "games": 20,
+      "wins": 7,
+      "losses": 13,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1900,
+      "winrate": 0.35,
+      "wilson95": {
+       "winrate": 0.35,
+       "lower": 0.1812,
+       "upper": 0.5671,
+       "n": 20,
+       "wins": 7.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 5.0,
+       "draws": 0,
+       "winrate": 0.5
+      },
+      "second": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 740,
+      "ourFailures": 0,
+      "hpDecisions": 1160,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ext_npc_npc-warrior-egg",
+      "games": 20,
+      "wins": 4,
+      "losses": 16,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2412,
+      "winrate": 0.2,
+      "wilson95": {
+       "winrate": 0.2,
+       "lower": 0.0807,
+       "upper": 0.416,
+       "n": 20,
+       "wins": 4.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "second": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 966,
+      "ourFailures": 0,
+      "hpDecisions": 1446,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "hist_053",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1244,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 407,
+      "ourFailures": 0,
+      "hpDecisions": 837,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "solo_7",
+      "games": 20,
+      "wins": 2,
+      "losses": 18,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1518,
+      "winrate": 0.1,
+      "wilson95": {
+       "winrate": 0.1,
+       "lower": 0.0279,
+       "upper": 0.301,
+       "n": 20,
+       "wins": 2.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 597,
+      "ourFailures": 0,
+      "hpDecisions": 921,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "starter_demonhunter",
+      "games": 20,
+      "wins": 4,
+      "losses": 16,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2032,
+      "winrate": 0.2,
+      "wilson95": {
+       "winrate": 0.2,
+       "lower": 0.0807,
+       "upper": 0.416,
+       "n": 20,
+       "wins": 4.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 10,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.3
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 768,
+      "ourFailures": 0,
+      "hpDecisions": 1264,
+      "hpFailures": 0,
+      "ourLastError": null
+     }
+    ]
+   }
+  },
+  "r3": {
+   "examples": 3571,
    "best": {
     "epoch": 3,
     "score": 1.48885,
@@ -575,6 +5549,267 @@
       "top1": 0.3889
      }
     }
+   },
+   "offline": {
+    "checkpoint": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r3-best.pt",
+    "split": "all",
+    "n": 3571,
+    "CE": 1.1126,
+    "top1": 0.6819,
+    "KL": 0.2254,
+    "valueLogloss": 0.2129,
+    "perDeck": {
+     "ext_npc_npc-warrior-egg": {
+      "rows": 725,
+      "top1": 0.6359
+     },
+     "hist_053": {
+      "rows": 287,
+      "top1": 0.8014
+     },
+     "ladder_wild_quest-druid": {
+      "rows": 720,
+      "top1": 0.6667
+     },
+     "ladder_wild_quest-warlock": {
+      "rows": 837,
+      "top1": 0.6607
+     },
+     "solo_7": {
+      "rows": 582,
+      "top1": 0.8196
+     },
+     "starter_demonhunter": {
+      "rows": 420,
+      "top1": 0.5571
+     }
+    }
+   },
+   "modelClosedLoop": {
+    "policy": "v77",
+    "v77Weights": "training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r3-best.pt",
+    "games": 120,
+    "wins": 18,
+    "losses": 102,
+    "draws": 0,
+    "decisions": 10839,
+    "ourDecisions": 4175,
+    "ourFailures": 0,
+    "hpDecisions": 6664,
+    "hpFailures": 0,
+    "winrate": 0.15,
+    "matchups": [
+     {
+      "id": "ladder_wild_quest-druid",
+      "games": 20,
+      "wins": 1,
+      "losses": 19,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1726,
+      "winrate": 0.05,
+      "wilson95": {
+       "winrate": 0.05,
+       "lower": 0.0089,
+       "upper": 0.2361,
+       "n": 20,
+       "wins": 1.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 654,
+      "ourFailures": 0,
+      "hpDecisions": 1072,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ladder_wild_quest-warlock",
+      "games": 20,
+      "wins": 7,
+      "losses": 13,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1992,
+      "winrate": 0.35,
+      "wilson95": {
+       "winrate": 0.35,
+       "lower": 0.1812,
+       "upper": 0.5671,
+       "n": 20,
+       "wins": 7.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 4.0,
+       "draws": 0,
+       "winrate": 0.4
+      },
+      "second": {
+       "n": 10,
+       "wins": 3.0,
+       "draws": 0,
+       "winrate": 0.3
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 788,
+      "ourFailures": 0,
+      "hpDecisions": 1204,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "ext_npc_npc-warrior-egg",
+      "games": 20,
+      "wins": 3,
+      "losses": 17,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2143,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0524,
+       "upper": 0.3604,
+       "n": 20,
+       "wins": 3.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "second": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 861,
+      "ourFailures": 0,
+      "hpDecisions": 1282,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "hist_053",
+      "games": 20,
+      "wins": 0,
+      "losses": 20,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1182,
+      "winrate": 0.0,
+      "wilson95": {
+       "winrate": 0.0,
+       "lower": 0.0,
+       "upper": 0.1611,
+       "n": 20,
+       "wins": 0.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "second": {
+       "n": 10,
+       "wins": 0.0,
+       "draws": 0,
+       "winrate": 0.0
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 387,
+      "ourFailures": 0,
+      "hpDecisions": 795,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "solo_7",
+      "games": 20,
+      "wins": 3,
+      "losses": 17,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 1403,
+      "winrate": 0.15,
+      "wilson95": {
+       "winrate": 0.15,
+       "lower": 0.0524,
+       "upper": 0.3604,
+       "n": 20,
+       "wins": 3.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 1.0,
+       "draws": 0,
+       "winrate": 0.1
+      },
+      "second": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 541,
+      "ourFailures": 0,
+      "hpDecisions": 862,
+      "hpFailures": 0,
+      "ourLastError": null
+     },
+     {
+      "id": "starter_demonhunter",
+      "games": 20,
+      "wins": 4,
+      "losses": 16,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 2393,
+      "winrate": 0.2,
+      "wilson95": {
+       "winrate": 0.2,
+       "lower": 0.0807,
+       "upper": 0.416,
+       "n": 20,
+       "wins": 4.0
+      },
+      "first": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "second": {
+       "n": 10,
+       "wins": 2.0,
+       "draws": 0,
+       "winrate": 0.2
+      },
+      "sampleSufficient": false,
+      "ourDecisions": 944,
+      "ourFailures": 0,
+      "hpDecisions": 1449,
+      "hpFailures": 0,
+      "ourLastError": null
+     }
+    ]
    }
   },
   "r2Baseline": {
@@ -647,45 +5882,49 @@
   "compare": {
    "valCE": {
     "r2": 0.823,
-    "latest": 1.1682
+    "r3": 1.1682,
+    "r4": 0.8618
    },
    "valTop1": {
     "r2": 0.7756,
-    "latest": 0.6325
+    "r3": 0.6325,
+    "r4": 0.7946
    },
    "valKL": {
     "r2": 0.1928,
-    "latest": 0.2069
+    "r3": 0.2069,
+    "r4": 0.1995
    }
   }
  },
  "dataset": {
-  "examples": 3571,
-  "games": 444,
+  "examples": 20451,
+  "games": 566,
+  "recoveredRows": 20451,
   "perDeck": {
    "ext_npc_npc-warrior-egg": {
-    "rows": 725,
-    "wins": 277
+    "rows": 5092,
+    "wins": 1244
    },
    "hist_053": {
-    "rows": 287,
+    "rows": 1701,
     "wins": 0
    },
    "ladder_wild_quest-druid": {
-    "rows": 720,
-    "wins": 51
+    "rows": 4071,
+    "wins": 543
    },
    "ladder_wild_quest-warlock": {
-    "rows": 837,
-    "wins": 140
+    "rows": 4812,
+    "wins": 677
    },
    "solo_7": {
-    "rows": 582,
-    "wins": 107
+    "rows": 2306,
+    "wins": 201
    },
    "starter_demonhunter": {
-    "rows": 420,
-    "wins": 0
+    "rows": 2469,
+    "wins": 53
    }
   },
   "skipped": {
@@ -693,17 +5932,8 @@
    "encode_none": 0,
    "bad_index": 0,
    "failure": 27,
-   "misaligned": 15665
+   "misaligned": 0
   }
- },
- "sidecarSmoke": {
-  "status": "passed",
-  "note": "r3 蒸馏权重经 Python policy_server 侧车接入宿主，1 局 solo_7 smoke；非 6 套完整闭环对局。",
-  "ourDecisions": 49,
-  "ourFailures": 0,
-  "hpDecisions": 94,
-  "hpFailures": 0,
-  "closedLoop": "未跑：本轮闭环 sanity 受测侧为专家 Node 策略；v77 权重完整闭环待下一轮。"
  },
  "compliance": {
   "hiddenInfo": "0 泄漏；逐条审计见 results/audit-leak.json",

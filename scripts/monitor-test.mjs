@@ -35,11 +35,14 @@ async function readSse(ms = 1500) {
   const dec = new TextDecoder();
   const messages = [];
   const t0 = Date.now();
+  let buf = '';
   while (Date.now() - t0 < ms) {
     const { value, done } = await reader.read();
     if (done) break;
-    const chunk = dec.decode(value, { stream: true });
-    for (const line of chunk.split('\n')) {
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split('\n');
+    buf = lines.pop() ?? '';
+    for (const line of lines) {
       if (line.startsWith('data: ')) {
         try { messages.push(JSON.parse(line.slice(6))); } catch { /* ignore */ }
       }
@@ -458,9 +461,348 @@ async function main() {
       'openAi 对手字段 wins/games/winrate/wilsonCI/elo 齐全');
     ok(l1.levels.L2.label && l1.levels.L3.label, 'L2/L3 带等级名称（满血 HP / 理解力 vs HP）');
 
+    // 15j) v7.8 看板字段：HP 目标 A、HP 闭环真实胜率、V77 训练、开源 AI ≥1000 局、数据 14.65M→20M
+    ok(hpFid.targetGrade === 'A' && (hpFid.meetsTarget === true || hpFid.meetsTarget === false || hpFid.meetsTarget == null),
+      'hpFidelity 标注目标 A 与是否达标（未达标不伪造）');
+    const lh = hpTrain.latestVsHp;
+    ok(lh === null || ('kind' in lh && 'modelClosedLoop' in lh && 'expertSanity' in lh && 'sampleSufficient' in lh && 'ourDecisions' in lh),
+      'hpTraining.latestVsHp 区分 modelClosedLoop / expertSanity / 样本充足');
+    ok(Array.isArray(hpTrain.closedLoopSeries) && hpTrain.closedLoopSeries.every((c) => 'modelClosedLoop' in c && 'expertSanity' in c && 'winrate' in c),
+      'hpTraining.closedLoopSeries 含 r3/r4-best/r4-latest 闭环归属标记');
+    ok(typeof hpTrain.caution === 'string' && hpTrain.caution.length > 0,
+      'hpTraining 给出诚实提示，不把专家 sanity 当模型战绩');
+    ok(hpTrain.closedLoopQualified === false, '当前模型闭环 17.50% 未达 65.23% 锚点，closedLoopQualified=false');
+    ok(hpTrain.caution.includes('65.23%'), 'caution 标注 65.23% 锚点门槛');
+    ok(/非统计显著|非显著/.test(hpTrain.caution || ''), 'caution 注明样本 240 局、CI 重叠、非统计显著');
+    // 闭环序列：r3 / r4-best(修复前) / r4-latest / r4-best(修复后) + RL iter1/2/3/4/5
+    ok(hpTrain.closedLoopSeries.length === 9, `闭环序列 9 条（4 基础 + 5 RL），当前 ${hpTrain.closedLoopSeries.length}`);
+    const fix = hpTrain.closedLoopSeries.find((c) => /修复后/.test(c.tag || ''));
+    ok(fix && fix.games === 120 && fix.wins === 17 && Math.abs(fix.winrate - 0.1417) < 1e-9 && fix.modelClosedLoop === true,
+      'r4-best(修复后) 17/120 = 14.17%，归属模型闭环');
+    const lh2 = hpTrain.latestVsHp;
+    ok(lh2 && lh2.games === 240 && lh2.wins === 30 && Math.abs(lh2.winrate - 0.125) < 1e-9 && lh2.ourDecisions === 8145 && lh2.ourFailures === 0,
+      'latestVsHp 为 RL iter5 30/240 = 12.50%，我方决策 8145、失败 0');
+    ok(lh2 && lh2.wilson95 && Math.abs(lh2.wilson95.lower - 0.089) < 1e-3 && Math.abs(lh2.wilson95.upper - 0.1728) < 1e-3,
+      'iter5 Wilson 95% CI [0.0890, 0.1728]');
+    ok(Array.isArray(lh2?.matchups) && lh2.matchups.length === 6, 'iter5 分套战绩 6 个弱项牌组');
+    const deckWr = Object.fromEntries(lh2.matchups.map((m) => [m.id, m.winrate]));
+    ok(Math.abs(deckWr['ladder_wild_quest-druid'] - 0.15) < 1e-9 && Math.abs(deckWr['ladder_wild_quest-warlock'] - 0.3) < 1e-9 &&
+      Math.abs(deckWr['ext_npc_npc-warrior-egg'] - 0.125) < 1e-9 && Math.abs(deckWr['solo_7'] - 0.05) < 1e-9 &&
+      Math.abs(deckWr['starter_demonhunter'] - 0.1) < 1e-9 && Math.abs(deckWr['hist_053'] - 0.025) < 1e-9,
+      '分套：druid 15.0% / warlock 30.0% / egg 12.5% / solo 5.0% / DH 10.0% / hist_053 2.5%（破零但下界 0.44% 非有效突破）');
+    // best/部署建议：历史闭环胜率最高 = iter4 17.50%，与 latest iter5 分列
+    const best = hpTrain.bestClosedLoop;
+    ok(best && best.tag === 'RL iter4' && best.games === 240 && best.wins === 42 && Math.abs(best.winrate - 0.175) < 1e-9,
+      'bestClosedLoop 独立保留 RL iter4 42/240 = 17.50%（历史最高权重）');
+    // RL 迭代序列：iter1 14.17% / iter2 13.33% / iter3 13.96% / iter4 17.50% / iter5 12.50%
+    ok(Array.isArray(hpTrain.rlIterations) && hpTrain.rlIterations.length === 5, 'hpTraining.rlIterations 含 iter1/2/3/4/5');
+    const rl1 = hpTrain.rlIterations.find((r) => r.tag === 'RL iter1');
+    const rl2 = hpTrain.rlIterations.find((r) => r.tag === 'RL iter2');
+    const rl3 = hpTrain.rlIterations.find((r) => r.tag === 'RL iter3');
+    const rl4 = hpTrain.rlIterations.find((r) => r.tag === 'RL iter4');
+    const rl5 = hpTrain.rlIterations.find((r) => r.tag === 'RL iter5');
+    ok(rl1 && rl1.games === 120 && Math.abs(rl1.winrate - 0.1417) < 1e-9, 'RL iter1 17/120 = 14.17%');
+    ok(rl2 && rl2.games === 120 && Math.abs(rl2.winrate - 0.1333) < 1e-9, 'RL iter2 16/120 = 13.33%');
+    ok(rl3 && rl3.games === 240 && Math.abs(rl3.winrate - 0.1396) < 1e-9 && rl3.daggerExamples === 400 && rl3.episodes === 137,
+      'RL iter3 33/240 = 13.96%，DAgger 400 条 / 137 局');
+    ok(rl4 && rl4.games === 240 && Math.abs(rl4.winrate - 0.175) < 1e-9 && rl4.daggerExamples === 2511 && rl4.daggerExamplesTotal === 4000 &&
+      rl4.episodes === 720 && rl4.steps === 20340 && Math.abs(rl4.trainWinrate - 0.0528) < 1e-9 &&
+      rl4.bcCoef === 0.15 && rl4.klRefCoef === 0.01 && rl4.valueLoss === 0.0089 && rl4.daggerValue === 0.0768,
+      'RL iter4 42/240 = 17.50%（best）；训练 720 局 / 20,340 步 / 38 胜 682 负 5.28%；DAgger 载入 2511（磁盘 4000）；bc 0.15 / kl 0.01；valueLoss 0.0089 / daggerValue 0.0768');
+    ok(rl5 && rl5.games === 240 && Math.abs(rl5.winrate - 0.125) < 1e-9 && rl5.episodes === 1600 && rl5.steps === 51227 &&
+      Math.abs(rl5.trainWinrate - 0.0997) < 1e-9,
+      'RL iter5 30/240 = 12.50%；训练 1600 局 / 51,227 步 / 159 胜 1440 负 1 平 9.97%');
+    ok(hpTrain.latestRl && hpTrain.latestRl.tag === 'RL iter5', 'latestRl 指向 iter5');
+    const vc = hpTrain.valueCalibration;
+    ok(vc && vc.valMSE0 === 0.0524 && vc.valMSE === 0.0517 && vc.ece === 0.0458 && vc.examples === 6598,
+      '纯价值校准 val MSE 0.0524→0.0517、ECE 0.0458（6,598 例）');
+    // RL iter1 采集基线：非模型闭环战绩；iter1 闭环结果尚未产出
+    const rc = hpTrain.rlIter1Collect;
+    ok(rc && rc.available && rc.kind === 'baselineCollect' && rc.games === 60 && rc.wins === 3 && Math.abs(rc.winrate - 0.05) < 1e-9,
+      'RL iter1 采集基线 3/60 = 5.00%，标注 baselineCollect 非模型战绩');
+
+    // D) HP iter5：真闭环 240 局已落盘；latest=iter5 12.50%（回撤），best 保留 iter4 17.50%
+    const i5 = hpTrain.iter5;
+    ok(i5 && i5.closedLoopEvalLanded === true, 'HP iter5 真闭环评估已落盘，closedLoopEvalLanded=true');
+    ok(i5.collect.length === 2, 'HP iter5 采集两条（hist_053 / starter_demonhunter）');
+    const i5By = (id) => i5.collect.find((m) => m.deck === id);
+    const i5Hist = i5By('hist_053'), i5Dh = i5By('starter_demonhunter');
+    ok(i5Hist && i5Hist.games === 120 && i5Hist.wins === 1 && Math.abs(i5Hist.winrate - 0.0083) < 1e-9 &&
+      i5Hist.wilsonCI.lower === 0.0015 && i5Hist.wilsonCI.upper === 0.0457,
+      'iter5 采集 hist_053 1/120 = 0.83% [0.0015, 0.0457]');
+    ok(i5Dh && i5Dh.games === 120 && i5Dh.wins === 7 && Math.abs(i5Dh.winrate - 0.0583) < 1e-9 &&
+      i5Dh.wilsonCI.lower === 0.0285 && i5Dh.wilsonCI.upper === 0.1155,
+      'iter5 采集 DH 7/120 = 5.83% [0.0285, 0.1155]');
+    ok(i5.train && i5.train.episodes === 1600 && i5.train.steps === 51227 && i5.train.wins === 159 && i5.train.losses === 1440 &&
+      i5.train.draws === 1 && Math.abs(i5.train.winrate - 0.0997) < 1e-9 && i5.train.epochs === 1 &&
+      i5.train.bcCoef === 0.15 && i5.train.klRefCoef === 0.01,
+      'iter5 训练 1600 局 / 51,227 步 / 159 胜 1440 负 1 平 9.97%，1 epoch，bc .15 / kl .01');
+    ok(i5.note.includes('best') && i5.note.includes('iter4'), 'iter5 备注注明 latest 回撤、best/部署建议保留 iter4 17.50%');
+    ok(hpTrain.caution.includes('回撤') && hpTrain.caution.includes('17.50%'), 'caution 标注较 best 17.50% 回撤 5.00pp、部署沿用 best');
+    ok(rc && /非模型闭环战绩|不代表提升/.test(rc.note || ''), '采集基线备注不写成模型提升');
+    // HP 保真：C# 运行时冒烟 + 旧口径对照分离
+    const sm = hpFid.hostRuntimeSmoke;
+    ok(sm && sm.available && sm.games === 2 && sm.exitCode === 0 && sm.hpFailures === 0,
+      'HP 保真 C# 运行时冒烟 2 局 exit0、HP 失败 0');
+    ok(hpFid.oldCaliberReference && typeof hpFid.oldCaliberReference === 'object',
+      '旧口径参考与桥接保真分离保留');
+    // HP 保真双口径：全通道 85.01 B，协议合规可达天花板 73.33；均 <90%，A 不可达；禁止混用
+    ok(hpFid.reachableCeilingPct === 73.33 && hpFid.cleanConditionalAgreePct === 85.26,
+      '可达天花板 73.33%（条件一致率 85.26%）与全通道 85.01% 分列');
+    ok(Array.isArray(hpFid.blockedSlots) && hpFid.blockedSlots.join(',') === '84,85,86,87,88,95',
+      'blocked 槽位 [84,85,86,87,88,95]');
+    ok(hpFid.denseGap && hpFid.denseGap.unexplained === 2, 'dense 未解释置零 2');
+    ok(hpFid.calibers && hpFid.calibers.fullChannel && hpFid.calibers.reachableChannel,
+      'calibers 双口径落盘（full_channel / reachable_channel）');
+    ok(hpFid.meetsTarget === false && hpFid.grade === 'B', '全通道 85.01% B，未达 A');
+    const uct = openAi.opponents.find((o) => o.id === 'uct-strong');
+    ok(uct && uct.status === 'completed' && uct.games === 1024 && uct.elo === 1412, 'uct-strong 已并入 6/6，Elo 1412');
+    ok(openAi.pending.length === 0, 'openAi 无进行中对手');
+    ok(openAi.targetGamesPerOpponent === 1024 && typeof openAi.totalGames === 'number' && typeof openAi.totalWins === 'number' &&
+      ('progressPct' in openAi) && ('meetsTarget' in openAi) && Array.isArray(openAi.pending),
+      'openAi 含每对手 1024 局目标、累计局数/进度、是否达标与进行中对手');
+    ok(openAi.opponents.every((o) => o.status === 'running' || (o.wilsonCI && ('lower' in o.wilsonCI) && ('upper' in o.wilsonCI))),
+      'openAi 完成对手 Wilson CI 归一为 {lower, upper}，进行中对手不计完成');
+    const v77 = lp.v77Training;
+    ok(v77 && typeof v77.available === 'boolean' && ('status' in v77) && ('live' in v77) && Array.isArray(v77.curve) && ('best' in v77),
+      'v77Training 含 status/live/curve/best（缺失降级 null/空）');
+    const v77L1 = lp.v77L1;
+    ok(v77L1 && typeof v77L1.available === 'boolean' && ('winrate' in v77L1) && ('wilson95' in v77L1) && ('gate' in v77L1),
+      'v77L1 含胜率/Wilson/gate（缺失降级 null）');
+    if (v77L1.available) {
+      ok(v77L1.games.wins === 418 && v77L1.games.losses === 686 && v77L1.winrate === 0.3786,
+        'V77 L1 最新全量 418/686 = 37.86%');
+      ok(v77L1.wilson95.lower === 0.3505 && v77L1.wilson95.upper === 0.4076, 'V77 L1 Wilson [0.3505, 0.4076]');
+      ok(Math.abs(v77L1.pairedBootstrap95.meanDelta - (-0.2428)) < 1e-9 &&
+        v77L1.pairedBootstrap95.ci95[0] === -0.2989 && v77L1.pairedBootstrap95.ci95[1] === -0.1866,
+        'V77 L1 配对 Δ −0.2428 [−0.2989, −0.1866]');
+      ok(v77L1.gate.decision === 'reject' && v77L1.games.failures === 0, 'V77 L1 gate reject、失败 0');
+      const b4 = v77L1.before;
+      ok(b4 && b4.games.wins === 405 && b4.games.losses === 699 && b4.winrate === 0.3668 && b4.gate.decision === 'reject',
+        '保留修复前全量 405/699 = 36.68% reject 对照');
+      const sub = v77L1.subset;
+      ok(sub && sub.available && sub.games === 320 && sub.wins === 140 && Math.abs(sub.winrate - 0.4375) < 1e-9 && sub.referenceOnly === true,
+        '20 套 320 局子集 140/320 = 43.75%，标注参考/偏斜混淆');
+    }
+    const ds = lp.dataset;
+    ok(ds && ds.targetExamples === 20_000_000 && ('currentExamples' in ds) && ('gapExamples' in ds) && ('progressPct' in ds),
+      'dataset 含 20M 目标、当前样本、缺口与进度（缺失降级 null）');
+    ok(ds.teacherExamples === 12_667_256 && ds.teacherGames === 138_644 && ds.teacherFiles === 95,
+      '教师集 12,667,256 例 / 138,644 局 / 95 npz');
+    ok(ds.currentExamples === 22_895_099, `两库合计 22,895,099（当前 ${ds.currentExamples}）`);
+    // PPO 在线闭环：round-11 训练/评测中，acceptedRef null，round-10 reject .3208
+    const loop = lp.loop;
+    const loopFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'training', 'v77', 'loop', 'status.json'), 'utf8'));
+    ok(loop && loop.available && loop.acceptedRef === null,
+      'loop 可用、acceptedRef=null（未回灌）');
+    ok(loop.gate && loop.gate.decision === 'reject' && loop.gate.atRound === loopFile.gate.atRound &&
+      Math.abs(loop.gate.winrate - loopFile.gate.winrate) < 1e-9,
+      `loop 门禁 reject，轮次/胜率与 status.json 一致（round ${loopFile.gate.atRound} · ${loopFile.gate.winrate}）`);
+    ok(loop.gate && loop.gate.ci95[0] === loopFile.gate.ci95[0] && loop.gate.ci95[1] === loopFile.gate.ci95[1],
+      'loop Δ CI 与 status.json 一致');
+    ok(loop.base && loop.base.games === loopFile.base.games && loop.base.decisions === loopFile.base.decisions && loop.base.failures === 0,
+      `loop 累计基线与 status.json 一致（${loopFile.base.games} 局 / ${loopFile.base.decisions} 决策 / 0 失败）`);
+    // V77 L1 桥接修复 smoke：8 局小样本，不是最新全量
+    if (v77L1.available && v77L1.smoke?.available) {
+      const sk = v77L1.smoke;
+      ok(sk.games === 8 && sk.wins === 4 && Math.abs(sk.winrate - 0.5) < 1e-9 && sk.smoke === true,
+        'L1 桥接修复 smoke 4/8 = 50%，标注小样本、非最新全量');
+      ok(/不计全量|小样本|最新全量/.test(sk.note || ''), 'smoke 备注明确不是最新全量结果');
+    }
+
+    // 100M 达成台账 + 里程碑协议口径
+    ok(t100.totalGames === 100_000_000 && t100.running === false && t100.completedAt != null,
+      '100M 已达成、running=false、completedAt 落盘');
+    ok(t100.failures === 131 && t100.decisionSamples === 3_990_947_695 && t100.positionSamples === 1_178_394_273,
+      '100M 失败 131、决策 3,990,947,695、局面 1,178,394,273');
+    const ms100 = t100.milestone;
+    ok(ms100 && ms100.reached === true && ms100.hiddenInformation === true && ms100.leakageCount === 0,
+      '里程碑：SoloStone 真实隐藏信息 1 亿局达成，协议口径 0 泄漏');
+    ok(ms100.leakCheckStatus === 'noRecordsToScan', '本轮 fast 仅聚合统计、无 obs-stream 逐局扫描');
+    ok(ms100.gpsIdleRetest && Math.abs(ms100.gpsIdleRetest.meanGamesPerSec - 189.75) < 1e-9 && ms100.gpsIdleRetest.runs === 2,
+      '空闲 JS 基准均值 189.75 g/s（2 次，口径不同不可直比）');
+    ok(ms100.processExit && ms100.processExit.residualProcesses === 0, 'orchestrator+5 HsSim 全部退出、残留 0');
+
+    // V77Net 接管 SoloStone 完整对局（Python 侧车只读推理，区别于旧 16 维 loop）
+    const v77net = lp.v77net;
+    ok(v77net && v77net.available && Array.isArray(v77net.opponents) && v77net.opponents.length === 3,
+      'v77net 含 score/greedy/uct-strong 三对手各 96 局');
+    const netBy = (id) => v77net.opponents.find((o) => o.id === id);
+    const netScore = netBy('score'), netGreedy = netBy('greedy'), netUct = netBy('uct-strong');
+    ok(netScore && netScore.wins === 40 && netScore.games === 96 && Math.abs(netScore.winrate - 0.4167) < 1e-9 &&
+      netScore.wilsonCI.lower === 0.3231 && netScore.wilsonCI.upper === 0.5166,
+      'V77Net score 40/96 = 41.67% Wilson [0.3231, 0.5166]');
+    ok(netGreedy && netGreedy.wins === 41 && netGreedy.games === 96 && Math.abs(netGreedy.winrate - 0.4271) < 1e-9 &&
+      netGreedy.wilsonCI.lower === 0.3328 && netGreedy.wilsonCI.upper === 0.5270,
+      'V77Net greedy 41/96 = 42.71% Wilson [0.3328, 0.5270]');
+    ok(netUct && netUct.wins === 50 && netUct.games === 96 && Math.abs(netUct.winrate - 0.5208) < 1e-9 &&
+      netUct.wilsonCI.lower === 0.4220 && netUct.wilsonCI.upper === 0.6180,
+      'V77Net uct-strong 50/96 = 52.08% Wilson [0.4220, 0.6180]');
+    ok(v77net.opponents.every((o) => o.failures === 0 && o.bridgeErrors === 0), '三对手 0 失败 / 0 桥接错误');
+    ok(v77net.audit && v77net.audit.decisions === 8338 && v77net.audit.handLeakCount === 0,
+      'V77Net 审计 8338 决策、对手手牌泄漏 0');
+    const netFc = v77net.finetuneCheck;
+    ok(netFc && netFc.records === 8338 && netFc.valN === 1804 && Math.abs(netFc.valCE - 0.2429) < 1e-9 &&
+      Math.abs(netFc.valTop1 - 0.9424) < 1e-9 && netFc.weightsWritten === false,
+      '轨迹回报微调验证 val CE .2429 / Top-1 .9424，未写回权重');
+    ok(v77net.trajectorySizeMB != null && Math.abs(v77net.trajectorySizeMB - 16.23) < 0.05, `轨迹约 16.23MB（实测 ${v77net.trajectorySizeMB}）`);
+
+    // 开源 AI 规则校准 / 改进曲线 / 课程控制器
+    const openSrc = lp.openSource;
+    ok(openSrc && openSrc.available && openSrc.calibration && openSrc.improvementCurve && openSrc.curriculum,
+      'openSource 含 calibration / improvementCurve / curriculum 三块');
+    const cal = openSrc.calibration;
+    ok(cal.mechanicsRows === 19 && cal.sampledKeyCards === 13 && cal.resolvedMismatches === 6 && cal.openMismatches === 0 && cal.blockedMismatches === 0 && cal.m6ComparedCards === 34,
+      '规则校准 19 机制 + 13 抽样卡，6 项 resolved，open/blocked 不一致 0，M6 34 卡');
+    ok(cal.m6Buckets && cal.m6Buckets.consistent === 9 && cal.m6Buckets.inconsistent === 0 && cal.m6Buckets.partial === 12 && cal.m6Buckets.notComparable === 13,
+      'M6 逐卡对照：9 一致 / 0 不一致 / 12 部分可比 / 13 不可比（partial/notComparable ≠ 等价）');
+    const engBy = (id) => cal.engineSmoke.find((e) => e.engine === id);
+    const engTavern = engBy('TavernLab-HSsim'), engModern = engBy('SabberStone-Modern');
+    ok(engTavern && engTavern.games === 1 && engTavern.completed === 1 && engTavern.decisions === 29 && engTavern.errors === 0,
+      '主评测 TavernLab 1 局 29 决策 0 错误');
+    ok(engModern && engModern.games === 1 && engModern.completed === 1 && engModern.decisions === 49 && engModern.errors === 0,
+      '主评测 Modern 1 局 49 决策 0 错误');
+    const imp = openSrc.improvementCurve;
+    ok(imp.status?.postTrainingComplete === false && imp.status?.postTrainingGames === 0 && imp.points.length === 3,
+      '改进曲线 postTrainingComplete=false、postTrainingGames=0，3 对手 v78-best 基线 1024');
+    ok(imp.points.every((p) => p.baseline.n === 1024 && p.checkpoint.n === 64 && p.checkpoint.smallSample === true &&
+      p.v78Baseline && p.v78Baseline.n === 1024 && p.v78Baseline.smallSample === false),
+      '各对手旧基线 1024、检查点 64 小样本、v78-best 基线 1024 非小样本');
+    const v78BaselineBy = (id) => imp.points.find((p) => p.opponent === id)?.v78Baseline;
+    ok(v78BaselineBy('uct-strong') && Math.abs(v78BaselineBy('uct-strong').winrate - 0.3364) < 1e-9 &&
+      v78BaselineBy('uct-strong').ci.lower === 0.3081 && v78BaselineBy('uct-strong').ci.upper === 0.3659,
+      'v78-best 基线 uct-strong 33.64% [0.3081, 0.3659]');
+    ok(v78BaselineBy('score') && Math.abs(v78BaselineBy('score').winrate - 0.373) < 1e-9 &&
+      v78BaselineBy('score').ci.lower === 0.344 && v78BaselineBy('score').ci.upper === 0.4031,
+      'v78-best 基线 score 37.30% [0.3440, 0.4031]');
+    ok(v78BaselineBy('greedy') && Math.abs(v78BaselineBy('greedy').winrate - 0.4429) < 1e-9 &&
+      v78BaselineBy('greedy').ci.lower === 0.4127 && v78BaselineBy('greedy').ci.upper === 0.4735,
+      'v78-best 基线 greedy 44.29% [0.4127, 0.4735]');
+    const cur = openSrc.curriculum;
+    ok(cur.episodes === 6000 && cur.integrationLayer && cur.integrationLayer.notWired,
+      '课程控制器 6000 episodes，采样/奖励/BC 接通但未接进 V77 梯度步（notWired）');
+
+    // A) V77Net 真 RL 第二轮（round2；r1→r2 300 局前后复评；round1 96 局历史保留在 rl.round1）
+    const rl = v77net.rl;
+    ok(rl && rl.rlIteration === 2 && rl.significant === false && rl.qualified === false,
+      'RL round2：rlIteration=2、significant=false、qualified=false');
+    ok(rl.note.includes('两轮打通') && rl.note.includes('R2 有熵升/KL 逼近早停的偏离风险'),
+      'RL 备注注明两轮打通、未检出显著提升及 R2 偏离风险');
+    const ro = rl.rollout;
+    ok(ro && ro.episodes === 6000 && ro.decisions === 179820 && ro.missingLogp === 0 && ro.handLeakCount === 0 && ro.opponents.length === 3,
+      'R2 rollout 6000 episodes / 179,820 决策 / old-logp 缺失 0 / 手牌泄漏 0');
+    const roBy = (id) => ro.opponents.find((o) => o.id === id);
+    ok(roBy('score') && roBy('score').games === 2000 && Math.abs(roBy('score').winrate - 0.301) < 1e-9 &&
+      roBy('score').wilsonCI.lower === 0.2813 && roBy('score').wilsonCI.upper === 0.3215,
+      'R2 rollout score 30.10% [0.2813, 0.3215]');
+    ok(roBy('greedy') && roBy('greedy').games === 2000 && Math.abs(roBy('greedy').winrate - 0.4085) < 1e-9 &&
+      roBy('greedy').wilsonCI.lower === 0.3872 && roBy('greedy').wilsonCI.upper === 0.4302,
+      'R2 rollout greedy 40.85% [0.3872, 0.4302]');
+    ok(roBy('uct-strong') && roBy('uct-strong').games === 2000 && Math.abs(roBy('uct-strong').winrate - 0.2305) < 1e-9 &&
+      roBy('uct-strong').wilsonCI.lower === 0.2126 && roBy('uct-strong').wilsonCI.upper === 0.2495,
+      'R2 rollout uct-strong 23.05% [0.2126, 0.2495]');
+    const curR2 = rl.curriculum;
+    ok(curR2 && curR2.consumedConfig === 6000 && curR2.rewardStats.wins === 1880 && curR2.rewardStats.draws === 0 &&
+      curR2.rewardStats.losses === 4120 && Math.abs(curR2.rewardStats.bonusTotal - 287.25) < 1e-6,
+      'R2 课程实消费 6000 episodes · 奖励 胜 1880 / 平 0 / 负 4120 · bonus 287.25');
+    const pp = rl.ppo;
+    ok(pp && pp.records === 179820 && pp.train === 144172 && pp.val === 35648 && pp.config?.epochs === 6 &&
+      pp.config?.valueTarget === 'lambda_return' && pp.config?.klStop === 0.08,
+      'R2 PPO records 179,820 / train 144,172 / val 35,648 / 6 epochs / λ-return / KL 早停 0.08');
+    const pp6 = pp.history[pp.history.length - 1];
+    ok(pp6 && Math.abs(pp6.val.top1 - 0.8659) < 1e-9 && Math.abs(pp6.val.valueLogloss - 0.3648) < 1e-9 &&
+      Math.abs(pp6.approxKL - 0.0826) < 1e-9 && Math.abs(pp6.entropy - 0.4253) < 1e-9,
+      'R2 PPO 末轮 Top-1 .8659 / vLL .3648 / KL .0826 / 熵 .4253');
+    const rk = rl.risk;
+    ok(rk && Math.abs(rk.entropyFirst - 0.2946) < 1e-9 && Math.abs(rk.entropyLast - 0.4253) < 1e-9 &&
+      Math.abs(rk.approxKLLast - 0.0826) < 1e-9 && rk.klStop === 0.08 && rk.klEarlyStopTriggered === true,
+      'R2 偏离风险：熵 .2946→.4253、KL .0826≥早停 .08、ep6 触发');
+    ok(rl.beforeAfter.labels?.before === 'r1' && rl.beforeAfter.labels?.after === 'r2', 'R2 前后标签 before=r1 / after=r2');
+    const baBy = (id) => rl.beforeAfter.opponents.find((o) => o.id === id);
+    const baScore = baBy('score'), baGreedy = baBy('greedy'), baUct = baBy('uct-strong');
+    ok(baScore && baScore.before.wins === 96 && baScore.before.games === 300 && baScore.after.wins === 96 && baScore.after.games === 300 &&
+      Math.abs(baScore.before.winrate - 0.32) < 1e-9 && Math.abs(baScore.after.winrate - 0.32) < 1e-9 &&
+      baScore.deltaAfterMinusBefore === 0 && baScore.deltaWald95[0] === -0.0747 && baScore.deltaWald95[1] === 0.0747 &&
+      baScore.significantAt05 === false, 'R2 BA score 32.00%→32.00% Δ0 CI [−7.47, 7.47]pp 跨 0 不显著');
+    ok(baGreedy && baGreedy.before.wins === 130 && baGreedy.before.games === 300 && baGreedy.after.wins === 126 && baGreedy.after.games === 300 &&
+      Math.abs(baGreedy.before.winrate - 0.4333) < 1e-9 && Math.abs(baGreedy.after.winrate - 0.42) < 1e-9 &&
+      Math.abs(baGreedy.deltaAfterMinusBefore + 0.0133) < 1e-9 && baGreedy.deltaWald95[0] === -0.0924 && baGreedy.deltaWald95[1] === 0.0658 &&
+      baGreedy.significantAt05 === false, 'R2 BA greedy 43.33%→42.00% Δ−1.33pp CI [−9.24, 6.58] 跨 0 不显著');
+    ok(baUct && baUct.before.wins === 72 && baUct.before.games === 300 && baUct.after.wins === 71 && baUct.after.games === 300 &&
+      Math.abs(baUct.before.winrate - 0.24) < 1e-9 && Math.abs(baUct.after.winrate - 0.2367) < 1e-9 &&
+      Math.abs(baUct.deltaAfterMinusBefore + 0.0033) < 1e-9 && baUct.deltaWald95[0] === -0.0715 && baUct.deltaWald95[1] === 0.0649 &&
+      baUct.significantAt05 === false, 'R2 BA uct-strong 24.00%→23.67% Δ−0.33pp CI [−7.15, 6.49] 跨 0 不显著');
+    ok(rl.beforeAfter.opponents.every((o) => (o.before?.failures ?? 0) === 0 && (o.after?.failures ?? 0) === 0 &&
+      (o.before?.bridgeErrors ?? 0) === 0 && (o.after?.bridgeErrors ?? 0) === 0),
+      'R2 BA 三对手 0 失败 / 0 桥接错误 / 0 泄漏');
+    // round1 历史 96 局保留（v78-best→r1），不与 R2 300 局混比
+    const r1 = rl.round1;
+    ok(r1 && r1.opponents.length === 3 && r1.ppo.records === 179518 && r1.ppo.train === 142135 && r1.ppo.val === 37383 &&
+      r1.ppo.config?.epochs === 4, 'round1 历史 96 局块保留：PPO 179,518 / 142,135 / 37,383 / 4 epochs');
+    const r1By = (id) => r1.opponents.find((o) => o.id === id);
+    const r1Score = r1By('score'), r1Greedy = r1By('greedy'), r1Uct = r1By('uct-strong');
+    ok(r1Score && Math.abs(r1Score.before.winrate - 0.4063) < 1e-9 && Math.abs(r1Score.after.winrate - 0.375) < 1e-9 &&
+      r1Score.deltaWald95[0] === -0.1693 && r1Score.deltaWald95[1] === 0.1067 && r1Score.significantAt05 === false,
+      'round1 score 40.63%→37.50% CI [−16.93, 10.67] 不显著');
+    ok(r1Greedy && Math.abs(r1Greedy.before.winrate - 0.4479) < 1e-9 && Math.abs(r1Greedy.after.winrate - 0.4688) < 1e-9 &&
+      r1Greedy.deltaWald95[0] === -0.12 && r1Greedy.deltaWald95[1] === 0.1618 && r1Greedy.significantAt05 === false,
+      'round1 greedy 44.79%→46.88% CI [−12.00, 16.18] 不显著');
+    ok(r1Uct && Math.abs(r1Uct.before.winrate - 0.375) < 1e-9 && Math.abs(r1Uct.after.winrate - 0.3646) < 1e-9 &&
+      r1Uct.deltaWald95[0] === -0.147 && r1Uct.deltaWald95[1] === 0.1262 && r1Uct.significantAt05 === false,
+      'round1 uct-strong 37.50%→36.46% CI [−14.70, 12.62] 不显著');
+    ok(rl.evalR1?.tag === 'r1-300' && rl.evalR2?.tag === 'r2-300', '独立 evalR1/evalR2 300 局块落盘可读');
+    const e2By = (id) => rl.evalR2.opponents.find((o) => o.id === id);
+    ok(e2By('score') && e2By('score').wins === 96 && e2By('score').games === 300 && Math.abs(e2By('score').winrate - 0.32) < 1e-9 &&
+      e2By('greedy').wins === 126 && Math.abs(e2By('greedy').winrate - 0.42) < 1e-9 &&
+      e2By('uct-strong').wins === 71 && Math.abs(e2By('uct-strong').winrate - 0.2367) < 1e-9,
+      'evalR2 300 局：score 96/300 32.00% · greedy 126/300 42.00% · uct 71/300 23.67%');
+
+    // V77 v78 最终训练（completed）+ v78 L1 门禁 + data-v3 审计
+    const v78tr = lp.v78Training;
+    ok(v78tr && v78tr.available && v78tr.status === 'completed' && v78tr.running === false && v78tr.final === true,
+      'v78Training 状态 completed/最终（非进行中）');
+    ok(v78tr.live && v78tr.live.epoch === 2 && v78tr.live.targetEpoch === 2 && v78tr.curve.length === 2,
+      'v78Training ep1/ep2 均落盘');
+    ok(v78tr.params === 11_116_836 && v78tr.files === 234 && v78tr.totalExamplesApprox === 10_227_843 && v78tr.gamesApprox === 175_500,
+      'v78 参数 11,116,836 · 234 片 / 10,227,843 行 / 175,500 局');
+    const v78ep2 = v78tr.curve[1];
+    ok(v78ep2 && Math.abs(v78ep2.val.CE - 0.328) < 1e-9 && Math.abs(v78ep2.val.top1 - 0.9916) < 1e-9 &&
+      Math.abs(v78ep2.val.typeCE - 0.0052) < 1e-9 && Math.abs(v78ep2.val.typeTop1 - 0.998) < 1e-9 &&
+      Math.abs(v78ep2.val.valueLogloss - 0.4181) < 1e-9,
+      'v78 ep2 val CE .3280 / Top1 .9916 / typeCE .0052 / typeTop1 .9980 / vLL .4181');
+    ok(v78tr.best && v78tr.best.epoch === 2 && Math.abs(v78tr.best.score - 0.53705) < 1e-9,
+      'v78 best ep2 score 0.53705');
+    // v78 L1 门禁：418/686 = 37.86% reject，与旧 ep3 持平、未提升
+    const v78l1 = v78tr.l1;
+    ok(v78l1 && v78l1.available && v78l1.games.valid === 1104 && v78l1.games.wins === 418 && v78l1.games.losses === 686 &&
+      v78l1.games.failures === 0 && Math.abs(v78l1.winrate - 0.3786) < 1e-9,
+      'v78 L1 418/686 = 37.86%、失败 0');
+    ok(v78l1.wilson95.lower === 0.3505 && v78l1.wilson95.upper === 0.4076, 'v78 L1 Wilson [0.3505, 0.4076]');
+    ok(Math.abs(v78l1.pairedBootstrap95.meanDelta - (-0.2428)) < 1e-9 &&
+      v78l1.pairedBootstrap95.ci95[0] === -0.2989 && v78l1.pairedBootstrap95.ci95[1] === -0.1866,
+      'v78 L1 配对 Δ −0.2428 [−0.2989, −0.1866]');
+    ok(v78l1.gate.decision === 'reject', 'v78 L1 门禁 reject');
+    ok(v78l1.sideSplit && Math.abs(v78l1.sideSplit.first.winrate - 0.433) < 1e-9 && Math.abs(v78l1.sideSplit.second.winrate - 0.3243) < 1e-9,
+      'v78 L1 先手 43.30% / 后手 32.43%');
+    ok(v78tr.comparison && v78tr.comparison.oldEp3Winrate === 0.3786 && Math.abs(v78tr.comparison.v78Winrate - 0.3786) < 1e-9 &&
+      v78tr.comparison.delta === 0, 'v78 与旧 ep3 37.86% 持平、delta 0（未提升，非回归）');
+    // data-v3 编码审计
+    const v78da = v78tr.dataAudit;
+    ok(v78da && v78da.shards === 234 && v78da.rows === 10_227_843 && v78da.games === 175_500 && v78da.globalWidth === 20 &&
+      v78da.selfOtherPct === 0 && v78da.foeOtherPct === 0 && v78da.oovTokenCount === 0,
+      'data-v3 234 片 / 10,227,843 行 / 175,500 局 · global 20 维 · self/foe OTHER 0% · OOV 0');
+    ok(v78da.weaponRowsPct != null && Math.abs(v78da.weaponRowsPct - 14.1229) < 1e-9, 'data-v3 武器在场 14.12%');
+    ok(v78da.activateLocationAction && v78da.activateLocationAction.zeroShot === true, 'ACTIVATE_LOCATION 零样本');
+    ok(v78tr.rlStage && v78tr.rlStage.done === false && /old-logp|GAE/.test(v78tr.rlStage.note || ''),
+      'RL 阶段未做：off-policy 轨迹缺 old-logp/GAE，如实标注');
+    // v78Retrain 别名与 v78Training 同源
+    ok(lp.v78Retrain && lp.v78Retrain.available === v78tr.available && lp.v78Retrain.l1?.gate?.decision === 'reject',
+      'v78Retrain 区块与 v78Training 同源（保留旧 37.86/36.68 对照于 v77L1）');
+
     const gatesPage = await fetch(`${BASE}/`);
     const gatesPageText = await gatesPage.text();
     ok(gatesPageText.includes('v76Gates') && gatesPageText.includes('v76Training'), '面板 DOM 含 v76 训练与门禁区块');
+    ok(gatesPageText.includes('v78Summary') && gatesPageText.includes('v78Card'), '面板 DOM 含 v7.8 状态卡');
 
     // 16) 404 与旧接口不破坏
     const missSc = await fetch(`${BASE}/api/showcase/does-not-exist`);

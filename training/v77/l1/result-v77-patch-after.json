@@ -1,0 +1,293 @@
+{
+  "schema": "v77-l1-result/1",
+  "generatedAt": "2026-12-21T03:46:50.286Z",
+  "weights": {
+    "file": "training/v77/weights-v77-full-best.pt",
+    "tag": "v77-patch-after",
+    "source": "命令行 --weights 指定"
+  },
+  "protocol": {
+    "hiddenInfo": true,
+    "sideSwap": "每套牌 g1 网络先手 / g2 网络后手",
+    "seedBase": 771101,
+    "gamesPerDeck": 8,
+    "opponents": {
+      "net": "v77-patch-after",
+      "anchor": "v65-anchor (expert.quickPolicyAction)"
+    }
+  },
+  "decks": {
+    "total": 20,
+    "subsetIndex": 0,
+    "subsetSize": 0,
+    "deckIds": [
+      "ladder_wild_quest-druid",
+      "ladder_wild_quest-warlock",
+      "ext_npc_npc-warrior-egg",
+      "hist_053",
+      "solo_7",
+      "starter_demonhunter",
+      "ladder_standard_ramp-cthun-druid-2",
+      "ladder_standard_beast-chef-druid-2",
+      "ladder_wild_tony-druid",
+      "pro_002",
+      "pro_006",
+      "ladder_standard_nzoth-mech-hunter",
+      "ladder_wild_small-beast-hunter",
+      "starter_hunter",
+      "ext_npc_npc-hunter-quest",
+      "ext_casual_npc-casual-beast-stampede",
+      "ext_arena_npc-arena-0008",
+      "ladder_standard_kalec-burn-mage",
+      "ladder_wild_secret-mage-11",
+      "ladder_wild_mech-mage-2"
+    ]
+  },
+  "games": {
+    "valid": 320,
+    "wins": 140,
+    "losses": 180,
+    "draws": 0,
+    "failures": 0,
+    "decisions": 19396,
+    "netFirst": 160,
+    "netSecond": 160
+  },
+  "winrate": 0.4375,
+  "wilson95": {
+    "winrate": 0.4375,
+    "lower": 0.3842,
+    "upper": 0.4923,
+    "n": 320,
+    "wins": 140
+  },
+  "pairedBootstrap95": {
+    "meanDelta": -0.125,
+    "ci95": [
+      -0.2313,
+      -0.0187
+    ],
+    "n": 320,
+    "B": 2000
+  },
+  "signTest": {
+    "pos": 140,
+    "neg": 180,
+    "tie": 0,
+    "n": 320,
+    "pTwoSided": 0.0253
+  },
+  "sideSplit": {
+    "first": {
+      "n": 160,
+      "score": 72,
+      "winrate": 0.45
+    },
+    "second": {
+      "n": 160,
+      "score": 68,
+      "winrate": 0.425
+    }
+  },
+  "byHero": {
+    "druid": {
+      "n": 96,
+      "score": 39,
+      "winrate": 0.4063
+    },
+    "warlock": {
+      "n": 16,
+      "score": 0,
+      "winrate": 0
+    },
+    "warrior": {
+      "n": 16,
+      "score": 0,
+      "winrate": 0
+    },
+    "priest": {
+      "n": 16,
+      "score": 8,
+      "winrate": 0.5
+    },
+    "mage": {
+      "n": 64,
+      "score": 13,
+      "winrate": 0.2031
+    },
+    "demonhunter": {
+      "n": 16,
+      "score": 12,
+      "winrate": 0.75
+    },
+    "hunter": {
+      "n": 96,
+      "score": 68,
+      "winrate": 0.7083
+    }
+  },
+  "byDeck": [
+    {
+      "id": "ladder_wild_quest-druid",
+      "heroId": "druid",
+      "n": 16,
+      "score": 0,
+      "winrate": 0
+    },
+    {
+      "id": "ladder_wild_quest-warlock",
+      "heroId": "warlock",
+      "n": 16,
+      "score": 0,
+      "winrate": 0
+    },
+    {
+      "id": "ext_npc_npc-warrior-egg",
+      "heroId": "warrior",
+      "n": 16,
+      "score": 0,
+      "winrate": 0
+    },
+    {
+      "id": "solo_7",
+      "heroId": "mage",
+      "n": 16,
+      "score": 0,
+      "winrate": 0
+    },
+    {
+      "id": "hist_053",
+      "heroId": "priest",
+      "n": 16,
+      "score": 8,
+      "winrate": 0.5
+    },
+    {
+      "id": "ladder_standard_ramp-cthun-druid-2",
+      "heroId": "druid",
+      "n": 16,
+      "score": 0,
+      "winrate": 0
+    },
+    {
+      "id": "starter_demonhunter",
+      "heroId": "demonhunter",
+      "n": 16,
+      "score": 12,
+      "winrate": 0.75
+    },
+    {
+      "id": "ladder_standard_beast-chef-druid-2",
+      "heroId": "druid",
+      "n": 16,
+      "score": 8,
+      "winrate": 0.5
+    },
+    {
+      "id": "pro_002",
+      "heroId": "druid",
+      "n": 16,
+      "score": 15,
+      "winrate": 0.9375
+    },
+    {
+      "id": "ladder_wild_tony-druid",
+      "heroId": "druid",
+      "n": 16,
+      "score": 16,
+      "winrate": 1
+    },
+    {
+      "id": "pro_006",
+      "heroId": "druid",
+      "n": 16,
+      "score": 0,
+      "winrate": 0
+    },
+    {
+      "id": "ladder_standard_nzoth-mech-hunter",
+      "heroId": "hunter",
+      "n": 16,
+      "score": 14,
+      "winrate": 0.875
+    },
+    {
+      "id": "ladder_wild_small-beast-hunter",
+      "heroId": "hunter",
+      "n": 16,
+      "score": 15,
+      "winrate": 0.9375
+    },
+    {
+      "id": "starter_hunter",
+      "heroId": "hunter",
+      "n": 16,
+      "score": 6,
+      "winrate": 0.375
+    },
+    {
+      "id": "ext_npc_npc-hunter-quest",
+      "heroId": "hunter",
+      "n": 16,
+      "score": 9,
+      "winrate": 0.5625
+    },
+    {
+      "id": "ext_casual_npc-casual-beast-stampede",
+      "heroId": "hunter",
+      "n": 16,
+      "score": 15,
+      "winrate": 0.9375
+    },
+    {
+      "id": "ext_arena_npc-arena-0008",
+      "heroId": "hunter",
+      "n": 16,
+      "score": 9,
+      "winrate": 0.5625
+    },
+    {
+      "id": "ladder_standard_kalec-burn-mage",
+      "heroId": "mage",
+      "n": 16,
+      "score": 0,
+      "winrate": 0
+    },
+    {
+      "id": "ladder_wild_secret-mage-11",
+      "heroId": "mage",
+      "n": 16,
+      "score": 4,
+      "winrate": 0.25
+    },
+    {
+      "id": "ladder_wild_mech-mage-2",
+      "heroId": "mage",
+      "n": 16,
+      "score": 9,
+      "winrate": 0.5625
+    }
+  ],
+  "gate": {
+    "passPoint": 0.55,
+    "passLower": 0.5,
+    "decision": "reject",
+    "reason": "胜率 43.75% < 0.5",
+    "thresholds": {
+      "targetWinrate": 0.55,
+      "wilsonLower": 0.5
+    }
+  },
+  "timing": {
+    "wallSec": 177,
+    "concurrency": 2,
+    "decisions": 9264,
+    "avgDecisionMs": 37.36,
+    "maxDecisionMs": 17511,
+    "note": "L1 对手为锚点启发式，未调用 mcts/强搜索；不存在 15 分钟搜索卡死路径。"
+  },
+  "knownLimitations": [
+    "V77 权重训练于 HsSim(SabberStone) hidden greedy 观测；本评测在 JS 引擎内对局，规则实现存在口径差，卡 ID/特征尽量对齐，残余分布差需在报告标注。",
+    "对手手牌仅张数；网络未见对手手牌内容（隐藏信息合规）。"
+  ]
+}

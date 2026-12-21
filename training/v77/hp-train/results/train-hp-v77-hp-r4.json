@@ -1,0 +1,193 @@
+{
+ "tag": "v77-hp-r4",
+ "params": 11115620,
+ "examples": 20451,
+ "trainExamples": 16994,
+ "valExamples": 3457,
+ "epochs": 3,
+ "startEpoch": 1,
+ "batch": 64,
+ "lr": 0.0002,
+ "klWeight": 0.5,
+ "valueWeight": 0.5,
+ "hpValueWeight": 0.2,
+ "deckWeight": 0.2,
+ "bagWeight": 0.1,
+ "upsample": 1,
+ "device": "cpu",
+ "curve": [
+  {
+   "epoch": 1,
+   "sec": 997.4,
+   "samplesSeen": 16960,
+   "trainLoss": 1.2931,
+   "trainNLL": 0.9408,
+   "trainKL": 0.2625,
+   "trainValueLoss": 0.3086,
+   "val": {
+    "n": 3457,
+    "CE": 0.8618,
+    "top1": 0.7946,
+    "KL": 0.1995,
+    "valueLogloss": 0.3146,
+    "deckAcc": 1.0,
+    "bagBCE": 0.015,
+    "perDeck": {
+     "hist_053": {
+      "rows": 329,
+      "top1": 0.8237
+     },
+     "ladder_wild_quest-druid": {
+      "rows": 889,
+      "top1": 0.7807
+     },
+     "solo_7": {
+      "rows": 379,
+      "top1": 0.8047
+     },
+     "starter_demonhunter": {
+      "rows": 590,
+      "top1": 0.8
+     },
+     "ext_npc_npc-warrior-egg": {
+      "rows": 479,
+      "top1": 0.7704
+     },
+     "ladder_wild_quest-warlock": {
+      "rows": 791,
+      "top1": 0.804
+     }
+    }
+   }
+  },
+  {
+   "epoch": 2,
+   "sec": 877.7,
+   "samplesSeen": 16960,
+   "trainLoss": 1.095,
+   "trainNLL": 0.8371,
+   "trainKL": 0.257,
+   "trainValueLoss": 0.2042,
+   "val": {
+    "n": 3457,
+    "CE": 0.8207,
+    "top1": 0.8149,
+    "KL": 0.2207,
+    "valueLogloss": 0.4317,
+    "deckAcc": 1.0,
+    "bagBCE": 0.0046,
+    "perDeck": {
+     "hist_053": {
+      "rows": 329,
+      "top1": 0.8146
+     },
+     "ladder_wild_quest-druid": {
+      "rows": 889,
+      "top1": 0.7987
+     },
+     "solo_7": {
+      "rows": 379,
+      "top1": 0.8206
+     },
+     "starter_demonhunter": {
+      "rows": 590,
+      "top1": 0.8271
+     },
+     "ext_npc_npc-warrior-egg": {
+      "rows": 479,
+      "top1": 0.7745
+     },
+     "ladder_wild_quest-warlock": {
+      "rows": 791,
+      "top1": 0.8458
+     }
+    }
+   }
+  },
+  {
+   "epoch": 3,
+   "sec": 837.6,
+   "samplesSeen": 16960,
+   "trainLoss": 1.0274,
+   "trainNLL": 0.7974,
+   "trainKL": 0.2619,
+   "trainValueLoss": 0.1381,
+   "val": {
+    "n": 3457,
+    "CE": 0.7823,
+    "top1": 0.8253,
+    "KL": 0.2485,
+    "valueLogloss": 0.5579,
+    "deckAcc": 1.0,
+    "bagBCE": 0.0034,
+    "perDeck": {
+     "hist_053": {
+      "rows": 329,
+      "top1": 0.7964
+     },
+     "ladder_wild_quest-druid": {
+      "rows": 889,
+      "top1": 0.8054
+     },
+     "solo_7": {
+      "rows": 379,
+      "top1": 0.8364
+     },
+     "starter_demonhunter": {
+      "rows": 590,
+      "top1": 0.8305
+     },
+     "ext_npc_npc-warrior-egg": {
+      "rows": 479,
+      "top1": 0.8142
+     },
+     "ladder_wild_quest-warlock": {
+      "rows": 791,
+      "top1": 0.8571
+     }
+    }
+   }
+  }
+ ],
+ "best": {
+  "epoch": 1,
+  "score": 1.11885,
+  "n": 3457,
+  "CE": 0.8618,
+  "top1": 0.7946,
+  "KL": 0.1995,
+  "valueLogloss": 0.3146,
+  "deckAcc": 1.0,
+  "bagBCE": 0.015,
+  "perDeck": {
+   "hist_053": {
+    "rows": 329,
+    "top1": 0.8237
+   },
+   "ladder_wild_quest-druid": {
+    "rows": 889,
+    "top1": 0.7807
+   },
+   "solo_7": {
+    "rows": 379,
+    "top1": 0.8047
+   },
+   "starter_demonhunter": {
+    "rows": 590,
+    "top1": 0.8
+   },
+   "ext_npc_npc-warrior-egg": {
+    "rows": 479,
+    "top1": 0.7704
+   },
+   "ladder_wild_quest-warlock": {
+    "rows": 791,
+    "top1": 0.804
+   }
+  }
+ },
+ "note": "HP 教师离线蒸馏；输入仅公开 obs（己方手牌+双方公开场面+合法动作+胜负），不含对手隐藏手牌/牌库/奥秘/truth。HP 第三方 AGPL 源码/权重不并入发布产物。",
+ "done": true,
+ "updatedAt": "2026-12-21 08:25:34",
+ "totalSec": 2922.9
+}

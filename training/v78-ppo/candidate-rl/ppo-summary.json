@@ -1,0 +1,79 @@
+{
+  "schema": "v78-rl-ppo/1",
+  "generatedAt": "2026-12-21T22:09:43",
+  "sourceWeights": "training\\v77\\weights-v78-full-best.pt",
+  "candidate": "training\\v78-ppo\\candidate-rl\\candidate.pt",
+  "records": 179518,
+  "train": 142135,
+  "val": 37383,
+  "config": {
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip": 0.2,
+    "lr": 3e-05,
+    "epochs": 4,
+    "batch": 128,
+    "entCoef": 0.01,
+    "valueCoef": 0.5,
+    "bcCoef": 0.3
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 0.8822,
+      "ppo": 0.6153,
+      "value": 0.4138,
+      "entropy": 0.205,
+      "approxKL": 0.0248,
+      "val": {
+        "n": 37383,
+        "CE": 0.2082,
+        "top1": 0.8968,
+        "valueLogloss": 0.4041
+      }
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.8569,
+      "ppo": 0.6112,
+      "value": 0.3678,
+      "entropy": 0.2252,
+      "approxKL": 0.0317,
+      "val": {
+        "n": 37383,
+        "CE": 0.2107,
+        "top1": 0.8969,
+        "valueLogloss": 0.3932
+      }
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.838,
+      "ppo": 0.6034,
+      "value": 0.3439,
+      "entropy": 0.2384,
+      "approxKL": 0.0348,
+      "val": {
+        "n": 37383,
+        "CE": 0.2172,
+        "top1": 0.8949,
+        "valueLogloss": 0.4008
+      }
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.8242,
+      "ppo": 0.5988,
+      "value": 0.3227,
+      "entropy": 0.2532,
+      "approxKL": 0.0401,
+      "val": {
+        "n": 37383,
+        "CE": 0.2235,
+        "top1": 0.8941,
+        "valueLogloss": 0.4014
+      }
+    }
+  ],
+  "note": "PPO on-policy 回灌；BC 项为课程 bcWeight 模仿被选动作；未覆盖源权重。"
+}

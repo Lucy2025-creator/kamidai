@@ -1,373 +1,932 @@
 {
- "version": "v7.7",
- "stage": "14M 输入/动作表征升级（v2 状态/动作编码）",
- "status": "3 个独立 worker 并行编码全量 data-v2（后台低优先级）；watcher 已监听 v3 结束后自动接续 GPU 放量；未启动重型 GPU 训练",
- "generatedAt": "2026-12-21 04:35:00",
- "constraintsHonored": {
-  "v75ScalingUntouched": true,
-  "v3FastPipelineMonitorNotStopped": true,
-  "noConcurrentHeavyGPUTraining": true,
-  "gitPush": false,
-  "readmeOrVersionChanged": false,
-  "monitorPpoHpFilesUntouched": true
- },
- "encoding": {
-  "globalDim": 16,
-  "globalFeats": [
-   "self_hp",
-   "self_armor",
-   "self_mana",
-   "self_baseMana",
-   "self_fatigue",
-   "self_handCount",
-   "self_deckCount",
-   "self_secretCount",
-   "self_secretsFired",
-   "foe_hp",
-   "foe_armor",
-   "foe_handCount",
-   "foe_deckCount",
-   "foe_secretCount",
-   "turn",
-   "side"
-  ],
-  "classEmbeddings": {
-   "selfClass": 32,
-   "foeClass": 32,
-   "nClasses": 13
+  "version": "v7.7",
+  "stage": "14M 输入/动作表征升级（v2 状态/动作编码）",
+  "status": "3 个独立 worker 并行编码全量 data-v2（后台低优先级）；watcher 已监听 v3 结束后自动接续 GPU 放量；未启动重型 GPU 训练",
+  "generatedAt": "2026-12-21 04:35:00",
+  "constraintsHonored": {
+    "v75ScalingUntouched": true,
+    "v3FastPipelineMonitorNotStopped": true,
+    "noConcurrentHeavyGPUTraining": true,
+    "gitPush": false,
+    "readmeOrVersionChanged": false,
+    "monitorPpoHpFilesUntouched": true
   },
-  "sets": [
-   {
-    "name": "selfBoard",
-    "cap": 14,
-    "featWidth": 10,
-    "fields": [
-     "cid",
-     "atk",
-     "hp",
-     "frozen",
-     "taunt",
-     "charge",
-     "rush",
-     "divineShield",
-     "lifesteal",
-     "windfury",
-     "stealth"
+  "encoding": {
+    "globalDim": 16,
+    "globalFeats": [
+      "self_hp",
+      "self_armor",
+      "self_mana",
+      "self_baseMana",
+      "self_fatigue",
+      "self_handCount",
+      "self_deckCount",
+      "self_secretCount",
+      "self_secretsFired",
+      "foe_hp",
+      "foe_armor",
+      "foe_handCount",
+      "foe_deckCount",
+      "foe_secretCount",
+      "turn",
+      "side"
+    ],
+    "classEmbeddings": {
+      "selfClass": 32,
+      "foeClass": 32,
+      "nClasses": 13
+    },
+    "sets": [
+      {
+        "name": "selfBoard",
+        "cap": 14,
+        "featWidth": 10,
+        "fields": [
+          "cid",
+          "atk",
+          "hp",
+          "frozen",
+          "taunt",
+          "charge",
+          "rush",
+          "divineShield",
+          "lifesteal",
+          "windfury",
+          "stealth"
+        ]
+      },
+      {
+        "name": "foeBoard",
+        "cap": 14,
+        "featWidth": 10,
+        "fields": [
+          "cid",
+          "atk",
+          "hp",
+          "frozen",
+          "taunt",
+          "charge",
+          "rush",
+          "divineShield",
+          "lifesteal",
+          "windfury",
+          "stealth"
+        ]
+      },
+      {
+        "name": "selfHand",
+        "cap": 12,
+        "featWidth": 4,
+        "fields": [
+          "cid",
+          "cost",
+          "isMinion",
+          "atk",
+          "hp"
+        ]
+      },
+      {
+        "name": "selfPlayed",
+        "cap": 24,
+        "featWidth": 0,
+        "fields": [
+          "cid"
+        ]
+      },
+      {
+        "name": "foePlayed",
+        "cap": 24,
+        "featWidth": 0,
+        "fields": [
+          "cid"
+        ]
+      }
+    ],
+    "action": {
+      "maxActions": 64,
+      "fields": [
+        "act_type",
+        "act_src",
+        "act_tgt",
+        "act_src_side",
+        "act_tgt_side",
+        "act_mask"
+      ],
+      "srcSideCodes": {
+        "none": 0,
+        "hand": 1,
+        "board": 2,
+        "hero": 3
+      },
+      "tgtSideCodes": {
+        "none": 0,
+        "selfBoard": 1,
+        "foeBoard": 2,
+        "hero": 3
+      }
+    },
+    "vocabV": 8405,
+    "bagMultiLabel": "稀疏 bag_idx(<=64)/bag_len 存储；批次内 scatter_ 重建 [B,V] 多标签，不写 dense [V] 大向量",
+    "storage": {
+      "cid/class": "int16",
+      "actIdx/bagLen/value": "uint8",
+      "feat/mask/global": "float16",
+      "bag": "sparse bag_idx/bag_len"
+    },
+    "coverage": {
+      "cardIdEmbedding": [
+        "selfHand",
+        "selfBoard",
+        "foeBoard",
+        "selfPlayed",
+        "foePlayed",
+        "actionSource",
+        "actionTarget"
+      ],
+      "targetId": [
+        "actionSourceCard",
+        "actionTargetCard"
+      ],
+      "positionRelation": [
+        "集合内位置嵌入",
+        "集合掩码"
+      ],
+      "setEmbedding": [
+        "hand",
+        "selfBoard",
+        "foeBoard",
+        "selfPlayed",
+        "foePlayed"
+      ],
+      "manaCurve": [
+        "currentMana",
+        "baseMana",
+        "handCost",
+        "handCount",
+        "deckCount"
+      ],
+      "classDeck": [
+        "selfClass",
+        "foeClass"
+      ],
+      "turnHeroResources": [
+        "turn",
+        "selfHp",
+        "selfArmor",
+        "foeHp",
+        "foeArmor",
+        "mana",
+        "fatigue",
+        "secretCount"
+      ]
+    },
+    "notEncoded": [
+      "opponentHandContent",
+      "opponentDeckList",
+      "opponentDeckRemaining",
+      "opponentHiddenSecrets",
+      "truth"
     ]
-   },
-   {
-    "name": "foeBoard",
-    "cap": 14,
-    "featWidth": 10,
-    "fields": [
-     "cid",
-     "atk",
-     "hp",
-     "frozen",
-     "taunt",
-     "charge",
-     "rush",
-     "divineShield",
-     "lifesteal",
-     "windfury",
-     "stealth"
-    ]
-   },
-   {
-    "name": "selfHand",
-    "cap": 12,
-    "featWidth": 4,
-    "fields": [
-     "cid",
-     "cost",
-     "isMinion",
-     "atk",
-     "hp"
-    ]
-   },
-   {
-    "name": "selfPlayed",
-    "cap": 24,
-    "featWidth": 0,
-    "fields": [
-     "cid"
-    ]
-   },
-   {
-    "name": "foePlayed",
-    "cap": 24,
-    "featWidth": 0,
-    "fields": [
-     "cid"
-    ]
-   }
-  ],
-  "action": {
-   "maxActions": 64,
-   "fields": [
-    "act_type",
-    "act_src",
-    "act_tgt",
-    "act_src_side",
-    "act_tgt_side",
-    "act_mask"
-   ],
-   "srcSideCodes": {
-    "none": 0,
-    "hand": 1,
-    "board": 2,
-    "hero": 3
-   },
-   "tgtSideCodes": {
-    "none": 0,
-    "selfBoard": 1,
-    "foeBoard": 2,
-    "hero": 3
-   }
   },
-  "vocabV": 8405,
-  "bagMultiLabel": "稀疏 bag_idx(<=64)/bag_len 存储；批次内 scatter_ 重建 [B,V] 多标签，不写 dense [V] 大向量",
-  "storage": {
-   "cid/class": "int16",
-   "actIdx/bagLen/value": "uint8",
-   "feat/mask/global": "float16",
-   "bag": "sparse bag_idx/bag_len"
+  "sourceInventory": {
+    "obsFiles": 117,
+    "gameFiles": 117,
+    "games": 175500,
+    "decisions": 10227843,
+    "scalingDataScaleComparison": "与 training/v75/scaling/data-scale（117 npz / 10.23M 决策 / 175,500 局）完全对齐；未启用 scaling npz 转换器",
+    "rawObsGB": 30.1,
+    "rawGamesMB": 57.9
   },
-  "coverage": {
-   "cardIdEmbedding": [
-    "selfHand",
-    "selfBoard",
-    "foeBoard",
-    "selfPlayed",
-    "foePlayed",
-    "actionSource",
-    "actionTarget"
-   ],
-   "targetId": [
-    "actionSourceCard",
-    "actionTargetCard"
-   ],
-   "positionRelation": [
-    "集合内位置嵌入",
-    "集合掩码"
-   ],
-   "setEmbedding": [
-    "hand",
-    "selfBoard",
-    "foeBoard",
-    "selfPlayed",
-    "foePlayed"
-   ],
-   "manaCurve": [
-    "currentMana",
-    "baseMana",
-    "handCost",
-    "handCount",
-    "deckCount"
-   ],
-   "classDeck": [
-    "selfClass",
-    "foeClass"
-   ],
-   "turnHeroResources": [
-    "turn",
-    "selfHp",
-    "selfArmor",
-    "foeHp",
-    "foeArmor",
-    "mana",
-    "fatigue",
-    "secretCount"
-   ]
+  "leakageAudit": {
+    "note": "逐行审计结果以 data-v2/manifest.json 的 leakageAudit 为准（构建完成后落盘）",
+    "opponentHandContentRows": 0,
+    "issues": [],
+    "truthEncoded": false,
+    "forbiddenTruthFields": [
+      "opponentDeck",
+      "opponentHand",
+      "opponentDeckRemaining",
+      "opponentPlayed"
+    ],
+    "trainValSplit": "按 gameId CRC32 哈希整局 holdout，同局决策不跨 train/val（弃用进程盐随机的 Python hash()）",
+    "unitChecks": "手牌/双方场面/双方已打出编码 cid 全部来自公开 obs，不引用 truth 牌表"
   },
-  "notEncoded": [
-   "opponentHandContent",
-   "opponentDeckList",
-   "opponentDeckRemaining",
-   "opponentHiddenSecrets",
-   "truth"
-  ]
- },
- "sourceInventory": {
-  "obsFiles": 117,
-  "gameFiles": 117,
-  "games": 175500,
-  "decisions": 10227843,
-  "scalingDataScaleComparison": "与 training/v75/scaling/data-scale（117 npz / 10.23M 决策 / 175,500 局）完全对齐；未启用 scaling npz 转换器",
-  "rawObsGB": 30.1,
-  "rawGamesMB": 57.9
- },
- "leakageAudit": {
-  "note": "逐行审计结果以 data-v2/manifest.json 的 leakageAudit 为准（构建完成后落盘）",
-  "opponentHandContentRows": 0,
-  "issues": [],
-  "truthEncoded": false,
-  "forbiddenTruthFields": [
-   "opponentDeck",
-   "opponentHand",
-   "opponentDeckRemaining",
-   "opponentPlayed"
-  ],
-  "trainValSplit": "按 gameId CRC32 哈希整局 holdout，同局决策不跨 train/val（弃用进程盐随机的 Python hash()）",
-  "unitChecks": "手牌/双方场面/双方已打出编码 cid 全部来自公开 obs，不引用 truth 牌表"
- },
- "model": {
-  "name": "V77Net",
-  "params": 11115620,
-  "dim": 288,
-  "transformerLayers": 3,
-  "heads": 8,
-  "actionDim": 64,
-  "headsKept": [
-   "policy",
-   "value",
-   "foeClassPosterior",
-   "bagMultiLabel"
-  ],
-  "pooling": "注意力池化 + 均值池化 + 最大池化（三路 DeepSets）+ Transformer 编码；空集合最大池化置零"
- },
- "probe": {
-  "device": "cpu",
-  "batch": 64,
-  "iters": 15,
-  "secPerBatch": 3.0447,
-  "samplesPerSec": 21.0,
-  "peakAllocMB": 0.0,
-  "note": "CPU torch 2.15.0+cpu；GPU 峰值显存未测（v3 训练期间不抢占 GPU）"
- },
- "smokeTrain": {
-  "tag": "v77-smoke",
-  "note": "编码改造前的端到端冒烟记录，仅验证链路，不代表对局强度",
-  "examples": 800,
-  "games": 16,
-  "epochs": 2,
-  "batch": 64,
-  "lr": 0.0002,
-  "wd": 0.0001,
-  "dropout": 0.1,
-  "gradClip": 1.0,
-  "device": "cpu",
-  "curve": [
-   {
-    "epoch": 1,
-    "trainLoss": 2.4133,
-    "trainNLL": 1.5018,
-    "trainTypeCE": 0.4324,
-    "trainTypeTop1": 0.8247,
-    "val": {
-     "n": 201,
-     "CE": 1.3882,
-     "top1": 0.5771,
-     "typeCE": 0.328,
-     "typeTop1": 0.8955,
-     "valueLogloss": 0.6937,
-     "deckAcc": 0.403,
-     "bagBCE": 0.6915
+  "model": {
+    "name": "V77Net",
+    "params": 11115620,
+    "dim": 288,
+    "transformerLayers": 3,
+    "heads": 8,
+    "actionDim": 64,
+    "headsKept": [
+      "policy",
+      "value",
+      "foeClassPosterior",
+      "bagMultiLabel"
+    ],
+    "pooling": "注意力池化 + 均值池化 + 最大池化（三路 DeepSets）+ Transformer 编码；空集合最大池化置零"
+  },
+  "probe": {
+    "device": "cpu",
+    "batch": 64,
+    "iters": 15,
+    "secPerBatch": 3.0447,
+    "samplesPerSec": 21.0,
+    "peakAllocMB": 0.0,
+    "note": "CPU torch 2.15.0+cpu；GPU 峰值显存未测（v3 训练期间不抢占 GPU）"
+  },
+  "smokeTrain": {
+    "tag": "v77-smoke",
+    "note": "编码改造前的端到端冒烟记录，仅验证链路，不代表对局强度",
+    "examples": 800,
+    "games": 16,
+    "epochs": 2,
+    "batch": 64,
+    "lr": 0.0002,
+    "wd": 0.0001,
+    "dropout": 0.1,
+    "gradClip": 1.0,
+    "device": "cpu",
+    "curve": [
+      {
+        "epoch": 1,
+        "trainLoss": 2.4133,
+        "trainNLL": 1.5018,
+        "trainTypeCE": 0.4324,
+        "trainTypeTop1": 0.8247,
+        "val": {
+          "n": 201,
+          "CE": 1.3882,
+          "top1": 0.5771,
+          "typeCE": 0.328,
+          "typeTop1": 0.8955,
+          "valueLogloss": 0.6937,
+          "deckAcc": 0.403,
+          "bagBCE": 0.6915
+        }
+      },
+      {
+        "epoch": 2,
+        "trainLoss": 2.141,
+        "trainNLL": 1.2636,
+        "trainTypeCE": 0.298,
+        "trainTypeTop1": 0.8854,
+        "val": {
+          "n": 201,
+          "CE": 1.2797,
+          "top1": 0.6169,
+          "typeCE": 0.2489,
+          "typeTop1": 0.9453,
+          "valueLogloss": 0.6911,
+          "deckAcc": 0.403,
+          "bagBCE": 0.6858
+        }
+      }
+    ],
+    "best": {
+      "epoch": 2,
+      "score": 1.62525,
+      "CE": 1.2797,
+      "top1": 0.6169,
+      "typeCE": 0.2489,
+      "typeTop1": 0.9453,
+      "valueLogloss": 0.6911,
+      "deckAcc": 0.403,
+      "bagBCE": 0.6858
     }
-   },
-   {
-    "epoch": 2,
-    "trainLoss": 2.141,
-    "trainNLL": 1.2636,
-    "trainTypeCE": 0.298,
-    "trainTypeTop1": 0.8854,
-    "val": {
-     "n": 201,
-     "CE": 1.2797,
-     "top1": 0.6169,
-     "typeCE": 0.2489,
-     "typeTop1": 0.9453,
-     "valueLogloss": 0.6911,
-     "deckAcc": 0.403,
-     "bagBCE": 0.6858
+  },
+  "fullBuild": {
+    "status": "running",
+    "architecture": "N 个独立 python worker（每 worker 一进程，规避 Windows multiprocessing spawn 不稳定）；协调器等待全部 worker 结束后 --merge 汇总 manifest",
+    "builderScript": "scripts/v77-rep-build-data.ps1",
+    "coordinatorPid": 8212,
+    "workerPids": [
+      13572,
+      15808,
+      23048
+    ],
+    "workers": 3,
+    "workerLogs": [
+      "training/v77/build-worker-0.log",
+      "training/v77/build-worker-1.log",
+      "training/v77/build-worker-2.log"
+    ],
+    "workerErrs": [
+      "training/v77/build-worker-0.err",
+      "training/v77/build-worker-1.err",
+      "training/v77/build-worker-2.err"
+    ],
+    "coordinatorPidFile": "training/v77/build-data-v2.pid",
+    "rowsPerShard": 50000,
+    "concurrency": 3,
+    "priority": "BelowNormal",
+    "manifest": "training/v77/data-v2/manifest.json",
+    "manifestStats": "构建完成后由 manifest 回填 shards/rows/games/leakageAudit",
+    "interimSnapshot": {
+      "shards": 40,
+      "rows": 1762939,
+      "games": 30225,
+      "provisionalReady": true,
+      "note": "后台编码进行中；provisional manifest 为当前快照，最终全量以 builder 完成后 merge 为准"
     }
-   }
-  ],
-  "best": {
-   "epoch": 2,
-   "score": 1.62525,
-   "CE": 1.2797,
-   "top1": 0.6169,
-   "typeCE": 0.2489,
-   "typeTop1": 0.9453,
-   "valueLogloss": 0.6911,
-   "deckAcc": 0.403,
-   "bagBCE": 0.6858
+  },
+  "retrainStatus": {
+    "gpuRetrainStarted": false,
+    "watcherScript": "scripts/v77-rep-auto-after-v3.ps1",
+    "watcherPid": 3400,
+    "watcherLog": "training/v77/watcher-v77-auto.log",
+    "watcherErr": "training/v77/watcher-v77-auto.err",
+    "launchMarker": "training/v77/train-v77-full.launched",
+    "gatingConditions": [
+      "v3 trainer 进程（命令行含 train14m_full.py）已退出",
+      "v3 训练完成：result-14m-full-v3.json done=true 或日志出现 EPOCH 6",
+      "provisional 就绪：已落盘完整分片 ≥1.5M 决策 且 ≥30 分片（半截 flush 文件自动跳过）"
+    ],
+    "provisionalPolicy": "不等全量构建：达到门槛即用当前快照生成 partial manifest 启动 GPU 训练；builder 继续补剩余分片，后续可 resume 全量",
+    "valShardsPolicy": "val-shards 取 min(6, 实际分片数)；分片数 < 6 时全部分片进 val，不会因 val-shards 6 > 实际分片崩",
+    "gpuCommand": "python -m training.v77.train_v77 --epochs 8 --batch 512 --lr 2e-4 --wd 1e-4 --dropout 0.1 --tag v77-full --device cuda --val-shards min(6,nf) --patience 2 --grad-clip 1.0",
+    "resumeCommand": "python -m training.v77.train_v77 --tag v77-full --device cuda --resume 1",
+    "venvPython": ".tmp/torch-cuda-venv/Scripts/python.exe (torch 2.10.0+cu128, cuda True)",
+    "note": "watcher 只启动一次；若已有 weights-v77-full.pt 自动带 --resume 1 断点续训；当前未在 v3 训练期间抢占 GPU",
+    "provisionalState": "provisionalReady=True；watcher 仅等待 v3 退出 + v3Done；达到门槛即启动 GPU 训练，builder 继续补全量"
+  },
+  "artifacts": {
+    "encoding": "training/v77/encoding.py",
+    "buildData": "training/v77/build_data_v2.py",
+    "model": "training/v77/model_v77.py",
+    "dataset": "training/v77/dataset.py",
+    "train": "training/v77/train_v77.py",
+    "probe": "training/v77/probe_v77.py",
+    "tests": "training/v77/tests/test_v77.py",
+    "dataDir": "training/v77/data-v2",
+    "manifest": "training/v77/data-v2/manifest.json",
+    "buildScript": "scripts/v77-rep-build-data.ps1",
+    "watcherScript": "scripts/v77-rep-auto-after-v3.ps1",
+    "probeResult": "training/v77/result-v77-probe.json",
+    "smokeResult": "training/v77/result-v77-smoke.json",
+    "smokeWeights": [
+      "training/v77/weights-v77-smoke.pt",
+      "training/v77/weights-v77-smoke-best.pt"
+    ],
+    "doc": "docs/v77-representation.md"
+  },
+  "interimTraining": {
+    "updatedAt": "2026-12-21 09:53:06",
+    "stage": "ep3 in progress（常驻 trainer 继续跑，未停止）；best=ep2",
+    "note": "trainer 自写 result-v77-full.json（curve/best）；ep3 val 结束后由常驻进程落盘，本轮不强制复跑 L1"
+  },
+  "fullTrain": {
+    "updatedAt": "2026-12-21 09:24:37",
+    "best": {
+      "epoch": 2,
+      "score": 0.5638,
+      "n": 55458,
+      "CE": 0.3401,
+      "top1": 0.988,
+      "typeCE": 0.0104,
+      "typeTop1": 0.9965,
+      "valueLogloss": 0.4474,
+      "deckAcc": 0.9999,
+      "bagBCE": 0.002
+    },
+    "curve": [
+      {
+        "epoch": 1,
+        "val": {
+          "n": 55458,
+          "CE": 0.3618,
+          "top1": 0.9806,
+          "typeCE": 0.0174,
+          "typeTop1": 0.9942,
+          "valueLogloss": 0.475,
+          "deckAcc": 1.0,
+          "bagBCE": 0.0022
+        },
+        "trainLoss": 0.6113,
+        "trainNLL": 0.3994,
+        "samplesPerSec": 1433.6
+      },
+      {
+        "epoch": 2,
+        "val": {
+          "n": 55458,
+          "CE": 0.3401,
+          "top1": 0.988,
+          "typeCE": 0.0104,
+          "typeTop1": 0.9965,
+          "valueLogloss": 0.4474,
+          "deckAcc": 0.9999,
+          "bagBCE": 0.002
+        },
+        "trainLoss": 0.5436,
+        "trainNLL": 0.3446,
+        "samplesPerSec": 2460.8
+      }
+    ]
+  },
+  "comparisonV75": "见 training/v77/comparison-v75.json（非同局配对口径）",
+  "l1Eval": {
+    "status": "done（1104 局落盘）；本批权重为 ep2 best",
+    "weights": "training/v77/weights-v77-full-best.pt",
+    "orchestrator": "scripts/v77-l1-eval.mjs",
+    "scope": "69 套 × 8 局/套 × 双向换边 = 1104 有效局；对手 v65-anchor 启发式；隐藏信息协议，侧车仅推理不训练",
+    "result": "training/v77/l1/result-v77-full-best.json",
+    "valid": 1104,
+    "wins": 405,
+    "losses": 699,
+    "winrate": 0.3668,
+    "wilson95": {
+      "lower": 0.3389,
+      "upper": 0.3957
+    },
+    "pairedBootstrap95": {
+      "meanDelta": -0.2663,
+      "ci95": [
+        -0.3225,
+        -0.2083
+      ]
+    },
+    "gate": "reject",
+    "note": "ep3 best 落盘后未复跑 L1；先手 41.85% / 后手 31.52%"
+  },
+  "rootCauseAudit": {
+    "updatedAt": "2026-12-21",
+    "consistency": "training/v77/audit-consistency.json",
+    "bcShiftVal": "training/v77/bc-shift-val.json",
+    "bcShiftOnpolicy": "training/v77/bc-shift-onpolicy.json",
+    "nativeSmoke": "training/v77/l1-root/result-native-v77-smoke.json",
+    "nativeEval": "training/v77/l1-root/result-native-v77-full-best.json（空闲批次待落盘）",
+    "report": "docs/v77-l1-root-cause-v77.md"
+  },
+  "bridgeFix": {
+    "updatedAt": "2026-12-21",
+    "scope": "v7.8 P1 桥接偏差修复：类别通道/OOV 令牌/英雄源指针/secretsFired；武器通道为模型宽度遗留缺口",
+    "changedFiles": [
+      "training/v77/encoding.py",
+      "training/v77/l1_sidecar.py",
+      "scripts/v77-l1-eval.mjs",
+      "training/v77/tests/test_v77.py",
+      "training/v77/bridge_replay.py"
+    ],
+    "replay": "training/v77/bridge-replay.json",
+    "rawSample": {
+      "n": 1200,
+      "old": {
+        "selfOtherPct": 0.4942,
+        "foeOtherPct": 0.48,
+        "oovPct": 0.0
+      },
+      "new": {
+        "selfOtherPct": 0.0,
+        "foeOtherPct": 0.0,
+        "oovPct": 0.0
+      }
+    },
+    "dumpReplay": {
+      "n": 368,
+      "old": {
+        "oovPct": 0.1149,
+        "oovTokens": [
+          "HERO 1018",
+          "dyn_Mirror_Image 54",
+          "dyn_衍生物 7",
+          "CS2_101T 6",
+          "TSC_937T3 6",
+          "TSC_937T 4",
+          "dyn_鳄鱼 2"
+        ]
+      },
+      "new": {
+        "oovPct": 0.0066,
+        "oovTokens": [
+          "dyn_Mirror_Image 54",
+          "dyn_衍生物 7",
+          "dyn_鳄鱼 2"
+        ],
+        "note": "HERO/CS2_101T/TSC_937T(3) 已归一；残留仅 JS 动态名 DYN_*，无新 embedding 槽位"
+      }
+    },
+    "oldEncodedOther": {
+      "sampleRows": 875266,
+      "selfOtherPct": 0.5393,
+      "foeOtherPct": 0.5264,
+      "note": "data-v2 npz 为补丁前编码；需重建分片后再做有意义的续训"
+    },
+    "smokeL1": {
+      "result": "training/v77/l1/result-v77-patch-smoke.json",
+      "games": 8,
+      "wins": 4,
+      "losses": 4,
+      "winrate": 0.5,
+      "wilson95": {
+        "lower": 0.2152,
+        "upper": 0.7848
+      },
+      "decisions": 489,
+      "avgDecisionMs": 204.8,
+      "wallSec": 26.1,
+      "gate": "hold",
+      "note": "n=8 仅作链路回归，不可与 1104 局全量胜率直接比较；子集 4 套牌"
+    },
+    "residualGaps": [
+      "武器 wAtk/wDur 未进入模型（global 16 维/board feat 10 维固定，需改模型宽度+重训）；train/serve 当前一致地不编码武器",
+      "DYN_* 动态名仍 OOV=1；on-policy 无教师标签未算 CE/Top1；ep3 best 未在改后桥接复跑全量 L1"
+    ],
+    "afterFull": {
+      "result": "training/v77/l1/result-v77-patch-full.json",
+      "weights": "training/v77/weights-v77-full-best.pt (ep3 best)",
+      "valid": 1104,
+      "wins": 418,
+      "losses": 686,
+      "draws": 0,
+      "failures": 0,
+      "winrate": 0.3786,
+      "wilson95": {
+        "lower": 0.3505,
+        "upper": 0.4076
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.2428,
+        "ci95": [
+          -0.2989,
+          -0.1866
+        ]
+      },
+      "sideSplit": {
+        "first": 0.4293,
+        "second": 0.3279
+      },
+      "decisions": 69604,
+      "avgDecisionMs": 42.26,
+      "wallSec": 713,
+      "gate": "reject"
+    },
+    "afterSubset": {
+      "result": "training/v77/l1/result-v77-patch-after.json",
+      "valid": 320,
+      "wins": 140,
+      "losses": 180,
+      "failures": 0,
+      "winrate": 0.4375,
+      "wilson95": {
+        "lower": 0.3842,
+        "upper": 0.4923
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.125,
+        "ci95": [
+          -0.2313,
+          -0.0187
+        ]
+      },
+      "note": "20 套牌子集，牌组偏斜，仅供参考"
+    },
+    "beforeReference": {
+      "result": "training/v77/l1/result-v77-full-best.json（未覆盖，备份 .prePatch.bak）",
+      "valid": 1104,
+      "wins": 405,
+      "losses": 699,
+      "winrate": 0.3668,
+      "wilson95": {
+        "lower": 0.3389,
+        "upper": 0.3957
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.2663,
+        "ci95": [
+          -0.3225,
+          -0.2083
+        ]
+      },
+      "note": "旧批次实际为 ep2 best 权重；与 afterFull 的 +1.18pp 为桥接修复+ep3+CUDA 合并效应，非同权重单变量对照"
+    },
+    "deltaSummary": {
+      "winratePp": 1.18,
+      "deltaNarrowed": 0.0235,
+      "wilsonLowerGain": 0.0116,
+      "significant": false,
+      "gate": "reject"
+    }
+  },
+  "v78Retrain": {
+    "updatedAt": "2026-12-21 16:59:57",
+    "scope": "v7.8 闭环重建：补武器 wAtk/wDur 宽度缺口 + ACTIVATE_LOCATION 动作词表；data-v3 全量重建；data-v3 上 BC 热启动续训；同口径复测 L1 1104 局",
+    "changedFiles": [
+      "training/v77/encoding.py",
+      "training/v77/model_v77.py",
+      "training/v77/dataset.py",
+      "training/v77/build_data_v2.py",
+      "training/v77/train_v77.py",
+      "scripts/v77-l1-eval.mjs",
+      "training/v77/tests/test_v77.py"
+    ],
+    "encoding": {
+      "globalDim": 20,
+      "globalAdded": [
+        "self_wAtk",
+        "self_wDur",
+        "foe_wAtk",
+        "foe_wDur"
+      ],
+      "actionTypes": [
+        "END_TURN",
+        "HERO_POWER",
+        "MINION_ATTACK",
+        "HERO_ATTACK",
+        "PLAY_CARD",
+        "CHOOSE",
+        "TRADE_CARD",
+        "ACTIVATE_OLD_GOD",
+        "OTHER",
+        "ACTIVATE_LOCATION"
+      ],
+      "notes": "v75/net/vocab.json 只读不改；本地扩充 actionTypes，load_vocab 覆盖返回；type_emb 按 len(actionTypes)+2 自动增行。"
+    },
+    "compatLoad": {
+      "initCkpt": "training/v77/weights-v77-full-best.pt",
+      "loaded": 112,
+      "skipped": 2,
+      "missing": 2,
+      "skippedKeys": [
+        "state_cls.weight(shape)",
+        "type_emb.weight(shape)"
+      ],
+      "params": 11116836,
+      "oldParams": 11115620,
+      "policy": "形状一致张量复制；加宽/增行层跳过并随机初始化，需在新数据上重训收敛。"
+    },
+    "dataV3": {
+      "dir": "training/v77/data-v3",
+      "shards": 234,
+      "rows": 10227843,
+      "games": 175500,
+      "globalWidth": 20,
+      "selfOtherPct": 0.0,
+      "foeOtherPct": 0.0,
+      "oovTokenCount": 0,
+      "oovPct": 0.0,
+      "weaponRows": 1444467,
+      "weaponRowsPct": 14.1229,
+      "actionTypeDist": {
+        "0": 2770624,
+        "1": 512894,
+        "2": 2647422,
+        "3": 412046,
+        "4": 3533857,
+        "5": 351000
+      },
+      "zeroSampleTypes": [
+        "TRADE_CARD",
+        "ACTIVATE_OLD_GOD",
+        "ACTIVATE_LOCATION"
+      ],
+      "manifest": "training/v77/data-v3/manifest.json",
+      "audit": "training/v77/data-v3/audit.json",
+      "note": "旧 data-v2（补丁前编码）保留未覆盖；分片可续跑。"
+    },
+    "bc": {
+      "result": "training/v77/result-v78-full.json",
+      "weightsBest": "training/v77/weights-v78-full-best.pt",
+      "weightsLatest": "training/v77/weights-v78-full.pt",
+      "epochs": 2,
+      "batch": 512,
+      "lr": 0.0002,
+      "wd": 0.0001,
+      "dropout": 0.1,
+      "device": "cuda",
+      "valShards": [
+        0,
+        47,
+        93,
+        140,
+        186,
+        233
+      ],
+      "valN": 55458,
+      "curve": [
+        {
+          "epoch": 1,
+          "CE": 0.344,
+          "top1": 0.9854,
+          "valueLogloss": 0.4448,
+          "typeCE": 0.0127,
+          "typeTop1": 0.9958,
+          "deckAcc": 1.0,
+          "bagBCE": 0.002,
+          "sec": 3333.6,
+          "smpPerSec": 2439.0
+        },
+        {
+          "epoch": 2,
+          "CE": 0.328,
+          "top1": 0.9916,
+          "valueLogloss": 0.4181,
+          "typeCE": 0.0052,
+          "typeTop1": 0.998,
+          "deckAcc": 1.0,
+          "bagBCE": 0.0018,
+          "sec": 2696.5,
+          "smpPerSec": 3015.2
+        }
+      ],
+      "best": {
+        "epoch": 2,
+        "score": 0.53705,
+        "CE": 0.328,
+        "top1": 0.9916,
+        "valueLogloss": 0.4181,
+        "typeCE": 0.0052,
+        "typeTop1": 0.998,
+        "deckAcc": 1.0,
+        "bagBCE": 0.0018
+      },
+      "oldEp3BestReference": {
+        "CE": 0.3305,
+        "top1": 0.9909,
+        "valueLogloss": 0.4123,
+        "typeCE": 0.0063,
+        "typeTop1": 0.9979,
+        "deckAcc": 1.0,
+        "bagBCE": 0.0018
+      },
+      "totalSec": 6069
+    },
+    "rlAssessment": {
+      "status": "deferred；本轮不做假 RL",
+      "sources": [
+        {
+          "path": "training/v78-ppo/trajectories.jsonl",
+          "rows": 8338,
+          "fields": [
+            "gameId",
+            "opponent",
+            "side",
+            "turn",
+            "ourClass",
+            "oppClass",
+            "obs",
+            "actions",
+            "actionIndex",
+            "value",
+            "bridgeError",
+            "outcome",
+            "done"
+          ],
+          "outcome": {
+            "0": 3963,
+            "1": 4375
+          },
+          "opponents": [
+            "greedy",
+            "score",
+            "uct-strong"
+          ],
+          "reason": "off-policy 专家/贪心决策；无 return/GAE、无新策略 old-logp 比率；样本量小，只能作附加监督/DAgger 参考，不能冒充策略梯度/PPO 回报。"
+        },
+        {
+          "path": "training/v77/loop/trajectory/round-001..012.jsonl",
+          "fields": [
+            "episodeId",
+            "obsFeatures",
+            "actionFeatures",
+            "legalMask",
+            "action",
+            "oldLogp",
+            "reward",
+            "value",
+            "done"
+          ],
+          "reason": "遗留特征空间，与 V77Net 卡牌 ID/集合编码不兼容；loop/status.json running=false，未持续产出新轨迹。"
+        }
+      ],
+      "blockers": [
+        "需当前策略在 HsSim/引擎内自对弈 rollout，逐局 return/优势，并用新策略重算 old-logp 比率。",
+        "遗留 loop 特征空间需先桥接/重编码到 V77Net 输入，oldLogp/reward/value 才能对齐。",
+        "在不停止 100M/HsSim 前提下本轮未新增在线 rollout；RL/PPO 第二阶段待 rollout 管线就绪。"
+      ]
+    },
+    "l1Eval": {
+      "result": "training/v77/l1/result-v78-full.json",
+      "log": "training/v77/l1/v78-full.log",
+      "weights": "training/v77/weights-v78-full-best.pt",
+      "tag": "v78-full",
+      "scope": "69 套 × 8 局/套 × 双向 = 1104 有效局；对手 v65-anchor 启发式；隐藏信息协议；侧车仅推理",
+      "games": {
+        "valid": 1104,
+        "wins": 418,
+        "losses": 686,
+        "draws": 0,
+        "failures": 0,
+        "decisions": 70007,
+        "netFirst": 552,
+        "netSecond": 552
+      },
+      "winrate": 0.3786,
+      "wilson95": {
+        "winrate": 0.3786,
+        "lower": 0.3505,
+        "upper": 0.4076,
+        "n": 1104,
+        "wins": 418
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.2428,
+        "ci95": [
+          -0.2989,
+          -0.1866
+        ],
+        "n": 1104,
+        "B": 2000
+      },
+      "signTest": {
+        "pos": 418,
+        "neg": 686,
+        "tie": 0,
+        "n": 1104,
+        "pTwoSided": 0
+      },
+      "sideSplit": {
+        "first": {
+          "n": 552,
+          "score": 239,
+          "winrate": 0.433
+        },
+        "second": {
+          "n": 552,
+          "score": 179,
+          "winrate": 0.3243
+        }
+      },
+      "timing": {
+        "wallSec": 479.6,
+        "concurrency": 2,
+        "decisions": 33553,
+        "avgDecisionMs": 28.12,
+        "maxDecisionMs": 16246
+      },
+      "gate": {
+        "passPoint": 0.55,
+        "passLower": 0.5,
+        "decision": "reject",
+        "reason": "胜率 37.86% < 0.50"
+      },
+      "baselines": [
+        {
+          "result": "training/v77/l1/result-v77-full-best.json",
+          "weights": "旧 ep2 best",
+          "valid": 1104,
+          "wins": 405,
+          "losses": 699,
+          "winrate": 0.3668,
+          "wilson95": {
+            "lower": 0.3389,
+            "upper": 0.3957
+          },
+          "pairedBootstrap95": {
+            "meanDelta": -0.2663,
+            "ci95": [
+              -0.3225,
+              -0.2083
+            ]
+          }
+        },
+        {
+          "result": "training/v77/l1/result-v77-patch-full.json",
+          "weights": "旧 ep3 best（新桥接）",
+          "valid": 1104,
+          "wins": 418,
+          "losses": 686,
+          "winrate": 0.3786,
+          "wilson95": {
+            "lower": 0.3505,
+            "upper": 0.4076
+          },
+          "pairedBootstrap95": {
+            "meanDelta": -0.2428,
+            "ci95": [
+              -0.2989,
+              -0.1866
+            ]
+          }
+        }
+      ],
+      "freshRunNote": "33/69 套牌逐套胜负与 patch-full 不同；决策数/墙钟/先后手均不同，总胜负 418/686 相同属巧合。"
+    },
+    "knownLimitations": [
+      "ACTIVATE_LOCATION 嵌入行在 raw BC 数据中零样本；state_cls.weight/type_emb.weight 由旧 checkpoint 跳过、随机初始化，仅 2 epoch 新数据收敛。",
+      "现有轨迹不足以支撑真 RL：trajectories.jsonl 8338 行 off-policy 二元 outcome；loop 轨迹遗留特征空间且 running=false。本轮未做策略梯度/PPO 微调，未伪造回报。",
+      "L1 对手为锚点启发式，未调用 mcts/强搜索；JS 引擎与 HsSim(SabberStone) 规则存在口径差，残余分布差需后续真实炉石/强对手评测复核。",
+      "对手手牌仅张数；网络未见对手手牌内容（隐藏信息合规）。",
+      "加宽层随机初始化 + 仅 2 epoch，val vLL 较旧 ep3 略高；value 头与隐藏信息推断能力仍需在线 rollout 与对外挑战打磨。"
+    ],
+    "artifacts": {
+      "doc": "docs/v78-v77-retrain.md",
+      "auditScript": "training/v77/audit_data_v3.py",
+      "dataDir": "training/v77/data-v3",
+      "weightsBest": "training/v77/weights-v78-full-best.pt",
+      "weightsLatest": "training/v77/weights-v78-full.pt",
+      "bcResult": "training/v77/result-v78-full.json",
+      "l1Result": "training/v77/l1/result-v78-full.json"
+    }
   }
- },
- "fullBuild": {
-  "status": "running",
-  "architecture": "N 个独立 python worker（每 worker 一进程，规避 Windows multiprocessing spawn 不稳定）；协调器等待全部 worker 结束后 --merge 汇总 manifest",
-  "builderScript": "scripts/v77-rep-build-data.ps1",
-  "coordinatorPid": 8212,
-  "workerPids": [
-   13572,
-   15808,
-   23048
-  ],
-  "workers": 3,
-  "workerLogs": [
-   "training/v77/build-worker-0.log",
-   "training/v77/build-worker-1.log",
-   "training/v77/build-worker-2.log"
-  ],
-  "workerErrs": [
-   "training/v77/build-worker-0.err",
-   "training/v77/build-worker-1.err",
-   "training/v77/build-worker-2.err"
-  ],
-  "coordinatorPidFile": "training/v77/build-data-v2.pid",
-  "rowsPerShard": 50000,
-  "concurrency": 3,
-  "priority": "BelowNormal",
-  "manifest": "training/v77/data-v2/manifest.json",
-  "manifestStats": "构建完成后由 manifest 回填 shards/rows/games/leakageAudit",
-  "interimSnapshot": {
-   "shards": 40,
-   "rows": 1762939,
-   "games": 30225,
-   "provisionalReady": true,
-   "note": "后台编码进行中；provisional manifest 为当前快照，最终全量以 builder 完成后 merge 为准"
-  }
- },
- "retrainStatus": {
-  "gpuRetrainStarted": false,
-  "watcherScript": "scripts/v77-rep-auto-after-v3.ps1",
-  "watcherPid": 3400,
-  "watcherLog": "training/v77/watcher-v77-auto.log",
-  "watcherErr": "training/v77/watcher-v77-auto.err",
-  "launchMarker": "training/v77/train-v77-full.launched",
-  "gatingConditions": [
-   "v3 trainer 进程（命令行含 train14m_full.py）已退出",
-   "v3 训练完成：result-14m-full-v3.json done=true 或日志出现 EPOCH 6",
-   "provisional 就绪：已落盘完整分片 ≥1.5M 决策 且 ≥30 分片（半截 flush 文件自动跳过）"
-  ],
-  "provisionalPolicy": "不等全量构建：达到门槛即用当前快照生成 partial manifest 启动 GPU 训练；builder 继续补剩余分片，后续可 resume 全量",
-  "valShardsPolicy": "val-shards 取 min(6, 实际分片数)；分片数 < 6 时全部分片进 val，不会因 val-shards 6 > 实际分片崩",
-  "gpuCommand": "python -m training.v77.train_v77 --epochs 8 --batch 512 --lr 2e-4 --wd 1e-4 --dropout 0.1 --tag v77-full --device cuda --val-shards min(6,nf) --patience 2 --grad-clip 1.0",
-  "resumeCommand": "python -m training.v77.train_v77 --tag v77-full --device cuda --resume 1",
-  "venvPython": ".tmp/torch-cuda-venv/Scripts/python.exe (torch 2.10.0+cu128, cuda True)",
-  "note": "watcher 只启动一次；若已有 weights-v77-full.pt 自动带 --resume 1 断点续训；当前未在 v3 训练期间抢占 GPU",
-  "provisionalState": "provisionalReady=True；watcher 仅等待 v3 退出 + v3Done；达到门槛即启动 GPU 训练，builder 继续补全量"
- },
- "artifacts": {
-  "encoding": "training/v77/encoding.py",
-  "buildData": "training/v77/build_data_v2.py",
-  "model": "training/v77/model_v77.py",
-  "dataset": "training/v77/dataset.py",
-  "train": "training/v77/train_v77.py",
-  "probe": "training/v77/probe_v77.py",
-  "tests": "training/v77/tests/test_v77.py",
-  "dataDir": "training/v77/data-v2",
-  "manifest": "training/v77/data-v2/manifest.json",
-  "buildScript": "scripts/v77-rep-build-data.ps1",
-  "watcherScript": "scripts/v77-rep-auto-after-v3.ps1",
-  "probeResult": "training/v77/result-v77-probe.json",
-  "smokeResult": "training/v77/result-v77-smoke.json",
-  "smokeWeights": [
-   "training/v77/weights-v77-smoke.pt",
-   "training/v77/weights-v77-smoke-best.pt"
-  ],
-  "doc": "docs/v77-representation.md"
- }
 }

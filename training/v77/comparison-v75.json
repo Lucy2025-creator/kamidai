@@ -1,0 +1,47 @@
+{
+ "schema": "v77-vs-v75-comparison/1",
+ "generatedAt": "2026-12-21 09:17:12",
+ "comparability": [
+  "V77 val 划分：crc32(gid) % 5 == 0 整局 holdout；V75 v3 val 划分：blake2b(gidh) % 5 == 0。",
+  "哈希函数不同 → 两边 holdout 局集合不完全相同，本对照**不是同局配对评测**；聚合指标仅供量级参考。",
+  "两边 val 均约 20% 随机整局 holdout；同测试集配对比较需双特征管线，本轮未实现。",
+  "V75 v3 结果未记录 deckAcc/bagBCE，对应字段为 null。",
+  "指标口径：CE=所选动作平均 NLL；top1=argmax 命中率；typeCE/typeTop1=动作类型分项；valueLogloss=胜负二分类 BCE。"
+ ],
+ "rows": [
+  {
+   "model": "V77Net (v7.7)",
+   "params": 11115620,
+   "epoch": 2,
+   "source": "v77-full best(score=CE+0.5*vLL)",
+   "note": "crc32(gid)%5==0 holdout；v2 状态/动作表征",
+   "val": {
+    "n": 55458,
+    "CE": 0.3401,
+    "top1": 0.988,
+    "typeCE": 0.0104,
+    "typeTop1": 0.9965,
+    "valueLogloss": 0.4474,
+    "deckAcc": 0.9999,
+    "bagBCE": 0.002
+   }
+  },
+  {
+   "model": "V75PlusNet 14M (v3 best)",
+   "params": 13745807,
+   "epoch": 5,
+   "source": "14m-full-v3 best(score)",
+   "note": "blake2b(gidh)%5==0 holdout；v75 表征",
+   "val": {
+    "n": 103804,
+    "CE": 0.3874,
+    "top1": 0.9938,
+    "typeCE": 0.0399,
+    "typeTop1": 0.9983,
+    "valueLogloss": 0.4349,
+    "deckAcc": null,
+    "bagBCE": null
+   }
+  }
+ ]
+}

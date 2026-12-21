@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import * as C from './v75-common.mjs';
 import * as P from '../src/v5/v74-policy.js';
 import * as Bridge from './v77-policy-bridge.mjs';
-import { LeaguePool, pickCurriculum } from './v75-az-core.mjs';
+import { LeaguePool } from './v75-az-core.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = C.ROOT;
@@ -59,12 +59,22 @@ const WORKERS = Math.max(1, Math.min(Number(ARGS.workers || 2), 4)); // CPU 并�
 // 待 HP 桥接提供快照后，把 snapshotId 填入即可作为联赛对手；当前回退 score 启发式。
 const HP_OPPONENT = { kind: 'hp', snapshotId: null };
 const WAVE_SIZE = Math.max(WORKERS, Number(ARGS['wave-size'] || WORKERS * 8));
-const WEAK_FRAC = Number(ARGS['weak-frac'] ?? 0.35);
+const WEAK_FRAC = Number(ARGS['weak-frac'] ?? 0.5); // 弱项过采样占比：模型侧优先点名牌组
 const BOOTSTRAP_B = Number(ARGS.bootstrap || 1000);
 const SEED_BASE = Number(ARGS['seed-base'] || 770101);
 const PPO_DEVICE = String(ARGS.device || 'cpu'); // 后台 GPU 训练在跑，默认 CPU 避免抢占
+const LOOP_HIDDEN = Number(ARGS.hidden || 128); // 同构网隐层宽度（JS/Python 一致，20/16 契约不变）
 const LOOP_EVAL_DECKS = Number(ARGS['loop-eval-decks'] || 24);
-const LOOP_BANNED_OPPONENTS = new Set(['mcts', 'lookahead', 'uct-strong']);
+// 产局对手倾斜：向短板开源对手 uct-strong/score/greedy 加权（mcts/lookahead 仅少量兜底）。
+const OPP_MIX = [
+  { name: 'uct-strong', weight: 0.30 },
+  { name: 'score', weight: 0.30 },
+  { name: 'greedy', weight: 0.25 },
+  { name: 'mcts', weight: 0.075 },
+  { name: 'lookahead', weight: 0.075 },
+];
+// 弱职业过采样（模型侧牌组优先）：hunter/paladin/shaman/DK。
+const WEAK_HEROES = ['hunter', 'paladin', 'shaman', 'deathknight'];
 
 const STATUS_PATH = path.join(LOOP_DIR, 'status.json');
 const CURVE_PATH = path.join(LOOP_DIR, 'curve.json');
@@ -153,26 +163,50 @@ function pickWeakDeck(weakMix, poolDecks, rng) {
   return weakMix[weakMix.length - 1] || poolDecks[0];
 }
 
+// 按上一轮实测胜率自适应加权：胜率越低权重越大（平方放大弱项差异），缺观测的牌组保留基准权重。
+function adaptiveWeakMix(weakMix, weakReport) {
+  const reportWr = new Map((weakReport?.weakDecks || []).map((w) => [w.id, w.winrate]));
+  const out = weakMix.map((w) => {
+    const wr = reportWr.get(w.id);
+    const score = wr == null ? 0.5 : Math.max(0, 1 - wr);
+    const weight = score * score + 0.05;
+    return { ...w, weight: +weight.toFixed(4), observedWr: wr ?? null };
+  });
+  const tot = out.reduce((s, w) => s + w.weight, 0);
+  out.forEach((w) => { w.weight = +(w.weight / tot).toFixed(4); });
+  return out;
+}
+
+function pickOpponent(rng) {
+  const total = OPP_MIX.reduce((s, w) => s + w.weight, 0) || 1;
+  let r = rng() * total;
+  for (const w of OPP_MIX) { r -= w.weight; if (r <= 0) return w.name; }
+  return OPP_MIX[OPP_MIX.length - 1].name;
+}
+
+function pickWeakHeroDeck(sel, rng) {
+  const pool = sel.decks.filter((d) => WEAK_HEROES.includes(d.heroId));
+  if (!pool.length) return sel.decks[0];
+  return pool[Math.floor(rng() * pool.length)];
+}
+
 function buildProductionTasks(round, episodesDone, gamesThisRound, sel, weakMix, league) {
   const tasks = [];
   for (let g = 0; g < gamesThisRound; g++) {
     const rng = C.mkRng(SEED_BASE + episodesDone + g);
-    let entry = pickCurriculum(null, rng, league);
-    if (!entry.snapshot && LOOP_BANNED_OPPONENTS.has(entry.opponent)) entry = { tier: 'heuristic', opponent: 'score' };
+    const opponentName = pickOpponent(rng);
 
     let deckA, deckB;
     if (rng() < WEAK_FRAC) {
-      const wa = pickWeakDeck(weakMix, sel.decks, rng);
-      const wb = pickWeakDeck(weakMix, sel.decks, rng);
-      deckA = wa; deckB = wb;
+      // 弱项过采样：模型侧（A）50% 点名牌组、50% 弱职业牌组；B 半场 50% 弱项镜像，否则轮换普通牌组。
+      deckA = rng() < 0.5 ? pickWeakDeck(weakMix, sel.decks, rng) : pickWeakHeroDeck(sel, rng);
+      deckB = rng() < 0.5 ? pickWeakDeck(weakMix, sel.decks, rng) : sel.decks[(round * 7 + g + 3) % sel.decks.length];
     } else {
       deckA = sel.decks[(round * 3 + g) % sel.decks.length];
       deckB = sel.decks[(round * 11 + g + 4) % sel.decks.length];
     }
     const modelSide = g % 2 === 0 ? 'player' : 'enemy';
-    let opponent = entry.snapshot
-      ? { kind: 'league', snapId: entry.snapshot.id }
-      : { kind: 'heuristic', name: entry.opponent };
+    const opponent = { kind: 'heuristic', name: opponentName };
     // HP 对手池预留：HP 轨迹由另一 agent 产出；桥接提供快照后填 snapshotId/snapshot 即可纳入联赛对手。
     // 当前 snapshotId 为 null，不启用；worker 对 kind='hp' 按联赛快照解析，缺失回退 score。
     if (HP_OPPONENT.snapshotId && rng() < 0.25) {
@@ -181,7 +215,7 @@ function buildProductionTasks(round, episodesDone, gamesThisRound, sel, weakMix,
     tasks.push({
       id: `r${round}-ep${episodesDone + g}`,
       role: 'produce', deckA, deckB, seed: SEED_BASE + episodesDone + g, modelSide, opponent,
-      tier: entry.tier, opponentName: opponent.kind === 'hp' ? 'hp' : entry.opponent,
+      tier: 'heuristic', opponentName: opponent.kind === 'hp' ? 'hp' : opponentName,
     });
   }
   return tasks;
@@ -192,16 +226,23 @@ function buildProductionTasks(round, episodesDone, gamesThisRound, sel, weakMix,
 function writeTrajectory(round, episodes) {
   const filePath = path.join(TRAJ_DIR, `round-${String(round).padStart(3, '0')}.jsonl`);
   const lines = [];
+  const SHAPING_GAMMA = 0.97;
   for (const ep of episodes) {
-    const n = ep.records.length;
-    ep.records.forEach((rec, i) => {
+    const records = ep.records;
+    const n = records.length;
+    records.forEach((rec, i) => {
       const mask = rec.afs.map(() => 1);
+      // 势能差塑形（potential-based，不改最优策略不动点）：r_t = γΦ(s_{t+1}) − Φ(s_t)；终局叠加胜负。
+      const phi = Number(rec.phi ?? 0);
+      const nextPhi = i < n - 1 ? Number(records[i + 1].phi ?? 0) : 0;
+      let reward = SHAPING_GAMMA * nextPhi - phi;
+      if (i === n - 1) reward += ep.outcome;
       lines.push(JSON.stringify({
         episodeId: ep.episodeId, player: ep.modelSide, deckId: ep.deckId,
         heroId: ep.heroId, archetype: ep.archetype, opponent: ep.opponentName, tier: ep.tier,
         obsFeatures: rec.f, actionFeatures: rec.afs, legalMask: mask, action: rec.action,
         oldLogp: Math.log(Math.max(1e-9, rec.piOld)),
-        reward: i === n - 1 ? ep.outcome : 0, value: rec.value, done: i === n - 1,
+        reward: +reward.toFixed(5), value: rec.value, done: i === n - 1,
       }));
     });
   }
@@ -230,16 +271,19 @@ function jsTrainStep(model, refModel, episodes) {
 
 // ---------------------------------------------------------------- PPO 子进程
 
-function runPpo(trajPath, ckptDir, epochs, roundTag) {
+function runPpo(trajPath, ckptDir, epochs, roundTag, initCkpt, replayPaths) {
   if (!fs.existsSync(PY_EXE)) return { skipped: true, reason: 'torch-cuda-venv python 不存在' };
   return new Promise((resolve) => {
     const args = [
-      PPO_SCRIPT, '--traj', trajPath, '--out', ckptDir,
+      '-u', PPO_SCRIPT, '--traj', trajPath, '--out', ckptDir,
       '--epochs', String(epochs), '--batch-size', '64', '--device', PPO_DEVICE,
       '--gamma', '0.99', '--lam', '0.95', '--val-ratio', '0.2',
-      '--policy-mode', 'ppo_bc', '--bc-coef', '0.5', '--lr', '1e-4', '--kl-coef', '0.02',
-      '--round-tag', String(roundTag),
+      '--policy-mode', 'ppo_bc', '--bc-coef', '0.6', '--lr', '1e-4', '--kl-coef', '0.02',
+      '--kl-cap', '0.05', '--hidden', String(LOOP_HIDDEN), '--round-tag', String(roundTag),
     ];
+    if (initCkpt && fs.existsSync(initCkpt)) args.push('--init-ckpt', initCkpt);
+    const replay = (replayPaths || []).filter((p) => p && fs.existsSync(p));
+    if (replay.length) args.push('--replay-traj', replay.join(':'));
     if (SMOKE) args.push('--smoke');
     const child = spawn(PY_EXE, args, {
       cwd: ROOT,
@@ -249,7 +293,7 @@ function runPpo(trajPath, ckptDir, epochs, roundTag) {
     let stderr = '', stdout = '';
     child.stderr.on('data', (d) => { stderr += d; });
     child.stdout.on('data', (d) => { stdout += d; });
-    const timer = setTimeout(() => { try { child.kill(); } catch { } }, 900000);
+    const timer = setTimeout(() => { try { child.kill(); } catch { } }, 2400000);
     child.on('close', (code) => {
       clearTimeout(timer);
       const summaryPath = path.join(ckptDir, 'ppo-summary.json');
@@ -381,6 +425,10 @@ async function main() {
   const league = new LeaguePool({ maxSize: 8, seed: SEED_BASE });
   const acceptedRef = status0.acceptedRef || null;
 
+  // 弱项自适应配比：按上一轮实测胜率加权（弱项越重）；缺观测保留基准权重。
+  const weakReport0 = C.loadJson(WEAK_REPORT_PATH, null);
+  let adaptiveMix = adaptiveWeakMix(weak.mix, weakReport0);
+
   // 工作模型：跨轮保留。resume 时从工作快照恢复；否则冷启动随机网。
   let workingModel = null;
   if (status0.workingSnap && fs.existsSync(status0.workingSnap)) {
@@ -405,7 +453,7 @@ async function main() {
     const prodPool = new Pool({ modelSnap: P.snapshot(workingModel), leagueSnaps });
     const episodes = [];
     let failures = 0;
-    const tasks = buildProductionTasks(round, base.games, GAMES_PER_ROUND, sel, weak.mix, league);
+    const tasks = buildProductionTasks(round, base.games, GAMES_PER_ROUND, sel, adaptiveMix, league);
     for (let wi = 0; wi < tasks.length; wi += WAVE_SIZE) {
       if (Date.now() > deadline) { console.log(`[v77-loop] 产局到达 deadline，本轮已收 ${episodes.length}/${tasks.length} 局。`); break; }
       const wave = tasks.slice(wi, wi + WAVE_SIZE);
@@ -429,7 +477,23 @@ async function main() {
     const prevSnap = P.snapshot(workingModel); // prev-gen 评测基准：本轮更新前的工作模型
     const ckptDir = path.join(CKPT_DIR, `round-${String(round).padStart(3, '0')}`);
     fs.mkdirSync(ckptDir, { recursive: true });
-    const ppo = await runPpo(trajPath, ckptDir, TRAIN_EPOCHS, round);
+    // 跨轮 warm start：取此前最近一个存在的 Python 检查点续训（容忍中断/跳轮；首轮无历史则随机初始化）。
+    const prevCkpt = fs.readdirSync(CKPT_DIR)
+      .filter((d) => /^round-\d+$/.test(d))
+      .map((d) => ({ n: Number(d.match(/\d+/)[0]), f: path.join(CKPT_DIR, d, 'ppo-checkpoint.pt') }))
+      .filter((x) => x.n < round && fs.existsSync(x.f))
+      .sort((a, b) => b.n - a.n)[0]?.f || null;
+    const initCkpt = prevCkpt;
+    // replay：最近两轮轨迹作为 BC 防遗忘数据（只监督动作，不参与 PPO 优势更新）；
+    // 仅保留最近 2 轮，避免历史回放累积过大导致 CPU 训练超时/内存压力。
+    const replayPaths = fs.readdirSync(TRAJ_DIR)
+      .filter((f) => /^round-\d+\.jsonl$/.test(f))
+      .map((f) => ({ f, n: Number(f.match(/\d+/)[0]) }))
+      .filter((x) => x.n < round)
+      .sort((a, b) => a.n - b.n)
+      .slice(-2)
+      .map((x) => path.join(TRAJ_DIR, x.f));
+    const ppo = await runPpo(trajPath, ckptDir, TRAIN_EPOCHS, round, initCkpt, replayPaths);
 
     // 回灌：把 Python 训练出的权重加载进 JS 模型；PPO 失败时回退到当前工作模型，保证闭环不中断。
     let candidate;
@@ -448,6 +512,7 @@ async function main() {
       candidate = P.deserialize(P.serialize(workingModel, { weightsVersion: `v77-r${round}` }));
     }
     C.atomicWrite(path.join(ckptDir, 'candidate.json'), Bridge.serializeModel(candidate, { weightsVersion: `v77-candidate-r${round}`, note: 'v77 闭环候选（Python 同构头回灌 JS）；门禁结果见 gate。' }));
+    const ppoFallback = ppo.summary || { skipped: ppo.skipped, reason: ppo.reason, code: ppo.code, stderrTail: ppo.stderrTail, stdoutTail: ppo.stdoutTail };
     const jsTrain = { updates: 0, policyLoss: 0, valueLoss: 0, entropy: 0, kl: 0, decisions: episodes.reduce((s, e) => s + e.records.length, 0), ppoLoaded: !loadFallback };
 
     // 3) 固定小集评测：候选 vs greedy/score/prev-gen（并行 + 子集轮换）
@@ -457,6 +522,7 @@ async function main() {
     const miniEval = {
       greedy: await evalAgainst(evalPool, loopDecks, 'greedy', EVAL_GAMES_PER_DECK, SEED_BASE + 500000, roundRot),
       score: await evalAgainst(evalPool, loopDecks, 'score', EVAL_GAMES_PER_DECK, SEED_BASE + 600000, roundRot),
+      uct: await evalAgainst(evalPool, loopDecks, 'uct-strong', EVAL_GAMES_PER_DECK, SEED_BASE + 700000, roundRot),
       prev: await evalAgainst(evalPool, loopDecks, 'prev', EVAL_GAMES_PER_DECK, SEED_BASE + 950000, roundRot),
     };
     await evalPool.terminate();
@@ -464,7 +530,7 @@ async function main() {
     const gateDecision = decideGate(miniEval.score);
     const gate = {
       primary: 'score',
-      score: miniEval.score, greedy: miniEval.greedy, prev: miniEval.prev,
+      score: miniEval.score, greedy: miniEval.greedy, uct: miniEval.uct, prev: miniEval.prev,
       ...gateDecision,
     };
 
@@ -483,8 +549,9 @@ async function main() {
     base.games += episodes.length; base.decisions += decisions; base.failures += failures;
     nextSeed += episodes.length;
 
-    const weakReport = buildWeakReport(episodes, { greedy: miniEval.greedy, score: miniEval.score, prev: miniEval.prev }, weak.mix);
+    const weakReport = buildWeakReport(episodes, { greedy: miniEval.greedy, score: miniEval.score, uct: miniEval.uct, prev: miniEval.prev }, weak.mix);
     C.atomicWrite(WEAK_REPORT_PATH, weakReport);
+    adaptiveMix = adaptiveWeakMix(weak.mix, weakReport); // 下一轮按本轮弱项胜率更新配比
 
     const ppoFinal = ppo.summary?.final || null;
     const trainVal = ppoFinal ? {
@@ -492,6 +559,9 @@ async function main() {
       train_policy_loss: ppoFinal.policy_loss, train_value_loss: ppoFinal.value_loss,
       val_policy_ce: ppoFinal.val_policy_ce, val_top1: ppoFinal.val_top1, val_value_mse: ppoFinal.val_value_mse,
       approx_kl: ppoFinal.approx_kl, anchor_kl: ppoFinal.anchor_kl, clipfrac: ppoFinal.clipfrac, entropy: ppoFinal.entropy,
+      warmStart: ppo.summary?.warmStart ?? null,
+      earlyStop: ppo.summary?.earlyStop ?? false,
+      replayDecisions: ppo.summary?.replayDecisions ?? 0, klCap: ppo.summary?.klCap ?? null,
     } : null;
     const workingSnapFile = path.join(CKPT_DIR, `working-r${String(round).padStart(3, '0')}.json`);
     C.atomicWrite(workingSnapFile, P.serialize(workingModel, { weightsVersion: `v77-working-r${round}`, note: 'v77 跨轮工作模型快照。' }));
@@ -500,7 +570,7 @@ async function main() {
       round, atGames: base.games, decisions, games: episodes.length, failures,
       wallSec: +((Date.now() - t0) / 1000).toFixed(1),
       samples: { episodes: episodes.length, decisions, train_n: trainVal?.train_n ?? null, val_n: trainVal?.val_n ?? null },
-      train: { js: jsTrain, ppo: ppo.summary || { skipped: ppo.skipped, reason: ppo.reason } },
+      train: { js: jsTrain, ppo: ppoFallback },
       trainVal,
       eval: miniEval, gate,
       weakReport: {

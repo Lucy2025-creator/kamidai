@@ -1,0 +1,164 @@
+{
+  "schema": "v77-open-eval/1",
+  "generatedAt": "2026-12-21T01:51:11.876Z",
+  "protocol": {
+    "hiddenInfo": true,
+    "sideSwap": "每牌组 g1 受测方先手 / g2 受测方后手（同种子）",
+    "seedBase": 771201,
+    "gamesPerPair": 32,
+    "decks": 16,
+    "deckPoolSource": "training/v74/ladder/meta-decks.json",
+    "opponents": [
+      "uct-strong"
+    ],
+    "subjects": [
+      "14m-v3best"
+    ],
+    "mctsPlayouts": 16,
+    "device": "cuda",
+    "vramFrac": 0.15,
+    "outFile": "uct-summary.json"
+  },
+  "matchups": [
+    {
+      "subject": "14m-v3best",
+      "opponent": "uct-strong",
+      "games": 1024,
+      "wins": 337,
+      "losses": 685,
+      "draws": 2,
+      "failures": 0,
+      "decisions": 64044,
+      "winrate": 0.3301,
+      "wilson95": {
+        "winrate": 0.3301,
+        "lower": 0.302,
+        "upper": 0.3595,
+        "n": 1024,
+        "wins": 338
+      },
+      "first": {
+        "n": 512,
+        "wins": 176,
+        "draws": 0,
+        "winrate": 0.3438
+      },
+      "second": {
+        "n": 512,
+        "wins": 161,
+        "draws": 2,
+        "winrate": 0.3164
+      },
+      "avgDecisionMs": 24.36,
+      "sampleSufficient": true
+    }
+  ],
+  "elo": {
+    "anchored": {
+      "14m-v3best": null,
+      "uct-strong": null
+    },
+    "raw": {
+      "14m-v3best": 938.52,
+      "uct-strong": 1061.48
+    },
+    "anchor": "random=1000",
+    "source": "基于本批 H2H 对局迭代 Elo（K=32），以 random=1000 为锚平移；样本小，仅作相对强弱参考。"
+  },
+  "curriculum": {
+    "note": "分阶段课程配比；random 在后期占比为 0；后期 50% 自对弈 + 50% 对外挑战。",
+    "stages": [
+      {
+        "id": "A-基础期",
+        "goal": "规则/场面基础，建立合法动作与交换直觉",
+        "mix": {
+          "random": 0.25,
+          "greedy": 0.5,
+          "score": 0.25
+        },
+        "excluded": [
+          "mcts",
+          "lookahead",
+          "uct-strong"
+        ],
+        "note": "冷启动阶段不启用强搜索；random 仅用于早期兜底。"
+      },
+      {
+        "id": "B-中期",
+        "goal": "引入外部强对手与自对弈，提升局面判断",
+        "mix": {
+          "selfPlay": 0.3,
+          "greedy": 0.2,
+          "score": 0.2,
+          "mcts": 0.15,
+          "lookahead": 0.125,
+          "uct-strong": 0.125
+        },
+        "excluded": [
+          "random"
+        ],
+        "note": "random 占比 0；自对弈与外部挑战并行，弱项牌组定向加权。"
+      },
+      {
+        "id": "C-后期",
+        "goal": "对外挑战为主，压测稳健性与终局处理",
+        "mix": {
+          "selfPlay": 0.5,
+          "external": {
+            "greedy": 0.15,
+            "score": 0.2,
+            "mcts": 0.2,
+            "lookahead": 0.225,
+            "uct-strong": 0.225
+          }
+        },
+        "excluded": [
+          "random"
+        ],
+        "note": "50% 自对弈 + 50% 外部对手；random=0；外部对手按本批 Elo 与弱项覆盖度加权。"
+      }
+    ],
+    "inclusionRule": "对手须通过保真验证（合法动作/隐藏信息/结算一致）并在本评测有对局记录后纳入课程；未验证候选不进配比。"
+  },
+  "openSourceCandidates": [
+    {
+      "id": "SabberStone-Modern",
+      "url": "https://github.com/SabOrg228/SabberStone-Modern",
+      "commit": "60d3d0ba38f1e3aedc92ae9f2aa4263c2ddb2b0f",
+      "license": "AGPL-3.0",
+      "status": "blocked-connector-gap",
+      "entry": "Releases v1.0 便携控制台 SabberStone-Modern-v1.0-win-x64.exe（95.4MB）已下载；本机 --help 与 --headless --seed 42 均可运行、对局退出码 0；策略仅 random/basic-aggro/silverfish，无随仓 NN 权重。",
+      "gaps": [
+        "Modern CLI 无 oracle/stdin 逐决策桥接：无法把 KAMIDAI 模型决策喂入该引擎，需补局面/动作适配层。",
+        "需在 Modern 引擎与 SoloStone/HsSim 之间逐张校准触发规则（奥秘/亡语/buff/复制/光环）。",
+        "AGPL 隔离：克隆/编译产物仅留 .tmp，不并入 Web/APK 发布树。"
+      ],
+      "evidence": "本批浅克隆 .tmp/opensource-v77/SabberStone-Modern（1527 文件）；便携 exe 本机跑通 --help 与 headless random（exit 0）；Releases API 返回 exe 与 SHA256SUMS；仓库无 .pt/.onnx/.h5 权重。"
+    },
+    {
+      "id": "TavernLab-HSsim",
+      "url": "https://github.com/Hanqi-b/TavernLab-HSsim",
+      "commit": "d6ca7dcc6554c143858a9dba4c01592e55a317fa",
+      "license": "AGPL-3.0-or-later",
+      "status": "smoke-pass-blocked-adapter",
+      "entry": "fireplace/ 内置 heuristic_agent / mcts_agent / radical_agent / codex_agent / agent_factory / agent_api；无随仓 NN 权重。",
+      "gaps": [
+        "需做 Fireplace 局面/动作 ↔ SoloStone 公开观测适配（隐藏信息合法动作全集映射）后才能上桌。",
+        "两套规则覆盖需抽样核对（奥秘/亡语/buff/复制/光环），差异未校准前不能作为 KAMIDAI 跨引擎对手。",
+        "codex 策略仅经 transport 接入；heuristic/radical/mcts 为内建策略，非第三方权重模型。"
+      ],
+      "evidence": "隔离 venv .tmp/opensource-v77/tavern-venv（py3.12，--system-site-packages）；hearthstone-data 251952.1，hearthstone 9.23.0（仓库 pin 9.21.1，版本偏差已记录）；Scholomance.xml 因 autocrlf CRLF→LF 修正后 sha256 对齐 28de30…9998；无头冒烟：cards.db.initialize() + 一局 play_full_game(seed=771201) 正常 GameOver，heuristic/radical/mcts 工厂构造 PASS（.tmp/opensource-v77/tavern_smoke.py）。"
+    }
+  ],
+  "limitations": [
+    "本批对局在自研 JS 引擎内进行；规则实现与 HsSim(SabberStone) 存在口径差，胜率只反映本桥接工程口径。",
+    "对局样本量以命令行参数为准；未达 1000 局的对手已在 matchups.sampleSufficient 标 false，不做显著压制结论。",
+    "对手池为内建启发式/搜索策略，非第三方开源权重模型；第三方候选见 openSourceCandidates（未上桌）。",
+    "隐藏信息合规：对手手牌仅张数，不传手牌内容/牌库顺序/奥秘 cardId。",
+    "未跑对手-对手全矩阵（heuristic-heuristic 仅经 H2H 间接进入 Elo）；控制批公平性未单独验证。",
+    "v3 训练、fast pipeline、monitor 未停未改；侧车只推理不训练。"
+  ],
+  "timing": {
+    "wallSec": 1023
+  }
+}

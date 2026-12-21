@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-20T20:52:45Z",
+  "generatedAt": "2026-12-20T23:59:43Z",
   "dataset": {
     "scaleTotal": 10227843,
     "sampled": 5000,
     "holdout": 1000,
     "train": 4000,
     "source": "training\\v75\\scaling\\data-scale\\manifest.json",
-    "note": "npz 紧凑张量重建 v76 小模型特征；动作类型映射存在损失，Top-1 绝对值需结合该限制解读"
+    "note": "npz 紧凑张量重建 v76 小模型特征；动作类型映射存在损失，Top-1 绝对值需结合该限制解读；vLL 绝对值不可直比 v76 基线"
   },
   "rounds": [
     {
@@ -106,6 +106,148 @@
       "deltaTop1VsV75": -0.0707
     }
   ],
+  "probe": {
+    "config": {
+      "epochs": 6,
+      "lr": 0.003,
+      "batch": 512,
+      "valueW": 1.0,
+      "policyW": 1.0,
+      "wd": 0.0001,
+      "valueDropout": 0.2,
+      "valueTarget": "terminal actor-perspective y (win=1/lose=0/draw=0.5); 无自举",
+      "split": "by-gameId"
+    },
+    "train": 3978,
+    "holdout": 1022,
+    "curve": [
+      {
+        "n": 1022,
+        "policyTop1": 0.5900195694716243,
+        "policyTop1CI95": [
+          0.5606653620352251,
+          0.6203767123287671
+        ],
+        "policyCE": 1.3435945875490258,
+        "valueLogloss": 0.6879530938054251,
+        "valueLoglossCI95": [
+          0.6854740646122837,
+          0.6905333718281319
+        ],
+        "top1Agreement": 0.5900195694716243,
+        "epoch": 1,
+        "trainLoss": 2.0874802470207214
+      },
+      {
+        "n": 1022,
+        "policyTop1": 0.6027397260273972,
+        "policyTop1CI95": [
+          0.5743639921722113,
+          0.6350538160469668
+        ],
+        "policyCE": 1.2958582325418124,
+        "valueLogloss": 0.6696345863276965,
+        "valueLoglossCI95": [
+          0.6645628937500039,
+          0.6753627753574146
+        ],
+        "top1Agreement": 0.6027397260273972,
+        "epoch": 2,
+        "trainLoss": 1.940618708729744
+      },
+      {
+        "n": 1022,
+        "policyTop1": 0.6095890410958904,
+        "policyTop1CI95": [
+          0.5812133072407045,
+          0.6409246575342465
+        ],
+        "policyCE": 1.2639006810279576,
+        "valueLogloss": 0.6275835754586759,
+        "valueLoglossCI95": [
+          0.6153973621959614,
+          0.6405417250115752
+        ],
+        "top1Agreement": 0.6095890410958904,
+        "epoch": 3,
+        "trainLoss": 1.865485057234764
+      },
+      {
+        "n": 1022,
+        "policyTop1": 0.6164383561643836,
+        "policyTop1CI95": [
+          0.5870841487279843,
+          0.6467710371819961
+        ],
+        "policyCE": 1.248277949767181,
+        "valueLogloss": 0.5914953484504307,
+        "valueLoglossCI95": [
+          0.5705947039896757,
+          0.612842509814642
+        ],
+        "top1Agreement": 0.6164383561643836,
+        "epoch": 4,
+        "trainLoss": 1.8049559742212296
+      },
+      {
+        "n": 1022,
+        "policyTop1": 0.6232876712328768,
+        "policyTop1CI95": [
+          0.5949119373776908,
+          0.6545988258317026
+        ],
+        "policyCE": 1.237335365490367,
+        "valueLogloss": 0.5762795026891604,
+        "valueLoglossCI95": [
+          0.5488928199085953,
+          0.6043718354342735
+        ],
+        "top1Agreement": 0.6232876712328768,
+        "epoch": 5,
+        "trainLoss": 1.7667478621006012
+      },
+      {
+        "n": 1022,
+        "policyTop1": 0.6144814090019569,
+        "policyTop1CI95": [
+          0.5860812133072407,
+          0.6457925636007827
+        ],
+        "policyCE": 1.2363413708221378,
+        "valueLogloss": 0.5673614723376434,
+        "valueLoglossCI95": [
+          0.5380760232733887,
+          0.5956375657559834
+        ],
+        "top1Agreement": 0.6144814090019569,
+        "epoch": 6,
+        "trainLoss": 1.7488651424646378
+      }
+    ],
+    "best": {
+      "n": 1022,
+      "policyTop1": 0.6144814090019569,
+      "policyTop1CI95": [
+        0.5860812133072407,
+        0.6457925636007827
+      ],
+      "policyCE": 1.2363413708221378,
+      "valueLogloss": 0.5673614723376434,
+      "valueLoglossCI95": [
+        0.5380760232733887,
+        0.5956375657559834
+      ],
+      "top1Agreement": 0.6144814090019569,
+      "epoch": 6,
+      "trainLoss": 1.7488651424646378
+    },
+    "systematicRise": false
+  },
+  "diagnosis": {
+    "v76ValueAnchor": "v76 训练脚本价值目标全程为终局行动方胜负 y（胜1/负0/平0.5），教师价值未混入模型自身预测（见 v76-reanalysis-value-fix.py teacher_round1/puct_teacher 末行 v_list.append(s[\"y\"])）。",
+    "harnessMismatch": "本脚本从 npz 重建 32 维场面 + 23 维动作特征：对手块顺序与 v76 raw side_features 不完全一致（npz 对手侧缺 mana/baseMana/fatigue，quests/locs 维为 0），动作类型映射有损失；v76 R1→R3 权重在该重建特征上的 vLL 上升主要来自特征重建失配 + 后段 checkpoint 在 raw 特征上更过拟合，不代表生产价值头在真实数据上回归。",
+    "v76RawHoldout": "v76 raw 特征留出集 vLL 三轮 0.5295/0.5215/0.5220 基本持平，未出现逐轮系统性恶化。"
+  },
   "baseline": {
     "v76": [
       {

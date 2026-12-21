@@ -63,6 +63,9 @@ def main() -> None:
         "registered_temporal_gap": 0,
         "unmatched_oracle_tokens": 0,
         "unmatched_bridge_tokens": 0,
+        "ceil_steps": 0,
+        "ceil_reachable_clean": 0,
+        "ceil_agree_clean": 0,
         "act_type": [0, 0], "act_src": [0, 0], "act_tgt": [0, 0],
         "act_src_ent": [0, 0], "act_tgt_ent": [0, 0], "act_pos": [0, 0],
         "act_choose": [0, 0],
@@ -98,6 +101,7 @@ def main() -> None:
             },
             "grade": au["fidelity_grade"],
             "grading_notes": au.get("grading_notes", {}),
+            "ceiling": au.get("ceiling", {}),
             "failures": 0,
             "fallback_count": 0,
         })
@@ -116,6 +120,11 @@ def main() -> None:
         agg["registered_temporal_gap"] += au["grading_notes"].get("registered_temporal_gap_84_95", 0)
         agg["unmatched_oracle_tokens"] += m["unmatched_oracle_tokens"]
         agg["unmatched_bridge_tokens"] += m["unmatched_bridge_tokens"]
+
+        ceil = au.get("ceiling") or {}
+        agg["ceil_steps"] += ceil.get("steps", 0)
+        agg["ceil_reachable_clean"] += ceil.get("reachable_clean_steps", 0)
+        agg["ceil_agree_clean"] += ceil.get("agree_on_reachable_clean", 0)
 
         def hit(key: str, ent: str | None = None) -> tuple[int, int]:
             agree = a[key] if ent is None else a[ent]
@@ -176,21 +185,46 @@ def main() -> None:
                 "unexplained_bridge_zero": agg["unexplained_dense_zero"],
                 "registered_temporal_slots_84_95": agg["registered_temporal_gap"],
             },
+            "protocol_compliant_ceiling": {
+                "blocked_slots": [84, 85, 86, 87, 88, 95],
+                "blocked_reason": "t0–t4 对手手牌 age/mulligan 身份、t11 DeckInference 后验，隐藏信息协议下不可重建。",
+                "steps": agg["ceil_steps"],
+                "reachable_clean_steps": agg["ceil_reachable_clean"],
+                "reachable_dirty_steps": agg["ceil_steps"] - agg["ceil_reachable_clean"],
+                "agree_on_reachable_clean": agg["ceil_agree_clean"],
+                # 可达通道口径天花板 = 可达通道已对齐步中 top1 一致数 / 全部决策步。
+                "reachable_ceiling_pct": _pct(agg["ceil_agree_clean"], agg["ceil_steps"]),
+                "clean_conditional_agree_pct": _pct(agg["ceil_agree_clean"], agg["ceil_reachable_clean"]),
+                "formula": "ceiling = agree(reachable_clean) / steps；reachable_clean = 未在排除 blocked 槽后的任何可达 dense 槽出现 bridge/oracle 偏差的决策步；token/动作通道已 100% 对齐，不计入可达缺口。",
+            },
             "token_set_reconciled": reconciled,
             "unmatched_oracle_tokens": agg["unmatched_oracle_tokens"],
             "unmatched_bridge_tokens": agg["unmatched_bridge_tokens"],
         },
         "fidelity_grade": grade,
+        "calibers": {
+            "full_channel": {
+                "replay_top1_pct": replay,
+                "threshold_a": 90.0,
+                "note": "全通道口径：含协议 blocked 槽 t0–t4(84–88)、t11(95)。这些槽在隐藏信息协议下不可补齐，全通道 A 在协议前提下不可达；不得用私有对手手牌/后验伪造。",
+            },
+            "reachable_channel": {
+                "reachable_ceiling_pct": _pct(agg["ceil_agree_clean"], agg["ceil_steps"]),
+                "threshold_a": 90.0,
+                "note": "协议合规可达通道口径：排除 blocked 槽后的可达 dense 通道 + 已 100% 对齐的 token/动作通道；天花板 = 可达通道已对齐步中 top1 一致数 / 全部决策步。",
+            },
+        },
         "old_caliber_reference": OLD_CALIBER,
         "grade_thresholds": {
-            "A": "replay>=90% 且动作映射 1:1、失败 0、剩余缺口已登记",
-            "S": "replay>=95% 且动作空间/隐藏信息协议一致、事实层无置零、夹具 diff 无未解释缺口、无 fallback",
+            "A_full_channel": "全通道 replay>=90% 且动作映射 1:1、失败 0、剩余缺口已登记（含 blocked 槽，协议下不可达）",
+            "A_reachable_channel": "协议合规可达通道天花板>=90%，动作映射 1:1、失败 0、可达通道无未解释置零",
+            "S": "replay>=95% 且动作空间/隐藏信息协议一致、事实层无置零、夹具 diff 无未解释缺口、无 fallback（协议 blocked，不可达）",
         },
         "blockers_to_higher": [
             "S 级 blocked（隐藏信息协议内在冲突）：t0–t4 依赖对手手牌 age/mulligan 身份、t11 依赖搜索推理后验，"
             "协议一致前提下禁止输入，不可重建；不得用私有对手手牌数据伪造。",
-            "t5–t8 需上一回合 snapshot（host 维护 prev 血量/攻击），静态记录不含；t9/t10 已用公开 PlayHistory 尾部计数补齐。",
-            "非时间通道残余缺口（0–63 / 64–83 / 96–127 的 AutoProgress 历史计数器与少量 token 差异）待逐槽位清零或逐条登记。",
+            "t5–t8（89–92）已按己方回合边界维护 prev 血量/场面攻击快照（审计与 Python 桥接同口径）；残余少量缺口来自回合边界处静态记录缺少上一回合 Board/Health 快照；t9/t10（93/94）用公开 PlayHistory 尾部计数，己方出牌序列记录不全（无 OwnPlayed）。",
+            "非时间通道仅剩 2 处未解释置零（50 局 slot 30 ready 潜力边界槽）；slot 105 ChoicePending 已由合法 CHOOSE 动作判定补齐，0–63 / 64–83 / 96–127 其余槽位清零，token 集 100% 对齐。",
             "temporal 通道在训练 history_mode=none（空历史一致）下对前向的实际影响待更大夹具复核。",
         ],
         "s_blocked_reason": "对手手牌身份/推理后验与隐藏信息协议不可同时满足；S 级协议一致性在此前提下不可达。",

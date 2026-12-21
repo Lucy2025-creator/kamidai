@@ -18,6 +18,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from training.v77.encoding import G
+
 V75_NET = Path(__file__).resolve().parents[1] / "v75" / "net"
 
 
@@ -110,7 +112,7 @@ class V77Net(nn.Module):
         # 职业嵌入 + 全局标量
         self.self_cls_emb = nn.Embedding(n_classes + 1, 32)
         self.foe_cls_emb = nn.Embedding(n_classes + 1, 32)
-        self.state_cls = nn.Linear(16 + 2 * 32, dim)
+        self.state_cls = nn.Linear(G + 2 * 32, dim)
 
         enc = nn.TransformerEncoderLayer(
             d_model=dim, nhead=heads, dim_feedforward=ff, dropout=dropout,
@@ -206,3 +208,25 @@ class V77Net(nn.Module):
 
 def count_params(m: nn.Module) -> int:
     return sum(p.numel() for p in m.parameters() if p.requires_grad)
+
+
+def load_compatible(model: nn.Module, state_dict: Dict) -> Dict[str, list]:
+    """按形状兼容加载旧 checkpoint：形状一致的张量复制，加宽/增行的层跳过并保留随机初始化。
+
+    返回 loaded / skipped（形状不符或新增键）/ missing（本模型未命中）清单，供训练日志核对。
+    """
+    own = model.state_dict()
+    loaded, skipped, missing = [], [], []
+    for k, v in state_dict.items():
+        if k not in own:
+            skipped.append(k)
+            continue
+        if own[k].shape != v.shape:
+            skipped.append(k + "(shape)")
+            continue
+        own[k].copy_(v)
+        loaded.append(k)
+    for k in own:
+        if k not in loaded:
+            missing.append(k)
+    return {"loaded": loaded, "skipped": skipped, "missing": missing}

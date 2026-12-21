@@ -1,66 +1,58 @@
 {
-  "fixture": "D:\\DSH\\Future\\kamidai\\.tmp\\hp-out\\selfplay-50.jsonl",
-  "checkpoint": "D:\\DSH\\Future\\kamidai\\.tmp\\hp-checkpoints\\hearthpilot-r12-eotv3-18k.pt",
+  "fixture": ".tmp\\hp-out\\selfplay-50.jsonl",
+  "checkpoint": ".tmp\\hp-checkpoints\\hearthpilot-r12-eotv3-18k.pt",
   "steps": 4818,
   "steps_with_actions": 4818,
   "metrics": {
-    "replay_top1_agreement_pct": 86.16,
-    "score_mae": 0.64725,
-    "rank_correlation_mean": 0.90925,
-    "value_bias_mean": -0.13847,
-    "dense_mae": 0.06673,
+    "replay_top1_agreement_pct": 85.24,
+    "score_mae": 0.72361,
+    "rank_correlation_mean": 0.90115,
+    "value_bias_mean": -0.16547,
+    "dense_mae": 0.07627,
     "dense_slot_diff_top": [
       {
-        "slot": 10,
-        "meanAbsDiff": 6309.79998
+        "slot": 91,
+        "meanAbsDiff": 8480.2667
       },
       {
-        "slot": 9,
-        "meanAbsDiff": 5556.60001
+        "slot": 94,
+        "meanAbsDiff": 7519.19996
+      },
+      {
+        "slot": 90,
+        "meanAbsDiff": 5846.20003
       },
       {
         "slot": 95,
         "meanAbsDiff": 4119.31731
       },
       {
+        "slot": 93,
+        "meanAbsDiff": 3569.39998
+      },
+      {
+        "slot": 92,
+        "meanAbsDiff": 3131.00002
+      },
+      {
+        "slot": 89,
+        "meanAbsDiff": 2659.73337
+      },
+      {
         "slot": 87,
         "meanAbsDiff": 2574.55
-      },
-      {
-        "slot": 93,
-        "meanAbsDiff": 2159.80005
-      },
-      {
-        "slot": 94,
-        "meanAbsDiff": 2106.80004
-      },
-      {
-        "slot": 91,
-        "meanAbsDiff": 2063.60004
       },
       {
         "slot": 86,
         "meanAbsDiff": 1714.0
       },
       {
-        "slot": 92,
-        "meanAbsDiff": 1689.6667
-      },
-      {
         "slot": 84,
         "meanAbsDiff": 1572.80003
       },
       {
-        "slot": 90,
-        "meanAbsDiff": 1500.33336
-      },
-      {
         "slot": 88,
         "meanAbsDiff": 1331.84302
-      },
-      {
-        "slot": 89,
-        "meanAbsDiff": 1275.33336
       },
       {
         "slot": 85,
@@ -69,19 +61,89 @@
       {
         "slot": 6,
         "meanAbsDiff": 519.0
+      },
+      {
+        "slot": 10,
+        "meanAbsDiff": 462.0
+      },
+      {
+        "slot": 11,
+        "meanAbsDiff": 427.0
       }
     ],
-    "dense_nz_mismatch_bridge_zero": 53641,
-    "dense_nz_mismatch_oracle_zero": 2156,
+    "dense_nz_mismatch_bridge_zero": 26153,
+    "dense_nz_mismatch_oracle_zero": 5348,
+    "dense_gap_slot_top": [
+      {
+        "slot": 95,
+        "bridge_zero": 4818,
+        "meanAbsDiff": 4119.31731
+      },
+      {
+        "slot": 87,
+        "bridge_zero": 4814,
+        "meanAbsDiff": 2574.55
+      },
+      {
+        "slot": 88,
+        "bridge_zero": 4814,
+        "meanAbsDiff": 1331.84302
+      },
+      {
+        "slot": 84,
+        "bridge_zero": 4452,
+        "meanAbsDiff": 1572.80003
+      },
+      {
+        "slot": 85,
+        "bridge_zero": 3440,
+        "meanAbsDiff": 799.90002
+      },
+      {
+        "slot": 86,
+        "bridge_zero": 3260,
+        "meanAbsDiff": 1714.0
+      },
+      {
+        "slot": 92,
+        "bridge_zero": 274,
+        "meanAbsDiff": 3131.00002
+      },
+      {
+        "slot": 89,
+        "bridge_zero": 153,
+        "meanAbsDiff": 2659.73337
+      },
+      {
+        "slot": 90,
+        "bridge_zero": 77,
+        "meanAbsDiff": 5846.20003
+      },
+      {
+        "slot": 91,
+        "bridge_zero": 26,
+        "meanAbsDiff": 8480.2667
+      },
+      {
+        "slot": 93,
+        "bridge_zero": 23,
+        "meanAbsDiff": 3569.39998
+      },
+      {
+        "slot": 30,
+        "bridge_zero": 2,
+        "meanAbsDiff": 105.6
+      }
+    ],
     "dense_sentinel_cells": 31,
     "dense_gap_by_region": {
-      "0-63 FillDense64": 1942,
-      "64-83 LiveGlobalRules20": 127,
-      "84-95 temporal history": 48567,
-      "96-127 aura/progress/class": 3005
+      "0-63 FillDense64": 2,
+      "64-83 LiveGlobalRules20": 0,
+      "84-95 temporal history": 26151,
+      "96-127 aura/progress/class": 0
     },
     "token_count_match_pct": 100.0,
-    "token_attr_mae": 0.00768,
+    "token_attr_mae": 0.00767,
     "unmatched_oracle_tokens": 0,
     "unmatched_bridge_tokens": 0
   },
@@ -108,14 +170,31 @@
     "enemy hand content / enemy deck remaining identities (hidden, intentionally omitted)",
     "reward entity chain for active quest; aura provenance of temporary stats",
     "effect-atom aura/public-tag internals (zone6/7 Val1/Val2 partially reconstructed)",
-    "dense temporal slots 84–95 (intra-turn event history; not reconstructable from public obs)",
+    "dense temporal 84–88 / 95 (opp hand age/mulligan identity, deck posterior; hidden, blocked); 89–92 (prev-turn hp/atk deltas; need host prev-turn snapshot); 93–94 public PlayHistory plays",
     "dense AutoProgress counters without engine tag exposure (CthunPop/Herald/Imbue/DrSummons half, PendingRewards/HeroPortal where Controller tags absent)"
   ],
+  "ceiling": {
+    "blocked_slots": [
+      84,
+      85,
+      86,
+      87,
+      88,
+      95
+    ],
+    "blocked_reason": "t0–t4 对手手牌 age/mulligan 身份、t11 DeckInference 后验，隐藏信息协议下不可重建。",
+    "steps": 4818,
+    "reachable_clean_steps": 4292,
+    "reachable_dirty_steps": 526,
+    "agree_on_reachable_clean": 3652,
+    "reachable_ceiling_pct": 75.8,
+    "clean_conditional_agree_pct": 85.09
+  },
   "fidelity_grade": "B",
   "grading_notes": {
     "action_aligned": true,
-    "unexplained_dense_zero": 5074,
+    "unexplained_dense_zero": 2,
     "token_set_reconciled": true,
-    "registered_temporal_gap_84_95": 48567
+    "registered_temporal_gap_84_95": 26151
   }
 }

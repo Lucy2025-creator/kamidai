@@ -1,0 +1,100 @@
+{
+ "schema": "v77-bridge-replay/1",
+ "checks": {
+  "coin_lower": true,
+  "coin_upper": true,
+  "hero_plain": true,
+  "hero_prefix": true,
+  "case_insensitive": true,
+  "derivative_strip": true,
+  "dyn_oov": true,
+  "class_paladin_control": true,
+  "class_warrior": true,
+  "class_heroClass": true,
+  "class_none": true
+ },
+ "allChecksPass": true,
+ "raw": {
+  "old": {
+   "n": 1200,
+   "otherSelfPct": 0.4942,
+   "otherFoePct": 0.48,
+   "oovPct": 0.0,
+   "oovTokens": [],
+   "tokenTotal": 40406,
+   "heroSrcNull": 2651,
+   "heroSrcHeroToken": 0
+  },
+  "new": {
+   "n": 1200,
+   "otherSelfPct": 0.0,
+   "otherFoePct": 0.0,
+   "oovPct": 0.0,
+   "oovTokens": [],
+   "tokenTotal": 40406,
+   "heroSrcNull": 2651,
+   "heroSrcHeroToken": 0
+  }
+ },
+ "dump": {
+  "old": {
+   "n": 368,
+   "otherSelfPct": 0.0,
+   "otherFoePct": 0.0,
+   "oovPct": 0.1149,
+   "oovTokens": [
+    [
+     "HERO",
+     1018
+    ],
+    [
+     "dyn_Mirror_Image",
+     54
+    ],
+    [
+     "dyn_衍生物",
+     7
+    ],
+    [
+     "CS2_101T",
+     6
+    ],
+    [
+     "TSC_937T3",
+     6
+    ],
+    [
+     "TSC_937T",
+     4
+    ],
+    [
+     "dyn_鳄鱼",
+     2
+    ]
+   ],
+   "tokenTotal": 9545
+  },
+  "new": {
+   "n": 368,
+   "otherSelfPct": 0.0,
+   "otherFoePct": 0.0,
+   "oovPct": 0.0066,
+   "oovTokens": [
+    [
+     "dyn_Mirror_Image",
+     54
+    ],
+    [
+     "dyn_衍生物",
+     7
+    ],
+    [
+     "dyn_鳄鱼",
+     2
+    ]
+   ],
+   "tokenTotal": 9545
+  }
+ },
+ "note": "旧映射为补丁前 inline 复刻；新映射走 encoding.py。DYN_* 动态名仍归 OOV=1（无新 embedding 槽位）。"
+}

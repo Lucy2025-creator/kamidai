@@ -1,0 +1,484 @@
+{
+  "schema": "v78-rule-calibration/1",
+  "generatedAt": "2026-12-21T21:16:04",
+  "scope": "跨引擎规则逐张校准（阶段/编码/历史/职业映射 + 机制覆盖 + 实测证据）；不含逐卡结算黄金对照（M6）。",
+  "mechanics": [
+    {
+      "key": "taunt",
+      "soloStone": "kw.taunt",
+      "fireplace": "obs.taunt",
+      "modern": "FriendlyBoard/OpponentBoard 嘲讽标记",
+      "evidence": "Fireplace 实测局棋盘普查；SoloStone 8 局 boardCensusAgg taunt=19"
+    },
+    {
+      "key": "charge",
+      "soloStone": "kw.charge",
+      "fireplace": "obs.charge",
+      "modern": "Board 冲锋标记",
+      "evidence": "观测面存在；逐卡结算未 diff"
+    },
+    {
+      "key": "rush",
+      "soloStone": "kw.rush",
+      "fireplace": "obs.rush",
+      "modern": "Board 突袭标记",
+      "evidence": "观测面存在；逐卡结算未 diff"
+    },
+    {
+      "key": "windfury",
+      "soloStone": "kw.windfury",
+      "fireplace": "obs.windfury",
+      "modern": "Board 风怒标记",
+      "evidence": "观测面存在；逐卡结算未 diff"
+    },
+    {
+      "key": "divineShield",
+      "soloStone": "kw.divineShield",
+      "fireplace": "obs.divine_shield",
+      "modern": "Board 圣盾标记",
+      "evidence": "观测面存在；逐卡结算未 diff"
+    },
+    {
+      "key": "lifesteal",
+      "soloStone": "kw.lifesteal",
+      "fireplace": "obs.lifesteal",
+      "modern": "Board 吸血标记",
+      "evidence": "SoloStone 8 局 boardCensusAgg lifesteal=1；观测面存在"
+    },
+    {
+      "key": "poisonous",
+      "soloStone": "kw.poisonous",
+      "fireplace": "obs.poisonous",
+      "modern": "Board 剧毒标记",
+      "evidence": "观测面存在；逐卡结算未 diff"
+    },
+    {
+      "key": "stealth",
+      "soloStone": "kw.stealth",
+      "fireplace": "obs.stealthed",
+      "modern": "Board 潜行标记",
+      "evidence": "观测面存在；逐卡结算未 diff"
+    },
+    {
+      "key": "reborn",
+      "soloStone": "kw.reborn",
+      "fireplace": "obs.reborn",
+      "modern": "Board 复生标记",
+      "evidence": "SoloStone boardCensusAgg reborn=1；观测面存在"
+    },
+    {
+      "key": "freeze",
+      "soloStone": "kw.frozen",
+      "fireplace": "obs.frozen",
+      "modern": "Board 冻结标记",
+      "evidence": "观测面存在；逐卡结算未 diff"
+    },
+    {
+      "key": "deathrattle",
+      "soloStone": "trigger deathrattle",
+      "fireplace": "obs.has_deathrattle + 对局内 Processing Deathrattle",
+      "modern": "Core 亡语结算；Lab 投影不含亡语旗标",
+      "evidence": "Fireplace v78-cal 局多次触发亡语（银手新兵/战争头领/蛇人等）；Modern 经 Core 执行，观测面未见亡语旗标"
+    },
+    {
+      "key": "battlecry",
+      "soloStone": "trigger battlecry",
+      "fireplace": "对局内 Battlecry 激活",
+      "modern": "Core 战吼结算",
+      "evidence": "Fireplace v78-cal 局大量战吼；SoloStone battlecry=2976"
+    },
+    {
+      "key": "aura",
+      "soloStone": "trigger aura",
+      "fireplace": "Board 随从经光环刷新（无独立 aura 旗标）",
+      "modern": "Core 光环刷新",
+      "evidence": "SoloStone aura=231；Fireplace 战争头领类光环在对局内生效；观测面无显式 aura 字段"
+    },
+    {
+      "key": "secret",
+      "soloStone": "trigger secret",
+      "fireplace": "obs.secrets / secret_classes / secrets_count",
+      "modern": "Secrets[]（Card.Id 列表）",
+      "evidence": "三端均暴露奥秘计数/身份；SoloStone secret=116"
+    },
+    {
+      "key": "buff",
+      "soloStone": "op buff",
+      "fireplace": "Enchantment/Buff 施加（对局内可见）",
+      "modern": "Core 增益结算",
+      "evidence": "Fireplace v78-cal 局 Rocky Carapace/Volcanic Might/Massive 等多次 Buff；SoloStone buff=1704"
+    },
+    {
+      "key": "copy",
+      "soloStone": "op summonCopy/discover",
+      "fireplace": "Give/Copy 触发（对局内可见）",
+      "modern": "Core 复制结算",
+      "evidence": "Fireplace v78-cal 局 Lady Liadrin Give(Copy) 触发；SoloStone copy=187"
+    },
+    {
+      "key": "weapon",
+      "soloStone": "weapon 卡",
+      "fireplace": "obs.weapon (atk/durability)",
+      "modern": "Board/Hand 武器实体",
+      "evidence": "三端均暴露武器；SoloStone weapon=365"
+    },
+    {
+      "key": "discover",
+      "soloStone": "op discover",
+      "fireplace": "Choices[]（发现/适应选项）",
+      "modern": "Choices[]（CardChoice）",
+      "evidence": "Fireplace v78-cal 局 Vicious Fledgling 多次适应选 3；CHOICE 阶段=4"
+    },
+    {
+      "key": "tradeable",
+      "soloStone": "kw.tradeable",
+      "fireplace": "观测面无独立 tradeable 旗标",
+      "modern": "观测面无独立 tradeable 旗标",
+      "evidence": "SoloStone tradeable=61；两端投影未单列，待补"
+    }
+  ],
+  "phaseMapping": {
+    "soloStone": {
+      "mulligan": "引擎 createBattle 直接使用传入牌组，未建模换牌决策阶段（与 Modern StartWithFullKeep 同类：mulligan 不由策略决定）。",
+      "choice": "动作枚举含 location/trade 等可选；侧车动作表用 CHOOSE/TRADE_CARD 编码。",
+      "played": "self.played = cardsPlayed 截断 24（公开打出历史）。",
+      "class": "self.ourClass / foe.oppClass 取 player.heroId。"
+    },
+    "fireplace": {
+      "mulligan": "observation.phase=MULLIGAN 已出现（v78-cal 局 MULLIGAN=2）；桥接动作表已映射 MULLIGAN。",
+      "choice": "observation.phase=CHOICE（v78-cal 局 CHOICE=4）；CHOOSE 动作经 choice_entity_id 解析，选项身份仅在可见实体范围内。",
+      "played": "Fireplace 自身投影不给出 played 列表；由 KamidaiFireplaceAgent 在本地记录已打出牌（公开信息），本局 kamidaiPlayed 已落盘。",
+      "class": "HERO_xx → 职业表映射（WARRIOR/PALADIN/…/DRUID），按观测 self 侧 hero.card_id 推导；报告级首观测职业字段为轮换视角，仅展示用途。",
+      "gaps": [
+        "手牌卡牌类型在投影里发 OTHER；minion/spell/weapon 标签未在 observation 投影中带出。",
+        "卡级静态关键词普查未枚举（hearthstone 包仅暴露 version）；机制一致性基于观测面 + 一局完整对局，非逐卡 DB 对照。"
+      ]
+    },
+    "modern": {
+      "mulligan": "Reset 调 TrajectoryRunner.StartWithFullKeep，换牌被自动接受；Lab 决策循环内没有 mulligan 动作可观测/可选择。",
+      "choice": "Observation.Choices[]（CardChoice: Id/Card）已暴露；动作经 PolicyDecision.FormatActionId 编码；桥接侧 CHOOSE 选项身份映射尚未对齐。",
+      "played": "PlayerView 仅含 CardsPlayedThisTurn，无累计 played 历史投影；侧车 played 列表为空或缺。",
+      "class": "PlayerView.Class = Hero.Card.Class.ToString()，职业面可用。",
+      "gaps": [
+        "Modern Lab 观测面（firstObservationKeys）无显式 mulligan/choice 阶段字段；Step 字段为回合步进。",
+        "Modern 无随仓 NN 权重；侧车决策回喂 Modern 引擎的 oracle 桥接本轮未打通（仅本地 Lab 一局 62 决策冒烟）。"
+      ]
+    }
+  },
+  "mismatches": [
+    {
+      "id": "M1",
+      "area": "MULLIGAN 阶段",
+      "detail": "三端 mulligan 口径统一为 keep-all：SoloStone 引擎未建模换牌决策；Modern 经 StartWithFullKeep 自动全留；Fireplace 透传 MULLIGAN 动作但策略不做取舍（空 mulligan_entity_ids）。评测证据 mulliganPolicy 固定为 keep-all。",
+      "status": "resolved",
+      "evidence": {
+        "bridge": ".tmp/opensource-v77/tavern_bridge.py（MULLIGAN_POLICY / M1 文档段）",
+        "report": "training/v78-open/tavern-kamidai-report.json（mulliganPolicy=keep-all）",
+        "modern": "StartWithFullKeep，决策循环内无 mulligan 选项"
+      }
+    },
+    {
+      "id": "M2",
+      "area": "played 历史投影",
+      "detail": "played 历史由桥接代理本地累计：仅我方公开打出牌，衍生物入场即计入，去重，截断最近 24 张，与 SoloStone 侧车 self.played=24 口径一致；对手隐藏手牌/牌库内容不入轨。",
+      "status": "resolved",
+      "evidence": {
+        "bridge": ".tmp/opensource-v77/tavern_bridge.py（played 截断 24）",
+        "modernHost": ".tmp/opensource-v77/modern_kamidai_host.py（played[-24:]）"
+      }
+    },
+    {
+      "id": "M3",
+      "area": "CHOICE 选项编码",
+      "detail": "CHOICE 选项编码表：choices=[{index,entityId,cardId,name}]，来源 pending_choice.options 与手牌 choose_options；CHOOSE 带 choiceId，PLAY_CARD/USE_HERO_POWER 带 optionId；实体解析不到保持 None，不回灌原始引擎实体 id。",
+      "status": "resolved",
+      "evidence": {
+        "encoding": ".tmp/opensource-v77/tavern_bridge.py（choice_encoding / choice_index / fireplace_action_to_solostone）",
+        "modernHost": ".tmp/opensource-v77/modern_kamidai_host.py（build_entity_index / map_action）"
+      }
+    },
+    {
+      "id": "M4",
+      "area": "Fireplace 手牌类型",
+      "detail": "Fireplace 手牌类型优先经 cards.db 按 card_id 取 CardType 枚举映射（HERO/MINION/SPELL/ENCHANTMENT/WEAPON/LOCATION）；DB 未收录再按观测属性回退（耐久→WEAPON，攻/血→MINION，否则 SPELL），不再无条件 OTHER。",
+      "status": "resolved",
+      "evidence": {
+        "bridge": ".tmp/opensource-v77/tavern_bridge.py（_card_type_label / _CARD_TYPE_MAP）",
+        "test": ".tmp/opensource-v77/tavern_bridge_test.py（16 断言全 PASS）"
+      }
+    },
+    {
+      "id": "M5",
+      "area": "卡级静态普查",
+      "detail": "卡级静态普查补到 Modern 侧：解析隔离克隆 CardDefs.xml（build 38377），与 SoloStone 内部校准并表；18 个机制标签给两端计数与差值，牌型分布并表。战吼/光环/buff/复制/发现/tradeable 无静态 GameTag，标 not-static-tag，不做差值结论。",
+      "status": "resolved",
+      "evidence": {
+        "census": "training/v78-open/m5-census.json（SoloStone 11867 / Modern 8303）",
+        "script": "training/v78-open/m5_static_census.py"
+      }
+    },
+    {
+      "id": "M6",
+      "area": "逐卡结算一致性",
+      "detail": "逐卡黄金对照已执行：34 卡（固定 13 张抽样 + 战吼/亡语/奥秘/光环/buff/复制/发现/武器/法术等代表卡），静态字段 + 最小对局可观测结果类跨引擎 diff。9 卡两端动态打出且结果类一致；12 卡静态一致但一端未合法打出（partial，不下结算结论）；13 张较新扩展卡不在 Fireplace 9611 卡库（not-comparable，不冒充对照）。可比字段内未检出引擎分叉；probe-gap 字段仅代表探针拿不到标签。",
+      "status": "completed-partial",
+      "evidence": {
+        "diff": "training/v78-open/m6-golden-diff.json",
+        "soloSnapshot": "training/v78-open/m6-solo-snapshot.json",
+        "fireSnapshot": "training/v78-open/m6-fireplace-snapshot.json",
+        "scripts": [
+          "training/v78-open/m6_golden_solo.mjs",
+          "training/v78-open/m6_golden_fireplace.py",
+          "training/v78-open/m6_compare.py"
+        ]
+      }
+    },
+    {
+      "id": "M7",
+      "area": "Modern oracle 桥接",
+      "detail": "KAMIDAI 决策回喂 Modern oracle 桥接打通：host 常驻 v77 侧车 + ModernOracle.dll，每个 decision 把 Modern 公开观测投影成侧车请求，decide 后按 actionIndex 回选 Modern legal 动作。实测 1 局完整对局，49 决策，0 错误，outcome Completed=true。",
+      "status": "resolved",
+      "evidence": {
+        "host": ".tmp/opensource-v77/modern_kamidai_host.py",
+        "report": ".tmp/opensource-v77/modern-kamidai-report.json（49 decisions / 0 errors / Completed）"
+      }
+    }
+  ],
+  "evidence": {
+    "soloStone": {
+      "source": "training/v78-open/internal-calibration.json",
+      "staticTotalCards": 11867,
+      "mechanics": {
+        "taunt": 958,
+        "charge": 90,
+        "rush": 442,
+        "windfury": 63,
+        "divineShield": 155,
+        "lifesteal": 219,
+        "poisonous": 79,
+        "stealth": 134,
+        "deathrattle": 933,
+        "battlecry": 2976,
+        "aura": 231,
+        "secret": 116,
+        "buff": 1704,
+        "copy": 187,
+        "weapon": 365,
+        "tradeable": 61,
+        "discover": 460,
+        "reborn": 68,
+        "freeze": 149
+      },
+      "dynamicGames": 8,
+      "boardCensusAgg": {
+        "taunt": 19,
+        "reborn": 1,
+        "lifesteal": 1
+      },
+      "sampledKeyCards": [
+        {
+          "label": "taunt-minion",
+          "cardId": "hs_be_204",
+          "name": "滑行者巨怪",
+          "type": "minion",
+          "keywords": [
+            "taunt"
+          ],
+          "triggers": [],
+          "ops": []
+        },
+        {
+          "label": "charge-minion",
+          "cardId": "hs_jail_421",
+          "name": "突牙",
+          "type": "minion",
+          "keywords": [
+            "charge"
+          ],
+          "triggers": [],
+          "ops": []
+        },
+        {
+          "label": "rush-minion",
+          "cardId": "hs_cata_153",
+          "name": "奥拉基尔，风暴之主",
+          "type": "minion",
+          "keywords": [
+            "rush",
+            "windfury"
+          ],
+          "triggers": [
+            "battlecry",
+            "battlecry"
+          ],
+          "ops": [
+            "addToHand",
+            "colossal"
+          ]
+        },
+        {
+          "label": "divine-shield",
+          "cardId": "hs_core_icc_038",
+          "name": "正义保护者",
+          "type": "minion",
+          "keywords": [
+            "taunt",
+            "divineShield"
+          ],
+          "triggers": [],
+          "ops": []
+        },
+        {
+          "label": "lifesteal",
+          "cardId": "hs_jail_719",
+          "name": "伊莉达·寻罪",
+          "type": "minion",
+          "keywords": [
+            "lifesteal"
+          ],
+          "triggers": [],
+          "ops": []
+        },
+        {
+          "label": "poisonous",
+          "cardId": "hs_be_193",
+          "name": "膨水鳐",
+          "type": "minion",
+          "keywords": [
+            "poisonous"
+          ],
+          "triggers": [],
+          "ops": []
+        },
+        {
+          "label": "stealth",
+          "cardId": "hs_time_047",
+          "name": "狡诈的郊狼",
+          "type": "minion",
+          "keywords": [
+            "stealth"
+          ],
+          "triggers": [],
+          "ops": []
+        },
+        {
+          "label": "deathrattle",
+          "cardId": "hs_core_dmf_067",
+          "name": "奖品商贩",
+          "type": "minion",
+          "keywords": [],
+          "triggers": [
+            "battlecry",
+            "battlecry",
+            "deathrattle",
+            "deathrattle"
+          ],
+          "ops": [
+            "draw",
+            "oppDraw",
+            "draw",
+            "oppDraw"
+          ]
+        },
+        {
+          "label": "weapon",
+          "cardId": "hs_be_349",
+          "name": "附眼战槌",
+          "type": "weapon",
+          "keywords": [],
+          "triggers": [
+            "afterHeroAttack"
+          ],
+          "ops": [
+            "summon"
+          ]
+        },
+        {
+          "label": "secret",
+          "cardId": "hs_core_loot_101",
+          "name": "爆炸符文",
+          "type": "spell",
+          "keywords": [],
+          "triggers": [
+            "secret"
+          ],
+          "ops": [
+            "damage"
+          ]
+        },
+        {
+          "label": "buff-effect",
+          "cardId": "hs_cata_130",
+          "name": "炫晶小熊",
+          "type": "minion",
+          "keywords": [],
+          "triggers": [
+            "battlecry"
+          ],
+          "ops": [
+            "buff"
+          ]
+        },
+        {
+          "label": "copy-effect",
+          "cardId": "hs_dino_426",
+          "name": "生命仪式",
+          "type": "spell",
+          "keywords": [],
+          "triggers": [
+            "spell",
+            "spell"
+          ],
+          "ops": [
+            "discover",
+            "summonCopy"
+          ]
+        },
+        {
+          "label": "aura-effect",
+          "cardId": "hs_core_wc_042",
+          "name": "哀嚎蒸汽",
+          "type": "minion",
+          "keywords": [],
+          "triggers": [
+            "aura"
+          ],
+          "ops": [
+            "buff"
+          ]
+        }
+      ]
+    },
+    "fireplace": {
+      "source": "training/v78-open/tavern-kamidai-report.json",
+      "engine": "TavernLab-HSsim fireplace",
+      "games": 1,
+      "completed": true,
+      "decisions": 29,
+      "bridgeErrors": 0,
+      "note": "Kamidai 侧执 p0，对手内建 RandomAgent；mulligan 全留。"
+    },
+    "modern": {
+      "source": ".tmp/opensource-v77/modern-kamidai-report.json",
+      "engine": "SabberStone-Modern oracle",
+      "games": 1,
+      "completed": true,
+      "decisions": 49,
+      "bridgeErrors": 0,
+      "outcome": {
+        "Completed": true,
+        "WinnerPlayerId": 2
+      },
+      "note": "KAMIDAI(v78-best) 逐决策回喂 Modern；侧车只推理不训练。"
+    }
+  },
+  "counts": {
+    "mechanicsRows": 19,
+    "resolvedMismatches": 6,
+    "partialPass": 1,
+    "openMismatches": 0,
+    "blockedMismatches": 0,
+    "sampledKeyCards": 13,
+    "m6ComparedCards": 34
+  }
+}

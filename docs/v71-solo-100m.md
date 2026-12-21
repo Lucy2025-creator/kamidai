@@ -123,12 +123,18 @@ node scripts/v71-solo-train.mjs --processes 3 --workers 4 --policy mix
 - **引擎差**：样本产生于 SabberStoneCore 规则引擎，与 JS 引擎结算可能存在差异。
 - **B2 共用 CPU**：本管线与 JS RL 训练共享 24 核；起步 8 线程，主控可按占用协调扩缩。
 
-## 9. 当前进度（启动后实测）
+## 9. 当前进度（100M 已收官）
 
+> 收官时间：2026-12-21 08:04:04 UTC（本地 16:04）；权威账本 `training/v71/solo/ledger.json`，里程碑 `training/v78-100m-milestone.json`。
+
+- **总对局**：100,000,000 / 100,000,000（历史基线 32,000 + 本轮新增 99,968,000），`running=false`，`remainingGames=0`，`completedAt=2026-12-21T08:04:04.221Z`。
+- **样本累计**：决策 3,990,947,695；局面 1,178,394,273；牌组摘要 2,639,704；账本累计 failures 131。
+- **策略分项**：greedy 65,996,900 局 / random 156,100 局 / onpolicy 33,815,000 局。
+- **收官管线**：v74-fast-native（C# 原生 HsSim hidden 自对弈，5 进程 × 4 线程，batch 16000，371 波）；生产滚动 608.3 g/s；会话内 27,808,630 局，胜率 0.5365（95% CI 0.5363–0.5366），熵 1.8976，策略损失 1.896。
+- **进程退出**：编排 node PID 41784 与 5 个 HsSim 子进程于 08:04:04Z 全部退出；08:05:18Z 复核残留匹配进程 0。受保护常驻训练进程未停。
+- **空闲 gps 复测**：`scripts/v71-bench.mjs` 两次 300 局，JS 引擎 190.1 / 189.4 g/s（均值 189.75）；该口径为单线程 node JS 引擎参考基准，不等于 C# 原生生产 gps（608.3）。
+- **隐藏信息合规**：协议口径 0 泄漏（HsSim hidden 模式，特征仅公开观测 + 己方手牌，truth/对手隐藏信息不进任何落盘记录）。本轮 fast 管线仅落聚合统计、无逐局观测分片，未产生可扫描记录；后续若落盘观测流，须重跑 §2 的 observe-check 扫描后再记扫描通过。
 - 历史基线：32,000 局（v6.7）/ 决策 1,863,811 / 局面 537,061。
-- 本轮常驻：见 `status.json` / `ledger.json`（快照约 253,000 局新增，决策与局面样本同步累计，0 失败）。
-- 策略分项：greedy ≈ 76%、random ≈ 24%（mix 3:1）。
 - 观测流：每局约 0.037 KiB，100M 局投影 ≈ 3.7 GiB；采样口径 obs-games=10 / obs-step=20。
 - 牌组摘要：deck-obs 公开流 + deck-truth 真值单列，≈4% 抽样；计数见 `deckSamples`。
-- 后台编排器 pid 与配置见 `pids.json`；续跑命令见第 7 节。
-- 实时数字以 `training/v71/solo/status.json`、`ledger.json` 为准。
+- 实时/最终数字以 `training/v71/solo/status.json`、`ledger.json` 与里程碑 JSON 为准。

@@ -1,0 +1,41 @@
+{
+ "tag": "rl-smoke",
+ "params": 11115620,
+ "initCheckpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-v77-hp-r4-best.pt",
+ "episodes": 2,
+ "steps": 98,
+ "files": [
+  ".tmp\\hp-v77-out\\trajectories\\smoke-rl-warlock.rl.jsonl"
+ ],
+ "wins": 1,
+ "losses": 1,
+ "draws": 0,
+ "winrate": 0.5,
+ "gamma": 0.99,
+ "lam": 0.95,
+ "clip": 0.2,
+ "lr": 0.0001,
+ "valueCoef": 0.5,
+ "entCoef": 0.01,
+ "bcCoef": 0.5,
+ "klRefCoef": 0.05,
+ "shapeCoef": 0.3,
+ "epochs": 1,
+ "batch": 16,
+ "device": "cpu",
+ "curve": [
+  {
+   "epoch": 1,
+   "steps": 5,
+   "policyLoss": 0.0181,
+   "valueLoss": 0.1896,
+   "entropy": 1.0512,
+   "bcLoss": 0.7982,
+   "klRef": 0.0081,
+   "loss": 0.5019
+  }
+ ],
+ "wallSeconds": 28.9,
+ "checkpoint": "D:\\DSH\\Future\\kamidai\\training\\v77\\hp-train\\checkpoints\\weights-rl-smoke-best.pt",
+ "note": "HP 闭环 PPO；输入仅公开 obs，不含对手隐藏手牌/牌库/奥秘身份。HP 第三方 AGPL 源码/权重不并入发布产物。"
+}

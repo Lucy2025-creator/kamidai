@@ -1,0 +1,104 @@
+{
+  "dataset": "full-10M",
+  "source": "training/v75/scaling/data-scale/*.npz",
+  "manifestTotal": 10227843,
+  "files": 117,
+  "rowsEvaluated": 10227843,
+  "device": "cuda",
+  "batch": 1024,
+  "segments": [
+    0,
+    1,
+    2
+  ],
+  "featureAlignment": {
+    "foeBlockOrderFixed": true,
+    "missingDims": "foe mana/baseMana/fatigue, both quests/locs: 置 0（npz 无来源，残差限制）",
+    "note": "对手 hp/armor/handCount/deckCount/secretCount 已归位 v76 side_features 槽位；动作类型映射向量化。"
+  },
+  "valueTarget": "终局行动方 y（胜1/负0/平0.5），无自举、无教师价值回灌",
+  "regularization": "value Dropout 0.2, AdamW wd 1e-4, clip 5.0, 策略/价值头分离",
+  "split": "by-gameId 取模哈希整局划分",
+  "eval": {
+    "perRound": {
+      "1": {
+        "n": 10227843,
+        "valueLogloss": 0.6421262942822241,
+        "policyTop1": 0.5869785056340814,
+        "policyCE": 1.4621255265285102
+      },
+      "2": {
+        "n": 10227843,
+        "valueLogloss": 0.8351539288030987,
+        "policyTop1": 0.5993873781597938,
+        "policyCE": 1.395758627766114
+      },
+      "3": {
+        "n": 10227843,
+        "valueLogloss": 1.040404458795984,
+        "policyTop1": 0.6013353939828759,
+        "policyCE": 1.3486190919399852
+      }
+    },
+    "rowsEvaluated": 10227843,
+    "files": 117,
+    "note": "v76 R1/R2/R3 固定权重在修正后重建特征上的全量评估；绝对值受 npz 缺维残差限制，不与 v76 raw 留出直比"
+  },
+  "probe": {
+    "config": {
+      "epochs": 3,
+      "lr": 0.003,
+      "batch": 1024,
+      "wd": 0.0001,
+      "valueDropout": 0.2,
+      "valueTarget": "terminal actor-perspective y (win=1/lose=0/draw=0.5); 无自举",
+      "split": "by-gameId modulo hash"
+    },
+    "train": "streaming by-file",
+    "curve": [
+      {
+        "epoch": 1,
+        "trainRows": 8173022,
+        "trainLoss": 1.59701039149421,
+        "holdoutN": 2054821,
+        "valueLogloss": 0.5301053516677927,
+        "policyTop1": 0.66996443972492,
+        "policyCE": 1.0721978604406854,
+        "epochSec": 236.3
+      },
+      {
+        "epoch": 2,
+        "trainRows": 8173022,
+        "trainLoss": 1.5774008218456073,
+        "holdoutN": 2054821,
+        "valueLogloss": 0.5252456966660197,
+        "policyTop1": 0.669190163036099,
+        "policyCE": 1.0683617016227034,
+        "epochSec": 200.2
+      },
+      {
+        "epoch": 3,
+        "trainRows": 8173022,
+        "trainLoss": 1.572591558913364,
+        "holdoutN": 2054821,
+        "valueLogloss": 0.5230829399553543,
+        "policyTop1": 0.6706306778059987,
+        "policyCE": 1.065054618288465,
+        "epochSec": 206.2
+      }
+    ],
+    "best": {
+      "epoch": 3,
+      "trainRows": 8173022,
+      "trainLoss": 1.572591558913364,
+      "holdoutN": 2054821,
+      "valueLogloss": 0.5230829399553543,
+      "policyTop1": 0.6706306778059987,
+      "policyCE": 1.065054618288465,
+      "epochSec": 206.2
+    },
+    "systematicRise": false,
+    "checkpoint": "training\\v77\\reanalysis-validate\\full10m\\probe-weights.pt"
+  },
+  "mergeOK": true
+}

@@ -29,6 +29,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -41,14 +42,21 @@ V75_NET = ROOT / "training" / "v75" / "net"
 SB, FB, SH, SP, FP, MAX_ACT = 14, 14, 12, 24, 24, 64
 BAG_CAP = 64  # 公开可见卡牌多标签的稀疏索引上限（与 v75 bagIdx 口径一致）
 
-# 己方 9 + 对手公开 5 + 回合/视角 2 = 16
+# 己方 9 + 对手公开 5 + 回合/视角 2 + 双方武器攻/耐 4 = 20
 GLOBAL_FEATS: List[str] = [
     "self_hp", "self_armor", "self_mana", "self_baseMana", "self_fatigue",
     "self_handCount", "self_deckCount", "self_secretCount", "self_secretsFired",
     "foe_hp", "foe_armor", "foe_handCount", "foe_deckCount", "foe_secretCount",
     "turn", "side",
+    "self_wAtk", "self_wDur", "foe_wAtk", "foe_wDur",
 ]
 G = len(GLOBAL_FEATS)
+
+# v7.8 动作类型：在 v75 词表基础上补入「启动地标」ACTIVATE_LOCATION（引擎 location 动作）。
+# v75/net/vocab.json 只读不改；此处本地扩充，load_vocab 覆盖 actionTypes。
+_BASE_ACTION_TYPES = ["END_TURN", "HERO_POWER", "MINION_ATTACK", "HERO_ATTACK",
+                      "PLAY_CARD", "CHOOSE", "TRADE_CARD", "ACTIVATE_OLD_GOD", "OTHER"]
+ACTION_TYPES = _BASE_ACTION_TYPES + ["ACTIVATE_LOCATION"]
 
 FLAG_KEYS = ["frozen", "taunt", "charge", "rush",
              "divineShield", "lifesteal", "windfury", "stealth"]
@@ -66,18 +74,60 @@ FORBIDDEN_OPP_FIELDS = ["hand"]  # 对手手牌内容：公开观测不得出现
 
 
 def load_vocab() -> Dict:
-    """复用 v75 词表快照（只读，不修改 v75 任何产物）。"""
-    return json.loads((V75_NET / "vocab.json").read_text(encoding="utf-8"))
+    """复用 v75 词表快照（只读，不修改 v75 任何产物）；本地扩充动作类型。"""
+    v = json.loads((V75_NET / "vocab.json").read_text(encoding="utf-8"))
+    at = list(v.get("actionTypes") or _BASE_ACTION_TYPES)
+    for t in ACTION_TYPES:
+        if t not in at:
+            at.append(t)
+    v["actionTypes"] = at
+    return v
+
+
+# 职业别名：archetype 后缀（mage-frost / paladin-control / priest-combo / warrior-control）
+# 归一到 13 职业；部署 heroId 小写（mage / warrior / ...）同样在此归一。
+_CLASS_ALIASES: Dict[str, str] = {
+    "MAGE": "MAGE", "PALADIN": "PALADIN", "PRIEST": "PRIEST", "ROGUE": "ROGUE",
+    "WARRIOR": "WARRIOR", "DRUID": "DRUID", "HUNTER": "HUNTER", "SHAMAN": "SHAMAN",
+    "WARLOCK": "WARLOCK", "DEMONHUNTER": "DEMONHUNTER", "DEATHKNIGHT": "DEATHKNIGHT",
+    "NEUTRAL": "NEUTRAL",
+}
+# 衍生物后缀：CS2_101T / TSC_937T3 / BE_013t5 等，去除尾部 t + 数字后回退到基础卡。
+_DERIV_RE = re.compile(r"[Tt]\d*$")
+
+_LOWER_MAP_CACHE: Dict[int, Dict[str, int]] = {}
+
+
+def _lower_map(id_to_idx: Dict[str, int]) -> Dict[str, int]:
+    key = id(id_to_idx)
+    m = _LOWER_MAP_CACHE.get(key)
+    if m is None:
+        m = {k.lower(): v for k, v in id_to_idx.items()}
+        _LOWER_MAP_CACHE[key] = m
+    return m
 
 
 def _lookup(cid: Optional[str], id_to_idx: Dict[str, int]) -> int:
     if cid is None or cid == "":
         return 0  # PAD
-    if cid.startswith("HERO_"):
+    if cid == "HERO" or cid.startswith("HERO_"):
         return 2  # HERO
-    if cid == "coin":
-        return 3
-    return id_to_idx.get(cid, 1)  # OOV
+    if str(cid).lower() == "coin":
+        return 3  # COIN
+    key = str(cid)
+    if key in id_to_idx:
+        return id_to_idx[key]
+    lm = _lower_map(id_to_idx)
+    low = key.lower()
+    if low in lm:
+        return lm[low]
+    # 衍生物后缀回退：TSC_937T3 → TSC_937；CS2_101T → CS2_101t（大小写已在上面命中则先返回）
+    base = _DERIV_RE.sub("", key)
+    if base in id_to_idx:
+        return id_to_idx[base]
+    if base.lower() in lm:
+        return lm[base.lower()]
+    return 1  # OOV
 
 
 _CLASS_MAP_CACHE: Dict[int, Dict[str, int]] = {}
@@ -86,12 +136,21 @@ _CLASS_MAP_CACHE: Dict[int, Dict[str, int]] = {}
 def _class_idx(cls: Optional[str], classes: List[str]) -> int:
     if not cls:
         return len(classes) - 1  # OTHER
+    raw = str(cls).strip().upper()
     key = id(classes)
     m = _CLASS_MAP_CACHE.get(key)
     if m is None:
         m = {c.upper(): i for i, c in enumerate(classes)}
         _CLASS_MAP_CACHE[key] = m
-    return m.get(cls.upper(), len(classes) - 1)
+    if raw in _CLASS_ALIASES:
+        canon = _CLASS_ALIASES[raw]
+        if canon in m:
+            return m[canon]
+    # archetype 后缀（PALADIN-CONTROL → PALADIN）
+    base = raw.split("-")[0]
+    if base in _CLASS_ALIASES and _CLASS_ALIASES[base] in m:
+        return m[_CLASS_ALIASES[base]]
+    return m.get(raw, len(classes) - 1)
 
 
 def _flags(b: dict) -> List[int]:
@@ -101,6 +160,14 @@ def _flags(b: dict) -> List[int]:
 def _norm(x: float, cap: float) -> float:
     v = (x or 0.0) / cap
     return min(3.0, max(-3.0, v))
+
+
+def _weapon(side: dict) -> Tuple[float, float]:
+    """取武器攻/耐；兼容 raw `weapon={atk,durability}` 与桥接 `wAtk/wDur` 标量。"""
+    w = side.get("weapon") or {}
+    atk = w.get("atk", side.get("wAtk", 0))
+    dur = w.get("durability", w.get("dur", side.get("wDur", 0)))
+    return float(atk or 0), float(dur or 0)
 
 
 def _action_sides(a: dict, self_hand_ids: List[str], self_board_ids: List[str],
@@ -175,10 +242,13 @@ def encode_row(row: dict, game: Optional[dict], vocab: Dict) -> Optional[Dict]:
     value = 1.0 if winner_side == actor else 0.0
     our_cls = (game or {}).get("ourClass")
     opp_cls = (game or {}).get("oppClass")
-    # actor 视角：己方职业 = ourClass，对手职业 = oppClass
-    self_cls_raw = our_cls
-    foe_cls_raw = opp_cls
+    # actor 视角：己方职业优先取 obs.self.heroClass（真实职业），回退到 game.ourClass；
+    # 训练 raw 的 ourClass/oppClass 常为 None 或 archetype（mage-frost），heroClass 才是干净职业。
+    self_cls_raw = me.get("heroClass") or our_cls
+    foe_cls_raw = foe.get("heroClass") or opp_cls
 
+    me_w_atk, me_w_dur = _weapon(me)
+    foe_w_atk, foe_w_dur = _weapon(foe)
     global_feat = np.array([
         _norm(me.get("hp", 30), 30), _norm(me.get("armor", 0), 15),
         _norm(me.get("mana", 0), 10), _norm(me.get("baseMana", 0), 10),
@@ -189,6 +259,8 @@ def encode_row(row: dict, game: Optional[dict], vocab: Dict) -> Optional[Dict]:
         _norm(foe.get("handCount", 0), 10), _norm(foe.get("deckCount", 0), 30),
         _norm(foe.get("secretCount", 0), 5),
         _norm(row.get("turn", 0), 30), float(side),
+        _norm(me_w_atk, 10), _norm(me_w_dur, 5),
+        _norm(foe_w_atk, 10), _norm(foe_w_dur, 5),
     ], dtype=np.float32)
 
     # ---- 场面实体（cid + 攻/血/8 旗帜） ----

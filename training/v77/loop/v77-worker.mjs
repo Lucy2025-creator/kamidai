@@ -14,6 +14,9 @@ import * as expert from '../../../src/v5/expert.js';
 import * as P from '../../../src/v5/v74-policy.js';
 import { dirichletNoise, annealTemp } from '../../../scripts/v75-az-core.mjs';
 import { mkRng, getPolicy, playGame } from '../../../scripts/v75-common.mjs';
+import { rlPotential } from '../../../src/v5/rl-reward.js';
+
+const SHAPING_GAMMA = 0.97;
 
 function restoreModel(snap) {
   const m = P.mkModel({});
@@ -97,13 +100,14 @@ function playEpisode(task) {
         let a, rec = null;
         if (now === modelSide) {
           const f = expert.stateFeatures(st, modelSide);
+          const phi = (() => { try { return rlPotential(st, modelSide); } catch { return 0; } })();
           const acts = safeActions(st, modelSide);
           if (!acts.length) { a = { type: 'end' }; } else {
             const afs = acts.map(P.actionFeatures);
             const res = P.forwardPolicy(model, f, afs);
             const { idx, pi } = sampleIndex(res.probs, rng, { temperature: temp, dirichletEps: 0.15, dirichletAlpha: 0.3 });
             a = acts[idx];
-            rec = { f, afs, idx, piOld: pi, value: P.predictValue(model, f), action: idx };
+            rec = { f, afs, idx, piOld: pi, value: P.predictValue(model, f), action: idx, phi };
           }
         } else {
           a = oppPolicy(st, oppSide, rng);

@@ -1,0 +1,127 @@
+{
+  "schema": "v78-rl-rollout/1",
+  "generatedAt": "2026-12-21T14:59:11.615Z",
+  "weights": {
+    "file": "training/v78-ppo/candidate-rl/candidate.pt",
+    "tag": "r2"
+  },
+  "protocol": {
+    "hiddenInfo": true,
+    "sideSwap": "每局 g1 网络执 player / g2 网络执 enemy",
+    "seedBase": 781202,
+    "gamesPerOpponent": 1000,
+    "workers": 4,
+    "device": "cuda",
+    "sample": true,
+    "temperature": 1,
+    "stage": "C-后期",
+    "note": "对手手牌仅张数；网络未见对手手牌内容；不读取 truth。"
+  },
+  "opponents": {
+    "score": {
+      "games": 2000,
+      "wins": 602,
+      "losses": 1398,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 119466,
+      "bridgeErrors": 0,
+      "winrate": 0.301,
+      "wilson95": {
+        "winrate": 0.301,
+        "lower": 0.2813,
+        "upper": 0.3215,
+        "n": 2000,
+        "wins": 602
+      }
+    },
+    "greedy": {
+      "games": 2000,
+      "wins": 817,
+      "losses": 1183,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 127863,
+      "bridgeErrors": 0,
+      "winrate": 0.4085,
+      "wilson95": {
+        "winrate": 0.4085,
+        "lower": 0.3872,
+        "upper": 0.4302,
+        "n": 2000,
+        "wins": 817
+      }
+    },
+    "uct-strong": {
+      "games": 2000,
+      "wins": 461,
+      "losses": 1539,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 119802,
+      "bridgeErrors": 0,
+      "winrate": 0.2305,
+      "wilson95": {
+        "winrate": 0.2305,
+        "lower": 0.2126,
+        "upper": 0.2495,
+        "n": 2000,
+        "wins": 461
+      }
+    }
+  },
+  "audit": {
+    "checked": 179820,
+    "missingLogp": 0,
+    "opponentHandLeak": 0,
+    "logpCoverage": 1
+  },
+  "curriculum": {
+    "activeStage": "C-后期",
+    "externalWeights": {
+      "greedy": 0.079908,
+      "score": 0.114761,
+      "mcts": 0.065557,
+      "lookahead": 0.092209,
+      "uct-strong": 0.147565
+    },
+    "opponentCounts": {
+      "score": 2000,
+      "greedy": 2000,
+      "uct-strong": 2000
+    },
+    "rewardStats": {
+      "wins": 1880,
+      "draws": 0,
+      "losses": 4120,
+      "bonusTotal": 287.2499999999959
+    },
+    "bcConfig": {
+      "opponents": [
+        "uct-strong",
+        "score",
+        "greedy"
+      ],
+      "bcWeight": 0.3,
+      "maxTrajectoryRatio": 0.25,
+      "recordFields": [
+        "turn",
+        "phase",
+        "self",
+        "foe",
+        "legalActions",
+        "chosenActionId",
+        "opponentId",
+        "result"
+      ],
+      "hiddenInfoCompliance": "轨迹只含公开观测；对手手牌/牌库仅记录张数，不记录内容。"
+    }
+  },
+  "timing": {
+    "wallSec": 1824.7,
+    "decisions": 179820,
+    "avgDecisionMs": 37.48,
+    "maxDecisionMs": 15787
+  },
+  "trajectoryDump": "training/v78-ppo/rl-trajectories-r2.jsonl"
+}

@@ -1,11 +1,11 @@
 {
  "schema": "v77-open-eval/1",
- "generatedAt": "2026-12-20T21:18:10.440Z",
+ "generatedAt": "2026-12-21T01:31:39.983Z",
  "protocol": {
   "hiddenInfo": true,
   "sideSwap": "每牌组 g1 受测方先手 / g2 受测方后手（同种子）",
-  "seedBase": 771101,
-  "gamesPerPair": 6,
+  "seedBase": 771201,
+  "gamesPerPair": 32,
   "decks": 16,
   "deckPoolSource": "training/v74/ladder/meta-decks.json",
   "opponents": [
@@ -17,419 +17,225 @@
    "uct-strong"
   ],
   "subjects": [
-   "v65-anchor",
    "14m-v3best"
   ],
   "mctsPlayouts": 16,
   "device": "cuda",
-  "vramFrac": 0.22
+  "vramFrac": 0.15,
+  "outFile": "summary.json"
  },
  "matchups": [
   {
-   "subject": "v65-anchor",
+   "subject": "14m-v3best",
    "opponent": "random",
-   "games": 192,
-   "wins": 159,
-   "losses": 33,
-   "draws": 0,
+   "games": 1024,
+   "wins": 861,
+   "losses": 162,
+   "draws": 1,
    "failures": 0,
-   "decisions": 12676,
-   "winrate": 0.8281,
+   "decisions": 67041,
+   "winrate": 0.8413,
    "wilson95": {
-    "winrate": 0.8281,
-    "lower": 0.7685,
-    "upper": 0.8749,
-    "n": 192,
-    "wins": 159
+    "winrate": 0.8413,
+    "lower": 0.8177,
+    "upper": 0.8624,
+    "n": 1024,
+    "wins": 861.5
    },
    "first": {
-    "n": 96,
-    "wins": 79,
-    "draws": 0,
-    "winrate": 0.8229
+    "n": 512,
+    "wins": 435,
+    "draws": 1,
+    "winrate": 0.8506
    },
    "second": {
-    "n": 96,
-    "wins": 80,
+    "n": 512,
+    "wins": 426,
     "draws": 0,
-    "winrate": 0.8333
+    "winrate": 0.832
    },
-   "avgDecisionMs": 0,
-   "sampleSufficient": false
+   "avgDecisionMs": 27.69,
+   "sampleSufficient": true
   },
   {
-   "subject": "v65-anchor",
+   "subject": "14m-v3best",
    "opponent": "greedy",
-   "games": 192,
-   "wins": 103,
-   "losses": 88,
-   "draws": 1,
+   "games": 1024,
+   "wins": 466,
+   "losses": 558,
+   "draws": 0,
    "failures": 0,
-   "decisions": 13146,
-   "winrate": 0.5391,
+   "decisions": 64861,
+   "winrate": 0.4551,
    "wilson95": {
-    "winrate": 0.5391,
-    "lower": 0.4685,
-    "upper": 0.6081,
-    "n": 192,
-    "wins": 103.5
+    "winrate": 0.4551,
+    "lower": 0.4248,
+    "upper": 0.4857,
+    "n": 1024,
+    "wins": 466
    },
    "first": {
-    "n": 96,
-    "wins": 55,
-    "draws": 1,
-    "winrate": 0.5781
+    "n": 512,
+    "wins": 241,
+    "draws": 0,
+    "winrate": 0.4707
    },
    "second": {
-    "n": 96,
-    "wins": 48,
+    "n": 512,
+    "wins": 225,
     "draws": 0,
-    "winrate": 0.5
+    "winrate": 0.4395
    },
-   "avgDecisionMs": 0,
-   "sampleSufficient": false
+   "avgDecisionMs": 24.76,
+   "sampleSufficient": true
   },
   {
-   "subject": "v65-anchor",
+   "subject": "14m-v3best",
    "opponent": "score",
-   "games": 192,
-   "wins": 97,
-   "losses": 94,
-   "draws": 1,
+   "games": 1024,
+   "wins": 437,
+   "losses": 581,
+   "draws": 6,
    "failures": 0,
-   "decisions": 12468,
-   "winrate": 0.5078,
+   "decisions": 61106,
+   "winrate": 0.4297,
    "wilson95": {
-    "winrate": 0.5078,
-    "lower": 0.4376,
-    "upper": 0.5777,
-    "n": 192,
-    "wins": 97.5
+    "winrate": 0.4297,
+    "lower": 0.3997,
+    "upper": 0.4602,
+    "n": 1024,
+    "wins": 440
    },
    "first": {
-    "n": 96,
-    "wins": 54,
-    "draws": 1,
-    "winrate": 0.5677
+    "n": 512,
+    "wins": 240,
+    "draws": 3,
+    "winrate": 0.4717
    },
    "second": {
-    "n": 96,
-    "wins": 43,
-    "draws": 0,
-    "winrate": 0.4479
+    "n": 512,
+    "wins": 197,
+    "draws": 3,
+    "winrate": 0.3877
    },
-   "avgDecisionMs": 0,
-   "sampleSufficient": false
+   "avgDecisionMs": 47.98,
+   "sampleSufficient": true
   },
   {
-   "subject": "v65-anchor",
+   "subject": "14m-v3best",
    "opponent": "mcts",
-   "games": 192,
-   "wins": 126,
-   "losses": 66,
+   "games": 1024,
+   "wins": 618,
+   "losses": 406,
    "draws": 0,
    "failures": 0,
-   "decisions": 13039,
-   "winrate": 0.6563,
+   "decisions": 68851,
+   "winrate": 0.6035,
    "wilson95": {
-    "winrate": 0.6563,
-    "lower": 0.5866,
-    "upper": 0.7198,
-    "n": 192,
-    "wins": 126
+    "winrate": 0.6035,
+    "lower": 0.5732,
+    "upper": 0.633,
+    "n": 1024,
+    "wins": 618
    },
    "first": {
-    "n": 96,
-    "wins": 65,
+    "n": 512,
+    "wins": 319,
     "draws": 0,
-    "winrate": 0.6771
+    "winrate": 0.623
    },
    "second": {
-    "n": 96,
-    "wins": 61,
+    "n": 512,
+    "wins": 299,
     "draws": 0,
-    "winrate": 0.6354
+    "winrate": 0.584
    },
-   "avgDecisionMs": 0,
-   "sampleSufficient": false
+   "avgDecisionMs": 51.29,
+   "sampleSufficient": true
   },
   {
-   "subject": "v65-anchor",
+   "subject": "14m-v3best",
    "opponent": "lookahead",
-   "games": 192,
-   "wins": 122,
-   "losses": 70,
-   "draws": 0,
+   "games": 1024,
+   "wins": 506,
+   "losses": 514,
+   "draws": 4,
    "failures": 0,
-   "decisions": 11526,
-   "winrate": 0.6354,
+   "decisions": 59248,
+   "winrate": 0.4961,
    "wilson95": {
-    "winrate": 0.6354,
-    "lower": 0.5653,
-    "upper": 0.7002,
-    "n": 192,
-    "wins": 122
+    "winrate": 0.4961,
+    "lower": 0.4655,
+    "upper": 0.5267,
+    "n": 1024,
+    "wins": 508
    },
    "first": {
-    "n": 96,
-    "wins": 65,
-    "draws": 0,
-    "winrate": 0.6771
-   },
-   "second": {
-    "n": 96,
-    "wins": 57,
-    "draws": 0,
-    "winrate": 0.5938
-   },
-   "avgDecisionMs": 0,
-   "sampleSufficient": false
-  },
-  {
-   "subject": "v65-anchor",
-   "opponent": "uct-strong",
-   "games": 192,
-   "wins": 103,
-   "losses": 87,
-   "draws": 2,
-   "failures": 0,
-   "decisions": 11985,
-   "winrate": 0.5417,
-   "wilson95": {
-    "winrate": 0.5417,
-    "lower": 0.4711,
-    "upper": 0.6106,
-    "n": 192,
-    "wins": 104
-   },
-   "first": {
-    "n": 96,
-    "wins": 58,
-    "draws": 0,
-    "winrate": 0.6042
-   },
-   "second": {
-    "n": 96,
-    "wins": 45,
+    "n": 512,
+    "wins": 261,
     "draws": 2,
-    "winrate": 0.4792
-   },
-   "avgDecisionMs": 0,
-   "sampleSufficient": false
-  },
-  {
-   "subject": "14m-v3best",
-   "opponent": "random",
-   "games": 192,
-   "wins": 160,
-   "losses": 31,
-   "draws": 1,
-   "failures": 0,
-   "decisions": 12440,
-   "winrate": 0.8359,
-   "wilson95": {
-    "winrate": 0.8359,
-    "lower": 0.7771,
-    "upper": 0.8816,
-    "n": 192,
-    "wins": 160.5
-   },
-   "first": {
-    "n": 96,
-    "wins": 82,
-    "draws": 1,
-    "winrate": 0.8594
+    "winrate": 0.5117
    },
    "second": {
-    "n": 96,
-    "wins": 78,
-    "draws": 0,
-    "winrate": 0.8125
+    "n": 512,
+    "wins": 245,
+    "draws": 2,
+    "winrate": 0.4805
    },
-   "avgDecisionMs": 48.77,
-   "sampleSufficient": false
-  },
-  {
-   "subject": "14m-v3best",
-   "opponent": "greedy",
-   "games": 192,
-   "wins": 91,
-   "losses": 101,
-   "draws": 0,
-   "failures": 0,
-   "decisions": 12338,
-   "winrate": 0.474,
-   "wilson95": {
-    "winrate": 0.474,
-    "lower": 0.4045,
-    "upper": 0.5444,
-    "n": 192,
-    "wins": 91
-   },
-   "first": {
-    "n": 96,
-    "wins": 47,
-    "draws": 0,
-    "winrate": 0.4896
-   },
-   "second": {
-    "n": 96,
-    "wins": 44,
-    "draws": 0,
-    "winrate": 0.4583
-   },
-   "avgDecisionMs": 45.77,
-   "sampleSufficient": false
-  },
-  {
-   "subject": "14m-v3best",
-   "opponent": "score",
-   "games": 192,
-   "wins": 79,
-   "losses": 111,
-   "draws": 2,
-   "failures": 0,
-   "decisions": 11803,
-   "winrate": 0.4167,
-   "wilson95": {
-    "winrate": 0.4167,
-    "lower": 0.3492,
-    "upper": 0.4874,
-    "n": 192,
-    "wins": 80
-   },
-   "first": {
-    "n": 96,
-    "wins": 48,
-    "draws": 1,
-    "winrate": 0.5052
-   },
-   "second": {
-    "n": 96,
-    "wins": 31,
-    "draws": 1,
-    "winrate": 0.3281
-   },
-   "avgDecisionMs": 43.4,
-   "sampleSufficient": false
-  },
-  {
-   "subject": "14m-v3best",
-   "opponent": "mcts",
-   "games": 192,
-   "wins": 114,
-   "losses": 77,
-   "draws": 1,
-   "failures": 0,
-   "decisions": 13100,
-   "winrate": 0.5964,
-   "wilson95": {
-    "winrate": 0.5964,
-    "lower": 0.5257,
-    "upper": 0.6632,
-    "n": 192,
-    "wins": 114.5
-   },
-   "first": {
-    "n": 96,
-    "wins": 60,
-    "draws": 0,
-    "winrate": 0.625
-   },
-   "second": {
-    "n": 96,
-    "wins": 54,
-    "draws": 1,
-    "winrate": 0.5677
-   },
-   "avgDecisionMs": 45.2,
-   "sampleSufficient": false
-  },
-  {
-   "subject": "14m-v3best",
-   "opponent": "lookahead",
-   "games": 192,
-   "wins": 116,
-   "losses": 76,
-   "draws": 0,
-   "failures": 0,
-   "decisions": 10475,
-   "winrate": 0.6042,
-   "wilson95": {
-    "winrate": 0.6042,
-    "lower": 0.5336,
-    "upper": 0.6706,
-    "n": 192,
-    "wins": 116
-   },
-   "first": {
-    "n": 96,
-    "wins": 65,
-    "draws": 0,
-    "winrate": 0.6771
-   },
-   "second": {
-    "n": 96,
-    "wins": 51,
-    "draws": 0,
-    "winrate": 0.5313
-   },
-   "avgDecisionMs": 48.46,
-   "sampleSufficient": false
+   "avgDecisionMs": 46.26,
+   "sampleSufficient": true
   },
   {
    "subject": "14m-v3best",
    "opponent": "uct-strong",
-   "games": 192,
-   "wins": 95,
-   "losses": 96,
-   "draws": 1,
+   "games": 1024,
+   "wins": 337,
+   "losses": 685,
+   "draws": 2,
    "failures": 0,
-   "decisions": 11133,
-   "winrate": 0.4974,
+   "decisions": 64044,
+   "winrate": 0.3301,
    "wilson95": {
-    "winrate": 0.4974,
-    "lower": 0.4274,
-    "upper": 0.5675,
-    "n": 192,
-    "wins": 95.5
+    "winrate": 0.3301,
+    "lower": 0.302,
+    "upper": 0.3595,
+    "n": 1024,
+    "wins": 338
    },
    "first": {
-    "n": 96,
-    "wins": 51,
+    "n": 512,
+    "wins": 176,
     "draws": 0,
-    "winrate": 0.5313
+    "winrate": 0.3438
    },
    "second": {
-    "n": 96,
-    "wins": 44,
-    "draws": 1,
-    "winrate": 0.4635
+    "n": 512,
+    "wins": 161,
+    "draws": 2,
+    "winrate": 0.3164
    },
-   "avgDecisionMs": 47.17,
-   "sampleSufficient": false
+   "avgDecisionMs": 24.36,
+   "sampleSufficient": true
   }
  ],
  "elo": {
   "anchored": {
-   "14m-v3best": 1261,
-   "greedy": 1275,
-   "lookahead": 1194,
-   "mcts": 1189,
+   "14m-v3best": 1289,
+   "greedy": 1320,
+   "lookahead": 1292,
+   "mcts": 1216,
    "random": 1000,
-   "score": 1306,
-   "uct-strong": 1265,
-   "v65-anchor": 1297
+   "score": 1338,
+   "uct-strong": 1412
   },
   "raw": {
-   "14m-v3best": 1037.46,
-   "greedy": 1051.27,
-   "lookahead": 970.39,
-   "mcts": 965.82,
-   "random": 776.77,
-   "score": 1082.37,
-   "uct-strong": 1042.0,
-   "v65-anchor": 1073.92
+   "14m-v3best": 1022.3,
+   "greedy": 1053.55,
+   "lookahead": 1024.95,
+   "mcts": 949.26,
+   "random": 733.37,
+   "score": 1071.43,
+   "uct-strong": 1145.14
   },
   "anchor": {
    "node": "random",
@@ -513,13 +319,14 @@
    "url": "https://github.com/Hanqi-b/TavernLab-HSsim",
    "commit": "d6ca7dcc6554c143858a9dba4c01592e55a317fa",
    "license": "AGPL-3.0-or-later",
-   "status": "blocked-connector-gap",
+   "status": "smoke-pass-blocked-adapter",
    "entry": "fireplace/ 内置 heuristic_agent / mcts_agent / radical_agent / codex_agent / agent_factory / agent_api；无随仓 NN 权重。",
    "gaps": [
-    "需建隔离 venv 安装 setup.py 依赖并跑通自有引擎对局；再做 Fireplace 局面/动作 ↔ SoloStone 公开观测适配。",
-    "两套规则覆盖需抽样核对（奥秘/亡语/buff/复制/光环），差异未校准前不能作为 KAMIDAI 跨引擎对手。"
+    "需做 Fireplace 局面/动作 ↔ SoloStone 公开观测适配（隐藏信息合法动作全集映射）后才能上桌。",
+    "两套规则覆盖需抽样核对（奥秘/亡语/buff/复制/光环），差异未校准前不能作为 KAMIDAI 跨引擎对手。",
+    "codex 策略仅经 transport 接入；heuristic/radical/mcts 为内建策略，非第三方权重模型。"
    ],
-   "evidence": "本批浅克隆 .tmp/opensource-v77/TavernLab-HSsim；fireplace 目录含上述 agent 模块；无 .pt/.onnx/.h5/.pkl 训练产物。"
+   "evidence": "隔离 venv .tmp/opensource-v77/tavern-venv（py3.12，--system-site-packages）；hearthstone-data 251952.1，hearthstone 9.23.0（仓库 pin 9.21.1，版本偏差已记录）；Scholomance.xml 因 autocrlf CRLF→LF 修正后 sha256 对齐 28de30…9998；无头冒烟：cards.db.initialize() + 一局 play_full_game(seed=771201) 正常 GameOver，heuristic/radical/mcts 工厂构造 PASS（.tmp/opensource-v77/tavern_smoke.py）。"
   }
  ],
  "limitations": [
@@ -531,6 +338,6 @@
   "v3 训练、fast pipeline、monitor 未停未改；侧车只推理不训练。"
  ],
  "timing": {
-  "wallSec": 2893
+  "wallSec": 4757.7
  }
 }

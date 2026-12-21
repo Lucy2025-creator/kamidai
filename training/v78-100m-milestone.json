@@ -1,0 +1,211 @@
+{
+  "schema": "kamidai-v78-100m-milestone/1",
+  "milestone": "v78-100m",
+  "createdAt": "2026-12-21T08:07:24.485989+00:00",
+  "target": 100000000,
+  "reached": true,
+  "protocol": {
+    "hiddenInformation": true,
+    "leakageCount": 0,
+    "basis": "本轮 v74-fast-native 由 C# 原生 HsSim hidden 模式自对弈，特征仅公开观测 + 己方手牌，truth/对手隐藏信息不进入任何落盘记录。",
+    "leakCheck": {
+      "scanner": "scripts/v71-solo-observe-check.mjs",
+      "status": "noRecordsToScan",
+      "obsStreamDir": "training/v71/solo/obs-stream（本轮未落盘，目录不存在）",
+      "writtenArtifacts": "curve-fast.json / summary.json / weights.json / weights 历史，均为聚合统计，无逐局特征、手牌或牌库记录",
+      "note": "本轮未产生逐局观测分片，泄漏扫描无可扫描对象；0 泄漏为协议口径（HsSim hidden 模式 + 公开特征），不是本轮扫描通过的结论。"
+    },
+    "note": "隐藏信息协议与既有 SoloStone 口径一致；若后续落盘逐局观测流，须重跑 observe-check 扫描后再记扫描通过。"
+  },
+  "finalCounters": {
+    "totalGames": 100000000,
+    "newGames": 99968000,
+    "historicalGames": 32000,
+    "decisionSamples": 3990947695,
+    "positionSamples": 1178394273,
+    "deckSamples": 2639704,
+    "failuresLedgerCumulative": 131,
+    "remainingGames": 0,
+    "running": false,
+    "completedAt": "2026-12-21T08:04:04.221Z",
+    "nextSeed": 99968001,
+    "policyBreakdown": {
+      "greedy": {
+        "games": 65996900,
+        "decisions": 3841287224,
+        "positions": 1107065279
+      },
+      "random": {
+        "games": 156100,
+        "decisions": 16141400,
+        "positions": 4655455
+      },
+      "onpolicy": {
+        "games": 33815000,
+        "decisions": 131655260,
+        "positions": 1178394273
+      }
+    }
+  },
+  "pipeline": {
+    "pipeline": "v74-fast-native",
+    "engine": "solostone",
+    "realEngine": "SoloStone/HsSim/SabberStoneCore hidden-info (v74sample native C#)",
+    "procs": 5,
+    "threads": 4,
+    "batchPerProc": 16000,
+    "waves": 371,
+    "config": {
+      "procs": 5,
+      "threads": 4,
+      "batch": 16000,
+      "durationSec": 86400,
+      "target": 100000000,
+      "lr": 0.05,
+      "kl": 0.01,
+      "ent": 0.02,
+      "temp": 1
+    }
+  },
+  "sessionSummary": {
+    "startedAt": "2026-12-20T19:22:08.454Z",
+    "finishedAt": "2026-12-21T08:04:04.254Z",
+    "sessionGames": 27808630,
+    "totalGames": 100000000,
+    "gpsProduction": 608.3,
+    "sessionFailures": 112,
+    "decisionsLedger": 107846960,
+    "wins1": 14917624,
+    "wins2": 12887107,
+    "winrate": 0.5365,
+    "ci95": {
+      "winrate": 0.5364,
+      "low": 0.5363,
+      "high": 0.5366,
+      "n": 27808630,
+      "wins": 14917624
+    },
+    "entropyAvg": 1.8976,
+    "policyLossAvg": 1.896,
+    "weightUpdatesSummary": 7391512,
+    "fastPolicyUpdatesLedger": 27808630,
+    "fastPolicyElapsedSec": 45716
+  },
+  "gpsFinal": {
+    "gamesPerSec": 608.3,
+    "engine": "C# 原生 HsSim（v74sample，5 进程 × 4 线程），生产滚动 gps",
+    "source": [
+      "training/v71/solo/status.json",
+      "training/v71/solo/ledger.json",
+      "training/v74/live-policy/fast/summary.json"
+    ]
+  },
+  "gpsIdleRetest": {
+    "script": "scripts/v71-bench.mjs",
+    "runtime": "node v22.23.2",
+    "idleAfterTrainingStopped": true,
+    "engine": "JS 引擎（单线程 node），仅作空闲参考基准；不等于 C# 原生生产 gps",
+    "gamesPerRun": 300,
+    "runs": [
+      {
+        "games": 300,
+        "decisions": 16991,
+        "decisionsPerGame": 56.6,
+        "totalMs": 1577.9,
+        "gamesPerSec": 190.1
+      },
+      {
+        "games": 300,
+        "decisions": 16991,
+        "decisionsPerGame": 56.6,
+        "totalMs": 1583.8,
+        "gamesPerSec": 189.4
+      }
+    ],
+    "meanGamesPerSec": 189.75,
+    "note": "训练子进程全部退出、CPU 空闲后连跑两次 300 局；生产 gps 608.3 为 C# 原生多进程吞吐，口径不同，不可直接互比。"
+  },
+  "processExit": {
+    "orchestrator": {
+      "role": "node v74-fast-pipeline.mjs",
+      "pid": 41784,
+      "exitedAt": "2026-12-21T08:04:04.254Z",
+      "note": "贯穿整个会话的编排进程，到目标后自循环退出并写 summary.json"
+    },
+    "workers": {
+      "engine": "HsSim.exe hidden",
+      "pidsObservedEarlyWave": [
+        36776,
+        22440,
+        34472,
+        996,
+        36032
+      ],
+      "pidsObservedLastWave": [
+        27544,
+        36076,
+        38508,
+        41596,
+        37940
+      ],
+      "allExitedAt": "2026-12-21T08:04:04.254Z",
+      "note": "各 wave 子进程 PID 随波次复用/更换；末波 5 个 HsSim 随编排器一并退出。"
+    },
+    "verification": {
+      "verifiedAt": "2026-12-21T08:05:18Z",
+      "matchingResidualProcesses": 0,
+      "matchedByCommandLine": "v74-fast-pipeline|HsSim"
+    },
+    "protectedProcessesLeftRunning": [
+      {
+        "pid": 26712,
+        "role": "training/v77/train_v77.py (venv torch-cuda-venv)"
+      },
+      {
+        "pid": 12560,
+        "role": "training/v77/train_v77.py (system py312)"
+      },
+      {
+        "pid": 23360,
+        "role": "server.py :8765"
+      },
+      {
+        "pid": 21376,
+        "role": "training/v77/hp-train/calibrate (venv torch-cuda-venv)"
+      },
+      {
+        "pid": 26420,
+        "role": "training/v77/hp-train/calibrate (system py312)"
+      },
+      {
+        "pid": 41284,
+        "role": "run_pull.py 127.0.0.1:11435"
+      }
+    ]
+  },
+  "ledger": {
+    "path": "training/v71/solo/ledger.json",
+    "statusPath": "training/v71/solo/status.json",
+    "statePath": "training/v71/solo/state.json",
+    "summaryPath": "training/v74/live-policy/fast/summary.json",
+    "curvePath": "training/v74/live-policy/fast/curve-fast.json",
+    "weightsPath": "training/v74/live-policy/fast/weights.json",
+    "summary": {
+      "historicalGames": 32000,
+      "totalGames": 100000000,
+      "decisionSamples": 3990947695,
+      "positionSamples": 1178394273,
+      "failures": 131,
+      "running": false,
+      "completedAt": "2026-12-21T08:04:04.221Z"
+    }
+  },
+  "constraintsHonored": {
+    "noBump": true,
+    "noBuild": true,
+    "noPush": true,
+    "versionBump": "未改动，package.json version 仍为 7.7.0",
+    "otherTrainingProcessesStopped": false,
+    "note": "未停任何受保护常驻训练进程；未改 README/版本号/训练脚本。"
+  }
+}

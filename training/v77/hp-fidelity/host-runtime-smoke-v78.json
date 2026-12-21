@@ -1,0 +1,56 @@
+{
+  "stage": "v7.8",
+  "recorded_at": "2026-12-21T03:15:00+08:00",
+  "purpose": "C# 宿主端到端运行时协议冒烟（区别于仅编译通过）",
+  "host": {
+    "exe": ".tmp/hp-v73-host/bin/Release/net10.0/HpBridgeHost.exe",
+    "dotnet_sdk": ".tmp/dotnet-sdk/dotnet.exe",
+    "dotnet_sdk_version": "10.0.402",
+    "compile": {
+      "command": "dotnet build --no-restore",
+      "errors": 0,
+      "warnings": [
+        "MSB3101 状态文件已存在",
+        "CS0649 LocalDecks.ArenaDeck 未赋值（非阻断）"
+      ],
+      "fixed_compile_errors": [
+        "Controller.HeroPower 不存在 -> c.Hero.HeroPower",
+        "PlayCardTask pc 模式变量同作用域重复声明"
+      ]
+    }
+  },
+  "subprocess": {
+    "node_exe": "C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+    "node_version": "v22.23.2",
+    "node_weights": "scripts/v71-hsbench-model.mjs 默认 expert-weights.js（未传 --weights）",
+    "python_exe": ".tmp/torch-cuda-venv/Scripts/python.exe",
+    "checkpoint": ".tmp/hp-checkpoints/hearthpilot-r12-eotv3-18k.pt"
+  },
+  "match": {
+    "deck_id": "solo_7",
+    "mirror": true,
+    "games": 2,
+    "seed_start": 1,
+    "deck_file": ".tmp/hp-v73-out/deck-manifest.json"
+  },
+  "result": {
+    "exit_code": 0,
+    "wall_seconds": 9.53,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "hp_decisions_total": 101,
+    "hp_failures": 0,
+    "fallback_count": 0,
+    "per_game": [
+      {"seat": 1, "turns": 21, "decisions": 69, "hp_decisions": 35, "hp_avg_value": -0.4653, "failure": null},
+      {"seat": 2, "turns": 21, "decisions": 61, "hp_decisions": 66, "hp_avg_value": -0.1159, "failure": null}
+    ],
+    "out_path": ".tmp/hp-v77-out/host-smoke-v78.jsonl"
+  },
+  "protocol_check": "HP 桥接子进程收到 decide 请求并返回合法 index/score；hpFailures=0、failure=null，未回退到贪心策略。",
+  "limitations": [
+    "冒烟仅 2 局镜像，样本小；动作保真率仍以固定夹具同局面重放对账为准。",
+    "manifest 中 ladder_wild_quest-mage-7 为不可用牌组（InvalidOperationException），已记入 incompatible，不影响 solo_7 对局。"
+  ]
+}

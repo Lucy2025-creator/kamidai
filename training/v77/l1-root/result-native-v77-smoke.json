@@ -1,0 +1,222 @@
+{
+ "schema": "v77-native-eval/1",
+ "weights": {
+  "file": "D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v77-full-best.pt",
+  "device": "cpu"
+ },
+ "protocol": {
+  "engine": "HsSim / SabberStoneCore native (third_party/SoloStone/sim/HsSim)",
+  "hiddenInfo": true,
+  "sideSwap": "偶数局模型 player / 奇数局模型 opponent",
+  "seedBase": 761101,
+  "baseline": "本地复刻 GreedyPolicy（公开观测启发式）",
+  "bridge": "oracle stdio 逐决策，引擎 workers=1"
+ },
+ "modelVsGreedy": {
+  "games": {
+   "valid": 4,
+   "wins": 0,
+   "losses": 4,
+   "draws": 0,
+   "failures": 0,
+   "decisions": 243,
+   "modelDecisions": 116
+  },
+  "winrate": 0.0,
+  "winrateOverAll": 0.0,
+  "wilson95": {
+   "winrate": 0.0,
+   "lower": 0.0,
+   "upper": 0.4899,
+   "n": 4,
+   "wins": 0
+  },
+  "bootstrap95": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 4,
+   "B": 2000
+  },
+  "sideSplit": {
+   "player": {
+    "n": 2,
+    "score": 0,
+    "winrate": 0.0
+   },
+   "opponent": {
+    "n": 2,
+    "score": 0,
+    "winrate": 0.0
+   }
+  },
+  "byHero": {
+   "paladin": {
+    "n": 1,
+    "score": 0,
+    "winrate": 0.0
+   },
+   "priest": {
+    "n": 1,
+    "score": 0,
+    "winrate": 0.0
+   },
+   "warrior": {
+    "n": 2,
+    "score": 0,
+    "winrate": 0.0
+   }
+  },
+  "byDeck": [
+   {
+    "id": "paladin-control",
+    "heroId": "paladin",
+    "n": 1,
+    "score": 0,
+    "winrate": 0.0
+   },
+   {
+    "id": "priest-combo",
+    "heroId": "priest",
+    "n": 1,
+    "score": 0,
+    "winrate": 0.0
+   },
+   {
+    "id": "warrior-control",
+    "heroId": "warrior",
+    "n": 2,
+    "score": 0,
+    "winrate": 0.0
+   }
+  ],
+  "actionTypeDistribution": {
+   "CHOOSE": 4,
+   "END_TURN": 36,
+   "HERO_POWER": 9,
+   "PLAY_CARD": 42,
+   "MINION_ATTACK": 21,
+   "HERO_ATTACK": 4
+  },
+  "typeAgreement": {
+   "agree": 115,
+   "modelDecisions": 116,
+   "agreeRate": 0.9914
+  },
+  "topConfusions": [
+   {
+    "greedyType": "MINION_ATTACK",
+    "modelType": "PLAY_CARD",
+    "count": 1
+   }
+  ],
+  "turnBands": {
+   "early(1-4)": {
+    "n": 22,
+    "winrate": 0.0
+   },
+   "mid(5-8)": {
+    "n": 24,
+    "winrate": 0.0
+   },
+   "late(9+)": {
+    "n": 70,
+    "winrate": 0.0
+   }
+  },
+  "calibration": {
+   "bins": {
+    "[0,.25)": {
+     "n": 38,
+     "empiricalWinrate": 0.0
+    },
+    "[.25,.5)": {
+     "n": 33,
+     "empiricalWinrate": 0.0
+    },
+    "[.5,.75)": {
+     "n": 28,
+     "empiricalWinrate": 0.0
+    },
+    "[.75,1]": {
+     "n": 17,
+     "empiricalWinrate": 0.0
+    }
+   },
+   "brier": 0.2507,
+   "n": 116
+  },
+  "gameRecords": [
+   {
+    "idx": 0,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "paladin",
+    "deck": "paladin-control",
+    "turns": 20,
+    "actions": 68
+   },
+   {
+    "idx": 1,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "priest",
+    "deck": "priest-combo",
+    "turns": 11,
+    "actions": 34
+   },
+   {
+    "idx": 2,
+    "modelSide": "player",
+    "winner": 2,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 26,
+    "actions": 86
+   },
+   {
+    "idx": 3,
+    "modelSide": "opponent",
+    "winner": 1,
+    "modelWin": 0.0,
+    "hero": "warrior",
+    "deck": "warrior-control",
+    "turns": 17,
+    "actions": 55
+   }
+  ]
+ },
+ "timing": {
+  "wallSec": 118.128,
+  "modelDecisions": 116,
+  "avgModelMs": 994.655,
+  "maxModelMs": 5506.365,
+  "chunks": [
+   {
+    "chunk": 0,
+    "requested": 4,
+    "completed": 4,
+    "final": {
+     "ok": true,
+     "games": 4,
+     "decisions": 243,
+     "positions": 74,
+     "failures": 0,
+     "winner1": 2,
+     "winner2": 2,
+     "draw": 0,
+     "gameLines": 4,
+     "wallSeconds": 116.405,
+     "gamesPerSecond": 0.034,
+     "profile": "{}"
+    }
+   }
+  ],
+  "stderrTail": []
+ }
+}

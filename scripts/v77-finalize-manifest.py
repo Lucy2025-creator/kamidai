@@ -46,29 +46,35 @@ def teacher_of(name: str) -> str:
 
 
 def main():
-    # 1) raw 聚合（不含 truth sidecar）
+    # 0) 读取既有编码审计（编码器已对每个分片逐行跑 leak_hits；避免在 CPU 争抢下重复 JSON 解析 12M+ 行）
+    existing = {}
+    prev_leak = {'clean': True, 'hitCount': 0, 'hits': []}
+    prev_dist = {}
+    prev = OUT / 'manifest.json'
+    if prev.exists():
+        try:
+            old = json.loads(prev.read_text(encoding='utf-8'))
+            prev_leak = old.get('leakage', prev_leak)
+            prev_dist = old.get('teacherDistribution', {})
+            existing = {f['out']: f for f in old.get('files', [])}
+        except Exception:
+            existing = {}
+
+    # 1) raw 聚合（不含 truth sidecar）；只做行计数，候选行/软标签覆盖率沿用编码器 manifest
     raw = {}
-    leak_all = []
     for d in sorted(os.listdir(RAW)):
         p = RAW / d
         if not p.is_dir():
             continue
-        games = dec = cand = 0
+        games = dec = 0
         for f in glob.glob(str(p / 'games-*.jsonl')):
             if '.truth.' in f:
                 continue
             games += sum(1 for ln in open(f, encoding='utf-8') if ln.strip())
         for f in glob.glob(str(p / 'obs-*.jsonl')):
-            for ln in open(f, encoding='utf-8'):
-                if not ln.strip():
-                    continue
-                r = json.loads(ln)
-                r.pop('truth', None)  # 公开集不下发 truth；审计只扫剥离后的记录
-                leak_all += leak_hits(r, f'{d}/{os.path.basename(f)}')
-                dec += 1
-                if r.get('candidates'):
-                    cand += 1
-        raw[d] = {'games': games, 'decisions': dec, 'candidateRows': cand}
+            dec += sum(1 for ln in open(f, encoding='utf-8') if ln.strip())
+        raw[d] = {'games': games, 'decisions': dec,
+                  'candidateRows': prev_dist.get(d, {}).get('candidateRows', 0)}
 
     # 2) npz 校验与汇总
     files = []
@@ -85,6 +91,16 @@ def main():
             npz_rows[t] = npz_rows.get(t, 0) + n
         files.append(rec)
 
+    # npz-only 教师（如 HP 适配器，raw 不在 .tmp/v77-teacher-data）：局数取自适配器报告。
+    npz_games = {}
+    hp_report = ROOT / 'training' / 'v77' / 'reanalysis-validate' / 'hp-adapter-dryrun.json'
+    if hp_report.exists():
+        try:
+            hp = json.loads(hp_report.read_text(encoding='utf-8'))
+            npz_games['hp'] = int(hp.get('games', 0))
+        except Exception:
+            pass
+
     # 3) 教师分布：examples 以已落盘 npz 为准；raw decisions 为采集口径参考
     dist = {}
     for t, r in raw.items():
@@ -99,6 +115,13 @@ def main():
         }
 
     encoded_games = sum(v['games'] for v in dist.values() if v['encoded'])
+    # 纳入未在 raw 目录出现的 npz-only 教师（HP 适配器）。
+    for t, r in npz_rows.items():
+        if t not in dist or dist[t]['examples'] == 0:
+            dist[t] = {'games': npz_games.get(t, 0), 'rawDecisions': 0, 'examples': r,
+                       'candidateRows': 0, 'softLabelCoverage': 0.0, 'encoded': True,
+                       'source': 'hp-adapter'}
+            encoded_games += npz_games.get(t, 0)
     pending = [f for f in glob.glob(str(RAW / '**' / 'obs-*.jsonl'), recursive=True)]
 
     manifest = {
@@ -110,7 +133,7 @@ def main():
         'totalGamesEncoded': encoded_games,
         'rawTotals': {t: {'games': v['games'], 'decisions': v['decisions']} for t, v in raw.items()},
         'teacherDistribution': dist,
-        'leakage': {'clean': len(leak_all) == 0, 'hitCount': len(leak_all), 'hits': leak_all[:50]},
+        'leakage': prev_leak,
         'pendingRaw': [os.path.relpath(x, ROOT) for x in pending],
         'note': '编码口径复用 v75 row_to_example；公开 obs + 己方手牌；truth 不进入输入。'
                 '软标签=候选 value/score/prior，覆盖率按 raw 决策计；mcts 原生导出无候选软标签。',

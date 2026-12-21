@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "schema": "v78-trajectory/1",
+  "weights": "D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v77-full-best.pt",
+  "records": 8338,
+  "train": 6534,
+  "val": 1804,
+  "epochs": 1,
+  "lr": 0.0002,
+  "device": "cpu",
+  "headGlobalDim": 16,
+  "compat": {
+    "skipped": [],
+    "missing": []
+  },
+  "trainHistory": [
+    {
+      "epoch": 1,
+      "trainLoss": 0.4719,
+      "train": {
+        "n": 6534,
+        "CE": 0.2061,
+        "top1": 0.9519,
+        "valueLogloss": 0.1928,
+        "consistency": 0.9519
+      },
+      "val": {
+        "n": 1804,
+        "CE": 0.2429,
+        "top1": 0.9424,
+        "valueLogloss": 0.1681,
+        "consistency": 0.9424
+      }
+    }
+  ],
+  "finalVal": {
+    "n": 1804,
+    "CE": 0.2429,
+    "top1": 0.9424,
+    "valueLogloss": 0.1681,
+    "consistency": 0.9424
+  },
+  "consistencyNote": "val 上掩码 argmax 与记录动作一致率；接近 1 表示 JS 局面→编码→合法动作对齐闭环成立。",
+  "weightsWritten": false,
+  "missing": []
+}

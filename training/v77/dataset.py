@@ -13,7 +13,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from training.v77.encoding import BAG_CAP
+from training.v77.encoding import BAG_CAP, G
 
 SHARD_KEYS = [
     "global", "self_class", "foe_class",
@@ -103,7 +103,7 @@ def synthetic_batch(vocab: Dict, B: int, device: torch.device, seed: int = 0) ->
         return torch.from_numpy(rng.random(shape, dtype=np.float32) * 2 - 1).to(device)
 
     b: Dict[str, torch.Tensor] = {
-        "global": rand_f((B, 16)),
+        "global": rand_f((B, G)),
         "self_class": rand_int((B,), n_cls),
         "foe_class": rand_int((B,), n_cls),
         "sb_cid": rand_int((B, 14), V), "sb_feat": rand_f((B, 14, 10)),

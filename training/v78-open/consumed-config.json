@@ -1,0 +1,99 @@
+{
+  "schema": "v78-curriculum-consumed/1",
+  "generatedAt": "2026-12-21T14:59:11.609Z",
+  "source": "D:\\DSH\\Future\\kamidai\\training\\v77\\open-eval\\curriculum-rl.json",
+  "activeStage": "C-后期",
+  "stageGoal": "对外挑战为主，压测稳健性与终局处理",
+  "resolvedExternalWeights": {
+    "greedy": 0.079908,
+    "score": 0.114761,
+    "mcts": 0.065557,
+    "lookahead": 0.092209,
+    "uct-strong": 0.147565
+  },
+  "selfPlayWeight": 0.5,
+  "excluded": [
+    "random"
+  ],
+  "weaknessTilt": {
+    "policy": "在 round-3 基线配比之上叠加弱项倾斜：不对基线配比做替换，只通过过采样倍数、模仿轨迹权重与结果奖励配比提升 uct-strong/score/greedy 的暴露与优化信号。",
+    "overSamplingMultiplier": {
+      "uct-strong": 1.6,
+      "score": 1.4,
+      "greedy": 1.3,
+      "lookahead": 1,
+      "mcts": 0.8,
+      "random": 0.5
+    },
+    "imitationTrajectory": {
+      "opponents": [
+        "uct-strong",
+        "score",
+        "greedy"
+      ],
+      "description": "收集与这些对手对局中的 (公开观测, 合法动作全集, 被选动作) 轨迹，用于行为克隆/模仿预训练与离线校正。",
+      "bcWeight": 0.3,
+      "maxTrajectoryRatio": 0.25,
+      "hiddenInfoCompliance": "轨迹只含公开观测；对手手牌/牌库仅记录张数，不记录内容。",
+      "recordFields": [
+        "turn",
+        "phase",
+        "self",
+        "foe",
+        "legalActions",
+        "chosenActionId",
+        "opponentId",
+        "result"
+      ]
+    },
+    "resultReward": {
+      "win": 1,
+      "draw": 0,
+      "loss": -1,
+      "difficultyBonus": {
+        "uct-strong": 0.25,
+        "score": 0.15,
+        "greedy": 0.1
+      },
+      "note": "困难对手获胜在基础胜负奖励外追加难度加成；加成只作用于胜利，不放大失败惩罚。后手对局不额外加权，避免偏向先手策略。"
+    }
+  },
+  "bc": {
+    "opponents": [
+      "uct-strong",
+      "score",
+      "greedy"
+    ],
+    "bcWeight": 0.3,
+    "maxTrajectoryRatio": 0.25,
+    "recordFields": [
+      "turn",
+      "phase",
+      "self",
+      "foe",
+      "legalActions",
+      "chosenActionId",
+      "opponentId",
+      "result"
+    ],
+    "hiddenInfoCompliance": "轨迹只含公开观测；对手手牌/牌库仅记录张数，不记录内容。"
+  },
+  "episodeCount": 6000,
+  "opponentCounts": {
+    "score": 2000,
+    "greedy": 2000,
+    "uct-strong": 2000
+  },
+  "rewardStats": {
+    "wins": 1880,
+    "draws": 0,
+    "losses": 4120,
+    "bonusTotal": 287.2499999999959
+  },
+  "integrationLayer": {
+    "sampling": "控制器在 episode 采集层按阶段权重抽对手/自对弈",
+    "reward": "回合结束后按 resultReward 塑形（基础分 + 困难胜利加成）",
+    "bc": "轨迹字段由采集层落盘，供离线克隆分支读取；本进程不做权重更新",
+    "notWired": "受保护 V77 训练主循环尚未直接调用本控制器；当前为前置采样/奖励层，真实 PPO/更新仍在原训练进程内。"
+  }
+}

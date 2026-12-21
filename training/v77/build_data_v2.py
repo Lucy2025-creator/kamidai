@@ -32,8 +32,17 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from training.v77.encoding import encode_row, audit_row, load_vocab, BAG_CAP  # noqa: E402
-from training.v77.dataset import SHARD_KEYS  # noqa: E402
+from training.v77.encoding import encode_row, audit_row, load_vocab, BAG_CAP, G  # noqa: E402
+
+# 与 training/v77/dataset.py 的 SHARD_KEYS 保持一致；构建脚本刻意不导入 dataset（避免每个 worker
+# 都重载 torch，在与在途进程竞争 CPU/内存时把模块导入拖到分钟级）。
+SHARD_KEYS = [
+    "global", "self_class", "foe_class",
+    "sb_cid", "sb_feat", "sb_mask", "fb_cid", "fb_feat", "fb_mask",
+    "h_cid", "h_feat", "h_mask", "sp_cid", "sp_mask", "fp_cid", "fp_mask",
+    "act_type", "act_src", "act_tgt", "act_src_side", "act_tgt_side", "act_mask",
+    "act_idx", "value", "foe_deck", "bag_idx", "bag_len", "gid",
+]
 
 DEFAULT_SRC = ROOT / ".tmp" / "v75plus-data"
 V77_DIR = Path(__file__).resolve().parent
@@ -81,7 +90,7 @@ def _flush(buffer: List[dict], out: Path, file_idx: int, part: int) -> dict:
         npz[k] = _compact_col([r[k] for r in buffer], k)
     gid_set = {r["gid"] for r in buffer}
     fname = f"shard-{file_idx}-{part}.npz"
-    tmp = out / (fname + ".tmp")
+    tmp = out / (fname + ".tmp.npz")
     final = out / fname
     np.savez_compressed(tmp, **npz)
     os.replace(tmp, final)  # 原子落盘：训练 glob 只见完整 .npz，不读到半截文件
@@ -220,7 +229,7 @@ def merge(src: Path, out: Path) -> dict:
         "games": len(games_seen),
         "shards": shard_recs,
         "encoding": {
-            "globalDim": 16, "selfBoardCap": 14, "foeBoardCap": 14, "handCap": 12,
+            "globalDim": G, "selfBoardCap": 14, "foeBoardCap": 14, "handCap": 12,
             "selfPlayedCap": 24, "foePlayedCap": 24, "maxActions": 64, "bagCap": BAG_CAP,
             "V": vocab["V"], "classes": vocab["classes"], "actionTypes": vocab["actionTypes"],
             "boardFeatWidth": 10, "handFeatWidth": 4,
@@ -279,7 +288,7 @@ def provisional(src: Path, out: Path, min_rows: int, min_shards: int) -> dict:
         "provisional": True,
         "note": "builder 尚未跑完全量；本 manifest 为当前已落盘完整分片的快照，后续 builder 补齐后可 resume 全量。",
         "encoding": {
-            "globalDim": 16, "selfBoardCap": 14, "foeBoardCap": 14, "handCap": 12,
+            "globalDim": G, "selfBoardCap": 14, "foeBoardCap": 14, "handCap": 12,
             "selfPlayedCap": 24, "foePlayedCap": 24, "maxActions": 64, "bagCap": BAG_CAP,
             "V": vocab["V"], "classes": vocab["classes"], "actionTypes": vocab["actionTypes"],
             "boardFeatWidth": 10, "handFeatWidth": 4,

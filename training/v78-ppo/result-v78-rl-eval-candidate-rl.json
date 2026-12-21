@@ -1,0 +1,124 @@
+{
+  "schema": "v78-rl-eval/1",
+  "generatedAt": "2026-12-21T14:24:26.820Z",
+  "tag": "candidate-rl",
+  "weights": {
+    "file": "training/v78-ppo/candidate-rl/candidate.pt",
+    "tag": "candidate-rl"
+  },
+  "protocol": {
+    "device": "cuda",
+    "sideSwap": "g1 player / g2 enemy",
+    "seedBase": 782201,
+    "gamesPerDeck": 3,
+    "decks": 16,
+    "deterministic": true
+  },
+  "opponents": {
+    "score": {
+      "games": 96,
+      "wins": 36,
+      "losses": 60,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 5397,
+      "bridgeErrors": 0,
+      "winrate": 0.375,
+      "wilson95": {
+        "winrate": 0.375,
+        "lower": 0.2847,
+        "upper": 0.4749,
+        "n": 96,
+        "wins": 36
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.25,
+        "ci95": [
+          -0.4375,
+          -0.0625
+        ],
+        "n": 96,
+        "B": 2000
+      },
+      "signTest": {
+        "pos": 36,
+        "neg": 60,
+        "tie": 0,
+        "n": 96,
+        "pTwoSided": 0.0143
+      }
+    },
+    "greedy": {
+      "games": 96,
+      "wins": 45,
+      "losses": 51,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 5948,
+      "bridgeErrors": 0,
+      "winrate": 0.4688,
+      "wilson95": {
+        "winrate": 0.4688,
+        "lower": 0.3721,
+        "upper": 0.5678,
+        "n": 96,
+        "wins": 45
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.0625,
+        "ci95": [
+          -0.25,
+          0.125
+        ],
+        "n": 96,
+        "B": 2000
+      },
+      "signTest": {
+        "pos": 45,
+        "neg": 51,
+        "tie": 0,
+        "n": 96,
+        "pTwoSided": 0.5403
+      }
+    },
+    "uct-strong": {
+      "games": 96,
+      "wins": 35,
+      "losses": 61,
+      "draws": 0,
+      "failures": 0,
+      "decisions": 5382,
+      "bridgeErrors": 0,
+      "winrate": 0.3646,
+      "wilson95": {
+        "winrate": 0.3646,
+        "lower": 0.2752,
+        "upper": 0.4643,
+        "n": 96,
+        "wins": 35
+      },
+      "pairedBootstrap95": {
+        "meanDelta": -0.2708,
+        "ci95": [
+          -0.4583,
+          -0.0625
+        ],
+        "n": 96,
+        "B": 2000
+      },
+      "signTest": {
+        "pos": 35,
+        "neg": 61,
+        "tie": 0,
+        "n": 96,
+        "pTwoSided": 0.008
+      }
+    }
+  },
+  "timing": {
+    "wallSec": 205.9,
+    "decisions": 8399,
+    "avgDecisionMs": 89.33,
+    "maxDecisionMs": 16717
+  }
+}

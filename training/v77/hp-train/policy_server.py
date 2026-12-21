@@ -28,26 +28,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from training.v77.encoding import encode_row, load_vocab  # noqa: E402
 from training.v77.dataset import make_batch  # noqa: E402
 from training.v77.model_v77 import V77Net  # noqa: E402
+import hp_adapter as ha  # noqa: E402
 from common import normalize_legal, normalize_obs  # noqa: E402
 
 
 class PolicyServer:
     def __init__(self, weights: Path, device: str):
-        self.vocab = load_vocab()
+        self.vocab = ha.build_extended_vocab()
         self.dev = torch.device(device)
         ck = torch.load(weights, map_location=self.dev, weights_only=False)
         n_decks = len(ck.get("decks") or self.vocab["classes"])
         self.model = V77Net(self.vocab, n_decks).to(self.dev)
-        self.model.load_state_dict(ck["stateDict"])
+        ha.load_compatible(self.model, ck)
         self.model.eval()
         self.decks = ck.get("decks") or list(self.vocab["classes"])
         self.weights = str(weights)
 
     def decide(self, req: Dict[str, object]) -> Dict[str, object]:
-        obs = normalize_obs(req.get("self", {}) or {})
-        # 兼容 v75 sidecar 的 foe 键。
-        foe = req.get("opponent", req.get("foe", {})) or {}
-        obs = {"self": obs["self"], "opponent": normalize_obs(foe)["opponent"]}
+        # normalize_obs 期望 {self, opponent} 包装；宿主把侧别字典分别放在 self/opponent，
+        # 这里先包一层再归一化，避免己方手牌/场面/已打出被当成空侧清空（train/serve 对齐修复）。
+        raw = {"self": req.get("self", {}) or {},
+               "opponent": req.get("opponent", req.get("foe", {})) or {}}
+        obs = normalize_obs(raw)
         legal = normalize_legal(req.get("actions", []) or [])
         our_cls = req.get("ourClass") or obs["self"]["heroClass"] or "OTHER"
         opp_cls = req.get("oppClass") or obs["opponent"]["heroClass"] or "OTHER"

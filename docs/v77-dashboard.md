@@ -49,3 +49,5 @@
 - `hp-fidelity / hp-train / open-eval` 三份 summary 尚未产出；对应字段在面板显示「未产出（not-available）」。文件落盘后由既有读取路径自动填充，无需改后端。
 - L2（满血 HP 对局）、L3（理解力 vs HP）对局尚未开展；阻塞于 L1 未通过。
 - 现有 v77 原生对局产物在 `training/v77/l1-root/`（vs 本地复刻 GreedyPolicy，非 v6.5 锚点/HP），口径与 L1 门禁不同，未并入 `openAi` 字段。
+
+> v7.8 阶段看板字段（HP 目标 A、HP 闭环真实胜率、V77 训练 epoch/val、开源 AI ≥1000 局进度、数据 14.65M→20M、100M + fast pipeline）见 [`docs/v78-dashboard.md`](v78-dashboard.md)。

@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from training.v77.dataset import SHARD_KEYS, make_batch, split_by_gid  # noqa: E402
 from training.v77.model_v77 import V77Net  # noqa: E402
 from training.v77.encoding import load_vocab  # noqa: E402
+import hp_adapter as ha  # noqa: E402
 from common import (  # noqa: E402
     CKPT_DIR, DATA_DIR, HOST_EXE, HP_CHECKPOINT, HP_OUT_DIR, PYTHON_BIN,
     RESULTS_DIR, WEAK_DECK_IDS, load_weak_decks,
@@ -56,12 +57,12 @@ def load_arr() -> Dict[str, np.ndarray]:
 
 def offline_eval(checkpoint: Optional[Path], device: str, split: str, batch: int) -> Dict[str, object]:
     arr = load_arr()
-    vocab = load_vocab()
+    vocab = ha.build_extended_vocab()
     n_decks = len(vocab["classes"])
     model = V77Net(vocab, n_decks).to(device)
     if checkpoint and checkpoint.exists():
         ck = torch.load(checkpoint, map_location=device, weights_only=False)
-        model.load_state_dict(ck["stateDict"])
+        ha.load_compatible(model, ck)
     else:
         print(f"[hp-eval] 未找到 checkpoint {checkpoint}，以初始权重评测（基线对照）", flush=True)
     model.eval()
@@ -75,6 +76,12 @@ def offline_eval(checkpoint: Optional[Path], device: str, split: str, batch: int
     for s in range(0, len(idx), batch):
         sel = idx[s:s + batch]
         b = make_batch(arr, sel, device)
+        # 旧分片 global 宽度落后于当前编码（G）；右侧零填充对齐模型宽度。
+        from training.v77.encoding import G
+        g = b["global"]
+        if g.shape[1] < G:
+            b["global"] = torch.cat(
+                [g, torch.zeros(g.shape[0], G - g.shape[1], device=device)], dim=1)
         with torch.no_grad():
             o = model(b)
         logits = o["policyLogits"].float()
@@ -122,9 +129,11 @@ def wilson_ci(wins: float, n: int, z: float = 1.96) -> Dict[str, object]:
 
 
 def host_eval(games: int, weights: str, seed_start: int, our_policy: str,
-              v77_weights: str, tag: str) -> Dict[str, object]:
+              v77_weights: str, tag: str, only_decks: Optional[set] = None) -> Dict[str, object]:
     """HP 进入闭环对手池的宿主对局。受测侧策略：node 专家桥接 或 v77 蒸馏权重侧车。"""
     weak = load_weak_decks()
+    if only_decks:
+        weak = [d for d in weak if d["id"] in only_decks]
     HP_OUT_DIR.mkdir(parents=True, exist_ok=True)
     TRAJ = HP_OUT_DIR / "trajectories"
     TRAJ.mkdir(parents=True, exist_ok=True)
@@ -227,21 +236,25 @@ def main() -> int:
     ap.add_argument("--v77-weights", default="")
     ap.add_argument("--seed-start", type=int, default=77001)
     ap.add_argument("--tag", default="v77-hp-smoke")
+    ap.add_argument("--only-decks", default="", help="逗号分隔弱项牌组白名单；空=全部 6 套")
+    ap.add_argument("--no-offline", action="store_true", help="跳过教师分片离线 top1（纯采集/闭环）")
     a = ap.parse_args()
 
     device = torch.device(a.device)
     torch.set_num_threads(4)
     report: Dict[str, object] = {"generatedAt": time.strftime("%Y-%m-%d %H:%M:%S"),
                                 "weakDecks": WEAK_DECK_IDS}
-    report["offline"] = offline_eval(Path(a.checkpoint), device, a.split, a.batch)
+    if not a.no_offline:
+        report["offline"] = offline_eval(Path(a.checkpoint), device, a.split, a.batch)
     if a.host_games > 0:
+        only = {d.strip() for d in a.only_decks.split(",") if d.strip()}
         report["host"] = host_eval(a.host_games, a.weights, a.seed_start, a.our_policy,
-                                   a.v77_weights, a.tag)
+                                   a.v77_weights, a.tag, only)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"eval-hp-{a.tag}.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({"offline": report["offline"], "host": report.get("host"), "out": str(out)},
+    print(json.dumps({"offline": report.get("offline"), "host": report.get("host"), "out": str(out)},
                      ensure_ascii=False))
     return 0
 
