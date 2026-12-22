@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v80/2",
-  "generatedAt": "2026-12-22T23:20:02.532Z",
-  "serverNowMs": 1797981602532,
+  "generatedAt": "2026-12-22T23:22:51.287Z",
+  "serverNowMs": 1797981771287,
   "phase": "v7.9-dev · 搜索增强 × 通用卡牌评估",
-  "headline": "正在实战测试：已打 972/2240 局（43%），目前每 100 局赢 7.2 局 · v82 联合训练：正在训练第 2 / 2 轮（每轮结束才打印一次进度）",
+  "headline": "正在实战测试：已打 1014/2240 局（45%），目前每 100 局赢 7.6 局 · v82 联合训练：已完成",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -25,30 +25,30 @@
         "title": "实战评测 · v78 全量模型 对阵 HearthPilot",
         "subtitle": "56 副最新环境牌组 × 每副 40 局 · 隐藏信息（不偷看对手手牌）",
         "startedAt": "2026-12-22T22:32:18.190Z",
-        "updatedAt": "2026-12-22T23:20:02.485Z",
+        "updatedAt": "2026-12-22T23:22:47.137Z",
         "progress": {
-          "games": 972,
+          "games": 1014,
           "target": 2240,
-          "decksDone": 24,
-          "decksStarted": 25,
+          "decksDone": 25,
+          "decksStarted": 26,
           "decksTotal": 56,
-          "pct": 0.4339
+          "pct": 0.4527
         },
         "primary": {
           "label": "目前总胜率",
-          "winrate": 0.0717,
-          "wins": 69,
+          "winrate": 0.0756,
+          "wins": 76,
           "draws": 0,
           "failures": 9,
           "ci": [
-            0.057,
-            0.0897
+            0.0608,
+            0.0936
           ]
         },
-        "recent50": 0.02,
-        "pace": 20.36,
-        "etaMin": 63,
-        "activeDeck": "fraudless-quest-priest",
+        "recent50": 0.16,
+        "pace": 20.06,
+        "etaMin": 62,
+        "activeDeck": "pro_007",
         "series": [
           {
             "g": 9,
@@ -477,6 +477,26 @@
           {
             "g": 963,
             "wr": 0.0717
+          },
+          {
+            "g": 972,
+            "wr": 0.072
+          },
+          {
+            "g": 981,
+            "wr": 0.0724
+          },
+          {
+            "g": 990,
+            "wr": 0.0727
+          },
+          {
+            "g": 999,
+            "wr": 0.0751
+          },
+          {
+            "g": 1005,
+            "wr": 0.0756
           }
         ],
         "byDeck": [
@@ -724,21 +744,21 @@
             "id": "ladder_standard_fraudless-quest-priest",
             "name": "牧师 · fraudless-quest-priest",
             "hero": "牧师",
-            "games": 12,
+            "games": 40,
             "target": 40,
-            "wins": 1,
-            "winrate": 0.0833,
-            "status": "active"
+            "wins": 4,
+            "winrate": 0.1,
+            "status": "done"
           },
           {
             "id": "pro_007",
             "name": "牧师 · pro_007",
             "hero": "牧师",
-            "games": 0,
+            "games": 14,
             "target": 40,
-            "wins": 0,
-            "winrate": null,
-            "status": "pending"
+            "wins": 4,
+            "winrate": 0.2857,
+            "status": "active"
           },
           {
             "id": "ext_npc_npc-recipe-equilibrium-quest-priest",
@@ -1045,31 +1065,29 @@
       {
         "id": "jointV82",
         "kind": "joint",
-        "running": true,
-        "pids": [
-          31156,
-          19176
-        ],
+        "running": false,
+        "completed": true,
+        "pids": [],
         "title": "v82 联合训练 · 让模型学会“这一手好不好”",
         "subtitle": "在 v78 基础上，混入 HearthPilot 教师示范数据 + 复盘数据微调，目标是更快适应新卡组",
-        "startedAt": "2026-12-22T23:10:54.746Z",
-        "updatedAt": "2026-12-22T23:15:57.125Z",
-        "phase": "training",
-        "phaseText": "正在训练第 2 / 2 轮（每轮结束才打印一次进度）",
+        "startedAt": "2026-12-22T23:20:12.265Z",
+        "updatedAt": "2026-12-22T23:20:13.265Z",
+        "phase": "done",
+        "phaseText": "已完成",
         "progress": {
-          "epochsDone": 1,
+          "epochsDone": 2,
           "epochsTarget": 2,
-          "pct": 0.5
+          "pct": 1
         },
-        "lastStep": 2013,
-        "lastElapsedSec": 293.3,
-        "trainLoss": 2.187,
+        "lastStep": 4026,
+        "lastElapsedSec": 549.4,
+        "trainLoss": 1.919,
         "metrics": [
           {
             "key": "top1",
             "label": "首选一致率（和教师示范的第一手相同）",
             "init": 0.6147,
-            "now": 0.6595,
+            "now": 0.6725,
             "better": "up",
             "hint": "起点 v78 在 HP 数据 47.9% / 复盘数据 75.1%；越高说明越像教师示范"
           },
@@ -1077,7 +1095,7 @@
             "key": "vBCE",
             "label": "胜率预测误差（越低越准）",
             "init": 0.5495,
-            "now": 0.4407,
+            "now": 0.4364,
             "better": "down",
             "hint": "模型给自己估胜率，与真实结果对比的误差"
           },
@@ -1085,7 +1103,7 @@
             "key": "softCE",
             "label": "模仿误差（综合分，越低越好）",
             "init": 26.88,
-            "now": 1.39,
+            "now": 1.37,
             "better": "down",
             "hint": "学习教师每一步出牌概率分布的交叉熵"
           },
@@ -1093,7 +1111,7 @@
             "key": "belief",
             "label": "猜对手职业命中率",
             "init": 0.4748,
-            "now": 0.9987,
+            "now": 0.9997,
             "better": "up",
             "hint": "只看公开出牌猜对手职业；原始值从 47.5% 跳到 99.9% 异常偏高，建议训练侧核查是否标签泄漏"
           }
@@ -1119,6 +1137,17 @@
             "exitSoftCE": 0.985,
             "vBCE": 0.4407,
             "elapsedSec": 293.3
+          },
+          {
+            "epoch": 2,
+            "step": 4026,
+            "trainLoss": 1.919,
+            "hpTop1": 0.6287,
+            "exitTop1": 0.7164,
+            "hpSoftCE": 1.746,
+            "exitSoftCE": 0.987,
+            "vBCE": 0.4364,
+            "elapsedSec": 549.4
           }
         ]
       }
@@ -1471,7 +1500,7 @@
       "title": "56 副主流牌组全量实战摸底",
       "desc": "看模型在全部最新环境牌组上的真实水平（不挑弱项）",
       "ok": false,
-      "value": "进行中 972/2240 局，实时胜率 7.2%",
+      "value": "进行中 1014/2240 局，实时胜率 7.6%",
       "tone": "blue"
     },
     {
@@ -1479,8 +1508,8 @@
       "title": "v82 通用卡牌评估训练",
       "desc": "混入教师示范 + 复盘数据微调，让模型快速适应新卡组",
       "ok": false,
-      "value": "正在训练第 2 / 2 轮（每轮结束才打印一次进度）",
-      "tone": "violet"
+      "value": "已完成 2/2 轮（等对抗评测/晋级）",
+      "tone": "green"
     },
     {
       "id": "prod",
@@ -1562,6 +1591,12 @@
     }
   ],
   "timeline": [
+    {
+      "when": "12-23",
+      "title": "v82 联合训练跑完 2 轮",
+      "desc": "训练综合分 2.187；首选一致率 HP 47.9%→62.9%、复盘 75.1%→71.6%；胜率误差 0.5495→0.4364",
+      "tone": "green"
+    },
     {
       "when": "12-23",
       "title": "启动 v82 联合训练 + 56 副牌组实战摸底",
