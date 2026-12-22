@@ -4,25 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>KAMIDAI · 新阶段监控看板 v7.9</title>
+<title>KAMIDAI · 训练监控看板</title>
 <style>
   :root{
-    --bg:#060a13;
-    --panel:#0d1424;
-    --panel2:#111a2e;
-    --line:rgba(148,163,184,.16);
-    --line2:rgba(148,163,184,.28);
-    --text:#e9eefb;
-    --muted:#8e9cb8;
-    --dim:#5f6d88;
-    --cyan:#22d3ee;
-    --blue:#60a5fa;
-    --violet:#a78bfa;
-    --pink:#f472b6;
-    --green:#34d399;
-    --teal:#2dd4bf;
-    --amber:#fbbf24;
-    --rose:#fb7185;
+    --bg:#060a13;--panel:#0d1424;--panel2:#111a2e;--line:rgba(148,163,184,.16);--line2:rgba(148,163,184,.3);
+    --text:#e9eefb;--muted:#93a1bd;--dim:#64718c;
+    --cyan:#22d3ee;--blue:#60a5fa;--violet:#a78bfa;--pink:#f472b6;--green:#34d399;--teal:#2dd4bf;--amber:#fbbf24;--rose:#fb7185;
     --radius:18px;
     --mono:"JetBrains Mono","Cascadia Code","SF Mono",Consolas,"Liberation Mono",monospace;
     --sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
@@ -30,272 +17,246 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;min-height:100vh;background:var(--bg);color:var(--text);
-    font-family:var(--sans);font-size:14px;line-height:1.5;
+    margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;
     -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
     background-image:
-      radial-gradient(900px 520px at 8% -8%, rgba(34,211,238,.16), transparent 62%),
-      radial-gradient(860px 520px at 96% -4%, rgba(167,139,250,.18), transparent 60%),
-      radial-gradient(900px 600px at 55% 108%, rgba(244,114,182,.10), transparent 62%),
-      linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px);
-    background-size:auto,auto,auto,44px 44px,44px 44px;
-    background-attachment:fixed;
+      radial-gradient(900px 520px at 8% -8%, rgba(34,211,238,.15), transparent 62%),
+      radial-gradient(860px 520px at 96% -4%, rgba(167,139,250,.17), transparent 60%),
+      radial-gradient(900px 600px at 55% 108%, rgba(244,114,182,.09), transparent 62%),
+      linear-gradient(rgba(148,163,184,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.04) 1px, transparent 1px);
+    background-size:auto,auto,auto,44px 44px,44px 44px;background-attachment:fixed;
   }
   a{color:var(--cyan);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:1480px;margin:0 auto;padding:0 26px}
-  /* ---------- top bar ---------- */
-  header.top{
-    position:sticky;top:0;z-index:50;
-    background:rgba(6,10,19,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    border-bottom:1px solid var(--line);
-  }
-  .top-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}
-  .brand{display:flex;align-items:center;gap:12px;min-width:280px}
-  .logo{
-    width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
-    font-weight:900;font-size:21px;color:#061018;letter-spacing:-1px;
-    background:linear-gradient(135deg,#22d3ee,#a78bfa 52%,#f472b6);
-    box-shadow:0 0 22px rgba(34,211,238,.38), 0 0 34px rgba(167,139,250,.24);
-  }
-  .brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:.4px;white-space:nowrap}
-  .brand h1 span{color:var(--muted);font-weight:600;margin-left:4px}
-  .brand .sub{margin:1px 0 0;font-size:11.5px;color:var(--dim);letter-spacing:.2px}
-  .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
-  .pill{
-    display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
-    background:rgba(17,26,46,.85);border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap;
-  }
+  .wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+  /* ---------- top ---------- */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(6,10,19,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .top-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:11px 0}
+  .brand{display:flex;align-items:center;gap:11px;min-width:250px}
+  .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#061018;
+    background:linear-gradient(135deg,#22d3ee,#a78bfa 52%,#f472b6);box-shadow:0 0 22px rgba(34,211,238,.36),0 0 34px rgba(167,139,250,.22)}
+  .brand h1{margin:0;font-size:16.5px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+  .brand h1 span{color:var(--muted);font-weight:600;margin-left:5px}
+  .brand .sub{margin:1px 0 0;font-size:11.5px;color:var(--dim)}
+  .top-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-left:auto}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(17,26,46,.88);border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
   .pill b{color:var(--text);font-weight:700}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.65);animation:pulse 1.8s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-  .refresh-group{
-    display:inline-flex;align-items:center;background:rgba(17,26,46,.9);border:1px solid var(--line);
-    border-radius:999px;padding:3px;gap:2px;
-  }
-  .refresh-group button{
-    border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;
-    padding:5px 10px;border-radius:999px;cursor:pointer;transition:all .15s;white-space:nowrap;
-  }
+  .refresh-group{display:inline-flex;align-items:center;background:rgba(17,26,46,.9);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .refresh-group button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;transition:all .15s;white-space:nowrap}
   .refresh-group button:hover{color:var(--text);background:rgba(148,163,184,.12)}
-  .refresh-group button.active{
-    color:#04131a;background:linear-gradient(135deg,#67e8f9,#22d3ee);box-shadow:0 0 12px rgba(34,211,238,.35);
-  }
+  .refresh-group button.active{color:#04131a;background:linear-gradient(135deg,#67e8f9,#22d3ee);box-shadow:0 0 12px rgba(34,211,238,.35)}
   .refresh-group button.now{color:var(--violet)}
-  .countdown{
-    position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;
-    padding:6px 12px 7px;border-radius:999px;background:rgba(17,26,46,.9);border:1px solid var(--line);
-    font-size:12px;color:var(--muted);font-family:var(--mono);min-width:104px;justify-content:center;
-  }
+  .countdown{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 7px;border-radius:999px;background:rgba(17,26,46,.9);border:1px solid var(--line);font-size:12px;color:var(--muted);font-family:var(--mono);min-width:104px;justify-content:center}
   .countdown i{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .2s linear}
-  /* ---------- banner ---------- */
-  .banner{
-    margin:16px 0 0;padding:11px 16px;border-radius:14px;font-size:12.5px;
-    border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.1);color:#fde68a;
-    display:flex;align-items:center;gap:10px;
-  }
+  .banner{margin:14px 0 0;padding:11px 16px;border-radius:14px;font-size:12.5px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.1);color:#fde68a}
   .banner.err{border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.1);color:#fecdd3}
   .banner.hidden{display:none}
-  /* ---------- layout ---------- */
-  main{padding:22px 0 44px}
+  main{padding:20px 0 40px}
   .section{margin-top:26px}
-  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:11px}
   .section-head .left{display:flex;align-items:center;gap:10px}
-  .section-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:.5px}
-  .section-head .bar{width:4px;height:17px;border-radius:4px;background:linear-gradient(180deg,var(--cyan),var(--violet))}
-  .section-note{font-size:11.5px;color:var(--dim);line-height:1.5}
-  .card{
-    position:relative;overflow:hidden;border-radius:var(--radius);padding:19px 20px;
-    background:linear-gradient(180deg, rgba(18,27,48,.92), rgba(10,16,29,.94));
-    border:1px solid var(--line);
-    box-shadow:0 12px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035);
-    transition:border-color .2s, transform .2s;
-  }
-  .card:hover{border-color:var(--line2)}
-  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));opacity:.9}
+  .section-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:.3px}
+  .section-head .bar{width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--cyan),var(--violet))}
+  .section-note{font-size:12px;color:var(--dim);line-height:1.5}
+  .card{position:relative;overflow:hidden;border-radius:var(--radius);padding:18px 20px;background:linear-gradient(180deg,rgba(18,27,48,.92),rgba(10,16,29,.95));border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))}
   .card.acc-green::before{background:linear-gradient(90deg,#0d9488,#34d399,#a3e635)}
   .card.acc-amber::before{background:linear-gradient(90deg,#f59e0b,#fbbf24,#fb7185)}
   .card.acc-violet::before{background:linear-gradient(90deg,#7c3aed,#a78bfa,#f472b6)}
   .card.acc-blue::before{background:linear-gradient(90deg,#2563eb,#60a5fa,#22d3ee)}
   .card.acc-rose::before{background:linear-gradient(90deg,#e11d48,#fb7185,#f472b6)}
   .card.acc-cyan::before{background:linear-gradient(90deg,#0891b2,#22d3ee,#a78bfa)}
-  .hero{display:grid;grid-template-columns:1.08fr 1fr 1.05fr;gap:16px}
-  .hero .card{min-height:258px;display:flex;flex-direction:column}
-  .hero-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-  .kicker{font-size:11px;letter-spacing:1.4px;color:var(--dim);font-weight:700;text-transform:uppercase}
-  /* milestone */
-  .ms-body{display:flex;align-items:center;gap:16px;flex:1}
-  .ring-wrap{position:relative;width:118px;height:118px;flex:0 0 auto}
-  .ring{width:118px;height:118px;transform:rotate(-90deg)}
-  .ring .track{fill:none;stroke:rgba(148,163,184,.14);stroke-width:10}
-  .ring .val{fill:none;stroke:url(#ringGrad);stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(34,211,238,.55))}
-  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .ring-center b{font-size:23px;font-weight:900;letter-spacing:-.5px}
-  .ring-center span{font-size:10.5px;color:var(--muted)}
-  .ms-main{flex:1;min-width:0}
-  .ms-big{font-size:27px;font-weight:900;letter-spacing:-.6px;line-height:1.15;color:#d1fae5}
-  .ms-big small{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:0}
-  .ms-sub{font-size:12px;color:var(--muted);margin:4px 0 10px}
-  .ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
-  .ms-grid div{font-size:11px;color:var(--dim)}
-  .ms-grid b{display:block;font-size:13.5px;color:var(--text);font-weight:700}
-  .card-foot-note{margin-top:10px;font-size:11px;color:var(--dim);border-top:1px dashed var(--line);padding-top:9px;line-height:1.55}
-  /* mainline */
-  .headline{font-size:25px;font-weight:900;letter-spacing:-.4px;line-height:1.2;background:linear-gradient(90deg,#67e8f9,#a78bfa 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .ml-sub{font-size:12px;color:var(--muted);margin:4px 0 12px}
-  .ml-metric{display:flex;align-items:center;gap:13px;padding:11px 13px;border-radius:14px;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.22);margin-bottom:12px}
-  .ml-metric .num{font-size:27px;font-weight:900;color:#67e8f9;letter-spacing:-.5px;line-height:1}
-  .ml-metric b{display:block;font-size:12.5px}
-  .ml-metric small{font-size:11px;color:var(--muted)}
-  .status-lines{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);margin-top:auto}
-  .status-lines .tick{display:inline-block;width:16px;font-weight:900}
-  .tick.ok{color:var(--green)} .tick.no{color:var(--rose)} .tick.info{color:var(--blue)}
-  /* gates */
-  .gate-list{display:flex;flex-direction:column;gap:7px;flex:1}
-  .gate-item{display:flex;align-items:center;gap:9px;font-size:12px;padding:6px 9px;border-radius:10px;background:rgba(148,163,184,.06);border:1px solid transparent}
-  .gate-item .gi{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;flex:0 0 auto}
-  .gate-item .gi.ok{background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.4)}
-  .gate-item .gi.no{background:rgba(251,113,133,.15);color:#fda4af;border:1px solid rgba(251,113,133,.4)}
-  .gate-item .gl{flex:1;color:var(--text);font-size:11.5px;line-height:1.35}
-  .gate-item .gl small{display:block;color:var(--dim);font-size:10.5px}
-  .gate-item .gv{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--muted)}
-  .gate-item.on{border-color:rgba(52,211,153,.18)}
-  /* badges */
-  .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
-  .badge.pass{color:#6ee7b7;background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.32)}
-  .badge.fail{color:#fda4af;background:rgba(251,113,133,.13);border-color:rgba(251,113,133,.32)}
+  /* ---------- hero ---------- */
+  .hero-card{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center;padding:22px 24px}
+  .hero-kicker{font-size:11.5px;letter-spacing:1.2px;color:var(--dim);font-weight:700}
+  .hero-title{font-size:22px;font-weight:900;line-height:1.35;margin:6px 0 10px;letter-spacing:-.2px;background:linear-gradient(90deg,#67e8f9,#a78bfa 58%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:11.5px;color:var(--muted);background:rgba(148,163,184,.08);border:1px solid var(--line)}
+  .chip b{color:var(--text);font-weight:700}
+  .chip.green{border-color:rgba(52,211,153,.3);color:#a7f3d0}
+  .chip.blue{border-color:rgba(96,165,250,.3);color:#bfdbfe}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .hstat{padding:12px 13px;border-radius:14px;background:rgba(148,163,184,.06);border:1px solid var(--line);text-decoration:none;color:inherit;display:block}
+  .hstat:hover{text-decoration:none;border-color:var(--line2)}
+  .hstat .hl{font-size:11px;color:var(--muted);line-height:1.35;min-height:30px}
+  .hstat .hv{font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1.15;margin-top:4px}
+  .hstat .hs{font-size:11px;color:var(--dim);margin-top:2px}
+  .hstat.green .hv{color:#6ee7b7}.hstat.amber .hv{color:#fcd34d}.hstat.rose .hv{color:#fda4af}.hstat.cyan .hv{color:#67e8f9}
+  /* ---------- live tasks ---------- */
+  .live-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  .task-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .task-title{font-size:16px;font-weight:850;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .task-sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+  .badge.live{color:#6ee7b7;background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.36)}
+  .badge.live i{width:7px;height:7px;border-radius:50%;background:#34d399;animation:pulse 1.6s infinite}
+  .badge.done{color:#93c5fd;background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.34)}
   .badge.warn{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.32)}
-  .badge.info{color:#93c5fd;background:rgba(96,165,250,.13);border-color:rgba(96,165,250,.32)}
-  .badge.violet{color:#c4b5fd;background:rgba(167,139,250,.13);border-color:rgba(167,139,250,.32)}
+  .badge.fail{color:#fda4af;background:rgba(251,113,133,.13);border-color:rgba(251,113,133,.32)}
+  .badge.pass{color:#6ee7b7;background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.32)}
   .badge.ghost{color:var(--muted);background:rgba(148,163,184,.1);border-color:rgba(148,163,184,.2)}
-  /* kpi */
-  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .kpi{padding:17px 18px 15px;min-height:168px;display:flex;flex-direction:column}
-  .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .kpi-label{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:600}
-  .kpi-label i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px currentColor}
-  .kpi-value{font-size:34px;font-weight:900;letter-spacing:-1px;margin:8px 0 1px;line-height:1.08}
-  .kpi-value small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:3px}
-  .kpi-sub{font-size:12px;color:var(--muted)}
-  .kpi-sub b{color:var(--text)}
-  .kpi-note{margin-top:auto;padding-top:9px;font-size:11px;color:var(--dim);line-height:1.5;border-top:1px dashed var(--line)}
-  .kpi.t-green .kpi-value{color:#6ee7b7} .kpi.t-green .kpi-label i{color:var(--green);background:var(--green)}
-  .kpi.t-cyan .kpi-value{color:#67e8f9} .kpi.t-cyan .kpi-label i{color:var(--cyan);background:var(--cyan)}
-  .kpi.t-violet .kpi-value{color:#c4b5fd} .kpi.t-violet .kpi-label i{color:var(--violet);background:var(--violet)}
-  .kpi.t-rose .kpi-value{color:#fda4af} .kpi.t-rose .kpi-label i{color:var(--rose);background:var(--rose)}
-  .kpi.t-amber .kpi-value{color:#fcd34d} .kpi.t-amber .kpi-label i{color:var(--amber);background:var(--amber)}
-  .kpi.t-blue .kpi-value{color:#93c5fd} .kpi.t-blue .kpi-label i{color:var(--blue);background:var(--blue)}
-  /* two columns */
+  .badge.violet{color:#c4b5fd;background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.34)}
+  .live-top{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:center}
+  .prog-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:7px;flex-wrap:wrap}
+  .prog-label b{font-size:22px;color:var(--text);font-weight:900;letter-spacing:-.3px}
+  .prog-track{height:16px;border-radius:999px;background:rgba(148,163,184,.12);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+  .prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0891b2,#22d3ee,#a78bfa);transition:width .6s cubic-bezier(.22,1,.36,1);box-shadow:0 0 14px rgba(34,211,238,.35)}
+  .prog-fill.violet{background:linear-gradient(90deg,#6d28d9,#a78bfa,#f472b6)}
+  .prog-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .big-wr{text-align:center;padding:12px 14px;border-radius:16px;background:rgba(251,113,133,.07);border:1px solid rgba(251,113,133,.26)}
+  .big-wr.good{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.28)}
+  .big-wr .bl{font-size:12px;color:var(--muted)}
+  .big-wr .bv{font-size:40px;font-weight:900;letter-spacing:-1.2px;line-height:1.12;color:#fda4af}
+  .big-wr.good .bv{color:#6ee7b7}
+  .big-wr .bn{font-size:12.5px;color:var(--text);font-weight:700}
+  .big-wr .bs{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.45}
+  .explain{margin-top:12px;padding:9px 12px;border-radius:12px;background:rgba(96,165,250,.07);border:1px dashed rgba(96,165,250,.28);font-size:11.8px;color:#bfdbfe;line-height:1.6}
+  .explain b{color:#e0f2fe}
+  .chart-box{margin-top:14px;padding:12px 14px 8px;border-radius:14px;background:rgba(148,163,184,.045);border:1px solid var(--line)}
+  .chart-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px}
+  .chart-title b{color:var(--text);font-size:12.5px}
+  .chart-box svg{width:100%;height:auto;display:block}
+  .axis-txt{fill:#7e8ca7;font-size:10px;font-family:var(--mono)}
+  .deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:7px;margin-top:10px}
+  .deck-tile{padding:7px 9px;border-radius:10px;background:rgba(148,163,184,.055);border:1px solid var(--line);font-size:11px;min-width:0}
+  .deck-tile.active{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+  .deck-tile.pending{opacity:.45}
+  .deck-tile .dt-top{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+  .deck-tile .dt-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+  .deck-tile .dt-val{font-weight:800;font-family:var(--mono);font-size:11.5px;flex:0 0 auto}
+  .deck-tile .dt-bar{height:5px;border-radius:99px;background:rgba(148,163,184,.14);margin-top:5px;overflow:hidden}
+  .deck-tile .dt-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9f1239,#fb7185)}
+  .deck-tile .dt-bar i.mid{background:linear-gradient(90deg,#b45309,#fbbf24)}
+  .deck-tile .dt-bar i.hi{background:linear-gradient(90deg,#0f766e,#34d399)}
+  .v-good{color:#6ee7b7}.v-mid{color:#fcd34d}.v-bad{color:#fda4af}
+  details.more{margin-top:10px}
+  details.more summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:600;user-select:none;padding:4px 0}
+  details.more summary:hover{color:var(--text)}
+  /* joint metrics */
+  .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .metric{padding:11px 12px;border-radius:13px;background:rgba(148,163,184,.06);border:1px solid var(--line)}
+  .metric .ml{font-size:11.5px;color:var(--muted);line-height:1.4;min-height:32px}
+  .metric .mv{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:4px}
+  .metric .mv s{color:var(--dim);font-size:12px;font-family:var(--mono)}
+  .metric .mv b{font-size:20px;font-weight:900;font-family:var(--mono);letter-spacing:-.4px}
+  .metric .mh{font-size:10.8px;color:var(--dim);line-height:1.45;margin-top:4px}
+  .metric .arrow{color:var(--dim);font-size:11px}
+  .epoch-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+  .epoch-table th{text-align:left;color:var(--dim);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);font-size:11px}
+  .epoch-table td{padding:6px 8px;border-bottom:1px solid rgba(148,163,184,.08);font-family:var(--mono)}
+  .epoch-table td:first-child{font-family:var(--sans);color:var(--muted)}
+  /* strength */
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
-  .panel-title h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:.3px}
-  .panel-title span{font-size:11px;color:var(--dim)}
-  /* bars */
-  .bar-row{margin-bottom:12px}
+  .panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+  .panel-title h3{margin:0;font-size:14.5px;font-weight:800}
+  .panel-title span{font-size:11.5px;color:var(--dim)}
+  .bar-row{margin-bottom:13px}
   .bar-row:last-child{margin-bottom:0}
-  .bar-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:4px}
-  .bar-head b{font-weight:700}
-  .bar-head span{font-size:10.5px;color:var(--dim);font-family:var(--mono)}
+  .bar-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+  .bar-head .bh-l b{font-size:13px;font-weight:750}
+  .bar-head .bh-l small{display:block;font-size:11px;color:var(--dim);margin-top:1px}
+  .bar-head .bh-r{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .bar-head .bh-r b{font-size:16px;font-weight:900;margin-right:5px}
   .bar-line{display:flex;align-items:center;gap:9px}
-  .bar-track{position:relative;flex:1;height:13px;border-radius:999px;background:rgba(148,163,184,.11);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
-  .bar-fill{height:100%;border-radius:999px;min-width:2px;transition:width .5s cubic-bezier(.22,1,.36,1);box-shadow:0 0 12px rgba(34,211,238,.14)}
+  .bar-track{position:relative;flex:1;height:14px;border-radius:999px;background:rgba(148,163,184,.11);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+  .bar-fill{height:100%;border-radius:999px;min-width:2px;transition:width .5s cubic-bezier(.22,1,.36,1)}
   .bar-fill.green{background:linear-gradient(90deg,#0f766e,#34d399)}
   .bar-fill.amber{background:linear-gradient(90deg,#b45309,#fbbf24)}
   .bar-fill.rose{background:linear-gradient(90deg,#9f1239,#fb7185)}
-  .bar-fill.violet{background:linear-gradient(90deg,#6d28d9,#a78bfa)}
-  .bar-fill.blue{background:linear-gradient(90deg,#1d4ed8,#60a5fa)}
   .bar-fill.cyan{background:linear-gradient(90deg,#0e7490,#22d3ee)}
-  .bar-ci{position:absolute;top:50%;height:13px;transform:translateY(-50%);border-left:2px solid rgba(255,255,255,.9);border-right:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.14);border-radius:2px;pointer-events:none;min-width:2px}
-  .bar-mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:0;border-left:1px dashed rgba(255,255,255,.42);pointer-events:none}
-  .bar-val{width:60px;text-align:right;font-weight:800;font-size:13px;font-family:var(--mono);flex:0 0 auto}
-  .bar-val.green{color:#6ee7b7}.bar-val.amber{color:#fcd34d}.bar-val.rose{color:#fda4af}.bar-val.violet{color:#c4b5fd}.bar-val.blue{color:#93c5fd}.bar-val.cyan{color:#67e8f9}
-  .bar-foot{font-size:10.5px;color:var(--dim);margin-top:3px;font-family:var(--mono)}
-  .mini-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;color:var(--muted);background:rgba(148,163,184,.07);border:1px solid var(--line)}
-  .chip b{color:var(--text);font-family:var(--mono);font-size:11px}
-  .callout{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;font-size:11.5px;line-height:1.55;margin-top:12px}
-  .callout.warn{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);color:#fde68a}
-  .callout.info{background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.24);color:#bfdbfe}
-  .callout.good{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.24);color:#a7f3d0}
-  .callout .ci{font-size:14px;line-height:1.2}
-  /* h2h */
-  .h2h-grid{display:grid;grid-template-columns:120px 1fr 1fr;gap:9px 14px;align-items:center}
-  .h2h-head{font-size:11px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
-  .h2h-opp{font-size:12.5px;font-weight:700}
-  .h2h-cell{display:flex;align-items:center;gap:8px}
-  .h2h-cell .bar-track{height:11px}
-  .h2h-cell .bar-ci{height:11px}
-  .h2h-cell .bar-val{width:52px;font-size:12px}
-  /* hp chart */
-  .hp-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
-  .hp-chart svg{width:100%;height:auto;display:block}
-  .hp-side{display:flex;flex-direction:column;gap:9px}
-  .stat-tile{padding:10px 12px;border-radius:12px;background:rgba(148,163,184,.06);border:1px solid var(--line)}
-  .stat-tile .sl{font-size:10.5px;color:var(--dim);letter-spacing:.4px}
-  .stat-tile .sv{font-size:19px;font-weight:900;letter-spacing:-.3px;margin:1px 0}
-  .stat-tile .sn{font-size:10.5px;color:var(--muted);line-height:1.45}
-  .deck-bars{display:flex;flex-direction:column;gap:5px;margin-top:8px}
-  .deck-row{display:flex;align-items:center;gap:7px;font-size:11px}
-  .deck-row .dn{width:64px;color:var(--muted);flex:0 0 auto;text-align:right}
-  .deck-row .bar-track{height:8px}
-  .deck-row .dv{width:38px;text-align:right;font-family:var(--mono);color:var(--text);flex:0 0 auto;font-size:10.5px}
-  /* open */
-  .elo-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-  .elo{font-size:10.5px;padding:3px 8px;border-radius:8px;background:rgba(148,163,184,.07);border:1px solid var(--line);color:var(--muted);font-family:var(--mono)}
-  .elo b{color:var(--text)}
-  .post-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:rgba(148,163,184,.06);font-size:11.5px;margin-top:7px}
-  .post-row .pn{font-weight:700;min-width:74px}
-  .post-row .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
-  .post-row .pv b{color:var(--text)}
-  .post-row.bad{border:1px solid rgba(251,113,133,.22)}
-  .post-row.warn{border:1px solid rgba(251,191,36,.2)}
-  /* value + offline */
-  .triple{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .vmetric{padding:11px 12px;border-radius:12px;background:rgba(148,163,184,.06);border:1px solid var(--line)}
-  .vmetric .vl{font-size:10.5px;color:var(--dim);letter-spacing:.4px}
-  .vmetric .vv{display:flex;align-items:baseline;gap:7px;margin-top:3px;flex-wrap:wrap}
-  .vmetric .vv s{color:var(--dim);font-size:11.5px;font-family:var(--mono)}
-  .vmetric .vv b{font-size:18px;font-weight:900;color:#6ee7b7;font-family:var(--mono)}
-  .vmetric .vd{font-size:10.5px;color:var(--green);font-weight:700}
-  .off-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-  .off-cell{padding:9px 11px;border-radius:11px;background:rgba(148,163,184,.06);border:1px solid var(--line)}
-  .off-cell .ol{font-size:10.5px;color:var(--dim)}
-  .off-cell .ov{font-size:17px;font-weight:800;font-family:var(--mono);color:#c4b5fd}
+  .bar-ci{position:absolute;top:50%;height:14px;transform:translateY(-50%);border-left:2px solid rgba(255,255,255,.9);border-right:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.13);border-radius:2px;pointer-events:none;min-width:2px}
+  .bar-mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:0;border-left:1px dashed rgba(255,255,255,.45);pointer-events:none}
+  .bar-foot{font-size:11px;color:var(--dim);margin-top:3px}
+  .verdict{margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700}
+  .verdict.g{color:#6ee7b7;background:rgba(52,211,153,.12)}
+  .verdict.a{color:#fcd34d;background:rgba(251,191,36,.12)}
+  .verdict.r{color:#fda4af;background:rgba(251,113,133,.12)}
+  .vs-card{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-top:4px}
+  .vs-side{text-align:center;padding:13px 10px;border-radius:14px;background:rgba(148,163,184,.055);border:1px solid var(--line)}
+  .vs-side .vl{font-size:11.5px;color:var(--muted);line-height:1.4}
+  .vs-side .vv{font-size:31px;font-weight:900;letter-spacing:-.8px;margin-top:3px}
+  .vs-side .vn{font-size:11px;color:var(--dim);margin-top:2px}
+  .vs-arrow{font-size:22px;color:var(--dim);font-weight:900}
+  .mini-iter{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;margin-top:12px;height:110px}
+  .iter-col{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+  .iter-bar{width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#a78bfa,#6d28d9);min-height:3px}
+  .iter-col.best .iter-bar{background:linear-gradient(180deg,#34d399,#0f766e)}
+  .iter-val{font-size:10px;font-family:var(--mono);color:var(--muted)}
+  .iter-lab{font-size:9.5px;color:var(--dim)}
+  .target-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+  /* ladder */
+  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{position:relative;padding:16px 16px 15px;border-radius:16px;background:rgba(148,163,184,.05);border:1px solid var(--line)}
+  .step .snum{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:13px;color:#061018;background:linear-gradient(135deg,#67e8f9,#a78bfa);margin-bottom:8px}
+  .step h4{margin:0 0 3px;font-size:14.5px}
+  .step p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5;min-height:34px}
+  .step .sval{font-size:30px;font-weight:900;letter-spacing:-.7px;margin-top:10px;line-height:1.1}
+  .step .ssub{font-size:11.5px;color:var(--dim);margin-top:2px}
+  .step.rose .sval{color:#fda4af}.step.amber .sval{color:#fcd34d}.step.green .sval{color:#6ee7b7}
+  /* goals */
+  .goals{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+  .goal{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(148,163,184,.05);border:1px solid var(--line)}
+  .goal .gi{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;flex:0 0 auto;margin-top:1px}
+  .goal .gi.ok{background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.4)}
+  .goal .gi.no{background:rgba(251,113,133,.13);color:#fda4af;border:1px solid rgba(251,113,133,.36)}
+  .goal .gi.run{background:rgba(96,165,250,.15);color:#93c5fd;border:1px solid rgba(96,165,250,.36)}
+  .goal .gt{font-size:13px;font-weight:750}
+  .goal .gd{font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:2px}
+  .goal .gv{font-size:12px;color:var(--muted);font-weight:700;margin-top:4px}
   /* timeline */
   .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .tl{padding:13px 15px;border-radius:14px;background:rgba(148,163,184,.05);border:1px solid var(--line);position:relative;border-left:3px solid var(--violet)}
-  .tl.green{border-left-color:var(--green)} .tl.blue{border-left-color:var(--blue)} .tl.violet{border-left-color:var(--violet)} .tl.cyan{border-left-color:var(--cyan)} .tl.amber{border-left-color:var(--amber)}
+  .tl{padding:13px 15px;border-radius:14px;background:rgba(148,163,184,.05);border:1px solid var(--line);border-left:3px solid var(--violet)}
+  .tl.green{border-left-color:var(--green)}.tl.blue{border-left-color:var(--blue)}.tl.cyan{border-left-color:var(--cyan)}.tl.amber{border-left-color:var(--amber)}.tl.ghost{border-left-color:var(--dim)}
   .tl .tw{font-size:10.5px;font-family:var(--mono);color:var(--dim);letter-spacing:.4px}
-  .tl .tt{font-size:12.5px;font-weight:800;margin:3px 0}
-  .tl .td{font-size:11px;color:var(--muted);line-height:1.5}
+  .tl .tt{font-size:13px;font-weight:800;margin:3px 0}
+  .tl .td{font-size:11.5px;color:var(--muted);line-height:1.55}
+  /* dictionary */
+  .dict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .dict-item{padding:12px 14px;border-radius:13px;background:rgba(148,163,184,.05);border:1px solid var(--line)}
+  .dict-item .dt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800}
+  .dict-item .dt span{font-size:10px;font-weight:700;color:#c4b5fd;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.28);padding:1px 7px;border-radius:999px;white-space:nowrap}
+  .dict-item .dp{font-size:11.8px;color:var(--muted);line-height:1.6;margin-top:5px}
+  /* advanced */
+  .adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(148,163,184,.14);font-size:12px}
+  .kv:last-child{border-bottom:0}
+  .kv span{color:var(--muted)}
+  .kv b{font-family:var(--mono);font-weight:700;text-align:right}
   /* footer */
-  footer{margin-top:30px;padding:18px 0 34px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px;line-height:1.7}
+  footer{margin-top:30px;padding:18px 0 34px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px;line-height:1.75}
   footer .links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
   footer .links a{color:var(--muted)}
   footer .links a:hover{color:var(--cyan)}
   .refreshed{animation:flash .5s ease}
-  @keyframes flash{0%{filter:brightness(1.18)}100%{filter:brightness(1)}}
-  @media (max-width:1180px){
-    .hero{grid-template-columns:1fr 1fr}
-    .hero .card:first-child{grid-column:1/-1}
-    .kpis{grid-template-columns:repeat(2,1fr)}
-    .hp-layout{grid-template-columns:1fr}
-    .timeline{grid-template-columns:repeat(2,1fr)}
-  }
-  @media (max-width:760px){
-    .wrap{padding:0 14px}
-    .hero{grid-template-columns:1fr}
-    .kpis{grid-template-columns:1fr}
+  @keyframes flash{0%{filter:brightness(1.16)}100%{filter:brightness(1)}}
+  @media (max-width:1120px){
+    .hero-card{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:repeat(3,1fr)}
     .two-col{grid-template-columns:1fr}
+    .live-top{grid-template-columns:1fr}
+    .metric-grid{grid-template-columns:repeat(2,1fr)}
+    .ladder{grid-template-columns:1fr}
+    .timeline{grid-template-columns:repeat(2,1fr)}
+    .dict{grid-template-columns:repeat(2,1fr)}
+    .adv-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 13px}
+    .hero-stats{grid-template-columns:1fr}
+    .goals{grid-template-columns:1fr}
     .timeline{grid-template-columns:1fr}
-    .triple{grid-template-columns:1fr}
+    .dict{grid-template-columns:1fr}
+    .metric-grid{grid-template-columns:1fr}
     .brand h1{font-size:15px}
     .brand .sub{display:none}
     .top-right{width:100%;justify-content:flex-start}
-    .h2h-grid{grid-template-columns:86px 1fr 1fr;gap:8px}
-    .bar-val{width:52px;font-size:12px}
-    .badge{display:none}
+    .hero-title{font-size:19px}
+    .vs-card{grid-template-columns:1fr;}
+    .vs-arrow{transform:rotate(90deg);text-align:center}
+    .deck-grid{grid-template-columns:repeat(auto-fill,minmax(146px,1fr))}
   }
 </style>
 </head>
@@ -305,13 +266,13 @@
     <div class="brand">
       <div class="logo">K</div>
       <div>
-        <h1>KAMIDAI <span>新阶段监控看板</span></h1>
-        <p class="sub">v7.9-dev · 搜索增强 × 终局验证 · SoloStone 真实隐藏信息 100M 达成</p>
+        <h1>KAMIDAI <span>训练监控看板</span></h1>
+        <p class="sub">神代牌战 · 实时任务 / 实力 / 目标，一页看懂</p>
       </div>
     </div>
     <div class="top-right">
       <span class="pill"><span class="dot" id="liveDot"></span><span id="liveText">实时数据</span></span>
-      <span class="pill">数据时间 <b id="dataTime">--</b></span>
+      <span class="pill">数据更新 <b id="dataTime">--</b></span>
       <div class="refresh-group" id="refreshGroup" role="group" aria-label="刷新间隔">
         <button data-ms="2000">2s</button>
         <button data-ms="5000">5s</button>
@@ -330,44 +291,64 @@
   <div id="banner" class="banner hidden"></div>
   <div id="staleBanner" class="banner hidden"></div>
   <main>
-    <section class="hero" id="hero"></section>
-    <section class="section" id="kpiSection">
-      <div class="section-head"><div class="left"><span class="bar"></span><h2>核心指标</h2></div><div class="section-note">真实对局优先 · 每个数字都标注口径与样本量</div></div>
-      <div class="kpis" id="kpis"></div>
+    <section id="heroSection"><div class="card hero-card" id="heroCard"></div></section>
+    <section class="section" id="liveSection">
+      <div class="section-head">
+        <div class="left"><span class="bar"></span><h2>正在跑什么（实时）</h2></div>
+        <div class="section-note">直连训练/评测进程的输出：每 15 秒推到线上，页面每 5 秒拉一次</div>
+      </div>
+      <div class="live-grid" id="liveGrid"></div>
     </section>
-    <section class="section" id="searchSection">
-      <div class="section-head"><div class="left"><span class="bar"></span><h2>JS 搜索规则 · 战力阶梯</h2></div><div class="section-note" id="searchNote"></div></div>
-      <div class="two-col" id="searchPanels"></div>
+    <section class="section" id="strengthSection">
+      <div class="section-head">
+        <div class="left"><span class="bar"></span><h2>现在有多强 · 每 100 局赢几局</h2></div>
+        <div class="section-note">看胜率先看局数；“稳稳更强”= 95% 可信区间整段都在 50% 以上</div>
+      </div>
+      <div class="two-col" id="strengthGrid"></div>
     </section>
-    <section class="section" id="h2hSection">
-      <div class="section-head"><div class="left"><span class="bar"></span><h2>SoloStone 隐藏信息 · 头对头</h2></div><div class="section-note">同一权重 V77：wrapped（value + 1-ply + BoardEval）对比纯策略 argmax</div></div>
-      <div class="card acc-violet" id="h2hCard"></div>
+    <section class="section" id="ladderSection">
+      <div class="section-head">
+        <div class="left"><span class="bar"></span><h2>为什么变强了：出牌前多想几步</h2></div>
+        <div class="section-note">同一个模型，对上一代 AI（v6.5）的胜率</div>
+      </div>
+      <div class="ladder" id="ladderGrid"></div>
     </section>
-    <section class="section" id="hpSection">
-      <div class="section-head"><div class="left"><span class="bar"></span><h2>HP 真闭环迭代</h2></div><div class="section-note">真闭环 = 模型实际打 HearthPilot（隐藏信息，6 弱项 × 40 局 = 240 局/轮，0 失败）</div></div>
-      <div class="hp-layout" id="hpPanels"></div>
-    </section>
-    <section class="section" id="openSection">
-      <div class="section-head"><div class="left"><span class="bar"></span><h2>开源 AI 对抗</h2></div><div class="section-note">隐藏信息 · 双向换边 · 1024 局/对手 · 0 失败</div></div>
-      <div class="two-col" id="openPanels"></div>
-    </section>
-    <section class="section" id="valueSection">
-      <div class="section-head"><div class="left"><span class="bar"></span><h2>价值重校准 · 离线表征</h2></div><div class="section-note">离线指标只作诊断，不作晋级依据</div></div>
-      <div class="two-col" id="valuePanels"></div>
+    <section class="section" id="goalSection">
+      <div class="section-head">
+        <div class="left"><span class="bar"></span><h2>目标清单 · 还差什么</h2></div>
+        <div class="section-note">✅ 已完成　⏳ 进行中/未达标</div>
+      </div>
+      <div class="goals" id="goalGrid"></div>
     </section>
     <section class="section" id="timelineSection">
-      <div class="section-head"><div class="left"><span class="bar"></span><h2>阶段进展 · 标注</h2></div><div class="section-note">最新事件在上方 · 进行中任务实时判断</div></div>
-      <div class="timeline" id="timeline"></div>
+      <div class="section-head">
+        <div class="left"><span class="bar"></span><h2>最近发生了什么</h2></div>
+        <div class="section-note">最新在上</div>
+      </div>
+      <div class="timeline" id="timelineGrid"></div>
+    </section>
+    <section class="section" id="dictSection">
+      <div class="section-head">
+        <div class="left"><span class="bar"></span><h2>指标小抄 · 看不懂的词看这里</h2></div>
+        <div class="section-note">每个数字都标了口径与含义</div>
+      </div>
+      <div class="dict" id="dictGrid"></div>
+    </section>
+    <section class="section" id="advancedSection">
+      <details class="more" id="advDetails">
+        <summary>给技术同学看：原始指标与离线体检（点击展开）</summary>
+        <div class="card" style="margin-top:10px" id="advCard"></div>
+      </details>
     </section>
   </main>
   <footer id="footer"></footer>
 </div>
 
 <script>
-const EMBEDDED_DATA = {"schema":"kamidai-dashboard-v80/2","generatedAt":"2026-12-22T23:16:02.532Z","serverNowMs":1797981362532,"phase":"v7.9-dev · 搜索增强 × 通用卡牌评估","headline":"正在实战测试：已打 856/2240 局（38%），目前每 100 局赢 7.7 局 · v82 联合训练：正在训练第 2 / 2 轮（每轮结束才打印一次进度）","version":"7.8.0","release":{"version":"7.8.0","tag":"v7.8.0-build.33","url":"https://github.com/Lucy2025-creator/kamidai/releases/tag/v7.8.0-build.33","repo":"https://github.com/Lucy2025-creator/kamidai"},"live":{"tasks":[{"id":"hpEval:v80-hp-env56","kind":"hpEval","tag":"v80-hp-env56","running":true,"pids":[28300,20872],"title":"实战评测 · v78 全量模型 对阵 HearthPilot","subtitle":"56 副最新环境牌组 × 每副 40 局 · 隐藏信息（不偷看对手手牌）","startedAt":"2026-12-22T22:32:18.190Z","updatedAt":"2026-12-22T23:15:58.501Z","progress":{"games":856,"target":2240,"decksDone":21,"decksStarted":22,"decksTotal":56,"pct":0.3821},"primary":{"label":"目前总胜率","winrate":0.0767,"wins":65,"draws":0,"failures":9,"ci":[0.0607,0.0966]},"recent50":0.14,"pace":19.57,"etaMin":71,"activeDeck":"arena-0018","series":[{"g":8,"wr":0.25},{"g":16,"wr":0.25},{"g":24,"wr":0.2917},{"g":32,"wr":0.2188},{"g":40,"wr":0.225},{"g":48,"wr":0.1875},{"g":56,"wr":0.1607},{"g":64,"wr":0.1563},{"g":72,"wr":0.1389},{"g":80,"wr":0.15},{"g":88,"wr":0.1364},{"g":96,"wr":0.125},{"g":104,"wr":0.1154},{"g":112,"wr":0.1071},{"g":120,"wr":0.1},{"g":128,"wr":0.0938},{"g":136,"wr":0.0882},{"g":144,"wr":0.0903},{"g":152,"wr":0.0855},{"g":160,"wr":0.0813},{"g":168,"wr":0.0833},{"g":176,"wr":0.0852},{"g":184,"wr":0.0815},{"g":192,"wr":0.0885},{"g":200,"wr":0.085},{"g":208,"wr":0.0817},{"g":216,"wr":0.0833},{"g":224,"wr":0.0804},{"g":232,"wr":0.0776},{"g":240,"wr":0.075},{"g":248,"wr":0.0726},{"g":256,"wr":0.0703},{"g":264,"wr":0.0682},{"g":272,"wr":0.0662},{"g":280,"wr":0.0643},{"g":288,"wr":0.0625},{"g":296,"wr":0.0608},{"g":304,"wr":0.0592},{"g":312,"wr":0.0577},{"g":320,"wr":0.0563},{"g":328,"wr":0.0549},{"g":336,"wr":0.0536},{"g":344,"wr":0.0523},{"g":352,"wr":0.0511},{"g":360,"wr":0.05},{"g":368,"wr":0.0489},{"g":376,"wr":0.0479},{"g":384,"wr":0.0469},{"g":392,"wr":0.0459},{"g":400,"wr":0.045},{"g":408,"wr":0.0441},{"g":416,"wr":0.0433},{"g":424,"wr":0.0425},{"g":432,"wr":0.0417},{"g":440,"wr":0.0409},{"g":448,"wr":0.0424},{"g":456,"wr":0.0417},{"g":464,"wr":0.0409},{"g":472,"wr":0.0403},{"g":480,"wr":0.0396},{"g":488,"wr":0.0389},{"g":496,"wr":0.0403},{"g":504,"wr":0.0437},{"g":512,"wr":0.0488},{"g":520,"wr":0.05},{"g":528,"wr":0.053},{"g":536,"wr":0.0522},{"g":544,"wr":0.0515},{"g":552,"wr":0.0543},{"g":560,"wr":0.0571},{"g":568,"wr":0.0599},{"g":576,"wr":0.0625},{"g":584,"wr":0.0634},{"g":592,"wr":0.0642},{"g":600,"wr":0.0633},{"g":608,"wr":0.0625},{"g":616,"wr":0.0617},{"g":624,"wr":0.0625},{"g":632,"wr":0.0617},{"g":640,"wr":0.0609},{"g":648,"wr":0.0602},{"g":656,"wr":0.061},{"g":664,"wr":0.0602},{"g":672,"wr":0.0595},{"g":680,"wr":0.0588},{"g":688,"wr":0.0581},{"g":696,"wr":0.0575},{"g":704,"wr":0.0568},{"g":712,"wr":0.0562},{"g":720,"wr":0.0583},{"g":728,"wr":0.0604},{"g":736,"wr":0.0611},{"g":744,"wr":0.0618},{"g":752,"wr":0.0638},{"g":760,"wr":0.0632},{"g":768,"wr":0.0677},{"g":776,"wr":0.0722},{"g":784,"wr":0.0727},{"g":792,"wr":0.0732},{"g":800,"wr":0.0737},{"g":808,"wr":0.0767},{"g":816,"wr":0.076},{"g":824,"wr":0.0789},{"g":832,"wr":0.0781},{"g":840,"wr":0.0774},{"g":847,"wr":0.0767}],"byDeck":[{"id":"ext_npc_npc-warrior-egg","name":"蛋战（战士）","hero":"战士","games":40,"target":40,"wins":9,"winrate":0.225,"status":"done"},{"id":"ladder_standard_beast-chef-druid-2","name":"野兽大厨德鲁伊","hero":"德鲁伊","games":40,"target":40,"wins":3,"winrate":0.075,"status":"done"},{"id":"pro_002","name":"德鲁伊 · pro_002","hero":"德鲁伊","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"pro_006","name":"德鲁伊 · pro_006","hero":"德鲁伊","games":40,"target":40,"wins":1,"winrate":0.0256,"status":"done"},{"id":"pro_009","name":"德鲁伊 · pro_009","hero":"德鲁伊","games":40,"target":40,"wins":4,"winrate":0.1,"status":"done"},{"id":"pro_013","name":"德鲁伊 · pro_013","hero":"德鲁伊","games":40,"target":40,"wins":1,"winrate":0.0256,"status":"done"},{"id":"ext_npc_npc-hunter-quest","name":"猎人 · hunter-quest","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_casual_npc-casual-beast-stampede","name":"猎人 · casual-beast-stampede","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_arena_npc-arena-0008","name":"猎人 · arena-0008","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_arena_npc-arena-0028","name":"猎人 · arena-0028","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_arena_npc-arena-0040","name":"猎人 · arena-0040","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_arena_npc-arena-0072","name":"猎人 · arena-0072","hero":"猎人","games":40,"target":40,"wins":1,"winrate":0.025,"status":"done"},{"id":"ladder_standard_kalec-burn-mage","name":"法师 · kalec-burn-mage","hero":"法师","games":40,"target":40,"wins":6,"winrate":0.15,"status":"done"},{"id":"ext_npc_npc-recipe-burn-mage","name":"法师 · recipe-burn-mage","hero":"法师","games":40,"target":40,"wins":5,"winrate":0.1316,"status":"done"},{"id":"ext_npc_npc-recipe-manastorm-mage","name":"法师 · recipe-manastorm-mage","hero":"法师","games":40,"target":40,"wins":8,"winrate":0.2162,"status":"done"},{"id":"ext_npc_npc-elemental-mage","name":"法师 · elemental-mage","hero":"法师","games":40,"target":40,"wins":1,"winrate":0.025,"status":"done"},{"id":"ext_npc_npc-mage-imbue","name":"法师 · mage-imbue","hero":"法师","games":40,"target":40,"wins":1,"winrate":0.025,"status":"done"},{"id":"ext_npc_npc-mage-leyline","name":"法师 · mage-leyline","hero":"法师","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ladder_standard_amitut-holy-paladin-2","name":"圣骑士 · amitut-holy-paladin-2","hero":"圣骑士","games":40,"target":40,"wins":8,"winrate":0.2105,"status":"done"},{"id":"ext_npc_npc-recipe-infinity-paladin","name":"圣骑士 · recipe-infinity-paladin","hero":"圣骑士","games":40,"target":40,"wins":9,"winrate":0.225,"status":"done"},{"id":"ext_npc_npc-paladin-egg","name":"圣骑士 · paladin-egg","hero":"圣骑士","games":40,"target":40,"wins":8,"winrate":0.2,"status":"done"},{"id":"ext_arena_npc-arena-0018","name":"圣骑士 · arena-0018","hero":"圣骑士","games":16,"target":40,"wins":0,"winrate":0,"status":"active"},{"id":"ext_arena_npc-arena-0036","name":"圣骑士 · arena-0036","hero":"圣骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0062","name":"圣骑士 · arena-0062","hero":"圣骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_fraudless-quest-priest","name":"牧师 · fraudless-quest-priest","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_007","name":"牧师 · pro_007","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-equilibrium-quest-priest","name":"牧师 · recipe-equilibrium-quest-priest","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-priest-egg","name":"牧师 · priest-egg","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-priest-reborn","name":"牧师 · priest-reborn","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_casual_npc-casual-dragon-hoard","name":"牧师 · casual-dragon-hoard","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-rogue-quest","name":"潜行者 · rogue-quest","hero":"潜行者","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0023","name":"潜行者 · arena-0023","hero":"潜行者","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0064","name":"潜行者 · arena-0064","hero":"潜行者","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0090","name":"潜行者 · arena-0090","hero":"潜行者","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_hex-mug-shaman","name":"萨满 · hex-mug-shaman","hero":"萨满","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_008","name":"萨满 · pro_008","hero":"萨满","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-mug-shaman","name":"萨满 · recipe-mug-shaman","hero":"萨满","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_ritual-zoo-warlock-2","name":"术士 · ritual-zoo-warlock-2","hero":"术士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-egg-warlock","name":"术士 · recipe-egg-warlock","hero":"术士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_yogg-hybrid-warrior","name":"战士 · yogg-hybrid-warrior","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_fire-pirate-warrior-3","name":"战士 · fire-pirate-warrior-3","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_004","name":"战士 · pro_004","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_012","name":"战士 · pro_012","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-dragon-warrior","name":"战士 · dragon-warrior","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-cannon-pirate-warrior","name":"战士 · recipe-cannon-pirate-warrior","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_ghuun-blood-death-knight","name":"死亡骑士 · ghuun-blood-death-knight","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_005","name":"死亡骑士 · pro_005","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-egg-death-knight","name":"死亡骑士 · recipe-egg-death-knight","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-unholy-death-knight","name":"死亡骑士 · unholy-death-knight","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-death-knight-aggro","name":"死亡骑士 · death-knight-aggro","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-death-knight-thalena","name":"死亡骑士 · death-knight-thalena","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_irida-cthun-demon-hunter-2","name":"恶魔猎手 · irida-cthun-demon-hunter-2","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_001","name":"恶魔猎手 · pro_001","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-void-soul-demon-hunter","name":"恶魔猎手 · void-soul-demon-hunter","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0029","name":"恶魔猎手 · arena-0029","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0038","name":"恶魔猎手 · arena-0038","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"}]},{"id":"jointV82","kind":"joint","running":true,"pids":[31156,19176],"title":"v82 联合训练 · 让模型学会“这一手好不好”","subtitle":"在 v78 基础上，混入 HearthPilot 教师示范数据 + 复盘数据微调，目标是更快适应新卡组","startedAt":"2026-12-22T23:10:54.746Z","updatedAt":"2026-12-22T23:15:57.125Z","phase":"training","phaseText":"正在训练第 2 / 2 轮（每轮结束才打印一次进度）","progress":{"epochsDone":1,"epochsTarget":2,"pct":0.5},"lastStep":2013,"lastElapsedSec":293.3,"trainLoss":2.187,"metrics":[{"key":"top1","label":"首选一致率（和教师示范的第一手相同）","init":0.6147,"now":0.6595,"better":"up","hint":"教师在 HP 数据 47.9% / 复盘数据 75.1%；越高说明越像教师"},{"key":"vBCE","label":"胜率预测误差（越低越准）","init":0.5495,"now":0.4407,"better":"down","hint":"模型给自己估胜率，与真实结果对比的误差"},{"key":"softCE","label":"模仿误差（综合分，越低越好）","init":26.88,"now":1.39,"better":"down","hint":"学习教师每一步出牌概率分布的交叉熵"},{"key":"belief","label":"猜对手职业命中率","init":0.4748,"now":0.9987,"better":"up","hint":"只看公开出牌，11 个职业里猜中对手职业的比例"}],"curve":[{"epoch":0,"step":0,"hpTop1":0.4787,"exitTop1":0.7506,"hpSoftCE":39.073,"exitSoftCE":14.691,"vBCE":0.5495,"elapsedSec":0},{"epoch":1,"step":2013,"trainLoss":2.187,"hpTop1":0.6044,"exitTop1":0.7146,"hpSoftCE":1.79,"exitSoftCE":0.985,"vBCE":0.4407,"elapsedSec":293.3}]}]},"milestone":{"total":100000000,"target":100000000,"done":true,"completedAt":"2026-12-21T08:04:04.221Z","decisions":3990947695,"positions":1178394273,"gps":608.3,"note":"AI 自己跟自己下棋攒下的对局数，用来喂模型学习；1 亿局为阶段目标。"},"ladderUpgrade":[{"key":"pure","step":1,"title":"只凭直觉出牌","desc":"模型直接选“最像标准答案”的一手，不再推演","winrate":0.3786,"n":1104,"wins":418,"ci":[0.3505,0.4076],"vs":"上一代 AI（v6.5）","tone":"rose"},{"key":"1ply","step":2,"title":"出牌前先算 1 步","desc":"把这一手打完后的盘面交给“胜率评估器”打一次分","winrate":0.506,"n":2484,"wins":1257,"ci":[0.4864,0.5257],"vs":"上一代 AI（v6.5）","tone":"amber"},{"key":"2ply","step":3,"title":"出牌前先算 2 步","desc":"我出这一手 → 对手最可能怎么回 → 再评估盘面胜率","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"vs":"上一代 AI（v6.5）","tone":"green"}],"strengthGroups":[{"key":"js","tone":"cyan","title":"当前主力：会算 2 步的 AI","note":"在自研 JS 引擎里，对每个对手的胜率（每 100 局赢几局）","rows":[{"id":"v65-anchor","name":"上一代 AI（v6.5）","desc":"自家上一代模型，最直接的进步尺子","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"pass":true},{"id":"score","name":"盘面评分型 AI","desc":"按场面打分选牌，不考虑后续","winrate":0.4783,"n":276,"wins":132,"ci":[0.42,0.5371],"pass":false},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前评分最高的一手","winrate":0.6449,"n":276,"wins":178,"ci":[0.5868,0.699],"pass":true},{"id":"uct-strong","name":"强搜索 AI（uct-strong）","desc":"会往后推演多种可能，是开源对手里最强的一档","winrate":0.4275,"n":276,"wins":118,"ci":[0.3706,0.4865],"pass":false}]},{"key":"open","tone":"violet","title":"和成熟开源 AI 打（14M 基线模型）","note":"每个对手 1024 局，双向换边，隐藏信息","rows":[{"id":"random","name":"随机乱打","desc":"完全随机出牌的新手","winrate":0.8413,"n":1024,"ci":[0.8176,0.8624]},{"id":"mcts","name":"蒙特卡洛搜索","desc":"随机模拟很多局再决定","winrate":0.6035,"n":1024,"ci":[0.5732,0.633]},{"id":"lookahead","name":"多看一步","desc":"会算对手一手回应","winrate":0.4961,"n":1024,"ci":[0.4655,0.5267]},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前最优","winrate":0.4551,"n":1024,"ci":[0.4248,0.4857]},{"id":"score","name":"盘面评分型","desc":"按场面打分选牌","winrate":0.4297,"n":1024,"ci":[0.3997,0.4602]},{"id":"uct-strong","name":"强搜索（uct-strong）","desc":"会往后推演的最强开源对手","winrate":0.3301,"n":1024,"ci":[0.302,0.3595]}]}],"strengthCards":{"searchDiff":{"vs":"上一代 AI（v6.5）","withoutSearch":{"winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362]},"withSearch":{"winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897]}},"hpBest":{"id":"iter4","winrate":0.175,"wins":42,"games":240,"ci":[0.1322,0.2281]},"hpIters":[{"id":"iter1","winrate":0.1417,"games":120,"wins":17,"ci":[0.0904,0.2152]},{"id":"iter2","winrate":0.1333,"games":120,"wins":16,"ci":[0.0838,0.2056]},{"id":"iter3","winrate":0.1396,"games":240,"wins":33,"ci":[0.0996,0.1868]},{"id":"iter4","winrate":0.175,"games":240,"wins":42,"ci":[0.1322,0.2281]},{"id":"iter5","winrate":0.125,"games":240,"wins":30,"ci":[0.089,0.1728]},{"id":"iter6","winrate":0.1458,"games":240,"wins":35,"ci":[0.1068,0.1961]},{"id":"iter7","winrate":0.1375,"games":240,"wins":33,"ci":[0.0996,0.1868]},{"id":"iter8","winrate":0.1375,"games":240,"wins":33,"ci":[0.0996,0.1868]}],"hpTarget":0.3},"goals":[{"id":"100m","title":"攒够 1 亿局自我对弈数据","desc":"让 AI 自己跟自己下满 1 亿局（0 泄漏协议）","ok":true,"value":"100,000,000 / 100,000,000 局","tone":"green"},{"id":"bench","title":"2 步推演稳定打败上一代 AI","desc":"对 v6.5 锚点胜率 > 50%，且 95% 可信区间下限也在 50% 以上","ok":true,"value":"62.86%（1104 局，区间 60.0–65.7%）","tone":"green"},{"id":"uct","title":"对强搜索 AI（uct-strong）胜率过半","desc":"这是开源对手里最强的，当前还没过 50% 线","ok":false,"value":"42.75%（区间 37.1–48.6%）","tone":"amber"},{"id":"hp","title":"对 HearthPilot 胜率达到 30%","desc":"HearthPilot 是开源强 AI；当前最高一轮是 iter4 的 17.5%","ok":false,"value":"最好 17.5%（42/240 局，iter4）","tone":"amber"},{"id":"hp-live","title":"56 副主流牌组全量实战摸底","desc":"看模型在全部最新环境牌组上的真实水平（不挑弱项）","ok":false,"value":"进行中 856/2240 局，实时胜率 7.7%","tone":"blue"},{"id":"v82","title":"v82 通用卡牌评估训练","desc":"混入教师示范 + 复盘数据微调，让模型快速适应新卡组","ok":false,"value":"正在训练第 2 / 2 轮（每轮结束才打印一次进度）","tone":"violet"},{"id":"prod","title":"接入正式版 Web / APK","desc":"把新模型接进网页版和安卓版（需要端侧推理）","ok":false,"value":"未接线","tone":"rose"},{"id":"release","title":"发布 v7.9","desc":"等上面的关键目标过线再打包发布","ok":false,"value":"暂缓","tone":"ghost"}],"dictionary":[{"term":"胜率","plain":"每 100 局赢多少局。平局按半局算，50% 就是五五开。","tag":"最常用"},{"term":"局数（样本量）","plain":"一共打了多少局。局数越少，数字越容易忽上忽下；上百局才比较可信，上千局更稳。","tag":"看数字先看它"},{"term":"95% 可信区间","plain":"真实实力有 95% 的可能落在这个范围里。整段都在 50% 以上，才算“确实更强”；跨过 50% 说明还说不准。","tag":"防运气"},{"term":"过门禁（显著）","plain":"可信区间的下限也高于 50%，不是碰运气赢的。","tag":"判定"},{"term":"推演（1 步 / 2 步）","plain":"出牌前先在脑子里往下想几步再决定。“算 2 步”= 我出这手 → 猜对手怎么回 → 再打分。","tag":"变强原因"},{"term":"PUCT 搜索","plain":"更聪明的推演方式：算得多的地方多花时间，算得少的地方少花时间。","tag":"算法"},{"term":"隐藏信息","plain":"对战时 AI 只能看公开场面和自己的手牌，不偷看对手手牌，和真人打牌规则一样。","tag":"公平性"},{"term":"离线指标（首选一致率 / 交叉熵 / 胜率误差）","plain":"让 AI 做“模拟题”的分数：能不能猜中教师的出牌、能不能估准胜率。只是体检，不代表实战一定赢。","tag":"别只看它"},{"term":"HearthPilot","plain":"开源的炉石 AI 强敌，用来检验我们到底有多强。","tag":"对手"},{"term":"SoloStone","plain":"我们自己的炉石规则模拟器，用来高速跑自我对弈和评测。","tag":"基础设施"},{"term":"自对弈（100M）","plain":"AI 自己跟自己下棋攒下的对局数，用来喂模型学习。1 亿局是阶段目标。","tag":"里程碑"},{"term":"v82 联合训练","plain":"同时用“教师怎么出牌”和“整局复盘结果”一起微调模型，让它学会判断一手牌好不好，并更快适应新卡组。","tag":"进行中"}],"timeline":[{"when":"12-23","title":"启动 v82 联合训练 + 56 副牌组实战摸底","desc":"一边用教师/复盘数据微调模型，一边用 v78 全量模型打 HearthPilot 全部最新环境牌组","tone":"blue","live":true},{"when":"12-22","title":"让 AI 学会估准自己的胜率","desc":"胜率预测误差 Brier 0.1744 → 0.1528，过度自信（ECE）0.0697 → 0.0124","tone":"cyan"},{"when":"12-22","title":"确认：加推演后才强","desc":"同一个模型在 SoloStone 里：只凭直觉 11.5% → 加搜索包装 56.0%（对上一代 AI）","tone":"violet"},{"when":"12-22","title":"2 步推演通过基准门槛","desc":"对上一代 AI 62.86%（1104 局，可信区间 59.97–65.66%）","tone":"green"},{"when":"12-21","title":"1 亿局自我对弈达成","desc":"100,000,000 局 · 0 泄漏协议 · 约 608 局/秒","tone":"green"},{"when":"12-21","title":"v7.8.0 发布（build.33）","desc":"100M 里程碑 + V77 真 RL 两轮 + HP 迭代 + 开源 AI 规则校准","tone":"blue"}],"advanced":{"offline":{"title":"v78 离线体检（模拟题，不作晋级依据）","rows":[{"k":"与标准答案第一手一致率","v":"99.16%"},{"k":"模仿误差（交叉熵 CE）","v":"0.328"},{"k":"胜率预测误差（value logloss）","v":"0.4181"},{"k":"训练数据","v":"10,227,843 条 / 175,500 局"}]},"fidelity":{"title":"HearthPilot 桥接保真（协议对齐程度）","rows":[{"k":"全通道重放一致率","v":"85.01%"},{"k":"隐藏信息协议下可达上限","v":"73.33%"},{"k":"结论","v":"B 级；A/S 级在隐藏信息协议下不可达，已冻结并双口径存档"},{"k":"覆盖","v":"14036 步 / 116212 动作"}]},"hpIters":[{"id":"iter1","winrate":0.1417,"wins":17,"games":120,"ci":[0.0904,0.2152]},{"id":"iter2","winrate":0.1333,"wins":16,"games":120,"ci":[0.0838,0.2056]},{"id":"iter3","winrate":0.1396,"wins":33,"games":240,"ci":[0.0996,0.1868]},{"id":"iter4","winrate":0.175,"wins":42,"games":240,"ci":[0.1322,0.2281]},{"id":"iter5","winrate":0.125,"wins":30,"games":240,"ci":[0.089,0.1728]},{"id":"iter6","winrate":0.1458,"wins":35,"games":240,"ci":[0.1068,0.1961]},{"id":"iter7","winrate":0.1375,"wins":33,"games":240,"ci":[0.0996,0.1868]},{"id":"iter8","winrate":0.1375,"wins":33,"games":240,"ci":[0.0996,0.1868]}],"hpBest":{"id":"iter4","winrate":0.175,"wins":42,"games":240},"hpTarget":0.3,"jsBoard":[{"id":"v65-anchor","name":"上一代 AI（v6.5）","desc":"自家上一代模型，最直接的进步尺子","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"pass":true},{"id":"score","name":"盘面评分型 AI","desc":"按场面打分选牌，不考虑后续","winrate":0.4783,"n":276,"wins":132,"ci":[0.42,0.5371],"pass":false},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前评分最高的一手","winrate":0.6449,"n":276,"wins":178,"ci":[0.5868,0.699],"pass":true},{"id":"uct-strong","name":"强搜索 AI（uct-strong）","desc":"会往后推演多种可能，是开源对手里最强的一档","winrate":0.4275,"n":276,"wins":118,"ci":[0.3706,0.4865],"pass":false}],"soloDiff":{"vs":"上一代 AI（v6.5）","withoutSearch":{"winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362]},"withSearch":{"winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897]}},"wrapped":[{"opponent":"v65anchor","winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897],"pass":true},{"opponent":"greedy","winrate":0.9102,"n":256,"wins":233,"ci":[0.8688,0.9394],"pass":true},{"opponent":"lookahead","winrate":0.6133,"n":256,"wins":157,"ci":[0.5524,0.6708],"pass":true},{"opponent":"score","winrate":0.6016,"n":256,"wins":154,"ci":[0.5405,0.6596],"pass":true},{"opponent":"uct-strong","winrate":0.7891,"n":256,"wins":202,"ci":[0.735,0.8346],"pass":true}],"pure":[{"opponent":"v65anchor","winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362],"pass":false},{"opponent":"greedy","winrate":0.5,"n":256,"wins":128,"ci":[0.4392,0.5608],"pass":false},{"opponent":"lookahead","winrate":0.1719,"n":256,"wins":44,"ci":[0.1306,0.2229],"pass":false},{"opponent":"score","winrate":0.1484,"n":256,"wins":38,"ci":[0.1101,0.1972],"pass":false},{"opponent":"uct-strong","winrate":0.1328,"n":256,"wins":34,"ci":[0.0966,0.1799],"pass":false}],"openBoard":[{"id":"random","name":"随机乱打","desc":"完全随机出牌的新手","winrate":0.8413,"n":1024,"ci":[0.8176,0.8624]},{"id":"mcts","name":"蒙特卡洛搜索","desc":"随机模拟很多局再决定","winrate":0.6035,"n":1024,"ci":[0.5732,0.633]},{"id":"lookahead","name":"多看一步","desc":"会算对手一手回应","winrate":0.4961,"n":1024,"ci":[0.4655,0.5267]},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前最优","winrate":0.4551,"n":1024,"ci":[0.4248,0.4857]},{"id":"score","name":"盘面评分型","desc":"按场面打分选牌","winrate":0.4297,"n":1024,"ci":[0.3997,0.4602]},{"id":"uct-strong","name":"强搜索（uct-strong）","desc":"会往后推演的最强开源对手","winrate":0.3301,"n":1024,"ci":[0.302,0.3595]}],"hpFidelityGrade":"B"}};
-// GitHub raw 的 Fastly 缓存按规范化路径命中（忽略 query，max-age=300）。
-// 每次请求随机对 owner/repo/branch 中的若干字母做百分号编码：源站会解码到同一文件，
-// 但 CDN 把它当成全新路径 → X-Cache MISS → 直接拿到最新快照。
+const EMBEDDED_DATA = {"schema":"kamidai-dashboard-v80/2","generatedAt":"2026-12-22T23:18:59.154Z","serverNowMs":1797981539154,"phase":"v7.9-dev · 搜索增强 × 通用卡牌评估","headline":"正在实战测试：已打 946/2240 局（42%），目前每 100 局赢 7.3 局 · v82 联合训练：正在训练第 2 / 2 轮（每轮结束才打印一次进度）","version":"7.8.0","release":{"version":"7.8.0","tag":"v7.8.0-build.33","url":"https://github.com/Lucy2025-creator/kamidai/releases/tag/v7.8.0-build.33","repo":"https://github.com/Lucy2025-creator/kamidai"},"live":{"tasks":[{"id":"hpEval:v80-hp-env56","kind":"hpEval","tag":"v80-hp-env56","running":true,"pids":[28300,20872],"title":"实战评测 · v78 全量模型 对阵 HearthPilot","subtitle":"56 副最新环境牌组 × 每副 40 局 · 隐藏信息（不偷看对手手牌）","startedAt":"2026-12-22T22:32:18.190Z","updatedAt":"2026-12-22T23:18:56.666Z","progress":{"games":946,"target":2240,"decksDone":23,"decksStarted":24,"decksTotal":56,"pct":0.4223},"primary":{"label":"目前总胜率","winrate":0.0726,"wins":68,"draws":0,"failures":9,"ci":[0.0576,0.091]},"recent50":0.02,"pace":20.26,"etaMin":64,"activeDeck":"arena-0062","series":[{"g":8,"wr":0.25},{"g":16,"wr":0.25},{"g":24,"wr":0.2917},{"g":32,"wr":0.2188},{"g":40,"wr":0.225},{"g":48,"wr":0.1875},{"g":56,"wr":0.1607},{"g":64,"wr":0.1563},{"g":72,"wr":0.1389},{"g":80,"wr":0.15},{"g":88,"wr":0.1364},{"g":96,"wr":0.125},{"g":104,"wr":0.1154},{"g":112,"wr":0.1071},{"g":120,"wr":0.1},{"g":128,"wr":0.0938},{"g":136,"wr":0.0882},{"g":144,"wr":0.0903},{"g":152,"wr":0.0855},{"g":160,"wr":0.0813},{"g":168,"wr":0.0833},{"g":176,"wr":0.0852},{"g":184,"wr":0.0815},{"g":192,"wr":0.0885},{"g":200,"wr":0.085},{"g":208,"wr":0.0817},{"g":216,"wr":0.0833},{"g":224,"wr":0.0804},{"g":232,"wr":0.0776},{"g":240,"wr":0.075},{"g":248,"wr":0.0726},{"g":256,"wr":0.0703},{"g":264,"wr":0.0682},{"g":272,"wr":0.0662},{"g":280,"wr":0.0643},{"g":288,"wr":0.0625},{"g":296,"wr":0.0608},{"g":304,"wr":0.0592},{"g":312,"wr":0.0577},{"g":320,"wr":0.0563},{"g":328,"wr":0.0549},{"g":336,"wr":0.0536},{"g":344,"wr":0.0523},{"g":352,"wr":0.0511},{"g":360,"wr":0.05},{"g":368,"wr":0.0489},{"g":376,"wr":0.0479},{"g":384,"wr":0.0469},{"g":392,"wr":0.0459},{"g":400,"wr":0.045},{"g":408,"wr":0.0441},{"g":416,"wr":0.0433},{"g":424,"wr":0.0425},{"g":432,"wr":0.0417},{"g":440,"wr":0.0409},{"g":448,"wr":0.0424},{"g":456,"wr":0.0417},{"g":464,"wr":0.0409},{"g":472,"wr":0.0403},{"g":480,"wr":0.0396},{"g":488,"wr":0.0389},{"g":496,"wr":0.0403},{"g":504,"wr":0.0437},{"g":512,"wr":0.0488},{"g":520,"wr":0.05},{"g":528,"wr":0.053},{"g":536,"wr":0.0522},{"g":544,"wr":0.0515},{"g":552,"wr":0.0543},{"g":560,"wr":0.0571},{"g":568,"wr":0.0599},{"g":576,"wr":0.0625},{"g":584,"wr":0.0634},{"g":592,"wr":0.0642},{"g":600,"wr":0.0633},{"g":608,"wr":0.0625},{"g":616,"wr":0.0617},{"g":624,"wr":0.0625},{"g":632,"wr":0.0617},{"g":640,"wr":0.0609},{"g":648,"wr":0.0602},{"g":656,"wr":0.061},{"g":664,"wr":0.0602},{"g":672,"wr":0.0595},{"g":680,"wr":0.0588},{"g":688,"wr":0.0581},{"g":696,"wr":0.0575},{"g":704,"wr":0.0568},{"g":712,"wr":0.0562},{"g":720,"wr":0.0583},{"g":728,"wr":0.0604},{"g":736,"wr":0.0611},{"g":744,"wr":0.0618},{"g":752,"wr":0.0638},{"g":760,"wr":0.0632},{"g":768,"wr":0.0677},{"g":776,"wr":0.0722},{"g":784,"wr":0.0727},{"g":792,"wr":0.0732},{"g":800,"wr":0.0737},{"g":808,"wr":0.0767},{"g":816,"wr":0.076},{"g":824,"wr":0.0789},{"g":832,"wr":0.0781},{"g":840,"wr":0.0774},{"g":848,"wr":0.0767},{"g":856,"wr":0.0771},{"g":864,"wr":0.0764},{"g":872,"wr":0.0768},{"g":880,"wr":0.0761},{"g":888,"wr":0.0755},{"g":896,"wr":0.0759},{"g":904,"wr":0.0752},{"g":912,"wr":0.0746},{"g":920,"wr":0.0739},{"g":928,"wr":0.0733},{"g":936,"wr":0.0726},{"g":937,"wr":0.0726}],"byDeck":[{"id":"ext_npc_npc-warrior-egg","name":"蛋战（战士）","hero":"战士","games":40,"target":40,"wins":9,"winrate":0.225,"status":"done"},{"id":"ladder_standard_beast-chef-druid-2","name":"野兽大厨德鲁伊","hero":"德鲁伊","games":40,"target":40,"wins":3,"winrate":0.075,"status":"done"},{"id":"pro_002","name":"德鲁伊 · pro_002","hero":"德鲁伊","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"pro_006","name":"德鲁伊 · pro_006","hero":"德鲁伊","games":40,"target":40,"wins":1,"winrate":0.0256,"status":"done"},{"id":"pro_009","name":"德鲁伊 · pro_009","hero":"德鲁伊","games":40,"target":40,"wins":4,"winrate":0.1,"status":"done"},{"id":"pro_013","name":"德鲁伊 · pro_013","hero":"德鲁伊","games":40,"target":40,"wins":1,"winrate":0.0256,"status":"done"},{"id":"ext_npc_npc-hunter-quest","name":"猎人 · hunter-quest","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_casual_npc-casual-beast-stampede","name":"猎人 · casual-beast-stampede","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_arena_npc-arena-0008","name":"猎人 · arena-0008","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_arena_npc-arena-0028","name":"猎人 · arena-0028","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_arena_npc-arena-0040","name":"猎人 · arena-0040","hero":"猎人","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ext_arena_npc-arena-0072","name":"猎人 · arena-0072","hero":"猎人","games":40,"target":40,"wins":1,"winrate":0.025,"status":"done"},{"id":"ladder_standard_kalec-burn-mage","name":"法师 · kalec-burn-mage","hero":"法师","games":40,"target":40,"wins":6,"winrate":0.15,"status":"done"},{"id":"ext_npc_npc-recipe-burn-mage","name":"法师 · recipe-burn-mage","hero":"法师","games":40,"target":40,"wins":5,"winrate":0.1316,"status":"done"},{"id":"ext_npc_npc-recipe-manastorm-mage","name":"法师 · recipe-manastorm-mage","hero":"法师","games":40,"target":40,"wins":8,"winrate":0.2162,"status":"done"},{"id":"ext_npc_npc-elemental-mage","name":"法师 · elemental-mage","hero":"法师","games":40,"target":40,"wins":1,"winrate":0.025,"status":"done"},{"id":"ext_npc_npc-mage-imbue","name":"法师 · mage-imbue","hero":"法师","games":40,"target":40,"wins":1,"winrate":0.025,"status":"done"},{"id":"ext_npc_npc-mage-leyline","name":"法师 · mage-leyline","hero":"法师","games":40,"target":40,"wins":0,"winrate":0,"status":"done"},{"id":"ladder_standard_amitut-holy-paladin-2","name":"圣骑士 · amitut-holy-paladin-2","hero":"圣骑士","games":40,"target":40,"wins":8,"winrate":0.2105,"status":"done"},{"id":"ext_npc_npc-recipe-infinity-paladin","name":"圣骑士 · recipe-infinity-paladin","hero":"圣骑士","games":40,"target":40,"wins":9,"winrate":0.225,"status":"done"},{"id":"ext_npc_npc-paladin-egg","name":"圣骑士 · paladin-egg","hero":"圣骑士","games":40,"target":40,"wins":8,"winrate":0.2,"status":"done"},{"id":"ext_arena_npc-arena-0018","name":"圣骑士 · arena-0018","hero":"圣骑士","games":40,"target":40,"wins":2,"winrate":0.05,"status":"done"},{"id":"ext_arena_npc-arena-0036","name":"圣骑士 · arena-0036","hero":"圣骑士","games":40,"target":40,"wins":1,"winrate":0.025,"status":"done"},{"id":"ext_arena_npc-arena-0062","name":"圣骑士 · arena-0062","hero":"圣骑士","games":26,"target":40,"wins":0,"winrate":0,"status":"active"},{"id":"ladder_standard_fraudless-quest-priest","name":"牧师 · fraudless-quest-priest","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_007","name":"牧师 · pro_007","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-equilibrium-quest-priest","name":"牧师 · recipe-equilibrium-quest-priest","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-priest-egg","name":"牧师 · priest-egg","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-priest-reborn","name":"牧师 · priest-reborn","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_casual_npc-casual-dragon-hoard","name":"牧师 · casual-dragon-hoard","hero":"牧师","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-rogue-quest","name":"潜行者 · rogue-quest","hero":"潜行者","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0023","name":"潜行者 · arena-0023","hero":"潜行者","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0064","name":"潜行者 · arena-0064","hero":"潜行者","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0090","name":"潜行者 · arena-0090","hero":"潜行者","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_hex-mug-shaman","name":"萨满 · hex-mug-shaman","hero":"萨满","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_008","name":"萨满 · pro_008","hero":"萨满","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-mug-shaman","name":"萨满 · recipe-mug-shaman","hero":"萨满","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_ritual-zoo-warlock-2","name":"术士 · ritual-zoo-warlock-2","hero":"术士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-egg-warlock","name":"术士 · recipe-egg-warlock","hero":"术士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_yogg-hybrid-warrior","name":"战士 · yogg-hybrid-warrior","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_fire-pirate-warrior-3","name":"战士 · fire-pirate-warrior-3","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_004","name":"战士 · pro_004","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_012","name":"战士 · pro_012","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-dragon-warrior","name":"战士 · dragon-warrior","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-cannon-pirate-warrior","name":"战士 · recipe-cannon-pirate-warrior","hero":"战士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_ghuun-blood-death-knight","name":"死亡骑士 · ghuun-blood-death-knight","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_005","name":"死亡骑士 · pro_005","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-recipe-egg-death-knight","name":"死亡骑士 · recipe-egg-death-knight","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-unholy-death-knight","name":"死亡骑士 · unholy-death-knight","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-death-knight-aggro","name":"死亡骑士 · death-knight-aggro","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-death-knight-thalena","name":"死亡骑士 · death-knight-thalena","hero":"死亡骑士","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ladder_standard_irida-cthun-demon-hunter-2","name":"恶魔猎手 · irida-cthun-demon-hunter-2","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"pro_001","name":"恶魔猎手 · pro_001","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_npc_npc-void-soul-demon-hunter","name":"恶魔猎手 · void-soul-demon-hunter","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0029","name":"恶魔猎手 · arena-0029","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"},{"id":"ext_arena_npc-arena-0038","name":"恶魔猎手 · arena-0038","hero":"恶魔猎手","games":0,"target":40,"wins":0,"winrate":null,"status":"pending"}]},{"id":"jointV82","kind":"joint","running":true,"pids":[31156,19176],"title":"v82 联合训练 · 让模型学会“这一手好不好”","subtitle":"在 v78 基础上，混入 HearthPilot 教师示范数据 + 复盘数据微调，目标是更快适应新卡组","startedAt":"2026-12-22T23:10:54.746Z","updatedAt":"2026-12-22T23:15:57.125Z","phase":"training","phaseText":"正在训练第 2 / 2 轮（每轮结束才打印一次进度）","progress":{"epochsDone":1,"epochsTarget":2,"pct":0.5},"lastStep":2013,"lastElapsedSec":293.3,"trainLoss":2.187,"metrics":[{"key":"top1","label":"首选一致率（和教师示范的第一手相同）","init":0.6147,"now":0.6595,"better":"up","hint":"起点 v78 在 HP 数据 47.9% / 复盘数据 75.1%；越高说明越像教师示范"},{"key":"vBCE","label":"胜率预测误差（越低越准）","init":0.5495,"now":0.4407,"better":"down","hint":"模型给自己估胜率，与真实结果对比的误差"},{"key":"softCE","label":"模仿误差（综合分，越低越好）","init":26.88,"now":1.39,"better":"down","hint":"学习教师每一步出牌概率分布的交叉熵"},{"key":"belief","label":"猜对手职业命中率","init":0.4748,"now":0.9987,"better":"up","hint":"只看公开出牌猜对手职业；原始值从 47.5% 跳到 99.9% 异常偏高，建议训练侧核查是否标签泄漏"}],"curve":[{"epoch":0,"step":0,"hpTop1":0.4787,"exitTop1":0.7506,"hpSoftCE":39.073,"exitSoftCE":14.691,"vBCE":0.5495,"elapsedSec":0},{"epoch":1,"step":2013,"trainLoss":2.187,"hpTop1":0.6044,"exitTop1":0.7146,"hpSoftCE":1.79,"exitSoftCE":0.985,"vBCE":0.4407,"elapsedSec":293.3}]}]},"milestone":{"total":100000000,"target":100000000,"done":true,"completedAt":"2026-12-21T08:04:04.221Z","decisions":3990947695,"positions":1178394273,"gps":608.3,"note":"AI 自己跟自己下棋攒下的对局数，用来喂模型学习；1 亿局为阶段目标。"},"ladderUpgrade":[{"key":"pure","step":1,"title":"只凭直觉出牌","desc":"模型直接选“最像标准答案”的一手，不再推演","winrate":0.3786,"n":1104,"wins":418,"ci":[0.3505,0.4076],"vs":"上一代 AI（v6.5）","tone":"rose"},{"key":"1ply","step":2,"title":"出牌前先算 1 步","desc":"把这一手打完后的盘面交给“胜率评估器”打一次分","winrate":0.506,"n":2484,"wins":1257,"ci":[0.4864,0.5257],"vs":"上一代 AI（v6.5）","tone":"amber"},{"key":"2ply","step":3,"title":"出牌前先算 2 步","desc":"我出这一手 → 对手最可能怎么回 → 再评估盘面胜率","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"vs":"上一代 AI（v6.5）","tone":"green"}],"strengthGroups":[{"key":"js","tone":"cyan","title":"当前主力：会算 2 步的 AI","note":"在自研 JS 引擎里，对每个对手的胜率（每 100 局赢几局）","rows":[{"id":"v65-anchor","name":"上一代 AI（v6.5）","desc":"自家上一代模型，最直接的进步尺子","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"pass":true},{"id":"score","name":"盘面评分型 AI","desc":"按场面打分选牌，不考虑后续","winrate":0.4783,"n":276,"wins":132,"ci":[0.42,0.5371],"pass":false},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前评分最高的一手","winrate":0.6449,"n":276,"wins":178,"ci":[0.5868,0.699],"pass":true},{"id":"uct-strong","name":"强搜索 AI（uct-strong）","desc":"会往后推演多种可能，是开源对手里最强的一档","winrate":0.4275,"n":276,"wins":118,"ci":[0.3706,0.4865],"pass":false}]},{"key":"open","tone":"violet","title":"和成熟开源 AI 打（14M 基线模型）","note":"每个对手 1024 局，双向换边，隐藏信息","rows":[{"id":"random","name":"随机乱打","desc":"完全随机出牌的新手","winrate":0.8413,"n":1024,"ci":[0.8176,0.8624]},{"id":"mcts","name":"蒙特卡洛搜索","desc":"随机模拟很多局再决定","winrate":0.6035,"n":1024,"ci":[0.5732,0.633]},{"id":"lookahead","name":"多看一步","desc":"会算对手一手回应","winrate":0.4961,"n":1024,"ci":[0.4655,0.5267]},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前最优","winrate":0.4551,"n":1024,"ci":[0.4248,0.4857]},{"id":"score","name":"盘面评分型","desc":"按场面打分选牌","winrate":0.4297,"n":1024,"ci":[0.3997,0.4602]},{"id":"uct-strong","name":"强搜索（uct-strong）","desc":"会往后推演的最强开源对手","winrate":0.3301,"n":1024,"ci":[0.302,0.3595]}]}],"strengthCards":{"searchDiff":{"vs":"上一代 AI（v6.5）","withoutSearch":{"winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362]},"withSearch":{"winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897]}},"hpBest":{"id":"iter4","winrate":0.175,"wins":42,"games":240,"ci":[0.1322,0.2281]},"hpIters":[{"id":"iter1","winrate":0.1417,"games":120,"wins":17,"ci":[0.0904,0.2152]},{"id":"iter2","winrate":0.1333,"games":120,"wins":16,"ci":[0.0838,0.2056]},{"id":"iter3","winrate":0.1396,"games":240,"wins":33,"ci":[0.0996,0.1868]},{"id":"iter4","winrate":0.175,"games":240,"wins":42,"ci":[0.1322,0.2281]},{"id":"iter5","winrate":0.125,"games":240,"wins":30,"ci":[0.089,0.1728]},{"id":"iter6","winrate":0.1458,"games":240,"wins":35,"ci":[0.1068,0.1961]},{"id":"iter7","winrate":0.1375,"games":240,"wins":33,"ci":[0.0996,0.1868]},{"id":"iter8","winrate":0.1375,"games":240,"wins":33,"ci":[0.0996,0.1868]}],"hpTarget":0.3},"goals":[{"id":"100m","title":"攒够 1 亿局自我对弈数据","desc":"让 AI 自己跟自己下满 1 亿局（0 泄漏协议）","ok":true,"value":"100,000,000 / 100,000,000 局","tone":"green"},{"id":"bench","title":"2 步推演稳定打败上一代 AI","desc":"对 v6.5 锚点胜率 > 50%，且 95% 可信区间下限也在 50% 以上","ok":true,"value":"62.86%（1104 局，区间 60.0–65.7%）","tone":"green"},{"id":"uct","title":"对强搜索 AI（uct-strong）胜率过半","desc":"这是开源对手里最强的，当前还没过 50% 线","ok":false,"value":"42.75%（区间 37.1–48.6%）","tone":"amber"},{"id":"hp","title":"对 HearthPilot 胜率达到 30%","desc":"HearthPilot 是开源强 AI；当前最高一轮是 iter4 的 17.5%","ok":false,"value":"最好 17.5%（42/240 局，iter4）","tone":"amber"},{"id":"hp-live","title":"56 副主流牌组全量实战摸底","desc":"看模型在全部最新环境牌组上的真实水平（不挑弱项）","ok":false,"value":"进行中 946/2240 局，实时胜率 7.3%","tone":"blue"},{"id":"v82","title":"v82 通用卡牌评估训练","desc":"混入教师示范 + 复盘数据微调，让模型快速适应新卡组","ok":false,"value":"正在训练第 2 / 2 轮（每轮结束才打印一次进度）","tone":"violet"},{"id":"prod","title":"接入正式版 Web / APK","desc":"把新模型接进网页版和安卓版（需要端侧推理）","ok":false,"value":"未接线","tone":"rose"},{"id":"release","title":"发布 v7.9","desc":"等上面的关键目标过线再打包发布","ok":false,"value":"暂缓","tone":"ghost"}],"dictionary":[{"term":"胜率","plain":"每 100 局赢多少局。平局按半局算，50% 就是五五开。","tag":"最常用"},{"term":"局数（样本量）","plain":"一共打了多少局。局数越少，数字越容易忽上忽下；上百局才比较可信，上千局更稳。","tag":"看数字先看它"},{"term":"95% 可信区间","plain":"真实实力有 95% 的可能落在这个范围里。整段都在 50% 以上，才算“确实更强”；跨过 50% 说明还说不准。","tag":"防运气"},{"term":"过门禁（显著）","plain":"可信区间的下限也高于 50%，不是碰运气赢的。","tag":"判定"},{"term":"推演（1 步 / 2 步）","plain":"出牌前先在脑子里往下想几步再决定。“算 2 步”= 我出这手 → 猜对手怎么回 → 再打分。","tag":"变强原因"},{"term":"PUCT 搜索","plain":"更聪明的推演方式：算得多的地方多花时间，算得少的地方少花时间。","tag":"算法"},{"term":"隐藏信息","plain":"对战时 AI 只能看公开场面和自己的手牌，不偷看对手手牌，和真人打牌规则一样。","tag":"公平性"},{"term":"离线指标（首选一致率 / 交叉熵 / 胜率误差）","plain":"让 AI 做“模拟题”的分数：能不能猜中教师的出牌、能不能估准胜率。只是体检，不代表实战一定赢。","tag":"别只看它"},{"term":"HearthPilot","plain":"开源的炉石 AI 强敌，用来检验我们到底有多强。","tag":"对手"},{"term":"SoloStone","plain":"我们自己的炉石规则模拟器，用来高速跑自我对弈和评测。","tag":"基础设施"},{"term":"自对弈（100M）","plain":"AI 自己跟自己下棋攒下的对局数，用来喂模型学习。1 亿局是阶段目标。","tag":"里程碑"},{"term":"v82 联合训练","plain":"同时用“教师怎么出牌”和“整局复盘结果”一起微调模型，让它学会判断一手牌好不好，并更快适应新卡组。","tag":"进行中"}],"timeline":[{"when":"12-23","title":"启动 v82 联合训练 + 56 副牌组实战摸底","desc":"一边用教师/复盘数据微调模型，一边用 v78 全量模型打 HearthPilot 全部最新环境牌组","tone":"blue","live":true},{"when":"12-22","title":"让 AI 学会估准自己的胜率","desc":"胜率预测误差 Brier 0.1744 → 0.1528，过度自信（ECE）0.0697 → 0.0124","tone":"cyan"},{"when":"12-22","title":"确认：加推演后才强","desc":"同一个模型在 SoloStone 里：只凭直觉 11.5% → 加搜索包装 56.0%（对上一代 AI）","tone":"violet"},{"when":"12-22","title":"2 步推演通过基准门槛","desc":"对上一代 AI 62.86%（1104 局，可信区间 59.97–65.66%）","tone":"green"},{"when":"12-21","title":"1 亿局自我对弈达成","desc":"100,000,000 局 · 0 泄漏协议 · 约 608 局/秒","tone":"green"},{"when":"12-21","title":"v7.8.0 发布（build.33）","desc":"100M 里程碑 + V77 真 RL 两轮 + HP 迭代 + 开源 AI 规则校准","tone":"blue"}],"advanced":{"offline":{"title":"v78 离线体检（模拟题，不作晋级依据）","rows":[{"k":"与标准答案第一手一致率","v":"99.16%"},{"k":"模仿误差（交叉熵 CE）","v":"0.328"},{"k":"胜率预测误差（value logloss）","v":"0.4181"},{"k":"训练数据","v":"10,227,843 条 / 175,500 局"}]},"fidelity":{"title":"HearthPilot 桥接保真（协议对齐程度）","rows":[{"k":"全通道重放一致率","v":"85.01%"},{"k":"隐藏信息协议下可达上限","v":"73.33%"},{"k":"结论","v":"B 级；A/S 级在隐藏信息协议下不可达，已冻结并双口径存档"},{"k":"覆盖","v":"14036 步 / 116212 动作"}]},"hpIters":[{"id":"iter1","winrate":0.1417,"wins":17,"games":120,"ci":[0.0904,0.2152]},{"id":"iter2","winrate":0.1333,"wins":16,"games":120,"ci":[0.0838,0.2056]},{"id":"iter3","winrate":0.1396,"wins":33,"games":240,"ci":[0.0996,0.1868]},{"id":"iter4","winrate":0.175,"wins":42,"games":240,"ci":[0.1322,0.2281]},{"id":"iter5","winrate":0.125,"wins":30,"games":240,"ci":[0.089,0.1728]},{"id":"iter6","winrate":0.1458,"wins":35,"games":240,"ci":[0.1068,0.1961]},{"id":"iter7","winrate":0.1375,"wins":33,"games":240,"ci":[0.0996,0.1868]},{"id":"iter8","winrate":0.1375,"wins":33,"games":240,"ci":[0.0996,0.1868]}],"hpBest":{"id":"iter4","winrate":0.175,"wins":42,"games":240},"hpTarget":0.3,"jsBoard":[{"id":"v65-anchor","name":"上一代 AI（v6.5）","desc":"自家上一代模型，最直接的进步尺子","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"pass":true},{"id":"score","name":"盘面评分型 AI","desc":"按场面打分选牌，不考虑后续","winrate":0.4783,"n":276,"wins":132,"ci":[0.42,0.5371],"pass":false},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前评分最高的一手","winrate":0.6449,"n":276,"wins":178,"ci":[0.5868,0.699],"pass":true},{"id":"uct-strong","name":"强搜索 AI（uct-strong）","desc":"会往后推演多种可能，是开源对手里最强的一档","winrate":0.4275,"n":276,"wins":118,"ci":[0.3706,0.4865],"pass":false}],"soloDiff":{"vs":"上一代 AI（v6.5）","withoutSearch":{"winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362]},"withSearch":{"winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897]}},"wrapped":[{"opponent":"v65anchor","winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897],"pass":true},{"opponent":"greedy","winrate":0.9102,"n":256,"wins":233,"ci":[0.8688,0.9394],"pass":true},{"opponent":"lookahead","winrate":0.6133,"n":256,"wins":157,"ci":[0.5524,0.6708],"pass":true},{"opponent":"score","winrate":0.6016,"n":256,"wins":154,"ci":[0.5405,0.6596],"pass":true},{"opponent":"uct-strong","winrate":0.7891,"n":256,"wins":202,"ci":[0.735,0.8346],"pass":true}],"pure":[{"opponent":"v65anchor","winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362],"pass":false},{"opponent":"greedy","winrate":0.5,"n":256,"wins":128,"ci":[0.4392,0.5608],"pass":false},{"opponent":"lookahead","winrate":0.1719,"n":256,"wins":44,"ci":[0.1306,0.2229],"pass":false},{"opponent":"score","winrate":0.1484,"n":256,"wins":38,"ci":[0.1101,0.1972],"pass":false},{"opponent":"uct-strong","winrate":0.1328,"n":256,"wins":34,"ci":[0.0966,0.1799],"pass":false}],"openBoard":[{"id":"random","name":"随机乱打","desc":"完全随机出牌的新手","winrate":0.8413,"n":1024,"ci":[0.8176,0.8624]},{"id":"mcts","name":"蒙特卡洛搜索","desc":"随机模拟很多局再决定","winrate":0.6035,"n":1024,"ci":[0.5732,0.633]},{"id":"lookahead","name":"多看一步","desc":"会算对手一手回应","winrate":0.4961,"n":1024,"ci":[0.4655,0.5267]},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前最优","winrate":0.4551,"n":1024,"ci":[0.4248,0.4857]},{"id":"score","name":"盘面评分型","desc":"按场面打分选牌","winrate":0.4297,"n":1024,"ci":[0.3997,0.4602]},{"id":"uct-strong","name":"强搜索（uct-strong）","desc":"会往后推演的最强开源对手","winrate":0.3301,"n":1024,"ci":[0.302,0.3595]}],"hpFidelityGrade":"B"}};
+const SCHEMA_OK = 'kamidai-dashboard-v80/2';
+// GitHub raw 的 Fastly 缓存忽略 query 且 max-age=300；随机对 owner/repo/branch 里字母做百分号编码，
+// 源站会解码到同一文件，但 CDN 视为新路径 → 直接拿到最新快照。
 const RAW_HOST = 'https://raw.githubusercontent.com';
 const RAW_OWNER = 'Lucy2025-creator';
 const RAW_REPO = 'kamidai';
@@ -382,440 +363,379 @@ function encPart(s, prob = 0.38) {
   }
   if (!any) {
     const i = s.search(/[A-Za-z]/);
-    if (i >= 0) out = s.slice(0, i) + '%' + s.charCodeAt(i).toString(16).toUpperCase().padStart(2, '0') + s.slice(i + 1);
+    if (i >= 0) out = s.slice(0, i) + '%' + s.charCodeAt(i).toString(16).toUpperCase() + s.slice(i + 1);
   }
   return out;
 }
 function rawLiveUrl() {
-  const owner = encPart(RAW_OWNER), repo = encPart(RAW_REPO), branch = encPart(RAW_BRANCH);
-  return `${RAW_HOST}/${owner}/${repo}/${branch}/data.json?b=${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  return `${RAW_HOST}/${encPart(RAW_OWNER)}/${encPart(RAW_REPO)}/${encPart(RAW_BRANCH)}/data.json?b=${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 }
-const LS_KEY = 'kamidai.v79.refreshMs';
+const LS_KEY = 'kamidai.v80.refreshMs';
 let state = EMBEDDED_DATA || {};
 const savedRefresh = localStorage.getItem(LS_KEY);
 let refreshMs = savedRefresh == null || savedRefresh === '' ? 5000 : Number(savedRefresh);
 if (!Number.isFinite(refreshMs) || refreshMs < 0) refreshMs = 5000;
-if (refreshMs !== 0 && ![2000,5000,10000,30000,60000].includes(refreshMs)) refreshMs = 5000;
+if (refreshMs !== 0 && ![2000, 5000, 10000, 30000, 60000].includes(refreshMs)) refreshMs = 5000;
 let nextAt = Date.now() + (refreshMs || 0);
-let fetching = false;
-let queuedRefresh = false;
-let lastFetchOk = false;
-let lastFetchErr = '';
+let fetching = false, queuedRefresh = false, lastFetchErr = '';
+let tickDelta = null; // {games: +n, at: Date.now()}
 
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct = (v, d = 2) => (typeof v === 'number' && Number.isFinite(v)) ? (v * 100).toFixed(d) + '%' : '—';
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pct = (v, d = 1) => (typeof v === 'number' && Number.isFinite(v)) ? (v * 100).toFixed(d) + '%' : '—';
 const fmtInt = (v) => (typeof v === 'number' && Number.isFinite(v)) ? Math.round(v).toLocaleString('en-US') : '—';
-const fmtDelta = (ci) => {
-  if (!Array.isArray(ci) || ci[0] == null || ci[1] == null) return '—';
-  const f = (x) => (x >= 0 ? '+' : '') + (x * 100).toFixed(2) + 'pp';
-  return f(ci[0]) + ' ~ ' + f(ci[1]);
-};
 const fmtTime = (iso) => {
   if (!iso) return '--';
   const d = new Date(iso);
   if (isNaN(d)) return '--';
-  try {
-    return d.toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  } catch { return d.toTimeString().slice(0, 8); }
+  try { return d.toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+  catch { return d.toTimeString().slice(0, 8); }
 };
 const fmtDateTime = (iso) => {
   if (!iso) return '--';
   const d = new Date(iso);
   if (isNaN(d)) return '--';
-  try {
-    return d.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
-  } catch { return String(iso); }
+  try { return d.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }); }
+  catch { return String(iso); }
 };
-function toneOfCI(ci) {
-  if (!Array.isArray(ci) || ci[0] == null || ci[1] == null) return 'amber';
-  if (ci[0] > 0.5) return 'green';
-  if (ci[1] < 0.5) return 'rose';
-  return 'amber';
-}
+const win100 = (wr) => (typeof wr === 'number' && Number.isFinite(wr)) ? `每 100 局赢 ${Math.round(wr * 100)} 局` : '—';
+const verdictOf = (r) => {
+  if (!r || !Array.isArray(r.ci) || r.ci[0] == null) return { txt: '', cls: '', tone: 'cyan' };
+  if (r.ci[0] > 0.5) return { txt: '稳稳更强', cls: 'g', tone: 'green' };
+  if (r.ci[1] < 0.5) return { txt: '明显偏弱', cls: 'r', tone: 'rose' };
+  return { txt: '五五开 / 还说不准', cls: 'a', tone: 'amber' };
+};
+const numFmt = (v, d = 3) => (typeof v === 'number' && Number.isFinite(v)) ? v.toFixed(d) : '—';
 
-/* ---------- 通用条 ---------- */
-function barRow(r, opts = {}) {
-  const wr = r.winrate ?? 0;
-  const ci = Array.isArray(r.ci) ? r.ci : [null, null];
-  const hasCi = ci[0] != null && ci[1] != null;
-  const tone = opts.tone || toneOfCI(hasCi ? ci : null) || (wr >= 0.5 ? 'green' : 'rose');
-  let badge = '';
-  if (opts.badge) badge = `<span class="badge ${opts.badgeTone || 'ghost'}">${esc(opts.badge)}</span>`;
-  else if (r.pass === true) badge = `<span class="badge pass">过门禁</span>`;
-  else if (r.pass === false) badge = `<span class="badge ${hasCi && ci[1] < 0.5 ? 'fail' : 'warn'}">${hasCi && ci[1] < 0.5 ? '显著偏弱' : '未过'}</span>`;
-  const footBits = [];
-  if (hasCi) footBits.push(`Wilson 95% ${pct(ci[0])} – ${pct(ci[1])}`);
-  if (r.wins != null && r.n != null) footBits.push(`${r.wins}/${r.n} 胜`);
-  if (r.n != null && r.wins == null) footBits.push(`${r.n} 局`);
-  if (r.deltaCI) footBits.push(`配对 Δ ${fmtDelta(r.deltaCI)}`);
-  return `<div class="bar-row">
-    <div class="bar-head"><b>${esc(r.name || r.opponent || '')}</b><span>${r.n != null ? fmtInt(r.n) + ' 局' : ''}</span></div>
-    <div class="bar-line">
-      <div class="bar-track">
-        <div class="bar-fill ${tone}" style="width:${(wr * 100).toFixed(2)}%"></div>
-        ${hasCi ? `<div class="bar-ci" style="left:${(ci[0] * 100).toFixed(2)}%;width:${((ci[1] - ci[0]) * 100).toFixed(2)}%"></div>` : ''}
-        <div class="bar-mid"></div>
-      </div>
-      <span class="bar-val ${tone}">${pct(wr)}</span>
-      ${badge}
-    </div>
-    <div class="bar-foot">${esc(footBits.join(' · '))}</div>
-  </div>`;
-}
-
-/* ---------- HERO ---------- */
+/* ---------- hero ---------- */
 function renderHero(d) {
-  const m = d.milestone100m || {};
-  const g = d.gates || {};
-  const j2 = (d.jsSearch?.opponents || []).find((r) => r.opponent === 'v6.5 锚点') || {};
-  const rel = d.release || {};
-  const ringR = 48, C = 2 * Math.PI * ringR;
-  const items = (g.items || []).map((it) => `<div class="gate-item ${it.ok ? 'on' : ''}">
-      <span class="gi ${it.ok ? 'ok' : 'no'}">${it.ok ? '✓' : '✗'}</span>
-      <span class="gl">${esc(it.label)}<small>${esc(it.note || '')}</small></span>
-      <span class="gv">${esc(it.value || '')}</span>
-    </div>`).join('');
-  $('#hero').innerHTML = `
-    <div class="card acc-green">
-      <div class="hero-head"><span class="kicker">里程碑 · Milestone</span><span class="badge ${m.done ? 'pass' : 'warn'}">${m.done ? '已达成' : '进行中'}</span></div>
-      <div class="ms-body">
-        <div class="ring-wrap">
-          <svg class="ring" viewBox="0 0 118 118" aria-hidden="true">
-            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="50%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs>
-            <circle class="track" cx="59" cy="59" r="${ringR}"></circle>
-            <circle class="val" cx="59" cy="59" r="${ringR}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - Math.min(1, (m.total || 0) / (m.target || 1)))).toFixed(1)}"></circle>
-          </svg>
-          <div class="ring-center"><b>${Math.floor(Math.min(100, (m.total || 0) / (m.target || 1) * 100))}%</b><span>完成</span></div>
-        </div>
-        <div class="ms-main">
-          <div class="ms-big">${fmtInt(m.total)} <small>/ ${fmtInt(m.target)} 局</small></div>
-          <div class="ms-sub">SoloStone 真实隐藏信息自对弈 · ${m.completedAt ? fmtDateTime(m.completedAt) + ' CST' : ''}</div>
-          <div class="ms-grid">
-            <div>累计决策样本<b>${m.decisions ? (m.decisions / 1e8).toFixed(2) + ' 亿' : '—'}</b></div>
-            <div>累计局面样本<b>${m.positions ? (m.positions / 1e8).toFixed(2) + ' 亿' : '—'}</b></div>
-            <div>失败局<b>${m.failures != null ? fmtInt(m.failures) : '—'}</b></div>
-            <div>生产吞吐<b>${m.gps != null ? m.gps + ' 局/秒' : '—'}</b></div>
-          </div>
-        </div>
+  const hp = d.live?.tasks?.find((t) => t.kind === 'hpEval');
+  const js2 = (d.strengthGroups || []).find((g) => g.key === 'js')?.rows?.find((r) => r.id === 'v65-anchor');
+  const uct = (d.strengthGroups || []).find((g) => g.key === 'js')?.rows?.find((r) => r.id === 'uct-strong');
+  const hpBest = d.strengthCards?.hpBest;
+  const liveCount = (d.live?.tasks || []).filter((t) => t.running).length;
+  const deltaChip = tickDelta && tickDelta.games > 0
+    ? `<span class="chip green">刚刚 +${tickDelta.games} 局</span>`
+    : (hp ? `<span class="chip">已打 <b>${fmtInt(hp.progress.games)}</b> 局</span>` : '');
+  $('#heroCard').innerHTML = `
+    <div>
+      <div class="hero-kicker">一句话看懂</div>
+      <div class="hero-title">${esc(d.headline || '看板已连接')}</div>
+      <div class="hero-chips">
+        <span class="chip green">1 亿局自对弈 <b>✅ 已完成</b></span>
+        <span class="chip blue">阶段 <b>${esc(d.phase || '')}</b></span>
+        <span class="chip">正在运行 <b>${liveCount}</b> 个任务</span>
+        ${deltaChip}
       </div>
-      <div class="card-foot-note">口径标注：HsSim hidden 模式 + 公开观测/己方手牌；0 泄漏为协议口径（本轮未落盘逐局 obs-stream）。</div>
-    </div>
-
-    <div class="card acc-cyan">
-      <div class="hero-head"><span class="kicker">当前主线 · Main line</span><span class="badge violet">搜索增强</span></div>
-      <div class="headline">value + 搜索增强</div>
-      <div class="ml-sub">纯策略 BC / PPO 已降级：策略头只负责生成候选，胜负由 value 头评估后继局面决定。</div>
-      <div class="ml-metric">
-        <span class="num">${pct(j2.winrate)}</span>
-        <div><b>2-ply 纯 value · 对 v6.5 锚点</b><small>${j2.n || '—'} 局 · Wilson ${pct(j2.ci?.[0])}–${pct(j2.ci?.[1])} · 过评测门禁</small></div>
-      </div>
-      <div class="status-lines">
-        <div><span class="tick ok">✓</span> 评测 harness 默认切到 value2ply</div>
-        <div><span class="tick no">✗</span> 生产 Web / APK 尚未接线（端侧推理待做）</div>
-        <div><span class="tick info">●</span> 当前线上版本 <b style="color:var(--text)">${esc(rel.tag || 'v7.8.0')}</b>（v7.9 暂缓发布）</div>
+      <div class="explain" style="margin-top:12px">
+        <b>怎么读这页：</b>①「正在跑什么」看实时进度 → ②「现在有多强」看每 100 局赢几局（先看局数再看百分比）→ ③ 不懂的词看页面底部「指标小抄」。所有数字来自真实对局文件，不做估算填充。
       </div>
     </div>
-
-    <div class="card acc-amber">
-      <div class="hero-head"><span class="kicker">发布门禁 · v7.9</span><span class="badge ${g.passed ? 'pass' : 'warn'}">${g.passed ? '通过' : '暂缓发布'}</span></div>
-      <div class="gate-list">${items}</div>
-      <div class="card-foot-note">门禁结论：benchmark 过线（仅 harness） / release 未过 → 暂不 bump、不 build、不发布。</div>
+    <div class="hero-stats">
+      <a class="hstat green" href="#strengthSection" title="2 步推演 对 上一代 AI">
+        <div class="hl">对上一代自己<br>（算 2 步）</div>
+        <div class="hv">${js2 ? pct(js2.winrate) : '—'}</div>
+        <div class="hs">${js2 ? `${fmtInt(js2.n)} 局 · ${win100(js2.winrate)}` : '加载中'}</div>
+      </a>
+      <a class="hstat amber" href="#strengthSection" title="对强搜索 AI">
+        <div class="hl">对最强开源对手<br>（强搜索 uct-strong）</div>
+        <div class="hv">${uct ? pct(uct.winrate) : '—'}</div>
+        <div class="hs">${uct ? `${fmtInt(uct.n)} 局 · ${verdictOf(uct).txt}` : '加载中'}</div>
+      </a>
+      <a class="hstat rose" href="#hpCard" title="对 HearthPilot">
+        <div class="hl">对 HearthPilot<br>（开源强 AI）</div>
+        <div class="hv">${hpBest ? pct(hpBest.winrate) : '—'}</div>
+        <div class="hs">${hpBest ? `最好一轮 ${hpBest.wins}/${hpBest.games} 局 · 目标 30%` : '加载中'}</div>
+      </a>
     </div>`;
 }
 
-/* ---------- KPI ---------- */
-function renderKpis(d) {
-  const j2 = (d.jsSearch?.opponents || []).find((r) => r.opponent === 'v6.5 锚点') || {};
-  const wrapped = (d.soloH2H?.wrapped || []).find((r) => r.opponent === 'v6.5 锚点') || {};
-  const pure = (d.soloH2H?.pure || []).find((r) => r.opponent === 'v6.5 锚点') || {};
-  const hp = d.hpLoop?.best || {};
-  const f = d.hpFidelity || {};
-  const vr = d.valueRecal || {};
-  const brierDrop = (vr.brierBefore && vr.brierAfter) ? ((1 - vr.brierAfter / vr.brierBefore) * 100).toFixed(1) : null;
-  const cards = [
-    { tone: 'cyan', label: 'JS 2-ply 纯 value · vs v6.5 锚点', value: pct(j2.winrate), sub: `${j2.n || '—'} 局 · CI ${pct(j2.ci?.[0])}–${pct(j2.ci?.[1])}`, badge: j2.pass ? '过门禁' : '未过', bt: j2.pass ? 'pass' : 'warn', note: '仅 JS 评测 harness；比纯策略 argmax 高 +25.00pp，但生产 Web/APK 未接线。' },
-    { tone: 'green', label: 'SoloStone 包装 · vs v6.5 锚点', value: pct(wrapped.winrate), sub: `${wrapped.n || '—'} 局 · CI ${pct(wrapped.ci?.[0])}–${pct(wrapped.ci?.[1])}`, badge: wrapped.pass ? '过门禁' : '未过', bt: wrapped.pass ? 'pass' : 'warn', note: 'value + 1-ply + BoardEval 搜索包装；对 greedy 91.02%、uct 78.91%、lookahead 61.33%、score 60.16%。' },
-    { tone: 'rose', label: '纯策略头 argmax · vs v6.5（SoloStone）', value: pct(pure.winrate), sub: `${pure.n || '—'} 局 · CI ${pct(pure.ci?.[0])}–${pct(pure.ci?.[1])}`, badge: '策略头短板', bt: 'fail', note: 'JS 纯策略 L1 仅 37.86%。诊断：不是跨引擎主因，纯策略头本身就弱。' },
-    { tone: 'amber', label: 'HP 真闭环最佳 · iter4', value: pct(hp.winrate), sub: `${hp.wins ?? '—'} / ${hp.games ?? '—'} 局 · 目标 30%`, badge: '未达 30%', bt: 'warn', note: 'iter5–8 回撤 12.5%–14.6%；57 套覆盖复测 24/912 = 2.63%（47/57 零胜）。' },
-    { tone: 'violet', label: 'HP 桥接保真度', value: (f.full != null ? f.full.toFixed(2) + '%' : '—'), sub: `全通道 B 级 · 协议可达上限 ${f.reachableCeiling != null ? f.reachableCeiling.toFixed(2) + '%' : '—'}`, badge: '已冻结', bt: 'violet', note: `A/S 在隐藏信息协议下不可达（t0–t4/t11 依赖对手手牌与后验）；失败 ${f.failures ?? 0} / fallback ${f.fallback ?? 0}。` },
-    { tone: 'blue', label: '价值头重校准 · Brier', value: vr.brierAfter != null ? vr.brierAfter.toFixed(4) : '—', sub: `原 ${vr.brierBefore != null ? vr.brierBefore.toFixed(4) : '—'} · 降 ${brierDrop ?? '—'}%`, badge: '提升', bt: 'pass', note: `ECE ${vr.eceBefore?.toFixed(4)} → ${vr.eceAfter?.toFixed(4)} · LogLoss ${vr.loglossBefore?.toFixed(4)} → ${vr.loglossAfter?.toFixed(4)}；仅训 value head（74,241 参数）。` },
-  ];
-  $('#kpis').innerHTML = cards.map((c) => `<div class="card kpi t-${c.tone}">
-      <div class="kpi-top"><span class="kpi-label"><i></i>${esc(c.label)}</span><span class="badge ${c.bt}">${esc(c.badge)}</span></div>
-      <div class="kpi-value">${esc(c.value)}</div>
-      <div class="kpi-sub">${esc(c.sub)}</div>
-      <div class="kpi-note">${esc(c.note)}</div>
-    </div>`).join('');
-}
-
-/* ---------- JS SEARCH ---------- */
-function renderSearch(d) {
-  const s = d.jsSearch || {};
-  $('#searchNote').textContent = s.note || '';
-  const ladder = (s.ladder || []).map((r) => barRow(r)).join('');
-  const oppRows = (s.opponents || []).slice().sort((a, b) => (b.winrate ?? 0) - (a.winrate ?? 0));
-  const oppHtml = oppRows.map((r) => barRow(r, { name: r.opponent })).join('');
-  const others = (s.otherRules || []).map((r) => `<span class="chip">${esc(r.name)} <b>${pct(r.winrate)}</b> · ${r.n} 局</span>`).join('');
-  const puct = d.puct;
-  let puctHtml = '';
-  if (puct) {
-    const anyPass = (puct.opponents || []).some((o) => o.pass === true);
-    const status = puct.running
-      ? `<span class="badge warn">确认跑进行中 · pid ${esc(puct.pid || '')}</span>`
-      : anyPass
-        ? `<span class="badge pass">确认完成 · 过门禁</span>`
-        : `<span class="badge ghost">未在运行</span>`;
-    const opps = (puct.opponents || []).map((o) => `<span class="chip">${esc(o.opponent)} <b>${pct(o.winrate)}</b> · ${o.n ?? '—'} 局${o.pass === true ? ' · 过门禁' : ''}</span>`).join('');
-    const isSmoke = (puct.latestFile || '').includes('smoke');
-    const puctTitle = puct.running ? 'PUCT 搜索 · 确认跑进行中' : (isSmoke ? 'PUCT 搜索 · 冒烟结果' : 'PUCT 搜索 · 确认结果');
-    const puctExtra = isSmoke
-      ? '（冒烟规模，样本过小，不代表最终）'
-      : (puct.opponents?.[0]?.n ? '（确认规模 ' + fmtInt(puct.opponents[0].n) + ' 局）' : '');
-    puctHtml = `<div class="callout info" style="display:block">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <span><b>${puctTitle}</b>（${esc(puct.mode || 'puct2')} · ${puct.sims} sims · c=${puct.cPuct} · rollout ${puct.rolloutSteps}）</span>
-        ${status}
-      </div>
-      <div style="margin-top:6px;color:var(--muted)">当前结果文件：${puct.latestFile ? esc(puct.latestFile) : '—'}${puctExtra}</div>
-      <div class="mini-chips" style="margin-top:8px">${opps || '<span class="chip">等待结果落盘…</span>'}</div>
-    </div>`;
-  }
-  $('#searchPanels').innerHTML = `
-    <div class="card acc-cyan">
-      <div class="panel-title"><h3>对 v6.5 锚点 · 规则阶梯</h3><span>阈值：Wilson 下界 &gt; 50%</span></div>
-      ${ladder}
-      <div class="mini-chips">
-        <span class="chip">2-ply 时延均值 <b>${s.latencyMs?.mean ?? '—'} ms</b></span>
-        <span class="chip">最大 <b>${s.latencyMs?.max ?? '—'} ms</b></span>
-        <span class="chip">失败 <b>0</b> / 桥接错误 <b>0</b></span>
-      </div>
-      <div class="callout good"><span class="ci">✓</span><span><b>2-ply 纯 value 过评测门禁</b>：1104 局 62.86%，Wilson [59.97%, 65.66%]，配对 Δ +25.72pp [20.29, 31.16]。这是第一条过新门禁的规则。</span></div>
-    </div>
-    <div class="card acc-blue">
-      <div class="panel-title"><h3>2-ply 纯 value · 各对手</h3><span>排序按胜率</span></div>
-      ${oppHtml}
-      <div class="callout warn"><span class="ci">⚠</span><span><b>还没赢 score（47.83%）与 uct-strong（42.75%）</b>：均 276 局且 CI 跨 50%。下一步 PUCT / 多步 rollout + 价值头重校准，再把搜索接进生产端。</span></div>
-      <div class="mini-chips">${others}</div>
-      ${puctHtml}
-    </div>`;
-}
-
-/* ---------- SOLOSTONE H2H ---------- */
-function renderH2H(d) {
-  const h = d.soloH2H || {};
-  const order = ['v6.5 锚点', 'greedy', 'lookahead', 'score', 'uct-strong'];
-  const wrapMap = Object.fromEntries((h.wrapped || []).map((r) => [r.opponent, r]));
-  const pureMap = Object.fromEntries((h.pure || []).map((r) => [r.opponent, r]));
-  const cell = (r, tone) => {
-    if (!r) return `<div class="h2h-cell"><span style="color:var(--dim)">—</span></div>`;
-    const wr = r.winrate ?? 0, ci = r.ci || [null, null], hasCi = ci[0] != null && ci[1] != null;
-    const t = toneOfCI(hasCi ? ci : null);
-    return `<div class="h2h-cell">
-      <div class="bar-track"><div class="bar-fill ${t}" style="width:${(wr * 100).toFixed(1)}%"></div>
-      ${hasCi ? `<div class="bar-ci" style="left:${(ci[0] * 100).toFixed(1)}%;width:${((ci[1] - ci[0]) * 100).toFixed(1)}%"></div>` : ''}<div class="bar-mid"></div></div>
-      <span class="bar-val ${t}">${pct(wr)}</span>
-    </div>`;
-  };
-  const rows = order.map((opp) => {
-    const w = wrapMap[opp], p = pureMap[opp];
-    return `<div class="h2h-opp">${esc(opp)}${w?.n ? `<div style="font-size:10px;color:var(--dim);font-weight:400">${fmtInt(w.n)} 局</div>` : ''}</div>
-      ${cell(w)}
-      ${cell(p)}`;
-  }).join('');
-  $('#h2hCard').innerHTML = `
-    <div class="h2h-grid">
-      <div class="h2h-head">对手</div>
-      <div class="h2h-head" style="color:#c4b5fd">wrapped ModelPolicy · value + 1-ply + BoardEval</div>
-      <div class="h2h-head" style="color:#93c5fd">纯策略 argmax（policy head）</div>
-      ${rows}
-    </div>
-    <div class="callout info" style="margin-top:14px"><span class="ci">ℹ</span><span>${esc(h.note || '')} 纯策略在全牌组、先后手都弱（v6.5 锚点 11.52%，greedy 50.00%，其余 13–17%）；wrapped 的 55.96% 来自 value + 搜索包装，不是策略头能力。</span></div>`;
-}
-
-/* ---------- HP ---------- */
-function hpChart(d) {
-  const its = d.hpLoop?.iterations || [];
-  if (!its.length) return '';
-  const W = 760, H = 290, pl = 46, pr = 22, pt = 28, pb = 40;
-  const yMax = 0.35;
-  const x = (i) => pl + (W - pl - pr) * (its.length === 1 ? 0.5 : i / (its.length - 1));
-  const y = (v) => pt + (H - pt - pb) * (1 - v / yMax);
-  const yBase = y(0);
-  let grid = '';
-  for (const v of [0, 0.1, 0.2, 0.3, 0.35]) {
-    const yy = y(v).toFixed(1);
-    grid += `<line x1="${pl}" y1="${yy}" x2="${W - pr}" y2="${yy}" stroke="rgba(148,163,184,${v === 0 ? .45 : .14})" stroke-width="1"/>`;
-    grid += `<text x="${pl - 8}" y="${Number(yy) + 3.5}" text-anchor="end" font-size="10" fill="#5f6d88" font-family="var(--mono)">${Math.round(v * 100)}%</text>`;
-  }
-  // target line
-  const ty = y(0.30).toFixed(1);
-  grid += `<line x1="${pl}" y1="${ty}" x2="${W - pr}" y2="${ty}" stroke="#f472b6" stroke-width="1.4" stroke-dasharray="6 5" opacity=".85"/>`;
-  grid += `<text x="${W - pr - 2}" y="${Number(ty) - 6}" text-anchor="end" font-size="10.5" fill="#f9a8d4" font-weight="700">目标 30%</text>`;
-  const pts = its.map((it, i) => ({ x: x(i), y: y(it.winrate), it }));
-  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-  const area = `${line} L${pts[pts.length - 1].x.toFixed(1)},${yBase.toFixed(1)} L${pts[0].x.toFixed(1)},${yBase.toFixed(1)} Z`;
-  const best = its.reduce((a, b) => (b.winrate > a.winrate ? b : a), its[0]);
-  const dots = pts.map((p) => {
-    const isBest = p.it.id === best.id;
-    const cx = p.x.toFixed(1), cy = p.y.toFixed(1);
-    let s = `<circle cx="${cx}" cy="${cy}" r="${isBest ? 6.5 : 4.4}" fill="${isBest ? '#fbbf24' : '#a78bfa'}" stroke="#0b1220" stroke-width="2"><title>${esc(p.it.id)}: ${pct(p.it.winrate)} (${p.it.wins}/${p.it.games})</title></circle>`;
-    s += `<text x="${cx}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-size="10" fill="${isBest ? '#fcd34d' : '#94a3b8'}" font-weight="${isBest ? 800 : 500}" font-family="var(--mono)">${(p.it.winrate * 100).toFixed(1)}%</text>`;
-    s += `<text x="${cx}" y="${H - pb + 17}" text-anchor="middle" font-size="10" fill="#8e9cb8">${esc(p.it.id)}</text>`;
-    if (p.it.games === 120) s += `<text x="${cx}" y="${H - pb + 29}" text-anchor="middle" font-size="8.5" fill="#5f6d88">120 局</text>`;
-    return s;
-  }).join('');
-  const bestPt = pts.find((p) => p.it.id === best.id);
-  const bestTag = bestPt ? `<g><rect x="${Math.min(W - pr - 145, bestPt.x + 10).toFixed(1)}" y="${(bestPt.y - 34).toFixed(1)}" width="132" height="22" rx="11" fill="rgba(251,191,36,.13)" stroke="rgba(251,191,36,.45)"/><text x="${Math.min(W - pr - 145, bestPt.x + 10).toFixed(1) + 66}" y="${(bestPt.y - 19).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#fcd34d" font-weight="700">最佳 ${esc(best.id)} · ${(best.winrate * 100).toFixed(2)}%</text></g>` : '';
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="HP 真闭环迭代胜率曲线">
-    <defs>
-      <linearGradient id="hpArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity=".34"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
-      <linearGradient id="hpLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22d3ee"/><stop offset="55%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#f472b6"/></linearGradient>
-    </defs>
+/* ---------- live: HP eval ---------- */
+function hpChart(series) {
+  if (!Array.isArray(series) || series.length < 2) return '<div class="section-note">对局积累中，稍后会出现实时曲线…</div>';
+  const W = 680, H = 190, L = 42, R = 14, T = 14, B = 26;
+  const n = series.length;
+  const gMax = Math.max(10, series[n - 1].g || 1);
+  const x = (g) => L + (g / gMax) * (W - L - R);
+  const y = (wr) => T + (1 - wr) * (H - T - B);
+  const pts = series.filter((p) => p.wr != null).map((p) => `${x(p.g).toFixed(1)},${y(p.wr).toFixed(1)}`).join(' ');
+  const last = series[series.length - 1];
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((v) =>
+    `<line x1="${L}" y1="${y(v)}" x2="${W - R}" y2="${y(v)}" stroke="rgba(148,163,184,${v === 0.5 ? .45 : .14})" stroke-width="1" ${v === 0.5 ? 'stroke-dasharray="5 4"' : ''}/>
+     <text x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end" class="axis-txt">${Math.round(v * 100)}%</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="实时胜率曲线">
+    <defs><linearGradient id="wrFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
     ${grid}
-    <path d="${area}" fill="url(#hpArea)"/>
-    <path d="${line}" fill="none" stroke="url(#hpLine)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    ${dots}
-    ${bestTag}
+    <polygon points="${x(series[0].g).toFixed(1)},${y(0)} ${pts} ${x(last.g).toFixed(1)},${y(0)}" fill="url(#wrFill)"/>
+    <polyline points="${pts}" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(last.g).toFixed(1)}" cy="${y(last.wr ?? 0).toFixed(1)}" r="4" fill="#67e8f9" stroke="#061018" stroke-width="2"/>
+    <text x="${L}" y="${H - 8}" class="axis-txt">第 1 局</text>
+    <text x="${W - R}" y="${H - 8}" text-anchor="end" class="axis-txt">已打 ${fmtInt(last.g)} 局</text>
   </svg>`;
 }
 
-function renderHp(d) {
-  const hp = d.hpLoop || {};
-  const best = hp.best || {};
-  const decks = hp.bestMatchups || [];
-  const cov = hp.coverage57 || {};
-  const deckBars = decks.map((m) => {
-    const wr = m.winrate ?? 0;
-    const tone = wr >= 0.3 ? 'green' : wr >= 0.1 ? 'amber' : 'rose';
-    return `<div class="deck-row"><span class="dn">${esc(m.name)}</span>
-      <div class="bar-track"><div class="bar-fill ${tone}" style="width:${(wr * 100).toFixed(1)}%"></div></div>
-      <span class="dv">${(wr * 100).toFixed(1)}%</span></div>`;
+function renderHpTask(t) {
+  const wr = t.primary?.winrate;
+  const good = typeof wr === 'number' && wr >= 0.5;
+  const ci = t.primary?.ci;
+  const recentTone = typeof t.recent50 === 'number' ? (t.recent50 >= 0.5 ? 'v-good' : (t.recent50 >= 0.15 ? 'v-mid' : 'v-bad')) : '';
+  const deckTiles = (t.byDeck || []).map((dk) => {
+    const w = dk.winrate;
+    const cls = w == null ? '' : (w >= 0.5 ? 'hi' : (w >= 0.2 ? 'mid' : ''));
+    const vcls = w == null ? 'v-bad' : (w >= 0.5 ? 'v-good' : (w >= 0.2 ? 'v-mid' : 'v-bad'));
+    return `<div class="deck-tile ${dk.status === 'active' ? 'active' : ''} ${dk.status === 'pending' ? 'pending' : ''}" title="${esc(dk.name)} · ${dk.wins}/${dk.games} 胜">
+      <div class="dt-top"><span class="dt-name">${esc(dk.name)}</span><span class="dt-val ${vcls}">${w == null ? '待测' : pct(w, 0)}</span></div>
+      <div class="dt-bar"><i class="${cls}" style="width:${w == null ? 0 : Math.max(3, w * 100).toFixed(1)}%"></i></div>
+    </div>`;
   }).join('');
-  $('#hpPanels').innerHTML = `
-    <div class="card acc-violet hp-chart">
-      <div class="panel-title"><h3>HP 真闭环胜率 · iter1 → iter8</h3><span>iter4 最佳 ${pct(best.winrate)} · 目标 30%</span></div>
-      ${hpChart(d)}
-      <div class="mini-chips">
-        <span class="chip">轮次 <b>${hp.iterations?.length || 0}</b></span>
-        <span class="chip">iter4 <b>${best.wins ?? '—'}/${best.games ?? '—'}</b></span>
-        <span class="chip">DAgger 专家标签 <b>${fmtInt(hp.daggerLabels || 0)}</b></span>
-        <span class="chip">iter1/2 为 <b>120 局</b>，其余 <b>240 局</b></span>
+  const started = (t.byDeck || []).filter((x) => x.status !== 'pending');
+  return `<div class="card acc-cyan" id="hpCard">
+    <div class="task-head">
+      <div>
+        <div class="task-title">⚔️ ${esc(t.title)} <span class="badge ${t.running ? 'live' : 'done'}">${t.running ? '<i></i>进行中' : '已结束'}</span></div>
+        <div class="task-sub">${esc(t.subtitle)} · 开始于 ${fmtDateTime(t.startedAt)} · 数据更新于 ${fmtTime(t.updatedAt)}</div>
       </div>
-      <div class="callout warn" style="margin-top:10px"><span class="ci">⚠</span><span>同管线 PPO / AWR 已证伪：iter5–8 未超 iter4；全 57 套覆盖复测仅 <b>${cov.wins}/${cov.games} = ${pct(cov.winrate)}</b>（${cov.zeroWinDecks}/${cov.totalDecks} 套零胜）。下一步改为搜索 / rollout 前瞻。</span></div>
+      <div class="badge ghost">真实逐局结果 · n=${fmtInt(t.progress.games)}</div>
     </div>
-    <div class="card acc-rose hp-side">
-      <div class="stat-tile">
-        <div class="sl">最佳 · ${esc(best.id || '')}</div>
-        <div class="sv" style="color:#fcd34d">${pct(best.winrate)} <span style="font-size:12px;color:var(--muted);font-weight:600">${best.wins ?? '—'}/${best.games ?? '—'} 局</span></div>
-        <div class="sn">Wil ${pct(best.ci?.[0])}–${pct(best.ci?.[1])} · 距 30% 目标还差 ${best.winrate != null ? ((0.30 - best.winrate) * 100).toFixed(1) + 'pp' : '—'} · 距 65.23% 锚点更远</div>
+    <div class="live-top">
+      <div>
+        <div class="prog-label"><span>总进度（局）</span><span><b>${fmtInt(t.progress.games)}</b> / ${fmtInt(t.progress.target)} 局</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, t.progress.pct * 100).toFixed(1)}%"></div></div>
+        <div class="prog-foot">
+          <span class="chip">牌组 <b>${t.progress.decksDone}/${t.progress.decksTotal}</b> 已完成</span>
+          ${t.activeDeck ? `<span class="chip blue">正在打 <b>${esc(t.activeDeck)}</b></span>` : ''}
+          ${t.pace ? `<span class="chip">速度 <b>${t.pace}</b> 局/分钟</span>` : ''}
+          ${t.etaMin != null ? `<span class="chip">预计还需 <b>${t.etaMin}</b> 分钟</span>` : ''}
+          ${t.primary?.failures ? `<span class="chip">异常 <b>${t.primary.failures}</b> 局</span>` : ''}
+        </div>
+        <div class="explain">
+          <b>在测什么：</b>让当前最强的 v78 模型和 HearthPilot（开源强 AI）在 <b>${t.progress.decksTotal} 副最新环境牌组</b>上各打 40 局，不挑弱项，看看真实水平。
+          <b>为什么胜率低：</b>这次是全牌组摸底（包含很多难打的牌组），和之前只挑 6 个弱项不同；按 HearthPilot 真闭环口径，目标线是 30%。
+        </div>
       </div>
-      <div class="stat-tile">
-        <div class="sl">${esc(best.id || 'iter4')} 分牌组（每套 40 局）</div>
-        <div class="deck-bars">${deckBars}</div>
+      <div class="big-wr ${good ? 'good' : ''}">
+        <div class="bl">目前总胜率（平局算半局）</div>
+        <div class="bv">${pct(wr)}</div>
+        <div class="bn">${win100(wr)}</div>
+        <div class="bs">${ci ? `95% 可信区间 ${pct(ci[0])} – ${pct(ci[1])} · 已打 ${fmtInt(t.progress.games)} 局` : ''}</div>
+        <div class="bs">已赢 ${fmtInt(t.primary?.wins ?? 0)} 局${t.primary?.draws ? ` · 平 ${t.primary.draws}` : ''}</div>
+        ${typeof t.recent50 === 'number' ? `<div class="bs" style="margin-top:6px">最近 50 局：<b class="${recentTone}">${pct(t.recent50)}</b>（看近期状态）</div>` : ''}
       </div>
-    </div>`;
+    </div>
+    <div class="chart-box">
+      <div class="chart-title"><b>📈 实时胜率曲线（每一局结算后往右延长）</b><span>横轴 = 已打局数 · 纵轴 = 累计胜率 · 虚线 50% = 五五开</span></div>
+      ${hpChart(t.series)}
+    </div>
+    <details class="more" open>
+      <summary>每副牌组的战绩（已开打 ${started.length}/${t.progress.decksTotal} 副 · 亮框 = 正在打 · 颜色：绿≥50% 黄≥20% 红<20%）</summary>
+      <div class="deck-grid">${deckTiles}</div>
+    </details>
+  </div>`;
 }
 
-/* ---------- OPEN AI ---------- */
-function renderOpen(d) {
-  const o = d.openAi || {};
-  const base = (o.baseline || []).map((r) => {
-    const tone = r.winrate >= 0.55 ? 'green' : r.winrate >= 0.45 ? 'amber' : 'rose';
-    const badge = r.winrate >= 0.55 ? '占优' : r.winrate >= 0.45 ? '均势' : '短板';
-    const bt = r.winrate >= 0.55 ? 'pass' : r.winrate >= 0.45 ? 'warn' : 'fail';
-    return barRow({ name: r.opponent, winrate: r.winrate, n: r.n, ci: null }, { tone, badge, badgeTone: bt });
+/* ---------- live: v82 joint ---------- */
+function renderJointTask(t) {
+  const m = t.metrics || [];
+  const metricHtml = m.map((x) => {
+    let tone = '';
+    if (typeof x.init === 'number' && typeof x.now === 'number' && x.now !== x.init) {
+      const better = x.better === 'down' ? x.now < x.init : x.now > x.init;
+      tone = better ? 'v-good' : 'v-bad';
+    }
+    const isRate = x.key === 'top1' || x.key === 'belief';
+    const f = (v, d) => isRate ? pct(v, 1) : numFmt(v, x.key === 'softCE' ? 2 : 3);
+    return `<div class="metric">
+      <div class="ml">${esc(x.label)}</div>
+      <div class="mv"><s>${f(x.init)}</s><span class="arrow">→</span><b class="${tone}">${f(x.now)}</b></div>
+      <div class="mh">${esc(x.hint || '')}</div>
+    </div>`;
   }).join('');
-  const elo = (o.elo || []).map((e) => `<span class="elo">${esc(e.name)} <b>${e.elo}</b></span>`).join('');
-  const post = (o.post || []).map((r) => `<div class="post-row ${r.tone || ''}">
-      <span class="pn">${esc(r.opponent)}</span>
-      <span class="pv">${pct(r.before)} → <b>${pct(r.after)}</b></span>
-      <span class="badge ${r.tone === 'bad' ? 'fail' : 'warn'}">${esc(r.verdict)}</span>
-    </div>`).join('');
-  $('#openPanels').innerHTML = `
-    <div class="card acc-green">
-      <div class="panel-title"><h3>基线：对各开源 AI 胜率</h3><span>${esc(o.baselineLabel || '')}</span></div>
-      ${base}
-      <div class="elo-row">${elo}</div>
-      <div class="callout warn"><span class="ci">⚠</span><span>最大短板：<b>uct-strong 33.01%</b>、score 42.97%、greedy 45.51%；Elo 榜（random=1000）里 uct-strong 1412 最高。</span></div>
-    </div>
-    <div class="card acc-amber">
-      <div class="panel-title"><h3>训练前后 · 1024 局/对手</h3><span>v78-best → candidate-rl2</span></div>
-      ${post}
-      <div class="callout info"><span class="ci">ℹ</span><span>${esc(o.postNote || '')} uct-strong 出现显著回撤（配对 Δ −2.83pp，CI [−4.49, −1.17]），score / greedy 不显著；课程控制器目前只接了冒烟。</span></div>
-      <div class="mini-chips">
-        <span class="chip">M6 逐卡对照 <b>41 张可比</b> · 33 一致 / 3 不一致</span>
-        <span class="chip">Modern / TavernLab <b>仅冒烟规模</b></span>
+  const curve = t.curve || [];
+  const rows = curve.length ? curve.map((c) => `<tr>
+      <td>${c.epoch === 0 ? '起点（v78）' : '第 ' + c.epoch + ' 轮'}</td>
+      <td>${c.step ?? '—'}</td>
+      <td>${pct(c.hpTop1, 1)} / ${pct(c.exitTop1, 1)}</td>
+      <td>${numFmt(c.vBCE, 3)}</td>
+      <td>${numFmt((c.hpSoftCE ?? 0), 2)} / ${numFmt((c.exitSoftCE ?? 0), 2)}</td>
+      <td>${c.elapsedSec != null ? Math.round(c.elapsedSec) + 's' : '—'}</td>
+    </tr>`).join('') : '<tr><td colspan="6" style="color:var(--dim);font-family:var(--sans)">起点评估中…</td></tr>';
+  return `<div class="card acc-violet" id="jointCard">
+    <div class="task-head">
+      <div>
+        <div class="task-title">🧠 ${esc(t.title)} <span class="badge ${t.running ? 'live' : 'done'}">${t.running ? '<i></i>进行中' : '未运行'}</span></div>
+        <div class="task-sub">${esc(t.subtitle)} · 开始于 ${fmtDateTime(t.startedAt)}</div>
       </div>
-    </div>`;
+      <div class="badge violet">当前阶段：${esc(t.phaseText)}</div>
+    </div>
+    <div class="prog-label"><span>训练轮次（每轮约十几到几十分钟，轮末才输出一次数字）</span><span><b>${t.progress.epochsDone}</b> / ${t.progress.epochsTarget} 轮</span></div>
+    <div class="prog-track"><div class="prog-fill violet" style="width:${Math.min(100, t.progress.pct * 100).toFixed(1)}%"></div></div>
+    <div class="prog-foot">
+      <span class="chip">已跑 <b>${t.lastElapsedSec != null ? Math.round(t.lastElapsedSec / 60) + ' 分钟' : '—'}</b></span>
+      <span class="chip">已训练步数 <b>${fmtInt(t.lastStep)}</b></span>
+      ${t.trainLoss != null ? `<span class="chip">训练综合分 <b>${t.trainLoss}</b></span>` : ''}
+      <span class="chip">每轮结束才更新 · 不是卡住</span>
+    </div>
+    <div class="metric-grid">${metricHtml}</div>
+    <div class="explain">
+      <b>在做什么：</b>在 v78 基础上，用 HearthPilot 教师的出牌示范 + 整局复盘数据一起微调 2 轮，让模型学会判断“这一手好不好”，以后遇到新卡组能更快上手。
+      <b>怎么看：</b>首选一致率和猜职业命中率越高越好，两类误差越低越好；<b>这些是离线体检分，最终还要看上面的实战胜率。</b>
+    </div>
+    <details class="more" open>
+      <summary>每轮训练成绩（首列“起点”是还没训练时的 v78）</summary>
+      <table class="epoch-table">
+        <thead><tr><th>阶段</th><th>步数</th><th>首选一致率 HP / 复盘</th><th>胜率预测误差</th><th>模仿误差 HP / 复盘</th><th>累计用时</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </details>
+  </div>`;
 }
 
-/* ---------- VALUE + OFFLINE ---------- */
-function renderValue(d) {
-  const vr = d.valueRecal || {};
-  const off = d.v77Offline || {};
-  const metric = (label, before, after, unit = 5) => {
-    if (before == null || after == null) return '';
-    const drop = ((1 - after / before) * 100).toFixed(1);
-    return `<div class="vmetric"><div class="vl">${esc(label)}</div>
-      <div class="vv"><s>${Number(before).toFixed(unit)}</s><span style="color:var(--dim)">→</span><b>${Number(after).toFixed(unit)}</b><span class="vd">↓ ${drop}%</span></div></div>`;
-  };
-  $('#valuePanels').innerHTML = `
-    <div class="card acc-cyan">
-      <div class="panel-title"><h3>价值头重校准（冻结主干 · 仅训 value head）</h3><span>train ${fmtInt(vr.trainRows)} / val ${fmtInt(vr.valRows)} 行</span></div>
-      <div class="triple">
-        ${metric('Brier', vr.brierBefore, vr.brierAfter)}
-        ${metric('LogLoss', vr.loglossBefore, vr.loglossAfter)}
-        ${metric('ECE (10 bins)', vr.eceBefore, vr.eceAfter)}
-      </div>
-      <div class="callout good" style="margin-top:11px"><span class="ci">✓</span><span>${esc(vr.note || '')} 仅 ${vr.epochs ?? 3} epoch；价值头更准后，2-ply 搜索的叶子评估会更可靠。</span></div>
-    </div>
-    <div class="card acc-violet">
-      <div class="panel-title"><h3>V77 离线指标（仅诊断）</h3><span>${fmtInt(off.dataRows)} 决策 · ${fmtInt(off.dataGames)} 局</span></div>
-      <div class="off-grid">
-        <div class="off-cell"><div class="ol">参数量</div><div class="ov">${off.params ? (off.params / 1e6).toFixed(2) + 'M' : '—'}</div></div>
-        <div class="off-cell"><div class="ol">验证 CE</div><div class="ov">${off.ce != null ? off.ce.toFixed(4) : '—'}</div></div>
-        <div class="off-cell"><div class="ol">精确动作 Top-1</div><div class="ov">${pct(off.top1)}</div></div>
-        <div class="off-cell"><div class="ol">价值 LogLoss</div><div class="ov">${off.vll != null ? off.vll.toFixed(4) : '—'}</div></div>
-      </div>
-      <div class="callout warn" style="margin-top:11px"><span class="ci">⚠</span><span>${esc(off.note || '')} 离线 Top-1 已到 ${pct(off.top1)}，但纯策略 L1 只有 37.86%——所以本看板不把它当成战力。</span></div>
-    </div>`;
+function renderLive(d) {
+  const tasks = d.live?.tasks || [];
+  if (!tasks.length) {
+    $('#liveGrid').innerHTML = `<div class="card acc-amber"><div class="task-title">当前没有检测到正在运行的评测或训练任务</div><div class="task-sub">下面仍然展示最近一次真实结果；新任务启动后这里会自动出现实时进度。</div></div>`;
+    return;
+  }
+  $('#liveGrid').innerHTML = tasks.map((t) => t.kind === 'hpEval' ? renderHpTask(t) : renderJointTask(t)).join('');
 }
 
-/* ---------- TIMELINE ---------- */
+/* ---------- strength ---------- */
+function strengthRow(r, opts = {}) {
+  const v = verdictOf(r);
+  const tone = opts.tone || v.tone;
+  const wr = typeof r.winrate === 'number' ? r.winrate : 0;
+  const ci = Array.isArray(r.ci) ? r.ci : [null, null];
+  const hasCi = ci[0] != null && ci[1] != null;
+  return `<div class="bar-row">
+    <div class="bar-head">
+      <div class="bh-l"><b>${esc(r.name || r.opponent || '')}</b><small>${esc(r.desc || '')}</small></div>
+      <div class="bh-r"><b style="color:${tone === 'green' ? '#6ee7b7' : tone === 'amber' ? '#fcd34d' : '#fda4af'}">${pct(r.winrate)}</b>${win100(r.winrate)}</div>
+    </div>
+    <div class="bar-line">
+      <div class="bar-track">
+        <div class="bar-fill ${tone}" style="width:${(wr * 100).toFixed(2)}%"></div>
+        ${hasCi ? `<div class="bar-ci" style="left:${(ci[0] * 100).toFixed(2)}%;width:${Math.max(0.6, (ci[1] - ci[0]) * 100).toFixed(2)}%"></div>` : ''}
+        <div class="bar-mid"></div>
+      </div>
+    </div>
+    <div class="bar-foot">${r.n != null ? `${fmtInt(r.n)} 局` : ''}${r.wins != null && r.n != null ? ` · 赢 ${fmtInt(r.wins)} 局` : ''}${hasCi ? ` · 95% 可信区间 ${pct(ci[0])}–${pct(ci[1])}` : ''}<span class="verdict ${v.cls}">${v.txt}</span></div>
+  </div>`;
+}
+function renderStrength(d) {
+  const groups = d.strengthGroups || [];
+  const cards = groups.map((g) => `<div class="card acc-${g.tone || 'cyan'}">
+      <div class="panel-title"><h3>${esc(g.title)}</h3><span>${esc(g.note || '')}</span></div>
+      ${(g.rows || []).map((r) => strengthRow(r)).join('')}
+    </div>`);
+  // 直觉 vs 搜索 对比卡
+  const sd = d.strengthCards?.searchDiff;
+  if (sd) {
+    cards.push(`<div class="card acc-violet">
+      <div class="panel-title"><h3>同一个模型：只凭直觉 vs 出牌前想一想</h3><span>${esc(sd.vs)} · SoloStone 模拟器</span></div>
+      <div class="vs-card">
+        <div class="vs-side"><div class="vl">只凭直觉出牌<br>（策略头直接选）</div><div class="vv" style="color:#fda4af">${pct(sd.withoutSearch.winrate)}</div><div class="vn">${fmtInt(sd.withoutSearch.n)} 局 · ${win100(sd.withoutSearch.winrate)}</div></div>
+        <div class="vs-arrow">→</div>
+        <div class="vs-side"><div class="vl">加上搜索包装<br>（评估 + 往后算一步）</div><div class="vv" style="color:#6ee7b7">${pct(sd.withSearch.winrate)}</div><div class="vn">${fmtInt(sd.withSearch.n)} 局 · ${win100(sd.withSearch.winrate)}</div></div>
+      </div>
+      <div class="explain"><b>一句话：</b>模型本身“凭直觉”只有 ${pct(sd.withoutSearch.winrate)}，配上胜率评估和搜索后升到 ${pct(sd.withSearch.winrate)}。说明现在变强主要靠“出牌前算一算”。</div>
+    </div>`);
+  }
+  // HearthPilot 迭代卡
+  const hpBest = d.strengthCards?.hpBest;
+  const iters = d.strengthCards?.hpIters || [];
+  if (iters.length) {
+    const maxWr = Math.max(0.3, ...iters.map((x) => x.winrate || 0));
+    const cols = iters.map((x) => {
+      const h = Math.max(3, ((x.winrate || 0) / maxWr) * 92);
+      return `<div class="iter-col ${hpBest && hpBest.id === x.id ? 'best' : ''}">
+        <div class="iter-val">${pct(x.winrate, 1)}</div>
+        <div class="iter-bar" style="height:${h}px"></div>
+        <div class="iter-lab">${esc(x.id.replace('iter', '第') + '轮')}</div>
+      </div>`;
+    }).join('');
+    cards.push(`<div class="card acc-amber" id="hpIterCard">
+      <div class="panel-title"><h3>和 HearthPilot 的 8 轮真闭环</h3><span>每轮 6 个弱项 × 40 局 = 240 局</span></div>
+      <div class="mini-iter">${cols}</div>
+      <div class="target-note">目前最好：<b style="color:#6ee7b7">${pct(hpBest?.winrate)}</b>（${hpBest?.wins}/${hpBest?.games} 局，${esc(hpBest?.id || '')}）· 目标 <b>30%</b>（虚线目标，还差 ${Math.max(0, 30 - Math.round((hpBest?.winrate || 0) * 100))} 个百分点）</div>
+    </div>`);
+  }
+  $('#strengthGrid').innerHTML = cards.join('');
+}
+
+/* ---------- ladder / goals / timeline / dict / adv ---------- */
+function renderLadder(d) {
+  const rows = d.ladderUpgrade || [];
+  $('#ladderGrid').innerHTML = rows.map((r, i) => {
+    const v = verdictOf(r);
+    return `<div class="step ${r.tone || ''}">
+      <div class="snum">${i + 1}</div>
+      <h4>${esc(r.title)}</h4>
+      <p>${esc(r.desc)}</p>
+      <div class="sval">${pct(r.winrate)}</div>
+      <div class="ssub">${win100(r.winrate)} · ${fmtInt(r.n)} 局 · 对${esc(r.vs)}<span class="verdict ${v.cls}">${v.txt}</span></div>
+      <div class="bar-track" style="margin-top:9px"><div class="bar-fill ${r.tone || 'cyan'}" style="width:${(r.winrate * 100).toFixed(1)}%"></div><div class="bar-mid"></div></div>
+    </div>`;
+  }).join('');
+}
+function renderGoals(d) {
+  $('#goalGrid').innerHTML = (d.goals || []).map((g) => {
+    const running = /进行中|正在/.test(g.value || '') || (g.tone === 'violet');
+    const cls = g.ok ? 'ok' : (running ? 'run' : 'no');
+    const ic = g.ok ? '✓' : (running ? '…' : '○');
+    return `<div class="goal">
+      <div class="gi ${cls}">${ic}</div>
+      <div><div class="gt">${esc(g.title)}</div><div class="gd">${esc(g.desc)}</div><div class="gv">${esc(g.value)}</div></div>
+    </div>`;
+  }).join('');
+}
 function renderTimeline(d) {
-  const items = d.timeline || [];
-  $('#timeline').innerHTML = items.map((t) => `<div class="tl ${esc(t.tone || '')}">
-      <div class="tw">${esc(t.when || '')}</div>
-      <div class="tt">${esc(t.title || '')}</div>
-      <div class="td">${esc(t.desc || '')}</div>
+  $('#timelineGrid').innerHTML = (d.timeline || []).map((e) => `<div class="tl ${e.tone || ''}">
+      <div class="tw">${esc(e.when)}${e.live ? ' · 进行中' : ''}</div>
+      <div class="tt">${esc(e.title)}</div>
+      <div class="td">${esc(e.desc)}</div>
     </div>`).join('');
 }
+function renderDict(d) {
+  $('#dictGrid').innerHTML = (d.dictionary || []).map((x) => `<div class="dict-item">
+      <div class="dt">${esc(x.term)}<span>${esc(x.tag || '')}</span></div>
+      <div class="dp">${esc(x.plain)}</div>
+    </div>`).join('');
+}
+function renderAdvanced(d) {
+  const a = d.advanced || {};
+  const block = (title, rows) => `<div><div class="panel-title"><h3>${esc(title)}</h3></div>${(rows || []).map((r) => `<div class="kv"><span>${esc(r.k)}</span><b>${esc(r.v)}</b></div>`).join('')}</div>`;
+  const blocks = [];
+  if (a.offline) blocks.push(block(a.offline.title, a.offline.rows));
+  if (a.fidelity) blocks.push(block(a.fidelity.title, a.fidelity.rows));
+  if (a.hpIters?.length) blocks.push(block('HearthPilot 每轮最佳（原始）', a.hpIters.map((x) => ({ k: x.id, v: `${pct(x.winrate, 2)} · ${x.wins}/${x.games} 局 · CI ${pct(x.ci?.[0])}–${pct(x.ci?.[1])}` }))));
+  if (a.jsBoard?.length) blocks.push(block('JS 引擎 2 步推演 · 原始数', a.jsBoard.map((x) => ({ k: x.name, v: `${pct(x.winrate, 2)} · ${x.wins ?? '—'}/${x.n ?? '—'} 局 · CI ${pct(x.ci?.[0])}–${pct(x.ci?.[1])}` }))));
+  $('#advCard').innerHTML = `<div class="adv-grid">${blocks.join('')}</div>`;
+}
 
-/* ---------- FOOTER ---------- */
+/* ---------- footer ---------- */
 function renderFooter(d) {
   const rel = d.release || {};
   $('#footer').innerHTML = `
     <div class="links">
       <a href="${esc(rel.repo || 'https://github.com/Lucy2025-creator/kamidai')}" target="_blank" rel="noopener">GitHub 仓库</a>
       <a href="${esc(rel.url || 'https://github.com/Lucy2025-creator/kamidai/releases')}" target="_blank" rel="noopener">最新 Release（${esc(rel.tag || '')}）</a>
-      <a href="http://127.0.0.1:5190/" target="_blank" rel="noopener">本机 5190 监控面板</a>
       <a href="${RAW_HOST}/${RAW_OWNER}/${RAW_REPO}/${RAW_BRANCH}/data.json" target="_blank" rel="noopener">data.json 原始数据</a>
     </div>
-    <div>数据源：training/v71/solo/ledger.json · training/v77/l1/l1-summary.json · training/v79/js-search/* · training/v79/solostone-h2h/* · training/v77/hp-train/summary.json · training/v77/hp-fidelity/summary.json · training/v79/value-recal/*</div>
-    <div>静态看板：页面每 <b id="footInterval">${refreshMs ? refreshMs / 1000 : '—'}</b> 秒从 <code style="color:var(--muted)">dashboard-data</code> 分支拉取一次 data.json（随机百分号编码路径绕过 raw CDN 5 分钟缓存；失败回退 gh-pages 兜底快照）；本机发布器约每 15 秒推送一次最新快照。数据生成时间 ${esc(d.generatedAt || '--')}。</div>`;
+    <div>数据源（只读）：<code>training/v71/solo/ledger.json</code> · <code>training/v79/js-search/*</code> · <code>training/v79/solostone-h2h/*</code> · <code>training/v77/hp-train/*</code> · <code>training/v82/*</code> · <code>.tmp/hp-v77-out/host-eval-*.jsonl</code>（实时逐局）</div>
+    <div>更新方式：本机发布器每 15 秒采集并推送 <code>dashboard-data</code> 分支；页面每 <b id="footInterval">${refreshMs ? refreshMs / 1000 : '—'}</b> 秒拉取一次（随机编码路径绕过 raw CDN 5 分钟缓存；失败回退 gh-pages 兜底）。数据生成时间 <span id="footGen">${esc(d.generatedAt || '--')}</span>。</div>`;
 }
 
+/* ---------- render all / age ---------- */
 function renderAll(d) {
   try {
     renderHero(d);
-    renderKpis(d);
-    renderSearch(d);
-    renderH2H(d);
-    renderHp(d);
-    renderOpen(d);
-    renderValue(d);
+    renderLive(d);
+    renderStrength(d);
+    renderLadder(d);
+    renderGoals(d);
     renderTimeline(d);
+    renderDict(d);
+    renderAdvanced(d);
     renderFooter(d);
     $('#dataTime').textContent = fmtTime(d.generatedAt);
     updateDataAge();
@@ -824,27 +744,15 @@ function renderAll(d) {
     showBanner('渲染数据出错：' + e.message, true);
   }
 }
-
-/* ---------- data age ---------- */
 function updateDataAge() {
   const iso = state?.generatedAt;
   if (!iso) return;
   const age = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
-  const live = $('#liveText');
-  const dot = $('#liveDot');
-  if (age <= 90) {
-    live.textContent = '实时 · ' + (age < 2 ? '刚刚' : age.toFixed(0) + 's 前');
-    dot.style.background = 'var(--green)';
-  } else if (age <= 300) {
-    live.textContent = '已更新 · ' + age.toFixed(0) + 's 前';
-    dot.style.background = 'var(--green)';
-  } else if (age <= 900) {
-    live.textContent = '数据滞后 ' + Math.floor(age / 60) + 'm';
-    dot.style.background = 'var(--amber)';
-  } else {
-    live.textContent = '数据过期 ' + Math.floor(age / 60) + 'm';
-    dot.style.background = 'var(--rose)';
-  }
+  const live = $('#liveText'), dot = $('#liveDot');
+  if (age <= 90) { live.textContent = '实时 · ' + (age < 2 ? '刚刚' : age.toFixed(0) + 's 前'); dot.style.background = 'var(--green)'; }
+  else if (age <= 300) { live.textContent = '已更新 · ' + age.toFixed(0) + 's 前'; dot.style.background = 'var(--green)'; }
+  else if (age <= 900) { live.textContent = '数据滞后 ' + Math.floor(age / 60) + 'm'; dot.style.background = 'var(--amber)'; }
+  else { live.textContent = '数据过期 ' + Math.floor(age / 60) + 'm'; dot.style.background = 'var(--rose)'; }
   const sb = document.getElementById('staleBanner');
   if (sb) {
     const errVisible = !document.getElementById('banner').classList.contains('hidden');
@@ -852,20 +760,13 @@ function updateDataAge() {
       const m = Math.floor(age / 60), sec = Math.floor(age % 60);
       sb.textContent = '⚠ 实时数据源响应慢或暂时不可达：当前显示 ' + (m ? m + ' 分 ' : '') + sec + ' 秒前的快照' + (refreshMs ? '，页面仍在每 ' + (refreshMs / 1000) + ' 秒自动重试拉取。' : '（自动刷新已暂停，点「刷新」可重试）。');
       sb.className = 'banner';
-    } else {
-      sb.className = 'banner hidden';
-    }
+    } else sb.className = 'banner hidden';
   }
 }
-
-function showBanner(msg, isErr) {
-  const el = $('#banner');
-  el.className = 'banner' + (isErr ? ' err' : '');
-  el.textContent = msg;
-}
+function showBanner(msg, isErr) { const el = $('#banner'); el.className = 'banner' + (isErr ? ' err' : ''); el.textContent = msg; }
 function hideBanner() { $('#banner').className = 'banner hidden'; }
 
-/* ---------- data fetch ---------- */
+/* ---------- fetch ---------- */
 function candidateUrls() {
   const custom = new URLSearchParams(location.search).get('data');
   if (custom) return [custom];
@@ -885,36 +786,35 @@ async function fetchLatest() {
       const r = await fetch(u, { cache: 'no-store', signal: ctrl.signal });
       if (!r.ok) { lastErr = new Error('HTTP ' + r.status + ' @ ' + base.slice(0, 60)); continue; }
       const j = await r.json();
-      if (!j || j.schema !== 'kamidai-dashboard-v79/1') { lastErr = new Error('schema mismatch @ ' + base.slice(0, 60)); continue; }
+      if (!j || j.schema !== SCHEMA_OK) { lastErr = new Error('schema mismatch @ ' + base.slice(0, 60)); continue; }
       const newT = j.generatedAt ? Date.parse(j.generatedAt) : 0;
-      // 只接受不比当前更新（或相同）的快照，避免 CDN 旧分片让页面时间倒退
       if (prevT && newT && newT < prevT - 1500) { lastErr = new Error('stale snapshot @ ' + base.slice(0, 60)); continue; }
       return j;
     } catch (e) { lastErr = e; } finally { clearTimeout(tm); }
   }
   throw lastErr || new Error('no data source');
 }
+function hpGamesOf(d) {
+  return d?.live?.tasks?.find((t) => t.kind === 'hpEval')?.progress?.games ?? null;
+}
 async function refresh(manual = false) {
   if (fetching) { if (manual) queuedRefresh = true; return; }
   fetching = true;
   try {
     const j = await fetchLatest();
+    const prevG = hpGamesOf(state), newG = hpGamesOf(j);
+    if (typeof prevG === 'number' && typeof newG === 'number' && newG > prevG) tickDelta = { games: newG - prevG, at: Date.now() };
+    else if (tickDelta && Date.now() - tickDelta.at > 60000) tickDelta = null;
     state = j;
-    lastFetchOk = true;
     lastFetchErr = '';
     hideBanner();
     renderAll(j);
     document.querySelectorAll('main > section').forEach((s) => { s.classList.remove('refreshed'); void s.offsetWidth; s.classList.add('refreshed'); });
   } catch (e) {
-    lastFetchOk = false;
     lastFetchErr = String(e && e.message || e);
-    if (lastFetchErr.startsWith('stale snapshot')) {
-      // 只拿到比当前更旧的 CDN 快照：保持当前画面，不弹错，下个周期换随机路径再试
-    } else if (!EMBEDDED_DATA || !EMBEDDED_DATA.generatedAt) {
-      showBanner('无法拉取实时 data.json，且没有内置快照：' + lastFetchErr, true);
-    } else {
-      showBanner('实时数据拉取失败（' + lastFetchErr + '）—— 正在显示内置快照；将每 ' + (refreshMs ? (refreshMs / 1000) + ' 秒' : '—') + ' 自动重试。', true);
-    }
+    if (lastFetchErr.startsWith('stale snapshot')) { /* keep current */ }
+    else if (!EMBEDDED_DATA || !EMBEDDED_DATA.generatedAt) showBanner('无法拉取实时 data.json，且没有内置快照：' + lastFetchErr, true);
+    else showBanner('实时数据拉取失败（' + lastFetchErr + '）—— 正在显示内置快照；将每 ' + (refreshMs ? (refreshMs / 1000) + ' 秒' : '—') + ' 自动重试。', true);
   } finally {
     fetching = false;
     nextAt = Date.now() + (refreshMs || 0);
@@ -924,47 +824,32 @@ async function refresh(manual = false) {
 
 /* ---------- refresh controls ---------- */
 function applyRefreshButtons() {
-  document.querySelectorAll('#refreshGroup button[data-ms]').forEach((b) => {
-    b.classList.toggle('active', Number(b.dataset.ms) === refreshMs);
-  });
-  const fi = $('#footInterval');
-  if (fi) fi.textContent = refreshMs ? refreshMs / 1000 : '—';
+  document.querySelectorAll('#refreshGroup button[data-ms]').forEach((b) => b.classList.toggle('active', Number(b.dataset.ms) === refreshMs));
+  const fi = $('#footInterval'); if (fi) fi.textContent = refreshMs ? refreshMs / 1000 : '—';
 }
 function setRefresh(ms) {
   refreshMs = ms;
   try { localStorage.setItem(LS_KEY, String(ms)); } catch {}
   nextAt = Date.now() + (ms || 0);
   applyRefreshButtons();
-  if (ms === 0) {
-    $('#cdText').textContent = '已暂停';
-    $('#cdBar').style.width = '0%';
-  }
+  if (ms === 0) { $('#cdText').textContent = '已暂停'; $('#cdBar').style.width = '0%'; }
   tick();
 }
 $('#refreshGroup').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.id === 'refreshNow') {
-    if (fetching) queuedRefresh = true; else nextAt = Date.now();
-    refresh(true); return;
-  }
+  if (b.id === 'refreshNow') { if (fetching) queuedRefresh = true; else nextAt = Date.now(); refresh(true); return; }
   const ms = Number(b.dataset.ms);
   if (Number.isFinite(ms)) setRefresh(ms);
 });
-
 function tick() {
-  if (fetching) {
-    $('#cdText').textContent = '刷新中…';
-    $('#cdBar').style.width = '100%';
-  } else if (refreshMs > 0) {
+  if (fetching) { $('#cdText').textContent = '刷新中…'; $('#cdBar').style.width = '100%'; }
+  else if (refreshMs > 0) {
     const left = Math.max(0, nextAt - Date.now());
     $('#cdText').textContent = (left / 1000).toFixed(1) + 's 后刷新';
     $('#cdBar').style.width = Math.min(100, 100 - (left / refreshMs) * 100) + '%';
     if (left <= 0) refresh(false);
-  } else {
-    $('#cdText').textContent = '已暂停';
-    $('#cdBar').style.width = '0%';
-  }
+  } else { $('#cdText').textContent = '已暂停'; $('#cdBar').style.width = '0%'; }
   updateDataAge();
 }
 
@@ -972,8 +857,6 @@ function tick() {
 renderAll(state);
 applyRefreshButtons();
 setInterval(tick, 200);
-renderFooter(state);
-// 首次立即拉取一次最新数据（若网络可用）
 setTimeout(() => refresh(false), 150);
 </script>
 </body>
