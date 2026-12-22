@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KAMIDAI · SoloStone AI 观战台</title>
+  <link rel="stylesheet" href="./watch.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div class="brand-text">
+          <h1>KAMIDAI · SoloStone 观战台</h1>
+          <p>神代牌战 · 最强权重 AI 对弈直播</p>
+        </div>
+      </div>
+
+      <div class="badges">
+        <span class="chip gold" id="weightsChip">V78 最强权重</span>
+        <span class="chip">SoloStone 真实引擎</span>
+        <span class="chip subtle" id="policyChip">仅公开观测</span>
+      </div>
+
+      <div class="scoreboard" aria-label="比分">
+        <div class="score blue">
+          <span class="score-label">蓝方 AI</span>
+          <b id="scorePlayer">0</b>
+        </div>
+        <span class="score-sep">:</span>
+        <div class="score red">
+          <b id="scoreEnemy">0</b>
+          <span class="score-label">红方 AI</span>
+        </div>
+        <div class="game-tag">第 <b id="gameIndex">–</b> 局</div>
+      </div>
+
+      <div class="controls">
+        <button id="btnToggle" class="ctrl primary" type="button" title="空格键：暂停 / 继续">暂停</button>
+        <div class="speed-group" role="group" aria-label="速度">
+          <button class="ctrl speed" data-speed="0.5" type="button">0.5×</button>
+          <button class="ctrl speed active" data-speed="1" type="button">1×</button>
+          <button class="ctrl speed" data-speed="2" type="button">2×</button>
+          <button class="ctrl speed" data-speed="4" type="button">4×</button>
+        </div>
+        <button id="btnSkip" class="ctrl" type="button" title="N 键：换下一局">下一局</button>
+        <button id="btnFull" class="ctrl" type="button" title="F 键：全屏">全屏</button>
+        <span class="live-dot" id="liveDot"><i></i><span id="liveText">连接中</span></span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="table-wrap">
+        <div class="table">
+          <div class="table-rim"></div>
+
+          <!-- 红方（上方） -->
+          <div class="side enemy-side" id="enemySide">
+            <div class="hero-row enemy">
+              <div class="hero-frame enemy">
+                <div class="hero-portrait" id="enemyPortrait"><img id="enemyHeroImg" alt="" /></div>
+                <div class="hero-info">
+                  <div class="hero-line">
+                    <span class="ai-tag enemy">红方 AI</span>
+                    <span class="hero-class" id="enemyClass">对手</span>
+                  </div>
+                  <div class="hero-deck" id="enemyDeck">对手牌组</div>
+                  <div class="hero-vitals">
+                    <span class="hp-badge" id="enemyHp"><i>♥</i> 30</span>
+                    <span class="armor-badge" id="enemyArmor" hidden>🛡 0</span>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-side enemy">
+                <div class="mana-row">
+                  <span class="mana" id="enemyMana">0 / 0</span>
+                  <span class="weapon" id="enemyWeapon" hidden></span>
+                </div>
+                <div class="count-pills">
+                  <span class="pill">手牌 <b id="enemyHandCount">0</b></span>
+                  <span class="pill">牌库 <b id="enemyDeckCount">0</b></span>
+                  <span class="pill secret" id="enemySecretPill" hidden>奥秘 <b id="enemySecretCount">0</b></span>
+                </div>
+                <div class="opponent-hand" id="enemyHandBacks" aria-label="对手手牌（牌背）"></div>
+              </div>
+            </div>
+            <div class="board-zone enemy" id="enemyBoard">
+              <div class="empty-tip">等待红方 AI 部署随从…</div>
+            </div>
+          </div>
+
+          <div class="turn-ribbon" id="turnRibbon">
+            <span class="ribbon-line"></span>
+            <span class="turn-badge" id="turnBadge">回合 –</span>
+            <span class="active-badge" id="activeBadge">准备中</span>
+            <span class="ribbon-line"></span>
+          </div>
+
+          <!-- 蓝方（下方） -->
+          <div class="side player-side" id="playerSide">
+            <div class="board-zone player" id="playerBoard">
+              <div class="empty-tip">等待蓝方 AI 部署随从…</div>
+            </div>
+            <div class="hero-row player">
+              <div class="hero-frame player">
+                <div class="hero-portrait" id="playerPortrait"><img id="playerHeroImg" alt="" /></div>
+                <div class="hero-info">
+                  <div class="hero-line">
+                    <span class="ai-tag player">蓝方 AI</span>
+                    <span class="hero-class" id="playerClass">蓝方</span>
+                  </div>
+                  <div class="hero-deck" id="playerDeck">蓝方牌组</div>
+                  <div class="hero-vitals">
+                    <span class="hp-badge" id="playerHp"><i>♥</i> 30</span>
+                    <span class="armor-badge" id="playerArmor" hidden>🛡 0</span>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-side player">
+                <div class="mana-row">
+                  <span class="mana" id="playerMana">0 / 0</span>
+                  <span class="weapon" id="playerWeapon" hidden></span>
+                </div>
+                <div class="count-pills">
+                  <span class="pill">手牌 <b id="playerHandCount">0</b></span>
+                  <span class="pill">牌库 <b id="playerDeckCount">0</b></span>
+                  <span class="pill secret" id="playerSecretPill" hidden>奥秘 <b id="playerSecretCount">0</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="hand-strip">
+              <div class="hand-label"><span>蓝方手牌</span><em id="playerHandNote">公开观测</em></div>
+              <div class="player-hand" id="playerHand"><div class="empty-tip small">等待蓝方手牌公开…</div></div>
+            </div>
+          </div>
+
+          <div class="action-toast" id="actionToast" hidden></div>
+        </div>
+
+        <!-- 结算遮罩 -->
+        <div class="endgame" id="endgame" hidden>
+          <div class="endgame-card">
+            <div class="endgame-kicker" id="endgameKicker">本局结束</div>
+            <h2 id="endgameTitle">蓝方 AI 获胜</h2>
+            <p id="endgameSub">–</p>
+            <div class="endgame-stats" id="endgameStats"></div>
+            <div class="endgame-actions">
+              <button id="btnNextNow" class="ctrl primary large" type="button">立即下一局</button>
+              <span class="endgame-auto">下一局即将自动开始…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paused-mask" id="pausedMask" hidden>
+          <div class="paused-pill">⏸ 已暂停 · 按空格或点击“继续”</div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="side-card decision-card">
+          <div class="card-head">
+            <h2>AI 决策</h2>
+            <span class="actor-pill" id="actorPill">等待行动</span>
+          </div>
+          <div class="decision-main">
+            <div class="decision-art" id="decisionArt"><span>V78</span></div>
+            <div class="decision-text">
+              <div class="decision-action" id="decisionAction">对局载入中…</div>
+              <div class="decision-meta" id="decisionMeta">SoloStone · V78 策略头</div>
+            </div>
+          </div>
+
+          <div class="value-block">
+            <div class="value-head">
+              <span>V78 局面胜率评估（行动方视角）</span>
+              <b id="valueText">–</b>
+            </div>
+            <div class="value-bar"><i id="valueBar"></i></div>
+          </div>
+
+          <div class="cand-head">
+            <span>候选动作 · 策略头概率 Top 5</span>
+            <span class="muted" id="candCount">–</span>
+          </div>
+          <div class="cand-list" id="candList">
+            <div class="cand-empty">等待第一步决策…</div>
+          </div>
+
+          <div class="decision-foot">
+            <span id="decisionElapsed">思考 – ms</span>
+            <span id="decisionWeights">weights-v78-full-best.pt</span>
+          </div>
+        </section>
+
+        <section class="side-card log-card">
+          <div class="card-head">
+            <h2>对局实况</h2>
+            <span class="muted" id="logTurn">–</span>
+          </div>
+          <div class="log-list" id="logList">
+            <div class="log-empty">对局开始后，动作会实时显示在这里。</div>
+          </div>
+        </section>
+
+        <section class="side-card info-card">
+          <div class="card-head">
+            <h2>观战信息</h2>
+            <span class="engine-badge" id="engineBadge">SoloStone</span>
+          </div>
+          <div class="info-grid">
+            <div><span>权重</span><b>V78 · 11.1M 参数</b></div>
+            <div><span>引擎</span><b>SoloStone · HsSim</b></div>
+            <div><span>模式</span><b>AI vs AI · 纯观看</b></div>
+            <div><span>算力</span><b>CPU 2 线程 · 不占训练 GPU</b></div>
+          </div>
+          <div class="session-row">
+            <div><span>已观看</span><b id="sessionGames">0</b></div>
+            <div><span>本局种子</span><b id="sessionSeed">–</b></div>
+            <div><span>本局步数</span><b id="sessionSteps">0</b></div>
+          </div>
+          <p class="fine-print">对手手牌 / 牌库内容不显示、不喂给模型；AI 只看到公开场面与自己的手牌。此分支独立运行，不读取训练写锁、不写入训练目录。</p>
+        </section>
+      </aside>
+    </main>
+
+    <div class="card-pop" id="cardPop" hidden></div>
+  </div>
+  <script src="./watch.js"></script>
+</body>
+</html>
