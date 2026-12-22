@@ -1,6 +1,6 @@
 {
   "schema": "kamidai-dashboard-v79/1",
-  "generatedAt": "2026-12-22T09:41:17.919Z",
+  "generatedAt": "2026-12-22T09:44:36.080Z",
   "phase": "v7.9-dev · 搜索增强 × 终局验证",
   "version": "7.8.0",
   "release": {
@@ -245,23 +245,57 @@
     "sims": 24,
     "cPuct": 1,
     "rolloutSteps": 1,
-    "running": true,
+    "running": false,
     "pid": 38280,
-    "latestFile": "result-v79-search-next-puct2-smoke.json",
-    "generatedAt": "2026-12-22T06:13:17.067Z",
+    "latestFile": "result-v79-search-next-puct2-confirm-puct2.json",
+    "generatedAt": "2026-12-22T09:42:40.302Z",
     "opponents": [
       {
         "opponent": "v6.5 锚点",
-        "winrate": 0.5,
-        "n": 8,
-        "wins": 4,
+        "winrate": 0.6033,
+        "n": 1104,
+        "wins": 666,
         "ci": [
-          0.2152,
-          0.7848
+          0.5741,
+          0.6317
         ],
         "deltaCI": [
-          -0.75,
-          0.75
+          0.1486,
+          0.2609
+        ],
+        "failures": 0,
+        "bridgeErrors": 0,
+        "pass": true
+      },
+      {
+        "opponent": "score",
+        "winrate": 0.5172,
+        "n": 1104,
+        "wins": 571,
+        "ci": [
+          0.4877,
+          0.5466
+        ],
+        "deltaCI": [
+          -0.0254,
+          0.0906
+        ],
+        "failures": 0,
+        "bridgeErrors": 0,
+        "pass": false
+      },
+      {
+        "opponent": "uct-strong",
+        "winrate": 0.423,
+        "n": 1104,
+        "wins": 467,
+        "ci": [
+          0.3942,
+          0.4524
+        ],
+        "deltaCI": [
+          -0.2065,
+          -0.0978
         ],
         "failures": 0,
         "bridgeErrors": 0,
@@ -1048,10 +1082,10 @@
       "tone": "cyan"
     },
     {
-      "when": "进行中",
-      "title": "PUCT 搜索确认跑 + 生产端侧接入",
-      "desc": "PUCT2 24 sims 确认跑 · 目标：score / uct-strong > 50% · ONNX/TFJS 端侧推理",
-      "tone": "amber"
+      "when": "12-22",
+      "title": "PUCT2 确认跑 60.33% 过评测门禁",
+      "desc": "vs v6.5 锚点 666/1104 局 · Wilson 57.41–63.17% · 仅 JS harness，仍待生产接线",
+      "tone": "green"
     }
   ]
 }
