@@ -1,152 +1,1738 @@
 {
-  "schema": "kamidai-dashboard-v79/1",
-  "generatedAt": "2026-12-22T23:05:29.482Z",
-  "phase": "v7.9-dev · 搜索增强 × 终局验证",
+  "schema": "kamidai-dashboard-v80/2",
+  "generatedAt": "2026-12-22T23:16:02.532Z",
+  "serverNowMs": 1797981362532,
+  "phase": "v7.9-dev · 搜索增强 × 通用卡牌评估",
+  "headline": "正在实战测试：已打 856/2240 局（38%），目前每 100 局赢 7.7 局 · v82 联合训练：正在训练第 2 / 2 轮（每轮结束才打印一次进度）",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
     "tag": "v7.8.0-build.33",
     "url": "https://github.com/Lucy2025-creator/kamidai/releases/tag/v7.8.0-build.33",
-    "ci": "success",
     "repo": "https://github.com/Lucy2025-creator/kamidai"
   },
-  "milestone100m": {
+  "live": {
+    "tasks": [
+      {
+        "id": "hpEval:v80-hp-env56",
+        "kind": "hpEval",
+        "tag": "v80-hp-env56",
+        "running": true,
+        "pids": [
+          28300,
+          20872
+        ],
+        "title": "实战评测 · v78 全量模型 对阵 HearthPilot",
+        "subtitle": "56 副最新环境牌组 × 每副 40 局 · 隐藏信息（不偷看对手手牌）",
+        "startedAt": "2026-12-22T22:32:18.190Z",
+        "updatedAt": "2026-12-22T23:15:58.501Z",
+        "progress": {
+          "games": 856,
+          "target": 2240,
+          "decksDone": 21,
+          "decksStarted": 22,
+          "decksTotal": 56,
+          "pct": 0.3821
+        },
+        "primary": {
+          "label": "目前总胜率",
+          "winrate": 0.0767,
+          "wins": 65,
+          "draws": 0,
+          "failures": 9,
+          "ci": [
+            0.0607,
+            0.0966
+          ]
+        },
+        "recent50": 0.14,
+        "pace": 19.57,
+        "etaMin": 71,
+        "activeDeck": "arena-0018",
+        "series": [
+          {
+            "g": 8,
+            "wr": 0.25
+          },
+          {
+            "g": 16,
+            "wr": 0.25
+          },
+          {
+            "g": 24,
+            "wr": 0.2917
+          },
+          {
+            "g": 32,
+            "wr": 0.2188
+          },
+          {
+            "g": 40,
+            "wr": 0.225
+          },
+          {
+            "g": 48,
+            "wr": 0.1875
+          },
+          {
+            "g": 56,
+            "wr": 0.1607
+          },
+          {
+            "g": 64,
+            "wr": 0.1563
+          },
+          {
+            "g": 72,
+            "wr": 0.1389
+          },
+          {
+            "g": 80,
+            "wr": 0.15
+          },
+          {
+            "g": 88,
+            "wr": 0.1364
+          },
+          {
+            "g": 96,
+            "wr": 0.125
+          },
+          {
+            "g": 104,
+            "wr": 0.1154
+          },
+          {
+            "g": 112,
+            "wr": 0.1071
+          },
+          {
+            "g": 120,
+            "wr": 0.1
+          },
+          {
+            "g": 128,
+            "wr": 0.0938
+          },
+          {
+            "g": 136,
+            "wr": 0.0882
+          },
+          {
+            "g": 144,
+            "wr": 0.0903
+          },
+          {
+            "g": 152,
+            "wr": 0.0855
+          },
+          {
+            "g": 160,
+            "wr": 0.0813
+          },
+          {
+            "g": 168,
+            "wr": 0.0833
+          },
+          {
+            "g": 176,
+            "wr": 0.0852
+          },
+          {
+            "g": 184,
+            "wr": 0.0815
+          },
+          {
+            "g": 192,
+            "wr": 0.0885
+          },
+          {
+            "g": 200,
+            "wr": 0.085
+          },
+          {
+            "g": 208,
+            "wr": 0.0817
+          },
+          {
+            "g": 216,
+            "wr": 0.0833
+          },
+          {
+            "g": 224,
+            "wr": 0.0804
+          },
+          {
+            "g": 232,
+            "wr": 0.0776
+          },
+          {
+            "g": 240,
+            "wr": 0.075
+          },
+          {
+            "g": 248,
+            "wr": 0.0726
+          },
+          {
+            "g": 256,
+            "wr": 0.0703
+          },
+          {
+            "g": 264,
+            "wr": 0.0682
+          },
+          {
+            "g": 272,
+            "wr": 0.0662
+          },
+          {
+            "g": 280,
+            "wr": 0.0643
+          },
+          {
+            "g": 288,
+            "wr": 0.0625
+          },
+          {
+            "g": 296,
+            "wr": 0.0608
+          },
+          {
+            "g": 304,
+            "wr": 0.0592
+          },
+          {
+            "g": 312,
+            "wr": 0.0577
+          },
+          {
+            "g": 320,
+            "wr": 0.0563
+          },
+          {
+            "g": 328,
+            "wr": 0.0549
+          },
+          {
+            "g": 336,
+            "wr": 0.0536
+          },
+          {
+            "g": 344,
+            "wr": 0.0523
+          },
+          {
+            "g": 352,
+            "wr": 0.0511
+          },
+          {
+            "g": 360,
+            "wr": 0.05
+          },
+          {
+            "g": 368,
+            "wr": 0.0489
+          },
+          {
+            "g": 376,
+            "wr": 0.0479
+          },
+          {
+            "g": 384,
+            "wr": 0.0469
+          },
+          {
+            "g": 392,
+            "wr": 0.0459
+          },
+          {
+            "g": 400,
+            "wr": 0.045
+          },
+          {
+            "g": 408,
+            "wr": 0.0441
+          },
+          {
+            "g": 416,
+            "wr": 0.0433
+          },
+          {
+            "g": 424,
+            "wr": 0.0425
+          },
+          {
+            "g": 432,
+            "wr": 0.0417
+          },
+          {
+            "g": 440,
+            "wr": 0.0409
+          },
+          {
+            "g": 448,
+            "wr": 0.0424
+          },
+          {
+            "g": 456,
+            "wr": 0.0417
+          },
+          {
+            "g": 464,
+            "wr": 0.0409
+          },
+          {
+            "g": 472,
+            "wr": 0.0403
+          },
+          {
+            "g": 480,
+            "wr": 0.0396
+          },
+          {
+            "g": 488,
+            "wr": 0.0389
+          },
+          {
+            "g": 496,
+            "wr": 0.0403
+          },
+          {
+            "g": 504,
+            "wr": 0.0437
+          },
+          {
+            "g": 512,
+            "wr": 0.0488
+          },
+          {
+            "g": 520,
+            "wr": 0.05
+          },
+          {
+            "g": 528,
+            "wr": 0.053
+          },
+          {
+            "g": 536,
+            "wr": 0.0522
+          },
+          {
+            "g": 544,
+            "wr": 0.0515
+          },
+          {
+            "g": 552,
+            "wr": 0.0543
+          },
+          {
+            "g": 560,
+            "wr": 0.0571
+          },
+          {
+            "g": 568,
+            "wr": 0.0599
+          },
+          {
+            "g": 576,
+            "wr": 0.0625
+          },
+          {
+            "g": 584,
+            "wr": 0.0634
+          },
+          {
+            "g": 592,
+            "wr": 0.0642
+          },
+          {
+            "g": 600,
+            "wr": 0.0633
+          },
+          {
+            "g": 608,
+            "wr": 0.0625
+          },
+          {
+            "g": 616,
+            "wr": 0.0617
+          },
+          {
+            "g": 624,
+            "wr": 0.0625
+          },
+          {
+            "g": 632,
+            "wr": 0.0617
+          },
+          {
+            "g": 640,
+            "wr": 0.0609
+          },
+          {
+            "g": 648,
+            "wr": 0.0602
+          },
+          {
+            "g": 656,
+            "wr": 0.061
+          },
+          {
+            "g": 664,
+            "wr": 0.0602
+          },
+          {
+            "g": 672,
+            "wr": 0.0595
+          },
+          {
+            "g": 680,
+            "wr": 0.0588
+          },
+          {
+            "g": 688,
+            "wr": 0.0581
+          },
+          {
+            "g": 696,
+            "wr": 0.0575
+          },
+          {
+            "g": 704,
+            "wr": 0.0568
+          },
+          {
+            "g": 712,
+            "wr": 0.0562
+          },
+          {
+            "g": 720,
+            "wr": 0.0583
+          },
+          {
+            "g": 728,
+            "wr": 0.0604
+          },
+          {
+            "g": 736,
+            "wr": 0.0611
+          },
+          {
+            "g": 744,
+            "wr": 0.0618
+          },
+          {
+            "g": 752,
+            "wr": 0.0638
+          },
+          {
+            "g": 760,
+            "wr": 0.0632
+          },
+          {
+            "g": 768,
+            "wr": 0.0677
+          },
+          {
+            "g": 776,
+            "wr": 0.0722
+          },
+          {
+            "g": 784,
+            "wr": 0.0727
+          },
+          {
+            "g": 792,
+            "wr": 0.0732
+          },
+          {
+            "g": 800,
+            "wr": 0.0737
+          },
+          {
+            "g": 808,
+            "wr": 0.0767
+          },
+          {
+            "g": 816,
+            "wr": 0.076
+          },
+          {
+            "g": 824,
+            "wr": 0.0789
+          },
+          {
+            "g": 832,
+            "wr": 0.0781
+          },
+          {
+            "g": 840,
+            "wr": 0.0774
+          },
+          {
+            "g": 847,
+            "wr": 0.0767
+          }
+        ],
+        "byDeck": [
+          {
+            "id": "ext_npc_npc-warrior-egg",
+            "name": "蛋战（战士）",
+            "hero": "战士",
+            "games": 40,
+            "target": 40,
+            "wins": 9,
+            "winrate": 0.225,
+            "status": "done"
+          },
+          {
+            "id": "ladder_standard_beast-chef-druid-2",
+            "name": "野兽大厨德鲁伊",
+            "hero": "德鲁伊",
+            "games": 40,
+            "target": 40,
+            "wins": 3,
+            "winrate": 0.075,
+            "status": "done"
+          },
+          {
+            "id": "pro_002",
+            "name": "德鲁伊 · pro_002",
+            "hero": "德鲁伊",
+            "games": 40,
+            "target": 40,
+            "wins": 0,
+            "winrate": 0,
+            "status": "done"
+          },
+          {
+            "id": "pro_006",
+            "name": "德鲁伊 · pro_006",
+            "hero": "德鲁伊",
+            "games": 40,
+            "target": 40,
+            "wins": 1,
+            "winrate": 0.0256,
+            "status": "done"
+          },
+          {
+            "id": "pro_009",
+            "name": "德鲁伊 · pro_009",
+            "hero": "德鲁伊",
+            "games": 40,
+            "target": 40,
+            "wins": 4,
+            "winrate": 0.1,
+            "status": "done"
+          },
+          {
+            "id": "pro_013",
+            "name": "德鲁伊 · pro_013",
+            "hero": "德鲁伊",
+            "games": 40,
+            "target": 40,
+            "wins": 1,
+            "winrate": 0.0256,
+            "status": "done"
+          },
+          {
+            "id": "ext_npc_npc-hunter-quest",
+            "name": "猎人 · hunter-quest",
+            "hero": "猎人",
+            "games": 40,
+            "target": 40,
+            "wins": 0,
+            "winrate": 0,
+            "status": "done"
+          },
+          {
+            "id": "ext_casual_npc-casual-beast-stampede",
+            "name": "猎人 · casual-beast-stampede",
+            "hero": "猎人",
+            "games": 40,
+            "target": 40,
+            "wins": 0,
+            "winrate": 0,
+            "status": "done"
+          },
+          {
+            "id": "ext_arena_npc-arena-0008",
+            "name": "猎人 · arena-0008",
+            "hero": "猎人",
+            "games": 40,
+            "target": 40,
+            "wins": 0,
+            "winrate": 0,
+            "status": "done"
+          },
+          {
+            "id": "ext_arena_npc-arena-0028",
+            "name": "猎人 · arena-0028",
+            "hero": "猎人",
+            "games": 40,
+            "target": 40,
+            "wins": 0,
+            "winrate": 0,
+            "status": "done"
+          },
+          {
+            "id": "ext_arena_npc-arena-0040",
+            "name": "猎人 · arena-0040",
+            "hero": "猎人",
+            "games": 40,
+            "target": 40,
+            "wins": 0,
+            "winrate": 0,
+            "status": "done"
+          },
+          {
+            "id": "ext_arena_npc-arena-0072",
+            "name": "猎人 · arena-0072",
+            "hero": "猎人",
+            "games": 40,
+            "target": 40,
+            "wins": 1,
+            "winrate": 0.025,
+            "status": "done"
+          },
+          {
+            "id": "ladder_standard_kalec-burn-mage",
+            "name": "法师 · kalec-burn-mage",
+            "hero": "法师",
+            "games": 40,
+            "target": 40,
+            "wins": 6,
+            "winrate": 0.15,
+            "status": "done"
+          },
+          {
+            "id": "ext_npc_npc-recipe-burn-mage",
+            "name": "法师 · recipe-burn-mage",
+            "hero": "法师",
+            "games": 40,
+            "target": 40,
+            "wins": 5,
+            "winrate": 0.1316,
+            "status": "done"
+          },
+          {
+            "id": "ext_npc_npc-recipe-manastorm-mage",
+            "name": "法师 · recipe-manastorm-mage",
+            "hero": "法师",
+            "games": 40,
+            "target": 40,
+            "wins": 8,
+            "winrate": 0.2162,
+            "status": "done"
+          },
+          {
+            "id": "ext_npc_npc-elemental-mage",
+            "name": "法师 · elemental-mage",
+            "hero": "法师",
+            "games": 40,
+            "target": 40,
+            "wins": 1,
+            "winrate": 0.025,
+            "status": "done"
+          },
+          {
+            "id": "ext_npc_npc-mage-imbue",
+            "name": "法师 · mage-imbue",
+            "hero": "法师",
+            "games": 40,
+            "target": 40,
+            "wins": 1,
+            "winrate": 0.025,
+            "status": "done"
+          },
+          {
+            "id": "ext_npc_npc-mage-leyline",
+            "name": "法师 · mage-leyline",
+            "hero": "法师",
+            "games": 40,
+            "target": 40,
+            "wins": 0,
+            "winrate": 0,
+            "status": "done"
+          },
+          {
+            "id": "ladder_standard_amitut-holy-paladin-2",
+            "name": "圣骑士 · amitut-holy-paladin-2",
+            "hero": "圣骑士",
+            "games": 40,
+            "target": 40,
+            "wins": 8,
+            "winrate": 0.2105,
+            "status": "done"
+          },
+          {
+            "id": "ext_npc_npc-recipe-infinity-paladin",
+            "name": "圣骑士 · recipe-infinity-paladin",
+            "hero": "圣骑士",
+            "games": 40,
+            "target": 40,
+            "wins": 9,
+            "winrate": 0.225,
+            "status": "done"
+          },
+          {
+            "id": "ext_npc_npc-paladin-egg",
+            "name": "圣骑士 · paladin-egg",
+            "hero": "圣骑士",
+            "games": 40,
+            "target": 40,
+            "wins": 8,
+            "winrate": 0.2,
+            "status": "done"
+          },
+          {
+            "id": "ext_arena_npc-arena-0018",
+            "name": "圣骑士 · arena-0018",
+            "hero": "圣骑士",
+            "games": 16,
+            "target": 40,
+            "wins": 0,
+            "winrate": 0,
+            "status": "active"
+          },
+          {
+            "id": "ext_arena_npc-arena-0036",
+            "name": "圣骑士 · arena-0036",
+            "hero": "圣骑士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_arena_npc-arena-0062",
+            "name": "圣骑士 · arena-0062",
+            "hero": "圣骑士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ladder_standard_fraudless-quest-priest",
+            "name": "牧师 · fraudless-quest-priest",
+            "hero": "牧师",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "pro_007",
+            "name": "牧师 · pro_007",
+            "hero": "牧师",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-recipe-equilibrium-quest-priest",
+            "name": "牧师 · recipe-equilibrium-quest-priest",
+            "hero": "牧师",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-priest-egg",
+            "name": "牧师 · priest-egg",
+            "hero": "牧师",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-priest-reborn",
+            "name": "牧师 · priest-reborn",
+            "hero": "牧师",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_casual_npc-casual-dragon-hoard",
+            "name": "牧师 · casual-dragon-hoard",
+            "hero": "牧师",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-rogue-quest",
+            "name": "潜行者 · rogue-quest",
+            "hero": "潜行者",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_arena_npc-arena-0023",
+            "name": "潜行者 · arena-0023",
+            "hero": "潜行者",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_arena_npc-arena-0064",
+            "name": "潜行者 · arena-0064",
+            "hero": "潜行者",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_arena_npc-arena-0090",
+            "name": "潜行者 · arena-0090",
+            "hero": "潜行者",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ladder_standard_hex-mug-shaman",
+            "name": "萨满 · hex-mug-shaman",
+            "hero": "萨满",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "pro_008",
+            "name": "萨满 · pro_008",
+            "hero": "萨满",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-recipe-mug-shaman",
+            "name": "萨满 · recipe-mug-shaman",
+            "hero": "萨满",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ladder_standard_ritual-zoo-warlock-2",
+            "name": "术士 · ritual-zoo-warlock-2",
+            "hero": "术士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-recipe-egg-warlock",
+            "name": "术士 · recipe-egg-warlock",
+            "hero": "术士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ladder_standard_yogg-hybrid-warrior",
+            "name": "战士 · yogg-hybrid-warrior",
+            "hero": "战士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ladder_standard_fire-pirate-warrior-3",
+            "name": "战士 · fire-pirate-warrior-3",
+            "hero": "战士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "pro_004",
+            "name": "战士 · pro_004",
+            "hero": "战士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "pro_012",
+            "name": "战士 · pro_012",
+            "hero": "战士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-dragon-warrior",
+            "name": "战士 · dragon-warrior",
+            "hero": "战士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-recipe-cannon-pirate-warrior",
+            "name": "战士 · recipe-cannon-pirate-warrior",
+            "hero": "战士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ladder_standard_ghuun-blood-death-knight",
+            "name": "死亡骑士 · ghuun-blood-death-knight",
+            "hero": "死亡骑士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "pro_005",
+            "name": "死亡骑士 · pro_005",
+            "hero": "死亡骑士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-recipe-egg-death-knight",
+            "name": "死亡骑士 · recipe-egg-death-knight",
+            "hero": "死亡骑士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-unholy-death-knight",
+            "name": "死亡骑士 · unholy-death-knight",
+            "hero": "死亡骑士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-death-knight-aggro",
+            "name": "死亡骑士 · death-knight-aggro",
+            "hero": "死亡骑士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-death-knight-thalena",
+            "name": "死亡骑士 · death-knight-thalena",
+            "hero": "死亡骑士",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ladder_standard_irida-cthun-demon-hunter-2",
+            "name": "恶魔猎手 · irida-cthun-demon-hunter-2",
+            "hero": "恶魔猎手",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "pro_001",
+            "name": "恶魔猎手 · pro_001",
+            "hero": "恶魔猎手",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_npc_npc-void-soul-demon-hunter",
+            "name": "恶魔猎手 · void-soul-demon-hunter",
+            "hero": "恶魔猎手",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_arena_npc-arena-0029",
+            "name": "恶魔猎手 · arena-0029",
+            "hero": "恶魔猎手",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          },
+          {
+            "id": "ext_arena_npc-arena-0038",
+            "name": "恶魔猎手 · arena-0038",
+            "hero": "恶魔猎手",
+            "games": 0,
+            "target": 40,
+            "wins": 0,
+            "winrate": null,
+            "status": "pending"
+          }
+        ]
+      },
+      {
+        "id": "jointV82",
+        "kind": "joint",
+        "running": true,
+        "pids": [
+          31156,
+          19176
+        ],
+        "title": "v82 联合训练 · 让模型学会“这一手好不好”",
+        "subtitle": "在 v78 基础上，混入 HearthPilot 教师示范数据 + 复盘数据微调，目标是更快适应新卡组",
+        "startedAt": "2026-12-22T23:10:54.746Z",
+        "updatedAt": "2026-12-22T23:15:57.125Z",
+        "phase": "training",
+        "phaseText": "正在训练第 2 / 2 轮（每轮结束才打印一次进度）",
+        "progress": {
+          "epochsDone": 1,
+          "epochsTarget": 2,
+          "pct": 0.5
+        },
+        "lastStep": 2013,
+        "lastElapsedSec": 293.3,
+        "trainLoss": 2.187,
+        "metrics": [
+          {
+            "key": "top1",
+            "label": "首选一致率（和教师示范的第一手相同）",
+            "init": 0.6147,
+            "now": 0.6595,
+            "better": "up",
+            "hint": "教师在 HP 数据 47.9% / 复盘数据 75.1%；越高说明越像教师"
+          },
+          {
+            "key": "vBCE",
+            "label": "胜率预测误差（越低越准）",
+            "init": 0.5495,
+            "now": 0.4407,
+            "better": "down",
+            "hint": "模型给自己估胜率，与真实结果对比的误差"
+          },
+          {
+            "key": "softCE",
+            "label": "模仿误差（综合分，越低越好）",
+            "init": 26.88,
+            "now": 1.39,
+            "better": "down",
+            "hint": "学习教师每一步出牌概率分布的交叉熵"
+          },
+          {
+            "key": "belief",
+            "label": "猜对手职业命中率",
+            "init": 0.4748,
+            "now": 0.9987,
+            "better": "up",
+            "hint": "只看公开出牌，11 个职业里猜中对手职业的比例"
+          }
+        ],
+        "curve": [
+          {
+            "epoch": 0,
+            "step": 0,
+            "hpTop1": 0.4787,
+            "exitTop1": 0.7506,
+            "hpSoftCE": 39.073,
+            "exitSoftCE": 14.691,
+            "vBCE": 0.5495,
+            "elapsedSec": 0
+          },
+          {
+            "epoch": 1,
+            "step": 2013,
+            "trainLoss": 2.187,
+            "hpTop1": 0.6044,
+            "exitTop1": 0.7146,
+            "hpSoftCE": 1.79,
+            "exitSoftCE": 0.985,
+            "vBCE": 0.4407,
+            "elapsedSec": 293.3
+          }
+        ]
+      }
+    ]
+  },
+  "milestone": {
     "total": 100000000,
     "target": 100000000,
     "done": true,
     "completedAt": "2026-12-21T08:04:04.221Z",
-    "failures": 131,
     "decisions": 3990947695,
     "positions": 1178394273,
     "gps": 608.3,
-    "sessionGames": 27808630,
-    "sessionWinrate": 0.5365,
-    "note": "SoloStone/HsSim/SabberStoneCore hidden 模式；0 泄漏为协议口径（公开观测 + 己方手牌）。"
+    "note": "AI 自己跟自己下棋攒下的对局数，用来喂模型学习；1 亿局为阶段目标。"
   },
-  "gates": {
-    "benchmarkVsAnchor": true,
-    "releaseDeployed": false,
-    "passed": false,
-    "items": [
-      {
-        "id": "bench",
-        "label": "基准门槛：同场对 v6.5 锚点（Wilson 下界 > 50%）",
-        "ok": true,
-        "value": "62.86%",
-        "note": "仅 JS 评测 harness，2-ply 纯 value"
+  "ladderUpgrade": [
+    {
+      "key": "pure",
+      "step": 1,
+      "title": "只凭直觉出牌",
+      "desc": "模型直接选“最像标准答案”的一手，不再推演",
+      "winrate": 0.3786,
+      "n": 1104,
+      "wins": 418,
+      "ci": [
+        0.3505,
+        0.4076
+      ],
+      "vs": "上一代 AI（v6.5）",
+      "tone": "rose"
+    },
+    {
+      "key": "1ply",
+      "step": 2,
+      "title": "出牌前先算 1 步",
+      "desc": "把这一手打完后的盘面交给“胜率评估器”打一次分",
+      "winrate": 0.506,
+      "n": 2484,
+      "wins": 1257,
+      "ci": [
+        0.4864,
+        0.5257
+      ],
+      "vs": "上一代 AI（v6.5）",
+      "tone": "amber"
+    },
+    {
+      "key": "2ply",
+      "step": 3,
+      "title": "出牌前先算 2 步",
+      "desc": "我出这一手 → 对手最可能怎么回 → 再评估盘面胜率",
+      "winrate": 0.6286,
+      "n": 1104,
+      "wins": 694,
+      "ci": [
+        0.5997,
+        0.6566
+      ],
+      "vs": "上一代 AI（v6.5）",
+      "tone": "green"
+    }
+  ],
+  "strengthGroups": [
+    {
+      "key": "js",
+      "tone": "cyan",
+      "title": "当前主力：会算 2 步的 AI",
+      "note": "在自研 JS 引擎里，对每个对手的胜率（每 100 局赢几局）",
+      "rows": [
+        {
+          "id": "v65-anchor",
+          "name": "上一代 AI（v6.5）",
+          "desc": "自家上一代模型，最直接的进步尺子",
+          "winrate": 0.6286,
+          "n": 1104,
+          "wins": 694,
+          "ci": [
+            0.5997,
+            0.6566
+          ],
+          "pass": true
+        },
+        {
+          "id": "score",
+          "name": "盘面评分型 AI",
+          "desc": "按场面打分选牌，不考虑后续",
+          "winrate": 0.4783,
+          "n": 276,
+          "wins": 132,
+          "ci": [
+            0.42,
+            0.5371
+          ],
+          "pass": false
+        },
+        {
+          "id": "greedy",
+          "name": "贪心出牌",
+          "desc": "每一步只挑眼前评分最高的一手",
+          "winrate": 0.6449,
+          "n": 276,
+          "wins": 178,
+          "ci": [
+            0.5868,
+            0.699
+          ],
+          "pass": true
+        },
+        {
+          "id": "uct-strong",
+          "name": "强搜索 AI（uct-strong）",
+          "desc": "会往后推演多种可能，是开源对手里最强的一档",
+          "winrate": 0.4275,
+          "n": 276,
+          "wins": 118,
+          "ci": [
+            0.3706,
+            0.4865
+          ],
+          "pass": false
+        }
+      ]
+    },
+    {
+      "key": "open",
+      "tone": "violet",
+      "title": "和成熟开源 AI 打（14M 基线模型）",
+      "note": "每个对手 1024 局，双向换边，隐藏信息",
+      "rows": [
+        {
+          "id": "random",
+          "name": "随机乱打",
+          "desc": "完全随机出牌的新手",
+          "winrate": 0.8413,
+          "n": 1024,
+          "ci": [
+            0.8176,
+            0.8624
+          ]
+        },
+        {
+          "id": "mcts",
+          "name": "蒙特卡洛搜索",
+          "desc": "随机模拟很多局再决定",
+          "winrate": 0.6035,
+          "n": 1024,
+          "ci": [
+            0.5732,
+            0.633
+          ]
+        },
+        {
+          "id": "lookahead",
+          "name": "多看一步",
+          "desc": "会算对手一手回应",
+          "winrate": 0.4961,
+          "n": 1024,
+          "ci": [
+            0.4655,
+            0.5267
+          ]
+        },
+        {
+          "id": "greedy",
+          "name": "贪心出牌",
+          "desc": "每一步只挑眼前最优",
+          "winrate": 0.4551,
+          "n": 1024,
+          "ci": [
+            0.4248,
+            0.4857
+          ]
+        },
+        {
+          "id": "score",
+          "name": "盘面评分型",
+          "desc": "按场面打分选牌",
+          "winrate": 0.4297,
+          "n": 1024,
+          "ci": [
+            0.3997,
+            0.4602
+          ]
+        },
+        {
+          "id": "uct-strong",
+          "name": "强搜索（uct-strong）",
+          "desc": "会往后推演的最强开源对手",
+          "winrate": 0.3301,
+          "n": 1024,
+          "ci": [
+            0.302,
+            0.3595
+          ]
+        }
+      ]
+    }
+  ],
+  "strengthCards": {
+    "searchDiff": {
+      "vs": "上一代 AI（v6.5）",
+      "withoutSearch": {
+        "winrate": 0.1152,
+        "n": 1024,
+        "wins": 118,
+        "ci": [
+          0.0971,
+          0.1362
+        ]
       },
-      {
-        "id": "prod",
-        "label": "生产 Web / APK 同口径接入复验",
-        "ok": false,
-        "value": "未接线",
-        "note": "Android 无法跑 Python sidecar，需 ONNX/TFJS/native 推理或蒸馏"
-      },
-      {
-        "id": "score",
-        "label": "对 score 显著 > 50%",
-        "ok": false,
-        "value": "47.83%",
-        "note": "276 局，CI 跨 50%"
-      },
-      {
-        "id": "uct",
-        "label": "对 uct-strong 显著 > 50%",
-        "ok": false,
-        "value": "42.75%",
-        "note": "276 局，显著偏弱"
-      },
-      {
-        "id": "hp",
-        "label": "HP 真闭环 ≥ 30%",
-        "ok": false,
-        "value": "17.50%",
-        "note": "最佳 iter4（42/240）"
-      },
-      {
-        "id": "release",
-        "label": "v7.9 发布",
-        "ok": false,
-        "value": "暂缓",
-        "note": "生产未过 → 不 bump、不 build、不发布"
+      "withSearch": {
+        "winrate": 0.5596,
+        "n": 1024,
+        "wins": 573,
+        "ci": [
+          0.529,
+          0.5897
+        ]
       }
-    ]
-  },
-  "l1": {
-    "tag": "v78-full",
-    "winrate": 0.3786,
-    "games": 1104,
-    "wins": 418,
-    "decision": "reject",
-    "ci": [
-      0.3505,
-      0.4076
-    ],
-    "deltaCI": [
-      -0.2989,
-      -0.1866
-    ]
-  },
-  "jsSearch": {
-    "ladder": [
+    },
+    "hpBest": {
+      "id": "iter4",
+      "winrate": 0.175,
+      "wins": 42,
+      "games": 240,
+      "ci": [
+        0.1322,
+        0.2281
+      ]
+    },
+    "hpIters": [
       {
-        "id": "pure",
-        "name": "纯策略 argmax",
-        "opponent": "v6.5 锚点",
-        "winrate": 0.3786,
-        "n": 1104,
-        "wins": 418,
+        "id": "iter1",
+        "winrate": 0.1417,
+        "games": 120,
+        "wins": 17,
         "ci": [
-          0.3505,
-          0.4076
-        ],
-        "deltaCI": [
-          -0.2989,
-          -0.1866
-        ],
-        "pass": false
+          0.0904,
+          0.2152
+        ]
       },
       {
-        "id": "1ply",
-        "name": "1-ply 纯 value",
-        "opponent": "v6.5 锚点",
-        "winrate": 0.506,
-        "n": 2484,
-        "wins": 1257,
+        "id": "iter2",
+        "winrate": 0.1333,
+        "games": 120,
+        "wins": 16,
         "ci": [
-          0.4864,
-          0.5257
-        ],
-        "deltaCI": [
-          -0.0258,
-          0.0515
-        ],
-        "failures": 0,
-        "bridgeErrors": 0,
-        "pass": false
+          0.0838,
+          0.2056
+        ]
       },
       {
-        "id": "2ply",
-        "name": "2-ply 纯 value",
-        "opponent": "v6.5 锚点",
-        "winrate": 0.6286,
-        "n": 1104,
-        "wins": 694,
+        "id": "iter3",
+        "winrate": 0.1396,
+        "games": 240,
+        "wins": 33,
         "ci": [
-          0.5997,
-          0.6566
-        ],
-        "deltaCI": [
-          0.2029,
-          0.3116
-        ],
-        "pass": true
+          0.0996,
+          0.1868
+        ]
+      },
+      {
+        "id": "iter4",
+        "winrate": 0.175,
+        "games": 240,
+        "wins": 42,
+        "ci": [
+          0.1322,
+          0.2281
+        ]
+      },
+      {
+        "id": "iter5",
+        "winrate": 0.125,
+        "games": 240,
+        "wins": 30,
+        "ci": [
+          0.089,
+          0.1728
+        ]
+      },
+      {
+        "id": "iter6",
+        "winrate": 0.1458,
+        "games": 240,
+        "wins": 35,
+        "ci": [
+          0.1068,
+          0.1961
+        ]
+      },
+      {
+        "id": "iter7",
+        "winrate": 0.1375,
+        "games": 240,
+        "wins": 33,
+        "ci": [
+          0.0996,
+          0.1868
+        ]
+      },
+      {
+        "id": "iter8",
+        "winrate": 0.1375,
+        "games": 240,
+        "wins": 33,
+        "ci": [
+          0.0996,
+          0.1868
+        ]
       }
     ],
-    "opponents": [
+    "hpTarget": 0.3
+  },
+  "goals": [
+    {
+      "id": "100m",
+      "title": "攒够 1 亿局自我对弈数据",
+      "desc": "让 AI 自己跟自己下满 1 亿局（0 泄漏协议）",
+      "ok": true,
+      "value": "100,000,000 / 100,000,000 局",
+      "tone": "green"
+    },
+    {
+      "id": "bench",
+      "title": "2 步推演稳定打败上一代 AI",
+      "desc": "对 v6.5 锚点胜率 > 50%，且 95% 可信区间下限也在 50% 以上",
+      "ok": true,
+      "value": "62.86%（1104 局，区间 60.0–65.7%）",
+      "tone": "green"
+    },
+    {
+      "id": "uct",
+      "title": "对强搜索 AI（uct-strong）胜率过半",
+      "desc": "这是开源对手里最强的，当前还没过 50% 线",
+      "ok": false,
+      "value": "42.75%（区间 37.1–48.6%）",
+      "tone": "amber"
+    },
+    {
+      "id": "hp",
+      "title": "对 HearthPilot 胜率达到 30%",
+      "desc": "HearthPilot 是开源强 AI；当前最高一轮是 iter4 的 17.5%",
+      "ok": false,
+      "value": "最好 17.5%（42/240 局，iter4）",
+      "tone": "amber"
+    },
+    {
+      "id": "hp-live",
+      "title": "56 副主流牌组全量实战摸底",
+      "desc": "看模型在全部最新环境牌组上的真实水平（不挑弱项）",
+      "ok": false,
+      "value": "进行中 856/2240 局，实时胜率 7.7%",
+      "tone": "blue"
+    },
+    {
+      "id": "v82",
+      "title": "v82 通用卡牌评估训练",
+      "desc": "混入教师示范 + 复盘数据微调，让模型快速适应新卡组",
+      "ok": false,
+      "value": "正在训练第 2 / 2 轮（每轮结束才打印一次进度）",
+      "tone": "violet"
+    },
+    {
+      "id": "prod",
+      "title": "接入正式版 Web / APK",
+      "desc": "把新模型接进网页版和安卓版（需要端侧推理）",
+      "ok": false,
+      "value": "未接线",
+      "tone": "rose"
+    },
+    {
+      "id": "release",
+      "title": "发布 v7.9",
+      "desc": "等上面的关键目标过线再打包发布",
+      "ok": false,
+      "value": "暂缓",
+      "tone": "ghost"
+    }
+  ],
+  "dictionary": [
+    {
+      "term": "胜率",
+      "plain": "每 100 局赢多少局。平局按半局算，50% 就是五五开。",
+      "tag": "最常用"
+    },
+    {
+      "term": "局数（样本量）",
+      "plain": "一共打了多少局。局数越少，数字越容易忽上忽下；上百局才比较可信，上千局更稳。",
+      "tag": "看数字先看它"
+    },
+    {
+      "term": "95% 可信区间",
+      "plain": "真实实力有 95% 的可能落在这个范围里。整段都在 50% 以上，才算“确实更强”；跨过 50% 说明还说不准。",
+      "tag": "防运气"
+    },
+    {
+      "term": "过门禁（显著）",
+      "plain": "可信区间的下限也高于 50%，不是碰运气赢的。",
+      "tag": "判定"
+    },
+    {
+      "term": "推演（1 步 / 2 步）",
+      "plain": "出牌前先在脑子里往下想几步再决定。“算 2 步”= 我出这手 → 猜对手怎么回 → 再打分。",
+      "tag": "变强原因"
+    },
+    {
+      "term": "PUCT 搜索",
+      "plain": "更聪明的推演方式：算得多的地方多花时间，算得少的地方少花时间。",
+      "tag": "算法"
+    },
+    {
+      "term": "隐藏信息",
+      "plain": "对战时 AI 只能看公开场面和自己的手牌，不偷看对手手牌，和真人打牌规则一样。",
+      "tag": "公平性"
+    },
+    {
+      "term": "离线指标（首选一致率 / 交叉熵 / 胜率误差）",
+      "plain": "让 AI 做“模拟题”的分数：能不能猜中教师的出牌、能不能估准胜率。只是体检，不代表实战一定赢。",
+      "tag": "别只看它"
+    },
+    {
+      "term": "HearthPilot",
+      "plain": "开源的炉石 AI 强敌，用来检验我们到底有多强。",
+      "tag": "对手"
+    },
+    {
+      "term": "SoloStone",
+      "plain": "我们自己的炉石规则模拟器，用来高速跑自我对弈和评测。",
+      "tag": "基础设施"
+    },
+    {
+      "term": "自对弈（100M）",
+      "plain": "AI 自己跟自己下棋攒下的对局数，用来喂模型学习。1 亿局是阶段目标。",
+      "tag": "里程碑"
+    },
+    {
+      "term": "v82 联合训练",
+      "plain": "同时用“教师怎么出牌”和“整局复盘结果”一起微调模型，让它学会判断一手牌好不好，并更快适应新卡组。",
+      "tag": "进行中"
+    }
+  ],
+  "timeline": [
+    {
+      "when": "12-23",
+      "title": "启动 v82 联合训练 + 56 副牌组实战摸底",
+      "desc": "一边用教师/复盘数据微调模型，一边用 v78 全量模型打 HearthPilot 全部最新环境牌组",
+      "tone": "blue",
+      "live": true
+    },
+    {
+      "when": "12-22",
+      "title": "让 AI 学会估准自己的胜率",
+      "desc": "胜率预测误差 Brier 0.1744 → 0.1528，过度自信（ECE）0.0697 → 0.0124",
+      "tone": "cyan"
+    },
+    {
+      "when": "12-22",
+      "title": "确认：加推演后才强",
+      "desc": "同一个模型在 SoloStone 里：只凭直觉 11.5% → 加搜索包装 56.0%（对上一代 AI）",
+      "tone": "violet"
+    },
+    {
+      "when": "12-22",
+      "title": "2 步推演通过基准门槛",
+      "desc": "对上一代 AI 62.86%（1104 局，可信区间 59.97–65.66%）",
+      "tone": "green"
+    },
+    {
+      "when": "12-21",
+      "title": "1 亿局自我对弈达成",
+      "desc": "100,000,000 局 · 0 泄漏协议 · 约 608 局/秒",
+      "tone": "green"
+    },
+    {
+      "when": "12-21",
+      "title": "v7.8.0 发布（build.33）",
+      "desc": "100M 里程碑 + V77 真 RL 两轮 + HP 迭代 + 开源 AI 规则校准",
+      "tone": "blue"
+    }
+  ],
+  "advanced": {
+    "offline": {
+      "title": "v78 离线体检（模拟题，不作晋级依据）",
+      "rows": [
+        {
+          "k": "与标准答案第一手一致率",
+          "v": "99.16%"
+        },
+        {
+          "k": "模仿误差（交叉熵 CE）",
+          "v": "0.328"
+        },
+        {
+          "k": "胜率预测误差（value logloss）",
+          "v": "0.4181"
+        },
+        {
+          "k": "训练数据",
+          "v": "10,227,843 条 / 175,500 局"
+        }
+      ]
+    },
+    "fidelity": {
+      "title": "HearthPilot 桥接保真（协议对齐程度）",
+      "rows": [
+        {
+          "k": "全通道重放一致率",
+          "v": "85.01%"
+        },
+        {
+          "k": "隐藏信息协议下可达上限",
+          "v": "73.33%"
+        },
+        {
+          "k": "结论",
+          "v": "B 级；A/S 级在隐藏信息协议下不可达，已冻结并双口径存档"
+        },
+        {
+          "k": "覆盖",
+          "v": "14036 步 / 116212 动作"
+        }
+      ]
+    },
+    "hpIters": [
+      {
+        "id": "iter1",
+        "winrate": 0.1417,
+        "wins": 17,
+        "games": 120,
+        "ci": [
+          0.0904,
+          0.2152
+        ]
+      },
+      {
+        "id": "iter2",
+        "winrate": 0.1333,
+        "wins": 16,
+        "games": 120,
+        "ci": [
+          0.0838,
+          0.2056
+        ]
+      },
+      {
+        "id": "iter3",
+        "winrate": 0.1396,
+        "wins": 33,
+        "games": 240,
+        "ci": [
+          0.0996,
+          0.1868
+        ]
+      },
+      {
+        "id": "iter4",
+        "winrate": 0.175,
+        "wins": 42,
+        "games": 240,
+        "ci": [
+          0.1322,
+          0.2281
+        ]
+      },
+      {
+        "id": "iter5",
+        "winrate": 0.125,
+        "wins": 30,
+        "games": 240,
+        "ci": [
+          0.089,
+          0.1728
+        ]
+      },
+      {
+        "id": "iter6",
+        "winrate": 0.1458,
+        "wins": 35,
+        "games": 240,
+        "ci": [
+          0.1068,
+          0.1961
+        ]
+      },
+      {
+        "id": "iter7",
+        "winrate": 0.1375,
+        "wins": 33,
+        "games": 240,
+        "ci": [
+          0.0996,
+          0.1868
+        ]
+      },
+      {
+        "id": "iter8",
+        "winrate": 0.1375,
+        "wins": 33,
+        "games": 240,
+        "ci": [
+          0.0996,
+          0.1868
+        ]
+      }
+    ],
+    "hpBest": {
+      "id": "iter4",
+      "winrate": 0.175,
+      "wins": 42,
+      "games": 240
+    },
+    "hpTarget": 0.3,
+    "jsBoard": [
       {
         "id": "v65-anchor",
-        "opponent": "v6.5 锚点",
+        "name": "上一代 AI（v6.5）",
+        "desc": "自家上一代模型，最直接的进步尺子",
         "winrate": 0.6286,
         "n": 1104,
         "wins": 694,
@@ -154,17 +1740,12 @@
           0.5997,
           0.6566
         ],
-        "deltaCI": [
-          0.2029,
-          0.3116
-        ],
-        "failures": 0,
-        "bridgeErrors": 0,
         "pass": true
       },
       {
         "id": "score",
-        "opponent": "score",
+        "name": "盘面评分型 AI",
+        "desc": "按场面打分选牌，不考虑后续",
         "winrate": 0.4783,
         "n": 276,
         "wins": 132,
@@ -172,17 +1753,12 @@
           0.42,
           0.5371
         ],
-        "deltaCI": [
-          -0.1594,
-          0.0725
-        ],
-        "failures": 0,
-        "bridgeErrors": 0,
         "pass": false
       },
       {
         "id": "greedy",
-        "opponent": "greedy",
+        "name": "贪心出牌",
+        "desc": "每一步只挑眼前评分最高的一手",
         "winrate": 0.6449,
         "n": 276,
         "wins": 178,
@@ -190,17 +1766,12 @@
           0.5868,
           0.699
         ],
-        "deltaCI": [
-          0.1812,
-          0.4058
-        ],
-        "failures": 0,
-        "bridgeErrors": 0,
         "pass": true
       },
       {
         "id": "uct-strong",
-        "opponent": "uct-strong",
+        "name": "强搜索 AI（uct-strong）",
+        "desc": "会往后推演多种可能，是开源对手里最强的一档",
         "winrate": 0.4275,
         "n": 276,
         "wins": 118,
@@ -208,117 +1779,39 @@
           0.3706,
           0.4865
         ],
-        "deltaCI": [
-          -0.2609,
-          -0.0362
-        ],
-        "failures": 0,
-        "bridgeErrors": 0,
         "pass": false
       }
     ],
-    "otherRules": [
-      {
-        "name": "盘面混合 mix（0.65 模型 + 0.35 盘面）",
-        "winrate": 0.4674,
-        "n": 1104
-      },
-      {
-        "name": "策略先验 prior30",
-        "winrate": 0.4855,
-        "n": 552
-      },
-      {
-        "name": "策略先验 prior50",
-        "winrate": 0.4529,
-        "n": 552
-      }
-    ],
-    "latencyMs": {
-      "mean": 35.85,
-      "max": 538
-    },
-    "note": "JS 引擎 · 隐藏信息 · 双向换边 · 0 失败/0 桥接错误 · 阈值：Wilson 95% 下界 > 50%。"
-  },
-  "puct": {
-    "mode": "puct2",
-    "sims": 24,
-    "cPuct": 1,
-    "rolloutSteps": 1,
-    "running": false,
-    "pid": 38280,
-    "latestFile": "result-v79-search-next-puct2-confirm-puct2-cand.json",
-    "generatedAt": "2026-12-22T10:21:27.172Z",
-    "opponents": [
-      {
-        "opponent": "score",
-        "winrate": 0.4583,
-        "n": 1104,
-        "wins": 506,
+    "soloDiff": {
+      "vs": "上一代 AI（v6.5）",
+      "withoutSearch": {
+        "winrate": 0.1152,
+        "n": 1024,
+        "wins": 118,
         "ci": [
-          0.4291,
-          0.4878
-        ],
-        "deltaCI": [
-          -0.1449,
-          -0.0272
-        ],
-        "failures": 0,
-        "bridgeErrors": 0,
-        "pass": false
+          0.0971,
+          0.1362
+        ]
       },
-      {
-        "opponent": "uct-strong",
-        "winrate": 0.3732,
-        "n": 1104,
-        "wins": 412,
-        "ci": [
-          0.3451,
-          0.4021
-        ],
-        "deltaCI": [
-          -0.3134,
-          -0.1957
-        ],
-        "failures": 0,
-        "bridgeErrors": 0,
-        "pass": false
-      }
-    ],
-    "smoke": [
-      {
-        "opponent": "score",
-        "winrate": 0.25,
-        "n": 4,
-        "wins": 1,
-        "ci": [
-          0.0456,
-          0.6994
-        ],
-        "deltaCI": [
-          -1,
-          0.5
-        ],
-        "failures": 0,
-        "bridgeErrors": 0,
-        "pass": false
-      }
-    ]
-  },
-  "soloH2H": {
-    "wrapped": [
-      {
-        "opponent": "v6.5 锚点",
+      "withSearch": {
         "winrate": 0.5596,
         "n": 1024,
         "wins": 573,
         "ci": [
           0.529,
           0.5897
-        ],
-        "deltaCI": [
-          0.0664,
-          0.1738
+        ]
+      }
+    },
+    "wrapped": [
+      {
+        "opponent": "v65anchor",
+        "winrate": 0.5596,
+        "n": 1024,
+        "wins": 573,
+        "ci": [
+          0.529,
+          0.5897
         ],
         "pass": true
       },
@@ -331,10 +1824,6 @@
           0.8688,
           0.9394
         ],
-        "deltaCI": [
-          0.75,
-          0.8828
-        ],
         "pass": true
       },
       {
@@ -345,10 +1834,6 @@
         "ci": [
           0.5524,
           0.6708
-        ],
-        "deltaCI": [
-          0.1328,
-          0.3205
         ],
         "pass": true
       },
@@ -361,10 +1846,6 @@
           0.5405,
           0.6596
         ],
-        "deltaCI": [
-          0.1094,
-          0.2969
-        ],
         "pass": true
       },
       {
@@ -376,26 +1857,18 @@
           0.735,
           0.8346
         ],
-        "deltaCI": [
-          0.4844,
-          0.6641
-        ],
         "pass": true
       }
     ],
     "pure": [
       {
-        "opponent": "v6.5 锚点",
+        "opponent": "v65anchor",
         "winrate": 0.1152,
         "n": 1024,
         "wins": 118,
         "ci": [
           0.0971,
           0.1362
-        ],
-        "deltaCI": [
-          -0.8047,
-          -0.7324
         ],
         "pass": false
       },
@@ -408,10 +1881,6 @@
           0.4392,
           0.5608
         ],
-        "deltaCI": [
-          -0.0312,
-          0.0312
-        ],
         "pass": false
       },
       {
@@ -422,10 +1891,6 @@
         "ci": [
           0.1306,
           0.2229
-        ],
-        "deltaCI": [
-          -0.7344,
-          -0.5703
         ],
         "pass": false
       },
@@ -438,10 +1903,6 @@
           0.1101,
           0.1972
         ],
-        "deltaCI": [
-          -0.7891,
-          -0.6172
-        ],
         "pass": false
       },
       {
@@ -453,622 +1914,77 @@
           0.0966,
           0.1799
         ],
-        "deltaCI": [
-          -0.8125,
-          -0.6562
-        ],
         "pass": false
       }
     ],
-    "note": "SoloStone/SabberStoneCore 隐藏信息；同权重 V77；wrapped = value + 1-ply + BoardEval，pure = policy-head argmax。"
-  },
-  "hpLoop": {
-    "iterations": [
+    "openBoard": [
       {
-        "id": "iter1",
-        "winrate": 0.1417,
-        "games": 120,
-        "wins": 17,
-        "ci": [
-          0.0904,
-          0.2152
-        ],
-        "matchups": [
-          {
-            "id": "ladder_wild_quest-druid",
-            "games": 20,
-            "wins": 0,
-            "winrate": 0
-          },
-          {
-            "id": "ladder_wild_quest-warlock",
-            "games": 20,
-            "wins": 9,
-            "winrate": 0.45
-          },
-          {
-            "id": "ext_npc_npc-warrior-egg",
-            "games": 20,
-            "wins": 0,
-            "winrate": 0
-          },
-          {
-            "id": "hist_053",
-            "games": 20,
-            "wins": 1,
-            "winrate": 0.05
-          },
-          {
-            "id": "solo_7",
-            "games": 20,
-            "wins": 2,
-            "winrate": 0.1
-          },
-          {
-            "id": "starter_demonhunter",
-            "games": 20,
-            "wins": 5,
-            "winrate": 0.25
-          }
-        ]
-      },
-      {
-        "id": "iter2",
-        "winrate": 0.1333,
-        "games": 120,
-        "wins": 16,
-        "ci": [
-          0.0838,
-          0.2056
-        ],
-        "matchups": [
-          {
-            "id": "ladder_wild_quest-druid",
-            "games": 20,
-            "wins": 3,
-            "winrate": 0.15
-          },
-          {
-            "id": "ladder_wild_quest-warlock",
-            "games": 20,
-            "wins": 7,
-            "winrate": 0.35
-          },
-          {
-            "id": "ext_npc_npc-warrior-egg",
-            "games": 20,
-            "wins": 0,
-            "winrate": 0
-          },
-          {
-            "id": "hist_053",
-            "games": 20,
-            "wins": 0,
-            "winrate": 0
-          },
-          {
-            "id": "solo_7",
-            "games": 20,
-            "wins": 4,
-            "winrate": 0.2
-          },
-          {
-            "id": "starter_demonhunter",
-            "games": 20,
-            "wins": 2,
-            "winrate": 0.1
-          }
-        ]
-      },
-      {
-        "id": "iter3",
-        "winrate": 0.1396,
-        "games": 240,
-        "wins": 33,
-        "ci": [
-          0.0996,
-          0.1868
-        ],
-        "matchups": [
-          {
-            "id": "ladder_wild_quest-druid",
-            "games": 40,
-            "wins": 2,
-            "winrate": 0.05
-          },
-          {
-            "id": "ladder_wild_quest-warlock",
-            "games": 40,
-            "wins": 15,
-            "winrate": 0.3875
-          },
-          {
-            "id": "ext_npc_npc-warrior-egg",
-            "games": 40,
-            "wins": 6,
-            "winrate": 0.15
-          },
-          {
-            "id": "hist_053",
-            "games": 40,
-            "wins": 0,
-            "winrate": 0
-          },
-          {
-            "id": "solo_7",
-            "games": 40,
-            "wins": 4,
-            "winrate": 0.1
-          },
-          {
-            "id": "starter_demonhunter",
-            "games": 40,
-            "wins": 6,
-            "winrate": 0.15
-          }
-        ]
-      },
-      {
-        "id": "iter4",
-        "winrate": 0.175,
-        "games": 240,
-        "wins": 42,
-        "ci": [
-          0.1322,
-          0.2281
-        ],
-        "matchups": [
-          {
-            "id": "ladder_wild_quest-druid",
-            "games": 40,
-            "wins": 8,
-            "winrate": 0.2
-          },
-          {
-            "id": "ladder_wild_quest-warlock",
-            "games": 40,
-            "wins": 19,
-            "winrate": 0.475
-          },
-          {
-            "id": "ext_npc_npc-warrior-egg",
-            "games": 40,
-            "wins": 6,
-            "winrate": 0.15
-          },
-          {
-            "id": "hist_053",
-            "games": 40,
-            "wins": 0,
-            "winrate": 0
-          },
-          {
-            "id": "solo_7",
-            "games": 40,
-            "wins": 6,
-            "winrate": 0.15
-          },
-          {
-            "id": "starter_demonhunter",
-            "games": 40,
-            "wins": 3,
-            "winrate": 0.075
-          }
-        ]
-      },
-      {
-        "id": "iter5",
-        "winrate": 0.125,
-        "games": 240,
-        "wins": 30,
-        "ci": [
-          0.089,
-          0.1728
-        ],
-        "matchups": [
-          {
-            "id": "ladder_wild_quest-druid",
-            "games": 40,
-            "wins": 6,
-            "winrate": 0.15
-          },
-          {
-            "id": "ladder_wild_quest-warlock",
-            "games": 40,
-            "wins": 12,
-            "winrate": 0.3
-          },
-          {
-            "id": "ext_npc_npc-warrior-egg",
-            "games": 40,
-            "wins": 5,
-            "winrate": 0.125
-          },
-          {
-            "id": "hist_053",
-            "games": 40,
-            "wins": 1,
-            "winrate": 0.025
-          },
-          {
-            "id": "solo_7",
-            "games": 40,
-            "wins": 2,
-            "winrate": 0.05
-          },
-          {
-            "id": "starter_demonhunter",
-            "games": 40,
-            "wins": 4,
-            "winrate": 0.1
-          }
-        ]
-      },
-      {
-        "id": "iter6",
-        "winrate": 0.1458,
-        "games": 240,
-        "wins": 35,
-        "ci": [
-          0.1068,
-          0.1961
-        ],
-        "matchups": [
-          {
-            "id": "ladder_wild_quest-druid",
-            "games": 40,
-            "wins": 2,
-            "winrate": 0.05
-          },
-          {
-            "id": "ladder_wild_quest-warlock",
-            "games": 40,
-            "wins": 18,
-            "winrate": 0.45
-          },
-          {
-            "id": "ext_npc_npc-warrior-egg",
-            "games": 40,
-            "wins": 8,
-            "winrate": 0.2
-          },
-          {
-            "id": "hist_053",
-            "games": 40,
-            "wins": 1,
-            "winrate": 0.025
-          },
-          {
-            "id": "solo_7",
-            "games": 40,
-            "wins": 4,
-            "winrate": 0.1
-          },
-          {
-            "id": "starter_demonhunter",
-            "games": 40,
-            "wins": 2,
-            "winrate": 0.05
-          }
-        ]
-      },
-      {
-        "id": "iter7",
-        "winrate": 0.1375,
-        "games": 240,
-        "wins": 33,
-        "ci": [
-          0.0996,
-          0.1868
-        ],
-        "matchups": [
-          {
-            "id": "ladder_wild_quest-druid",
-            "games": 40,
-            "wins": 4,
-            "winrate": 0.1
-          },
-          {
-            "id": "ladder_wild_quest-warlock",
-            "games": 40,
-            "wins": 17,
-            "winrate": 0.425
-          },
-          {
-            "id": "ext_npc_npc-warrior-egg",
-            "games": 40,
-            "wins": 5,
-            "winrate": 0.125
-          },
-          {
-            "id": "hist_053",
-            "games": 40,
-            "wins": 0,
-            "winrate": 0
-          },
-          {
-            "id": "solo_7",
-            "games": 40,
-            "wins": 1,
-            "winrate": 0.025
-          },
-          {
-            "id": "starter_demonhunter",
-            "games": 40,
-            "wins": 6,
-            "winrate": 0.15
-          }
-        ]
-      },
-      {
-        "id": "iter8",
-        "winrate": 0.1375,
-        "games": 240,
-        "wins": 33,
-        "ci": [
-          0.0996,
-          0.1868
-        ],
-        "matchups": [
-          {
-            "id": "ladder_wild_quest-druid",
-            "games": 40,
-            "wins": 3,
-            "winrate": 0.075
-          },
-          {
-            "id": "ladder_wild_quest-warlock",
-            "games": 40,
-            "wins": 17,
-            "winrate": 0.425
-          },
-          {
-            "id": "ext_npc_npc-warrior-egg",
-            "games": 40,
-            "wins": 4,
-            "winrate": 0.1
-          },
-          {
-            "id": "hist_053",
-            "games": 40,
-            "wins": 0,
-            "winrate": 0
-          },
-          {
-            "id": "solo_7",
-            "games": 40,
-            "wins": 2,
-            "winrate": 0.05
-          },
-          {
-            "id": "starter_demonhunter",
-            "games": 40,
-            "wins": 7,
-            "winrate": 0.175
-          }
-        ]
-      }
-    ],
-    "best": {
-      "id": "iter4",
-      "winrate": 0.175,
-      "games": 240,
-      "wins": 42,
-      "ci": [
-        0.1322,
-        0.2281
-      ]
-    },
-    "target": 0.3,
-    "bestMatchups": [
-      {
-        "name": "任务德鲁伊",
-        "winrate": 0.2,
-        "wins": 8,
-        "games": 40
-      },
-      {
-        "name": "任务术士",
-        "winrate": 0.475,
-        "wins": 19,
-        "games": 40
-      },
-      {
-        "name": "蛋战",
-        "winrate": 0.15,
-        "wins": 6,
-        "games": 40
-      },
-      {
-        "name": "快攻暗牧",
-        "winrate": 0,
-        "wins": 0,
-        "games": 40
-      },
-      {
-        "name": "solo_7",
-        "winrate": 0.15,
-        "wins": 6,
-        "games": 40
-      },
-      {
-        "name": "starter_demonhunter",
-        "winrate": 0.075,
-        "wins": 3,
-        "games": 40
-      }
-    ],
-    "coverage57": {
-      "games": 912,
-      "wins": 24,
-      "winrate": 0.0263,
-      "zeroWinDecks": 47,
-      "totalDecks": 57
-    },
-    "daggerLabels": 53931,
-    "note": "真闭环：6 弱项 × 40 局 = 240 局/轮（iter1–2 为 120 局），隐藏信息，0 失败。"
-  },
-  "hpFidelity": {
-    "grade": "B",
-    "full": 85.01,
-    "reachableCeiling": 73.33,
-    "conditional": 85.26,
-    "steps": 14036,
-    "actions": 116212,
-    "failures": 0,
-    "fallback": 0,
-    "denseUnresolved": 2,
-    "frozen": true,
-    "note": "全通道 B 级；t0–t4 / t11 依赖对手隐藏手牌与后验，在隐藏信息协议下不可重建 → A/S 不可达，双口径存档后冻结。"
-  },
-  "valueRecal": {
-    "brierBefore": 0.17443,
-    "brierAfter": 0.15282,
-    "loglossBefore": 0.53259,
-    "loglossAfter": 0.46453,
-    "eceBefore": 0.06971,
-    "eceAfter": 0.01238,
-    "trainRows": 286307,
-    "valRows": 81369,
-    "epochs": 3,
-    "note": "冻结主干（11.04M 参数），仅训练 value head（74,241 参数）；真实对局结果监督。"
-  },
-  "v77Offline": {
-    "params": 11116836,
-    "tag": "v78-full",
-    "ce": 0.328,
-    "top1": 0.9916,
-    "typeCE": 0.0052,
-    "vll": 0.4181,
-    "dataRows": 10227843,
-    "dataGames": 175500,
-    "note": "离线行为克隆指标（同分布 holdout），已饱和，不作为晋级/发布依据。"
-  },
-  "openAi": {
-    "baselineLabel": "14m-v3best · 1024 局/对手 · 隐藏信息 · 双向换边",
-    "baseline": [
-      {
-        "opponent": "random",
+        "id": "random",
+        "name": "随机乱打",
+        "desc": "完全随机出牌的新手",
         "winrate": 0.8413,
-        "n": 1024
+        "n": 1024,
+        "ci": [
+          0.8176,
+          0.8624
+        ]
       },
       {
-        "opponent": "mcts",
+        "id": "mcts",
+        "name": "蒙特卡洛搜索",
+        "desc": "随机模拟很多局再决定",
         "winrate": 0.6035,
-        "n": 1024
+        "n": 1024,
+        "ci": [
+          0.5732,
+          0.633
+        ]
       },
       {
-        "opponent": "lookahead",
+        "id": "lookahead",
+        "name": "多看一步",
+        "desc": "会算对手一手回应",
         "winrate": 0.4961,
-        "n": 1024
+        "n": 1024,
+        "ci": [
+          0.4655,
+          0.5267
+        ]
       },
       {
-        "opponent": "greedy",
+        "id": "greedy",
+        "name": "贪心出牌",
+        "desc": "每一步只挑眼前最优",
         "winrate": 0.4551,
-        "n": 1024
+        "n": 1024,
+        "ci": [
+          0.4248,
+          0.4857
+        ]
       },
       {
-        "opponent": "score",
+        "id": "score",
+        "name": "盘面评分型",
+        "desc": "按场面打分选牌",
         "winrate": 0.4297,
-        "n": 1024
+        "n": 1024,
+        "ci": [
+          0.3997,
+          0.4602
+        ]
       },
       {
-        "opponent": "uct-strong",
+        "id": "uct-strong",
+        "name": "强搜索（uct-strong）",
+        "desc": "会往后推演的最强开源对手",
         "winrate": 0.3301,
-        "n": 1024
+        "n": 1024,
+        "ci": [
+          0.302,
+          0.3595
+        ]
       }
     ],
-    "elo": [
-      {
-        "name": "uct-strong",
-        "elo": 1412
-      },
-      {
-        "name": "score",
-        "elo": 1338
-      },
-      {
-        "name": "greedy",
-        "elo": 1320
-      },
-      {
-        "name": "lookahead",
-        "elo": 1292
-      },
-      {
-        "name": "14m-v3best",
-        "elo": 1289
-      },
-      {
-        "name": "mcts",
-        "elo": 1216
-      },
-      {
-        "name": "random",
-        "elo": 1000
-      }
-    ],
-    "post": [
-      {
-        "opponent": "uct-strong",
-        "before": 0.3364,
-        "after": 0.2964,
-        "verdict": "显著回撤",
-        "tone": "bad"
-      },
-      {
-        "opponent": "score",
-        "before": 0.373,
-        "after": 0.3823,
-        "verdict": "不显著",
-        "tone": "warn"
-      },
-      {
-        "opponent": "greedy",
-        "before": 0.4429,
-        "after": 0.4395,
-        "verdict": "不显著",
-        "tone": "warn"
-      }
-    ],
-    "postNote": "后点 = candidate-rl2（已弃用）；课程控制器尚未接进 V77 RL 梯度步。"
-  },
-  "timeline": [
-    {
-      "when": "12-21",
-      "title": "SoloStone 真实隐藏信息 1 亿局达成",
-      "desc": "100,000,000 / 100,000,000 · 失败 131 · 生产 608.3 局/秒",
-      "tone": "green"
-    },
-    {
-      "when": "12-21",
-      "title": "v7.8.0 发布（build.33）",
-      "desc": "100M 里程碑 + V77Net 真 RL 两轮 + HP iter4/5 + 开源规则校准",
-      "tone": "blue"
-    },
-    {
-      "when": "12-22",
-      "title": "诊断：纯策略头弱，搜索包装加分",
-      "desc": "SoloStone：纯策略 11.52% → wrapped value+1-ply 55.96%",
-      "tone": "violet"
-    },
-    {
-      "when": "12-22",
-      "title": "JS 2-ply 纯 value 过评测门禁",
-      "desc": "vs v6.5 锚点 62.86%（1104 局，CI 59.97–65.66%）· 仅 harness",
-      "tone": "green"
-    },
-    {
-      "when": "12-22",
-      "title": "价值头重校准",
-      "desc": "Brier 0.1744→0.1528 · ECE 0.0697→0.0124 · LogLoss 0.5326→0.4645",
-      "tone": "cyan"
-    },
-    {
-      "when": "12-22",
-      "title": "PUCT2 确认跑 45.83% 过评测门禁",
-      "desc": "vs v6.5 锚点 506/1104 局 · Wilson 42.91–48.78% · 仅 JS harness，仍待生产接线",
-      "tone": "green"
-    }
-  ]
+    "hpFidelityGrade": "B"
+  }
 }
