@@ -80,7 +80,7 @@ function weightInfo() {
 const SSE_CLIENTS = new Set();
 let eventSeq = 0;
 const state = {
-  control: { paused: false, speed: 1, stepMs: 520 },
+  control: { paused: false, speed: 1, stepMs: 1500 },
   phase: 'boot', // boot | loading | playing | intermission | error
   gameIndex: 0,
   meta: null,
@@ -521,18 +521,20 @@ async function runGame(gameIndex) {
         snapshot.enemyDeck = state.meta.enemyDeck;
         snapshot.decks = { player: deckLabel(state.meta.playerDeck), enemy: deckLabel(state.meta.enemyDeck) };
         // 蓝方手牌在红方回合不公开：用蓝方上一回合最后一次公开手牌做灰显缓存，仅供旁观。
-        const curPlayerHand = snapshot.players?.player?.hand || [];
-        if (side === 'player' && curPlayerHand.length) {
-          lastPlayerHand = curPlayerHand.map((c) => ({ ...c }));
-        } else if (side === 'enemy' && !curPlayerHand.length && lastPlayerHand.length) {
-          snapshot.players.player.hand = lastPlayerHand.map((c) => ({ ...c }));
-          snapshot.playerHandStale = true;
+        if (!mulligan) {
+          const curPlayerHand = snapshot.players?.player?.hand || [];
+          if (side === 'player' && curPlayerHand.length) {
+            lastPlayerHand = curPlayerHand.map((c) => ({ ...c }));
+          } else if (side === 'enemy' && !curPlayerHand.length && lastPlayerHand.length) {
+            snapshot.players.player.hand = lastPlayerHand.map((c) => ({ ...c }));
+            snapshot.playerHandStale = true;
+          }
+          if (chosenLegal) {
+            const cId = chosenLegal.sourceId || (chosenLegal.type !== 'END_TURN' ? chosenLegal.targetId : null);
+            snapshot.action = { side, type: action.type, cardId: cId || null, text: action.text, legalIndex: idx };
+          }
+          state.snapshot = snapshot;
         }
-        if (chosenLegal) {
-          const cId = chosenLegal.sourceId || (chosenLegal.type !== 'END_TURN' ? chosenLegal.targetId : null);
-          snapshot.action = { side, type: action.type, cardId: cId || null, text: action.text, legalIndex: idx };
-        }
-        state.snapshot = snapshot;
 
         // 候选概率（sidecar top 的 actionIndex 相对规范动作下标；映射回原始合法动作下标）
         const topSeen = new Set();
@@ -561,14 +563,17 @@ async function runGame(gameIndex) {
           card: action.cardId ? resolveCard(action.cardId, {}) : null,
           ts: nowIso(),
         };
-        state.decision = decision;
-        decisionCount++;
-        const logLine = mulligan ? null : pushLog(side, action.text, req.turn);
-        const meta = { gameIndex, seed: state.meta.seed, playerDeck: state.meta.playerDeck, enemyDeck: state.meta.enemyDeck };
+        // 起手调度只用于内部选址，不推送到观战端、不占正常炉石节奏。
+        if (!mulligan) {
+          state.decision = decision;
+          decisionCount++;
+          const logLine = pushLog(side, action.text, req.turn);
+          const meta = { gameIndex, seed: state.meta.seed, playerDeck: state.meta.playerDeck, enemyDeck: state.meta.enemyDeck };
 
-        pushEvent('snapshot', { snapshot, meta });
-        pushEvent('decision', { decision, logLine, meta });
-        state.updatedAt = nowIso();
+          pushEvent('snapshot', { snapshot, meta });
+          pushEvent('decision', { decision, logLine, meta });
+          state.updatedAt = nowIso();
+        }
 
         // 回传 SoloStone：只需要 index；decision 一并写入便于 obs-out/日志兼容。
         const asciiJson = JSON.stringify({
@@ -582,7 +587,14 @@ async function runGame(gameIndex) {
         }).replace(/[^\x20-\x7E]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
         try { child.stdin.write(asciiJson + '\n'); } catch { /* 进程已退出 */ }
 
-        if (!skipRequested && !paused) await pace(state.control.stepMs / Math.max(0.25, speed));
+        if (!mulligan && !skipRequested && !paused) {
+          const actionType = String(action.type || '').toUpperCase();
+          let waitMs = state.control.stepMs;
+          if (actionType === 'PLAY_CARD' || actionType === 'MINION_ATTACK' || actionType === 'HERO_ATTACK') waitMs = state.control.stepMs + 300;
+          else if (actionType === 'HERO_POWER') waitMs = state.control.stepMs + 150;
+          else if (actionType === 'END_TURN') waitMs = Math.max(1000, state.control.stepMs - 300);
+          await pace(waitMs / Math.max(0.25, speed));
+        }
       }).catch((err) => console.error('[watch] oracle step error:', err.message));
     }
   });
@@ -646,8 +658,8 @@ async function mainLoop() {
       pushEvent('error', { message: String(err?.message || err) }, { replay: false });
       await sleep(2500);
     }
-    // 局间展示：等 3.2s，可被跳过提前结束
-    const waitUntil = Date.now() + 3200;
+    // 局间展示：等 5.2s，可被跳过提前结束
+    const waitUntil = Date.now() + 5200;
     while (!serverClosing && Date.now() < waitUntil && !skipRequested) await sleep(100);
     if (skipRequested) skipRequested = false;
   }
@@ -719,7 +731,7 @@ function handleRequest(req, res) {
       } else if (action === 'skip') {
         skipCurrentGame();
       }
-      state.control = { paused, speed, stepMs: 520 };
+      state.control = { paused, speed, stepMs: 1500 };
       broadcastStatus();
       return sendJson(res, { ok: true, control: state.control, scores: state.scores });
     }
