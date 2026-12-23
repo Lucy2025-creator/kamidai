@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v81/3",
-  "generatedAt": "2026-12-23T00:58:29.769Z",
-  "serverNowMs": 1797987509769,
+  "generatedAt": "2026-12-23T01:03:15.114Z",
+  "serverNowMs": 1797987795114,
   "phase": "v7.9-dev · 通用卡牌评估（M1 策略迭代采集）",
-  "headline": "v82 M1 当前阶段【276 局 score 门禁】：正在跑 276 局 score 门禁（同种子换边 vs V78）；完成后自动 验证 → 276 局门禁，V78 仍为默认。",
+  "headline": "v82 M1 采集与训练已完成，但 276 局 score 门禁未过 → 已停用，V78 仍为默认（对 score 60.3% vs V78 58.5%）。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -17,19 +17,19 @@
         "id": "exitCollect:v82:m1",
         "kind": "exitCollect",
         "tag": "m1",
-        "running": true,
+        "running": false,
         "collectorAlive": false,
         "pid": 25524,
         "pipelinePid": 23028,
-        "pipelineAlive": true,
+        "pipelineAlive": false,
         "title": "当前主线 · v82 M1 策略迭代采集",
         "subtitle": "214 套最新环境训练牌组（eval67 已隔离）× 每套 16 局 = 3424 局 · 4 个并行进程 · 每步推演 12 次 · 用当前默认 V78 权重",
         "startedAt": "2026-12-22T23:47:22.205Z",
         "updatedAt": "2026-12-23T00:51:58.671Z",
-        "phase": "gate-score",
-        "phaseText": "正在跑 276 局 score 门禁（同种子换边 vs V78）",
-        "stageLabel": "276 局 score 门禁",
-        "stageTail": "[v82-gate] v78/score 72/276 W52D1L19 fails=0 bridgeErr=0 leak=0 2.48g/s el=29s",
+        "phase": "done",
+        "phaseText": "M1 未过 276 局 score 门禁 → 不替换默认，V78 仍为默认",
+        "stageLabel": "已完成",
+        "stageTail": null,
         "gateLive": null,
         "progress": {
           "decisions": 200173,
@@ -95,29 +95,77 @@
           {
             "key": "gate-score",
             "label": "276 局 score 门禁",
-            "state": "active",
-            "note": "同种子换边 vs V78"
+            "state": "done",
+            "note": ""
           },
           {
             "key": "gate-uct",
             "label": "276 局 uct 门禁",
-            "state": "pending",
-            "note": ""
+            "state": "skipped",
+            "note": "score 门禁未过，未触发"
           },
           {
             "key": "verify-post",
             "label": "门禁后复检",
-            "state": "pending",
-            "note": ""
+            "state": "skipped",
+            "note": "score 门禁未过，未触发"
           }
         ],
         "gate": {
-          "scorePass": null,
-          "uctPass": null,
-          "score": null,
+          "scorePass": false,
+          "uctPass": false,
+          "score": {
+            "file": "training/v82/eval/gate-v82-m1-vs-v78.json",
+            "tag": "gate-m1-score",
+            "minGames": 276,
+            "scorePass": false,
+            "promotionCandidate": false,
+            "score": {
+              "A": {
+                "wins": 161,
+                "n": 276,
+                "winRate": 0.5851,
+                "failures": 0,
+                "bridgeErrors": 0,
+                "leakErrors": 0
+              },
+              "B": {
+                "wins": 166,
+                "n": 276,
+                "winRate": 0.6033,
+                "failures": 0,
+                "bridgeErrors": 0,
+                "leakErrors": 0
+              },
+              "paired": {
+                "nPairs": 276,
+                "meanDiff": 0.0181,
+                "ci95": [
+                  -0.0326,
+                  0.0688
+                ],
+                "wins": 27,
+                "losses": 22,
+                "ties": 227
+              },
+              "gatePass": false
+            },
+            "uctStrong": null,
+            "createdAt": "2026-12-23T01:02:06.483Z"
+          },
           "uct": null
         },
-        "runner": null
+        "runner": {
+          "ok": true,
+          "scorePass": false,
+          "uctRun": false,
+          "uctPass": false,
+          "fullyQualified": false,
+          "defaultSwitched": false,
+          "error": null,
+          "finishedAt": "2026-12-23T09:02:07.3378327+08:00",
+          "elapsedSec": 1439.5
+        }
       },
       {
         "id": "jointV82",
@@ -713,8 +761,8 @@
       "title": "v82 M1 策略迭代采集 → 训练 → 276 局门禁",
       "desc": "让 V78 自己打 3424 局攒 20 万条决策，再训练 2 轮、验证、过门禁；不过门禁不替换默认",
       "ok": false,
-      "value": "进行中 · 276 局 score 门禁",
-      "tone": "blue"
+      "value": "已完成但未过 276 局 score 门禁 → 已停用，V78 仍为默认",
+      "tone": "rose"
     },
     {
       "id": "hp-live",
@@ -840,9 +888,9 @@
     {
       "when": "12-23",
       "title": "当前主线：v82 M1 策略迭代采集",
-      "desc": "用默认 V78 在 214 套训练牌组（eval67 隔离）上自打 3424 局、攒 20.0 万 条决策；跑完后自动整理数据 → 训练 2 轮 → 验证 → 276 局 score 门禁。当前：正在跑 276 局 score 门禁（同种子换边 vs V78）",
-      "tone": "blue",
-      "live": true
+      "desc": "用默认 V78 在 214 套训练牌组（eval67 隔离）上自打 3424 局、攒 20.0 万 条决策；跑完后自动整理数据 → 训练 2 轮 → 验证 → 276 局 score 门禁。M1 未过 276 局 score 门禁 → 不替换默认，V78 仍为默认",
+      "tone": "green",
+      "live": false
     },
     {
       "when": "12-23",
