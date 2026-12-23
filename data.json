@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v85/1",
-  "generatedAt": "2026-12-23T05:03:44.922Z",
-  "serverNowMs": 1798002224922,
+  "generatedAt": "2026-12-23T05:08:59.982Z",
+  "serverNowMs": 1798002539982,
   "phase": "v8.5 · C# 200k ExIt 采集 → Value / 策略训练 → 276 局门禁",
-  "headline": "正在跑：v8.5 新一轮实验 —— C# 200k ExIt 采集（已跑 18 分 25 秒，按 opt4 实测 66.11 决策/s 估算约 73,064/220,000 条（33.2%，估算值；真实总量结束由 summary 落盘）；目标约 5760 局） + v8.5 · 276 局 score 门禁（168 / 276）；V78 仍是默认。",
+  "headline": "正在跑：v8.5 新一轮实验 —— C# 200k ExIt 采集（已跑 23 分 40 秒，按 opt4 实测 66.11 决策/s 估算约 93,892/220,000 条（42.7%，估算值；真实总量结束由 summary 落盘）；目标约 5760 局）；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -28,12 +28,12 @@
           "tag": "v85-exit-200k",
           "pid": 22916,
           "startedAt": "2026-12-23T04:45:19.739Z",
-          "elapsedSec": 1105.2,
-          "decisions": 73064,
+          "elapsedSec": 1420.2,
+          "decisions": 93892,
           "decisionsTarget": 220000,
-          "decisionsPct": 0.3321,
+          "decisionsPct": 0.4268,
           "decisionsEstimated": true,
-          "games": 991,
+          "games": 1274,
           "gamesDone": null,
           "plannedGames": 5760,
           "dps": 66.11,
@@ -52,61 +52,31 @@
           "leafRoll": 1,
           "verifyInvariants": true,
           "source": "process:22916",
-          "updatedAt": "2026-12-23T05:03:44.935Z",
+          "updatedAt": "2026-12-23T05:08:59.987Z",
           "logTail": [],
           "pool": null,
-          "note": "运行中 1105.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 73,064 / 220,000 条（估算值，非真实落盘）"
+          "note": "运行中 1420.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 93,892 / 220,000 条（估算值，非真实落盘）"
         },
         "progress": {
           "kind": "count",
-          "done": 73064,
+          "done": 93892,
           "total": 220000,
-          "pct": 0.3321,
-          "label": "73,064 / 220,000（估算）"
+          "pct": 0.4268,
+          "label": "93,892 / 220,000（估算）"
         },
-        "phaseText": "运行中 1105.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 73,064 / 220,000 条（估算值，非真实落盘）",
+        "phaseText": "运行中 1420.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 93,892 / 220,000 条（估算值，非真实落盘）",
         "source": "process:22916",
-        "updatedAt": "2026-12-23T05:03:44.935Z",
-        "mtimeMs": 1798002224922,
+        "updatedAt": "2026-12-23T05:08:59.987Z",
+        "mtimeMs": 1798002539982,
         "pids": [
           22916
         ],
         "logTail": []
-      },
-      {
-        "id": "exp:v85:training/v85/logs/search-gate-v85-k4map-276.log",
-        "kind": "experiment",
-        "version": "v85",
-        "key": "gate",
-        "running": true,
-        "phase": "log",
-        "title": "v8.5 · 276 局 score 门禁",
-        "subtitle": "自动读取日志：training/v85/logs/search-gate-v85-k4map-276.log · 进程 PID 20824",
-        "phaseText": "belief/score 168/276 W116D0L52 fails=0 bridgeErr=0 leak=0 0.85g/s el=198s",
-        "logTail": [
-          "belief/score 96/276 W72D0L24 fails=0 bridgeErr=0 leak=0 0.86g/s el=112s",
-          "belief/score 120/276 W89D0L31 fails=0 bridgeErr=0 leak=0 0.88g/s el=137s",
-          "belief/score 144/276 W105D0L39 fails=0 bridgeErr=0 leak=0 0.89g/s el=162s",
-          "belief/score 168/276 W116D0L52 fails=0 bridgeErr=0 leak=0 0.85g/s el=198s"
-        ],
-        "progress": {
-          "kind": "count",
-          "done": 168,
-          "total": 276,
-          "pct": 0.6087,
-          "label": "168 / 276"
-        },
-        "source": "training/v85/logs/search-gate-v85-k4map-276.log",
-        "updatedAt": "2026-12-23T05:03:44.821Z",
-        "mtimeMs": 1798002224821.004,
-        "pids": [
-          20824
-        ]
       }
     ],
     "mainTaskKind": "v85collect",
     "mainTaskId": "v85collect",
-    "activeCount": 2,
+    "activeCount": 1,
     "queued": false,
     "queuedState": "running"
   },
@@ -192,7 +162,7 @@
       "running": true,
       "result": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0",
       "plain": "把 C# 引擎里“复制后误改旧状态”的二层写时复制（COW）问题修好：现在 64 套牌打开状态复用能跑到 66.11 条决策/秒（不复用 61.27），而且两者轨迹逐字节一致（diff=0），不变量检查 39 万次全过。牌池也精确对齐：共 281 套牌 → 67 套只当考卷、214 套用于训练，不串卷。还跑通了“C# 采集对局 → 训练分片”的闭环（8 局 679 决策、0 失败、隐藏手牌字段 0）。下一步就是正在跑的 v8.5：用 C# 采 200k 条 ExIt 决策。",
-      "detail": "opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 18 分 25 秒，按 opt4 实测 66.11 决策/s 估算已采约 73,064 / 220,000 条（33.2%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。",
+      "detail": "opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 23 分 40 秒，按 opt4 实测 66.11 决策/s 估算已采约 93,892 / 220,000 条（42.7%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。",
       "metrics": {
         "reuseDps": 66.11,
         "noReuseDps": 61.27,
@@ -247,7 +217,7 @@
       "tone": "green",
       "result": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0",
       "plain": "把慢的 JS 采集管线换成本地 C# 引擎：每秒能记约 78 条决策，比之前 JS 管线（约 65–69 条/秒）更快；决策与观测和旧管线逐字节一致（diff=0），已部署到生产目录，等 v8.4 接入采集。",
-      "detail": "opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 18 分 25 秒，按 opt4 实测 66.11 决策/s 估算已采约 73,064 / 220,000 条（33.2%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。",
+      "detail": "opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 23 分 40 秒，按 opt4 实测 66.11 决策/s 估算已采约 93,892 / 220,000 条（42.7%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。",
       "deployed": true,
       "elapsedSec": 8.08,
       "decisions": 627,
@@ -267,7 +237,7 @@
     "v84ReportAt": "2026-12-23T02:40:55.828Z",
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T04:43:14.314Z",
-    "updatedAt": "2026-12-23T05:03:44.936Z"
+    "updatedAt": "2026-12-23T05:08:59.988Z"
   },
   "v84Status": {
     "version": "v8.4",
@@ -334,35 +304,16 @@
         "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T05:03:44.934Z"
+    "updatedAt": "2026-12-23T05:08:59.986Z"
   },
   "v85Status": {
     "version": "v8.5",
     "state": "running",
-    "stateText": "v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 18 分 25 秒，按 opt4 实测 66.11 决策/s 估算已采约 73,064 / 220,000 条（33.2%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）",
-    "detail": "HsSim PID 22916，started 2026-12-23T04:45:19.739Z；配置 64 套牌 × 45 种子、目标 220,000 决策、sims=12 / 4 workers；失败/泄漏：结束统计（运行中）。同时运行：v8.5 · 276 局 score 门禁。",
-    "runningCount": 2,
+    "stateText": "v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 23 分 40 秒，按 opt4 实测 66.11 决策/s 估算已采约 93,892 / 220,000 条（42.7%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）",
+    "detail": "HsSim PID 22916，started 2026-12-23T04:45:19.739Z；配置 64 套牌 × 45 种子、目标 220,000 决策、sims=12 / 4 workers；失败/泄漏：结束统计（运行中）。",
+    "runningCount": 1,
     "errorCount": 0,
-    "activeTasks": [
-      {
-        "id": "exp:v85:training/v85/logs/search-gate-v85-k4map-276.log",
-        "title": "v8.5 · 276 局 score 门禁",
-        "phase": "log",
-        "running": true,
-        "phaseText": "belief/score 168/276 W116D0L52 fails=0 bridgeErr=0 leak=0 0.85g/s el=198s",
-        "source": "training/v85/logs/search-gate-v85-k4map-276.log",
-        "progress": {
-          "kind": "count",
-          "done": 168,
-          "total": 276,
-          "pct": 0.6087,
-          "label": "168 / 276"
-        },
-        "pids": [
-          20824
-        ]
-      }
-    ],
+    "activeTasks": [],
     "errorTasks": [],
     "collect": {
       "state": "running",
@@ -371,12 +322,12 @@
       "tag": "v85-exit-200k",
       "pid": 22916,
       "startedAt": "2026-12-23T04:45:19.739Z",
-      "elapsedSec": 1105.2,
-      "decisions": 73064,
+      "elapsedSec": 1420.2,
+      "decisions": 93892,
       "decisionsTarget": 220000,
-      "decisionsPct": 0.3321,
+      "decisionsPct": 0.4268,
       "decisionsEstimated": true,
-      "games": 991,
+      "games": 1274,
       "gamesDone": null,
       "plannedGames": 5760,
       "dps": 66.11,
@@ -395,10 +346,10 @@
       "leafRoll": 1,
       "verifyInvariants": true,
       "source": "process:22916",
-      "updatedAt": "2026-12-23T05:03:44.935Z",
+      "updatedAt": "2026-12-23T05:08:59.987Z",
       "logTail": [],
       "pool": null,
-      "note": "运行中 1105.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 73,064 / 220,000 条（估算值，非真实落盘）"
+      "note": "运行中 1420.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 93,892 / 220,000 条（估算值，非真实落盘）"
     },
     "items": [
       {
@@ -407,7 +358,7 @@
         "plan": "HsSim v82collect opt4：64 套训练牌 × 45 种子 × 2 边 = 5760 局，目标 220,000 决策；sims=12 / 4 workers / leafRoll=1 / 开不变量检查",
         "from": "v8.4 引擎 opt4 已修二层 COW：64 套牌复用 66.11 决策/s、轨迹 diff=0；精确 pool 281/67/214；采集→分片闭环 8 局 679 决策 40.32 决策/s、0 失败",
         "state": "running",
-        "note": "运行中 1105.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 73,064 / 220,000 条（估算值，非真实落盘）"
+        "note": "运行中 1420.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 93,892 / 220,000 条（估算值，非真实落盘）"
       },
       {
         "key": "belief",
@@ -438,14 +389,15 @@
         "title": "276 局 score 门禁",
         "plan": "同种子换边配对 vs V78；净胜差 95% 可信区间下限 > 0 且 0 失败 / 0 桥错 / 0 泄漏才算过，过了才允许切默认",
         "from": "v8.4 adapter EMA：配对 -1.09pp CI [-2.54, 0.00] 未过；V78 仍为默认",
-        "state": "running",
-        "note": "v8.5 · 276 局 score 门禁 168 / 276（belief/score 168/276 W116D0L52 fails=0 bridgeErr=0 leak=0 0.85g/s el=198s）"
+        "state": "queued",
+        "note": "等待采集 + Value/策略训练完成后，跑 276 局 score 门禁；未过门禁不切换 V78"
       }
     ],
     "signals": [
-      "training/v85/logs/search-gate-v85-k4map-276.log",
       "training/v85/reports/verify-v85.json",
       "training/v85/reports/adapt-ledger-v85.jsonl",
+      "training/v85/logs/search-gate-v85-k4map-276.log",
+      "training/v85/eval/search-gate-v85-k4map-276.json",
       "training/v85/logs/belief-v3-k2-276.log",
       "training/v85/eval/belief-v3-k2-276.json",
       "training/v85/logs/smoke-strategy.log",
@@ -455,8 +407,7 @@
       "training/v85/tmp/smoke-value.json",
       "training/v85/tmp/smoke-value.pt",
       "training/v85/train_value_v85.py",
-      "training/v85/logs/card-rep-v85.log",
-      "training/v85/cards/card-rep-report-v85.json"
+      "training/v85/logs/card-rep-v85.log"
     ],
     "checked": [
       "training/v85",
@@ -468,7 +419,7 @@
       "docs/v85*",
       "相关 HsSim / node / python 进程"
     ],
-    "updatedAt": "2026-12-23T05:03:44.935Z"
+    "updatedAt": "2026-12-23T05:08:59.987Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -1009,7 +960,7 @@
       "title": "v8.5：C# 200k ExIt 采集 → Value / 策略训练 → 276 局门禁",
       "desc": "用修好 COW 的 C# 引擎采 200k 条真实决策，训练价值头与默认策略头，过门禁才允许切默认",
       "ok": false,
-      "value": "v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 18 分 25 秒，按 opt4 实测 66.11 决策/s 估算已采约 73,064 / 220,000 条（33.2%，估算值；真实总量结束由 summary 落盘）；目标 5760 局） · 采集中",
+      "value": "v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 23 分 40 秒，按 opt4 实测 66.11 决策/s 估算已采约 93,892 / 220,000 条（42.7%，估算值；真实总量结束由 summary 落盘）；目标 5760 局） · 采集中",
       "tone": "blue"
     },
     {
@@ -1191,7 +1142,7 @@
     {
       "when": "12-23",
       "title": "v8.5 进行中：C# 200k ExIt 采集运行中",
-      "desc": "v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 18 分 25 秒，按 opt4 实测 66.11 决策/s 估算已采约 73,064 / 220,000 条（33.2%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。HsSim PID 22916，started 2026-12-23T04:45:19.739Z；配置 64 套牌 × 45 种子、目标 220,000 决策、sims=12 / 4 workers；失败/泄漏：结束统计（运行中）。同时运行：v8.5 · 276 局 score 门禁。",
+      "desc": "v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 23 分 40 秒，按 opt4 实测 66.11 决策/s 估算已采约 93,892 / 220,000 条（42.7%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。HsSim PID 22916，started 2026-12-23T04:45:19.739Z；配置 64 套牌 × 45 种子、目标 220,000 决策、sims=12 / 4 workers；失败/泄漏：结束统计（运行中）。",
       "tone": "blue",
       "live": true
     },
@@ -1712,21 +1663,21 @@
       },
       {
         "k": "引擎 opt4",
-        "v": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0 ｜ opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 18 分 25 秒，按 opt4 实测 66.11 决策/s 估算已采约 73,064 / 220,000 条（33.2%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。"
+        "v": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0 ｜ opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 23 分 40 秒，按 opt4 实测 66.11 决策/s 估算已采约 93,892 / 220,000 条（42.7%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。"
       }
     ],
     "v85Rows": [
       {
         "k": "v8.5 状态",
-        "v": "v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 18 分 25 秒，按 opt4 实测 66.11 决策/s 估算已采约 73,064 / 220,000 条（33.2%，估算值；真实总量结束由 summary 落盘）；目标 5760 局） · HsSim PID 22916，started 2026-12-23T04:45:19.739Z；配置 64 套牌 × 45 种子、目标 220,000 决策、sims=12 / 4 workers；失败/泄漏：结束统计（运行中）。同时运行：v8.5 · 276 局 score 门禁。"
+        "v": "v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 23 分 40 秒，按 opt4 实测 66.11 决策/s 估算已采约 93,892 / 220,000 条（42.7%，估算值；真实总量结束由 summary 落盘）；目标 5760 局） · HsSim PID 22916，started 2026-12-23T04:45:19.739Z；配置 64 套牌 × 45 种子、目标 220,000 决策、sims=12 / 4 workers；失败/泄漏：结束统计（运行中）。"
       },
       {
         "k": "v8.5 自动探测范围",
-        "v": "training/v85 / training/v85/logs / training/v85/exit/collect-v85-exit-200k.json / training/v85/reports / training/v85/eval / scripts/v85* / docs/v85* / 相关 HsSim / node / python 进程；已检测到文件：training/v85/logs/search-gate-v85-k4map-276.log、training/v85/reports/verify-v85.json、training/v85/reports/adapt-ledger-v85.jsonl、training/v85/logs/belief-v3-k2-276.log、training/v85/eval/belief-v3-k2-276.json、training/v85/logs/smoke-strategy.log、training/v85/tmp/smoke-strategy.json、training/v85/tmp/smoke-strategy.pt"
+        "v": "training/v85 / training/v85/logs / training/v85/exit/collect-v85-exit-200k.json / training/v85/reports / training/v85/eval / scripts/v85* / docs/v85* / 相关 HsSim / node / python 进程；已检测到文件：training/v85/reports/verify-v85.json、training/v85/reports/adapt-ledger-v85.jsonl、training/v85/logs/search-gate-v85-k4map-276.log、training/v85/eval/search-gate-v85-k4map-276.json、training/v85/logs/belief-v3-k2-276.log、training/v85/eval/belief-v3-k2-276.json、training/v85/logs/smoke-strategy.log、training/v85/tmp/smoke-strategy.json"
       },
       {
         "k": "v8.5 C# 200k ExIt 数据采集 [running]",
-        "v": "运行中 1105.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 73,064 / 220,000 条（估算值，非真实落盘） ｜ 做法：HsSim v82collect opt4：64 套训练牌 × 45 种子 × 2 边 = 5760 局，目标 220,000 决策；sims=12 / 4 workers / leafRoll=1 / 开不变量检查 ｜ 依据：v8.4 引擎 opt4 已修二层 COW：64 套牌复用 66.11 决策/s、轨迹 diff=0；精确 pool 281/67/214；采集→分片闭环 8 局 679 决策 40.32 决策/s、0 失败"
+        "v": "运行中 1420.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 93,892 / 220,000 条（估算值，非真实落盘） ｜ 做法：HsSim v82collect opt4：64 套训练牌 × 45 种子 × 2 边 = 5760 局，目标 220,000 决策；sims=12 / 4 workers / leafRoll=1 / 开不变量检查 ｜ 依据：v8.4 引擎 opt4 已修二层 COW：64 套牌复用 66.11 决策/s、轨迹 diff=0；精确 pool 281/67/214；采集→分片闭环 8 局 679 决策 40.32 决策/s、0 失败"
       },
       {
         "k": "v8.5 信念搜索 v3（top2 / mix50） [done]",
@@ -1741,18 +1692,18 @@
         "v": "冒烟已通过（training/v85/tmp/smoke-strategy.json，耗时 2.3s），正式策略训练等 C# 200k 采集完成 ｜ 做法：低学习率 + anchor 约束只训默认 ExIt 头，val Exit top1 不降早停；产出候选后进入 276 局 score 门禁 ｜ 依据：v8.4 修漂移结论：单靠低 lr + EMA 默认头仍下降，已改为依赖新采集数据训练"
       },
       {
-        "k": "v8.5 276 局 score 门禁 [running]",
-        "v": "v8.5 · 276 局 score 门禁 168 / 276（belief/score 168/276 W116D0L52 fails=0 bridgeErr=0 leak=0 0.85g/s el=198s） ｜ 做法：同种子换边配对 vs V78；净胜差 95% 可信区间下限 > 0 且 0 失败 / 0 桥错 / 0 泄漏才算过，过了才允许切默认 ｜ 依据：v8.4 adapter EMA：配对 -1.09pp CI [-2.54, 0.00] 未过；V78 仍为默认"
+        "k": "v8.5 276 局 score 门禁 [queued]",
+        "v": "等待采集 + Value/策略训练完成后，跑 276 局 score 门禁；未过门禁不切换 V78 ｜ 做法：同种子换边配对 vs V78；净胜差 95% 可信区间下限 > 0 且 0 失败 / 0 桥错 / 0 泄漏才算过，过了才允许切默认 ｜ 依据：v8.4 adapter EMA：配对 -1.09pp CI [-2.54, 0.00] 未过；V78 仍为默认"
       },
       {
         "k": "v8.5 采集明细",
-        "v": "state=running；decisions=73064(估算)/220000；games=991/5760；dps=66.11(实测基准)；elapsed=1105.2s；failures=待结束；leaks=待结束；pid=22916；运行中 1105.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 73,064 / 220,000 条（估算值，非真实落盘）"
+        "v": "state=running；decisions=93892(估算)/220000；games=1274/5760；dps=66.11(实测基准)；elapsed=1420.2s；failures=待结束；leaks=待结束；pid=22916；运行中 1420.2s：C# 采集器只在整批结束时写 summary，期间磁盘无真实决策进度；按 opt4 实测 66.11 决策/s 估算约 93,892 / 220,000 条（估算值，非真实落盘）"
       }
     ],
     "csharpRows": [
       {
         "k": "C# 引擎 opt4 / v82collect（FasterStone 移植）",
-        "v": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0；opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 18 分 25 秒，按 opt4 实测 66.11 决策/s 估算已采约 73,064 / 220,000 条（33.2%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。"
+        "v": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0；opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 新一轮实验中：C# 200k ExIt 采集运行中（已跑 23 分 40 秒，按 opt4 实测 66.11 决策/s 估算已采约 93,892 / 220,000 条（42.7%，估算值；真实总量结束由 summary 落盘）；目标 5760 局）。"
       }
     ]
   }
