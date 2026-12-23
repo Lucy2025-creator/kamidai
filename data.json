@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v81/3",
-  "generatedAt": "2026-12-23T00:52:41.096Z",
-  "serverNowMs": 1797987161096,
+  "generatedAt": "2026-12-23T00:58:29.769Z",
+  "serverNowMs": 1797987509769,
   "phase": "v7.9-dev · 通用卡牌评估（M1 策略迭代采集）",
-  "headline": "v82 M1 当前阶段【整理数据】：正在整理训练数据（把棋谱打包成训练样本）；完成后自动 验证 → 276 局门禁，V78 仍为默认。",
+  "headline": "v82 M1 当前阶段【276 局 score 门禁】：正在跑 276 局 score 门禁（同种子换边 vs V78）；完成后自动 验证 → 276 局门禁，V78 仍为默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -26,10 +26,10 @@
         "subtitle": "214 套最新环境训练牌组（eval67 已隔离）× 每套 16 局 = 3424 局 · 4 个并行进程 · 每步推演 12 次 · 用当前默认 V78 权重",
         "startedAt": "2026-12-22T23:47:22.205Z",
         "updatedAt": "2026-12-23T00:51:58.671Z",
-        "phase": "build",
-        "phaseText": "正在整理训练数据（把棋谱打包成训练样本）",
-        "stageLabel": "整理数据",
-        "stageTail": null,
+        "phase": "gate-score",
+        "phaseText": "正在跑 276 局 score 门禁（同种子换边 vs V78）",
+        "stageLabel": "276 局 score 门禁",
+        "stageTail": "[v82-gate] v78/score 72/276 W52D1L19 fails=0 bridgeErr=0 leak=0 2.48g/s el=29s",
         "gateLive": null,
         "progress": {
           "decisions": 200173,
@@ -77,26 +77,26 @@
           {
             "key": "build",
             "label": "整理数据",
-            "state": "active",
+            "state": "done",
             "note": ""
           },
           {
             "key": "train",
             "label": "训练 2 轮",
-            "state": "pending",
+            "state": "done",
             "note": ""
           },
           {
             "key": "verify-pre",
             "label": "训练后自检",
-            "state": "pending",
+            "state": "done",
             "note": ""
           },
           {
             "key": "gate-score",
             "label": "276 局 score 门禁",
-            "state": "pending",
-            "note": ""
+            "state": "active",
+            "note": "同种子换边 vs V78"
           },
           {
             "key": "gate-uct",
@@ -713,7 +713,7 @@
       "title": "v82 M1 策略迭代采集 → 训练 → 276 局门禁",
       "desc": "让 V78 自己打 3424 局攒 20 万条决策，再训练 2 轮、验证、过门禁；不过门禁不替换默认",
       "ok": false,
-      "value": "进行中 · 整理数据",
+      "value": "进行中 · 276 局 score 门禁",
       "tone": "blue"
     },
     {
@@ -840,7 +840,7 @@
     {
       "when": "12-23",
       "title": "当前主线：v82 M1 策略迭代采集",
-      "desc": "用默认 V78 在 214 套训练牌组（eval67 隔离）上自打 3424 局、攒 20.0 万 条决策；跑完后自动整理数据 → 训练 2 轮 → 验证 → 276 局 score 门禁。当前：正在整理训练数据（把棋谱打包成训练样本）",
+      "desc": "用默认 V78 在 214 套训练牌组（eval67 隔离）上自打 3424 局、攒 20.0 万 条决策；跑完后自动整理数据 → 训练 2 轮 → 验证 → 276 局 score 门禁。当前：正在跑 276 局 score 门禁（同种子换边 vs V78）",
       "tone": "blue",
       "live": true
     },
