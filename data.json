@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v84/1",
-  "generatedAt": "2026-12-23T02:22:00.756Z",
-  "serverNowMs": 1797992520756,
+  "generatedAt": "2026-12-23T02:25:17.375Z",
+  "serverNowMs": 1797992717375,
   "phase": "v8.4 · 修漂移 / 信念搜索 / 卡牌表征 / C# 高速采集",
-  "headline": "正在跑：v8.4 新一轮实验 —— 修漂移（EMA 适配器 2 组，第 2000 / 4026 步） + 信念搜索（校准后验 96 / 276） + C# 高速采集（运行中）（共 4 个活跃任务）；V78 仍是默认。",
+  "headline": "正在跑：v8.4 新一轮实验 —— 修漂移（EMA 适配器 2 组，第 3500 / 4026 步） + 信念搜索（校准后验 216 / 276） + C# 高速采集（运行中）（共 4 个活跃任务）；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -22,23 +22,23 @@
         "phase": "log",
         "title": "v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
         "subtitle": "自动读取日志：training/v84/logs/belief-calibrated-k24-276.out.log · 进程 PID 20528",
-        "phaseText": "post/score K=2 post 96/276 W71D0L25 fails=0 bridgeErr=0 leak=0 0.62g/s el=154s",
+        "phaseText": "post/score K=2 post 216/276 W143D0L73 fails=0 bridgeErr=0 leak=0 0.61g/s el=356s",
         "logTail": [
-          "post/score K=2 post 24/276 W21D0L3 fails=0 bridgeErr=0 leak=0 0.78g/s el=31s",
-          "post/score K=2 post 48/276 W34D0L14 fails=0 bridgeErr=0 leak=0 0.68g/s el=71s",
-          "post/score K=2 post 72/276 W54D0L18 fails=0 bridgeErr=0 leak=0 0.65g/s el=110s",
-          "post/score K=2 post 96/276 W71D0L25 fails=0 bridgeErr=0 leak=0 0.62g/s el=154s"
+          "post/score K=2 post 144/276 W99D0L45 fails=0 bridgeErr=0 leak=0 0.62g/s el=233s",
+          "post/score K=2 post 168/276 W115D0L53 fails=0 bridgeErr=0 leak=0 0.61g/s el=277s",
+          "post/score K=2 post 192/276 W129D0L63 fails=0 bridgeErr=0 leak=0 0.61g/s el=317s",
+          "post/score K=2 post 216/276 W143D0L73 fails=0 bridgeErr=0 leak=0 0.61g/s el=356s"
         ],
         "progress": {
           "kind": "count",
-          "done": 96,
+          "done": 216,
           "total": 276,
-          "pct": 0.3478,
-          "label": "96 / 276"
+          "pct": 0.7826,
+          "label": "216 / 276"
         },
         "source": "training/v84/logs/belief-calibrated-k24-276.out.log",
-        "updatedAt": "2026-12-23T02:21:37.258Z",
-        "mtimeMs": 1797992497258.0713,
+        "updatedAt": "2026-12-23T02:24:59.391Z",
+        "mtimeMs": 1797992699391.944,
         "pids": [
           20528
         ]
@@ -52,23 +52,23 @@
         "phase": "log",
         "title": "v8.4 · 修漂移 · EMA 适配器（lr 3e-5）",
         "subtitle": "自动读取日志：training/v84/logs/adapter-ema-lr3e5.out.log · 进程 PID 31464, 19416",
-        "phaseText": "step=2000 exitTop1=0.6975 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5917 (init 0.4787, bestHP step 2000 0.5917) akl=0.3161 el=288.2s",
+        "phaseText": "step=3500 exitTop1=0.7037 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5996 (init 0.4787, bestHP step 3000 0.6002) akl=0.3108 el=513.0s",
         "logTail": [
-          "step=500 exitTop1=0.7305 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5275 (init 0.4787, bestHP step 500 0.5275) akl=0.0504 el=88.0s",
-          "step=1000 exitTop1=0.6938 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5724 (init 0.4787, bestHP step 1000 0.5724) akl=0.2318 el=148.8s",
-          "step=1500 exitTop1=0.6862 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5837 (init 0.4787, bestHP step 1500 0.5837) akl=0.3129 el=206.6s",
-          "step=2000 exitTop1=0.6975 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5917 (init 0.4787, bestHP step 2000 0.5917) akl=0.3161 el=288.2s"
+          "step=2000 exitTop1=0.6975 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5917 (init 0.4787, bestHP step 2000 0.5917) akl=0.3161 el=288.2s",
+          "step=2500 exitTop1=0.7022 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5938 (init 0.4787, bestHP step 2500 0.5938) akl=0.3097 el=366.8s",
+          "step=3000 exitTop1=0.7035 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.6002 (init 0.4787, bestHP step 3000 0.6002) akl=0.3083 el=444.8s",
+          "step=3500 exitTop1=0.7037 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5996 (init 0.4787, bestHP step 3000 0.6002) akl=0.3108 el=513.0s"
         ],
         "progress": {
           "kind": "step",
-          "done": 2000,
+          "done": 3500,
           "total": 4026,
-          "pct": 0.4968,
-          "label": "第 2000 / 4026 步"
+          "pct": 0.8693,
+          "label": "第 3500 / 4026 步"
         },
         "source": "training/v84/logs/adapter-ema-lr3e5.out.log",
-        "updatedAt": "2026-12-23T02:20:59.637Z",
-        "mtimeMs": 1797992459637.8047,
+        "updatedAt": "2026-12-23T02:24:44.431Z",
+        "mtimeMs": 1797992684431.2969,
         "pids": [
           31464,
           19416
@@ -83,38 +83,38 @@
         "phase": "log",
         "title": "v8.4 · 修漂移 · EMA 适配器（lr 1e-5）",
         "subtitle": "自动读取日志：training/v84/logs/adapter-ema-lr1e5.out.log · 进程 PID 14284, 33428",
-        "phaseText": "step=2000 exitTop1=0.6885 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5917 (init 0.4787, bestHP step 2000 0.5917) akl=0.2425 el=278.6s",
+        "phaseText": "step=3500 exitTop1=0.6675 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5996 (init 0.4787, bestHP step 3000 0.6002) akl=0.3713 el=497.9s",
         "logTail": [
-          "step=500 exitTop1=0.7464 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5275 (init 0.4787, bestHP step 500 0.5275) akl=0.0073 el=85.8s",
-          "step=1000 exitTop1=0.7355 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5724 (init 0.4787, bestHP step 1000 0.5724) akl=0.036 el=144.8s",
-          "step=1500 exitTop1=0.7196 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5837 (init 0.4787, bestHP step 1500 0.5837) akl=0.1007 el=202.7s",
-          "step=2000 exitTop1=0.6885 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5917 (init 0.4787, bestHP step 2000 0.5917) akl=0.2425 el=278.6s"
+          "step=2000 exitTop1=0.6885 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5917 (init 0.4787, bestHP step 2000 0.5917) akl=0.2425 el=278.6s",
+          "step=2500 exitTop1=0.6696 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5938 (init 0.4787, bestHP step 2500 0.5938) akl=0.3461 el=354.8s",
+          "step=3000 exitTop1=0.667 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.6002 (init 0.4787, bestHP step 3000 0.6002) akl=0.3669 el=427.4s",
+          "step=3500 exitTop1=0.6675 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5996 (init 0.4787, bestHP step 3000 0.6002) akl=0.3713 el=497.9s"
         ],
         "progress": {
           "kind": "step",
-          "done": 2000,
+          "done": 3500,
           "total": 4026,
-          "pct": 0.4968,
-          "label": "第 2000 / 4026 步"
+          "pct": 0.8693,
+          "label": "第 3500 / 4026 步"
         },
         "source": "training/v84/logs/adapter-ema-lr1e5.out.log",
-        "updatedAt": "2026-12-23T02:20:49.449Z",
-        "mtimeMs": 1797992449449.485,
+        "updatedAt": "2026-12-23T02:24:28.668Z",
+        "mtimeMs": 1797992668668.309,
         "pids": [
           14284,
           33428
         ]
       },
       {
-        "id": "proc:v82:csharp:36760",
+        "id": "proc:v82:csharp:19952",
         "kind": "experiment",
         "version": "v82",
         "key": "csharp",
         "running": true,
         "phase": "process",
         "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
-        "subtitle": "活跃进程 PID 36760（HsSim.exe）：\"D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v82\\opt4\\HsSim.exe\" v82collect --weights training\\v77\\weights-v78-full-best.pt --tag v82c --train-decks 2 --seeds 2 --seed-base 991101 --sims 12 --workers 1 --no-state-reuse --state-log ",
-        "phaseText": "C# 进程运行中：HsSim.exe PID 36760",
+        "subtitle": "活跃进程 PID 19952（HsSim.exe）：\"D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v82\\opt4\\HsSim.exe\" v82collect --weights training\\v77\\weights-v78-full-best.pt --tag v82c --train-decks 2 --seeds 2 --seed-base 991101 --sims 12 --workers 1 --reuse-puct --state-log .tmp",
+        "phaseText": "C# 进程运行中：HsSim.exe PID 19952",
         "logTail": [],
         "progress": {
           "kind": "count",
@@ -123,11 +123,11 @@
           "pct": null,
           "label": "C# 采集运行中"
         },
-        "source": "process:36760",
-        "updatedAt": "2026-12-23T02:21:23.412Z",
-        "mtimeMs": 1797992483412,
+        "source": "process:19952",
+        "updatedAt": "2026-12-23T02:25:16.596Z",
+        "mtimeMs": 1797992716596,
         "pids": [
-          36760
+          19952
         ]
       }
     ],
@@ -208,7 +208,7 @@
     ],
     "csharp": {
       "title": "C# 高速采集（FasterStone 移植 · v82collect）",
-      "label": "✅ 已就绪 · 当前未在跑",
+      "label": "🔵 当前正在跑（见下方实时卡）",
       "tone": "green",
       "result": "4 副牌 × 2 种子 = 8 局 627 决策，sims=12 / leafRoll=1 / 4 workers → 8.08 秒，77.56 决策/s，0.99 局/s，0 失败",
       "plain": "把慢的 JS 采集管线换成本地 C# 引擎：每秒能记约 78 条决策，比之前 JS 管线（约 65–69 条/秒）更快；决策与观测和旧管线逐字节一致（diff=0），已部署到生产目录，等 v8.4 接入采集。",
@@ -224,17 +224,19 @@
       "vsScore": "7–1",
       "equiv": "all diff=0: classic 16g greedy/score/mcts/v74sample; modern 12g greedy/score; core-reprints 12g greedy/score + 8g mcts/v74sample; fuzz 6g cl",
       "docsAt": "2026-12-23T02:07:39.819Z",
-      "readmeAt": "2026-12-23T02:07:39.406Z"
+      "readmeAt": "2026-12-23T02:07:39.406Z",
+      "running": true,
+      "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 19952）"
     },
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T02:07:39.819Z",
-    "updatedAt": "2026-12-23T02:22:01.212Z"
+    "updatedAt": "2026-12-23T02:25:17.450Z"
   },
   "v84Status": {
     "version": "v8.4",
     "state": "running",
-    "stateText": "v8.4 实验训练中：修漂移（EMA 适配器 2 组） + 信念搜索（96 / 276） + C# 高速采集 · v82collect 运行中（C# 引擎）",
-    "detail": "活跃任务 4 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（post/score K=2 post 96/276 W71D0L25 fails=0 bridgeErr=0 leak=0 0.62g/s el=1）；v8.4 · 修漂移 · EMA 适配器（lr 3e-5）（step=2000 exitTop1=0.6975 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.591）；v8.4 · 修漂移 · EMA 适配器（lr 1e-5）（step=2000 exitTop1=0.6885 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.591）；C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 36760）",
+    "stateText": "v8.4 实验训练中：修漂移（EMA 适配器 2 组） + 信念搜索（216 / 276） + C# 高速采集 · v82collect 运行中（C# 引擎）",
+    "detail": "活跃任务 4 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（post/score K=2 post 216/276 W143D0L73 fails=0 bridgeErr=0 leak=0 0.61g/s el）；v8.4 · 修漂移 · EMA 适配器（lr 3e-5）（step=3500 exitTop1=0.7037 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.599）；v8.4 · 修漂移 · EMA 适配器（lr 1e-5）（step=3500 exitTop1=0.6675 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.599）；C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 19952）",
     "activeCount": 4,
     "errorCount": 0,
     "activeTasks": [
@@ -243,14 +245,14 @@
         "title": "v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
         "phase": "log",
         "running": true,
-        "phaseText": "post/score K=2 post 96/276 W71D0L25 fails=0 bridgeErr=0 leak=0 0.62g/s el=154s",
+        "phaseText": "post/score K=2 post 216/276 W143D0L73 fails=0 bridgeErr=0 leak=0 0.61g/s el=356s",
         "source": "training/v84/logs/belief-calibrated-k24-276.out.log",
         "progress": {
           "kind": "count",
-          "done": 96,
+          "done": 216,
           "total": 276,
-          "pct": 0.3478,
-          "label": "96 / 276"
+          "pct": 0.7826,
+          "label": "216 / 276"
         },
         "pids": [
           20528
@@ -261,14 +263,14 @@
         "title": "v8.4 · 修漂移 · EMA 适配器（lr 3e-5）",
         "phase": "log",
         "running": true,
-        "phaseText": "step=2000 exitTop1=0.6975 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5917 (init 0.4787, bestHP step 2000 0.5917) akl=0.3161 el=288.2s",
+        "phaseText": "step=3500 exitTop1=0.7037 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5996 (init 0.4787, bestHP step 3000 0.6002) akl=0.3108 el=513.0s",
         "source": "training/v84/logs/adapter-ema-lr3e5.out.log",
         "progress": {
           "kind": "step",
-          "done": 2000,
+          "done": 3500,
           "total": 4026,
-          "pct": 0.4968,
-          "label": "第 2000 / 4026 步"
+          "pct": 0.8693,
+          "label": "第 3500 / 4026 步"
         },
         "pids": [
           31464,
@@ -280,14 +282,14 @@
         "title": "v8.4 · 修漂移 · EMA 适配器（lr 1e-5）",
         "phase": "log",
         "running": true,
-        "phaseText": "step=2000 exitTop1=0.6885 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5917 (init 0.4787, bestHP step 2000 0.5917) akl=0.2425 el=278.6s",
+        "phaseText": "step=3500 exitTop1=0.6675 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.5996 (init 0.4787, bestHP step 3000 0.6002) akl=0.3713 el=497.9s",
         "source": "training/v84/logs/adapter-ema-lr1e5.out.log",
         "progress": {
           "kind": "step",
-          "done": 2000,
+          "done": 3500,
           "total": 4026,
-          "pct": 0.4968,
-          "label": "第 2000 / 4026 步"
+          "pct": 0.8693,
+          "label": "第 3500 / 4026 步"
         },
         "pids": [
           14284,
@@ -295,12 +297,12 @@
         ]
       },
       {
-        "id": "proc:v82:csharp:36760",
+        "id": "proc:v82:csharp:19952",
         "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
         "phase": "process",
         "running": true,
-        "phaseText": "C# 进程运行中：HsSim.exe PID 36760",
-        "source": "process:36760",
+        "phaseText": "C# 进程运行中：HsSim.exe PID 19952",
+        "source": "process:19952",
         "progress": {
           "kind": "count",
           "done": null,
@@ -309,7 +311,7 @@
           "label": "C# 采集运行中"
         },
         "pids": [
-          36760
+          19952
         ]
       }
     ],
@@ -343,7 +345,7 @@
         "plan": "更低学习率 / EMA / 轻量 LoRA 残差 + “val top1 不降”早停选择",
         "from": "v8.3：HP top1 +12.13pp，但默认 Exit top1 -4.03pp，未晋级",
         "state": "running",
-        "note": "v8.4 · 修漂移 · EMA 适配器（lr 3e-5） · 第 2000 / 4026 步（step=2000 exitTop1=0.6975 (init 0.7506, bestDef step 0 0.7506) hpTop1=）；v8.4 · 修漂移 · EMA 适配器（lr 1e-5） · 第 2000 / 4026 步（step=2000 exitTop1=0.6885 (init 0.7506, bestDef step 0 0.7506) hpTop1=）"
+        "note": "lr 3e-5 第 3500 / 4026 步：默认 Exit top1 70.4%（初始 75.1%）、HP top1 60.0%（初始 47.9%）；lr 1e-5 第 3500 / 4026 步：默认 Exit top1 66.8%（初始 75.1%）、HP top1 60.0%（初始 47.9%）"
       },
       {
         "key": "belief",
@@ -351,7 +353,7 @@
         "plan": "校准温度/先验、融合 deck_head；在 leafRoll=1 的 2-ply 搜索重测 K=2/4",
         "from": "v8.3：后验 Top1≈0.68 / Top3≈0.84，但 1-ply 下暂无收益",
         "state": "running",
-        "note": "v8.4 · 信念搜索 · 校准后验 276 局（K=2/4） · 96 / 276（post/score K=2 post 96/276 W71D0L25 fails=0 bridgeErr=0 leak=0 0.62g/s）"
+        "note": "K=2 POST 216/276 局（W143 / D0 / L73，0 失败 / 0 桥错 / 0 泄漏）"
       },
       {
         "key": "cards",
@@ -359,7 +361,7 @@
         "plan": "更大规模/更强文本编码器 + 牌组级对比学习，再测少样本牌组检索",
         "from": "v8.3：原子 mAP 0.081→0.154、R@10 0.047→0.338，但牌组少样本仍弱",
         "state": "ready",
-        "note": "已检测到 v8.4 相关文件，等待/已产出结果"
+        "note": "v8.4 卡牌表征已产出（29.4s）：原子 mAP 纯文本 0.16 → 文本+原子 0.189 → +牌组对比 0.193；牌组少样本 R@5：牌组对比 k1/k2/k4 = 12.7% / 15.7% / 14.0%（纯文本 11.4% / 13.1% / 8.1%）→ 少样本略升但仍弱"
       },
       {
         "key": "csharp",
@@ -367,10 +369,10 @@
         "plan": "用 C# v82collect 接入采集；修复二层惰性克隆泄漏后打开跨决策复用",
         "from": "v8.2 opt3：8 局 627 决策 8.08s ≈77.6 决策/s，0 失败；已部署待接入",
         "state": "running",
-        "note": "C# 高速采集 · v82collect 运行中（C# 引擎） · C# 采集运行中（C# 进程运行中：HsSim.exe PID 36760）"
+        "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 19952）"
       }
     ],
-    "updatedAt": "2026-12-23T02:22:01.201Z"
+    "updatedAt": "2026-12-23T02:25:17.446Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -903,7 +905,7 @@
       "title": "v8.4 新一轮实验：修漂移 / 信念搜索 2-ply / 卡牌表征 / C# 高速采集",
       "desc": "默认出牌头不降 + 后验校准 2-ply + 更强卡牌/牌组表征 + C# 采集接入",
       "ok": false,
-      "value": "v8.4 实验训练中：修漂移（EMA 适配器 2 组） + 信念搜索（96 / 276） + C# 高速采集 · v82collect 运行中（C# 引擎） · v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
+      "value": "v8.4 实验训练中：修漂移（EMA 适配器 2 组） + 信念搜索（216 / 276） + C# 高速采集 · v82collect 运行中（C# 引擎） · v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
       "tone": "blue"
     },
     {
@@ -1060,7 +1062,7 @@
     {
       "when": "12-23",
       "title": "v8.4 实验训练中：修漂移 / 信念搜索 2-ply / 卡牌表征 / C# 高速采集",
-      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 实验训练中：修漂移（EMA 适配器 2 组） + 信念搜索（96 / 276） + C# 高速采集 · v82collect 运行中（C# 引擎）。活跃任务 4 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（post/score K=2 post 96/276 W71D0L25 fails=0 bridgeErr=0 leak=0 0.62g/s el=1）；v8.4 · 修漂移 · EMA 适配器（lr 3e-5）（step=2000 exitTop1=0.6975 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.591）；v8.4 · 修漂移 · EMA 适配器（lr 1e-5）（step=2000 exitTop1=0.6885 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.591）；C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 36760）",
+      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 实验训练中：修漂移（EMA 适配器 2 组） + 信念搜索（216 / 276） + C# 高速采集 · v82collect 运行中（C# 引擎）。活跃任务 4 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（post/score K=2 post 216/276 W143D0L73 fails=0 bridgeErr=0 leak=0 0.61g/s el）；v8.4 · 修漂移 · EMA 适配器（lr 3e-5）（step=3500 exitTop1=0.7037 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.599）；v8.4 · 修漂移 · EMA 适配器（lr 1e-5）（step=3500 exitTop1=0.6675 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.599）；C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 19952）",
       "tone": "blue",
       "live": true
     },
@@ -1558,7 +1560,7 @@
     "v84Rows": [
       {
         "k": "v8.4 状态",
-        "v": "v8.4 实验训练中：修漂移（EMA 适配器 2 组） + 信念搜索（96 / 276） + C# 高速采集 · v82collect 运行中（C# 引擎） · 活跃任务 4 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（post/score K=2 post 96/276 W71D0L25 fails=0 bridgeErr=0 leak=0 0.62g/s el=1）；v8.4 · 修漂移 · EMA 适配器（lr 3e-5）（step=2000 exitTop1=0.6975 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.591）；v8.4 · 修漂移 · EMA 适配器（lr 1e-5）（step=2000 exitTop1=0.6885 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.591）；C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 36760）"
+        "v": "v8.4 实验训练中：修漂移（EMA 适配器 2 组） + 信念搜索（216 / 276） + C# 高速采集 · v82collect 运行中（C# 引擎） · 活跃任务 4 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（post/score K=2 post 216/276 W143D0L73 fails=0 bridgeErr=0 leak=0 0.61g/s el）；v8.4 · 修漂移 · EMA 适配器（lr 3e-5）（step=3500 exitTop1=0.7037 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.599）；v8.4 · 修漂移 · EMA 适配器（lr 1e-5）（step=3500 exitTop1=0.6675 (init 0.7506, bestDef step 0 0.7506) hpTop1=0.599）；C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 19952）"
       },
       {
         "k": "自动探测范围",
