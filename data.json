@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v85/1",
-  "generatedAt": "2026-12-23T05:50:45.507Z",
-  "serverNowMs": 1798005045507,
+  "generatedAt": "2026-12-23T05:57:55.115Z",
+  "serverNowMs": 1798005475115,
   "phase": "v8.5 · C# 200k ExIt 采集 → Value / 策略训练 → 276 局门禁",
-  "headline": "正在跑：v8.5 新一轮实验 —— v8.5 · 276 局 score 门禁（276 / 276） + v8.5 · 策略头训练（第 4359 步）；V78 仍是默认。",
+  "headline": "正在跑：v8.5 新一轮实验 —— v8.5 · 276 局 score 门禁（48 / 276）；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -14,75 +14,45 @@
   "live": {
     "tasks": [
       {
-        "id": "exp:v85:training/v85/logs/gate-v85-value-score-276.log",
+        "id": "exp:v85:training/v85/logs/gate-v85-value-outcome-score-276.log",
         "kind": "experiment",
         "version": "v85",
         "key": "gate",
         "running": true,
         "phase": "log",
         "title": "v8.5 · 276 局 score 门禁",
-        "subtitle": "自动读取日志：training/v85/logs/gate-v85-value-score-276.log · 进程 PID 7432",
-        "phaseText": "SUMMARY gate-v85-value-score scorePass=false promotionCandidate=false",
+        "subtitle": "自动读取日志：training/v85/logs/gate-v85-value-outcome-score-276.log · 进程 PID 10828",
+        "phaseText": "v78/score 48/276 W35D0L13 fails=0 bridgeErr=0 leak=0 2.21g/s el=22s",
         "logTail": [
-          "cand/score 276/276 W173D0L103 fails=0 bridgeErr=0 leak=0 1.36g/s el=203s",
-          "score: V78 WR=0.6014 CI=[0.5427,0.6574] | cand WR=0.6268 CI=[0.5684,0.6818] | paired={\"nPairs\":276,\"meanDiff\":0.0254,\"ci95\":[-0.0217,0.0725],\"wins\":26,\"losses\":19,\"ties\":231} | gatePass=fals",
-          "saved D:\\DSH\\Future\\kamidai\\training\\v85\\eval\\gate-v85-value-score-276.json",
-          "SUMMARY gate-v85-value-score scorePass=false promotionCandidate=false"
+          "v78/score 12/276 W9D0L3 fails=0 bridgeErr=0 leak=0 2.03g/s el=6s",
+          "v78/score 24/276 W20D0L4 fails=0 bridgeErr=0 leak=0 2.58g/s el=9s",
+          "v78/score 36/276 W27D0L9 fails=0 bridgeErr=0 leak=0 2.27g/s el=16s",
+          "v78/score 48/276 W35D0L13 fails=0 bridgeErr=0 leak=0 2.21g/s el=22s"
         ],
         "progress": {
           "kind": "count",
-          "done": 276,
+          "done": 48,
           "total": 276,
-          "pct": 1,
-          "label": "276 / 276"
+          "pct": 0.1739,
+          "label": "48 / 276"
         },
-        "source": "training/v85/logs/gate-v85-value-score-276.log",
-        "updatedAt": "2026-12-23T05:50:16.938Z",
-        "mtimeMs": 1798005016938.257,
+        "source": "training/v85/logs/gate-v85-value-outcome-score-276.log",
+        "updatedAt": "2026-12-23T05:57:54.570Z",
+        "mtimeMs": 1798005474570.624,
         "pids": [
-          7432
+          10828
         ]
       },
       {
-        "id": "exp:v85:training/v85/logs/train-strategy-v85.log",
-        "kind": "experiment",
-        "version": "v85",
-        "key": "policy",
-        "running": true,
-        "phase": "log",
-        "title": "v8.5 · 策略头训练",
-        "subtitle": "自动读取日志：training/v85/logs/train-strategy-v85.log · 进程 PID 7432",
-        "phaseText": "saved training\\v85\\weights\\weights-strategy-v85.pt bestStep=0 top1 0.6953 -> 0.6953 delta=0.0 changed=0 el=389.2s",
-        "logTail": [
-          "step=3600 exitTop1=0.6694 (init 0.6953, best 0.6953@0) softCE=1.1896 anchorKL=0.3261 el=320.3s",
-          "step=4000 exitTop1=0.6699 (init 0.6953, best 0.6953@0) softCE=1.1844 anchorKL=0.3292 el=356.3s",
-          "epoch=3 step=4359 exitTop1=0.6698 best=0.6953@0",
-          "saved training\\v85\\weights\\weights-strategy-v85.pt bestStep=0 top1 0.6953 -> 0.6953 delta=0.0 changed=0 el=389.2s"
-        ],
-        "progress": {
-          "kind": "step",
-          "done": 4359,
-          "total": null,
-          "pct": null,
-          "label": "第 4359 步"
-        },
-        "source": "training/v85/logs/train-strategy-v85.log",
-        "updatedAt": "2026-12-23T05:50:01.264Z",
-        "mtimeMs": 1798005001264.8064,
-        "pids": [
-          7432
-        ]
-      },
-      {
-        "id": "proc:v82:csharp:22996",
+        "id": "proc:v82:csharp:19220",
         "kind": "experiment",
         "version": "v82",
         "key": "csharp",
         "running": true,
         "phase": "process",
         "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
-        "subtitle": "活跃进程 PID 22996（HsSim.exe）：\"D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v82\\opt5\\HsSim.exe\" v82collect --root D:\\DSH\\Future\\kamidai --weights training/v77/weights-v78-full-best.pt --tag bench32-opt5 --train-decks 32 --seeds 2 --seed-base 991101 --sims 12 --w",
-        "phaseText": "C# 进程运行中：HsSim.exe PID 22996",
+        "subtitle": "活跃进程 PID 19220（HsSim.exe）：\"D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v82\\opt5\\HsSim.exe\" v82collect --root D:\\DSH\\Future\\kamidai --weights training/v77/weights-v78-full-best.pt --tag bench64-opt5 --train-decks 64 --seeds 1 --seed-base 991101 --sims 12 --w",
+        "phaseText": "C# 进程运行中：HsSim.exe PID 19220",
         "logTail": [],
         "progress": {
           "kind": "count",
@@ -91,17 +61,17 @@
           "pct": null,
           "label": "C# 采集运行中"
         },
-        "source": "process:22996",
-        "updatedAt": "2026-12-23T05:47:15.135Z",
-        "mtimeMs": 1798004835135,
+        "source": "process:19220",
+        "updatedAt": "2026-12-23T05:55:47.807Z",
+        "mtimeMs": 1798005347807,
         "pids": [
-          22996
+          19220
         ]
       }
     ],
     "mainTaskKind": "experiment",
-    "mainTaskId": "exp:v85:training/v85/logs/gate-v85-value-score-276.log",
-    "activeCount": 3,
+    "mainTaskId": "exp:v85:training/v85/logs/gate-v85-value-outcome-score-276.log",
+    "activeCount": 2,
     "queued": false,
     "queuedState": "running"
   },
@@ -187,7 +157,7 @@
       "running": false,
       "result": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0",
       "plain": "把 C# 引擎里“复制后误改旧状态”的二层写时复制（COW）问题修好：现在 64 套牌打开状态复用能跑到 66.11 条决策/秒（不复用 61.27），而且两者轨迹逐字节一致（diff=0），不变量检查 39 万次全过。牌池也精确对齐：共 281 套牌 → 67 套只当考卷、214 套用于训练，不串卷。还跑通了“C# 采集对局 → 训练分片”的闭环（8 局 679 决策、0 失败、隐藏手牌字段 0）。下一步就是正在跑的 v8.5：用 C# 采 200k 条 ExIt 决策。",
-      "detail": "opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（276 / 276） + v8.5 · 策略头训练（第 4359 步）。",
+      "detail": "opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（48 / 276）。",
       "metrics": {
         "reuseDps": 66.11,
         "noReuseDps": 61.27,
@@ -242,7 +212,7 @@
       "tone": "green",
       "result": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0",
       "plain": "把慢的 JS 采集管线换成本地 C# 引擎：每秒能记约 78 条决策，比之前 JS 管线（约 65–69 条/秒）更快；决策与观测和旧管线逐字节一致（diff=0），已部署到生产目录，等 v8.4 接入采集。",
-      "detail": "opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（276 / 276） + v8.5 · 策略头训练（第 4359 步）。",
+      "detail": "opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（48 / 276）。",
       "deployed": true,
       "elapsedSec": 8.08,
       "decisions": 627,
@@ -256,29 +226,29 @@
       "docsAt": "2026-12-23T04:43:14.314Z",
       "readmeAt": "2026-12-23T04:43:13.262Z",
       "running": false,
-      "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 22996）"
+      "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 19220）"
     },
     "v85State": "running",
     "v84ReportAt": "2026-12-23T02:40:55.828Z",
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T04:43:14.314Z",
-    "updatedAt": "2026-12-23T05:50:45.518Z"
+    "updatedAt": "2026-12-23T05:57:55.136Z"
   },
   "v84Status": {
     "version": "v8.4",
     "state": "running",
     "stateText": "v8.4 实验训练中：C# 高速采集",
-    "detail": "活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 22996）",
+    "detail": "活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 19220）",
     "activeCount": 1,
     "errorCount": 0,
     "activeTasks": [
       {
-        "id": "proc:v82:csharp:22996",
+        "id": "proc:v82:csharp:19220",
         "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
         "phase": "process",
         "running": true,
-        "phaseText": "C# 进程运行中：HsSim.exe PID 22996",
-        "source": "process:22996",
+        "phaseText": "C# 进程运行中：HsSim.exe PID 19220",
+        "source": "process:19220",
         "progress": {
           "kind": "count",
           "done": null,
@@ -287,7 +257,7 @@
           "label": "C# 采集运行中"
         },
         "pids": [
-          22996
+          19220
         ]
       }
     ],
@@ -345,53 +315,35 @@
         "plan": "用 C# v82collect 接入采集；修复二层惰性克隆泄漏后打开跨决策复用",
         "from": "v8.2 opt3：8 局 627 决策 8.08s ≈77.6 决策/s，0 失败；已部署待接入",
         "state": "running",
-        "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 22996）"
+        "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 19220）"
       }
     ],
-    "updatedAt": "2026-12-23T05:50:45.514Z"
+    "updatedAt": "2026-12-23T05:57:55.133Z"
   },
   "v85Status": {
     "version": "v8.5",
     "state": "running",
-    "stateText": "v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（276 / 276） + v8.5 · 策略头训练（第 4359 步）",
-    "detail": "v8.5 · 276 局 score 门禁（SUMMARY gate-v85-value-score scorePass=false promotionCandidate=false）；v8.5 · 策略头训练（saved training\\v85\\weights\\weights-strategy-v85.pt bestStep=0 top1 0.6953 -> 0.6）",
-    "runningCount": 2,
+    "stateText": "v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（48 / 276）",
+    "detail": "v8.5 · 276 局 score 门禁（v78/score 48/276 W35D0L13 fails=0 bridgeErr=0 leak=0 2.21g/s el=22s）",
+    "runningCount": 1,
     "errorCount": 0,
     "activeTasks": [
       {
-        "id": "exp:v85:training/v85/logs/gate-v85-value-score-276.log",
+        "id": "exp:v85:training/v85/logs/gate-v85-value-outcome-score-276.log",
         "title": "v8.5 · 276 局 score 门禁",
         "phase": "log",
         "running": true,
-        "phaseText": "SUMMARY gate-v85-value-score scorePass=false promotionCandidate=false",
-        "source": "training/v85/logs/gate-v85-value-score-276.log",
+        "phaseText": "v78/score 48/276 W35D0L13 fails=0 bridgeErr=0 leak=0 2.21g/s el=22s",
+        "source": "training/v85/logs/gate-v85-value-outcome-score-276.log",
         "progress": {
           "kind": "count",
-          "done": 276,
+          "done": 48,
           "total": 276,
-          "pct": 1,
-          "label": "276 / 276"
+          "pct": 0.1739,
+          "label": "48 / 276"
         },
         "pids": [
-          7432
-        ]
-      },
-      {
-        "id": "exp:v85:training/v85/logs/train-strategy-v85.log",
-        "title": "v8.5 · 策略头训练",
-        "phase": "log",
-        "running": true,
-        "phaseText": "saved training\\v85\\weights\\weights-strategy-v85.pt bestStep=0 top1 0.6953 -> 0.6953 delta=0.0 changed=0 el=389.2s",
-        "source": "training/v85/logs/train-strategy-v85.log",
-        "progress": {
-          "kind": "step",
-          "done": 4359,
-          "total": null,
-          "pct": null,
-          "label": "第 4359 步"
-        },
-        "pids": [
-          7432
+          10828
         ]
       }
     ],
@@ -472,8 +424,8 @@
         "title": "策略头训练",
         "plan": "低学习率 + anchor 约束只训默认 ExIt 头，val Exit top1 不降早停；产出候选后进入 276 局 score 门禁",
         "from": "v8.4 修漂移结论：单靠低 lr + EMA 默认头仍下降，已改为依赖新采集数据训练",
-        "state": "running",
-        "note": "v8.5 · 策略头训练 第 4359 步（saved training\\v85\\weights\\weights-strategy-v85.pt bestStep=0 top1 0.6953 -> 0.6）"
+        "state": "done",
+        "note": "策略头训练完成：val Exit top1 69.5% → 69.5%（Δ +0.00pp），bestStep 0，改动张量 0 个，默认头更新=否；耗时 389.2s；是否晋级以 276 局 score 门禁为准"
       },
       {
         "key": "gate",
@@ -481,24 +433,24 @@
         "plan": "同种子换边配对 vs V78；净胜差 95% 可信区间下限 > 0 且 0 失败 / 0 桥错 / 0 泄漏才算过，过了才允许切默认",
         "from": "v8.4 adapter EMA：配对 -1.09pp CI [-2.54, 0.00] 未过；V78 仍为默认",
         "state": "running",
-        "note": "v8.5 · 276 局 score 门禁 276 / 276（SUMMARY gate-v85-value-score scorePass=false promotionCandidate=false）"
+        "note": "v8.5 · 276 局 score 门禁 48 / 276（v78/score 48/276 W35D0L13 fails=0 bridgeErr=0 leak=0 2.21g/s el=22s）"
       }
     ],
     "signals": [
+      "training/v85/logs/gate-v85-value-outcome-score-276.log",
+      "training/v85/logs/train-strategy-v85-lr2e6.log",
+      "training/v85/reports/train-strategy-v85-lr2e6.json",
+      "training/v85/weights/weights-strategy-v85-lr2e6.pt",
+      "training/v85/logs/train-value-outcome-v85.log",
+      "training/v85/reports/train-value-outcome-v85.json",
+      "training/v85/weights/weights-value-outcome-v85.pt",
+      "training/v85/reports/adapt-ledger-v85.jsonl",
+      "training/v85/reports/verify-v85.json",
       "training/v85/logs/gate-v85-value-score-276.log",
       "training/v85/eval/gate-v85-value-score-276.json",
       "training/v85/logs/train-strategy-v85.log",
       "training/v85/reports/train-strategy-v85.json",
-      "training/v85/weights/weights-strategy-v85.pt",
-      "training/v85/logs/train-value-v85.log",
-      "training/v85/reports/train-value-v85.json",
-      "training/v85/weights/weights-value-v85.pt",
-      "training/v85/logs/build-shard-v85-exit-200k.log",
-      "training/v85/exit/shard-v85-exit-200k.json",
-      "training/v85/exit/shard-v85-exit-200k.npz",
-      "training/v85/exit/collect-v85-exit-200k.json",
-      "training/v85/exit/traj-v85-exit-200k.jsonl",
-      "training/v85/reports/verify-v85.json"
+      "training/v85/weights/weights-strategy-v85.pt"
     ],
     "checked": [
       "training/v85",
@@ -510,7 +462,7 @@
       "docs/v85*",
       "相关 HsSim / node / python 进程"
     ],
-    "updatedAt": "2026-12-23T05:50:45.516Z"
+    "updatedAt": "2026-12-23T05:57:55.134Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -1051,7 +1003,7 @@
       "title": "v8.5：C# 200k ExIt 采集 → Value / 策略训练 → 276 局门禁",
       "desc": "用修好 COW 的 C# 引擎采 200k 条真实决策，训练价值头与默认策略头，过门禁才允许切默认",
       "ok": false,
-      "value": "v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（276 / 276） + v8.5 · 策略头训练（第 4359 步）",
+      "value": "v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（48 / 276）",
       "tone": "violet"
     },
     {
@@ -1233,7 +1185,7 @@
     {
       "when": "12-23",
       "title": "v8.5 进行中：Value / 策略训练 / 门禁",
-      "desc": "v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（276 / 276） + v8.5 · 策略头训练（第 4359 步）。v8.5 · 276 局 score 门禁（SUMMARY gate-v85-value-score scorePass=false promotionCandidate=false）；v8.5 · 策略头训练（saved training\\v85\\weights\\weights-strategy-v85.pt bestStep=0 top1 0.6953 -> 0.6）",
+      "desc": "v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（48 / 276）。v8.5 · 276 局 score 门禁（v78/score 48/276 W35D0L13 fails=0 bridgeErr=0 leak=0 2.21g/s el=22s）",
       "tone": "blue",
       "live": true
     },
@@ -1754,17 +1706,17 @@
       },
       {
         "k": "引擎 opt4",
-        "v": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0 ｜ opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（276 / 276） + v8.5 · 策略头训练（第 4359 步）。"
+        "v": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0 ｜ opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（48 / 276）。"
       }
     ],
     "v85Rows": [
       {
         "k": "v8.5 状态",
-        "v": "v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（276 / 276） + v8.5 · 策略头训练（第 4359 步） · v8.5 · 276 局 score 门禁（SUMMARY gate-v85-value-score scorePass=false promotionCandidate=false）；v8.5 · 策略头训练（saved training\\v85\\weights\\weights-strategy-v85.pt bestStep=0 top1 0.6953 -> 0.6）"
+        "v": "v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（48 / 276） · v8.5 · 276 局 score 门禁（v78/score 48/276 W35D0L13 fails=0 bridgeErr=0 leak=0 2.21g/s el=22s）"
       },
       {
         "k": "v8.5 自动探测范围",
-        "v": "training/v85 / training/v85/logs / training/v85/exit/collect-v85-exit-200k.json / training/v85/reports / training/v85/eval / scripts/v85* / docs/v85* / 相关 HsSim / node / python 进程；已检测到文件：training/v85/logs/gate-v85-value-score-276.log、training/v85/eval/gate-v85-value-score-276.json、training/v85/logs/train-strategy-v85.log、training/v85/reports/train-strategy-v85.json、training/v85/weights/weights-strategy-v85.pt、training/v85/logs/train-value-v85.log、training/v85/reports/train-value-v85.json、training/v85/weights/weights-value-v85.pt"
+        "v": "training/v85 / training/v85/logs / training/v85/exit/collect-v85-exit-200k.json / training/v85/reports / training/v85/eval / scripts/v85* / docs/v85* / 相关 HsSim / node / python 进程；已检测到文件：training/v85/logs/gate-v85-value-outcome-score-276.log、training/v85/logs/train-strategy-v85-lr2e6.log、training/v85/reports/train-strategy-v85-lr2e6.json、training/v85/weights/weights-strategy-v85-lr2e6.pt、training/v85/logs/train-value-outcome-v85.log、training/v85/reports/train-value-outcome-v85.json、training/v85/weights/weights-value-outcome-v85.pt、training/v85/reports/adapt-ledger-v85.jsonl"
       },
       {
         "k": "v8.5 C# 200k ExIt 数据采集 [done]",
@@ -1779,12 +1731,12 @@
         "v": "Value 价值头训练完成：val vBCE 0.6317 → 0.5357（Δ -0.0960），Brier 0.1168→0.0971；策略头未改=是；bestEpoch 4；耗时 158.1s ｜ 做法：用 v85 200k ExIt 数据只微调价值头（冻结骨干与默认策略），看胜率预测误差 vBCE 是否下降 ｜ 依据：v8.4 已完成：不计入默认策略门禁；训练结果以 reports/train-value-v85.json 为准"
       },
       {
-        "k": "v8.5 策略头训练 [running]",
-        "v": "v8.5 · 策略头训练 第 4359 步（saved training\\v85\\weights\\weights-strategy-v85.pt bestStep=0 top1 0.6953 -> 0.6） ｜ 做法：低学习率 + anchor 约束只训默认 ExIt 头，val Exit top1 不降早停；产出候选后进入 276 局 score 门禁 ｜ 依据：v8.4 修漂移结论：单靠低 lr + EMA 默认头仍下降，已改为依赖新采集数据训练"
+        "k": "v8.5 策略头训练 [done]",
+        "v": "策略头训练完成：val Exit top1 69.5% → 69.5%（Δ +0.00pp），bestStep 0，改动张量 0 个，默认头更新=否；耗时 389.2s；是否晋级以 276 局 score 门禁为准 ｜ 做法：低学习率 + anchor 约束只训默认 ExIt 头，val Exit top1 不降早停；产出候选后进入 276 局 score 门禁 ｜ 依据：v8.4 修漂移结论：单靠低 lr + EMA 默认头仍下降，已改为依赖新采集数据训练"
       },
       {
         "k": "v8.5 276 局 score 门禁 [running]",
-        "v": "v8.5 · 276 局 score 门禁 276 / 276（SUMMARY gate-v85-value-score scorePass=false promotionCandidate=false） ｜ 做法：同种子换边配对 vs V78；净胜差 95% 可信区间下限 > 0 且 0 失败 / 0 桥错 / 0 泄漏才算过，过了才允许切默认 ｜ 依据：v8.4 adapter EMA：配对 -1.09pp CI [-2.54, 0.00] 未过；V78 仍为默认"
+        "v": "v8.5 · 276 局 score 门禁 48 / 276（v78/score 48/276 W35D0L13 fails=0 bridgeErr=0 leak=0 2.21g/s el=22s） ｜ 做法：同种子换边配对 vs V78；净胜差 95% 可信区间下限 > 0 且 0 失败 / 0 桥错 / 0 泄漏才算过，过了才允许切默认 ｜ 依据：v8.4 adapter EMA：配对 -1.09pp CI [-2.54, 0.00] 未过；V78 仍为默认"
       },
       {
         "k": "v8.5 采集明细",
@@ -1794,7 +1746,7 @@
     "csharpRows": [
       {
         "k": "C# 引擎 opt4 / v82collect（FasterStone 移植）",
-        "v": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0；opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（276 / 276） + v8.5 · 策略头训练（第 4359 步）。"
+        "v": "修好二层 COW：单元 1037 项全过、等价矩阵 8/8 全部一致、64 套牌开状态复用 66.11 决策/s（不复用 61.27，轨迹 diff=0）；牌池精确对齐 281 / eval67 / train214；C# 采集闭环 8 局 679 决策 16.841 秒 40.32 决策/s，0 失败、隐藏手牌字段 0；opt4 位于 .tmp/hssim-v82/opt4，已部署到生产 .tmp/hssim-v74 与 training/v82/fasterstone-port/bin（备份 .tmp/hssim-v74-opt3）；构建 patch 22 文件、0 错、clean fuzz 通过；unit_opt4 1037 项 / unit_prod 991 项通过；COW games 4 局 8 adopt / 60 roll 步、101 样本 mismatches=0；fuzz 6 局失败 0；32 套牌复用 69.93 决策/s vs 不复用 66.83（轨迹 diff=0）；64 套牌 64 局 4715 决策 71.323s，reuse 66.11 vs noReuse 61.27 决策/s，invariantChecks 391977，chosenRaw 已改序列化搜索前 acts[chosenIndex]（未复用路径 3 行差异修复）；等价矩阵覆盖 classic/modern/core-reprints × greedy/score/mcts/v74sample，全部 diff=0；采集闭环 smoke：invariantChecks 57760、visitArgmaxEqChosen 0.9971、priorArgmaxEqChosen 0.676、vTargetMean 0.4917、outcomeMean 0.5052；pool alignment：evalIdsMatch67=true、selected64MatchJsTrainDecks64=true、evalLeak=false；JS vs C# 8 局：JS 63.02 决策/s（简化规则），C# 42.02 决策/s（完整 SabberStone 规则）；v85 采集：v8.5 训练中：C# 200k 采集已完成（218,946 决策 / 2875 局 / 74.63 决策/s / 5 失败 / 泄漏 0） + v8.5 · 276 局 score 门禁（48 / 276）。"
       }
     ]
   }
