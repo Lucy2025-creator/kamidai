@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v84/1",
-  "generatedAt": "2026-12-23T02:27:59.655Z",
-  "serverNowMs": 1797992879655,
+  "generatedAt": "2026-12-23T02:33:08.556Z",
+  "serverNowMs": 1797993188556,
   "phase": "v8.4 · 修漂移 / 信念搜索 / 卡牌表征 / C# 高速采集",
-  "headline": "正在跑：v8.4 新一轮实验 —— 信念搜索（校准后验 72 / 276） + v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）（共 2 个活跃任务）；V78 仍是默认。",
+  "headline": "正在跑：v8.4 新一轮实验 —— 信念搜索（校准后验 264 / 276） + v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）（共 2 个活跃任务）；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -14,36 +14,6 @@
   "live": {
     "tasks": [
       {
-        "id": "exp:v84:training/v84/logs/gate-v84-adapter-ema-score.out.log",
-        "kind": "experiment",
-        "version": "v84",
-        "key": "gate",
-        "running": true,
-        "phase": "log",
-        "title": "v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）",
-        "subtitle": "自动读取日志：training/v84/logs/gate-v84-adapter-ema-score.out.log · 进程 PID 7092",
-        "phaseText": "v78/score 60/276 W37D0L23 fails=0 bridgeErr=0 leak=0 1.60g/s el=37s",
-        "logTail": [
-          "v78/score 24/276 W19D0L5 fails=0 bridgeErr=0 leak=0 1.84g/s el=13s",
-          "v78/score 36/276 W25D0L11 fails=0 bridgeErr=0 leak=0 1.65g/s el=22s",
-          "v78/score 48/276 W31D0L17 fails=0 bridgeErr=0 leak=0 1.58g/s el=30s",
-          "v78/score 60/276 W37D0L23 fails=0 bridgeErr=0 leak=0 1.60g/s el=37s"
-        ],
-        "progress": {
-          "kind": "count",
-          "done": 60,
-          "total": 276,
-          "pct": 0.2174,
-          "label": "60 / 276"
-        },
-        "source": "training/v84/logs/gate-v84-adapter-ema-score.out.log",
-        "updatedAt": "2026-12-23T02:27:57.375Z",
-        "mtimeMs": 1797992877375.9038,
-        "pids": [
-          7092
-        ]
-      },
-      {
         "id": "exp:v84:training/v84/logs/belief-calibrated-k24-276.out.log",
         "kind": "experiment",
         "version": "v84",
@@ -52,30 +22,60 @@
         "phase": "log",
         "title": "v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
         "subtitle": "自动读取日志：training/v84/logs/belief-calibrated-k24-276.out.log · 进程 PID 20528",
-        "phaseText": "map/score K=4 map 72/276 W55D0L17 fails=0 bridgeErr=0 leak=0 0.78g/s el=92s",
+        "phaseText": "map/score K=4 map 264/276 W175D0L89 fails=0 bridgeErr=0 leak=0 0.62g/s el=426s",
         "logTail": [
-          "=== opp=score K=4 MAP vs POST ===",
-          "map/score K=4 map 24/276 W23D0L1 fails=0 bridgeErr=0 leak=0 0.98g/s el=25s",
-          "map/score K=4 map 48/276 W37D0L11 fails=0 bridgeErr=0 leak=0 0.88g/s el=55s",
-          "map/score K=4 map 72/276 W55D0L17 fails=0 bridgeErr=0 leak=0 0.78g/s el=92s"
+          "map/score K=4 map 192/276 W132D0L60 fails=0 bridgeErr=0 leak=0 0.68g/s el=284s",
+          "map/score K=4 map 216/276 W144D0L72 fails=0 bridgeErr=0 leak=0 0.63g/s el=340s",
+          "map/score K=4 map 240/276 W163D0L77 fails=0 bridgeErr=0 leak=0 0.63g/s el=381s",
+          "map/score K=4 map 264/276 W175D0L89 fails=0 bridgeErr=0 leak=0 0.62g/s el=426s"
         ],
         "progress": {
           "kind": "count",
-          "done": 72,
+          "done": 264,
           "total": 276,
-          "pct": 0.2609,
-          "label": "72 / 276"
+          "pct": 0.9565,
+          "label": "264 / 276"
         },
         "source": "training/v84/logs/belief-calibrated-k24-276.out.log",
-        "updatedAt": "2026-12-23T02:27:33.856Z",
-        "mtimeMs": 1797992853856.5225,
+        "updatedAt": "2026-12-23T02:33:07.939Z",
+        "mtimeMs": 1797993187939.9395,
         "pids": [
           20528
+        ]
+      },
+      {
+        "id": "exp:v84:training/v84/logs/gate-v84-adapter-ema-score.out.log",
+        "kind": "experiment",
+        "version": "v84",
+        "key": "gate",
+        "running": true,
+        "phase": "log",
+        "title": "v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）",
+        "subtitle": "自动读取日志：training/v84/logs/gate-v84-adapter-ema-score.out.log · 进程 PID 7092",
+        "phaseText": "cand/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 1.75g/s el=137s",
+        "logTail": [
+          "cand/score 204/276 W124D0L80 fails=0 bridgeErr=0 leak=0 1.75g/s el=117s",
+          "cand/score 216/276 W127D0L89 fails=0 bridgeErr=0 leak=0 1.75g/s el=124s",
+          "cand/score 228/276 W138D0L90 fails=0 bridgeErr=0 leak=0 1.74g/s el=131s",
+          "cand/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 1.75g/s el=137s"
+        ],
+        "progress": {
+          "kind": "count",
+          "done": 240,
+          "total": 276,
+          "pct": 0.8696,
+          "label": "240 / 276"
+        },
+        "source": "training/v84/logs/gate-v84-adapter-ema-score.out.log",
+        "updatedAt": "2026-12-23T02:33:02.726Z",
+        "mtimeMs": 1797993182726.4458,
+        "pids": [
+          7092
         ]
       }
     ],
     "mainTaskKind": "experiment",
-    "mainTaskId": "exp:v84:training/v84/logs/gate-v84-adapter-ema-score.out.log",
+    "mainTaskId": "exp:v84:training/v84/logs/belief-calibrated-k24-276.out.log",
     "activeCount": 2,
     "queued": false,
     "queuedState": "running"
@@ -173,57 +173,57 @@
     },
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T02:07:39.819Z",
-    "updatedAt": "2026-12-23T02:27:59.745Z"
+    "updatedAt": "2026-12-23T02:33:08.583Z"
   },
   "v84Status": {
     "version": "v8.4",
     "state": "running",
-    "stateText": "v8.4 实验训练中：信念搜索（72 / 276） + 276 局门禁验证（60 / 276）",
-    "detail": "活跃任务 2 个：v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）（v78/score 60/276 W37D0L23 fails=0 bridgeErr=0 leak=0 1.60g/s el=37s）；v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（map/score K=4 map 72/276 W55D0L17 fails=0 bridgeErr=0 leak=0 0.78g/s el=92s）",
+    "stateText": "v8.4 实验训练中：信念搜索（264 / 276） + 276 局门禁验证（240 / 276）",
+    "detail": "活跃任务 2 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（map/score K=4 map 264/276 W175D0L89 fails=0 bridgeErr=0 leak=0 0.62g/s el=4）；v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）（cand/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 1.75g/s el=137s）",
     "activeCount": 2,
     "errorCount": 0,
     "activeTasks": [
-      {
-        "id": "exp:v84:training/v84/logs/gate-v84-adapter-ema-score.out.log",
-        "title": "v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）",
-        "phase": "log",
-        "running": true,
-        "phaseText": "v78/score 60/276 W37D0L23 fails=0 bridgeErr=0 leak=0 1.60g/s el=37s",
-        "source": "training/v84/logs/gate-v84-adapter-ema-score.out.log",
-        "progress": {
-          "kind": "count",
-          "done": 60,
-          "total": 276,
-          "pct": 0.2174,
-          "label": "60 / 276"
-        },
-        "pids": [
-          7092
-        ]
-      },
       {
         "id": "exp:v84:training/v84/logs/belief-calibrated-k24-276.out.log",
         "title": "v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
         "phase": "log",
         "running": true,
-        "phaseText": "map/score K=4 map 72/276 W55D0L17 fails=0 bridgeErr=0 leak=0 0.78g/s el=92s",
+        "phaseText": "map/score K=4 map 264/276 W175D0L89 fails=0 bridgeErr=0 leak=0 0.62g/s el=426s",
         "source": "training/v84/logs/belief-calibrated-k24-276.out.log",
         "progress": {
           "kind": "count",
-          "done": 72,
+          "done": 264,
           "total": 276,
-          "pct": 0.2609,
-          "label": "72 / 276"
+          "pct": 0.9565,
+          "label": "264 / 276"
         },
         "pids": [
           20528
+        ]
+      },
+      {
+        "id": "exp:v84:training/v84/logs/gate-v84-adapter-ema-score.out.log",
+        "title": "v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）",
+        "phase": "log",
+        "running": true,
+        "phaseText": "cand/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 1.75g/s el=137s",
+        "source": "training/v84/logs/gate-v84-adapter-ema-score.out.log",
+        "progress": {
+          "kind": "count",
+          "done": 240,
+          "total": 276,
+          "pct": 0.8696,
+          "label": "240 / 276"
+        },
+        "pids": [
+          7092
         ]
       }
     ],
     "errorTasks": [],
     "signals": [
-      "training/v84/logs/gate-v84-adapter-ema-score.out.log",
       "training/v84/logs/belief-calibrated-k24-276.out.log",
+      "training/v84/logs/gate-v84-adapter-ema-score.out.log",
       "training/v84/logs/verify-adapter-lr1e5.out.log",
       "training/v84/reports/verify-v84-adapter-lr1e5.json",
       "training/v84/logs/adapter-ema-lr3e5.out.log",
@@ -258,7 +258,7 @@
         "plan": "校准温度/先验、融合 deck_head；在 leafRoll=1 的 2-ply 搜索重测 K=2/4",
         "from": "v8.3：后验 Top1≈0.68 / Top3≈0.84，但 1-ply 下暂无收益",
         "state": "running",
-        "note": "K=4 MAP 72/276 局（W55 / D0 / L17，0 失败 / 0 桥错 / 0 泄漏）"
+        "note": "K=4 MAP 264/276 局（W175 / D0 / L89，0 失败 / 0 桥错 / 0 泄漏）"
       },
       {
         "key": "cards",
@@ -277,7 +277,7 @@
         "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T02:27:59.735Z"
+    "updatedAt": "2026-12-23T02:33:08.580Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -810,7 +810,7 @@
       "title": "v8.4 新一轮实验：修漂移 / 信念搜索 2-ply / 卡牌表征 / C# 高速采集",
       "desc": "默认出牌头不降 + 后验校准 2-ply + 更强卡牌/牌组表征 + C# 采集接入",
       "ok": false,
-      "value": "v8.4 实验训练中：信念搜索（72 / 276） + 276 局门禁验证（60 / 276） · v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）",
+      "value": "v8.4 实验训练中：信念搜索（264 / 276） + 276 局门禁验证（240 / 276） · v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
       "tone": "blue"
     },
     {
@@ -967,7 +967,7 @@
     {
       "when": "12-23",
       "title": "v8.4 实验训练中：修漂移 / 信念搜索 2-ply / 卡牌表征 / C# 高速采集",
-      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 实验训练中：信念搜索（72 / 276） + 276 局门禁验证（60 / 276）。活跃任务 2 个：v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）（v78/score 60/276 W37D0L23 fails=0 bridgeErr=0 leak=0 1.60g/s el=37s）；v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（map/score K=4 map 72/276 W55D0L17 fails=0 bridgeErr=0 leak=0 0.78g/s el=92s）",
+      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 实验训练中：信念搜索（264 / 276） + 276 局门禁验证（240 / 276）。活跃任务 2 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（map/score K=4 map 264/276 W175D0L89 fails=0 bridgeErr=0 leak=0 0.62g/s el=4）；v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）（cand/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 1.75g/s el=137s）",
       "tone": "blue",
       "live": true
     },
@@ -1465,11 +1465,11 @@
     "v84Rows": [
       {
         "k": "v8.4 状态",
-        "v": "v8.4 实验训练中：信念搜索（72 / 276） + 276 局门禁验证（60 / 276） · 活跃任务 2 个：v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）（v78/score 60/276 W37D0L23 fails=0 bridgeErr=0 leak=0 1.60g/s el=37s）；v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（map/score K=4 map 72/276 W55D0L17 fails=0 bridgeErr=0 leak=0 0.78g/s el=92s）"
+        "v": "v8.4 实验训练中：信念搜索（264 / 276） + 276 局门禁验证（240 / 276） · 活跃任务 2 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（map/score K=4 map 264/276 W175D0L89 fails=0 bridgeErr=0 leak=0 0.62g/s el=4）；v8.4 · 276 局 score 门禁 · adapter EMA（lr1e5）（cand/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 1.75g/s el=137s）"
       },
       {
         "k": "自动探测范围",
-        "v": "training/v83/logs / training/v84/logs / scripts/v84* / docs/v84* / 相关进程（node / python / dotnet / HsSim）；已检测到文件：training/v84/logs/gate-v84-adapter-ema-score.out.log、training/v84/logs/belief-calibrated-k24-276.out.log、training/v84/logs/verify-adapter-lr1e5.out.log、training/v84/reports/verify-v84-adapter-lr1e5.json、training/v84/logs/adapter-ema-lr3e5.out.log、training/v84/reports/adapter-ema-lr3e5.json、training/v84/weights/weights-adapter-ema-v84-lr3e5.pt、training/v84/logs/adapter-ema-lr1e5.out.log、training/v84/reports/adapter-ema-lr1e5.json、training/v84/weights/weights-adapter-ema-v84-lr1e5.pt、training/v84/logs/card-rep-v84.out.log、training/v84/cards/card-rep-report-v84.json"
+        "v": "training/v83/logs / training/v84/logs / scripts/v84* / docs/v84* / 相关进程（node / python / dotnet / HsSim）；已检测到文件：training/v84/logs/belief-calibrated-k24-276.out.log、training/v84/logs/gate-v84-adapter-ema-score.out.log、training/v84/logs/verify-adapter-lr1e5.out.log、training/v84/reports/verify-v84-adapter-lr1e5.json、training/v84/logs/adapter-ema-lr3e5.out.log、training/v84/reports/adapter-ema-lr3e5.json、training/v84/weights/weights-adapter-ema-v84-lr3e5.pt、training/v84/logs/adapter-ema-lr1e5.out.log、training/v84/reports/adapter-ema-lr1e5.json、training/v84/weights/weights-adapter-ema-v84-lr1e5.pt、training/v84/logs/card-rep-v84.out.log、training/v84/cards/card-rep-report-v84.json"
       },
       {
         "k": "v8.4 修漂移：默认出牌头不降 [done]",
