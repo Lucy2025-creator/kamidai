@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v87/1",
-  "generatedAt": "2026-12-23T12:42:08.869Z",
-  "serverNowMs": 1798029728869,
+  "generatedAt": "2026-12-23T12:48:27.861Z",
+  "serverNowMs": 1798030107861,
   "phase": "v8.6 完成（1M ExIt 采集 + Value/搜索门禁未晋级，V78 仍默认）→ v8.7 进行中：补采缺口 23 套牌组 · 1M Value/策略训练 · 独立新种子 276 局复核",
-  "headline": "正在跑：v8.7 —— v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 13000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 18500 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（运行中 · 等待首行输出）；独立新种子 997501 复核 mix75 门禁已完成：候选 173-103（62.68%） vs V78 161-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.6 1M ExIt 采集已完成：1,000,067 行入片 / 1,000,303 决策 / 14,990 局 / 唯一牌组 191 / 0 失败 0 桥错 0 泄漏 / badJson=0 / 约 3h18m（214 槽位有 23 套重复，v8.7 正补采缺口 23 套）；Value 变体门禁未过（最强 mix75：V78 60.14% vs 候选 64.49%，+4.35pp CI [0.00,8.70] 下界未>0）、搜索扫描未晋级；V78 仍是默认。",
+  "headline": "正在跑：v8.7 —— v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 19000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（训练中 · 初始化完成，等待首个 step 行） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 20019 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690）；独立新种子 997501 复核 mix75 门禁已完成：候选 173-103（62.68%） vs V78 161-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.6 1M ExIt 采集已完成：1,000,067 行入片 / 1,000,303 决策 / 14,990 局 / 唯一牌组 191 / 0 失败 0 桥错 0 泄漏 / badJson=0 / 约 3h18m（214 槽位有 23 套重复，v8.7 正补采缺口 23 套）；Value 变体门禁未过（最强 mix75：V78 60.14% vs 候选 64.49%，+4.35pp CI [0.00,8.70] 下界未>0）、搜索扫描未晋级；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -23,17 +23,39 @@
         "subtitle": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log",
         "progress": {
           "kind": "step",
-          "done": 13000,
+          "done": 19000,
           "total": null,
           "pct": null,
-          "label": "第 13000 步"
+          "label": "第 19000 步"
         },
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s",
         "source": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869,
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861,
         "pids": [
-          2812
+          24604
+        ],
+        "logTail": []
+      },
+      {
+        "id": "v87q:policy:train-policy-v87-1m-lr3e6-r50-freezeenccard",
+        "kind": "experiment",
+        "running": true,
+        "version": "v87",
+        "key": "policy",
+        "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m",
+        "subtitle": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "训练中 · 初始化完成，等待首个 step 行"
+        },
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}",
+        "source": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log",
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861,
+        "pids": [
+          24604
         ],
         "logTail": []
       },
@@ -47,17 +69,17 @@
         "subtitle": "training/v86/logs/train-policy-v86-1m.log",
         "progress": {
           "kind": "step",
-          "done": 18500,
+          "done": 20019,
           "total": null,
           "pct": null,
-          "label": "第 18500 步"
+          "label": "第 20019 步"
         },
-        "phaseText": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s",
+        "phaseText": "运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s",
         "source": "training/v86/logs/train-policy-v86-1m.log",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869,
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861,
         "pids": [
-          2812
+          24604
         ],
         "logTail": []
       },
@@ -76,12 +98,12 @@
           "pct": 1,
           "label": "32 / 32"
         },
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me",
         "source": "training/v87/logs/opt6-single-b1.log",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869,
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861,
         "pids": [
-          2812
+          24604
         ],
         "logTail": []
       },
@@ -100,12 +122,12 @@
           "pct": 1,
           "label": "32 / 32"
         },
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
         "source": "training/v87/logs/opt6-pool4-b1.log",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869,
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861,
         "pids": [
-          2812
+          24604
         ],
         "logTail": []
       },
@@ -124,12 +146,12 @@
           "pct": 1,
           "label": "32 / 32"
         },
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
         "source": "training/v87/logs/opt6-pool4-b0.log",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869,
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861,
         "pids": [
-          2812
+          24604
         ],
         "logTail": []
       },
@@ -148,12 +170,12 @@
           "pct": 1,
           "label": "32 / 32"
         },
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me",
         "source": "training/v87/logs/opt6-ref.log",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869,
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861,
         "pids": [
-          2812
+          24604
         ],
         "logTail": []
       },
@@ -172,34 +194,12 @@
           "pct": 1,
           "label": "690 / 690"
         },
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}",
         "source": "training/v87/logs/collect-js-missing23.log",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869,
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861,
         "pids": [
-          2812
-        ],
-        "logTail": []
-      },
-      {
-        "id": "v87q:policy:train-policy-v87-1m-lr3e6-r50-freezeenccard",
-        "kind": "experiment",
-        "running": true,
-        "version": "v87",
-        "key": "policy",
-        "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m",
-        "subtitle": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log",
-        "progress": {
-          "kind": "indeterminate",
-          "pct": null,
-          "label": "运行中 · 等待首行输出"
-        },
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64",
-        "source": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869,
-        "pids": [
-          2812
+          24604
         ],
         "logTail": []
       }
@@ -383,9 +383,9 @@
         "tone": "blue",
         "verdict": "🔵 v8.7 进行中",
         "title": "v8.7：补采缺口 23 套牌组 + 用 1M 分片训练 Value/策略 + 独立新种子复核",
-        "result": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 13000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 18500 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（运行中 · 等待首行输出）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.6 1M 分片已就绪（1,000,067 行入片 / 191 唯一牌组）",
+        "result": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 19000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（训练中 · 初始化完成，等待首个 step 行） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 20019 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.6 1M 分片已就绪（1,000,067 行入片 / 191 唯一牌组）",
         "plain": "v8.6 的 1M 数据已经齐了：1,000,303 条决策、14,990 局，但 214 槽位里有 23 套重复，所以实际只覆盖 191 套唯一牌组。v8.7 先补采缺的 23 套，再用这批 1M 分片训练 Value 和策略头；同时用独立新种子复核 mix75 等候选，只有门禁严格过了才会替换 V78。",
-        "detail": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log；已观测 v8.7 候选任务：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m[running]：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m[running]：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me ｜ v8.7 · 补采缺口 23 套牌组 · missing[running]：运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8} ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · 1m[running]：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64 ｜ v8.7 · 独立新种子复核门禁（276 局 score） · value[done]：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核 · vtarget[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/train-value-v87-vtarget-1m.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核[done]：训练结果已产出（training/v87/exit/shard-v87-js-missing23.json） · 日志：training/v87/logs/build-v87-js-missing23.log ｜ v8.7 · 独立新种子复核门禁（276 局 score） · value[done]：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-mix75-score-276-s996501.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/merge-value-heads-v87.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核 · mix75[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/train-value-v87-mix75-1m.log ｜ v8.7 · 独立新种子复核门禁（276 局 score） · mix75[done]：276 局 score 门禁：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-mix75-score-276-s996501.json） · 日志：training/v87/logs/gate-mix75-score-276-s997501.log",
+        "detail": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log；已观测 v8.7 候选任务：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m[running]：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · 1m[running]：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944} ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m[running]：运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me ｜ v8.7 · 补采缺口 23 套牌组 · missing[running]：运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8} ｜ v8.7 · 独立新种子复核门禁（276 局 score） · value[done]：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核 · vtarget[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/train-value-v87-vtarget-1m.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核[done]：训练结果已产出（training/v87/exit/shard-v87-js-missing23.json） · 日志：training/v87/logs/build-v87-js-missing23.log ｜ v8.7 · 独立新种子复核门禁（276 局 score） · value[done]：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-mix75-score-276-s996501.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/merge-value-heads-v87.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核 · mix75[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/train-value-v87-mix75-1m.log ｜ v8.7 · 独立新种子复核门禁（276 局 score） · mix75[done]：276 局 score 门禁：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-mix75-score-276-s996501.json） · 日志：training/v87/logs/gate-mix75-score-276-s997501.log",
         "status": "v8.7 进行中/已排队 · V78 仍默认"
       }
     ],
@@ -508,7 +508,7 @@
     "v84ReportAt": "2026-12-23T02:40:55.828Z",
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T11:20:00.269Z",
-    "updatedAt": "2026-12-23T12:42:08.888Z"
+    "updatedAt": "2026-12-23T12:48:27.933Z"
   },
   "v84Status": {
     "version": "v8.4",
@@ -575,7 +575,7 @@
         "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T12:42:08.874Z"
+    "updatedAt": "2026-12-23T12:48:27.880Z"
   },
   "v85Status": {
     "version": "v8.5",
@@ -718,7 +718,7 @@
       "docs/v85*",
       "相关 HsSim / node / python 进程"
     ],
-    "updatedAt": "2026-12-23T12:42:08.875Z"
+    "updatedAt": "2026-12-23T12:48:27.887Z"
   },
   "v86Status": {
     "version": "v8.6",
@@ -781,7 +781,7 @@
       "summaryRel": "training/v86/exit/collect-v86-js-1m.json",
       "shardRel": "training/v86/exit/shard-v86-js-1m.json",
       "source": "training/v86/exit/collect-v86-js-1m.json",
-      "updatedAt": "2026-12-23T12:42:08.869Z",
+      "updatedAt": "2026-12-23T12:48:27.861Z",
       "logTail": [
         "sidecar ready: D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v78-full-best.pt (cuda, nDecks=13, batch=true, bf16=1)",
         "完成 4/214 局（新决策 194，累计 999809/1000000）55.6 决策/s",
@@ -832,8 +832,8 @@
           "label": "1,000,303 / 1,000,000（100.0%）"
         },
         "source": "training/v86/exit/collect-v86-js-1m.json",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861
       },
       {
         "key": "finalize",
@@ -847,8 +847,8 @@
           "label": "已产出"
         },
         "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-        "updatedAt": "2026-12-23T12:42:08.869Z",
-        "mtimeMs": 1798029728869
+        "updatedAt": "2026-12-23T12:48:27.861Z",
+        "mtimeMs": 1798030107861
       },
       {
         "key": "gate",
@@ -981,6 +981,8 @@
     ],
     "signals": [
       "training/v86/logs/train-policy-v86-1m.log",
+      "training/v86/reports/train-policy-v86-1m.json",
+      "training/v86/weights/weights-policy-v86-1m.pt",
       "training/v86/train_policy_v86.py",
       "training/v86/logs/finalize-v86-js-1m.log",
       "training/v86/logs/build-v86-js-1m.log",
@@ -993,9 +995,7 @@
       "training/v86/logs/finalizer2.stdout.log",
       "training/v86/exit/finalizer.pid",
       "training/v86/logs/finalizer2.stderr.log",
-      "training/v86/logs/finalizer.stdout.log",
-      "training/v86/logs/shard-v86-js-1m-phase1.json",
-      "training/v86/logs/collect-v86-js-1m-phase1.json"
+      "training/v86/logs/finalizer.stdout.log"
     ],
     "finalize": {
       "key": "finalize",
@@ -1009,8 +1009,8 @@
         "label": "已产出"
       },
       "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-      "updatedAt": "2026-12-23T12:42:08.869Z",
-      "mtimeMs": 1798029728869
+      "updatedAt": "2026-12-23T12:48:27.861Z",
+      "mtimeMs": 1798030107861
     },
     "checked": [
       "training/v86",
@@ -1023,13 +1023,13 @@
       "scripts/v86*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T12:42:08.869Z"
+    "updatedAt": "2026-12-23T12:48:27.861Z"
   },
   "v87Status": {
     "version": "v8.7",
     "state": "running",
-    "stateText": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 13000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 18500 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（运行中 · 等待首行输出）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认",
-    "detail": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log",
+    "stateText": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 19000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（训练中 · 初始化完成，等待首个 step 行） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 20019 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认",
+    "detail": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log",
     "runningCount": 8,
     "errorCount": 0,
     "activeTasks": [
@@ -1038,17 +1038,33 @@
         "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s",
         "source": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log",
         "progress": {
           "kind": "step",
-          "done": 13000,
+          "done": 19000,
           "total": null,
           "pct": null,
-          "label": "第 13000 步"
+          "label": "第 19000 步"
         },
         "pids": [
-          2812
+          24604
+        ]
+      },
+      {
+        "id": "v87q:policy:train-policy-v87-1m-lr3e6-r50-freezeenccard",
+        "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m",
+        "phase": "log",
+        "running": true,
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}",
+        "source": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "训练中 · 初始化完成，等待首个 step 行"
+        },
+        "pids": [
+          24604
         ]
       },
       {
@@ -1056,17 +1072,17 @@
         "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s",
+        "phaseText": "运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s",
         "source": "training/v86/logs/train-policy-v86-1m.log",
         "progress": {
           "kind": "step",
-          "done": 18500,
+          "done": 20019,
           "total": null,
           "pct": null,
-          "label": "第 18500 步"
+          "label": "第 20019 步"
         },
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1074,7 +1090,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me",
         "source": "training/v87/logs/opt6-single-b1.log",
         "progress": {
           "kind": "count",
@@ -1084,7 +1100,7 @@
           "label": "32 / 32"
         },
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1092,7 +1108,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
         "source": "training/v87/logs/opt6-pool4-b1.log",
         "progress": {
           "kind": "count",
@@ -1102,7 +1118,7 @@
           "label": "32 / 32"
         },
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1110,7 +1126,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
         "source": "training/v87/logs/opt6-pool4-b0.log",
         "progress": {
           "kind": "count",
@@ -1120,7 +1136,7 @@
           "label": "32 / 32"
         },
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1128,7 +1144,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me",
         "source": "training/v87/logs/opt6-ref.log",
         "progress": {
           "kind": "count",
@@ -1138,7 +1154,7 @@
           "label": "32 / 32"
         },
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1146,7 +1162,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组 · missing",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}",
+        "phaseText": "运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}",
         "source": "training/v87/logs/collect-js-missing23.log",
         "progress": {
           "kind": "count",
@@ -1156,23 +1172,7 @@
           "label": "690 / 690"
         },
         "pids": [
-          2812
-        ]
-      },
-      {
-        "id": "v87q:policy:train-policy-v87-1m-lr3e6-r50-freezeenccard",
-        "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m",
-        "phase": "log",
-        "running": true,
-        "phaseText": "运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64",
-        "source": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log",
-        "progress": {
-          "kind": "indeterminate",
-          "pct": null,
-          "label": "运行中 · 等待首行输出"
-        },
-        "pids": [
-          2812
+          24604
         ]
       }
     ],
@@ -1182,19 +1182,37 @@
         "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m",
         "state": "running",
         "running": true,
-        "note": "运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s",
+        "note": "运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s",
         "progress": {
           "kind": "step",
-          "done": 13000,
+          "done": 19000,
           "total": null,
           "pct": null,
-          "label": "第 13000 步"
+          "label": "第 19000 步"
         },
         "source": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log",
-        "updatedAt": "2026-12-23T12:41:37.629Z",
-        "mtimeMs": 1798029697629.9912,
+        "updatedAt": "2026-12-23T12:48:19.664Z",
+        "mtimeMs": 1798030099664.3816,
         "pids": [
-          2812
+          24604
+        ]
+      },
+      {
+        "key": "policy",
+        "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m",
+        "state": "running",
+        "running": true,
+        "note": "运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "训练中 · 初始化完成，等待首个 step 行"
+        },
+        "source": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log",
+        "updatedAt": "2026-12-23T12:48:04.972Z",
+        "mtimeMs": 1798030084972.2207,
+        "pids": [
+          24604
         ]
       },
       {
@@ -1202,19 +1220,19 @@
         "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m",
         "state": "running",
         "running": true,
-        "note": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s",
+        "note": "运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s",
         "progress": {
           "kind": "step",
-          "done": 18500,
+          "done": 20019,
           "total": null,
           "pct": null,
-          "label": "第 18500 步"
+          "label": "第 20019 步"
         },
         "source": "training/v86/logs/train-policy-v86-1m.log",
-        "updatedAt": "2026-12-23T12:40:54.169Z",
-        "mtimeMs": 1798029654169.2776,
+        "updatedAt": "2026-12-23T12:45:36.601Z",
+        "mtimeMs": 1798029936601.7014,
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1222,7 +1240,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组",
         "state": "running",
         "running": true,
-        "note": "运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me",
+        "note": "运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me",
         "progress": {
           "kind": "count",
           "done": 32,
@@ -1234,7 +1252,7 @@
         "updatedAt": "2026-12-23T12:32:04.142Z",
         "mtimeMs": 1798029124142.57,
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1242,7 +1260,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组",
         "state": "running",
         "running": true,
-        "note": "运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
+        "note": "运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
         "progress": {
           "kind": "count",
           "done": 32,
@@ -1254,7 +1272,7 @@
         "updatedAt": "2026-12-23T12:29:29.892Z",
         "mtimeMs": 1798028969892.465,
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1262,7 +1280,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组",
         "state": "running",
         "running": true,
-        "note": "运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
+        "note": "运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m",
         "progress": {
           "kind": "count",
           "done": 32,
@@ -1274,7 +1292,7 @@
         "updatedAt": "2026-12-23T12:27:38.055Z",
         "mtimeMs": 1798028858055.5364,
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1282,7 +1300,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组",
         "state": "running",
         "running": true,
-        "note": "运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me",
+        "note": "运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me",
         "progress": {
           "kind": "count",
           "done": 32,
@@ -1294,7 +1312,7 @@
         "updatedAt": "2026-12-23T12:25:52.573Z",
         "mtimeMs": 1798028752573.2039,
         "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1302,7 +1320,7 @@
         "title": "v8.7 · 补采缺口 23 套牌组 · missing",
         "state": "running",
         "running": true,
-        "note": "运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}",
+        "note": "运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}",
         "progress": {
           "kind": "count",
           "done": 690,
@@ -1314,25 +1332,7 @@
         "updatedAt": "2026-12-23T12:21:04.879Z",
         "mtimeMs": 1798028464879.6125,
         "pids": [
-          2812
-        ]
-      },
-      {
-        "key": "policy",
-        "title": "v8.7 · 1M 策略训练（train_policy_v86.py） · 1m",
-        "state": "running",
-        "running": true,
-        "note": "运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64",
-        "progress": {
-          "kind": "indeterminate",
-          "pct": null,
-          "label": "运行中 · 等待首行输出"
-        },
-        "source": "training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log",
-        "updatedAt": "2026-12-23T12:20:00.322Z",
-        "mtimeMs": 1798028400322.469,
-        "pids": [
-          2812
+          24604
         ]
       },
       {
@@ -1450,6 +1450,7 @@
     ],
     "signals": [
       "training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log",
+      "training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log",
       "training/v87/reports/verify-v87.json",
       "training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log",
       "training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json",
@@ -1465,8 +1466,7 @@
       "training/v87/logs/opt6-ref.log",
       "training/v87/opt6/ref/summary.json",
       "training/v87/opt6/ref/traj.jsonl",
-      "training/v87/logs/train-value-v87-vtarget-1m.log",
-      "training/v87/reports/train-value-v87-vtarget-1m.json"
+      "training/v87/logs/train-value-v87-vtarget-1m.log"
     ],
     "gateResult": {
       "A": {
@@ -1506,19 +1506,19 @@
     "alivePidFiles": [],
     "procs": [
       {
-        "pid": 2812,
-        "cmd": "\"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v86\\train_policy_v86.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --ready-dir training/v86/ex"
-      },
-      {
-        "pid": 2928,
-        "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v86\\train_policy_v86.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --ready-dir training/v8"
-      },
-      {
         "pid": 24604,
         "cmd": "\"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary training"
       },
       {
         "pid": 25172,
+        "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary trai"
+      },
+      {
+        "pid": 2816,
+        "cmd": "\"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary training"
+      },
+      {
+        "pid": 21744,
         "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary trai"
       }
     ],
@@ -1531,7 +1531,7 @@
       "gate-v87*",
       "相关 python / node / pwsh / HsSim 进程"
     ],
-    "updatedAt": "2026-12-23T12:42:08.869Z"
+    "updatedAt": "2026-12-23T12:48:27.861Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -2088,7 +2088,7 @@
       "title": "v8.7：补采缺口 23 套 + 1M Value/策略训练 + 独立新种子复核",
       "desc": "补采 214 槽位重复造成的 23 套缺口；用 1M 分片训练 Value/策略头，并用独立新种子重打 276 局门禁；下界>0 且 0 失败/0 桥错/0 泄漏才允许替换 V78",
       "ok": false,
-      "value": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 13000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 18500 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（运行中 · 等待首行输出）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认 · 运行中 8 项",
+      "value": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 19000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（训练中 · 初始化完成，等待首个 step 行） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 20019 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认 · 运行中 8 项",
       "tone": "blue"
     },
     {
@@ -2284,8 +2284,8 @@
   "timeline": [
     {
       "when": "12-23",
-      "title": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m + v8.7 · 补采缺口 23 套牌组 + v8.7 · 补采缺口 23 套牌组 + v8.7 · 补采缺口 23 套牌组 + v8.7 · 补采缺口 23 套牌组 + v8.7 · 补采缺口 23 套牌组 · missing + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m",
-      "desc": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 13000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 18500 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（运行中 · 等待首行输出）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认。v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log",
+      "title": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m + v8.7 · 补采缺口 23 套牌组 + v8.7 · 补采缺口 23 套牌组 + v8.7 · 补采缺口 23 套牌组 + v8.7 · 补采缺口 23 套牌组 + v8.7 · 补采缺口 23 套牌组 · missing",
+      "desc": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 19000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（训练中 · 初始化完成，等待首个 step 行） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 20019 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认。v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log",
       "tone": "blue",
       "live": true
     },
@@ -2880,7 +2880,7 @@
       },
       {
         "k": "v8.6 自动探测范围",
-        "v": "training/v86 / training/v86/logs / training/v86/exit/collector.pid / training/v86/logs/collect-js-1m.log / training/v86/exit/traj-v86-js-1m.jsonl / training/v86/exit/collect-v86-js-1m.json / training/v86/exit/shard-v86-js-1m.json / scripts/v86* / 相关 node / python / pwsh 进程；已检测到文件：training/v86/logs/train-policy-v86-1m.log、training/v86/train_policy_v86.py、training/v86/logs/finalize-v86-js-1m.log、training/v86/logs/build-v86-js-1m.log、training/v86/exit/shard-v86-js-1m.json、training/v86/exit/shard-v86-js-1m.npz、training/v86/logs/collect-js-1m.log、training/v86/exit/collect-v86-js-1m.json、training/v86/exit/traj-v86-js-1m.jsonl、training/v86/exit/collector.pid"
+        "v": "training/v86 / training/v86/logs / training/v86/exit/collector.pid / training/v86/logs/collect-js-1m.log / training/v86/exit/traj-v86-js-1m.jsonl / training/v86/exit/collect-v86-js-1m.json / training/v86/exit/shard-v86-js-1m.json / scripts/v86* / 相关 node / python / pwsh 进程；已检测到文件：training/v86/logs/train-policy-v86-1m.log、training/v86/reports/train-policy-v86-1m.json、training/v86/weights/weights-policy-v86-1m.pt、training/v86/train_policy_v86.py、training/v86/logs/finalize-v86-js-1m.log、training/v86/logs/build-v86-js-1m.log、training/v86/exit/shard-v86-js-1m.json、training/v86/exit/shard-v86-js-1m.npz、training/v86/logs/collect-js-1m.log、training/v86/exit/collect-v86-js-1m.json"
       },
       {
         "k": "v8.6 队列 · v8.6 · JS 引擎对齐 1M 决策 ExIt 采集 [done]",
@@ -2940,53 +2940,53 @@
       },
       {
         "k": "v8.6 卡片 · v8.7：补采缺口 23 套牌组 + 用 1M 分片训练 Value/策略 + 独立新种子复核（🔵 v8.7 进行中）",
-        "v": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 13000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 18500 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（运行中 · 等待首行输出）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.6 1M 分片已就绪（1,000,067 行入片 / 191 唯一牌组） ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log；已观测 v8.7 候选任务：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m[running]：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m[running]：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me ｜ v8.7 · 补采缺口 23 套牌组 · missing[running]：运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8} ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · 1m[running]：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64 ｜ v8.7 · 独立新种子复核门禁（276 局 score） · value[done]：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核 · vtarget[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/train-value-v87-vtarget-1m.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核[done]：训练结果已产出（training/v87/exit/shard-v87-js-missing23.json） · 日志：training/v87/logs/build-v87-js-missing23.log ｜ v8.7 · 独立新种子复核门禁（276 局 score） · value[done]：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-mix75-score-276-s996501.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/merge-value-heads-v87.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核 · mix75[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/train-value-v87-mix75-1m.log ｜ v8.7 · 独立新种子复核门禁（276 局 score） · mix75[done]：276 局 score 门禁：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-mix75-score-276-s996501.json） · 日志：training/v87/logs/gate-mix75-score-276-s997501.log"
+        "v": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 19000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（训练中 · 初始化完成，等待首个 step 行） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 20019 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.6 1M 分片已就绪（1,000,067 行入片 / 191 唯一牌组） ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log；已观测 v8.7 候选任务：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m[running]：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · 1m[running]：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944} ｜ v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m[running]：运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ v8.7 · 补采缺口 23 套牌组[running]：运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me ｜ v8.7 · 补采缺口 23 套牌组 · missing[running]：运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8} ｜ v8.7 · 独立新种子复核门禁（276 局 score） · value[done]：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核 · vtarget[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/train-value-v87-vtarget-1m.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核[done]：训练结果已产出（training/v87/exit/shard-v87-js-missing23.json） · 日志：training/v87/logs/build-v87-js-missing23.log ｜ v8.7 · 独立新种子复核门禁（276 局 score） · value[done]：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-mix75-score-276-s996501.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/merge-value-heads-v87.log ｜ v8.7 · 1M Value 训练 / 独立新种子复核 · mix75[done]：训练结果已产出（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/train-value-v87-mix75-1m.log ｜ v8.7 · 独立新种子复核门禁（276 局 score） · mix75[done]：276 局 score 门禁：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-mix75-score-276-s996501.json） · 日志：training/v87/logs/gate-mix75-score-276-s997501.log"
       }
     ],
     "v87Rows": [
       {
         "k": "v8.7 状态",
-        "v": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 13000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 18500 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（运行中 · 等待首行输出）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认 · v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log"
+        "v": "v8.7 进行中：v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（第 19000 步） + v8.7 · 1M 策略训练（train_policy_v86.py） · 1m（训练中 · 初始化完成，等待首个 step 行） + v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m（第 20019 步） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组（32 / 32） + v8.7 · 补采缺口 23 套牌组 · missing（690 / 690）；独立新种子 mix75 276 局门禁已完成：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认 · v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s；v8.7 · 1M 策略训练（train_policy_v86.py） · 1m：运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}；v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m：运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m；v8.7 · 补采缺口 23 套牌组：运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me；v8.7 · 补采缺口 23 套牌组 · missing：运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8}；v8.6 1M 分片已就绪（N=1,000,067，唯一牌组 191，缺口 23 套由 v8.7 补采）。；独立新种子门禁：276 局 score 门禁：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级（V78 仍默认；training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json） · 日志：training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log"
       },
       {
         "k": "v8.7 自动探测范围",
-        "v": "training/v87 / training/v87/logs / training/v87/**/*.pid / scripts/v87* / training/v86/logs/train-policy-v86-1m.log / gate-v87* / 相关 python / node / pwsh / HsSim 进程；已检测到文件：training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log、training/v87/reports/verify-v87.json、training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log、training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json、training/v87/logs/opt6-single-b1.log、training/v87/opt6/single-b1/summary.json、training/v87/opt6/single-b1/traj.jsonl、training/v87/logs/opt6-pool4-b1.log、training/v87/opt6/pool4-b1/summary.json、training/v87/opt6/pool4-b1/traj.jsonl、training/v87/logs/opt6-pool4-b0.log、training/v87/opt6/pool4-b0/summary.json、training/v87/opt6/pool4-b0/traj.jsonl、training/v87/logs/opt6-ref.log"
+        "v": "training/v87 / training/v87/logs / training/v87/**/*.pid / scripts/v87* / training/v86/logs/train-policy-v86-1m.log / gate-v87* / 相关 python / node / pwsh / HsSim 进程；已检测到文件：training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log、training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log、training/v87/reports/verify-v87.json、training/v87/logs/gate-value-1m-vtarget-score-276-s995501.log、training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json、training/v87/logs/opt6-single-b1.log、training/v87/opt6/single-b1/summary.json、training/v87/opt6/single-b1/traj.jsonl、training/v87/logs/opt6-pool4-b1.log、training/v87/opt6/pool4-b1/summary.json、training/v87/opt6/pool4-b1/traj.jsonl、training/v87/logs/opt6-pool4-b0.log、training/v87/opt6/pool4-b0/summary.json、training/v87/opt6/pool4-b0/traj.jsonl"
       },
       {
         "k": "v8.7 进程 / PID",
-        "v": "匹配进程 4 个：2812 \"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v86\\train_policy_v86.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --ready-dir training/v86/ex ｜ 2928 \"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v86\\train_policy_v86.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --ready-dir training/v8 ｜ 24604 \"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary training ｜ 25172 \"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary trai；pid 文件存活 0 个"
+        "v": "匹配进程 4 个：24604 \"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary training ｜ 25172 \"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary trai ｜ 2816 \"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary training ｜ 21744 \"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v87\\train_policy_v87.py --weights training/v77/weights-v78-full-best.pt --data training/v86/exit/shard-v86-js-1m.npz --expected-summary trai；pid 文件存活 0 个"
       },
       {
         "k": "v8.7 队列 · v8.7 · 1M 策略训练（train_policy_v86.py） · 1m [running]",
-        "v": "运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=13000 exitTop1=0.6469 (init 0.6728, best 0.6728@0) softCE=1.2502 anchorKL=0.3331 replaySteps=6529 el=1229.5s ｜ 进度：第 13000 步 ｜ 来源：training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log ｜ PID：2812"
+        "v": "运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log · 最新：step=19000 exitTop1=0.6477 (init 0.6728, best 0.6728@0) softCE=1.2399 anchorKL=0.3333 replaySteps=9569 el=1631.6s ｜ 进度：第 19000 步 ｜ 来源：training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log ｜ PID：24604"
+      },
+      {
+        "k": "v8.7 队列 · v8.7 · 1M 策略训练（train_policy_v86.py） · 1m [running]",
+        "v": "运行中 PID 24604 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944} ｜ 进度：训练中 · 初始化完成，等待首个 step 行 ｜ 来源：training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log ｜ PID：24604"
       },
       {
         "k": "v8.7 队列 · v8.7 · 1M 策略训练（train_policy_v86.py） · v86-1m [running]",
-        "v": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=18500 exitTop1=0.6614 (init 0.6728, best 0.6728@0) softCE=1.1309 anchorKL=0.2936 replaySteps=4677 el=4252.2s ｜ 进度：第 18500 步 ｜ 来源：training/v86/logs/train-policy-v86-1m.log ｜ PID：2812"
+        "v": "运行中 PID 24604 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：saved training\\v86\\weights\\weights-policy-v86-1m.pt bestStep=0 top1 0.6728 -> 0.6728 delta=0.0 improved=False changed=0 el=4534.6s ｜ 进度：第 20019 步 ｜ 来源：training/v86/logs/train-policy-v86-1m.log ｜ PID：24604"
       },
       {
         "k": "v8.7 队列 · v8.7 · 补采缺口 23 套牌组 [running]",
-        "v": "运行中 PID 2812 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me ｜ 进度：32 / 32 ｜ 来源：training/v87/logs/opt6-single-b1.log ｜ PID：2812"
+        "v": "运行中 PID 24604 · 日志 training/v87/logs/opt6-single-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2234,\"totalDecisions\":2234,\"reachedTarget\":false,\"decisionsPerSec\":20.49,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":109,\"sidecars\":1,\"latency\":{\"n\":2234,\"me ｜ 进度：32 / 32 ｜ 来源：training/v87/logs/opt6-single-b1.log ｜ PID：24604"
       },
       {
         "k": "v8.7 队列 · v8.7 · 补采缺口 23 套牌组 [running]",
-        "v": "运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ 进度：32 / 32 ｜ 来源：training/v87/logs/opt6-pool4-b1.log ｜ PID：2812"
+        "v": "运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b1.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":30.79,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":72.3,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ 进度：32 / 32 ｜ 来源：training/v87/logs/opt6-pool4-b1.log ｜ PID：24604"
       },
       {
         "k": "v8.7 队列 · v8.7 · 补采缺口 23 套牌组 [running]",
-        "v": "运行中 PID 2812 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ 进度：32 / 32 ｜ 来源：training/v87/logs/opt6-pool4-b0.log ｜ PID：2812"
+        "v": "运行中 PID 24604 · 日志 training/v87/logs/opt6-pool4-b0.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":29.15,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":76.4,\"sidecars\":4,\"latency\":{\"n\":2227,\"m ｜ 进度：32 / 32 ｜ 来源：training/v87/logs/opt6-pool4-b0.log ｜ PID：24604"
       },
       {
         "k": "v8.7 队列 · v8.7 · 补采缺口 23 套牌组 [running]",
-        "v": "运行中 PID 2812 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me ｜ 进度：32 / 32 ｜ 来源：training/v87/logs/opt6-ref.log ｜ PID：2812"
+        "v": "运行中 PID 24604 · 日志 training/v87/logs/opt6-ref.log · 最新：汇总 {\"gamesDone\":32,\"newDecisions\":2227,\"totalDecisions\":2227,\"reachedTarget\":false,\"decisionsPerSec\":10.56,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":211,\"sidecars\":1,\"latency\":{\"n\":2227,\"me ｜ 进度：32 / 32 ｜ 来源：training/v87/logs/opt6-ref.log ｜ PID：24604"
       },
       {
         "k": "v8.7 队列 · v8.7 · 补采缺口 23 套牌组 · missing [running]",
-        "v": "运行中 PID 2812 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8} ｜ 进度：690 / 690 ｜ 来源：training/v87/logs/collect-js-missing23.log ｜ PID：2812"
-      },
-      {
-        "k": "v8.7 队列 · v8.7 · 1M 策略训练（train_policy_v86.py） · 1m [running]",
-        "v": "运行中 PID 2812 · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log · 最新：numpy._core._exceptions._ArrayMemoryError: Unable to allocate 488. MiB for an array with shape (64004288,) and data type int64 ｜ 进度：运行中 · 等待首行输出 ｜ 来源：training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log ｜ PID：2812"
+        "v": "运行中 PID 24604 · 日志 training/v87/logs/collect-js-missing23.log · 最新：汇总 {\"gamesDone\":690,\"newDecisions\":57917,\"totalDecisions\":57917,\"reachedTarget\":false,\"decisionsPerSec\":18.08,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":3202.8} ｜ 进度：690 / 690 ｜ 来源：training/v87/logs/collect-js-missing23.log ｜ PID：24604"
       },
       {
         "k": "v8.7 队列 · v8.7 · 独立新种子复核门禁（276 局 score） · value [done]",
