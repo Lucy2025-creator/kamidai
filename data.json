@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v84/1",
-  "generatedAt": "2026-12-23T02:38:23.712Z",
-  "serverNowMs": 1797993503712,
+  "generatedAt": "2026-12-23T02:43:38.855Z",
+  "serverNowMs": 1797993818855,
   "phase": "v8.4 · 修漂移 / 信念搜索 / 卡牌表征 / C# 高速采集",
-  "headline": "正在跑：v8.4 新一轮实验 —— 信念搜索（校准后验 216 / 276） + C# 高速采集（运行中）（共 2 个活跃任务）；V78 仍是默认。",
+  "headline": "正在跑：C# 高速采集 · v82collect 运行中（C# 引擎） —— C# 高速采集（运行中）；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -14,45 +14,15 @@
   "live": {
     "tasks": [
       {
-        "id": "exp:v84:training/v84/logs/belief-calibrated-k24-276.out.log",
-        "kind": "experiment",
-        "version": "v84",
-        "key": "belief",
-        "running": true,
-        "phase": "log",
-        "title": "v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
-        "subtitle": "自动读取日志：training/v84/logs/belief-calibrated-k24-276.out.log · 进程 PID 20528",
-        "phaseText": "post/score K=4 post 216/276 W148D0L68 fails=0 bridgeErr=0 leak=0 0.72g/s el=299s",
-        "logTail": [
-          "post/score K=4 post 144/276 W104D0L40 fails=0 bridgeErr=0 leak=0 0.79g/s el=182s",
-          "post/score K=4 post 168/276 W119D0L49 fails=0 bridgeErr=0 leak=0 0.76g/s el=220s",
-          "post/score K=4 post 192/276 W135D0L57 fails=0 bridgeErr=0 leak=0 0.76g/s el=253s",
-          "post/score K=4 post 216/276 W148D0L68 fails=0 bridgeErr=0 leak=0 0.72g/s el=299s"
-        ],
-        "progress": {
-          "kind": "count",
-          "done": 216,
-          "total": 276,
-          "pct": 0.7826,
-          "label": "216 / 276"
-        },
-        "source": "training/v84/logs/belief-calibrated-k24-276.out.log",
-        "updatedAt": "2026-12-23T02:38:19.699Z",
-        "mtimeMs": 1797993499699.7634,
-        "pids": [
-          20528
-        ]
-      },
-      {
-        "id": "proc:v82:csharp:34092",
+        "id": "proc:v82:csharp:34696",
         "kind": "experiment",
         "version": "v82",
         "key": "csharp",
         "running": true,
         "phase": "process",
         "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
-        "subtitle": "活跃进程 PID 34092（HsSim.exe）：\"D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v82\\opt4\\HsSim.exe\" v82collect --weights training\\v77\\weights-v78-full-best.pt --tag v82c --train-decks 2 --seeds 2 --seed-base 991101 --sims 12 --workers 1 --reuse-puct --out .tmp\\hssim",
-        "phaseText": "C# 进程运行中：HsSim.exe PID 34092",
+        "subtitle": "活跃进程 PID 34696（HsSim.exe）：\"D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v82\\opt4\\HsSim.exe\" v82collect --weights training\\v77\\weights-v78-full-best.pt --tag v82c --train-decks 2 --seeds 2 --seed-base 991101 --sims 12 --workers 1 --no-state-reuse --out .tmp\\h",
+        "phaseText": "C# 进程运行中：HsSim.exe PID 34696",
         "logTail": [],
         "progress": {
           "kind": "count",
@@ -61,17 +31,17 @@
           "pct": null,
           "label": "C# 采集运行中"
         },
-        "source": "process:34092",
-        "updatedAt": "2026-12-23T02:38:08.719Z",
-        "mtimeMs": 1797993488719,
+        "source": "process:34696",
+        "updatedAt": "2026-12-23T02:43:11.345Z",
+        "mtimeMs": 1797993791345,
         "pids": [
-          34092
+          34696
         ]
       }
     ],
     "mainTaskKind": "experiment",
-    "mainTaskId": "exp:v84:training/v84/logs/belief-calibrated-k24-276.out.log",
-    "activeCount": 2,
+    "mainTaskId": "proc:v82:csharp:34696",
+    "activeCount": 1,
     "queued": false,
     "queuedState": "running"
   },
@@ -164,45 +134,27 @@
       "docsAt": "2026-12-23T02:07:39.819Z",
       "readmeAt": "2026-12-23T02:07:39.406Z",
       "running": true,
-      "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 34092）"
+      "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 34696）"
     },
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T02:07:39.819Z",
-    "updatedAt": "2026-12-23T02:38:23.729Z"
+    "updatedAt": "2026-12-23T02:43:38.862Z"
   },
   "v84Status": {
     "version": "v8.4",
     "state": "running",
-    "stateText": "v8.4 实验训练中：信念搜索（216 / 276） + C# 高速采集",
-    "detail": "活跃任务 2 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（post/score K=4 post 216/276 W148D0L68 fails=0 bridgeErr=0 leak=0 0.72g/s el）；C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 34092）",
-    "activeCount": 2,
+    "stateText": "v8.4 实验训练中：C# 高速采集",
+    "detail": "活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 34696）",
+    "activeCount": 1,
     "errorCount": 0,
     "activeTasks": [
       {
-        "id": "exp:v84:training/v84/logs/belief-calibrated-k24-276.out.log",
-        "title": "v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
-        "phase": "log",
-        "running": true,
-        "phaseText": "post/score K=4 post 216/276 W148D0L68 fails=0 bridgeErr=0 leak=0 0.72g/s el=299s",
-        "source": "training/v84/logs/belief-calibrated-k24-276.out.log",
-        "progress": {
-          "kind": "count",
-          "done": 216,
-          "total": 276,
-          "pct": 0.7826,
-          "label": "216 / 276"
-        },
-        "pids": [
-          20528
-        ]
-      },
-      {
-        "id": "proc:v82:csharp:34092",
+        "id": "proc:v82:csharp:34696",
         "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
         "phase": "process",
         "running": true,
-        "phaseText": "C# 进程运行中：HsSim.exe PID 34092",
-        "source": "process:34092",
+        "phaseText": "C# 进程运行中：HsSim.exe PID 34696",
+        "source": "process:34696",
         "progress": {
           "kind": "count",
           "done": null,
@@ -211,26 +163,26 @@
           "label": "C# 采集运行中"
         },
         "pids": [
-          34092
+          34696
         ]
       }
     ],
     "errorTasks": [],
     "signals": [
-      "training/v84/logs/belief-calibrated-k24-276.out.log",
-      "training/v84/logs/gate-v84-adapter-ema-score.out.log",
-      "training/v84/eval/gate-v84-adapter-ema-score.json",
+      "training/v84/reports/adapt-ledger-v84.jsonl",
       "training/v84/logs/verify-adapter-lr1e5.out.log",
       "training/v84/reports/verify-v84-adapter-lr1e5.json",
+      "training/v84/logs/verify-belief-cards.out.log",
+      "training/v84/reports/verify-v84-belief-cards.json",
+      "training/v84/logs/belief-calibrated-k24-276.out.log",
+      "training/v84/eval/belief-calibrated-k24-276.json",
+      "training/v84/logs/gate-v84-adapter-ema-score.out.log",
+      "training/v84/eval/gate-v84-adapter-ema-score.json",
       "training/v84/logs/adapter-ema-lr3e5.out.log",
       "training/v84/reports/adapter-ema-lr3e5.json",
-      "training/v84/weights/weights-adapter-ema-v84-lr3e5.pt",
-      "training/v84/logs/adapter-ema-lr1e5.out.log",
-      "training/v84/reports/adapter-ema-lr1e5.json",
-      "training/v84/weights/weights-adapter-ema-v84-lr1e5.pt",
-      "training/v84/logs/card-rep-v84.out.log"
+      "training/v84/weights/weights-adapter-ema-v84-lr3e5.pt"
     ],
-    "reportExists": false,
+    "reportExists": true,
     "checked": [
       "training/v83/logs",
       "training/v84/logs",
@@ -252,8 +204,8 @@
         "title": "信念搜索：校准后验 + 2-ply 复测",
         "plan": "校准温度/先验、融合 deck_head；在 leafRoll=1 的 2-ply 搜索重测 K=2/4",
         "from": "v8.3：后验 Top1≈0.68 / Top3≈0.84，但 1-ply 下暂无收益",
-        "state": "running",
-        "note": "K=4 POST 216/276 局（W148 / D0 / L68，0 失败 / 0 桥错 / 0 泄漏）"
+        "state": "ready",
+        "note": "K=2：MAP 63.0% → POST 65.6%，净差 +2.54pp，95% CI [-1.81pp, +6.88pp] → 未过门禁；K=4：MAP 67.0% → POST 66.3%，净差 -0.72pp，95% CI [-4.71pp, +3.26pp] → 未过门禁（只统计公开信息，0 失败/0 桥错/0 泄漏）"
       },
       {
         "key": "cards",
@@ -269,10 +221,10 @@
         "plan": "用 C# v82collect 接入采集；修复二层惰性克隆泄漏后打开跨决策复用",
         "from": "v8.2 opt3：8 局 627 决策 8.08s ≈77.6 决策/s，0 失败；已部署待接入",
         "state": "running",
-        "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 34092）"
+        "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 34696）"
       }
     ],
-    "updatedAt": "2026-12-23T02:38:23.727Z"
+    "updatedAt": "2026-12-23T02:43:38.861Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -805,7 +757,7 @@
       "title": "v8.4 新一轮实验：修漂移 / 信念搜索 2-ply / 卡牌表征 / C# 高速采集",
       "desc": "默认出牌头不降 + 后验校准 2-ply + 更强卡牌/牌组表征 + C# 采集接入",
       "ok": false,
-      "value": "v8.4 实验训练中：信念搜索（216 / 276） + C# 高速采集 · v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）",
+      "value": "v8.4 实验训练中：C# 高速采集 · C# 高速采集 · v82collect 运行中（C# 引擎）",
       "tone": "blue"
     },
     {
@@ -962,7 +914,7 @@
     {
       "when": "12-23",
       "title": "v8.4 实验训练中：修漂移 / 信念搜索 2-ply / 卡牌表征 / C# 高速采集",
-      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 实验训练中：信念搜索（216 / 276） + C# 高速采集。活跃任务 2 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（post/score K=4 post 216/276 W148D0L68 fails=0 bridgeErr=0 leak=0 0.72g/s el）；C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 34092）",
+      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 实验训练中：C# 高速采集。活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 34696）",
       "tone": "blue",
       "live": true
     },
@@ -1460,18 +1412,18 @@
     "v84Rows": [
       {
         "k": "v8.4 状态",
-        "v": "v8.4 实验训练中：信念搜索（216 / 276） + C# 高速采集 · 活跃任务 2 个：v8.4 · 信念搜索 · 校准后验 276 局（K=2/4）（post/score K=4 post 216/276 W148D0L68 fails=0 bridgeErr=0 leak=0 0.72g/s el）；C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 34092）"
+        "v": "v8.4 实验训练中：C# 高速采集 · 活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 34696）"
       },
       {
         "k": "自动探测范围",
-        "v": "training/v83/logs / training/v84/logs / scripts/v84* / docs/v84* / 相关进程（node / python / dotnet / HsSim）；已检测到文件：training/v84/logs/belief-calibrated-k24-276.out.log、training/v84/logs/gate-v84-adapter-ema-score.out.log、training/v84/eval/gate-v84-adapter-ema-score.json、training/v84/logs/verify-adapter-lr1e5.out.log、training/v84/reports/verify-v84-adapter-lr1e5.json、training/v84/logs/adapter-ema-lr3e5.out.log、training/v84/reports/adapter-ema-lr3e5.json、training/v84/weights/weights-adapter-ema-v84-lr3e5.pt、training/v84/logs/adapter-ema-lr1e5.out.log、training/v84/reports/adapter-ema-lr1e5.json、training/v84/weights/weights-adapter-ema-v84-lr1e5.pt、training/v84/logs/card-rep-v84.out.log"
+        "v": "training/v83/logs / training/v84/logs / scripts/v84* / docs/v84* / 相关进程（node / python / dotnet / HsSim）；已检测到文件：training/v84/reports/adapt-ledger-v84.jsonl、training/v84/logs/verify-adapter-lr1e5.out.log、training/v84/reports/verify-v84-adapter-lr1e5.json、training/v84/logs/verify-belief-cards.out.log、training/v84/reports/verify-v84-belief-cards.json、training/v84/logs/belief-calibrated-k24-276.out.log、training/v84/eval/belief-calibrated-k24-276.json、training/v84/logs/gate-v84-adapter-ema-score.out.log、training/v84/eval/gate-v84-adapter-ema-score.json、training/v84/logs/adapter-ema-lr3e5.out.log、training/v84/reports/adapter-ema-lr3e5.json、training/v84/weights/weights-adapter-ema-v84-lr3e5.pt"
       },
       {
         "k": "v8.4 修漂移：默认出牌头不降 [done]",
         "v": "更低学习率 / EMA / 轻量 LoRA 残差 + “val top1 不降”早停选择 ｜ 依据：v8.3：HP top1 +12.13pp，但默认 Exit top1 -4.03pp，未晋级"
       },
       {
-        "k": "v8.4 信念搜索：校准后验 + 2-ply 复测 [running]",
+        "k": "v8.4 信念搜索：校准后验 + 2-ply 复测 [ready]",
         "v": "校准温度/先验、融合 deck_head；在 leafRoll=1 的 2-ply 搜索重测 K=2/4 ｜ 依据：v8.3：后验 Top1≈0.68 / Top3≈0.84，但 1-ply 下暂无收益"
       },
       {
