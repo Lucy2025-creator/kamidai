@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v86/1",
-  "generatedAt": "2026-12-23T11:05:21.556Z",
-  "serverNowMs": 1798023921556,
+  "generatedAt": "2026-12-23T11:10:39.510Z",
+  "serverNowMs": 1798024239510,
   "phase": "v8.6 · JS 引擎对齐 1M 决策 ExIt 采集（214 牌组 × 64 seeds）→ Value 变体 / 搜索扫描 → 276 局门禁；v8.5 干净分片复核中",
-  "headline": "v8.6 JS 1M 决策 ExIt 采集已完成（13696/13696 局 · 0 失败 · 914,936 决策 · 82.19 决策/s）→ v8.6 1M 决策 ExIt 采集已完成（13696/13696 局 · 0 失败 · 914,936 决策）→ finalizer 正在构建分片/写交接；V78 仍是默认。",
+  "headline": "v8.6 JS 1M 决策 ExIt 采集已完成（14990/15194 局 · 0 失败 · 1,000,303 决策 · 94.07 决策/s）→ v8.6 1M 决策 ExIt 采集与分片已完成（14990/15194 局 · 0 失败 · 1,000,303 决策）→ 等待 Value 变体 / 搜索扫描 / 门禁启动；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -18,56 +18,56 @@
         "kind": "queued",
         "running": false,
         "title": "v8.6 1M 采集与分片已完成 · 暂无新长任务",
-        "subtitle": "真实汇总：13696/13696 局 · 0 失败 · 0 桥错 · 914,936 / 1,000,000 决策（未达目标）· 82.19 决策/s · 3.09 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）；采集已结束，finalizer 正在构建分片/写交接：{\"ok\": true, \"N\": 914708, \"games\": 13696, \"decks\": 191, \"piEntropyMean\": 0.1675, \"piEntropyMedian\": 0.0001, \"visitArgmaxEqChosen\": 0.9919, \"priorArgmaxEqChosen\": 0.6619, \"vTargetMean\": 0.5443, \"outcomeMean\": 0.5475, \"nActsMean\": 7.336, \"hasSearchValue\": 914708, \"eotRows\": 231271, \"eotMask\": \"audit-only (V77 public obs has no transient buff fields)\", \"hpTargetMean\": 0.3774, \"turnTargetMean\": 0.3829}",
+        "subtitle": "真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）；分片已产出 training/v86/exit/shard-v86-js-1m.json，交接文档 docs/v86-engine-handoff.md",
         "state": "done",
-        "stateText": "v8.6 1M 决策 ExIt 采集已完成（13696/13696 局 · 0 失败 · 914,936 决策）→ finalizer 正在构建分片/写交接",
+        "stateText": "v8.6 1M 决策 ExIt 采集与分片已完成（14990/15194 局 · 0 失败 · 1,000,303 决策）→ 等待 Value 变体 / 搜索扫描 / 门禁启动",
         "items": [
           {
             "key": "collect",
             "title": "v8.6 · JS 引擎对齐 1M 决策 ExIt 采集",
             "state": "done",
             "running": false,
-            "note": "真实汇总：13696/13696 局 · 0 失败 · 0 桥错 · 914,936 / 1,000,000 决策（未达目标）· 82.19 决策/s · 3.09 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）",
+            "note": "真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）",
             "progress": {
               "kind": "count",
-              "done": 914936,
+              "done": 1000303,
               "total": 1000000,
-              "pct": 0.9149,
-              "label": "914,936 / 1,000,000（91.5%）"
+              "pct": 1,
+              "label": "1,000,303 / 1,000,000（100.0%）"
             },
             "source": "training/v86/exit/collect-v86-js-1m.json",
-            "updatedAt": "2026-12-23T11:05:21.556Z",
-            "mtimeMs": 1798023921556
+            "updatedAt": "2026-12-23T11:10:39.510Z",
+            "mtimeMs": 1798024239510
           },
           {
             "key": "finalize",
             "title": "v8.6 · 采集后自动分片 + 引擎交接文档",
-            "state": "running",
-            "running": true,
-            "note": "采集已结束，finalizer 正在构建分片/写交接：{\"ok\": true, \"N\": 914708, \"games\": 13696, \"decks\": 191, \"piEntropyMean\": 0.1675, \"piEntropyMedian\": 0.0001, \"visitArgmaxEqChosen\": 0.9919, \"priorArgmaxEqChosen\": 0.6619, \"vTargetMean\": 0.5443, \"outcomeMean\": 0.5475, \"nActsMean\": 7.336, \"hasSearchValue\": 914708, \"eotRows\": 231271, \"eotMask\": \"audit-only (V77 public obs has no transient buff fields)\", \"hpTargetMean\": 0.3774, \"turnTargetMean\": 0.3829}",
+            "state": "done",
+            "running": false,
+            "note": "分片已产出 training/v86/exit/shard-v86-js-1m.json，交接文档 docs/v86-engine-handoff.md",
             "progress": {
               "kind": "indeterminate",
               "pct": null,
-              "label": "构建分片中"
+              "label": "已产出"
             },
             "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-            "updatedAt": "2026-12-23T11:05:21.556Z",
-            "mtimeMs": 1798023921556
+            "updatedAt": "2026-12-23T11:10:39.510Z",
+            "mtimeMs": 1798024239510
           },
           {
             "key": "train",
             "title": "v8.6 · 模型训练",
             "state": "ready",
             "running": false,
-            "note": "日志已产出（当前无匹配进程）：2026-12-23 18:54:01 finalize watcher start: node_pid=22556 traj=training\\v86\\exit\\traj-v86-js-1m.jsonl（training/v86/logs/finalizer2.stdout.log）",
+            "note": "日志已产出（当前无匹配进程）：2026-12-23 19:07:06 build: .tmp\\torch-cuda-venv\\Scripts\\python.exe -B training\\v82\\build_exit_v82.py --traj training\\v86\\exit\\traj-v86-js-1m.jsonl --out training\\v86\\exit\\shard-v86-js-1m.npz（training/v86/logs/finalizer2.stdout.log）",
             "progress": {
               "kind": "indeterminate",
               "pct": null,
               "label": "日志已产出"
             },
             "source": "training/v86/logs/finalizer2.stdout.log",
-            "updatedAt": "2026-12-23T10:54:01.430Z",
-            "mtimeMs": 1798023241430.1775,
+            "updatedAt": "2026-12-23T11:07:06.745Z",
+            "mtimeMs": 1798024026745.0425,
             "pids": []
           },
           {
@@ -226,8 +226,8 @@
               "label": "v8.6 已启动 / 数据准备中"
             },
             "source": "training/v86/logs（自动扫描）",
-            "updatedAt": "2026-12-23T11:05:21.556Z",
-            "mtimeMs": 1798023921556
+            "updatedAt": "2026-12-23T11:10:39.510Z",
+            "mtimeMs": 1798024239510
           }
         ],
         "checked": [
@@ -241,7 +241,7 @@
           "scripts/v86*",
           "相关 node / python / pwsh 进程"
         ],
-        "updatedAt": "2026-12-23T11:05:21.556Z"
+        "updatedAt": "2026-12-23T11:10:39.510Z"
       }
     ],
     "mainTaskKind": "queued",
@@ -459,7 +459,7 @@
     "v84ReportAt": "2026-12-23T02:40:55.828Z",
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T06:53:49.935Z",
-    "updatedAt": "2026-12-23T11:05:21.590Z"
+    "updatedAt": "2026-12-23T11:10:39.530Z"
   },
   "v84Status": {
     "version": "v8.4",
@@ -526,7 +526,7 @@
         "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T11:05:21.562Z"
+    "updatedAt": "2026-12-23T11:10:39.517Z"
   },
   "v85Status": {
     "version": "v8.5",
@@ -669,57 +669,42 @@
       "docs/v85*",
       "相关 HsSim / node / python 进程"
     ],
-    "updatedAt": "2026-12-23T11:05:21.564Z"
+    "updatedAt": "2026-12-23T11:10:39.518Z"
   },
   "v86Status": {
     "version": "v8.6",
     "state": "done",
-    "stateText": "v8.6 1M 决策 ExIt 采集已完成（13696/13696 局 · 0 失败 · 914,936 决策）→ finalizer 正在构建分片/写交接",
-    "detail": "真实汇总：13696/13696 局 · 0 失败 · 0 桥错 · 914,936 / 1,000,000 决策（未达目标）· 82.19 决策/s · 3.09 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）；采集已结束，finalizer 正在构建分片/写交接：{\"ok\": true, \"N\": 914708, \"games\": 13696, \"decks\": 191, \"piEntropyMean\": 0.1675, \"piEntropyMedian\": 0.0001, \"visitArgmaxEqChosen\": 0.9919, \"priorArgmaxEqChosen\": 0.6619, \"vTargetMean\": 0.5443, \"outcomeMean\": 0.5475, \"nActsMean\": 7.336, \"hasSearchValue\": 914708, \"eotRows\": 231271, \"eotMask\": \"audit-only (V77 public obs has no transient buff fields)\", \"hpTargetMean\": 0.3774, \"turnTargetMean\": 0.3829}",
-    "runningCount": 1,
+    "stateText": "v8.6 1M 决策 ExIt 采集与分片已完成（14990/15194 局 · 0 失败 · 1,000,303 决策）→ 等待 Value 变体 / 搜索扫描 / 门禁启动",
+    "detail": "真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）；分片已产出 training/v86/exit/shard-v86-js-1m.json，交接文档 docs/v86-engine-handoff.md",
+    "runningCount": 0,
     "errorCount": 0,
-    "activeTasks": [
-      {
-        "id": "v86q:finalize",
-        "title": "v8.6 · 采集后自动分片 + 引擎交接文档",
-        "phase": "log",
-        "running": true,
-        "phaseText": "采集已结束，finalizer 正在构建分片/写交接：{\"ok\": true, \"N\": 914708, \"games\": 13696, \"decks\": 191, \"piEntropyMean\": 0.1675, \"piEntropyMedian\": 0.0001, \"visitArgmaxEqChosen\": 0.9919, \"priorArgmaxEqChosen\": 0.6619, \"vTargetMean\": 0.5443, \"outcomeMean\": 0.5475, \"nActsMean\": 7.336, \"hasSearchValue\": 914708, \"eotRows\": 231271, \"eotMask\": \"audit-only (V77 public obs has no transient buff fields)\", \"hpTargetMean\": 0.3774, \"turnTargetMean\": 0.3829}",
-        "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-        "progress": {
-          "kind": "indeterminate",
-          "pct": null,
-          "label": "构建分片中"
-        },
-        "pids": []
-      }
-    ],
+    "activeTasks": [],
     "errorTasks": [],
     "collect": {
       "state": "done",
       "running": false,
       "done": true,
       "tag": "v86-js-1m",
-      "pid": 22556,
-      "startedAt": "2026-12-23T10:53:17.807Z",
-      "elapsedSec": 11132.6,
-      "decisions": 914936,
+      "pid": 27376,
+      "startedAt": "2026-12-23T07:18:46.758Z",
+      "elapsedSec": 7.3,
+      "decisions": 1000303,
       "decisionsTarget": 1000000,
-      "decisionsPct": 0.9149,
-      "gamesDone": 13696,
-      "games": 13696,
+      "decisionsPct": 1,
+      "gamesDone": 14990,
+      "games": 14990,
       "gamesTotal": null,
-      "plannedGames": 13696,
-      "dps": 82.19,
+      "plannedGames": 15194,
+      "dps": 94.07,
       "failures": 0,
       "failuresKnown": true,
       "bridgeErrors": 0,
       "bridgeErrorsKnown": true,
       "leaks": 0,
       "leaksKnown": true,
-      "reachedTarget": false,
+      "reachedTarget": true,
       "decks": 214,
-      "seeds": 70,
+      "seeds": 64,
       "seedBase": 986101,
       "sims": 12,
       "workers": 4,
@@ -727,11 +712,11 @@
       "etaText": "—",
       "traj": {
         "rel": "training/v86/exit/traj-v86-js-1m.jsonl",
-        "bytes": 2787901281,
-        "lines": 1019699
+        "bytes": 2816576519,
+        "lines": 1030283
       },
-      "trajBytes": 2787901281,
-      "trajLines": 1019699,
+      "trajBytes": 2816576519,
+      "trajLines": 1030283,
       "shard": {
         "rel": "training/v86/exit/shard-v86-js-1m.json",
         "states": 914708,
@@ -747,16 +732,16 @@
       "summaryRel": "training/v86/exit/collect-v86-js-1m.json",
       "shardRel": "training/v86/exit/shard-v86-js-1m.json",
       "source": "training/v86/exit/collect-v86-js-1m.json",
-      "updatedAt": "2026-12-23T11:05:21.556Z",
+      "updatedAt": "2026-12-23T11:10:39.510Z",
       "logTail": [
-        "完成 1124/1284 局（新决策 74020，累计 988956/1000000）111.9 决策/s",
-        "完成 1128/1284 局（新决策 74259，累计 989195/1000000）111.9 决策/s",
-        "完成 1132/1284 局（新决策 74583，累计 989519/1000000）112.0 决策/s",
-        "完成 1136/1284 局（新决策 74818，累计 989754/1000000）111.5 决策/s"
+        "sidecar ready: D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v78-full-best.pt (cuda, nDecks=13, batch=true, bf16=1)",
+        "完成 4/214 局（新决策 194，累计 999809/1000000）55.6 决策/s",
+        "完成 8/214 局（新决策 520，累计 1000135/1000000）81.6 决策/s",
+        "汇总 {\"gamesDone\":10,\"newDecisions\":688,\"totalDecisions\":1000303,\"reachedTarget\":true,\"decisionsPerSec\":94.07,\"failures\":0,\"bridgeErrors\":0,\"elapsedSec\":7.3}"
       ],
-      "note": "真实汇总：13696/13696 局 · 0 失败 · 0 桥错 · 914,936 / 1,000,000 决策（未达目标）· 82.19 决策/s · 3.09 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）",
-      "newGames": 13696,
-      "gamesPct": 1
+      "note": "真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）",
+      "newGames": 10,
+      "gamesPct": 0.9866
     },
     "items": [
       {
@@ -764,47 +749,47 @@
         "title": "v8.6 · JS 引擎对齐 1M 决策 ExIt 采集",
         "state": "done",
         "running": false,
-        "note": "真实汇总：13696/13696 局 · 0 失败 · 0 桥错 · 914,936 / 1,000,000 决策（未达目标）· 82.19 决策/s · 3.09 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）",
+        "note": "真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）",
         "progress": {
           "kind": "count",
-          "done": 914936,
+          "done": 1000303,
           "total": 1000000,
-          "pct": 0.9149,
-          "label": "914,936 / 1,000,000（91.5%）"
+          "pct": 1,
+          "label": "1,000,303 / 1,000,000（100.0%）"
         },
         "source": "training/v86/exit/collect-v86-js-1m.json",
-        "updatedAt": "2026-12-23T11:05:21.556Z",
-        "mtimeMs": 1798023921556
+        "updatedAt": "2026-12-23T11:10:39.510Z",
+        "mtimeMs": 1798024239510
       },
       {
         "key": "finalize",
         "title": "v8.6 · 采集后自动分片 + 引擎交接文档",
-        "state": "running",
-        "running": true,
-        "note": "采集已结束，finalizer 正在构建分片/写交接：{\"ok\": true, \"N\": 914708, \"games\": 13696, \"decks\": 191, \"piEntropyMean\": 0.1675, \"piEntropyMedian\": 0.0001, \"visitArgmaxEqChosen\": 0.9919, \"priorArgmaxEqChosen\": 0.6619, \"vTargetMean\": 0.5443, \"outcomeMean\": 0.5475, \"nActsMean\": 7.336, \"hasSearchValue\": 914708, \"eotRows\": 231271, \"eotMask\": \"audit-only (V77 public obs has no transient buff fields)\", \"hpTargetMean\": 0.3774, \"turnTargetMean\": 0.3829}",
+        "state": "done",
+        "running": false,
+        "note": "分片已产出 training/v86/exit/shard-v86-js-1m.json，交接文档 docs/v86-engine-handoff.md",
         "progress": {
           "kind": "indeterminate",
           "pct": null,
-          "label": "构建分片中"
+          "label": "已产出"
         },
         "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-        "updatedAt": "2026-12-23T11:05:21.556Z",
-        "mtimeMs": 1798023921556
+        "updatedAt": "2026-12-23T11:10:39.510Z",
+        "mtimeMs": 1798024239510
       },
       {
         "key": "train",
         "title": "v8.6 · 模型训练",
         "state": "ready",
         "running": false,
-        "note": "日志已产出（当前无匹配进程）：2026-12-23 18:54:01 finalize watcher start: node_pid=22556 traj=training\\v86\\exit\\traj-v86-js-1m.jsonl（training/v86/logs/finalizer2.stdout.log）",
+        "note": "日志已产出（当前无匹配进程）：2026-12-23 19:07:06 build: .tmp\\torch-cuda-venv\\Scripts\\python.exe -B training\\v82\\build_exit_v82.py --traj training\\v86\\exit\\traj-v86-js-1m.jsonl --out training\\v86\\exit\\shard-v86-js-1m.npz（training/v86/logs/finalizer2.stdout.log）",
         "progress": {
           "kind": "indeterminate",
           "pct": null,
           "label": "日志已产出"
         },
         "source": "training/v86/logs/finalizer2.stdout.log",
-        "updatedAt": "2026-12-23T10:54:01.430Z",
-        "mtimeMs": 1798023241430.1775,
+        "updatedAt": "2026-12-23T11:07:06.745Z",
+        "mtimeMs": 1798024026745.0425,
         "pids": []
       },
       {
@@ -963,24 +948,24 @@
           "label": "v8.6 已启动 / 数据准备中"
         },
         "source": "training/v86/logs（自动扫描）",
-        "updatedAt": "2026-12-23T11:05:21.556Z",
-        "mtimeMs": 1798023921556
+        "updatedAt": "2026-12-23T11:10:39.510Z",
+        "mtimeMs": 1798024239510
       }
     ],
     "signals": [
-      "training/v86/exit/traj-v86-js-1m.jsonl",
       "training/v86/logs/collect-js-1m.log",
+      "training/v86/exit/collect-v86-js-1m.json",
+      "training/v86/exit/traj-v86-js-1m.jsonl",
+      "training/v86/exit/collector.pid",
+      "training/v86/logs/build-v86-js-1m.log",
       "training/v86/logs/finalizer2.stdout.log",
       "training/v86/logs/finalize-v86-js-1m.log",
       "training/v86/exit/finalizer.pid",
       "training/v86/logs/finalizer2.stderr.log",
-      "training/v86/exit/collector.pid",
       "training/v86/logs/finalizer.stdout.log",
-      "training/v86/logs/build-v86-js-1m.log",
       "training/v86/exit/shard-v86-js-1m.json",
       "training/v86/logs/shard-v86-js-1m-phase1.json",
       "training/v86/exit/shard-v86-js-1m.npz",
-      "training/v86/exit/collect-v86-js-1m.json",
       "training/v86/logs/collect-v86-js-1m-phase1.json",
       "training/v86/reports/verify-v86.json",
       "training/v86/reports/value-v86-decision.json"
@@ -988,17 +973,17 @@
     "finalize": {
       "key": "finalize",
       "title": "v8.6 · 采集后自动分片 + 引擎交接文档",
-      "state": "running",
-      "running": true,
-      "note": "采集已结束，finalizer 正在构建分片/写交接：{\"ok\": true, \"N\": 914708, \"games\": 13696, \"decks\": 191, \"piEntropyMean\": 0.1675, \"piEntropyMedian\": 0.0001, \"visitArgmaxEqChosen\": 0.9919, \"priorArgmaxEqChosen\": 0.6619, \"vTargetMean\": 0.5443, \"outcomeMean\": 0.5475, \"nActsMean\": 7.336, \"hasSearchValue\": 914708, \"eotRows\": 231271, \"eotMask\": \"audit-only (V77 public obs has no transient buff fields)\", \"hpTargetMean\": 0.3774, \"turnTargetMean\": 0.3829}",
+      "state": "done",
+      "running": false,
+      "note": "分片已产出 training/v86/exit/shard-v86-js-1m.json，交接文档 docs/v86-engine-handoff.md",
       "progress": {
         "kind": "indeterminate",
         "pct": null,
-        "label": "构建分片中"
+        "label": "已产出"
       },
       "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-      "updatedAt": "2026-12-23T11:05:21.556Z",
-      "mtimeMs": 1798023921556
+      "updatedAt": "2026-12-23T11:10:39.510Z",
+      "mtimeMs": 1798024239510
     },
     "checked": [
       "training/v86",
@@ -1011,7 +996,7 @@
       "scripts/v86*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T11:05:21.556Z"
+    "updatedAt": "2026-12-23T11:10:39.510Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -1560,7 +1545,7 @@
       "title": "v8.6：JS 引擎对齐 1M 决策 ExIt 采集 → Value 变体 / 搜索扫描 → 276 局门禁",
       "desc": "214 套训练牌组 × 64 seeds，目标 1,000,000 决策（约 5 小时）；采完自动分片写交接，再跑 Value 变体、搜索配置扫描与门禁",
       "ok": false,
-      "value": "v8.6 1M 决策 ExIt 采集已完成（13696/13696 局 · 0 失败 · 914,936 决策）→ finalizer 正在构建分片/写交接",
+      "value": "v8.6 1M 决策 ExIt 采集与分片已完成（14990/15194 局 · 0 失败 · 1,000,303 决策）→ 等待 Value 变体 / 搜索扫描 / 门禁启动",
       "tone": "green"
     },
     {
@@ -1752,7 +1737,7 @@
     {
       "when": "12-23",
       "title": "v8.6 1M 决策 ExIt 采集与分片已完成",
-      "desc": "v8.6 1M 决策 ExIt 采集已完成（13696/13696 局 · 0 失败 · 914,936 决策）→ finalizer 正在构建分片/写交接。真实汇总：13696/13696 局 · 0 失败 · 0 桥错 · 914,936 / 1,000,000 决策（未达目标）· 82.19 决策/s · 3.09 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）；采集已结束，finalizer 正在构建分片/写交接：{\"ok\": true, \"N\": 914708, \"games\": 13696, \"decks\": 191, \"piEntropyMean\": 0.1675, \"piEntropyMedian\": 0.0001, \"visitArgmaxEqChosen\": 0.9919, \"priorArgmaxEqChosen\": 0.6619, \"vTargetMean\": 0.5443, \"outcomeMean\": 0.5475, \"nActsMean\": 7.336, \"hasSearchValue\": 914708, \"eotRows\": 231271, \"eotMask\": \"audit-only (V77 public obs has no transient buff fields)\", \"hpTargetMean\": 0.3774, \"turnTargetMean\": 0.3829}",
+      "desc": "v8.6 1M 决策 ExIt 采集与分片已完成（14990/15194 局 · 0 失败 · 1,000,303 决策）→ 等待 Value 变体 / 搜索扫描 / 门禁启动。真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）；分片已产出 training/v86/exit/shard-v86-js-1m.json，交接文档 docs/v86-engine-handoff.md",
       "tone": "green",
       "live": false
     },
@@ -2336,23 +2321,23 @@
     "v86Rows": [
       {
         "k": "v8.6 状态",
-        "v": "v8.6 1M 决策 ExIt 采集已完成（13696/13696 局 · 0 失败 · 914,936 决策）→ finalizer 正在构建分片/写交接 · 真实汇总：13696/13696 局 · 0 失败 · 0 桥错 · 914,936 / 1,000,000 决策（未达目标）· 82.19 决策/s · 3.09 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）；采集已结束，finalizer 正在构建分片/写交接：{\"ok\": true, \"N\": 914708, \"games\": 13696, \"decks\": 191, \"piEntropyMean\": 0.1675, \"piEntropyMedian\": 0.0001, \"visitArgmaxEqChosen\": 0.9919, \"priorArgmaxEqChosen\": 0.6619, \"vTargetMean\": 0.5443, \"outcomeMean\": 0.5475, \"nActsMean\": 7.336, \"hasSearchValue\": 914708, \"eotRows\": 231271, \"eotMask\": \"audit-only (V77 public obs has no transient buff fields)\", \"hpTargetMean\": 0.3774, \"turnTargetMean\": 0.3829}"
+        "v": "v8.6 1M 决策 ExIt 采集与分片已完成（14990/15194 局 · 0 失败 · 1,000,303 决策）→ 等待 Value 变体 / 搜索扫描 / 门禁启动 · 真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）；分片已产出 training/v86/exit/shard-v86-js-1m.json，交接文档 docs/v86-engine-handoff.md"
       },
       {
         "k": "v8.6 自动探测范围",
-        "v": "training/v86 / training/v86/logs / training/v86/exit/collector.pid / training/v86/logs/collect-js-1m.log / training/v86/exit/traj-v86-js-1m.jsonl / training/v86/exit/collect-v86-js-1m.json / training/v86/exit/shard-v86-js-1m.json / scripts/v86* / 相关 node / python / pwsh 进程；已检测到文件：training/v86/exit/traj-v86-js-1m.jsonl、training/v86/logs/collect-js-1m.log、training/v86/logs/finalizer2.stdout.log、training/v86/logs/finalize-v86-js-1m.log、training/v86/exit/finalizer.pid、training/v86/logs/finalizer2.stderr.log、training/v86/exit/collector.pid、training/v86/logs/finalizer.stdout.log、training/v86/logs/build-v86-js-1m.log、training/v86/exit/shard-v86-js-1m.json"
+        "v": "training/v86 / training/v86/logs / training/v86/exit/collector.pid / training/v86/logs/collect-js-1m.log / training/v86/exit/traj-v86-js-1m.jsonl / training/v86/exit/collect-v86-js-1m.json / training/v86/exit/shard-v86-js-1m.json / scripts/v86* / 相关 node / python / pwsh 进程；已检测到文件：training/v86/logs/collect-js-1m.log、training/v86/exit/collect-v86-js-1m.json、training/v86/exit/traj-v86-js-1m.jsonl、training/v86/exit/collector.pid、training/v86/logs/build-v86-js-1m.log、training/v86/logs/finalizer2.stdout.log、training/v86/logs/finalize-v86-js-1m.log、training/v86/exit/finalizer.pid、training/v86/logs/finalizer2.stderr.log、training/v86/logs/finalizer.stdout.log"
       },
       {
         "k": "v8.6 队列 · v8.6 · JS 引擎对齐 1M 决策 ExIt 采集 [done]",
-        "v": "真实汇总：13696/13696 局 · 0 失败 · 0 桥错 · 914,936 / 1,000,000 决策（未达目标）· 82.19 决策/s · 3.09 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s） ｜ 进度：914,936 / 1,000,000（91.5%） ｜ 来源：training/v86/exit/collect-v86-js-1m.json"
+        "v": "真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s） ｜ 进度：1,000,303 / 1,000,000（100.0%） ｜ 来源：training/v86/exit/collect-v86-js-1m.json"
       },
       {
-        "k": "v8.6 队列 · v8.6 · 采集后自动分片 + 引擎交接文档 [running]",
-        "v": "采集已结束，finalizer 正在构建分片/写交接：{\"ok\": true, \"N\": 914708, \"games\": 13696, \"decks\": 191, \"piEntropyMean\": 0.1675, \"piEntropyMedian\": 0.0001, \"visitArgmaxEqChosen\": 0.9919, \"priorArgmaxEqChosen\": 0.6619, \"vTargetMean\": 0.5443, \"outcomeMean\": 0.5475, \"nActsMean\": 7.336, \"hasSearchValue\": 914708, \"eotRows\": 231271, \"eotMask\": \"audit-only (V77 public obs has no transient buff fields)\", \"hpTargetMean\": 0.3774, \"turnTargetMean\": 0.3829} ｜ 进度：构建分片中 ｜ 来源：training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log"
+        "k": "v8.6 队列 · v8.6 · 采集后自动分片 + 引擎交接文档 [done]",
+        "v": "分片已产出 training/v86/exit/shard-v86-js-1m.json，交接文档 docs/v86-engine-handoff.md ｜ 进度：已产出 ｜ 来源：training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log"
       },
       {
         "k": "v8.6 队列 · v8.6 · 模型训练 [ready]",
-        "v": "日志已产出（当前无匹配进程）：2026-12-23 18:54:01 finalize watcher start: node_pid=22556 traj=training\\v86\\exit\\traj-v86-js-1m.jsonl（training/v86/logs/finalizer2.stdout.log） ｜ 进度：日志已产出 ｜ 来源：training/v86/logs/finalizer2.stdout.log"
+        "v": "日志已产出（当前无匹配进程）：2026-12-23 19:07:06 build: .tmp\\torch-cuda-venv\\Scripts\\python.exe -B training\\v82\\build_exit_v82.py --traj training\\v86\\exit\\traj-v86-js-1m.jsonl --out training\\v86\\exit\\shard-v86-js-1m.npz（training/v86/logs/finalizer2.stdout.log） ｜ 进度：日志已产出 ｜ 来源：training/v86/logs/finalizer2.stdout.log"
       },
       {
         "k": "v8.6 队列 · v8.6 · v8.6 实验任务 [ready]",
@@ -2396,7 +2381,7 @@
       },
       {
         "k": "v8.6 采集明细",
-        "v": "state=done；decisions=914,936/1,000,000（91.49%，真实日志）；games=13696/13696；dps=82.19；eta=—s；elapsed=11132.6s；failures=0；bridgeErrors=0；leaks=0；pid=22556；traj=2787901281 B / 1019699 行；真实汇总：13696/13696 局 · 0 失败 · 0 桥错 · 914,936 / 1,000,000 决策（未达目标）· 82.19 决策/s · 3.09 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）"
+        "v": "state=done；decisions=1,000,303/1,000,000（100.00%，真实日志）；games=14990/15194；dps=94.07；eta=—s；elapsed=7.3s；failures=0；bridgeErrors=0；leaks=0；pid=27376；traj=2816576519 B / 1030283 行；真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=914,708 / games 13696 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 216.3s）"
       }
     ],
     "csharpRows": [
