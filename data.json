@@ -1,7 +1,7 @@
 {
   "schema": "kamidai-dashboard-v84/1",
-  "generatedAt": "2026-12-23T04:42:54.946Z",
-  "serverNowMs": 1798000974946,
+  "generatedAt": "2026-12-23T04:48:10.037Z",
+  "serverNowMs": 1798001290037,
   "phase": "v8.4 · 修漂移 / 信念搜索 / 卡牌表征 / C# 高速采集",
   "headline": "正在跑：C# 高速采集 · v82collect 运行中（C# 引擎） —— C# 高速采集（运行中）；V78 仍是默认。",
   "version": "7.8.0",
@@ -14,15 +14,15 @@
   "live": {
     "tasks": [
       {
-        "id": "proc:v83:csharp:2800",
+        "id": "proc:v82:csharp:22916",
         "kind": "experiment",
-        "version": "v83",
+        "version": "v82",
         "key": "csharp",
         "running": true,
         "phase": "process",
         "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
-        "subtitle": "活跃进程 PID 2800（HsSim.exe）：\"D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v74\\HsSim.exe\" v82collect --root D:\\DSH\\Future\\kamidai --weights training/v77/weights-v78-full-best.pt --tag v83-prod-final --train-decks 4 --seeds 1 --seed-base 991101 --sims 4 --worker",
-        "phaseText": "C# 进程运行中：HsSim.exe PID 2800",
+        "subtitle": "活跃进程 PID 22916（HsSim.exe）：\"D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v74\\HsSim.exe\" v82collect --root D:\\DSH\\Future\\kamidai --weights training/v77/weights-v78-full-best.pt --tag v85-exit-200k --train-decks 64 --seeds 45 --seed-base 991101 --sims 12 --work",
+        "phaseText": "C# 进程运行中：HsSim.exe PID 22916",
         "logTail": [],
         "progress": {
           "kind": "count",
@@ -31,16 +31,16 @@
           "pct": null,
           "label": "C# 采集运行中"
         },
-        "source": "process:2800",
-        "updatedAt": "2026-12-23T04:42:29.797Z",
-        "mtimeMs": 1798000949797,
+        "source": "process:22916",
+        "updatedAt": "2026-12-23T04:45:19.739Z",
+        "mtimeMs": 1798001119739,
         "pids": [
-          2800
+          22916
         ]
       }
     ],
     "mainTaskKind": "experiment",
-    "mainTaskId": "proc:v83:csharp:2800",
+    "mainTaskId": "proc:v82:csharp:22916",
     "activeCount": 1,
     "queued": false,
     "queuedState": "running"
@@ -131,30 +131,30 @@
       "vsGreedy": "8–0",
       "vsScore": "7–1",
       "equiv": "all diff=0: classic 16g greedy/score/mcts/v74sample; modern 12g greedy/score; core-reprints 12g greedy/score + 8g mcts/v74sample; fuzz 6g cl",
-      "docsAt": "2026-12-23T04:41:26.498Z",
-      "readmeAt": "2026-12-23T04:41:12.728Z",
+      "docsAt": "2026-12-23T04:43:14.314Z",
+      "readmeAt": "2026-12-23T04:43:13.262Z",
       "running": true,
-      "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 2800）"
+      "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 22916）"
     },
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
-    "fasterstoneAt": "2026-12-23T04:41:26.498Z",
-    "updatedAt": "2026-12-23T04:42:54.952Z"
+    "fasterstoneAt": "2026-12-23T04:43:14.314Z",
+    "updatedAt": "2026-12-23T04:48:10.042Z"
   },
   "v84Status": {
     "version": "v8.4",
     "state": "running",
     "stateText": "v8.4 实验训练中：C# 高速采集",
-    "detail": "活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 2800）",
+    "detail": "活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 22916）",
     "activeCount": 1,
     "errorCount": 0,
     "activeTasks": [
       {
-        "id": "proc:v83:csharp:2800",
+        "id": "proc:v82:csharp:22916",
         "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
         "phase": "process",
         "running": true,
-        "phaseText": "C# 进程运行中：HsSim.exe PID 2800",
-        "source": "process:2800",
+        "phaseText": "C# 进程运行中：HsSim.exe PID 22916",
+        "source": "process:22916",
         "progress": {
           "kind": "count",
           "done": null,
@@ -163,7 +163,7 @@
           "label": "C# 采集运行中"
         },
         "pids": [
-          2800
+          22916
         ]
       }
     ],
@@ -221,10 +221,10 @@
         "plan": "用 C# v82collect 接入采集；修复二层惰性克隆泄漏后打开跨决策复用",
         "from": "v8.2 opt3：8 局 627 决策 8.08s ≈77.6 决策/s，0 失败；已部署待接入",
         "state": "running",
-        "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 2800）"
+        "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 22916）"
       }
     ],
-    "updatedAt": "2026-12-23T04:42:54.951Z"
+    "updatedAt": "2026-12-23T04:48:10.042Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -914,7 +914,7 @@
     {
       "when": "12-23",
       "title": "v8.4 实验训练中：修漂移 / 信念搜索 2-ply / 卡牌表征 / C# 高速采集",
-      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 实验训练中：C# 高速采集。活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 2800）",
+      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 实验训练中：C# 高速采集。活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 22916）",
       "tone": "blue",
       "live": true
     },
@@ -1412,7 +1412,7 @@
     "v84Rows": [
       {
         "k": "v8.4 状态",
-        "v": "v8.4 实验训练中：C# 高速采集 · 活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 2800）"
+        "v": "v8.4 实验训练中：C# 高速采集 · 活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 22916）"
       },
       {
         "k": "自动探测范围",
