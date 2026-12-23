@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v89/1",
-  "generatedAt": "2026-12-23T20:18:13.627Z",
-  "serverNowMs": 1798057093627,
+  "generatedAt": "2026-12-23T20:23:28.847Z",
+  "serverNowMs": 1798057408847,
   "phase": "v8.8 已收尾（两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁均未过；第二批 214 唯一牌组 920,294 决策完成）→ v8.9 进行中：value 融合/集成 + 1.92M 数据 value 训练 + 第三批 214×96 长采集 v89-js-96s（目标 1,400,000 决策）",
-  "headline": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%））；v8.8 已收尾：200k mix75 score1104 -0.18pp 未过 / uct1104 +4.17pp 过；joint214 mix75 score1104 +2.26pp 过 / uct1104 +1.45pp 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并完成 276 局门禁（score -1.45pp / uct-strong +2.17pp 均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；V78 仍是默认。",
+  "headline": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）） + v8.9 · 1.92M 数据 value 训练（正在训练）；v8.8 已收尾：200k mix75 score1104 -0.18pp 未过 / uct1104 +4.17pp 过；joint214 mix75 score1104 +2.26pp 过 / uct1104 +1.45pp 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并完成 276 局门禁（score -1.45pp / uct-strong +2.17pp 均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -23,23 +23,23 @@
         "subtitle": "training/v89/logs/collect-js-96s.log",
         "progress": {
           "kind": "count",
-          "done": 277340,
+          "done": 301842,
           "total": 1400000,
-          "pct": 0.1981,
-          "label": "4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%）"
+          "pct": 0.21560142857142858,
+          "label": "4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）"
         },
-        "phaseText": "运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+        "phaseText": "运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
         "source": "training/v89/logs/collect-js-96s.log",
-        "updatedAt": "2026-12-23T20:18:13.627Z",
-        "mtimeMs": 1798057093627,
+        "updatedAt": "2026-12-23T20:23:28.847Z",
+        "mtimeMs": 1798057408847,
         "pids": [
           15868
         ],
         "logTail": [
-          "[v82-exit-collect] 完成 4052/20544 局（新决策 276584，累计 276584/1400000）59.0 决策/s",
-          "[v82-exit-collect] 完成 4056/20544 局（新决策 276823，累计 276823/1400000）59.0 决策/s",
-          "[v82-exit-collect] 完成 4060/20544 局（新决策 277043，累计 277043/1400000）59.0 决策/s",
-          "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s"
+          "[v82-exit-collect] 完成 4424/20544 局（新决策 300931，累计 300931/1400000）60.2 决策/s",
+          "[v82-exit-collect] 完成 4428/20544 局（新决策 301291，累计 301291/1400000）60.2 决策/s",
+          "[v82-exit-collect] 完成 4432/20544 局（新决策 301618，累计 301618/1400000）60.2 决策/s",
+          "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s"
         ],
         "data": {
           "kind": "collect",
@@ -53,28 +53,28 @@
             "seedBase": 986303,
             "weights": "training/v77/weights-v78-full-best.pt"
           },
-          "gamesDone": 4064,
+          "gamesDone": 4436,
           "plannedGames": 20544,
-          "gamesPct": 0.19781931464174454,
-          "decisions": 277340,
+          "gamesPct": 0.21592679127725856,
+          "decisions": 301842,
           "decisionsTarget": 1400000,
-          "dps": 59,
-          "etaSec": 19028.13559322034,
-          "elapsedSec": 4736.748,
+          "dps": 60.2,
+          "etaSec": 18241.827242524916,
+          "elapsedSec": 5051.968,
           "failures": 0,
           "bridgeErrors": 0,
-          "remainingDecisions": 1122660,
-          "remainingGames": 16480,
+          "remainingDecisions": 1098158,
+          "remainingGames": 16108,
           "uniqueDecks": 214,
           "slotDecks": 214,
-          "trajBytes": 787895213,
-          "trajLines": 285560,
-          "trajBytesHuman": "751.4 MB",
-          "etaHuman": "5h17m",
-          "elapsedHuman": "1h18m",
+          "trajBytes": 854217516,
+          "trajLines": 310796,
+          "trajBytesHuman": "814.6 MB",
+          "etaHuman": "5h04m",
+          "elapsedHuman": "1h24m",
           "pid": 15868,
           "startedAt": "2026-12-23T18:59:16.879Z",
-          "lastLine": "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+          "lastLine": "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
           "summaryDone": false
         },
         "v89": {
@@ -89,35 +89,130 @@
             "seedBase": 986303,
             "weights": "training/v77/weights-v78-full-best.pt"
           },
-          "gamesDone": 4064,
+          "gamesDone": 4436,
           "plannedGames": 20544,
-          "gamesPct": 0.19781931464174454,
-          "decisions": 277340,
+          "gamesPct": 0.21592679127725856,
+          "decisions": 301842,
           "decisionsTarget": 1400000,
-          "dps": 59,
-          "etaSec": 19028.13559322034,
-          "elapsedSec": 4736.748,
+          "dps": 60.2,
+          "etaSec": 18241.827242524916,
+          "elapsedSec": 5051.968,
           "failures": 0,
           "bridgeErrors": 0,
-          "remainingDecisions": 1122660,
-          "remainingGames": 16480,
+          "remainingDecisions": 1098158,
+          "remainingGames": 16108,
           "uniqueDecks": 214,
           "slotDecks": 214,
-          "trajBytes": 787895213,
-          "trajLines": 285560,
-          "trajBytesHuman": "751.4 MB",
-          "etaHuman": "5h17m",
-          "elapsedHuman": "1h18m",
+          "trajBytes": 854217516,
+          "trajLines": 310796,
+          "trajBytesHuman": "814.6 MB",
+          "etaHuman": "5h04m",
+          "elapsedHuman": "1h24m",
           "pid": 15868,
           "startedAt": "2026-12-23T18:59:16.879Z",
-          "lastLine": "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+          "lastLine": "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
           "summaryDone": false
+        }
+      },
+      {
+        "id": "v89q:value-192m:train-value-v89-mega-vsearch",
+        "kind": "v89train",
+        "running": true,
+        "version": "v89",
+        "key": "value-192m",
+        "title": "v8.9 · 1.92M 数据 value 训练",
+        "subtitle": "training/v89/logs/train-value-v89-mega-vsearch.log",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "正在训练"
+        },
+        "phaseText": "运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+        "source": "training/v89/logs/train-value-v89-mega-vsearch.log",
+        "updatedAt": "2026-12-23T20:23:28.847Z",
+        "mtimeMs": 1798057408847,
+        "pids": [
+          21004
+        ],
+        "logTail": [
+          "guard v88_920k_b ok states=920060 games=13696 decks=214 weight=1.0",
+          "alignment self-test ok: 1000 random global rows bit-equal across 31 fields (3 shards)",
+          "formula=vsearch N=1978025 shards=[1000067, 57898, 920060] validVsearch=1925854 trainRaw=1636004 trainEff=1690183.4 val=289850 valGames=4423 gidOverlap=0 oldJointValRows=160806",
+          "init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}"
+        ],
+        "data": {
+          "kind": "train",
+          "lineKey": "value-192m",
+          "progress": {
+            "kind": "indeterminate",
+            "pct": null,
+            "label": "正在训练"
+          },
+          "metrics": {
+            "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+            "tag": "value-v89-mega-mix75",
+            "valInit": {
+              "vBCE": 0.4953,
+              "acc": null,
+              "top1": null
+            },
+            "valBest": {
+              "vBCE": 0.4595,
+              "acc": null,
+              "top1": null
+            },
+            "valFinal": null,
+            "bestEpoch": 3,
+            "epochs": 3,
+            "lossType": null,
+            "changedTensors": null,
+            "rows": null
+          },
+          "fusion": null,
+          "logRel": "training/v89/logs/train-value-v89-mega-vsearch.log",
+          "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+          "lastLine": "[v89-mega] init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+          "pid": 21004
+        },
+        "v89": {
+          "kind": "train",
+          "lineKey": "value-192m",
+          "progress": {
+            "kind": "indeterminate",
+            "pct": null,
+            "label": "正在训练"
+          },
+          "metrics": {
+            "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+            "tag": "value-v89-mega-mix75",
+            "valInit": {
+              "vBCE": 0.4953,
+              "acc": null,
+              "top1": null
+            },
+            "valBest": {
+              "vBCE": 0.4595,
+              "acc": null,
+              "top1": null
+            },
+            "valFinal": null,
+            "bestEpoch": 3,
+            "epochs": 3,
+            "lossType": null,
+            "changedTensors": null,
+            "rows": null
+          },
+          "fusion": null,
+          "logRel": "training/v89/logs/train-value-v89-mega-vsearch.log",
+          "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+          "lastLine": "[v89-mega] init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+          "pid": 21004
         }
       }
     ],
     "mainTaskKind": "v89collect",
     "mainTaskId": "v89q:collect:collect-js-96s",
-    "activeCount": 1,
+    "activeCount": 2,
     "queued": false,
     "queuedState": "running"
   },
@@ -126,7 +221,7 @@
     "title": "当前阶段 · v8.8 已收尾（两候选均未双过，V78 仍默认）→ v8.9：value 融合/集成 + 1.92M 数据 value 训练 + 第三批 214×96 长采集",
     "verdict": "V78 仍为默认（v8.8 两候选均未双过）；v8.9 进行中：value 融合/集成与 1.92M 数据 value 训练 + 第三批 214 套 × 96 seeds 长采集 v89-js-96s（目标 1,400,000 决策）",
     "summary": "v8.8 已收尾：200k mix75 score1104 -0.18pp CI[-2.45,+1.99] 未过、uct1104 +4.17pp CI[+1.63,+6.61] 过；joint214 mix75 score1104 +2.26pp CI[+0.09,+4.53] 过、uct1104 +1.45pp CI[-1.09,+3.99] 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并完成 276 局门禁（score -1.45pp / uct-strong +2.17pp，两项均未过 → 未晋级）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成。v8.5 已收尾：干净 v_target +0.36pp 未过。现进入 v8.9：value 融合/集成与 1.92M 数据 value 训练（排队/启动中），第三批 214×96 长采集 v89-js-96s 进行中（目标 1,400,000 决策）。",
-    "headlineChip": "v8.8 已收尾（两候选均未双过）→ v8.9 进行中（1 项）",
+    "headlineChip": "v8.8 已收尾（两候选均未双过）→ v8.9 进行中（2 项）",
     "defaultModel": {
       "id": "V78",
       "weights": "training/v77/weights-v78-full-best.pt",
@@ -306,9 +401,9 @@
         "tone": "green",
         "verdict": "✅ v8.8 已收尾 · 🔵 v8.9 进行中",
         "title": "v8.8 已收尾（两候选均未双过，V78 仍默认）→ v8.9：value 融合/集成 + 1.92M 数据 value 训练 + 第三批 214×96 长采集",
-        "result": "v8.8 已收尾：200k mix75 score1104 -0.18pp CI [-2.45pp, +1.99pp] 未过 / uct1104 +4.17pp CI [+1.63pp, +6.61pp] 过；joint214 mix75 score1104 +2.26pp CI [+0.09pp, +4.53pp] 过 / uct1104 +1.45pp CI [-1.09pp, +3.99pp] 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁（两项均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%））",
+        "result": "v8.8 已收尾：200k mix75 score1104 -0.18pp CI [-2.45pp, +1.99pp] 未过 / uct1104 +4.17pp CI [+1.63pp, +6.61pp] 过；joint214 mix75 score1104 +2.26pp CI [+0.09pp, +4.53pp] 过 / uct1104 +1.45pp CI [-1.09pp, +3.99pp] 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁（两项均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）） + v8.9 · 1.92M 数据 value 训练（正在训练）",
         "plain": "v8.8 的 1104 局决定性复核已经出完：200k mix75 只过 uct-strong、没过 score；joint214 mix75 只过 score、没过 uct-strong；两个候选都未双过，所以 V78 仍是默认。joint214-vsearch 训练已结束，正在等 v8.9 门禁；第二批 214 套采集已完成 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m。v8.9 接着做 value 融合/集成与 1.92M 数据 value 训练，并启动第三批 214 套 × 96 seeds 长采集（目标 140 万决策）。",
-        "detail": "v8.8：v8.8 已收尾：200k mix75 score1104 -0.18pp CI [-2.45pp, +1.99pp] 未过 / uct1104 +4.17pp CI [+1.63pp, +6.61pp] 过；joint214 mix75 score1104 +2.26pp CI [+0.09pp, +4.53pp] 过 / uct1104 +1.45pp CI [-1.09pp, +3.99pp] 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁（两项均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；v8.9：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s；v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：已完成：13696/13696 局 · 920,294/1,000,000 决策 · 唯一牌组 214 套 · 0 失败 / 0 桥错 · 耗时 3h44m · traj 2.42 GB / 947,686 行（training/v88/exit/collect-v88-js-1m-b.json）；v8.8 · joint214 mix75 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 633-0-471（57.34%） vs V78 617-0-487（55.89%），配对 +1.45pp CI [-1.09pp, 3.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-uct-1104-s1270501.json）；v8.8 · joint214 mix75 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 709-0-395（64.22%） vs V78 684-0-420（61.96%），配对 +2.26pp CI [0.09pp, 4.53pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-score-1104-s1260501.json）；v8.8 · joint214 mix75 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 160-0-116（57.97%） vs V78 156-0-120（56.52%），配对 +1.45pp CI [-2.90pp, 5.80pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-uct-276-s1250501.json）；v8.8 · joint214 mix75 · score 276 局：276 局决定性复核（score）已完成：score：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-2.54pp, 6.16pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-score-276-s1240501.json）；v8.8 · vsearch 1M · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · vsearch 1M · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · mix75 200k · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · mix75 200k · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · mix75 200k · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）；joint214-vsearch 已训练完，276 局门禁已出结果：score -1.45pp CI [-6.16pp, +3.26pp] 未过、uct-strong +2.17pp CI [-2.90pp, +7.61pp] 未过 → 两项均未过 · 未晋级 · V78 仍默认",
+        "detail": "v8.8：v8.8 已收尾：200k mix75 score1104 -0.18pp CI [-2.45pp, +1.99pp] 未过 / uct1104 +4.17pp CI [+1.63pp, +6.61pp] 过；joint214 mix75 score1104 +2.26pp CI [+0.09pp, +4.53pp] 过 / uct1104 +1.45pp CI [-1.09pp, +3.99pp] 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁（两项均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；v8.9：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s；v8.9 · 1.92M 数据 value 训练：运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}；v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：已完成：13696/13696 局 · 920,294/1,000,000 决策 · 唯一牌组 214 套 · 0 失败 / 0 桥错 · 耗时 3h44m · traj 2.42 GB / 947,686 行（training/v88/exit/collect-v88-js-1m-b.json）；v8.8 · joint214 mix75 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 633-0-471（57.34%） vs V78 617-0-487（55.89%），配对 +1.45pp CI [-1.09pp, 3.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-uct-1104-s1270501.json）；v8.8 · joint214 mix75 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 709-0-395（64.22%） vs V78 684-0-420（61.96%），配对 +2.26pp CI [0.09pp, 4.53pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-score-1104-s1260501.json）；v8.8 · joint214 mix75 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 160-0-116（57.97%） vs V78 156-0-120（56.52%），配对 +1.45pp CI [-2.90pp, 5.80pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-uct-276-s1250501.json）；v8.8 · joint214 mix75 · score 276 局：276 局决定性复核（score）已完成：score：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-2.54pp, 6.16pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-score-276-s1240501.json）；v8.8 · vsearch 1M · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · vsearch 1M · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · mix75 200k · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · mix75 200k · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · mix75 200k · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）；joint214-vsearch 已训练完，276 局门禁已出结果：score -1.45pp CI [-6.16pp, +3.26pp] 未过、uct-strong +2.17pp CI [-2.90pp, +7.61pp] 未过 → 两项均未过 · 未晋级 · V78 仍默认",
         "status": "v8.8 已收尾 · V78 仍默认；v8.9 进行中 / 已排队"
       }
     ],
@@ -700,12 +795,22 @@
       {
         "key": "collect",
         "tone": "cyan",
-        "verdict": "🔵 第三批 214×96 采集中 19.8%",
+        "verdict": "🔵 第三批 214×96 采集中 21.6%",
         "title": "v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）",
-        "result": "运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+        "result": "运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
         "plain": "引擎线第三批长采集 v89-js-96s：214 套唯一牌组 × 96 seeds = 20,544 局，目标 1,400,000 决策，预计约 5–6 小时；实时显示局数/决策/dps/ETA/剩余，完成后自动切“已完成”。",
-        "detail": "运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s ｜ 来源 training/v89/logs/collect-js-96s.log · 存活 PID 15868 · 进度：4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%） ｜ 看板每 15 秒扫描 training/v89/logs、training/v89/reports、training/v89/eval、training/v89/exit、scripts/v89*；无日志/无存活 PID 时显示“v89 已排队/启动中”，不把已完成任务标运行中。",
-        "status": "4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%）"
+        "detail": "运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s ｜ 来源 training/v89/logs/collect-js-96s.log · 存活 PID 15868 · 进度：4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%） ｜ 看板每 15 秒扫描 training/v89/logs、training/v89/reports、training/v89/eval、training/v89/exit、scripts/v89*；无日志/无存活 PID 时显示“v89 已排队/启动中”，不把已完成任务标运行中。",
+        "status": "4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）"
+      },
+      {
+        "key": "value-192m",
+        "tone": "cyan",
+        "verdict": "🔵 训练中 · 正在训练",
+        "title": "v8.9 · 1.92M 数据 value 训练",
+        "result": "运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+        "plain": "v8.9 主线：1.92M 数据 value 训练正在运行（1M + missing23 过采样，环境 214 套训练牌组），冻结骨干策略；实时显示 PID、进度与 val 指标。",
+        "detail": "运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513} ｜ 来源 training/v89/logs/train-value-v89-mega-vsearch.log · 存活 PID 21004 · 进度：正在训练 ｜ 看板每 15 秒扫描 training/v89/logs、training/v89/reports、training/v89/eval、training/v89/exit、scripts/v89*；无日志/无存活 PID 时显示“v89 已排队/启动中”，不把已完成任务标运行中。",
+        "status": "正在训练"
       },
       {
         "key": "gate1104",
@@ -748,14 +853,14 @@
         "status": "已完成 · 本项未过"
       },
       {
-        "key": "value-192m",
+        "key": "train-train-value-v89-mega-mix75",
         "tone": "green",
         "verdict": "✅ 训练完成 · 待门禁",
-        "title": "v8.9 · 1.92M 数据 value 训练",
-        "result": "训练已完成，待 276 局门禁：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3（training/v89/reports/train-value-v89-mega-mix75.json）",
-        "plain": "v8.9 主线：用 1.92M 数据（1M + missing23 过采样，环境 214 套训练牌组）重训 value 头，冻结骨干策略；无训练日志/存活 PID 时显示“v89 已排队/启动中”。",
-        "detail": "训练已完成，待 276 局门禁：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3（training/v89/reports/train-value-v89-mega-mix75.json） ｜ 来源 training/v89/logs/train-value-v89-mega-mix75.log · 进度：训练已完成 · 待门禁 ｜ 看板每 15 秒扫描 training/v89/logs、training/v89/reports、training/v89/eval、training/v89/exit、scripts/v89*；无日志/无存活 PID 时显示“v89 已排队/启动中”，不把已完成任务标运行中。",
-        "status": "训练已完成 · 待门禁"
+        "title": "v8.9 · train-value-v89-mega-mix75",
+        "result": "训练已完成：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3",
+        "plain": "v8.9 自动发现的新 v8.9 文件/日志；只认真实日志、报告与存活 PID。",
+        "detail": "训练已完成：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3 ｜ 来源 training/v89/logs/train-value-v89-mega-mix75.log · 进度：日志已产出 ｜ 看板每 15 秒扫描 training/v89/logs、training/v89/reports、training/v89/eval、training/v89/exit、scripts/v89*；无日志/无存活 PID 时显示“v89 已排队/启动中”，不把已完成任务标运行中。",
+        "status": "日志已产出"
       },
       {
         "key": "value-fusion",
@@ -789,13 +894,13 @@
       }
     ],
     "v89State": "running",
-    "v89Label": "进行中（1 项）",
+    "v89Label": "进行中（2 项）",
     "v89Status": {
       "version": "v8.9",
       "state": "running",
-      "stateText": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%））",
-      "detail": "v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
-      "runningCount": 1,
+      "stateText": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）） + v8.9 · 1.92M 数据 value 训练（正在训练）",
+      "detail": "v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s；v8.9 · 1.92M 数据 value 训练：运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+      "runningCount": 2,
       "errorCount": 0,
       "activeTasks": [
         {
@@ -804,14 +909,14 @@
           "title": "v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）",
           "phase": "log",
           "running": true,
-          "phaseText": "运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+          "phaseText": "运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
           "source": "training/v89/logs/collect-js-96s.log",
           "progress": {
             "kind": "count",
-            "done": 277340,
+            "done": 301842,
             "total": 1400000,
-            "pct": 0.1981,
-            "label": "4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%）"
+            "pct": 0.21560142857142858,
+            "label": "4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）"
           },
           "pids": [
             15868
@@ -828,35 +933,92 @@
               "seedBase": 986303,
               "weights": "training/v77/weights-v78-full-best.pt"
             },
-            "gamesDone": 4064,
+            "gamesDone": 4436,
             "plannedGames": 20544,
-            "gamesPct": 0.19781931464174454,
-            "decisions": 277340,
+            "gamesPct": 0.21592679127725856,
+            "decisions": 301842,
             "decisionsTarget": 1400000,
-            "dps": 59,
-            "etaSec": 19028.13559322034,
-            "elapsedSec": 4736.748,
+            "dps": 60.2,
+            "etaSec": 18241.827242524916,
+            "elapsedSec": 5051.968,
             "failures": 0,
             "bridgeErrors": 0,
-            "remainingDecisions": 1122660,
-            "remainingGames": 16480,
+            "remainingDecisions": 1098158,
+            "remainingGames": 16108,
             "uniqueDecks": 214,
             "slotDecks": 214,
-            "trajBytes": 787895213,
-            "trajLines": 285560,
-            "trajBytesHuman": "751.4 MB",
-            "etaHuman": "5h17m",
-            "elapsedHuman": "1h18m",
+            "trajBytes": 854217516,
+            "trajLines": 310796,
+            "trajBytesHuman": "814.6 MB",
+            "etaHuman": "5h04m",
+            "elapsedHuman": "1h24m",
             "pid": 15868,
             "startedAt": "2026-12-23T18:59:16.879Z",
-            "lastLine": "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+            "lastLine": "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
             "summaryDone": false
           },
           "logTail": [
-            "[v82-exit-collect] 完成 4052/20544 局（新决策 276584，累计 276584/1400000）59.0 决策/s",
-            "[v82-exit-collect] 完成 4056/20544 局（新决策 276823，累计 276823/1400000）59.0 决策/s",
-            "[v82-exit-collect] 完成 4060/20544 局（新决策 277043，累计 277043/1400000）59.0 决策/s",
-            "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s"
+            "[v82-exit-collect] 完成 4424/20544 局（新决策 300931，累计 300931/1400000）60.2 决策/s",
+            "[v82-exit-collect] 完成 4428/20544 局（新决策 301291，累计 301291/1400000）60.2 决策/s",
+            "[v82-exit-collect] 完成 4432/20544 局（新决策 301618，累计 301618/1400000）60.2 决策/s",
+            "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s"
+          ]
+        },
+        {
+          "id": "v89q:value-192m:train-value-v89-mega-vsearch",
+          "key": "value-192m",
+          "title": "v8.9 · 1.92M 数据 value 训练",
+          "phase": "log",
+          "running": true,
+          "phaseText": "运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+          "source": "training/v89/logs/train-value-v89-mega-vsearch.log",
+          "progress": {
+            "kind": "indeterminate",
+            "pct": null,
+            "label": "正在训练"
+          },
+          "pids": [
+            21004
+          ],
+          "data": {
+            "kind": "train",
+            "lineKey": "value-192m",
+            "progress": {
+              "kind": "indeterminate",
+              "pct": null,
+              "label": "正在训练"
+            },
+            "metrics": {
+              "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+              "tag": "value-v89-mega-mix75",
+              "valInit": {
+                "vBCE": 0.4953,
+                "acc": null,
+                "top1": null
+              },
+              "valBest": {
+                "vBCE": 0.4595,
+                "acc": null,
+                "top1": null
+              },
+              "valFinal": null,
+              "bestEpoch": 3,
+              "epochs": 3,
+              "lossType": null,
+              "changedTensors": null,
+              "rows": null
+            },
+            "fusion": null,
+            "logRel": "training/v89/logs/train-value-v89-mega-vsearch.log",
+            "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+            "lastLine": "[v89-mega] init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+            "pid": 21004
+          },
+          "logTail": [
+            "guard v88_920k_b ok states=920060 games=13696 decks=214 weight=1.0",
+            "alignment self-test ok: 1000 random global rows bit-equal across 31 fields (3 shards)",
+            "formula=vsearch N=1978025 shards=[1000067, 57898, 920060] validVsearch=1925854 trainRaw=1636004 trainEff=1690183.4 val=289850 valGames=4423 gidOverlap=0 oldJointValRows=160806",
+            "init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}"
           ]
         }
       ],
@@ -869,17 +1031,17 @@
           "pids": [
             15868
           ],
-          "note": "运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+          "note": "运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
           "progress": {
             "kind": "count",
-            "done": 277340,
+            "done": 301842,
             "total": 1400000,
-            "pct": 0.1981,
-            "label": "4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%）"
+            "pct": 0.21560142857142858,
+            "label": "4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）"
           },
           "source": "training/v89/logs/collect-js-96s.log",
-          "updatedAt": "2026-12-23T20:18:12.992Z",
-          "mtimeMs": 1798057092992.855,
+          "updatedAt": "2026-12-23T20:23:26.918Z",
+          "mtimeMs": 1798057406918.2524,
           "data": {
             "kind": "collect",
             "cfg": {
@@ -892,35 +1054,93 @@
               "seedBase": 986303,
               "weights": "training/v77/weights-v78-full-best.pt"
             },
-            "gamesDone": 4064,
+            "gamesDone": 4436,
             "plannedGames": 20544,
-            "gamesPct": 0.19781931464174454,
-            "decisions": 277340,
+            "gamesPct": 0.21592679127725856,
+            "decisions": 301842,
             "decisionsTarget": 1400000,
-            "dps": 59,
-            "etaSec": 19028.13559322034,
-            "elapsedSec": 4736.748,
+            "dps": 60.2,
+            "etaSec": 18241.827242524916,
+            "elapsedSec": 5051.968,
             "failures": 0,
             "bridgeErrors": 0,
-            "remainingDecisions": 1122660,
-            "remainingGames": 16480,
+            "remainingDecisions": 1098158,
+            "remainingGames": 16108,
             "uniqueDecks": 214,
             "slotDecks": 214,
-            "trajBytes": 787895213,
-            "trajLines": 285560,
-            "trajBytesHuman": "751.4 MB",
-            "etaHuman": "5h17m",
-            "elapsedHuman": "1h18m",
+            "trajBytes": 854217516,
+            "trajLines": 310796,
+            "trajBytesHuman": "814.6 MB",
+            "etaHuman": "5h04m",
+            "elapsedHuman": "1h24m",
             "pid": 15868,
             "startedAt": "2026-12-23T18:59:16.879Z",
-            "lastLine": "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+            "lastLine": "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
             "summaryDone": false
           },
           "logTail": [
-            "[v82-exit-collect] 完成 4052/20544 局（新决策 276584，累计 276584/1400000）59.0 决策/s",
-            "[v82-exit-collect] 完成 4056/20544 局（新决策 276823，累计 276823/1400000）59.0 决策/s",
-            "[v82-exit-collect] 完成 4060/20544 局（新决策 277043，累计 277043/1400000）59.0 决策/s",
-            "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s"
+            "[v82-exit-collect] 完成 4424/20544 局（新决策 300931，累计 300931/1400000）60.2 决策/s",
+            "[v82-exit-collect] 完成 4428/20544 局（新决策 301291，累计 301291/1400000）60.2 决策/s",
+            "[v82-exit-collect] 完成 4432/20544 局（新决策 301618，累计 301618/1400000）60.2 决策/s",
+            "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s"
+          ]
+        },
+        {
+          "key": "value-192m",
+          "title": "v8.9 · 1.92M 数据 value 训练",
+          "state": "running",
+          "running": true,
+          "pids": [
+            21004
+          ],
+          "note": "运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+          "progress": {
+            "kind": "indeterminate",
+            "pct": null,
+            "label": "正在训练"
+          },
+          "source": "training/v89/logs/train-value-v89-mega-vsearch.log",
+          "updatedAt": "2026-12-23T20:21:14.551Z",
+          "mtimeMs": 1798057274551.8865,
+          "data": {
+            "kind": "train",
+            "lineKey": "value-192m",
+            "progress": {
+              "kind": "indeterminate",
+              "pct": null,
+              "label": "正在训练"
+            },
+            "metrics": {
+              "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+              "tag": "value-v89-mega-mix75",
+              "valInit": {
+                "vBCE": 0.4953,
+                "acc": null,
+                "top1": null
+              },
+              "valBest": {
+                "vBCE": 0.4595,
+                "acc": null,
+                "top1": null
+              },
+              "valFinal": null,
+              "bestEpoch": 3,
+              "epochs": 3,
+              "lossType": null,
+              "changedTensors": null,
+              "rows": null
+            },
+            "fusion": null,
+            "logRel": "training/v89/logs/train-value-v89-mega-vsearch.log",
+            "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+            "lastLine": "[v89-mega] init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+            "pid": 21004
+          },
+          "logTail": [
+            "guard v88_920k_b ok states=920060 games=13696 decks=214 weight=1.0",
+            "alignment self-test ok: 1000 random global rows bit-equal across 31 fields (3 shards)",
+            "formula=vsearch N=1978025 shards=[1000067, 57898, 920060] validVsearch=1925854 trainRaw=1636004 trainEff=1690183.4 val=289850 valGames=4423 gidOverlap=0 oldJointValRows=160806",
+            "init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}"
           ]
         },
         {
@@ -1064,27 +1284,26 @@
           ]
         },
         {
-          "key": "value-192m",
-          "title": "v8.9 · 1.92M 数据 value 训练",
+          "key": "train-train-value-v89-mega-mix75",
+          "title": "v8.9 · train-value-v89-mega-mix75",
           "state": "done",
           "running": false,
           "pids": [],
-          "note": "训练已完成，待 276 局门禁：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3（training/v89/reports/train-value-v89-mega-mix75.json）",
+          "note": "训练已完成：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3",
           "progress": {
             "kind": "indeterminate",
-            "pct": 1,
-            "label": "训练已完成 · 待门禁"
+            "pct": null,
+            "label": "日志已产出"
           },
           "source": "training/v89/logs/train-value-v89-mega-mix75.log",
           "updatedAt": "2026-12-23T19:39:54.563Z",
           "mtimeMs": 1798054794563.6357,
           "data": {
             "kind": "train",
-            "lineKey": "value-192m",
             "progress": {
               "kind": "indeterminate",
-              "pct": 1,
-              "label": "训练已完成 · 待门禁"
+              "pct": null,
+              "label": "日志已产出"
             },
             "metrics": {
               "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
@@ -1106,7 +1325,6 @@
               "changedTensors": null,
               "rows": null
             },
-            "fusion": null,
             "logRel": "training/v89/logs/train-value-v89-mega-mix75.log",
             "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
             "lastLine": "[v89-mega] saved training\\v89\\weights\\weights-value-v89-mega-mix75.pt formula=mix75 bestEpoch=3 vBCE 0.4953 -> 0.4595 delta=-0.0358 sha=564962ccb10e97b0de8061984c79894a4c56862e80396dd59fe0e5755cb8b543 el=1551.2s",
@@ -1273,38 +1491,40 @@
           "seedBase": 986303,
           "weights": "training/v77/weights-v78-full-best.pt"
         },
-        "gamesDone": 4064,
+        "gamesDone": 4436,
         "plannedGames": 20544,
-        "gamesPct": 0.19781931464174454,
-        "decisions": 277340,
+        "gamesPct": 0.21592679127725856,
+        "decisions": 301842,
         "decisionsTarget": 1400000,
-        "dps": 59,
-        "etaSec": 19028.13559322034,
-        "elapsedSec": 4736.748,
+        "dps": 60.2,
+        "etaSec": 18241.827242524916,
+        "elapsedSec": 5051.968,
         "failures": 0,
         "bridgeErrors": 0,
-        "remainingDecisions": 1122660,
-        "remainingGames": 16480,
+        "remainingDecisions": 1098158,
+        "remainingGames": 16108,
         "uniqueDecks": 214,
         "slotDecks": 214,
-        "trajBytes": 787895213,
-        "trajLines": 285560,
-        "trajBytesHuman": "751.4 MB",
-        "etaHuman": "5h17m",
-        "elapsedHuman": "1h18m",
+        "trajBytes": 854217516,
+        "trajLines": 310796,
+        "trajBytesHuman": "814.6 MB",
+        "etaHuman": "5h04m",
+        "elapsedHuman": "1h24m",
         "pid": 15868,
         "startedAt": "2026-12-23T18:59:16.879Z",
-        "lastLine": "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+        "lastLine": "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
         "summaryDone": false
       },
       "signals": [
         "training/v89/exit/traj-v89-js-96s.jsonl",
         "training/v89/logs/collect-js-96s.log",
+        "training/v89/logs/train-value-v89-mega-vsearch.log",
+        "training/v89/reports/adapt-ledger-v89.jsonl",
+        "training/v89/logs/train-value-v89-mega-vsearch.log.err",
         "training/v89/logs/gate-v89-mega-mix75-uct-strong-1104-s1350501.log",
         "training/v89/eval/gate-v89-mega-mix75-uct-strong-1104-s1350501.json",
         "training/v89/logs/gate-v89-mega-mix75-score-1104-s1340501.log",
         "training/v89/eval/gate-v89-mega-mix75-score-1104-s1340501.json",
-        "training/v89/reports/adapt-ledger-v89.jsonl",
         "training/v89/append_ledger_v89.py",
         "training/v89/logs/gate-v89-mega-mix75-uct-strong-1104-s1350501.log.err",
         "training/v89/logs/gate-v89-mega-mix75-score-1104-s1340501.log.err",
@@ -1315,9 +1535,7 @@
         "training/v89/logs/gate-v89-mega-mix75-uct-strong-276-s1330501.log.err",
         "training/v89/logs/gate-v89-mega-mix75-score-276-s1320501.log.err",
         "training/v89/logs/train-value-v89-mega-mix75.log",
-        "training/v89/reports/train-value-v89-mega-mix75.json",
-        "training/v89/weights/weights-value-v89-mega-mix75.pt",
-        "training/v89/train_value_mega_v89.py"
+        "training/v89/reports/train-value-v89-mega-mix75.json"
       ],
       "alivePidFiles": [
         {
@@ -1341,6 +1559,14 @@
         {
           "pid": 21752,
           "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v89-finalize-js-96s.ps1"
+        },
+        {
+          "pid": 21004,
+          "cmd": "\"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -u training\\v89\\train_value_mega_v89.py --formula vsearch --out training/v89/weights/weights-value-v89-mega-vsearch.pt --summary training/v89/reports/train-value-v89-mega-vsearch.json --epochs 3 -"
+        },
+        {
+          "pid": 25088,
+          "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -u training\\v89\\train_value_mega_v89.py --formula vsearch --out training/v89/weights/weights-value-v89-mega-vsearch.pt --summary training/v89/reports/train-value-v89-mega-vsearch.json --epochs"
         }
       ],
       "checked": [
@@ -1353,7 +1579,7 @@
         "scripts/v89*",
         "相关 node / python 进程"
       ],
-      "updatedAt": "2026-12-23T20:18:13.627Z"
+      "updatedAt": "2026-12-23T20:23:28.847Z"
     },
     "v84": [
       {
@@ -1470,7 +1696,7 @@
     "v84ReportAt": "2026-12-23T02:40:55.828Z",
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T11:20:00.269Z",
-    "updatedAt": "2026-12-23T20:18:13.683Z"
+    "updatedAt": "2026-12-23T20:23:28.987Z"
   },
   "v84Status": {
     "version": "v8.4",
@@ -1537,7 +1763,7 @@
         "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T20:18:13.636Z"
+    "updatedAt": "2026-12-23T20:23:28.869Z"
   },
   "v85Status": {
     "version": "v8.5",
@@ -1680,7 +1906,7 @@
       "docs/v85*",
       "相关 HsSim / node / python 进程"
     ],
-    "updatedAt": "2026-12-23T20:18:13.638Z"
+    "updatedAt": "2026-12-23T20:23:28.874Z"
   },
   "v86Status": {
     "version": "v8.6",
@@ -1743,7 +1969,7 @@
       "summaryRel": "training/v86/exit/collect-v86-js-1m.json",
       "shardRel": "training/v86/exit/shard-v86-js-1m.json",
       "source": "training/v86/exit/collect-v86-js-1m.json",
-      "updatedAt": "2026-12-23T20:18:13.627Z",
+      "updatedAt": "2026-12-23T20:23:28.847Z",
       "logTail": [
         "sidecar ready: D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v78-full-best.pt (cuda, nDecks=13, batch=true, bf16=1)",
         "完成 4/214 局（新决策 194，累计 999809/1000000）55.6 决策/s",
@@ -1794,8 +2020,8 @@
           "label": "1,000,303 / 1,000,000（100.0%）"
         },
         "source": "training/v86/exit/collect-v86-js-1m.json",
-        "updatedAt": "2026-12-23T20:18:13.627Z",
-        "mtimeMs": 1798057093627
+        "updatedAt": "2026-12-23T20:23:28.847Z",
+        "mtimeMs": 1798057408847
       },
       {
         "key": "finalize",
@@ -1809,8 +2035,8 @@
           "label": "已产出"
         },
         "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-        "updatedAt": "2026-12-23T20:18:13.627Z",
-        "mtimeMs": 1798057093627
+        "updatedAt": "2026-12-23T20:23:28.847Z",
+        "mtimeMs": 1798057408847
       },
       {
         "key": "gate",
@@ -1971,8 +2197,8 @@
         "label": "已产出"
       },
       "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-      "updatedAt": "2026-12-23T20:18:13.627Z",
-      "mtimeMs": 1798057093627
+      "updatedAt": "2026-12-23T20:23:28.847Z",
+      "mtimeMs": 1798057408847
     },
     "checked": [
       "training/v86",
@@ -1985,7 +2211,7 @@
       "scripts/v86*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T20:18:13.627Z"
+    "updatedAt": "2026-12-23T20:23:28.847Z"
   },
   "v87Status": {
     "version": "v8.7",
@@ -2154,7 +2380,7 @@
       "scripts/v87*",
       "相关 python / node 进程"
     ],
-    "updatedAt": "2026-12-23T20:18:13.627Z"
+    "updatedAt": "2026-12-23T20:23:28.847Z"
   },
   "v88Status": {
     "version": "v8.8",
@@ -2907,14 +3133,14 @@
       "scripts/v88*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T20:18:13.627Z"
+    "updatedAt": "2026-12-23T20:23:28.847Z"
   },
   "v89Status": {
     "version": "v8.9",
     "state": "running",
-    "stateText": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%））",
-    "detail": "v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
-    "runningCount": 1,
+    "stateText": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）） + v8.9 · 1.92M 数据 value 训练（正在训练）",
+    "detail": "v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s；v8.9 · 1.92M 数据 value 训练：运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+    "runningCount": 2,
     "errorCount": 0,
     "activeTasks": [
       {
@@ -2923,14 +3149,14 @@
         "title": "v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+        "phaseText": "运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
         "source": "training/v89/logs/collect-js-96s.log",
         "progress": {
           "kind": "count",
-          "done": 277340,
+          "done": 301842,
           "total": 1400000,
-          "pct": 0.1981,
-          "label": "4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%）"
+          "pct": 0.21560142857142858,
+          "label": "4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）"
         },
         "pids": [
           15868
@@ -2947,35 +3173,92 @@
             "seedBase": 986303,
             "weights": "training/v77/weights-v78-full-best.pt"
           },
-          "gamesDone": 4064,
+          "gamesDone": 4436,
           "plannedGames": 20544,
-          "gamesPct": 0.19781931464174454,
-          "decisions": 277340,
+          "gamesPct": 0.21592679127725856,
+          "decisions": 301842,
           "decisionsTarget": 1400000,
-          "dps": 59,
-          "etaSec": 19028.13559322034,
-          "elapsedSec": 4736.748,
+          "dps": 60.2,
+          "etaSec": 18241.827242524916,
+          "elapsedSec": 5051.968,
           "failures": 0,
           "bridgeErrors": 0,
-          "remainingDecisions": 1122660,
-          "remainingGames": 16480,
+          "remainingDecisions": 1098158,
+          "remainingGames": 16108,
           "uniqueDecks": 214,
           "slotDecks": 214,
-          "trajBytes": 787895213,
-          "trajLines": 285560,
-          "trajBytesHuman": "751.4 MB",
-          "etaHuman": "5h17m",
-          "elapsedHuman": "1h18m",
+          "trajBytes": 854217516,
+          "trajLines": 310796,
+          "trajBytesHuman": "814.6 MB",
+          "etaHuman": "5h04m",
+          "elapsedHuman": "1h24m",
           "pid": 15868,
           "startedAt": "2026-12-23T18:59:16.879Z",
-          "lastLine": "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+          "lastLine": "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
           "summaryDone": false
         },
         "logTail": [
-          "[v82-exit-collect] 完成 4052/20544 局（新决策 276584，累计 276584/1400000）59.0 决策/s",
-          "[v82-exit-collect] 完成 4056/20544 局（新决策 276823，累计 276823/1400000）59.0 决策/s",
-          "[v82-exit-collect] 完成 4060/20544 局（新决策 277043，累计 277043/1400000）59.0 决策/s",
-          "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s"
+          "[v82-exit-collect] 完成 4424/20544 局（新决策 300931，累计 300931/1400000）60.2 决策/s",
+          "[v82-exit-collect] 完成 4428/20544 局（新决策 301291，累计 301291/1400000）60.2 决策/s",
+          "[v82-exit-collect] 完成 4432/20544 局（新决策 301618，累计 301618/1400000）60.2 决策/s",
+          "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s"
+        ]
+      },
+      {
+        "id": "v89q:value-192m:train-value-v89-mega-vsearch",
+        "key": "value-192m",
+        "title": "v8.9 · 1.92M 数据 value 训练",
+        "phase": "log",
+        "running": true,
+        "phaseText": "运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+        "source": "training/v89/logs/train-value-v89-mega-vsearch.log",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "正在训练"
+        },
+        "pids": [
+          21004
+        ],
+        "data": {
+          "kind": "train",
+          "lineKey": "value-192m",
+          "progress": {
+            "kind": "indeterminate",
+            "pct": null,
+            "label": "正在训练"
+          },
+          "metrics": {
+            "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+            "tag": "value-v89-mega-mix75",
+            "valInit": {
+              "vBCE": 0.4953,
+              "acc": null,
+              "top1": null
+            },
+            "valBest": {
+              "vBCE": 0.4595,
+              "acc": null,
+              "top1": null
+            },
+            "valFinal": null,
+            "bestEpoch": 3,
+            "epochs": 3,
+            "lossType": null,
+            "changedTensors": null,
+            "rows": null
+          },
+          "fusion": null,
+          "logRel": "training/v89/logs/train-value-v89-mega-vsearch.log",
+          "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+          "lastLine": "[v89-mega] init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+          "pid": 21004
+        },
+        "logTail": [
+          "guard v88_920k_b ok states=920060 games=13696 decks=214 weight=1.0",
+          "alignment self-test ok: 1000 random global rows bit-equal across 31 fields (3 shards)",
+          "formula=vsearch N=1978025 shards=[1000067, 57898, 920060] validVsearch=1925854 trainRaw=1636004 trainEff=1690183.4 val=289850 valGames=4423 gidOverlap=0 oldJointValRows=160806",
+          "init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}"
         ]
       }
     ],
@@ -2988,17 +3271,17 @@
         "pids": [
           15868
         ],
-        "note": "运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+        "note": "运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
         "progress": {
           "kind": "count",
-          "done": 277340,
+          "done": 301842,
           "total": 1400000,
-          "pct": 0.1981,
-          "label": "4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%）"
+          "pct": 0.21560142857142858,
+          "label": "4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）"
         },
         "source": "training/v89/logs/collect-js-96s.log",
-        "updatedAt": "2026-12-23T20:18:12.992Z",
-        "mtimeMs": 1798057092992.855,
+        "updatedAt": "2026-12-23T20:23:26.918Z",
+        "mtimeMs": 1798057406918.2524,
         "data": {
           "kind": "collect",
           "cfg": {
@@ -3011,35 +3294,93 @@
             "seedBase": 986303,
             "weights": "training/v77/weights-v78-full-best.pt"
           },
-          "gamesDone": 4064,
+          "gamesDone": 4436,
           "plannedGames": 20544,
-          "gamesPct": 0.19781931464174454,
-          "decisions": 277340,
+          "gamesPct": 0.21592679127725856,
+          "decisions": 301842,
           "decisionsTarget": 1400000,
-          "dps": 59,
-          "etaSec": 19028.13559322034,
-          "elapsedSec": 4736.748,
+          "dps": 60.2,
+          "etaSec": 18241.827242524916,
+          "elapsedSec": 5051.968,
           "failures": 0,
           "bridgeErrors": 0,
-          "remainingDecisions": 1122660,
-          "remainingGames": 16480,
+          "remainingDecisions": 1098158,
+          "remainingGames": 16108,
           "uniqueDecks": 214,
           "slotDecks": 214,
-          "trajBytes": 787895213,
-          "trajLines": 285560,
-          "trajBytesHuman": "751.4 MB",
-          "etaHuman": "5h17m",
-          "elapsedHuman": "1h18m",
+          "trajBytes": 854217516,
+          "trajLines": 310796,
+          "trajBytesHuman": "814.6 MB",
+          "etaHuman": "5h04m",
+          "elapsedHuman": "1h24m",
           "pid": 15868,
           "startedAt": "2026-12-23T18:59:16.879Z",
-          "lastLine": "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+          "lastLine": "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
           "summaryDone": false
         },
         "logTail": [
-          "[v82-exit-collect] 完成 4052/20544 局（新决策 276584，累计 276584/1400000）59.0 决策/s",
-          "[v82-exit-collect] 完成 4056/20544 局（新决策 276823，累计 276823/1400000）59.0 决策/s",
-          "[v82-exit-collect] 完成 4060/20544 局（新决策 277043，累计 277043/1400000）59.0 决策/s",
-          "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s"
+          "[v82-exit-collect] 完成 4424/20544 局（新决策 300931，累计 300931/1400000）60.2 决策/s",
+          "[v82-exit-collect] 完成 4428/20544 局（新决策 301291，累计 301291/1400000）60.2 决策/s",
+          "[v82-exit-collect] 完成 4432/20544 局（新决策 301618，累计 301618/1400000）60.2 决策/s",
+          "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s"
+        ]
+      },
+      {
+        "key": "value-192m",
+        "title": "v8.9 · 1.92M 数据 value 训练",
+        "state": "running",
+        "running": true,
+        "pids": [
+          21004
+        ],
+        "note": "运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "正在训练"
+        },
+        "source": "training/v89/logs/train-value-v89-mega-vsearch.log",
+        "updatedAt": "2026-12-23T20:21:14.551Z",
+        "mtimeMs": 1798057274551.8865,
+        "data": {
+          "kind": "train",
+          "lineKey": "value-192m",
+          "progress": {
+            "kind": "indeterminate",
+            "pct": null,
+            "label": "正在训练"
+          },
+          "metrics": {
+            "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+            "tag": "value-v89-mega-mix75",
+            "valInit": {
+              "vBCE": 0.4953,
+              "acc": null,
+              "top1": null
+            },
+            "valBest": {
+              "vBCE": 0.4595,
+              "acc": null,
+              "top1": null
+            },
+            "valFinal": null,
+            "bestEpoch": 3,
+            "epochs": 3,
+            "lossType": null,
+            "changedTensors": null,
+            "rows": null
+          },
+          "fusion": null,
+          "logRel": "training/v89/logs/train-value-v89-mega-vsearch.log",
+          "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
+          "lastLine": "[v89-mega] init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
+          "pid": 21004
+        },
+        "logTail": [
+          "guard v88_920k_b ok states=920060 games=13696 decks=214 weight=1.0",
+          "alignment self-test ok: 1000 random global rows bit-equal across 31 fields (3 shards)",
+          "formula=vsearch N=1978025 shards=[1000067, 57898, 920060] validVsearch=1925854 trainRaw=1636004 trainEff=1690183.4 val=289850 valGames=4423 gidOverlap=0 oldJointValRows=160806",
+          "init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}"
         ]
       },
       {
@@ -3183,27 +3524,26 @@
         ]
       },
       {
-        "key": "value-192m",
-        "title": "v8.9 · 1.92M 数据 value 训练",
+        "key": "train-train-value-v89-mega-mix75",
+        "title": "v8.9 · train-value-v89-mega-mix75",
         "state": "done",
         "running": false,
         "pids": [],
-        "note": "训练已完成，待 276 局门禁：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3（training/v89/reports/train-value-v89-mega-mix75.json）",
+        "note": "训练已完成：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3",
         "progress": {
           "kind": "indeterminate",
-          "pct": 1,
-          "label": "训练已完成 · 待门禁"
+          "pct": null,
+          "label": "日志已产出"
         },
         "source": "training/v89/logs/train-value-v89-mega-mix75.log",
         "updatedAt": "2026-12-23T19:39:54.563Z",
         "mtimeMs": 1798054794563.6357,
         "data": {
           "kind": "train",
-          "lineKey": "value-192m",
           "progress": {
             "kind": "indeterminate",
-            "pct": 1,
-            "label": "训练已完成 · 待门禁"
+            "pct": null,
+            "label": "日志已产出"
           },
           "metrics": {
             "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
@@ -3225,7 +3565,6 @@
             "changedTensors": null,
             "rows": null
           },
-          "fusion": null,
           "logRel": "training/v89/logs/train-value-v89-mega-mix75.log",
           "reportRel": "training/v89/reports/train-value-v89-mega-mix75.json",
           "lastLine": "[v89-mega] saved training\\v89\\weights\\weights-value-v89-mega-mix75.pt formula=mix75 bestEpoch=3 vBCE 0.4953 -> 0.4595 delta=-0.0358 sha=564962ccb10e97b0de8061984c79894a4c56862e80396dd59fe0e5755cb8b543 el=1551.2s",
@@ -3392,38 +3731,40 @@
         "seedBase": 986303,
         "weights": "training/v77/weights-v78-full-best.pt"
       },
-      "gamesDone": 4064,
+      "gamesDone": 4436,
       "plannedGames": 20544,
-      "gamesPct": 0.19781931464174454,
-      "decisions": 277340,
+      "gamesPct": 0.21592679127725856,
+      "decisions": 301842,
       "decisionsTarget": 1400000,
-      "dps": 59,
-      "etaSec": 19028.13559322034,
-      "elapsedSec": 4736.748,
+      "dps": 60.2,
+      "etaSec": 18241.827242524916,
+      "elapsedSec": 5051.968,
       "failures": 0,
       "bridgeErrors": 0,
-      "remainingDecisions": 1122660,
-      "remainingGames": 16480,
+      "remainingDecisions": 1098158,
+      "remainingGames": 16108,
       "uniqueDecks": 214,
       "slotDecks": 214,
-      "trajBytes": 787895213,
-      "trajLines": 285560,
-      "trajBytesHuman": "751.4 MB",
-      "etaHuman": "5h17m",
-      "elapsedHuman": "1h18m",
+      "trajBytes": 854217516,
+      "trajLines": 310796,
+      "trajBytesHuman": "814.6 MB",
+      "etaHuman": "5h04m",
+      "elapsedHuman": "1h24m",
       "pid": 15868,
       "startedAt": "2026-12-23T18:59:16.879Z",
-      "lastLine": "[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+      "lastLine": "[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s",
       "summaryDone": false
     },
     "signals": [
       "training/v89/exit/traj-v89-js-96s.jsonl",
       "training/v89/logs/collect-js-96s.log",
+      "training/v89/logs/train-value-v89-mega-vsearch.log",
+      "training/v89/reports/adapt-ledger-v89.jsonl",
+      "training/v89/logs/train-value-v89-mega-vsearch.log.err",
       "training/v89/logs/gate-v89-mega-mix75-uct-strong-1104-s1350501.log",
       "training/v89/eval/gate-v89-mega-mix75-uct-strong-1104-s1350501.json",
       "training/v89/logs/gate-v89-mega-mix75-score-1104-s1340501.log",
       "training/v89/eval/gate-v89-mega-mix75-score-1104-s1340501.json",
-      "training/v89/reports/adapt-ledger-v89.jsonl",
       "training/v89/append_ledger_v89.py",
       "training/v89/logs/gate-v89-mega-mix75-uct-strong-1104-s1350501.log.err",
       "training/v89/logs/gate-v89-mega-mix75-score-1104-s1340501.log.err",
@@ -3434,9 +3775,7 @@
       "training/v89/logs/gate-v89-mega-mix75-uct-strong-276-s1330501.log.err",
       "training/v89/logs/gate-v89-mega-mix75-score-276-s1320501.log.err",
       "training/v89/logs/train-value-v89-mega-mix75.log",
-      "training/v89/reports/train-value-v89-mega-mix75.json",
-      "training/v89/weights/weights-value-v89-mega-mix75.pt",
-      "training/v89/train_value_mega_v89.py"
+      "training/v89/reports/train-value-v89-mega-mix75.json"
     ],
     "alivePidFiles": [
       {
@@ -3460,6 +3799,14 @@
       {
         "pid": 21752,
         "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v89-finalize-js-96s.ps1"
+      },
+      {
+        "pid": 21004,
+        "cmd": "\"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -u training\\v89\\train_value_mega_v89.py --formula vsearch --out training/v89/weights/weights-value-v89-mega-vsearch.pt --summary training/v89/reports/train-value-v89-mega-vsearch.json --epochs 3 -"
+      },
+      {
+        "pid": 25088,
+        "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -u training\\v89\\train_value_mega_v89.py --formula vsearch --out training/v89/weights/weights-value-v89-mega-vsearch.pt --summary training/v89/reports/train-value-v89-mega-vsearch.json --epochs"
       }
     ],
     "checked": [
@@ -3472,7 +3819,7 @@
       "scripts/v89*",
       "相关 node / python 进程"
     ],
-    "updatedAt": "2026-12-23T20:18:13.627Z"
+    "updatedAt": "2026-12-23T20:23:28.847Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -4045,7 +4392,7 @@
       "title": "v8.9：value 融合/集成 + 1.92M 数据 value 训练 + 第三批 214×96 长采集",
       "desc": "扫描 training/v89/logs、training/v89/reports、training/v89/eval、scripts/v89* 与采集器 PID/日志；第三批 v89-js-96s 目标 1,400,000 决策（约 5–6 小时），无日志时标“v89 已排队/启动中”",
       "ok": false,
-      "value": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%））",
+      "value": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）） + v8.9 · 1.92M 数据 value 训练（正在训练）",
       "tone": "blue"
     },
     {
@@ -4261,8 +4608,8 @@
   "timeline": [
     {
       "when": "12-24",
-      "title": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）",
-      "desc": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%））。v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s",
+      "title": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策） + v8.9 · 1.92M 数据 value 训练",
+      "desc": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）） + v8.9 · 1.92M 数据 value 训练（正在训练）。v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s；v8.9 · 1.92M 数据 value 训练：运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}",
       "tone": "blue",
       "live": true
     },
@@ -4931,7 +5278,7 @@
       },
       {
         "k": "v8.6 卡片 · v8.8 已收尾（两候选均未双过，V78 仍默认）→ v8.9：value 融合/集成 + 1.92M 数据 value 训练 + 第三批 214×96 长采集（✅ v8.8 已收尾 · 🔵 v8.9 进行中）",
-        "v": "v8.8 已收尾：200k mix75 score1104 -0.18pp CI [-2.45pp, +1.99pp] 未过 / uct1104 +4.17pp CI [+1.63pp, +6.61pp] 过；joint214 mix75 score1104 +2.26pp CI [+0.09pp, +4.53pp] 过 / uct1104 +1.45pp CI [-1.09pp, +3.99pp] 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁（两项均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%）） ｜ v8.8：v8.8 已收尾：200k mix75 score1104 -0.18pp CI [-2.45pp, +1.99pp] 未过 / uct1104 +4.17pp CI [+1.63pp, +6.61pp] 过；joint214 mix75 score1104 +2.26pp CI [+0.09pp, +4.53pp] 过 / uct1104 +1.45pp CI [-1.09pp, +3.99pp] 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁（两项均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；v8.9：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s；v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：已完成：13696/13696 局 · 920,294/1,000,000 决策 · 唯一牌组 214 套 · 0 失败 / 0 桥错 · 耗时 3h44m · traj 2.42 GB / 947,686 行（training/v88/exit/collect-v88-js-1m-b.json）；v8.8 · joint214 mix75 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 633-0-471（57.34%） vs V78 617-0-487（55.89%），配对 +1.45pp CI [-1.09pp, 3.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-uct-1104-s1270501.json）；v8.8 · joint214 mix75 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 709-0-395（64.22%） vs V78 684-0-420（61.96%），配对 +2.26pp CI [0.09pp, 4.53pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-score-1104-s1260501.json）；v8.8 · joint214 mix75 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 160-0-116（57.97%） vs V78 156-0-120（56.52%），配对 +1.45pp CI [-2.90pp, 5.80pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-uct-276-s1250501.json）；v8.8 · joint214 mix75 · score 276 局：276 局决定性复核（score）已完成：score：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-2.54pp, 6.16pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-score-276-s1240501.json）；v8.8 · vsearch 1M · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · vsearch 1M · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · mix75 200k · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · mix75 200k · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · mix75 200k · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）；joint214-vsearch 已训练完，276 局门禁已出结果：score -1.45pp CI [-6.16pp, +3.26pp] 未过、uct-strong +2.17pp CI [-2.90pp, +7.61pp] 未过 → 两项均未过 · 未晋级 · V78 仍默认"
+        "v": "v8.8 已收尾：200k mix75 score1104 -0.18pp CI [-2.45pp, +1.99pp] 未过 / uct1104 +4.17pp CI [+1.63pp, +6.61pp] 过；joint214 mix75 score1104 +2.26pp CI [+0.09pp, +4.53pp] 过 / uct1104 +1.45pp CI [-1.09pp, +3.99pp] 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁（两项均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）） + v8.9 · 1.92M 数据 value 训练（正在训练） ｜ v8.8：v8.8 已收尾：200k mix75 score1104 -0.18pp CI [-2.45pp, +1.99pp] 未过 / uct1104 +4.17pp CI [+1.63pp, +6.61pp] 过；joint214 mix75 score1104 +2.26pp CI [+0.09pp, +4.53pp] 过 / uct1104 +1.45pp CI [-1.09pp, +3.99pp] 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁（两项均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；v8.9：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s；v8.9 · 1.92M 数据 value 训练：运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}；v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：已完成：13696/13696 局 · 920,294/1,000,000 决策 · 唯一牌组 214 套 · 0 失败 / 0 桥错 · 耗时 3h44m · traj 2.42 GB / 947,686 行（training/v88/exit/collect-v88-js-1m-b.json）；v8.8 · joint214 mix75 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 633-0-471（57.34%） vs V78 617-0-487（55.89%），配对 +1.45pp CI [-1.09pp, 3.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-uct-1104-s1270501.json）；v8.8 · joint214 mix75 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 709-0-395（64.22%） vs V78 684-0-420（61.96%），配对 +2.26pp CI [0.09pp, 4.53pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-score-1104-s1260501.json）；v8.8 · joint214 mix75 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 160-0-116（57.97%） vs V78 156-0-120（56.52%），配对 +1.45pp CI [-2.90pp, 5.80pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-uct-276-s1250501.json）；v8.8 · joint214 mix75 · score 276 局：276 局决定性复核（score）已完成：score：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-2.54pp, 6.16pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-joint214-mix75-score-276-s1240501.json）；v8.8 · vsearch 1M · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · vsearch 1M · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · mix75 200k · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · mix75 200k · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · mix75 200k · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）；joint214-vsearch 已训练完，276 局门禁已出结果：score -1.45pp CI [-6.16pp, +3.26pp] 未过、uct-strong +2.17pp CI [-2.90pp, +7.61pp] 未过 → 两项均未过 · 未晋级 · V78 仍默认"
       }
     ],
     "v87Rows": [
@@ -5029,19 +5376,23 @@
     "v89Rows": [
       {
         "k": "v8.9 状态",
-        "v": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%）） · v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s"
+        "v": "v8.9 进行中：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）（4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%）） + v8.9 · 1.92M 数据 value 训练（正在训练） · v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）：运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s；v8.9 · 1.92M 数据 value 训练：运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513}"
       },
       {
         "k": "v8.9 自动探测范围",
-        "v": "training/v89/logs / training/v89/reports / training/v89/eval / training/v89/exit/collector.pid / training/v89/logs/collect-js-96s.log / training/v89/exit/traj-v89-js-96s.jsonl / scripts/v89* / 相关 node / python 进程；已检测到文件：training/v89/exit/traj-v89-js-96s.jsonl、training/v89/logs/collect-js-96s.log、training/v89/logs/gate-v89-mega-mix75-uct-strong-1104-s1350501.log、training/v89/eval/gate-v89-mega-mix75-uct-strong-1104-s1350501.json、training/v89/logs/gate-v89-mega-mix75-score-1104-s1340501.log、training/v89/eval/gate-v89-mega-mix75-score-1104-s1340501.json、training/v89/reports/adapt-ledger-v89.jsonl、training/v89/append_ledger_v89.py、training/v89/logs/gate-v89-mega-mix75-uct-strong-1104-s1350501.log.err、training/v89/logs/gate-v89-mega-mix75-score-1104-s1340501.log.err、training/v89/logs/gate-v89-mega-mix75-uct-strong-276-s1330501.log、training/v89/eval/gate-v89-mega-mix75-uct-strong-276-s1330501.json、training/v89/logs/gate-v89-mega-mix75-score-276-s1320501.log、training/v89/eval/gate-v89-mega-mix75-score-276-s1320501.json、training/v89/logs/gate-v89-mega-mix75-uct-strong-276-s1330501.log.err、training/v89/logs/gate-v89-mega-mix75-score-276-s1320501.log.err、training/v89/logs/train-value-v89-mega-mix75.log、training/v89/reports/train-value-v89-mega-mix75.json"
+        "v": "training/v89/logs / training/v89/reports / training/v89/eval / training/v89/exit/collector.pid / training/v89/logs/collect-js-96s.log / training/v89/exit/traj-v89-js-96s.jsonl / scripts/v89* / 相关 node / python 进程；已检测到文件：training/v89/exit/traj-v89-js-96s.jsonl、training/v89/logs/collect-js-96s.log、training/v89/logs/train-value-v89-mega-vsearch.log、training/v89/reports/adapt-ledger-v89.jsonl、training/v89/logs/train-value-v89-mega-vsearch.log.err、training/v89/logs/gate-v89-mega-mix75-uct-strong-1104-s1350501.log、training/v89/eval/gate-v89-mega-mix75-uct-strong-1104-s1350501.json、training/v89/logs/gate-v89-mega-mix75-score-1104-s1340501.log、training/v89/eval/gate-v89-mega-mix75-score-1104-s1340501.json、training/v89/append_ledger_v89.py、training/v89/logs/gate-v89-mega-mix75-uct-strong-1104-s1350501.log.err、training/v89/logs/gate-v89-mega-mix75-score-1104-s1340501.log.err、training/v89/logs/gate-v89-mega-mix75-uct-strong-276-s1330501.log、training/v89/eval/gate-v89-mega-mix75-uct-strong-276-s1330501.json、training/v89/logs/gate-v89-mega-mix75-score-276-s1320501.log、training/v89/eval/gate-v89-mega-mix75-score-276-s1320501.json、training/v89/logs/gate-v89-mega-mix75-uct-strong-276-s1330501.log.err、training/v89/logs/gate-v89-mega-mix75-score-276-s1320501.log.err"
       },
       {
         "k": "v8.9 进程 / PID",
-        "v": "匹配进程 2 个：15868 node  scripts\\v82-exit-collect.mjs --tag v89-js-96s --train-decks 214 --seeds 96 --seed-base 986303 --sims 12 --workers 3 --sidecars 3 --batch 1 --max-decisions 1400000 --measure-latency 1 --out training\\v89\\exit\\traj-v89-js-96s.jsonl --summary training\\v89\\ex ｜ 21752 \"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v89-finalize-js-96s.ps1；pid 文件存活 3 个：training/v89/exit/finalizer.pid=21752、training/v89/exit/collector.pid=15868、training/v89/exit/collector.cmd.pid=6712"
+        "v": "匹配进程 4 个：15868 node  scripts\\v82-exit-collect.mjs --tag v89-js-96s --train-decks 214 --seeds 96 --seed-base 986303 --sims 12 --workers 3 --sidecars 3 --batch 1 --max-decisions 1400000 --measure-latency 1 --out training\\v89\\exit\\traj-v89-js-96s.jsonl --summary training\\v89\\ex ｜ 21752 \"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v89-finalize-js-96s.ps1 ｜ 21004 \"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -u training\\v89\\train_value_mega_v89.py --formula vsearch --out training/v89/weights/weights-value-v89-mega-vsearch.pt --summary training/v89/reports/train-value-v89-mega-vsearch.json --epochs 3 - ｜ 25088 \"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -u training\\v89\\train_value_mega_v89.py --formula vsearch --out training/v89/weights/weights-value-v89-mega-vsearch.pt --summary training/v89/reports/train-value-v89-mega-vsearch.json --epochs；pid 文件存活 3 个：training/v89/exit/finalizer.pid=21752、training/v89/exit/collector.pid=15868、training/v89/exit/collector.cmd.pid=6712"
       },
       {
         "k": "v8.9 队列 · v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策） [running]",
-        "v": "运行中 PID 15868 · 4064/20544 局 · 277,340/1,400,000 决策 · 59 决策/s · 已跑 1h18m · ETA 约 5h17m · 剩 1,122,660 决策 / 16,480 局 · 唯一牌组 214 套（214 槽位）· traj 751.4 MB / 285,560 行 · 最新：[v82-exit-collect] 完成 4064/20544 局（新决策 277340，累计 277340/1400000）59.0 决策/s ｜ 进度：4064 / 20544 局（19.8%）· 决策 277,340 / 1,400,000（19.8%） ｜ 来源：training/v89/logs/collect-js-96s.log ｜ PID：15868"
+        "v": "运行中 PID 15868 · 4436/20544 局 · 301,842/1,400,000 决策 · 60.2 决策/s · 已跑 1h24m · ETA 约 5h04m · 剩 1,098,158 决策 / 16,108 局 · 唯一牌组 214 套（214 槽位）· traj 814.6 MB / 310,796 行 · 最新：[v82-exit-collect] 完成 4436/20544 局（新决策 301842，累计 301842/1400000）60.2 决策/s ｜ 进度：4436 / 20544 局（21.6%）· 决策 301,842 / 1,400,000（21.6%） ｜ 来源：training/v89/logs/collect-js-96s.log ｜ PID：15868"
+      },
+      {
+        "k": "v8.9 队列 · v8.9 · 1.92M 数据 value 训练 [running]",
+        "v": "运行中 PID 21004 · 1.92M 数据 value 训练 · 正在训练 · 最新：init {\"n\": 289850, \"vBCE\": 0.4712, \"vBrier\": 0.0395, \"acc@0.5\": 0.8372, \"pMean\": 0.5405, \"yMean\": 0.5513} ｜ 进度：正在训练 ｜ 来源：training/v89/logs/train-value-v89-mega-vsearch.log ｜ PID：21004"
       },
       {
         "k": "v8.9 队列 · v8.9 · mega mix75 · 1104 局 uct-strong复核 [done]",
@@ -5060,8 +5411,8 @@
         "v": "276 局复核（score）已完成：score：候选 173-0-103（62.68%） vs V78 169-0-107（61.23%），配对 +1.45pp CI [-2.90pp, 5.80pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v89/eval/gate-v89-mega-mix75-score-276-s1320501.json） ｜ 进度：已完成 · 本项未过 ｜ 来源：training/v89/logs/gate-v89-mega-mix75-score-276-s1320501.log"
       },
       {
-        "k": "v8.9 队列 · v8.9 · 1.92M 数据 value 训练 [done]",
-        "v": "训练已完成，待 276 局门禁：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3（training/v89/reports/train-value-v89-mega-mix75.json） ｜ 进度：训练已完成 · 待门禁 ｜ 来源：training/v89/logs/train-value-v89-mega-mix75.log"
+        "k": "v8.9 队列 · v8.9 · train-value-v89-mega-mix75 [done]",
+        "v": "训练已完成：val vBCE 0.4953 → 0.4595，acc@0.5 — → —；bestEpoch 3/3 ｜ 进度：日志已产出 ｜ 来源：training/v89/logs/train-value-v89-mega-mix75.log"
       },
       {
         "k": "v8.9 队列 · v8.9 · value 融合 / 集成（评估与训练） [done]",
@@ -5077,7 +5428,7 @@
       },
       {
         "k": "v8.9 采集明细（v89-js-96s）",
-        "v": "games=4064/20544；decisions=277,340/1,400,000；dps=59；elapsed=4736.748s；eta=19028.13559322034s；remainingDecisions=1122660；remainingGames=16480；uniqueDecks=214；failures=0；bridgeErrors=0；trajLines=285560"
+        "v": "games=4436/20544；decisions=301,842/1,400,000；dps=60.2；elapsed=5051.968s；eta=18241.827242524916s；remainingDecisions=1098158；remainingGames=16108；uniqueDecks=214；failures=0；bridgeErrors=0；trajLines=310796"
       }
     ],
     "csharpRows": [
