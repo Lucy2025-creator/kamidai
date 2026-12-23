@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v84/1",
-  "generatedAt": "2026-12-23T04:02:30.829Z",
-  "serverNowMs": 1797998550829,
+  "generatedAt": "2026-12-23T04:07:46.008Z",
+  "serverNowMs": 1797998866008,
   "phase": "v8.4 · 修漂移 / 信念搜索 / 卡牌表征 / C# 高速采集",
-  "headline": "正在跑：C# 高速采集 · v82collect 运行中（C# 引擎） —— C# 高速采集（运行中）；V78 仍是默认。",
+  "headline": "v8.4 最新一轮实验已完成；v8.2 / M1 / v8.3 均未晋级，V78 仍是默认（是否切换以 276 局门禁为准）。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -14,43 +14,69 @@
   "live": {
     "tasks": [
       {
-        "id": "proc:v82:csharp:36528",
-        "kind": "experiment",
-        "version": "v82",
-        "key": "csharp",
-        "running": true,
-        "phase": "process",
-        "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
-        "subtitle": "活跃进程 PID 36528（HsSim.exe）：\"D:\\DSH\\Future\\kamidai\\.tmp\\hssim-v82\\opt4\\HsSim.exe\" v82collect --tag dbg --deck-ids ext_arena_npc-arena-0015,ext_arena_npc-arena-0019 --seeds 1 --seed-base 1001101 --sims 12 --workers 1 --batch 0 --verify-invariants --",
-        "phaseText": "C# 进程运行中：HsSim.exe PID 36528",
-        "logTail": [],
-        "progress": {
-          "kind": "count",
-          "done": null,
-          "total": null,
-          "pct": null,
-          "label": "C# 采集运行中"
-        },
-        "source": "process:36528",
-        "updatedAt": "2026-12-23T04:02:12.204Z",
-        "mtimeMs": 1797998532204,
-        "pids": [
-          36528
-        ]
+        "id": "queued:v84",
+        "kind": "queued",
+        "running": false,
+        "title": "v8.4 最新一轮实验已完成 · 暂无新长任务",
+        "subtitle": "结果见 v8.4 报告与上方指标；默认模型是否切换仍以 276 局门禁为准。",
+        "state": "done",
+        "stateText": "v8.4 最新一轮实验已完成（报告已生成）",
+        "items": [
+          {
+            "key": "drift",
+            "title": "修漂移：默认出牌头不降",
+            "plan": "更低学习率 / EMA / 轻量 LoRA 残差 + “val top1 不降”早停选择",
+            "from": "v8.3：HP top1 +12.13pp，但默认 Exit top1 -4.03pp，未晋级",
+            "state": "done",
+            "note": "lr 0.00001：默认 Exit best 75.1%（step 0，top1 不降=是）、HP best 60.0%（step 3000，+12.2pp）；lr 0.00003：默认 Exit best 75.1%（step 0，top1 不降=是）、HP best 60.0%（step 3000，+12.2pp） → 默认头早停在不更新（Exit delta 0），HP 提升；默认未涨，是否晋级以 276 局门禁为准"
+          },
+          {
+            "key": "belief",
+            "title": "信念搜索：校准后验 + 2-ply 复测",
+            "plan": "校准温度/先验、融合 deck_head；在 leafRoll=1 的 2-ply 搜索重测 K=2/4",
+            "from": "v8.3：后验 Top1≈0.68 / Top3≈0.84，但 1-ply 下暂无收益",
+            "state": "ready",
+            "note": "K=2：MAP 63.0% → POST 65.6%，净差 +2.54pp，95% CI [-1.81pp, +6.88pp] → 未过门禁；K=4：MAP 67.0% → POST 66.3%，净差 -0.72pp，95% CI [-4.71pp, +3.26pp] → 未过门禁（只统计公开信息，0 失败/0 桥错/0 泄漏）"
+          },
+          {
+            "key": "cards",
+            "title": "卡牌表征：更强文本 + 牌组级自监督",
+            "plan": "更大规模/更强文本编码器 + 牌组级对比学习，再测少样本牌组检索",
+            "from": "v8.3：原子 mAP 0.081→0.154、R@10 0.047→0.338，但牌组少样本仍弱",
+            "state": "ready",
+            "note": "v8.4 卡牌表征已产出（29.4s）：原子 mAP 纯文本 0.16 → 文本+原子 0.189 → +牌组对比 0.193；牌组少样本 R@5：牌组对比 k1/k2/k4 = 12.7% / 15.7% / 14.0%（纯文本 11.4% / 13.1% / 8.1%）→ 少样本略升但仍弱"
+          },
+          {
+            "key": "csharp",
+            "title": "C# 高速采集：v82collect 接入 + COW 修复",
+            "plan": "用 C# v82collect 接入采集；修复二层惰性克隆泄漏后打开跨决策复用",
+            "from": "v8.2 opt3：8 局 627 决策 8.08s ≈77.6 决策/s，0 失败；已部署待接入",
+            "state": "ready",
+            "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
+          }
+        ],
+        "checked": [
+          "training/v83/logs",
+          "training/v84/logs",
+          "scripts/v84*",
+          "docs/v84*",
+          "相关进程（node / python / dotnet / HsSim）"
+        ],
+        "updatedAt": "2026-12-23T04:07:46.012Z"
       }
     ],
-    "mainTaskKind": "experiment",
-    "mainTaskId": "proc:v82:csharp:36528",
-    "activeCount": 1,
-    "queued": false,
-    "queuedState": "running"
+    "mainTaskKind": "queued",
+    "mainTaskId": "queued:v84",
+    "activeCount": 0,
+    "queued": true,
+    "queuedState": "done"
   },
   "latestRound": {
     "version": "v8.3",
     "title": "当前阶段 · 最新一轮试验",
     "verdict": "v8.2 / M1 / v8.3 全部未晋级，V78 仍为默认",
     "summary": "v8.2 联合/mini/消融与 v8.2 M1 全部未过 276 局 score 门禁 → 已停用；v8.3 三项试验均未达晋级条件 → V78 仍是唯一默认；下一步 v8.4 已排队/训练中。",
-    "headlineChip": "当前阶段 v8.3 → v8.4 训练中",
+    "headlineChip": "当前阶段 v8.3 → v8.4 已完成",
     "defaultModel": {
       "id": "V78",
       "weights": "training/v77/weights-v78-full-best.pt",
@@ -116,7 +142,7 @@
     ],
     "csharp": {
       "title": "C# 高速采集（FasterStone 移植 · v82collect）",
-      "label": "🔵 当前正在跑（见下方实时卡）",
+      "label": "✅ 已就绪 · 当前未在跑",
       "tone": "green",
       "result": "4 副牌 × 2 种子 = 8 局 627 决策，sims=12 / leafRoll=1 / 4 workers → 8.08 秒，77.56 决策/s，0.99 局/s，0 失败",
       "plain": "把慢的 JS 采集管线换成本地 C# 引擎：每秒能记约 78 条决策，比之前 JS 管线（约 65–69 条/秒）更快；决策与观测和旧管线逐字节一致（diff=0），已部署到生产目录，等 v8.4 接入采集。",
@@ -133,40 +159,21 @@
       "equiv": "all diff=0: classic 16g greedy/score/mcts/v74sample; modern 12g greedy/score; core-reprints 12g greedy/score + 8g mcts/v74sample; fuzz 6g cl",
       "docsAt": "2026-12-23T02:07:39.819Z",
       "readmeAt": "2026-12-23T02:07:39.406Z",
-      "running": true,
-      "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 36528）"
+      "running": false,
+      "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
     },
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T02:07:39.819Z",
-    "updatedAt": "2026-12-23T04:02:30.834Z"
+    "updatedAt": "2026-12-23T04:07:46.050Z"
   },
   "v84Status": {
     "version": "v8.4",
-    "state": "running",
-    "stateText": "v8.4 实验训练中：C# 高速采集",
-    "detail": "活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 36528）",
-    "activeCount": 1,
+    "state": "done",
+    "stateText": "v8.4 最新一轮实验已完成（报告已生成）",
+    "detail": "结果见 v8.4 报告与上方指标；默认模型是否切换仍以 276 局门禁为准。",
+    "activeCount": 0,
     "errorCount": 0,
-    "activeTasks": [
-      {
-        "id": "proc:v82:csharp:36528",
-        "title": "C# 高速采集 · v82collect 运行中（C# 引擎）",
-        "phase": "process",
-        "running": true,
-        "phaseText": "C# 进程运行中：HsSim.exe PID 36528",
-        "source": "process:36528",
-        "progress": {
-          "kind": "count",
-          "done": null,
-          "total": null,
-          "pct": null,
-          "label": "C# 采集运行中"
-        },
-        "pids": [
-          36528
-        ]
-      }
-    ],
+    "activeTasks": [],
     "errorTasks": [],
     "signals": [
       "training/v84/reports/adapt-ledger-v84.jsonl",
@@ -220,11 +227,11 @@
         "title": "C# 高速采集：v82collect 接入 + COW 修复",
         "plan": "用 C# v82collect 接入采集；修复二层惰性克隆泄漏后打开跨决策复用",
         "from": "v8.2 opt3：8 局 627 决策 8.08s ≈77.6 决策/s，0 失败；已部署待接入",
-        "state": "running",
-        "note": "C# 采集运行中（C# 进程运行中：HsSim.exe PID 36528）"
+        "state": "ready",
+        "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T04:02:30.833Z"
+    "updatedAt": "2026-12-23T04:07:46.012Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -757,8 +764,8 @@
       "title": "v8.4 新一轮实验：修漂移 / 信念搜索 2-ply / 卡牌表征 / C# 高速采集",
       "desc": "默认出牌头不降 + 后验校准 2-ply + 更强卡牌/牌组表征 + C# 采集接入",
       "ok": false,
-      "value": "v8.4 实验训练中：C# 高速采集 · C# 高速采集 · v82collect 运行中（C# 引擎）",
-      "tone": "blue"
+      "value": "v8.4 最新一轮实验已完成（报告已生成）",
+      "tone": "amber"
     },
     {
       "id": "hp-live",
@@ -913,10 +920,10 @@
   "timeline": [
     {
       "when": "12-23",
-      "title": "v8.4 实验训练中：修漂移 / 信念搜索 2-ply / 卡牌表征 / C# 高速采集",
-      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 实验训练中：C# 高速采集。活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 36528）",
-      "tone": "blue",
-      "live": true
+      "title": "v8.4 最新一轮实验已完成",
+      "desc": "v8.4：①修漂移（默认头不降）②信念搜索（校准后验 + 2-ply 复测）③卡牌表征（更强文本 + 牌组级自监督）④C# 高速采集接入。当前：v8.4 最新一轮实验已完成（报告已生成）。结果见 v8.4 报告与上方指标；默认模型是否切换仍以 276 局门禁为准。",
+      "tone": "violet",
+      "live": false
     },
     {
       "when": "12-23",
@@ -1412,7 +1419,7 @@
     "v84Rows": [
       {
         "k": "v8.4 状态",
-        "v": "v8.4 实验训练中：C# 高速采集 · 活跃任务 1 个：C# 高速采集 · v82collect 运行中（C# 引擎）（C# 进程运行中：HsSim.exe PID 36528）"
+        "v": "v8.4 最新一轮实验已完成（报告已生成） · 结果见 v8.4 报告与上方指标；默认模型是否切换仍以 276 局门禁为准。"
       },
       {
         "k": "自动探测范围",
@@ -1431,7 +1438,7 @@
         "v": "更大规模/更强文本编码器 + 牌组级对比学习，再测少样本牌组检索 ｜ 依据：v8.3：原子 mAP 0.081→0.154、R@10 0.047→0.338，但牌组少样本仍弱"
       },
       {
-        "k": "v8.4 C# 高速采集：v82collect 接入 + COW 修复 [running]",
+        "k": "v8.4 C# 高速采集：v82collect 接入 + COW 修复 [ready]",
         "v": "用 C# v82collect 接入采集；修复二层惰性克隆泄漏后打开跨决策复用 ｜ 依据：v8.2 opt3：8 局 627 决策 8.08s ≈77.6 决策/s，0 失败；已部署待接入"
       }
     ],
