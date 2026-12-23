@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v86/1",
-  "generatedAt": "2026-12-23T11:32:08.391Z",
-  "serverNowMs": 1798025528391,
+  "generatedAt": "2026-12-23T11:37:18.558Z",
+  "serverNowMs": 1798025838558,
   "phase": "v8.6 · JS 引擎对齐 1M 决策 ExIt 采集（214 牌组 × 64 seeds）→ Value 变体 / 搜索扫描 → 276 局门禁；v8.5 干净分片复核中",
-  "headline": "v8.6 JS 1M 决策 ExIt 采集已完成（14990/15194 局 · 0 失败 · 1,000,303 决策 · 94.07 决策/s）→ v8.6 本轮实验队列运行中：v8.6 · 策略头训练（运行中） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中）；V78 仍是默认。",
+  "headline": "v8.6 JS 1M 决策 ExIt 采集已完成（14990/15194 局 · 0 失败 · 1,000,303 决策 · 94.07 决策/s）→ v8.6 本轮实验队列运行中：v8.6 · 策略头训练（第 1500 步） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中）；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -22,14 +22,16 @@
         "title": "v8.6 · 策略头训练",
         "subtitle": "training/v86/logs/train-policy-v86-1m.log",
         "progress": {
-          "kind": "indeterminate",
+          "kind": "step",
+          "done": 1500,
+          "total": null,
           "pct": null,
-          "label": "运行中"
+          "label": "第 1500 步"
         },
-        "phaseText": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}",
+        "phaseText": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=1500 exitTop1=0.6486 (init 0.6728, best 0.6728@0) softCE=1.1994 anchorKL=0.3432 replaySteps=377 el=353.9s",
         "source": "training/v86/logs/train-policy-v86-1m.log",
-        "updatedAt": "2026-12-23T11:30:01.153Z",
-        "mtimeMs": 1798025401153.469,
+        "updatedAt": "2026-12-23T11:35:55.862Z",
+        "mtimeMs": 1798025755862.9705,
         "pids": [
           2812
         ],
@@ -319,7 +321,7 @@
     "v84ReportAt": "2026-12-23T02:40:55.828Z",
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T11:20:00.269Z",
-    "updatedAt": "2026-12-23T11:32:08.419Z"
+    "updatedAt": "2026-12-23T11:37:18.589Z"
   },
   "v84Status": {
     "version": "v8.4",
@@ -386,7 +388,7 @@
         "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T11:32:08.396Z"
+    "updatedAt": "2026-12-23T11:37:18.564Z"
   },
   "v85Status": {
     "version": "v8.5",
@@ -529,13 +531,13 @@
       "docs/v85*",
       "相关 HsSim / node / python 进程"
     ],
-    "updatedAt": "2026-12-23T11:32:08.398Z"
+    "updatedAt": "2026-12-23T11:37:18.566Z"
   },
   "v86Status": {
     "version": "v8.6",
     "state": "running",
-    "stateText": "v8.6 本轮实验队列运行中：v8.6 · 策略头训练（运行中） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中）",
-    "detail": "v8.6 · 策略头训练：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}；v8.6 · 模型训练：运行中 PID 4588 · 日志 training/v86/logs/finalizer2.stdout.log · 最新：2026-12-23 19:07:06 build: .tmp\\torch-cuda-venv\\Scripts\\python.exe -B training\\v82\\build_exit_v82.py --traj training\\v86\\exit\\traj-v86-js-1m.jsonl --out training\\v86\\exit\\shard-v86-js-1m.npz；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：SUMMARY gate-v86-mix75-score scorePass=false promotionCandidate=false；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s",
+    "stateText": "v8.6 本轮实验队列运行中：v8.6 · 策略头训练（第 1500 步） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中）",
+    "detail": "v8.6 · 策略头训练：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=1500 exitTop1=0.6486 (init 0.6728, best 0.6728@0) softCE=1.1994 anchorKL=0.3432 replaySteps=377 el=353.9s；v8.6 · 模型训练：运行中 PID 4588 · 日志 training/v86/logs/finalizer2.stdout.log · 最新：2026-12-23 19:07:06 build: .tmp\\torch-cuda-venv\\Scripts\\python.exe -B training\\v82\\build_exit_v82.py --traj training\\v86\\exit\\traj-v86-js-1m.jsonl --out training\\v86\\exit\\shard-v86-js-1m.npz；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：SUMMARY gate-v86-mix75-score scorePass=false promotionCandidate=false；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s",
     "runningCount": 4,
     "errorCount": 0,
     "activeTasks": [
@@ -544,12 +546,14 @@
         "title": "v8.6 · 策略头训练",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}",
+        "phaseText": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=1500 exitTop1=0.6486 (init 0.6728, best 0.6728@0) softCE=1.1994 anchorKL=0.3432 replaySteps=377 el=353.9s",
         "source": "training/v86/logs/train-policy-v86-1m.log",
         "progress": {
-          "kind": "indeterminate",
+          "kind": "step",
+          "done": 1500,
+          "total": null,
           "pct": null,
-          "label": "运行中"
+          "label": "第 1500 步"
         },
         "pids": [
           2812
@@ -639,11 +643,11 @@
       "etaText": "—",
       "traj": {
         "rel": "training/v87/exit/traj-v87-js-missing23.jsonl",
-        "bytes": 19676924,
-        "lines": 7241
+        "bytes": 35688156,
+        "lines": 12995
       },
-      "trajBytes": 19676924,
-      "trajLines": 7241,
+      "trajBytes": 35688156,
+      "trajLines": 12995,
       "shard": {
         "rel": "training/v86/exit/shard-v86-js-1m.json",
         "states": 1000067,
@@ -659,7 +663,7 @@
       "summaryRel": "training/v86/exit/collect-v86-js-1m.json",
       "shardRel": "training/v86/exit/shard-v86-js-1m.json",
       "source": "training/v86/exit/collect-v86-js-1m.json",
-      "updatedAt": "2026-12-23T11:32:08.391Z",
+      "updatedAt": "2026-12-23T11:37:18.558Z",
       "logTail": [
         "sidecar ready: D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v78-full-best.pt (cuda, nDecks=13, batch=true, bf16=1)",
         "完成 4/214 局（新决策 194，累计 999809/1000000）55.6 决策/s",
@@ -685,8 +689,8 @@
           "label": "1,000,303 / 1,000,000（100.0%）"
         },
         "source": "training/v86/exit/collect-v86-js-1m.json",
-        "updatedAt": "2026-12-23T11:32:08.391Z",
-        "mtimeMs": 1798025528391
+        "updatedAt": "2026-12-23T11:37:18.558Z",
+        "mtimeMs": 1798025838558
       },
       {
         "key": "finalize",
@@ -700,23 +704,25 @@
           "label": "已产出"
         },
         "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-        "updatedAt": "2026-12-23T11:32:08.391Z",
-        "mtimeMs": 1798025528391
+        "updatedAt": "2026-12-23T11:37:18.558Z",
+        "mtimeMs": 1798025838558
       },
       {
         "key": "strategy",
         "title": "v8.6 · 策略头训练",
         "state": "running",
         "running": true,
-        "note": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}",
+        "note": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=1500 exitTop1=0.6486 (init 0.6728, best 0.6728@0) softCE=1.1994 anchorKL=0.3432 replaySteps=377 el=353.9s",
         "progress": {
-          "kind": "indeterminate",
+          "kind": "step",
+          "done": 1500,
+          "total": null,
           "pct": null,
-          "label": "运行中"
+          "label": "第 1500 步"
         },
         "source": "training/v86/logs/train-policy-v86-1m.log",
-        "updatedAt": "2026-12-23T11:30:01.153Z",
-        "mtimeMs": 1798025401153.469,
+        "updatedAt": "2026-12-23T11:35:55.862Z",
+        "mtimeMs": 1798025755862.9705,
         "pids": [
           2812
         ]
@@ -901,8 +907,8 @@
           "label": "v8.6 已启动 / 数据准备中"
         },
         "source": "training/v86/logs（自动扫描）",
-        "updatedAt": "2026-12-23T11:32:08.391Z",
-        "mtimeMs": 1798025528391
+        "updatedAt": "2026-12-23T11:37:18.558Z",
+        "mtimeMs": 1798025838558
       }
     ],
     "signals": [
@@ -935,8 +941,8 @@
         "label": "已产出"
       },
       "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-      "updatedAt": "2026-12-23T11:32:08.391Z",
-      "mtimeMs": 1798025528391
+      "updatedAt": "2026-12-23T11:37:18.558Z",
+      "mtimeMs": 1798025838558
     },
     "checked": [
       "training/v86",
@@ -949,7 +955,7 @@
       "scripts/v86*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T11:32:08.391Z"
+    "updatedAt": "2026-12-23T11:37:18.558Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -1498,7 +1504,7 @@
       "title": "v8.6：JS 引擎对齐 1M 决策 ExIt 采集 → Value 变体 / 搜索扫描 → 276 局门禁",
       "desc": "214 套训练牌组 × 64 seeds，目标 1,000,000 决策（约 5 小时）；采完自动分片写交接，再跑 Value 变体、搜索配置扫描与门禁",
       "ok": false,
-      "value": "v8.6 本轮实验队列运行中：v8.6 · 策略头训练（运行中） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中）",
+      "value": "v8.6 本轮实验队列运行中：v8.6 · 策略头训练（第 1500 步） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中）",
       "tone": "violet"
     },
     {
@@ -1690,7 +1696,7 @@
     {
       "when": "12-23",
       "title": "v8.6 已启动 / 数据准备中：JS 1M 决策 ExIt 采集 → Value 变体 / 搜索扫描 / 门禁",
-      "desc": "v8.6 本轮实验队列运行中：v8.6 · 策略头训练（运行中） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中）。v8.6 · 策略头训练：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}；v8.6 · 模型训练：运行中 PID 4588 · 日志 training/v86/logs/finalizer2.stdout.log · 最新：2026-12-23 19:07:06 build: .tmp\\torch-cuda-venv\\Scripts\\python.exe -B training\\v82\\build_exit_v82.py --traj training\\v86\\exit\\traj-v86-js-1m.jsonl --out training\\v86\\exit\\shard-v86-js-1m.npz；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：SUMMARY gate-v86-mix75-score scorePass=false promotionCandidate=false；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s",
+      "desc": "v8.6 本轮实验队列运行中：v8.6 · 策略头训练（第 1500 步） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中）。v8.6 · 策略头训练：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=1500 exitTop1=0.6486 (init 0.6728, best 0.6728@0) softCE=1.1994 anchorKL=0.3432 replaySteps=377 el=353.9s；v8.6 · 模型训练：运行中 PID 4588 · 日志 training/v86/logs/finalizer2.stdout.log · 最新：2026-12-23 19:07:06 build: .tmp\\torch-cuda-venv\\Scripts\\python.exe -B training\\v82\\build_exit_v82.py --traj training\\v86\\exit\\traj-v86-js-1m.jsonl --out training\\v86\\exit\\shard-v86-js-1m.npz；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：SUMMARY gate-v86-mix75-score scorePass=false promotionCandidate=false；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s",
       "tone": "violet",
       "live": false
     },
@@ -2274,7 +2280,7 @@
     "v86Rows": [
       {
         "k": "v8.6 状态",
-        "v": "v8.6 本轮实验队列运行中：v8.6 · 策略头训练（运行中） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中） · v8.6 · 策略头训练：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944}；v8.6 · 模型训练：运行中 PID 4588 · 日志 training/v86/logs/finalizer2.stdout.log · 最新：2026-12-23 19:07:06 build: .tmp\\torch-cuda-venv\\Scripts\\python.exe -B training\\v82\\build_exit_v82.py --traj training\\v86\\exit\\traj-v86-js-1m.jsonl --out training\\v86\\exit\\shard-v86-js-1m.npz；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：SUMMARY gate-v86-mix75-score scorePass=false promotionCandidate=false；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s"
+        "v": "v8.6 本轮实验队列运行中：v8.6 · 策略头训练（第 1500 步） + v8.6 · 模型训练（运行中） + v8.6 · Value 变体训练 · mix75（276 / 276） + v8.6 · Value 变体训练 · mix75（运行中） · v8.6 · 策略头训练：运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=1500 exitTop1=0.6486 (init 0.6728, best 0.6728@0) softCE=1.1994 anchorKL=0.3432 replaySteps=377 el=353.9s；v8.6 · 模型训练：运行中 PID 4588 · 日志 training/v86/logs/finalizer2.stdout.log · 最新：2026-12-23 19:07:06 build: .tmp\\torch-cuda-venv\\Scripts\\python.exe -B training\\v82\\build_exit_v82.py --traj training\\v86\\exit\\traj-v86-js-1m.jsonl --out training\\v86\\exit\\shard-v86-js-1m.npz；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：SUMMARY gate-v86-mix75-score scorePass=false promotionCandidate=false；v8.6 · Value 变体训练 · mix75：运行中 PID 4588 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s"
       },
       {
         "k": "v8.6 自动探测范围",
@@ -2290,7 +2296,7 @@
       },
       {
         "k": "v8.6 队列 · v8.6 · 策略头训练 [running]",
-        "v": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：init {\"softCE\": 17.18, \"top1\": 0.6728, \"anchorKL\": 0.0001, \"priorTop1Agree\": 0.9977, \"n\": 145944} ｜ 进度：运行中 ｜ 来源：training/v86/logs/train-policy-v86-1m.log"
+        "v": "运行中 PID 2812 · 日志 training/v86/logs/train-policy-v86-1m.log · 最新：step=1500 exitTop1=0.6486 (init 0.6728, best 0.6728@0) softCE=1.1994 anchorKL=0.3432 replaySteps=377 el=353.9s ｜ 进度：第 1500 步 ｜ 来源：training/v86/logs/train-policy-v86-1m.log"
       },
       {
         "k": "v8.6 队列 · v8.6 · 模型训练 [running]",
@@ -2338,7 +2344,7 @@
       },
       {
         "k": "v8.6 采集明细",
-        "v": "state=done；decisions=1,000,303/1,000,000（100.00%，真实日志）；games=14990/15194；dps=94.07；eta=—s；elapsed=7.3s；failures=0；bridgeErrors=0；leaks=0；pid=4624；traj=19676924 B / 7241 行；真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=1,000,067 / games 14990 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 218.8s）"
+        "v": "state=done；decisions=1,000,303/1,000,000（100.00%，真实日志）；games=14990/15194；dps=94.07；eta=—s；elapsed=7.3s；failures=0；bridgeErrors=0；leaks=0；pid=4624；traj=35688156 B / 12995 行；真实汇总：14990/15194 局 · 0 失败 · 0 桥错 · 1,000,303 / 1,000,000 决策（已达目标）· 94.07 决策/s · 0.00 小时；分片 N=1,000,067 / games 14990 / decks 191 / badJson 0 / 隐藏手牌字段 0（构建 218.8s）"
       }
     ],
     "csharpRows": [
