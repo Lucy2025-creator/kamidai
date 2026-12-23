@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v88/1",
-  "generatedAt": "2026-12-23T14:34:50.115Z",
-  "serverNowMs": 1798036490115,
+  "generatedAt": "2026-12-23T14:40:13.390Z",
+  "serverNowMs": 1798036813390,
   "phase": "v8.7 完成（补采 23 套 / 1M 训练 / 独立新种子均未晋级，V78 仍默认）→ v8.8 进行中：mix75 决定性复核（uct-strong 276 + 1104 局 score/uct）+ opt6 第二批 1M JS 采集 v88-js-1m-b（214 套唯一牌组）",
-  "headline": "正在跑：v8.8 —— v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）） + v8.8 · 决定性复核 · uct-strong 276 局（uct-strong · V78 276/276 · 候选 24/276） + v8.8 · 决定性复核 · score 276 局（score · V78 276/276 · 候选 96/276）；v8.7 已完成：策略 headonly 末轮 val top1 64.78% / freezeenccard 65.31% 均未超过 init 67.28%（bestStep=0）→ 未晋级 · V78 仍默认；1M Value mix75/vtarget 与独立新种子门禁均未过；补采 23 套已完成 690 局；V78 仍是默认。",
+  "headline": "正在跑：v8.8 —— v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%））；v8.7 已完成：策略 headonly 末轮 val top1 64.78% / freezeenccard 65.31% 均未超过 init 67.28%（bestStep=0）→ 未晋级 · V78 仍默认；1M Value mix75/vtarget 与独立新种子门禁均未过；补采 23 套已完成 690 局；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -23,23 +23,23 @@
         "subtitle": "training/v88/logs/collect-js-1m-b.log",
         "progress": {
           "kind": "count",
-          "done": 281615,
+          "done": 312928,
           "total": 1000000,
-          "pct": 0.281615,
-          "label": "4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）"
+          "pct": 0.312928,
+          "label": "4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%）"
         },
-        "phaseText": "运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s",
+        "phaseText": "运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s",
         "source": "training/v88/logs/collect-js-1m-b.log",
-        "updatedAt": "2026-12-23T14:34:50.115Z",
-        "mtimeMs": 1798036490115,
+        "updatedAt": "2026-12-23T14:40:13.390Z",
+        "mtimeMs": 1798036813390,
         "pids": [
           23952
         ],
         "logTail": [
-          "[v82-exit-collect] 完成 4104/13696 局（新决策 280955，累计 280955/1000000）55.7 决策/s",
-          "[v82-exit-collect] 完成 4108/13696 局（新决策 281175，累计 281175/1000000）55.7 决策/s",
-          "[v82-exit-collect] 完成 4112/13696 局（新决策 281393，累计 281393/1000000）55.7 决策/s",
-          "[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s"
+          "[v82-exit-collect] 完成 4584/13696 局（新决策 312072，累计 312072/1000000）58.1 决策/s",
+          "[v82-exit-collect] 完成 4588/13696 局（新决策 312360，累计 312360/1000000）58.2 决策/s",
+          "[v82-exit-collect] 完成 4592/13696 局（新决策 312664，累计 312664/1000000）58.2 决策/s",
+          "[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s"
         ],
         "data": {
           "kind": "collect",
@@ -53,26 +53,26 @@
             "seedBase": 986202,
             "weights": "training/v77/weights-v78-full-best.pt"
           },
-          "gamesDone": 4116,
+          "gamesDone": 4596,
           "plannedGames": 13696,
-          "gamesPct": 0.3005257009345794,
-          "decisions": 281615,
+          "gamesPct": 0.33557242990654207,
+          "decisions": 312928,
           "decisionsTarget": 1000000,
-          "dps": 55.7,
-          "etaSec": 12897.396768402154,
-          "elapsedSec": 5073.013,
+          "dps": 58.2,
+          "etaSec": 11805.360824742267,
+          "elapsedSec": 5396.288,
           "failures": 0,
           "bridgeErrors": 0,
           "uniqueDecks": 214,
           "slotDecks": 214,
-          "trajBytes": 797946347,
-          "trajLines": 289978,
-          "trajBytesHuman": "761.0 MB",
-          "etaHuman": "3h34m",
-          "elapsedHuman": "1h24m",
+          "trajBytes": 884217632,
+          "trajLines": 322260,
+          "trajBytesHuman": "843.3 MB",
+          "etaHuman": "3h16m",
+          "elapsedHuman": "1h29m",
           "pid": 23952,
           "startedAt": "2026-12-23T13:10:17.102Z",
-          "lastLine": "[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s",
+          "lastLine": "[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s",
           "summaryDone": false
         },
         "v88": {
@@ -87,251 +87,33 @@
             "seedBase": 986202,
             "weights": "training/v77/weights-v78-full-best.pt"
           },
-          "gamesDone": 4116,
+          "gamesDone": 4596,
           "plannedGames": 13696,
-          "gamesPct": 0.3005257009345794,
-          "decisions": 281615,
+          "gamesPct": 0.33557242990654207,
+          "decisions": 312928,
           "decisionsTarget": 1000000,
-          "dps": 55.7,
-          "etaSec": 12897.396768402154,
-          "elapsedSec": 5073.013,
+          "dps": 58.2,
+          "etaSec": 11805.360824742267,
+          "elapsedSec": 5396.288,
           "failures": 0,
           "bridgeErrors": 0,
           "uniqueDecks": 214,
           "slotDecks": 214,
-          "trajBytes": 797946347,
-          "trajLines": 289978,
-          "trajBytesHuman": "761.0 MB",
-          "etaHuman": "3h34m",
-          "elapsedHuman": "1h24m",
+          "trajBytes": 884217632,
+          "trajLines": 322260,
+          "trajBytesHuman": "843.3 MB",
+          "etaHuman": "3h16m",
+          "elapsedHuman": "1h29m",
           "pid": 23952,
           "startedAt": "2026-12-23T13:10:17.102Z",
-          "lastLine": "[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s",
+          "lastLine": "[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s",
           "summaryDone": false
-        }
-      },
-      {
-        "id": "v88q:gate:gate-v88-vsearch-1m-uct-276-s1230501",
-        "kind": "v88gate",
-        "running": true,
-        "version": "v88",
-        "key": "gate",
-        "title": "v8.8 · 决定性复核 · uct-strong 276 局",
-        "subtitle": "training/v88/logs/gate-v88-vsearch-1m-uct-276-s1230501.log",
-        "progress": {
-          "kind": "count",
-          "done": 300,
-          "total": 552,
-          "pct": 0.5434782608695652,
-          "label": "uct-strong · V78 276/276 · 候选 24/276"
-        },
-        "phaseText": "运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s）",
-        "source": "training/v88/logs/gate-v88-vsearch-1m-uct-276-s1230501.log",
-        "updatedAt": "2026-12-23T14:34:50.115Z",
-        "mtimeMs": 1798036490115,
-        "pids": [
-          26288
-        ],
-        "logTail": [
-          "v78/uct-strong 276/276 W170D0L106 fails=0 bridgeErr=0 leak=0 1.28g/s el=216s",
-          "sidecar cand ready device=cuda nDecks=13 opp=uct-strong sims=16 cPuct=0.1 games=276",
-          "cand/uct-strong 12/276 W9D0L3 fails=0 bridgeErr=0 leak=0 1.51g/s el=8s",
-          "cand/uct-strong 24/276 W20D0L4 fails=0 bridgeErr=0 leak=0 1.71g/s el=14s"
-        ],
-        "data": {
-          "kind": "gate",
-          "mode": "276",
-          "opponents": "uct-strong",
-          "items": 276,
-          "seedBase": "1230501",
-          "side": {
-            "v78": {
-              "opp": "uct-strong",
-              "done": 276,
-              "total": 276,
-              "w": 170,
-              "d": 0,
-              "l": 106,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.28,
-              "el": 216
-            },
-            "cand": {
-              "opp": "uct-strong",
-              "done": 24,
-              "total": 276,
-              "w": 20,
-              "d": 0,
-              "l": 4,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.71,
-              "el": 14
-            }
-          },
-          "doneSum": 300,
-          "total": 552,
-          "pct": 0.5434782608695652,
-          "pid": 26288,
-          "lastLine": "[v82-gate] cand/uct-strong 24/276 W20D0L4 fails=0 bridgeErr=0 leak=0 1.71g/s el=14s"
-        },
-        "v88": {
-          "kind": "gate",
-          "mode": "276",
-          "opponents": "uct-strong",
-          "items": 276,
-          "seedBase": "1230501",
-          "side": {
-            "v78": {
-              "opp": "uct-strong",
-              "done": 276,
-              "total": 276,
-              "w": 170,
-              "d": 0,
-              "l": 106,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.28,
-              "el": 216
-            },
-            "cand": {
-              "opp": "uct-strong",
-              "done": 24,
-              "total": 276,
-              "w": 20,
-              "d": 0,
-              "l": 4,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.71,
-              "el": 14
-            }
-          },
-          "doneSum": 300,
-          "total": 552,
-          "pct": 0.5434782608695652,
-          "pid": 26288,
-          "lastLine": "[v82-gate] cand/uct-strong 24/276 W20D0L4 fails=0 bridgeErr=0 leak=0 1.71g/s el=14s"
-        }
-      },
-      {
-        "id": "v88q:gate:gate-v88-vsearch-1m-score-276-s1220501",
-        "kind": "v88gate",
-        "running": true,
-        "version": "v88",
-        "key": "gate",
-        "title": "v8.8 · 决定性复核 · score 276 局",
-        "subtitle": "training/v88/logs/gate-v88-vsearch-1m-score-276-s1220501.log",
-        "progress": {
-          "kind": "count",
-          "done": 372,
-          "total": 552,
-          "pct": 0.6739130434782609,
-          "label": "score · V78 276/276 · 候选 96/276"
-        },
-        "phaseText": "运行中 PID 22480 · 276 局 score（seedBase=1220501）· V78 276/276（W171D0L105，fails=0 bridgeErr=0 leak=0，1.54g/s，el=179s） · 候选 96/276（W64D0L32，fails=0 bridgeErr=0 leak=0，1.8g/s，el=53s）",
-        "source": "training/v88/logs/gate-v88-vsearch-1m-score-276-s1220501.log",
-        "updatedAt": "2026-12-23T14:34:50.115Z",
-        "mtimeMs": 1798036490115,
-        "pids": [
-          22480
-        ],
-        "logTail": [
-          "cand/score 60/276 W41D0L19 fails=0 bridgeErr=0 leak=0 1.66g/s el=36s",
-          "cand/score 72/276 W51D0L21 fails=0 bridgeErr=0 leak=0 1.72g/s el=42s",
-          "cand/score 84/276 W59D0L25 fails=0 bridgeErr=0 leak=0 1.75g/s el=48s",
-          "cand/score 96/276 W64D0L32 fails=0 bridgeErr=0 leak=0 1.80g/s el=53s"
-        ],
-        "data": {
-          "kind": "gate",
-          "mode": "276",
-          "opponents": "score",
-          "items": 276,
-          "seedBase": "1220501",
-          "side": {
-            "v78": {
-              "opp": "score",
-              "done": 276,
-              "total": 276,
-              "w": 171,
-              "d": 0,
-              "l": 105,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.54,
-              "el": 179
-            },
-            "cand": {
-              "opp": "score",
-              "done": 96,
-              "total": 276,
-              "w": 64,
-              "d": 0,
-              "l": 32,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.8,
-              "el": 53
-            }
-          },
-          "doneSum": 372,
-          "total": 552,
-          "pct": 0.6739130434782609,
-          "pid": 22480,
-          "lastLine": "[v82-gate] cand/score 96/276 W64D0L32 fails=0 bridgeErr=0 leak=0 1.80g/s el=53s"
-        },
-        "v88": {
-          "kind": "gate",
-          "mode": "276",
-          "opponents": "score",
-          "items": 276,
-          "seedBase": "1220501",
-          "side": {
-            "v78": {
-              "opp": "score",
-              "done": 276,
-              "total": 276,
-              "w": 171,
-              "d": 0,
-              "l": 105,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.54,
-              "el": 179
-            },
-            "cand": {
-              "opp": "score",
-              "done": 96,
-              "total": 276,
-              "w": 64,
-              "d": 0,
-              "l": 32,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.8,
-              "el": 53
-            }
-          },
-          "doneSum": 372,
-          "total": 552,
-          "pct": 0.6739130434782609,
-          "pid": 22480,
-          "lastLine": "[v82-gate] cand/score 96/276 W64D0L32 fails=0 bridgeErr=0 leak=0 1.80g/s el=53s"
         }
       }
     ],
     "mainTaskKind": "v88collect",
     "mainTaskId": "v88q:collect:collect-js-1m-b",
-    "activeCount": 3,
+    "activeCount": 1,
     "queued": false,
     "queuedState": "running"
   },
@@ -340,7 +122,7 @@
     "title": "当前阶段 · v8.7 完成（补采/1M 训练/独立复核均未晋级）→ v8.8 决定性复核（uct-strong 276 + 1104 局 score/uct）+ opt6 第二批 1M 采集",
     "verdict": "V78 仍为默认；v8.7 已完成且均未晋级；v8.8 进行中：mix75 决定性复核（uct-strong 276 + 1104 局 score/uct）+ opt6 第二批 1M JS 采集",
     "summary": "v8.6 1M ExIt 采集完成（1,000,067 行入片 / 1,000,303 决策 / 14,990 局 / 191 唯一牌组 / 0 失败 0 桥错 0 泄漏 / badJson=0 / 约 3h18m；214 槽位有 23 套重复，v8.7 已补采 23 套完成 690 局 / 57,898 行入片 / 0 失败 0 桥错）；v8.6 Value/搜索未晋级（mix75 最强 +4.35pp CI [0.00,8.70] 下界未>0）；v8.7 策略 headonly 64.78% / freezeenccard 65.31% 均未超过 init 67.28%（bestStep=0 → 未晋级 · V78 仍默认），1M Value mix75 / vtarget 与独立新种子 276 局门禁均未过；现进入 v8.8：mix75 两次独立 276 score 都 +4.35pp 但 CI 下界=0，转打 uct-strong 276 + 1104 局 score/uct 决定性复核，同时 opt6 第二批 1M JS 采集 v88-js-1m-b 进行中。",
-    "headlineChip": "v8.7 已完成 → v8.8 进行中（3 项）",
+    "headlineChip": "v8.7 已完成 → v8.8 进行中（1 项）",
     "defaultModel": {
       "id": "V78",
       "weights": "training/v77/weights-v78-full-best.pt",
@@ -520,9 +302,9 @@
         "tone": "blue",
         "verdict": "🔵 v8.8 进行中",
         "title": "v8.7 已完成（均未晋级）→ v8.8：决定性复核（uct-strong 276 + 1104 局 score/uct）+ opt6 第二批 1M JS 采集",
-        "result": "v8.7 已完成（历史归档）：策略 headonly 末轮 val top1 64.78% / freezeenccard 65.31%，均未超过 init 67.28%（bestStep=0）→ 未晋级 · V78 仍默认；1M Value mix75 / vtarget 与独立新种子 276 局门禁均未过；补采缺口 23 套完成 690 局；独立新种子 mix75 276 局门禁：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）） + v8.8 · 决定性复核 · uct-strong 276 局（uct-strong · V78 276/276 · 候选 24/276） + v8.8 · 决定性复核 · score 276 局（score · V78 276/276 · 候选 96/276）；已出结果：v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
+        "result": "v8.7 已完成（历史归档）：策略 headonly 末轮 val top1 64.78% / freezeenccard 65.31%，均未超过 init 67.28%（bestStep=0）→ 未晋级 · V78 仍默认；1M Value mix75 / vtarget 与独立新种子 276 局门禁均未过；补采缺口 23 套完成 690 局；独立新种子 mix75 276 局门禁：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%））；已出结果：v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
         "plain": "v8.7 的补采、1M 分片训练和独立新种子复核都已经结束：策略头 headonly / freezeenccard 的 val top1 都没有超过起点，bestStep=0 回退 V78；1M Value mix75 / vtarget 和独立新种子门禁也都没过。v8.8 现在继续两件事：① 拿已经两次独立 276 局 score 都 +4.35pp、但 CI 下界=0 的 mix75 候选，去打 uct-strong 276 局和 1104 局 score/uct 决定性复核；② 引擎线用 opt6 跑第二批 1M JS 采集（v88-js-1m-b）。门禁没过之前 V78 仍是唯一默认。",
-        "detail": "v8.7 · 1M 策略训练 · headonly：训练已结束：val Exit top1 末轮 64.78%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1733s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-headonly.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log；v8.7 · 1M 策略训练 · freezeenccard：训练已结束：真实 val Exit top1 末轮 65.31%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1281s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-freezeenccard.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log；v8.7 · 1M Value 训练 · mix75：训练完成：val vBCE 0.4975 → 0.4610（acc@0.5 83.38%）；276 score 门禁（seed 996501）：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-mix75-score-276-s996501.json / training/v87/reports/train-value-v87-mix75-1m.json）；v8.7 · 1M Value 训练 · vtarget：训练完成：val vBCE 0.5312 → 0.4828（acc@0.5 72.54%）；276 score 门禁（seed 995501）：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json / training/v87/reports/train-value-v87-vtarget-1m.json）；v8.7 · 独立新种子门禁 · mix75（seed 997501）：276 局 score（独立新种子 997501，非 992501）：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过门禁（下界=0.00 未>0）· 未晋级 · V78 仍默认；0 失败 / 0 桥错 / 0 泄漏（training/v87/eval/gate-mix75-score-276-s997501.json）；v8.7 · 补采缺口 23 套牌组：补采完成：690/690 局 · 新增决策 57,917 · 分片 57,898 行入片 / 23 唯一牌组 / badJson 0 / missingFooter 0 / 0 失败 / 0 桥错 · 耗时 53.4 分（按 690 局计划跑完）；v8.8：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s）；v8.8 · 决定性复核 · score 276 局：运行中 PID 22480 · 276 局 score（seedBase=1220501）· V78 276/276（W171D0L105，fails=0 bridgeErr=0 leak=0，1.54g/s，el=179s） · 候选 96/276（W64D0L32，fails=0 bridgeErr=0 leak=0，1.8g/s，el=53s）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）；v8.7 已观察任务：v8.7 · 1M 策略训练 · headonly[done]：训练已结束：val Exit top1 末轮 64.78%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1733s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-headonly.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log ｜ v8.7 · 1M 策略训练 · freezeenccard[done]：训练已结束：真实 val Exit top1 末轮 65.31%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1281s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-freezeenccard.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log ｜ v8.7 · 1M Value 训练 · mix75[done]：训练完成：val vBCE 0.4975 → 0.4610（acc@0.5 83.38%）；276 score 门禁（seed 996501）：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-mix75-score-276-s996501.json / training/v87/reports/train-value-v87-mix75-1m.json） ｜ v8.7 · 1M Value 训练 · vtarget[done]：训练完成：val vBCE 0.5312 → 0.4828（acc@0.5 72.54%）；276 score 门禁（seed 995501）：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json / training/v87/reports/train-value-v87-vtarget-1m.json） ｜ v8.7 · 独立新种子门禁 · mix75（seed 997501）[done]：276 局 score（独立新种子 997501，非 992501）：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过门禁（下界=0.00 未>0）· 未晋级 · V78 仍默认；0 失败 / 0 桥错 / 0 泄漏（training/v87/eval/gate-mix75-score-276-s997501.json） ｜ v8.7 · 补采缺口 23 套牌组[done]：补采完成：690/690 局 · 新增决策 57,917 · 分片 57,898 行入片 / 23 唯一牌组 / badJson 0 / missingFooter 0 / 0 失败 / 0 桥错 · 耗时 53.4 分（按 690 局计划跑完）",
+        "detail": "v8.7 · 1M 策略训练 · headonly：训练已结束：val Exit top1 末轮 64.78%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1733s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-headonly.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log；v8.7 · 1M 策略训练 · freezeenccard：训练已结束：真实 val Exit top1 末轮 65.31%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1281s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-freezeenccard.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log；v8.7 · 1M Value 训练 · mix75：训练完成：val vBCE 0.4975 → 0.4610（acc@0.5 83.38%）；276 score 门禁（seed 996501）：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-mix75-score-276-s996501.json / training/v87/reports/train-value-v87-mix75-1m.json）；v8.7 · 1M Value 训练 · vtarget：训练完成：val vBCE 0.5312 → 0.4828（acc@0.5 72.54%）；276 score 门禁（seed 995501）：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json / training/v87/reports/train-value-v87-vtarget-1m.json）；v8.7 · 独立新种子门禁 · mix75（seed 997501）：276 局 score（独立新种子 997501，非 992501）：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过门禁（下界=0.00 未>0）· 未晋级 · V78 仍默认；0 失败 / 0 桥错 / 0 泄漏（training/v87/eval/gate-mix75-score-276-s997501.json）；v8.7 · 补采缺口 23 套牌组：补采完成：690/690 局 · 新增决策 57,917 · 分片 57,898 行入片 / 23 唯一牌组 / badJson 0 / missingFooter 0 / 0 失败 / 0 桥错 · 耗时 53.4 分（按 690 局计划跑完）；v8.8：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）；v8.7 已观察任务：v8.7 · 1M 策略训练 · headonly[done]：训练已结束：val Exit top1 末轮 64.78%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1733s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-headonly.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log ｜ v8.7 · 1M 策略训练 · freezeenccard[done]：训练已结束：真实 val Exit top1 末轮 65.31%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1281s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-freezeenccard.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log ｜ v8.7 · 1M Value 训练 · mix75[done]：训练完成：val vBCE 0.4975 → 0.4610（acc@0.5 83.38%）；276 score 门禁（seed 996501）：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-mix75-score-276-s996501.json / training/v87/reports/train-value-v87-mix75-1m.json） ｜ v8.7 · 1M Value 训练 · vtarget[done]：训练完成：val vBCE 0.5312 → 0.4828（acc@0.5 72.54%）；276 score 门禁（seed 995501）：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json / training/v87/reports/train-value-v87-vtarget-1m.json） ｜ v8.7 · 独立新种子门禁 · mix75（seed 997501）[done]：276 局 score（独立新种子 997501，非 992501）：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过门禁（下界=0.00 未>0）· 未晋级 · V78 仍默认；0 失败 / 0 桥错 / 0 泄漏（training/v87/eval/gate-mix75-score-276-s997501.json） ｜ v8.7 · 补采缺口 23 套牌组[done]：补采完成：690/690 局 · 新增决策 57,917 · 分片 57,898 行入片 / 23 唯一牌组 / badJson 0 / missingFooter 0 / 0 失败 / 0 桥错 · 耗时 53.4 分（按 690 局计划跑完）",
         "status": "v8.7 已完成 · 均未晋级；v8.8 进行中/已排队 · V78 仍默认"
       }
     ],
@@ -533,27 +315,27 @@
     "v88": [
       {
         "key": "v88gate",
-        "tone": "cyan",
-        "verdict": "🔵 决定性复核进行中",
+        "tone": "green",
+        "verdict": "✅ 决定性复核已出结果",
         "title": "决定性复核：uct-strong 276 局 + 1104 局 score/uct（mix75 已两次独立 276 score 都 +4.35pp，但 CI 下界=0.00）",
-        "result": "两次独立 276 score 证据：v8.6 seed 992501 V78 60.14% vs 候选 64.49%，+4.35pp CI [0.00,+8.70]；v8.7 seed 997501 V78 58.33% vs 候选 62.68%，+4.35pp CI [0.00,+8.70]——下界都=0.00，均未过。v8.8 uct-strong 276：运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s） ｜ 1104 局 score/uct：1104 局 uct-strong：已完成 · 已完成 · 通过门禁 ｜ 1104 局 score：已完成 · 已完成 · 未晋级 · V78 仍默认",
+        "result": "两次独立 276 score 证据：v8.6 seed 992501 V78 60.14% vs 候选 64.49%，+4.35pp CI [0.00,+8.70]；v8.7 seed 997501 V78 58.33% vs 候选 62.68%，+4.35pp CI [0.00,+8.70]——下界都=0.00，均未过。v8.8 uct-strong 276：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json） ｜ 1104 局 score/uct：1104 局 uct-strong：已完成 · 已完成 · 通过门禁 ｜ 1104 局 score：已完成 · 已完成 · 未晋级 · V78 仍默认",
         "plain": "mix75 候选在两次独立抽样的 276 局 score 门禁里，都刚好比 V78 多赢 4.35 个百分点，但 95% 可信区间下限都恰好是 0.00；规则要求下界严格 >0，所以不能算过。v8.8 先打 uct-strong 276 局（已出结果：候选 164-0-112 / 59.42% vs V78 150-1-125 / 54.53%，配对 +4.89pp，但 95% CI [-0.36pp, +10.14pp] 跨 0、下界仍<0 → 未过），同时加打 1104 局 score 与 uct-strong 双线决定性复核；只有真正过了才允许换 V78，否则继续默认 V78。",
-        "detail": "运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s） ｜ v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json） ｜ v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；看板每 15 秒扫描 training/v88/logs、training/v88/eval、scripts/v88* 与 gate-eval 进程；没有日志/存活 PID 时显示“v8.8 已排队/启动中”，不会把已完成任务标成运行中。",
+        "detail": "276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json） ｜ v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json） ｜ v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；看板每 15 秒扫描 training/v88/logs、training/v88/eval、scripts/v88* 与 gate-eval 进程；没有日志/存活 PID 时显示“v8.8 已排队/启动中”，不会把已完成任务标成运行中。",
         "status": "决定性复核已出结果 · V78 是否仍默认以门禁为准"
       },
       {
         "key": "v88collect",
         "tone": "cyan",
-        "verdict": "🔵 opt6 第二批 1M 采集中 28.2%",
+        "verdict": "🔵 opt6 第二批 1M 采集中 31.3%",
         "title": "opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组 × 64 seeds = 13,696 局；目标 1,000,000 决策）",
-        "result": "4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%） · 运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s",
+        "result": "4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%） · 运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s",
         "plain": "上一轮 v8.6 的 1M 采集虽然达标，但 214 个槽位里有 23 套重复，唯一牌组只有 191 套；v8.7 已补齐那 23 套，但只采了 690 局。现在引擎线用 opt6 重新跑第二批 1M JS 采集 v88-js-1m-b：214 套唯一牌组 × 64 seeds，目标 1,000,000 决策，并会实时显示局数、决策数、速度、traj 行数和预计剩余时间。",
-        "detail": "运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s",
+        "detail": "运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s",
         "status": "v8.8 opt6 第二批 1M 采集中"
       }
     ],
     "v88State": "running",
-    "v88Label": "进行中（3 项）",
+    "v88Label": "进行中（1 项）",
     "v84": [
       {
         "key": "drift",
@@ -669,7 +451,7 @@
     "v84ReportAt": "2026-12-23T02:40:55.828Z",
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T11:20:00.269Z",
-    "updatedAt": "2026-12-23T14:34:50.169Z"
+    "updatedAt": "2026-12-23T14:40:13.434Z"
   },
   "v84Status": {
     "version": "v8.4",
@@ -736,7 +518,7 @@
         "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T14:34:50.120Z"
+    "updatedAt": "2026-12-23T14:40:13.395Z"
   },
   "v85Status": {
     "version": "v8.5",
@@ -879,7 +661,7 @@
       "docs/v85*",
       "相关 HsSim / node / python 进程"
     ],
-    "updatedAt": "2026-12-23T14:34:50.121Z"
+    "updatedAt": "2026-12-23T14:40:13.397Z"
   },
   "v86Status": {
     "version": "v8.6",
@@ -942,7 +724,7 @@
       "summaryRel": "training/v86/exit/collect-v86-js-1m.json",
       "shardRel": "training/v86/exit/shard-v86-js-1m.json",
       "source": "training/v86/exit/collect-v86-js-1m.json",
-      "updatedAt": "2026-12-23T14:34:50.115Z",
+      "updatedAt": "2026-12-23T14:40:13.390Z",
       "logTail": [
         "sidecar ready: D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v78-full-best.pt (cuda, nDecks=13, batch=true, bf16=1)",
         "完成 4/214 局（新决策 194，累计 999809/1000000）55.6 决策/s",
@@ -993,8 +775,8 @@
           "label": "1,000,303 / 1,000,000（100.0%）"
         },
         "source": "training/v86/exit/collect-v86-js-1m.json",
-        "updatedAt": "2026-12-23T14:34:50.115Z",
-        "mtimeMs": 1798036490115
+        "updatedAt": "2026-12-23T14:40:13.390Z",
+        "mtimeMs": 1798036813390
       },
       {
         "key": "finalize",
@@ -1008,8 +790,8 @@
           "label": "已产出"
         },
         "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-        "updatedAt": "2026-12-23T14:34:50.115Z",
-        "mtimeMs": 1798036490115
+        "updatedAt": "2026-12-23T14:40:13.390Z",
+        "mtimeMs": 1798036813390
       },
       {
         "key": "gate",
@@ -1170,8 +952,8 @@
         "label": "已产出"
       },
       "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-      "updatedAt": "2026-12-23T14:34:50.115Z",
-      "mtimeMs": 1798036490115
+      "updatedAt": "2026-12-23T14:40:13.390Z",
+      "mtimeMs": 1798036813390
     },
     "checked": [
       "training/v86",
@@ -1184,7 +966,7 @@
       "scripts/v86*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T14:34:50.115Z"
+    "updatedAt": "2026-12-23T14:40:13.390Z"
   },
   "v87Status": {
     "version": "v8.7",
@@ -1353,14 +1135,14 @@
       "scripts/v87*",
       "相关 python / node 进程"
     ],
-    "updatedAt": "2026-12-23T14:34:50.115Z"
+    "updatedAt": "2026-12-23T14:40:13.390Z"
   },
   "v88Status": {
     "version": "v8.8",
     "state": "running",
-    "stateText": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）） + v8.8 · 决定性复核 · uct-strong 276 局（uct-strong · V78 276/276 · 候选 24/276） + v8.8 · 决定性复核 · score 276 局（score · V78 276/276 · 候选 96/276）；已出结果：v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
-    "detail": "v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s）；v8.8 · 决定性复核 · score 276 局：运行中 PID 22480 · 276 局 score（seedBase=1220501）· V78 276/276（W171D0L105，fails=0 bridgeErr=0 leak=0，1.54g/s，el=179s） · 候选 96/276（W64D0L32，fails=0 bridgeErr=0 leak=0，1.8g/s，el=53s）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
-    "runningCount": 3,
+    "stateText": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%））；已出结果：v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
+    "detail": "v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
+    "runningCount": 1,
     "errorCount": 0,
     "activeTasks": [
       {
@@ -1369,14 +1151,14 @@
         "title": "v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s",
+        "phaseText": "运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s",
         "source": "training/v88/logs/collect-js-1m-b.log",
         "progress": {
           "kind": "count",
-          "done": 281615,
+          "done": 312928,
           "total": 1000000,
-          "pct": 0.281615,
-          "label": "4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）"
+          "pct": 0.312928,
+          "label": "4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%）"
         },
         "pids": [
           23952
@@ -1393,163 +1175,33 @@
             "seedBase": 986202,
             "weights": "training/v77/weights-v78-full-best.pt"
           },
-          "gamesDone": 4116,
+          "gamesDone": 4596,
           "plannedGames": 13696,
-          "gamesPct": 0.3005257009345794,
-          "decisions": 281615,
+          "gamesPct": 0.33557242990654207,
+          "decisions": 312928,
           "decisionsTarget": 1000000,
-          "dps": 55.7,
-          "etaSec": 12897.396768402154,
-          "elapsedSec": 5073.013,
+          "dps": 58.2,
+          "etaSec": 11805.360824742267,
+          "elapsedSec": 5396.288,
           "failures": 0,
           "bridgeErrors": 0,
           "uniqueDecks": 214,
           "slotDecks": 214,
-          "trajBytes": 797946347,
-          "trajLines": 289978,
-          "trajBytesHuman": "761.0 MB",
-          "etaHuman": "3h34m",
-          "elapsedHuman": "1h24m",
+          "trajBytes": 884217632,
+          "trajLines": 322260,
+          "trajBytesHuman": "843.3 MB",
+          "etaHuman": "3h16m",
+          "elapsedHuman": "1h29m",
           "pid": 23952,
           "startedAt": "2026-12-23T13:10:17.102Z",
-          "lastLine": "[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s",
+          "lastLine": "[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s",
           "summaryDone": false
         },
         "logTail": [
-          "[v82-exit-collect] 完成 4104/13696 局（新决策 280955，累计 280955/1000000）55.7 决策/s",
-          "[v82-exit-collect] 完成 4108/13696 局（新决策 281175，累计 281175/1000000）55.7 决策/s",
-          "[v82-exit-collect] 完成 4112/13696 局（新决策 281393，累计 281393/1000000）55.7 决策/s",
-          "[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s"
-        ]
-      },
-      {
-        "id": "v88q:gate:gate-v88-vsearch-1m-uct-276-s1230501",
-        "key": "gate",
-        "title": "v8.8 · 决定性复核 · uct-strong 276 局",
-        "phase": "log",
-        "running": true,
-        "phaseText": "运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s）",
-        "source": "training/v88/logs/gate-v88-vsearch-1m-uct-276-s1230501.log",
-        "progress": {
-          "kind": "count",
-          "done": 300,
-          "total": 552,
-          "pct": 0.5434782608695652,
-          "label": "uct-strong · V78 276/276 · 候选 24/276"
-        },
-        "pids": [
-          26288
-        ],
-        "data": {
-          "kind": "gate",
-          "mode": "276",
-          "opponents": "uct-strong",
-          "items": 276,
-          "seedBase": "1230501",
-          "side": {
-            "v78": {
-              "opp": "uct-strong",
-              "done": 276,
-              "total": 276,
-              "w": 170,
-              "d": 0,
-              "l": 106,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.28,
-              "el": 216
-            },
-            "cand": {
-              "opp": "uct-strong",
-              "done": 24,
-              "total": 276,
-              "w": 20,
-              "d": 0,
-              "l": 4,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.71,
-              "el": 14
-            }
-          },
-          "doneSum": 300,
-          "total": 552,
-          "pct": 0.5434782608695652,
-          "pid": 26288,
-          "lastLine": "[v82-gate] cand/uct-strong 24/276 W20D0L4 fails=0 bridgeErr=0 leak=0 1.71g/s el=14s"
-        },
-        "logTail": [
-          "v78/uct-strong 276/276 W170D0L106 fails=0 bridgeErr=0 leak=0 1.28g/s el=216s",
-          "sidecar cand ready device=cuda nDecks=13 opp=uct-strong sims=16 cPuct=0.1 games=276",
-          "cand/uct-strong 12/276 W9D0L3 fails=0 bridgeErr=0 leak=0 1.51g/s el=8s",
-          "cand/uct-strong 24/276 W20D0L4 fails=0 bridgeErr=0 leak=0 1.71g/s el=14s"
-        ]
-      },
-      {
-        "id": "v88q:gate:gate-v88-vsearch-1m-score-276-s1220501",
-        "key": "gate",
-        "title": "v8.8 · 决定性复核 · score 276 局",
-        "phase": "log",
-        "running": true,
-        "phaseText": "运行中 PID 22480 · 276 局 score（seedBase=1220501）· V78 276/276（W171D0L105，fails=0 bridgeErr=0 leak=0，1.54g/s，el=179s） · 候选 96/276（W64D0L32，fails=0 bridgeErr=0 leak=0，1.8g/s，el=53s）",
-        "source": "training/v88/logs/gate-v88-vsearch-1m-score-276-s1220501.log",
-        "progress": {
-          "kind": "count",
-          "done": 372,
-          "total": 552,
-          "pct": 0.6739130434782609,
-          "label": "score · V78 276/276 · 候选 96/276"
-        },
-        "pids": [
-          22480
-        ],
-        "data": {
-          "kind": "gate",
-          "mode": "276",
-          "opponents": "score",
-          "items": 276,
-          "seedBase": "1220501",
-          "side": {
-            "v78": {
-              "opp": "score",
-              "done": 276,
-              "total": 276,
-              "w": 171,
-              "d": 0,
-              "l": 105,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.54,
-              "el": 179
-            },
-            "cand": {
-              "opp": "score",
-              "done": 96,
-              "total": 276,
-              "w": 64,
-              "d": 0,
-              "l": 32,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.8,
-              "el": 53
-            }
-          },
-          "doneSum": 372,
-          "total": 552,
-          "pct": 0.6739130434782609,
-          "pid": 22480,
-          "lastLine": "[v82-gate] cand/score 96/276 W64D0L32 fails=0 bridgeErr=0 leak=0 1.80g/s el=53s"
-        },
-        "logTail": [
-          "cand/score 60/276 W41D0L19 fails=0 bridgeErr=0 leak=0 1.66g/s el=36s",
-          "cand/score 72/276 W51D0L21 fails=0 bridgeErr=0 leak=0 1.72g/s el=42s",
-          "cand/score 84/276 W59D0L25 fails=0 bridgeErr=0 leak=0 1.75g/s el=48s",
-          "cand/score 96/276 W64D0L32 fails=0 bridgeErr=0 leak=0 1.80g/s el=53s"
+          "[v82-exit-collect] 完成 4584/13696 局（新决策 312072，累计 312072/1000000）58.1 决策/s",
+          "[v82-exit-collect] 完成 4588/13696 局（新决策 312360，累计 312360/1000000）58.2 决策/s",
+          "[v82-exit-collect] 完成 4592/13696 局（新决策 312664，累计 312664/1000000）58.2 决策/s",
+          "[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s"
         ]
       }
     ],
@@ -1562,17 +1214,17 @@
         "pids": [
           23952
         ],
-        "note": "运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s",
+        "note": "运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s",
         "progress": {
           "kind": "count",
-          "done": 281615,
+          "done": 312928,
           "total": 1000000,
-          "pct": 0.281615,
-          "label": "4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）"
+          "pct": 0.312928,
+          "label": "4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%）"
         },
         "source": "training/v88/logs/collect-js-1m-b.log",
-        "updatedAt": "2026-12-23T14:34:49.336Z",
-        "mtimeMs": 1798036489336.6028,
+        "updatedAt": "2026-12-23T14:40:12.391Z",
+        "mtimeMs": 1798036812391.4292,
         "data": {
           "kind": "collect",
           "cfg": {
@@ -1585,165 +1237,101 @@
             "seedBase": 986202,
             "weights": "training/v77/weights-v78-full-best.pt"
           },
-          "gamesDone": 4116,
+          "gamesDone": 4596,
           "plannedGames": 13696,
-          "gamesPct": 0.3005257009345794,
-          "decisions": 281615,
+          "gamesPct": 0.33557242990654207,
+          "decisions": 312928,
           "decisionsTarget": 1000000,
-          "dps": 55.7,
-          "etaSec": 12897.396768402154,
-          "elapsedSec": 5073.013,
+          "dps": 58.2,
+          "etaSec": 11805.360824742267,
+          "elapsedSec": 5396.288,
           "failures": 0,
           "bridgeErrors": 0,
           "uniqueDecks": 214,
           "slotDecks": 214,
-          "trajBytes": 797946347,
-          "trajLines": 289978,
-          "trajBytesHuman": "761.0 MB",
-          "etaHuman": "3h34m",
-          "elapsedHuman": "1h24m",
+          "trajBytes": 884217632,
+          "trajLines": 322260,
+          "trajBytesHuman": "843.3 MB",
+          "etaHuman": "3h16m",
+          "elapsedHuman": "1h29m",
           "pid": 23952,
           "startedAt": "2026-12-23T13:10:17.102Z",
-          "lastLine": "[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s",
+          "lastLine": "[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s",
           "summaryDone": false
         },
         "logTail": [
-          "[v82-exit-collect] 完成 4104/13696 局（新决策 280955，累计 280955/1000000）55.7 决策/s",
-          "[v82-exit-collect] 完成 4108/13696 局（新决策 281175，累计 281175/1000000）55.7 决策/s",
-          "[v82-exit-collect] 完成 4112/13696 局（新决策 281393，累计 281393/1000000）55.7 决策/s",
-          "[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s"
+          "[v82-exit-collect] 完成 4584/13696 局（新决策 312072，累计 312072/1000000）58.1 决策/s",
+          "[v82-exit-collect] 完成 4588/13696 局（新决策 312360，累计 312360/1000000）58.2 决策/s",
+          "[v82-exit-collect] 完成 4592/13696 局（新决策 312664，累计 312664/1000000）58.2 决策/s",
+          "[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s"
         ]
       },
       {
         "key": "gate",
         "title": "v8.8 · 决定性复核 · uct-strong 276 局",
-        "state": "running",
-        "running": true,
-        "pids": [
-          26288
-        ],
-        "note": "运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s）",
+        "state": "done",
+        "running": false,
+        "pids": [],
+        "note": "276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）",
         "progress": {
-          "kind": "count",
-          "done": 300,
-          "total": 552,
-          "pct": 0.5434782608695652,
-          "label": "uct-strong · V78 276/276 · 候选 24/276"
+          "kind": "indeterminate",
+          "pct": 1,
+          "label": "已完成 · 未晋级 · V78 仍默认"
         },
         "source": "training/v88/logs/gate-v88-vsearch-1m-uct-276-s1230501.log",
-        "updatedAt": "2026-12-23T14:34:47.724Z",
-        "mtimeMs": 1798036487724.9885,
+        "updatedAt": "2026-12-23T14:37:26.802Z",
+        "mtimeMs": 1798036646802.8364,
         "data": {
           "kind": "gate",
           "mode": "276",
           "opponents": "uct-strong",
           "items": 276,
-          "seedBase": "1230501",
-          "side": {
-            "v78": {
-              "opp": "uct-strong",
-              "done": 276,
-              "total": 276,
-              "w": 170,
-              "d": 0,
-              "l": 106,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.28,
-              "el": 216
-            },
-            "cand": {
-              "opp": "uct-strong",
-              "done": 24,
-              "total": 276,
-              "w": 20,
-              "d": 0,
-              "l": 4,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.71,
-              "el": 14
-            }
-          },
-          "doneSum": 300,
-          "total": 552,
-          "pct": 0.5434782608695652,
-          "pid": 26288,
-          "lastLine": "[v82-gate] cand/uct-strong 24/276 W20D0L4 fails=0 bridgeErr=0 leak=0 1.71g/s el=14s"
+          "done": true,
+          "allPass": false,
+          "entries": [
+            "uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0"
+          ],
+          "outRel": "training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json"
         },
         "logTail": [
-          "v78/uct-strong 276/276 W170D0L106 fails=0 bridgeErr=0 leak=0 1.28g/s el=216s",
-          "sidecar cand ready device=cuda nDecks=13 opp=uct-strong sims=16 cPuct=0.1 games=276",
-          "cand/uct-strong 12/276 W9D0L3 fails=0 bridgeErr=0 leak=0 1.51g/s el=8s",
-          "cand/uct-strong 24/276 W20D0L4 fails=0 bridgeErr=0 leak=0 1.71g/s el=14s"
+          "cand/uct-strong 276/276 W167D0L109 fails=0 bridgeErr=0 leak=0 1.59g/s el=173s",
+          "uct-strong: V78 WR=0.6159 CI=[0.5573,0.6714] | cand WR=0.6051 CI=[0.5463,0.6609] | paired={\"nPairs\":276,\"meanDiff\":-0.0109,\"ci95\":[-0.0543,0.0326],\"wins\":18,\"losses\":21,\"ties\":237} | gatePas",
+          "saved D:\\DSH\\Future\\kamidai\\training\\v88\\eval\\gate-v88-vsearch-1m-uct-276-s1230501.json",
+          "SUMMARY v88-vsearch-1m-uct276 scorePass=false promotionCandidate=false"
         ]
       },
       {
         "key": "gate",
         "title": "v8.8 · 决定性复核 · score 276 局",
-        "state": "running",
-        "running": true,
-        "pids": [
-          22480
-        ],
-        "note": "运行中 PID 22480 · 276 局 score（seedBase=1220501）· V78 276/276（W171D0L105，fails=0 bridgeErr=0 leak=0，1.54g/s，el=179s） · 候选 96/276（W64D0L32，fails=0 bridgeErr=0 leak=0，1.8g/s，el=53s）",
+        "state": "done",
+        "running": false,
+        "pids": [],
+        "note": "276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）",
         "progress": {
-          "kind": "count",
-          "done": 372,
-          "total": 552,
-          "pct": 0.6739130434782609,
-          "label": "score · V78 276/276 · 候选 96/276"
+          "kind": "indeterminate",
+          "pct": 1,
+          "label": "已完成 · 未晋级 · V78 仍默认"
         },
         "source": "training/v88/logs/gate-v88-vsearch-1m-score-276-s1220501.log",
-        "updatedAt": "2026-12-23T14:34:46.148Z",
-        "mtimeMs": 1798036486148.2664,
+        "updatedAt": "2026-12-23T14:36:32.431Z",
+        "mtimeMs": 1798036592431.9988,
         "data": {
           "kind": "gate",
           "mode": "276",
           "opponents": "score",
           "items": 276,
-          "seedBase": "1220501",
-          "side": {
-            "v78": {
-              "opp": "score",
-              "done": 276,
-              "total": 276,
-              "w": 171,
-              "d": 0,
-              "l": 105,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.54,
-              "el": 179
-            },
-            "cand": {
-              "opp": "score",
-              "done": 96,
-              "total": 276,
-              "w": 64,
-              "d": 0,
-              "l": 32,
-              "fails": 0,
-              "bridge": 0,
-              "leak": 0,
-              "gps": 1.8,
-              "el": 53
-            }
-          },
-          "doneSum": 372,
-          "total": 552,
-          "pct": 0.6739130434782609,
-          "pid": 22480,
-          "lastLine": "[v82-gate] cand/score 96/276 W64D0L32 fails=0 bridgeErr=0 leak=0 1.80g/s el=53s"
+          "done": true,
+          "allPass": false,
+          "entries": [
+            "score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0"
+          ],
+          "outRel": "training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json"
         },
         "logTail": [
-          "cand/score 60/276 W41D0L19 fails=0 bridgeErr=0 leak=0 1.66g/s el=36s",
-          "cand/score 72/276 W51D0L21 fails=0 bridgeErr=0 leak=0 1.72g/s el=42s",
-          "cand/score 84/276 W59D0L25 fails=0 bridgeErr=0 leak=0 1.75g/s el=48s",
-          "cand/score 96/276 W64D0L32 fails=0 bridgeErr=0 leak=0 1.80g/s el=53s"
+          "cand/score 276/276 W174D0L102 fails=0 bridgeErr=0 leak=0 1.73g/s el=160s",
+          "score: V78 WR=0.6196 CI=[0.561,0.6748] | cand WR=0.6304 CI=[0.5721,0.6852] | paired={\"nPairs\":276,\"meanDiff\":0.0109,\"ci95\":[-0.029,0.0507],\"wins\":17,\"losses\":14,\"ties\":245} | gatePass=false",
+          "saved D:\\DSH\\Future\\kamidai\\training\\v88\\eval\\gate-v88-vsearch-1m-score-276-s1220501.json",
+          "SUMMARY v88-vsearch-1m-score276 scorePass=false promotionCandidate=false"
         ]
       },
       {
@@ -1852,8 +1440,12 @@
     "signals": [
       "training/v88/exit/traj-v88-js-1m-b.jsonl",
       "training/v88/logs/collect-js-1m-b.log",
+      "training/v88/logs/train-value-v88-joint214-mix75.log",
+      "training/v88/train_value_joint_v88.py",
       "training/v88/logs/gate-v88-vsearch-1m-uct-276-s1230501.log",
+      "training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json",
       "training/v88/logs/gate-v88-vsearch-1m-score-276-s1220501.log",
+      "training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json",
       "training/v88/logs/train-value-v88-vsearch-1m.log",
       "training/v88/reports/train-value-v88-vsearch-1m.json",
       "training/v88/weights/weights-value-v88-vsearch-1m.pt",
@@ -1863,11 +1455,7 @@
       "training/v88/weights/weights-value-v88-mix75-ms3-seed20261225.pt",
       "training/v88/weights/weights-value-v88-mix75-ms3-seed20261224.pt",
       "training/v88/weights/weights-value-v88-mix75-ms3-seed20261223.pt",
-      "training/v88/reports/train-value-v88-mix75-ms3.json",
-      "training/v88/weights/weights-value-v88-mix75-ms3.pt",
-      "training/v88/logs/gate-v88-mix75-uct-1104-s1210501.log",
-      "training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json",
-      "training/v88/logs/gate-v88-mix75-score-1104-s1200501.log"
+      "training/v88/reports/train-value-v88-mix75-ms3.json"
     ],
     "alivePidFiles": [
       {
@@ -1891,14 +1479,6 @@
       {
         "pid": 19384,
         "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v88-finalize-js-1m-b.ps1"
-      },
-      {
-        "pid": 22480,
-        "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe\" scripts\\v82-gate-eval.mjs --tag v88-vsearch-1m-score276 --decks 67 --seeds 2 --min-games 276 --opponents score --sims 16 --workers 5 --vram-fra"
-      },
-      {
-        "pid": 26288,
-        "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe\" scripts\\v82-gate-eval.mjs --tag v88-vsearch-1m-uct276 --decks 67 --seeds 2 --min-games 276 --opponents uct-strong --sims 16 --workers 5 --vram-"
       }
     ],
     "checked": [
@@ -1910,7 +1490,7 @@
       "scripts/v88*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T14:34:50.115Z"
+    "updatedAt": "2026-12-23T14:40:13.390Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -2475,7 +2055,7 @@
       "title": "v8.8：mix75 决定性复核（uct-strong 276 + 1104 局 score/uct）+ opt6 第二批 1M JS 采集",
       "desc": "mix75 两次独立 276 score 均 +4.35pp 但 CI 下界=0，转打 uct-strong 276 与 1104 局 score/uct 决定性复核；引擎线 opt6 跑第二批 1M JS 采集 v88-js-1m-b（214 套唯一牌组 × 64 seeds = 13,696 局，目标 1,000,000 决策）",
       "ok": false,
-      "value": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）） + v8.8 · 决定性复核 · uct-strong 276 局（uct-strong · V78 276/276 · 候选 24/276） + v8.8 · 决定性复核 · score 276 局（score · V78 276/276 · 候选 96/276）；已出结果：v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
+      "value": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%））；已出结果：v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
       "tone": "blue"
     },
     {
@@ -2681,8 +2261,8 @@
   "timeline": [
     {
       "when": "12-23",
-      "title": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组） + v8.8 · 决定性复核 · uct-strong 276 局 + v8.8 · 决定性复核 · score 276 局",
-      "desc": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）） + v8.8 · 决定性复核 · uct-strong 276 局（uct-strong · V78 276/276 · 候选 24/276） + v8.8 · 决定性复核 · score 276 局（score · V78 276/276 · 候选 96/276）；已出结果：v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）。v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s）；v8.8 · 决定性复核 · score 276 局：运行中 PID 22480 · 276 局 score（seedBase=1220501）· V78 276/276（W171D0L105，fails=0 bridgeErr=0 leak=0，1.54g/s，el=179s） · 候选 96/276（W64D0L32，fails=0 bridgeErr=0 leak=0，1.8g/s，el=53s）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
+      "title": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）",
+      "desc": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%））；已出结果：v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）。v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）",
       "tone": "blue",
       "live": true
     },
@@ -3344,7 +2924,7 @@
       },
       {
         "k": "v8.6 卡片 · v8.7 已完成（均未晋级）→ v8.8：决定性复核（uct-strong 276 + 1104 局 score/uct）+ opt6 第二批 1M JS 采集（🔵 v8.8 进行中）",
-        "v": "v8.7 已完成（历史归档）：策略 headonly 末轮 val top1 64.78% / freezeenccard 65.31%，均未超过 init 67.28%（bestStep=0）→ 未晋级 · V78 仍默认；1M Value mix75 / vtarget 与独立新种子 276 局门禁均未过；补采缺口 23 套完成 690 局；独立新种子 mix75 276 局门禁：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）） + v8.8 · 决定性复核 · uct-strong 276 局（uct-strong · V78 276/276 · 候选 24/276） + v8.8 · 决定性复核 · score 276 局（score · V78 276/276 · 候选 96/276）；已出结果：v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json） ｜ v8.7 · 1M 策略训练 · headonly：训练已结束：val Exit top1 末轮 64.78%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1733s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-headonly.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log；v8.7 · 1M 策略训练 · freezeenccard：训练已结束：真实 val Exit top1 末轮 65.31%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1281s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-freezeenccard.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log；v8.7 · 1M Value 训练 · mix75：训练完成：val vBCE 0.4975 → 0.4610（acc@0.5 83.38%）；276 score 门禁（seed 996501）：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-mix75-score-276-s996501.json / training/v87/reports/train-value-v87-mix75-1m.json）；v8.7 · 1M Value 训练 · vtarget：训练完成：val vBCE 0.5312 → 0.4828（acc@0.5 72.54%）；276 score 门禁（seed 995501）：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json / training/v87/reports/train-value-v87-vtarget-1m.json）；v8.7 · 独立新种子门禁 · mix75（seed 997501）：276 局 score（独立新种子 997501，非 992501）：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过门禁（下界=0.00 未>0）· 未晋级 · V78 仍默认；0 失败 / 0 桥错 / 0 泄漏（training/v87/eval/gate-mix75-score-276-s997501.json）；v8.7 · 补采缺口 23 套牌组：补采完成：690/690 局 · 新增决策 57,917 · 分片 57,898 行入片 / 23 唯一牌组 / badJson 0 / missingFooter 0 / 0 失败 / 0 桥错 · 耗时 53.4 分（按 690 局计划跑完）；v8.8：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s）；v8.8 · 决定性复核 · score 276 局：运行中 PID 22480 · 276 局 score（seedBase=1220501）· V78 276/276（W171D0L105，fails=0 bridgeErr=0 leak=0，1.54g/s，el=179s） · 候选 96/276（W64D0L32，fails=0 bridgeErr=0 leak=0，1.8g/s，el=53s）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）；v8.7 已观察任务：v8.7 · 1M 策略训练 · headonly[done]：训练已结束：val Exit top1 末轮 64.78%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1733s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-headonly.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log ｜ v8.7 · 1M 策略训练 · freezeenccard[done]：训练已结束：真实 val Exit top1 末轮 65.31%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1281s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-freezeenccard.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log ｜ v8.7 · 1M Value 训练 · mix75[done]：训练完成：val vBCE 0.4975 → 0.4610（acc@0.5 83.38%）；276 score 门禁（seed 996501）：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-mix75-score-276-s996501.json / training/v87/reports/train-value-v87-mix75-1m.json） ｜ v8.7 · 1M Value 训练 · vtarget[done]：训练完成：val vBCE 0.5312 → 0.4828（acc@0.5 72.54%）；276 score 门禁（seed 995501）：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json / training/v87/reports/train-value-v87-vtarget-1m.json） ｜ v8.7 · 独立新种子门禁 · mix75（seed 997501）[done]：276 局 score（独立新种子 997501，非 992501）：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过门禁（下界=0.00 未>0）· 未晋级 · V78 仍默认；0 失败 / 0 桥错 / 0 泄漏（training/v87/eval/gate-mix75-score-276-s997501.json） ｜ v8.7 · 补采缺口 23 套牌组[done]：补采完成：690/690 局 · 新增决策 57,917 · 分片 57,898 行入片 / 23 唯一牌组 / badJson 0 / missingFooter 0 / 0 失败 / 0 桥错 · 耗时 53.4 分（按 690 局计划跑完）"
+        "v": "v8.7 已完成（历史归档）：策略 headonly 末轮 val top1 64.78% / freezeenccard 65.31%，均未超过 init 67.28%（bestStep=0）→ 未晋级 · V78 仍默认；1M Value mix75 / vtarget 与独立新种子 276 局门禁均未过；补采缺口 23 套完成 690 局；独立新种子 mix75 276 局门禁：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过（下界未>0），V78 仍默认；v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%））；已出结果：v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json） ｜ v8.7 · 1M 策略训练 · headonly：训练已结束：val Exit top1 末轮 64.78%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1733s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-headonly.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log；v8.7 · 1M 策略训练 · freezeenccard：训练已结束：真实 val Exit top1 末轮 65.31%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1281s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-freezeenccard.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log；v8.7 · 1M Value 训练 · mix75：训练完成：val vBCE 0.4975 → 0.4610（acc@0.5 83.38%）；276 score 门禁（seed 996501）：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-mix75-score-276-s996501.json / training/v87/reports/train-value-v87-mix75-1m.json）；v8.7 · 1M Value 训练 · vtarget：训练完成：val vBCE 0.5312 → 0.4828（acc@0.5 72.54%）；276 score 门禁（seed 995501）：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json / training/v87/reports/train-value-v87-vtarget-1m.json）；v8.7 · 独立新种子门禁 · mix75（seed 997501）：276 局 score（独立新种子 997501，非 992501）：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过门禁（下界=0.00 未>0）· 未晋级 · V78 仍默认；0 失败 / 0 桥错 / 0 泄漏（training/v87/eval/gate-mix75-score-276-s997501.json）；v8.7 · 补采缺口 23 套牌组：补采完成：690/690 局 · 新增决策 57,917 · 分片 57,898 行入片 / 23 唯一牌组 / badJson 0 / missingFooter 0 / 0 失败 / 0 桥错 · 耗时 53.4 分（按 690 局计划跑完）；v8.8：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）；v8.7 已观察任务：v8.7 · 1M 策略训练 · headonly[done]：训练已结束：val Exit top1 末轮 64.78%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1733s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-headonly.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-headonly.log ｜ v8.7 · 1M 策略训练 · freezeenccard[done]：训练已结束：真实 val Exit top1 末轮 65.31%（init 67.28% / best 67.28% @ step 0）；是否改进=否 → 未晋级 · V78 仍默认（回退 V78，bestStep=0，changedTensors=0） · 耗时 1281s · 依据 training/v87/reports/train-policy-v87-1m-lr3e6-r50-freezeenccard.json · 日志 training/v87/logs/train-policy-v87-1m-lr3e6-r50-freezeenccard.log ｜ v8.7 · 1M Value 训练 · mix75[done]：训练完成：val vBCE 0.4975 → 0.4610（acc@0.5 83.38%）；276 score 门禁（seed 996501）：候选 172-0-104（62.32%） vs V78 167-0-109（60.51%），配对 +1.81pp CI [-3.26pp, 6.88pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-mix75-score-276-s996501.json / training/v87/reports/train-value-v87-mix75-1m.json） ｜ v8.7 · 1M Value 训练 · vtarget[done]：训练完成：val vBCE 0.5312 → 0.4828（acc@0.5 72.54%）；276 score 门禁（seed 995501）：候选 184-0-92（66.67%） vs V78 178-0-98（64.49%），配对 +2.17pp CI [-2.17pp, 6.52pp] → 未过门禁 · 未晋级 · V78 仍默认（training/v87/eval/gate-value-1m-vtarget-score-276-s995501.json / training/v87/reports/train-value-v87-vtarget-1m.json） ｜ v8.7 · 独立新种子门禁 · mix75（seed 997501）[done]：276 局 score（独立新种子 997501，非 992501）：候选 173-0-103（62.68%） vs V78 161-0-115（58.33%），配对 +4.35pp CI [0.00pp, 8.70pp] → 未过门禁（下界=0.00 未>0）· 未晋级 · V78 仍默认；0 失败 / 0 桥错 / 0 泄漏（training/v87/eval/gate-mix75-score-276-s997501.json） ｜ v8.7 · 补采缺口 23 套牌组[done]：补采完成：690/690 局 · 新增决策 57,917 · 分片 57,898 行入片 / 23 唯一牌组 / badJson 0 / missingFooter 0 / 0 失败 / 0 桥错 · 耗时 53.4 分（按 690 局计划跑完）"
       }
     ],
     "v87Rows": [
@@ -3388,27 +2968,27 @@
     "v88Rows": [
       {
         "k": "v8.8 状态",
-        "v": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%）） + v8.8 · 决定性复核 · uct-strong 276 局（uct-strong · V78 276/276 · 候选 24/276） + v8.8 · 决定性复核 · score 276 局（score · V78 276/276 · 候选 96/276）；已出结果：v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json） · v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s）；v8.8 · 决定性复核 · score 276 局：运行中 PID 22480 · 276 局 score（seedBase=1220501）· V78 276/276（W171D0L105，fails=0 bridgeErr=0 leak=0，1.54g/s，el=179s） · 候选 96/276（W64D0L32，fails=0 bridgeErr=0 leak=0，1.8g/s，el=53s）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）"
+        "v": "v8.8 进行中：v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）（4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%））；已出结果：v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json） · v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组）：运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json）；v8.8 · 决定性复核 · score 276 局：276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json）；v8.8 · 决定性复核 · 1104 局 uct-strong：1104 局决定性复核（uct-strong）已完成：uct-strong：候选 683-0-421（61.87%） vs V78 637-0-467（57.70%），配对 +4.17pp CI [1.63pp, 6.61pp] → 通过；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json）；v8.8 · 决定性复核 · 1104 局 score：1104 局决定性复核（score）已完成：score：候选 700-0-404（63.41%） vs V78 702-0-402（63.59%），配对 -0.18pp CI [-2.45pp, 1.99pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-score-1104-s1200501.json）；v8.8 · 决定性复核 · uct-strong 276 局：276 局决定性复核（uct-strong）已完成：uct-strong：候选 164-0-112（59.42%） vs V78 150-1-125（54.53%），配对 +4.89pp CI [-0.36pp, 10.14pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-mix75-uct-276-s998501.json）"
       },
       {
         "k": "v8.8 自动探测范围",
-        "v": "training/v88/logs / training/v88/eval / training/v88/exit/collector.pid / training/v88/exit/traj-v88-js-1m-b.jsonl / training/v88/reports / scripts/v88* / 相关 node / python / pwsh 进程；已检测到文件：training/v88/exit/traj-v88-js-1m-b.jsonl、training/v88/logs/collect-js-1m-b.log、training/v88/logs/gate-v88-vsearch-1m-uct-276-s1230501.log、training/v88/logs/gate-v88-vsearch-1m-score-276-s1220501.log、training/v88/logs/train-value-v88-vsearch-1m.log、training/v88/reports/train-value-v88-vsearch-1m.json、training/v88/weights/weights-value-v88-vsearch-1m.pt、training/v88/reports/adapt-ledger-v88.jsonl、training/v88/reports/verify-v88.json、training/v88/logs/train-value-v88-mix75-ms3.log、training/v88/weights/weights-value-v88-mix75-ms3-seed20261225.pt、training/v88/weights/weights-value-v88-mix75-ms3-seed20261224.pt、training/v88/weights/weights-value-v88-mix75-ms3-seed20261223.pt、training/v88/reports/train-value-v88-mix75-ms3.json、training/v88/weights/weights-value-v88-mix75-ms3.pt、training/v88/logs/gate-v88-mix75-uct-1104-s1210501.log、training/v88/eval/gate-v88-mix75-uct-1104-s1210501.json、training/v88/logs/gate-v88-mix75-score-1104-s1200501.log"
+        "v": "training/v88/logs / training/v88/eval / training/v88/exit/collector.pid / training/v88/exit/traj-v88-js-1m-b.jsonl / training/v88/reports / scripts/v88* / 相关 node / python / pwsh 进程；已检测到文件：training/v88/exit/traj-v88-js-1m-b.jsonl、training/v88/logs/collect-js-1m-b.log、training/v88/logs/train-value-v88-joint214-mix75.log、training/v88/train_value_joint_v88.py、training/v88/logs/gate-v88-vsearch-1m-uct-276-s1230501.log、training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json、training/v88/logs/gate-v88-vsearch-1m-score-276-s1220501.log、training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json、training/v88/logs/train-value-v88-vsearch-1m.log、training/v88/reports/train-value-v88-vsearch-1m.json、training/v88/weights/weights-value-v88-vsearch-1m.pt、training/v88/reports/adapt-ledger-v88.jsonl、training/v88/reports/verify-v88.json、training/v88/logs/train-value-v88-mix75-ms3.log、training/v88/weights/weights-value-v88-mix75-ms3-seed20261225.pt、training/v88/weights/weights-value-v88-mix75-ms3-seed20261224.pt、training/v88/weights/weights-value-v88-mix75-ms3-seed20261223.pt、training/v88/reports/train-value-v88-mix75-ms3.json"
       },
       {
         "k": "v8.8 进程 / PID",
-        "v": "匹配进程 4 个：23952 node  scripts\\v82-exit-collect.mjs --tag v88-js-1m-b --train-decks 214 --seeds 64 --seed-base 986202 --sims 12 --workers 3 --sidecars 3 --batch 1 --max-decisions 1000000 --measure-latency 1 --out training\\v88\\exit\\traj-v88-js-1m-b.jsonl --summary training\\v88\\ ｜ 19384 \"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v88-finalize-js-1m-b.ps1 ｜ 22480 \"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe\" scripts\\v82-gate-eval.mjs --tag v88-vsearch-1m-score276 --decks 67 --seeds 2 --min-games 276 --opponents score --sims 16 --workers 5 --vram-fra ｜ 26288 \"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe\" scripts\\v82-gate-eval.mjs --tag v88-vsearch-1m-uct276 --decks 67 --seeds 2 --min-games 276 --opponents uct-strong --sims 16 --workers 5 --vram-；pid 文件存活 3 个：training/v88/exit/finalizer.pid=19384、training/v88/exit/collector.pid=23952、training/v88/exit/collector.cmd.pid=21832"
+        "v": "匹配进程 2 个：23952 node  scripts\\v82-exit-collect.mjs --tag v88-js-1m-b --train-decks 214 --seeds 64 --seed-base 986202 --sims 12 --workers 3 --sidecars 3 --batch 1 --max-decisions 1000000 --measure-latency 1 --out training\\v88\\exit\\traj-v88-js-1m-b.jsonl --summary training\\v88\\ ｜ 19384 \"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v88-finalize-js-1m-b.ps1；pid 文件存活 3 个：training/v88/exit/finalizer.pid=19384、training/v88/exit/collector.pid=23952、training/v88/exit/collector.cmd.pid=21832"
       },
       {
         "k": "v8.8 队列 · v8.8 · opt6 第二批 1M JS 采集 · v88-js-1m-b（214 套唯一牌组） [running]",
-        "v": "运行中 PID 23952 · 4116/13696 局 · 281,615/1,000,000 决策 · 55.7 决策/s · 已跑 1h24m · ETA 约 3h34m · 唯一牌组 214 套（214 槽位）· traj 761.0 MB / 289,978 行 · 最新：[v82-exit-collect] 完成 4116/13696 局（新决策 281615，累计 281615/1000000）55.7 决策/s ｜ 进度：4116 / 13696 局（30.1%）· 决策 281,615 / 1,000,000（28.2%） ｜ 来源：training/v88/logs/collect-js-1m-b.log ｜ PID：23952"
+        "v": "运行中 PID 23952 · 4596/13696 局 · 312,928/1,000,000 决策 · 58.2 决策/s · 已跑 1h29m · ETA 约 3h16m · 唯一牌组 214 套（214 槽位）· traj 843.3 MB / 322,260 行 · 最新：[v82-exit-collect] 完成 4596/13696 局（新决策 312928，累计 312928/1000000）58.2 决策/s ｜ 进度：4596 / 13696 局（33.6%）· 决策 312,928 / 1,000,000（31.3%） ｜ 来源：training/v88/logs/collect-js-1m-b.log ｜ PID：23952"
       },
       {
-        "k": "v8.8 队列 · v8.8 · 决定性复核 · uct-strong 276 局 [running]",
-        "v": "运行中 PID 26288 · 276 局 uct-strong（seedBase=1230501）· V78 276/276（W170D0L106，fails=0 bridgeErr=0 leak=0，1.28g/s，el=216s） · 候选 24/276（W20D0L4，fails=0 bridgeErr=0 leak=0，1.71g/s，el=14s） ｜ 进度：uct-strong · V78 276/276 · 候选 24/276 ｜ 来源：training/v88/logs/gate-v88-vsearch-1m-uct-276-s1230501.log ｜ PID：26288"
+        "k": "v8.8 队列 · v8.8 · 决定性复核 · uct-strong 276 局 [done]",
+        "v": "276 局决定性复核（uct-strong）已完成：uct-strong：候选 167-0-109（60.51%） vs V78 170-0-106（61.59%），配对 -1.09pp CI [-5.43pp, 3.26pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-uct-276-s1230501.json） ｜ 进度：已完成 · 未晋级 · V78 仍默认 ｜ 来源：training/v88/logs/gate-v88-vsearch-1m-uct-276-s1230501.log"
       },
       {
-        "k": "v8.8 队列 · v8.8 · 决定性复核 · score 276 局 [running]",
-        "v": "运行中 PID 22480 · 276 局 score（seedBase=1220501）· V78 276/276（W171D0L105，fails=0 bridgeErr=0 leak=0，1.54g/s，el=179s） · 候选 96/276（W64D0L32，fails=0 bridgeErr=0 leak=0，1.8g/s，el=53s） ｜ 进度：score · V78 276/276 · 候选 96/276 ｜ 来源：training/v88/logs/gate-v88-vsearch-1m-score-276-s1220501.log ｜ PID：22480"
+        "k": "v8.8 队列 · v8.8 · 决定性复核 · score 276 局 [done]",
+        "v": "276 局决定性复核（score）已完成：score：候选 174-0-102（63.04%） vs V78 171-0-105（61.96%），配对 +1.09pp CI [-2.90pp, 5.07pp] → 未过门禁；失败 0 / 桥错 0 / 泄漏 0（training/v88/eval/gate-v88-vsearch-1m-score-276-s1220501.json） ｜ 进度：已完成 · 未晋级 · V78 仍默认 ｜ 来源：training/v88/logs/gate-v88-vsearch-1m-score-276-s1220501.log"
       },
       {
         "k": "v8.8 队列 · v8.8 · 决定性复核 · 1104 局 uct-strong [done]",
