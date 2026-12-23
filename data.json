@@ -1,9 +1,9 @@
 {
   "schema": "kamidai-dashboard-v86/1",
-  "generatedAt": "2026-12-23T07:44:17.307Z",
-  "serverNowMs": 1798011857307,
+  "generatedAt": "2026-12-23T07:49:48.023Z",
+  "serverNowMs": 1798012188023,
   "phase": "v8.6 · JS 引擎对齐 1M 决策 ExIt 采集（214 牌组 × 64 seeds）→ Value 变体 / 搜索扫描 → 276 局门禁；v8.5 干净分片复核中",
-  "headline": "正在跑：v8.6 新一轮实验 —— JS 引擎对齐 1M 决策 ExIt 采集（真实日志已采 40,474/1,000,000 条（4.0%），完成 588/13696 局，约 26.9 决策/s，已跑 25 分 30 秒，预计还需约 594 分 30 秒；214 套训练牌组 × 64 seeds）；v8.5 opt5 干净重跑 2880/2880 局、0 失败、219,753 决策完成，Value/策略/信念复核中（旧数字不作最终）；V78 仍是默认。",
+  "headline": "正在跑：v8.6 新一轮实验 —— JS 引擎对齐 1M 决策 ExIt 采集（真实日志已采 56,130/1,000,000 条（5.6%），完成 812/13696 局，约 30.6 决策/s，已跑 31 分 1 秒，预计还需约 514 分 5 秒；214 套训练牌组 × 64 seeds）；v8.5 opt5 干净重跑 2880/2880 局、0 失败、219,753 决策完成，Value/策略/信念复核中（旧数字不作最终）；V78 仍是默认。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -28,15 +28,15 @@
           "tag": "v86-js-1m",
           "pid": 26856,
           "startedAt": "2026-12-23T07:18:46.763Z",
-          "elapsedSec": 1530.5,
-          "decisions": 40474,
+          "elapsedSec": 1861.3,
+          "decisions": 56130,
           "decisionsTarget": 1000000,
-          "decisionsPct": 0.0405,
-          "gamesDone": 588,
-          "games": 588,
+          "decisionsPct": 0.0561,
+          "gamesDone": 812,
+          "games": 812,
           "gamesTotal": 13696,
           "plannedGames": 13696,
-          "dps": 26.9,
+          "dps": 30.6,
           "failures": 0,
           "failuresKnown": true,
           "bridgeErrors": null,
@@ -49,50 +49,50 @@
           "seedBase": 986101,
           "sims": 12,
           "workers": 4,
-          "etaSec": 35670,
-          "etaText": "9 小时 54 分",
+          "etaSec": 30845,
+          "etaText": "8 小时 34 分",
           "traj": {
             "rel": "training/v86/exit/traj-v86-js-1m.jsonl",
-            "bytes": 116092596,
-            "lines": 41727
+            "bytes": 160925239,
+            "lines": 57851
           },
-          "trajBytes": 116092596,
-          "trajLines": 41727,
+          "trajBytes": 160925239,
+          "trajLines": 57851,
           "shard": null,
           "handoffExists": false,
           "handoffAt": null,
           "summaryRel": "training/v86/exit/collect-v86-js-1m.json",
           "shardRel": "training/v86/exit/shard-v86-js-1m.json",
           "source": "process:26856 + training/v86/logs/collect-js-1m.log",
-          "updatedAt": "2026-12-23T07:44:17.307Z",
+          "updatedAt": "2026-12-23T07:49:48.023Z",
           "logTail": [
-            "完成 576/13696 局（新决策 39585，累计 39585/1000000）26.5 决策/s",
-            "完成 580/13696 局（新决策 39916，累计 39916/1000000）26.7 决策/s",
-            "完成 584/13696 局（新决策 40183，累计 40183/1000000）26.7 决策/s",
-            "完成 588/13696 局（新决策 40474，累计 40474/1000000）26.9 决策/s"
+            "完成 800/13696 局（新决策 55483，累计 55483/1000000）30.5 决策/s",
+            "完成 804/13696 局（新决策 55681，累计 55681/1000000）30.5 决策/s",
+            "完成 808/13696 局（新决策 55912，累计 55912/1000000）30.5 决策/s",
+            "完成 812/13696 局（新决策 56130，累计 56130/1000000）30.6 决策/s"
           ],
-          "note": "运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary",
-          "gamesPct": 0.0429
+          "note": "运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary",
+          "gamesPct": 0.0593
         },
         "progress": {
           "kind": "count",
-          "done": 40474,
+          "done": 56130,
           "total": 1000000,
-          "pct": 0.0405,
-          "label": "40,474 / 1,000,000（真实日志）"
+          "pct": 0.0561,
+          "label": "56,130 / 1,000,000（真实日志）"
         },
-        "phaseText": "运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary",
+        "phaseText": "运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary",
         "source": "process:26856 + training/v86/logs/collect-js-1m.log",
-        "updatedAt": "2026-12-23T07:44:17.307Z",
-        "mtimeMs": 1798011857307,
+        "updatedAt": "2026-12-23T07:49:48.023Z",
+        "mtimeMs": 1798012188023,
         "pids": [
           26856
         ],
         "logTail": [
-          "完成 576/13696 局（新决策 39585，累计 39585/1000000）26.5 决策/s",
-          "完成 580/13696 局（新决策 39916，累计 39916/1000000）26.7 决策/s",
-          "完成 584/13696 局（新决策 40183，累计 40183/1000000）26.7 决策/s",
-          "完成 588/13696 局（新决策 40474，累计 40474/1000000）26.9 决策/s"
+          "完成 800/13696 局（新决策 55483，累计 55483/1000000）30.5 决策/s",
+          "完成 804/13696 局（新决策 55681，累计 55681/1000000）30.5 决策/s",
+          "完成 808/13696 局（新决策 55912，累计 55912/1000000）30.5 决策/s",
+          "完成 812/13696 局（新决策 56130，累计 56130/1000000）30.6 决策/s"
         ]
       },
       {
@@ -105,24 +105,116 @@
         "subtitle": "training/v86/logs/search-sweep-276.log",
         "progress": {
           "kind": "count",
-          "done": 144,
+          "done": 240,
           "total": 276,
-          "pct": 0.5217,
-          "label": "144 / 276"
+          "pct": 0.8696,
+          "label": "240 / 276"
         },
-        "phaseText": "运行中 PID 25100 · 日志 training/v86/logs/search-sweep-276.log · 最新：c005/score 144/276 W99D0L45 fails=0 bridgeErr=0 leak=0 0.68g/s el=213s",
+        "phaseText": "运行中 PID 25100 · 日志 training/v86/logs/search-sweep-276.log · 最新：c02/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 0.99g/s el=243s",
         "source": "training/v86/logs/search-sweep-276.log",
-        "updatedAt": "2026-12-23T07:44:05.624Z",
-        "mtimeMs": 1798011845624.405,
+        "updatedAt": "2026-12-23T07:49:47.702Z",
+        "mtimeMs": 1798012187702.5603,
         "pids": [
           25100
+        ],
+        "logTail": []
+      },
+      {
+        "id": "v86q:value:gate-v86-mix75-score-276",
+        "kind": "experiment",
+        "running": true,
+        "version": "v86",
+        "key": "value",
+        "title": "v8.6 · Value 变体训练 · mix75",
+        "subtitle": "training/v86/logs/gate-v86-mix75-score-276.log",
+        "progress": {
+          "kind": "count",
+          "done": 276,
+          "total": 276,
+          "pct": 1,
+          "label": "276 / 276"
+        },
+        "phaseText": "运行中 PID 5280 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：v78/score 276/276 W166D0L110 fails=0 bridgeErr=0 leak=0 0.99g/s el=279s",
+        "source": "training/v86/logs/gate-v86-mix75-score-276.log",
+        "updatedAt": "2026-12-23T07:49:42.974Z",
+        "mtimeMs": 1798012182974.4812,
+        "pids": [
+          5280
+        ],
+        "logTail": []
+      },
+      {
+        "id": "v86q:value:gate-v86-mix25-score-276",
+        "kind": "experiment",
+        "running": true,
+        "version": "v86",
+        "key": "value",
+        "title": "v8.6 · Value 变体训练 · mix25",
+        "subtitle": "training/v86/logs/gate-v86-mix25-score-276.log",
+        "progress": {
+          "kind": "count",
+          "done": 276,
+          "total": 276,
+          "pct": 1,
+          "label": "276 / 276"
+        },
+        "phaseText": "运行中 PID 26072 · 日志 training/v86/logs/gate-v86-mix25-score-276.log · 最新：v78/score 276/276 W167D0L109 fails=0 bridgeErr=0 leak=0 1.00g/s el=275s",
+        "source": "training/v86/logs/gate-v86-mix25-score-276.log",
+        "updatedAt": "2026-12-23T07:49:39.033Z",
+        "mtimeMs": 1798012179033.8687,
+        "pids": [
+          26072
+        ],
+        "logTail": []
+      },
+      {
+        "id": "v86q:value:train-value-v86-mix25",
+        "kind": "experiment",
+        "running": true,
+        "version": "v86",
+        "key": "value",
+        "title": "v8.6 · Value 变体训练 · mix25",
+        "subtitle": "training/v86/logs/train-value-v86-mix25.log",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "运行中"
+        },
+        "phaseText": "运行中 PID 26072 · 日志 training/v86/logs/train-value-v86-mix25.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix25.pt formula=mix25 bestEpoch=4 vBCE 0.6652 -> 0.5504 delta=-0.1148 el=397.5s",
+        "source": "training/v86/logs/train-value-v86-mix25.log",
+        "updatedAt": "2026-12-23T07:43:11.796Z",
+        "mtimeMs": 1798011791796.902,
+        "pids": [
+          26072
+        ],
+        "logTail": []
+      },
+      {
+        "id": "v86q:value:train-value-v86-mix75",
+        "kind": "experiment",
+        "running": true,
+        "version": "v86",
+        "key": "value",
+        "title": "v8.6 · Value 变体训练 · mix75",
+        "subtitle": "training/v86/logs/train-value-v86-mix75.log",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "运行中"
+        },
+        "phaseText": "运行中 PID 5280 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s",
+        "source": "training/v86/logs/train-value-v86-mix75.log",
+        "updatedAt": "2026-12-23T07:35:49.685Z",
+        "mtimeMs": 1798011349685.8809,
+        "pids": [
+          5280
         ],
         "logTail": []
       }
     ],
     "mainTaskKind": "v86collect",
     "mainTaskId": "v86collect",
-    "activeCount": 2,
+    "activeCount": 6,
     "queued": false,
     "queuedState": "running"
   },
@@ -131,7 +223,7 @@
     "title": "当前阶段 · v8.5 干净采集完成 / 复核中 → v8.6 JS 1M 采集运行中",
     "verdict": "V78 仍为默认；v8.5 结果复核中；v8.6 JS 1M 决策 ExIt 采集运行中",
     "summary": "v8.5 opt5 干净重跑 2880/2880 局、0 失败、219,753 决策、64 牌组（早期 2875/5 旧跑作废），value/策略/信念用干净分片复核中、旧数字不作最终 → v8.6 用 JS 引擎对齐采 1M 决策 ExIt（214 套训练牌组 × 64 seeds，约 5 小时）。",
-    "headlineChip": "当前阶段 v8.5 复核中 → v8.6 JS 1M 采集中 4.0%",
+    "headlineChip": "当前阶段 v8.5 复核中 → v8.6 JS 1M 采集中 5.6%",
     "defaultModel": {
       "id": "V78",
       "weights": "training/v77/weights-v78-full-best.pt",
@@ -219,7 +311,7 @@
       }
     ],
     "v86State": "running",
-    "v86Label": "JS 1M 采集中 4.0%",
+    "v86Label": "JS 1M 采集中 5.6%",
     "v84": [
       {
         "key": "drift",
@@ -335,7 +427,7 @@
     "v84ReportAt": "2026-12-23T02:40:55.828Z",
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T06:53:49.935Z",
-    "updatedAt": "2026-12-23T07:44:17.351Z"
+    "updatedAt": "2026-12-23T07:49:48.082Z"
   },
   "v84Status": {
     "version": "v8.4",
@@ -402,7 +494,7 @@
         "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T07:44:17.316Z"
+    "updatedAt": "2026-12-23T07:49:48.031Z"
   },
   "v85Status": {
     "version": "v8.5",
@@ -520,6 +612,7 @@
       }
     ],
     "signals": [
+      "training/v85/reports/adapt-ledger-v85.jsonl",
       "training/v85/logs/gate-v85-value-clean-score-276.log",
       "training/v85/eval/gate-v85-value-clean-score-276.json",
       "training/v85/logs/train-value-v85-clean.log",
@@ -530,7 +623,6 @@
       "training/v85/exit/collect-v85-exit-200k.json",
       "training/v85/exit/traj-v85-exit-200k.jsonl",
       "training/v85/reports/verify-v85.json",
-      "training/v85/reports/adapt-ledger-v85.jsonl",
       "training/v85/logs/gate-v85-value-outcome-score-276.log",
       "training/v85/eval/gate-v85-value-outcome-score-276.json",
       "training/v85/logs/train-strategy-v85-lr2e6.log"
@@ -545,14 +637,14 @@
       "docs/v85*",
       "相关 HsSim / node / python 进程"
     ],
-    "updatedAt": "2026-12-23T07:44:17.318Z"
+    "updatedAt": "2026-12-23T07:49:48.033Z"
   },
   "v86Status": {
     "version": "v8.6",
     "state": "running",
-    "stateText": "v8.6 新一轮实验中：JS 引擎对齐 1M 决策 ExIt 采集运行中（运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary）",
-    "detail": "JS 采集进程 PID 26856，started 2026-12-23T07:18:46.763Z；配置 214 套训练牌组 × 64 seeds = 13696 局、目标 1,000,000 决策、sims=12 / 4 workers；traj 110.71 MB / 41,727 行；finalizer 后台守候中。同时运行：v8.6 · 搜索配置扫描。",
-    "runningCount": 2,
+    "stateText": "v8.6 新一轮实验中：JS 引擎对齐 1M 决策 ExIt 采集运行中（运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary）",
+    "detail": "JS 采集进程 PID 26856，started 2026-12-23T07:18:46.763Z；配置 214 套训练牌组 × 64 seeds = 13696 局、目标 1,000,000 决策、sims=12 / 4 workers；traj 153.47 MB / 57,851 行；finalizer 后台守候中。同时运行：v8.6 · 搜索配置扫描、v8.6 · Value 变体训练 · mix75、v8.6 · Value 变体训练 · mix25、v8.6 · Value 变体训练 · mix25、v8.6 · Value 变体训练 · mix75。",
+    "runningCount": 6,
     "errorCount": 0,
     "activeTasks": [
       {
@@ -560,17 +652,85 @@
         "title": "v8.6 · 搜索配置扫描",
         "phase": "log",
         "running": true,
-        "phaseText": "运行中 PID 25100 · 日志 training/v86/logs/search-sweep-276.log · 最新：c005/score 144/276 W99D0L45 fails=0 bridgeErr=0 leak=0 0.68g/s el=213s",
+        "phaseText": "运行中 PID 25100 · 日志 training/v86/logs/search-sweep-276.log · 最新：c02/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 0.99g/s el=243s",
         "source": "training/v86/logs/search-sweep-276.log",
         "progress": {
           "kind": "count",
-          "done": 144,
+          "done": 240,
           "total": 276,
-          "pct": 0.5217,
-          "label": "144 / 276"
+          "pct": 0.8696,
+          "label": "240 / 276"
         },
         "pids": [
           25100
+        ]
+      },
+      {
+        "id": "v86q:value",
+        "title": "v8.6 · Value 变体训练 · mix75",
+        "phase": "log",
+        "running": true,
+        "phaseText": "运行中 PID 5280 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：v78/score 276/276 W166D0L110 fails=0 bridgeErr=0 leak=0 0.99g/s el=279s",
+        "source": "training/v86/logs/gate-v86-mix75-score-276.log",
+        "progress": {
+          "kind": "count",
+          "done": 276,
+          "total": 276,
+          "pct": 1,
+          "label": "276 / 276"
+        },
+        "pids": [
+          5280
+        ]
+      },
+      {
+        "id": "v86q:value",
+        "title": "v8.6 · Value 变体训练 · mix25",
+        "phase": "log",
+        "running": true,
+        "phaseText": "运行中 PID 26072 · 日志 training/v86/logs/gate-v86-mix25-score-276.log · 最新：v78/score 276/276 W167D0L109 fails=0 bridgeErr=0 leak=0 1.00g/s el=275s",
+        "source": "training/v86/logs/gate-v86-mix25-score-276.log",
+        "progress": {
+          "kind": "count",
+          "done": 276,
+          "total": 276,
+          "pct": 1,
+          "label": "276 / 276"
+        },
+        "pids": [
+          26072
+        ]
+      },
+      {
+        "id": "v86q:value",
+        "title": "v8.6 · Value 变体训练 · mix25",
+        "phase": "log",
+        "running": true,
+        "phaseText": "运行中 PID 26072 · 日志 training/v86/logs/train-value-v86-mix25.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix25.pt formula=mix25 bestEpoch=4 vBCE 0.6652 -> 0.5504 delta=-0.1148 el=397.5s",
+        "source": "training/v86/logs/train-value-v86-mix25.log",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "运行中"
+        },
+        "pids": [
+          26072
+        ]
+      },
+      {
+        "id": "v86q:value",
+        "title": "v8.6 · Value 变体训练 · mix75",
+        "phase": "log",
+        "running": true,
+        "phaseText": "运行中 PID 5280 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s",
+        "source": "training/v86/logs/train-value-v86-mix75.log",
+        "progress": {
+          "kind": "indeterminate",
+          "pct": null,
+          "label": "运行中"
+        },
+        "pids": [
+          5280
         ]
       }
     ],
@@ -582,15 +742,15 @@
       "tag": "v86-js-1m",
       "pid": 26856,
       "startedAt": "2026-12-23T07:18:46.763Z",
-      "elapsedSec": 1530.5,
-      "decisions": 40474,
+      "elapsedSec": 1861.3,
+      "decisions": 56130,
       "decisionsTarget": 1000000,
-      "decisionsPct": 0.0405,
-      "gamesDone": 588,
-      "games": 588,
+      "decisionsPct": 0.0561,
+      "gamesDone": 812,
+      "games": 812,
       "gamesTotal": 13696,
       "plannedGames": 13696,
-      "dps": 26.9,
+      "dps": 30.6,
       "failures": 0,
       "failuresKnown": true,
       "bridgeErrors": null,
@@ -603,30 +763,30 @@
       "seedBase": 986101,
       "sims": 12,
       "workers": 4,
-      "etaSec": 35670,
-      "etaText": "9 小时 54 分",
+      "etaSec": 30845,
+      "etaText": "8 小时 34 分",
       "traj": {
         "rel": "training/v86/exit/traj-v86-js-1m.jsonl",
-        "bytes": 116092596,
-        "lines": 41727
+        "bytes": 160925239,
+        "lines": 57851
       },
-      "trajBytes": 116092596,
-      "trajLines": 41727,
+      "trajBytes": 160925239,
+      "trajLines": 57851,
       "shard": null,
       "handoffExists": false,
       "handoffAt": null,
       "summaryRel": "training/v86/exit/collect-v86-js-1m.json",
       "shardRel": "training/v86/exit/shard-v86-js-1m.json",
       "source": "process:26856 + training/v86/logs/collect-js-1m.log",
-      "updatedAt": "2026-12-23T07:44:17.307Z",
+      "updatedAt": "2026-12-23T07:49:48.023Z",
       "logTail": [
-        "完成 576/13696 局（新决策 39585，累计 39585/1000000）26.5 决策/s",
-        "完成 580/13696 局（新决策 39916，累计 39916/1000000）26.7 决策/s",
-        "完成 584/13696 局（新决策 40183，累计 40183/1000000）26.7 决策/s",
-        "完成 588/13696 局（新决策 40474，累计 40474/1000000）26.9 决策/s"
+        "完成 800/13696 局（新决策 55483，累计 55483/1000000）30.5 决策/s",
+        "完成 804/13696 局（新决策 55681，累计 55681/1000000）30.5 决策/s",
+        "完成 808/13696 局（新决策 55912，累计 55912/1000000）30.5 决策/s",
+        "完成 812/13696 局（新决策 56130，累计 56130/1000000）30.6 决策/s"
       ],
-      "note": "运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary",
-      "gamesPct": 0.0429
+      "note": "运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary",
+      "gamesPct": 0.0593
     },
     "items": [
       {
@@ -634,17 +794,17 @@
         "title": "v8.6 · JS 引擎对齐 1M 决策 ExIt 采集",
         "state": "running",
         "running": true,
-        "note": "运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary",
+        "note": "运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary",
         "progress": {
           "kind": "count",
-          "done": 40474,
+          "done": 56130,
           "total": 1000000,
-          "pct": 0.0405,
-          "label": "40,474 / 1,000,000（4.0%）"
+          "pct": 0.0561,
+          "label": "56,130 / 1,000,000（5.6%）"
         },
         "source": "process:26856 + training/v86/logs/collect-js-1m.log",
-        "updatedAt": "2026-12-23T07:44:17.307Z",
-        "mtimeMs": 1798011857307
+        "updatedAt": "2026-12-23T07:49:48.023Z",
+        "mtimeMs": 1798012188023
       },
       {
         "key": "finalize",
@@ -658,60 +818,104 @@
           "label": "等待采集结束"
         },
         "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-        "updatedAt": "2026-12-23T07:44:17.307Z",
-        "mtimeMs": 1798011857307
+        "updatedAt": "2026-12-23T07:49:48.023Z",
+        "mtimeMs": 1798012188023
       },
       {
         "key": "search",
         "title": "v8.6 · 搜索配置扫描",
         "state": "running",
         "running": true,
-        "note": "运行中 PID 25100 · 日志 training/v86/logs/search-sweep-276.log · 最新：c005/score 144/276 W99D0L45 fails=0 bridgeErr=0 leak=0 0.68g/s el=213s",
+        "note": "运行中 PID 25100 · 日志 training/v86/logs/search-sweep-276.log · 最新：c02/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 0.99g/s el=243s",
         "progress": {
           "kind": "count",
-          "done": 144,
+          "done": 240,
           "total": 276,
-          "pct": 0.5217,
-          "label": "144 / 276"
+          "pct": 0.8696,
+          "label": "240 / 276"
         },
         "source": "training/v86/logs/search-sweep-276.log",
-        "updatedAt": "2026-12-23T07:44:05.624Z",
-        "mtimeMs": 1798011845624.405,
+        "updatedAt": "2026-12-23T07:49:47.702Z",
+        "mtimeMs": 1798012187702.5603,
         "pids": [
           25100
         ]
       },
       {
         "key": "value",
+        "title": "v8.6 · Value 变体训练 · mix75",
+        "state": "running",
+        "running": true,
+        "note": "运行中 PID 5280 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：v78/score 276/276 W166D0L110 fails=0 bridgeErr=0 leak=0 0.99g/s el=279s",
+        "progress": {
+          "kind": "count",
+          "done": 276,
+          "total": 276,
+          "pct": 1,
+          "label": "276 / 276"
+        },
+        "source": "training/v86/logs/gate-v86-mix75-score-276.log",
+        "updatedAt": "2026-12-23T07:49:42.974Z",
+        "mtimeMs": 1798012182974.4812,
+        "pids": [
+          5280
+        ]
+      },
+      {
+        "key": "value",
         "title": "v8.6 · Value 变体训练 · mix25",
-        "state": "done",
-        "running": false,
-        "note": "Value 变体 mix25 完成：val vBCE 0.6652 → 0.5504，Brier 0.1590→0.1353；策略头未改=是；仍以 276 局门禁为准 · 日志：training/v86/logs/train-value-v86-mix25.log",
+        "state": "running",
+        "running": true,
+        "note": "运行中 PID 26072 · 日志 training/v86/logs/gate-v86-mix25-score-276.log · 最新：v78/score 276/276 W167D0L109 fails=0 bridgeErr=0 leak=0 1.00g/s el=275s",
+        "progress": {
+          "kind": "count",
+          "done": 276,
+          "total": 276,
+          "pct": 1,
+          "label": "276 / 276"
+        },
+        "source": "training/v86/logs/gate-v86-mix25-score-276.log",
+        "updatedAt": "2026-12-23T07:49:39.033Z",
+        "mtimeMs": 1798012179033.8687,
+        "pids": [
+          26072
+        ]
+      },
+      {
+        "key": "value",
+        "title": "v8.6 · Value 变体训练 · mix25",
+        "state": "running",
+        "running": true,
+        "note": "运行中 PID 26072 · 日志 training/v86/logs/train-value-v86-mix25.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix25.pt formula=mix25 bestEpoch=4 vBCE 0.6652 -> 0.5504 delta=-0.1148 el=397.5s",
         "progress": {
           "kind": "indeterminate",
-          "pct": 1,
-          "label": "已产出"
+          "pct": null,
+          "label": "运行中"
         },
         "source": "training/v86/logs/train-value-v86-mix25.log",
         "updatedAt": "2026-12-23T07:43:11.796Z",
         "mtimeMs": 1798011791796.902,
-        "pids": []
+        "pids": [
+          26072
+        ]
       },
       {
         "key": "value",
         "title": "v8.6 · Value 变体训练 · mix75",
-        "state": "done",
-        "running": false,
-        "note": "Value 变体 mix75 完成：val vBCE 0.6652 → 0.5504，Brier 0.1590→0.1353；策略头未改=是；仍以 276 局门禁为准 · 日志：training/v86/logs/train-value-v86-mix75.log",
+        "state": "running",
+        "running": true,
+        "note": "运行中 PID 5280 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s",
         "progress": {
           "kind": "indeterminate",
-          "pct": 1,
-          "label": "已产出"
+          "pct": null,
+          "label": "运行中"
         },
         "source": "training/v86/logs/train-value-v86-mix75.log",
         "updatedAt": "2026-12-23T07:35:49.685Z",
         "mtimeMs": 1798011349685.8809,
-        "pids": []
+        "pids": [
+          5280
+        ]
       },
       {
         "key": "value",
@@ -757,14 +961,17 @@
           "label": "v8.6 已启动 / 数据准备中"
         },
         "source": "training/v86/logs（自动扫描）",
-        "updatedAt": "2026-12-23T07:44:17.307Z",
-        "mtimeMs": 1798011857307
+        "updatedAt": "2026-12-23T07:49:48.023Z",
+        "mtimeMs": 1798012188023
       }
     ],
     "signals": [
+      "training/v86/logs/search-sweep-276.log",
       "training/v86/exit/traj-v86-js-1m.jsonl",
       "training/v86/logs/collect-js-1m.log",
-      "training/v86/logs/search-sweep-276.log",
+      "training/v86/logs/gate-v86-mix75-score-276.log",
+      "training/v86/logs/gate-v86-mix25-score-276.log",
+      "training/v86/tools/append_v85_clean_ledger.py",
       "training/v86/logs/train-value-v86-mix25.log",
       "training/v86/reports/train-value-v86-mix25.json",
       "training/v86/weights/weights-value-v86-mix25.pt",
@@ -774,10 +981,7 @@
       "training/v86/logs/train-value-v86-vsearch.log",
       "training/v86/reports/train-value-v86-vsearch.json",
       "training/v86/weights/weights-value-v86-vsearch.pt",
-      "training/v86/logs/search-sweep-smoke.log",
-      "training/v86/eval/search-sweep-smoke.json",
-      "training/v86/train_policy_v86.py",
-      "training/v86/logs/finalizer.stdout.log"
+      "training/v86/logs/search-sweep-smoke.log"
     ],
     "finalize": {
       "key": "finalize",
@@ -791,8 +995,8 @@
         "label": "等待采集结束"
       },
       "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-      "updatedAt": "2026-12-23T07:44:17.307Z",
-      "mtimeMs": 1798011857307
+      "updatedAt": "2026-12-23T07:49:48.023Z",
+      "mtimeMs": 1798012188023
     },
     "checked": [
       "training/v86",
@@ -805,7 +1009,7 @@
       "scripts/v86*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T07:44:17.307Z"
+    "updatedAt": "2026-12-23T07:49:48.023Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -1354,7 +1558,7 @@
       "title": "v8.6：JS 引擎对齐 1M 决策 ExIt 采集 → Value 变体 / 搜索扫描 → 276 局门禁",
       "desc": "214 套训练牌组 × 64 seeds，目标 1,000,000 决策（约 5 小时）；采完自动分片写交接，再跑 Value 变体、搜索配置扫描与门禁",
       "ok": false,
-      "value": "v8.6 新一轮实验中：JS 引擎对齐 1M 决策 ExIt 采集运行中（运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary） · 已采 40,474/1,000,000（4.0%，真实日志）",
+      "value": "v8.6 新一轮实验中：JS 引擎对齐 1M 决策 ExIt 采集运行中（运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary） · 已采 56,130/1,000,000（5.6%，真实日志）",
       "tone": "blue"
     },
     {
@@ -1545,8 +1749,8 @@
   "timeline": [
     {
       "when": "12-23",
-      "title": "v8.6 进行中：JS 引擎对齐 1M 决策 ExIt 采集（真实日志已采 40,474/1,000,000 条，4.0%）",
-      "desc": "v8.6 新一轮实验中：JS 引擎对齐 1M 决策 ExIt 采集运行中（运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary）。JS 采集进程 PID 26856，started 2026-12-23T07:18:46.763Z；配置 214 套训练牌组 × 64 seeds = 13696 局、目标 1,000,000 决策、sims=12 / 4 workers；traj 110.71 MB / 41,727 行；finalizer 后台守候中。同时运行：v8.6 · 搜索配置扫描。",
+      "title": "v8.6 进行中：JS 引擎对齐 1M 决策 ExIt 采集（真实日志已采 56,130/1,000,000 条，5.6%）",
+      "desc": "v8.6 新一轮实验中：JS 引擎对齐 1M 决策 ExIt 采集运行中（运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary）。JS 采集进程 PID 26856，started 2026-12-23T07:18:46.763Z；配置 214 套训练牌组 × 64 seeds = 13696 局、目标 1,000,000 决策、sims=12 / 4 workers；traj 153.47 MB / 57,851 行；finalizer 后台守候中。同时运行：v8.6 · 搜索配置扫描、v8.6 · Value 变体训练 · mix75、v8.6 · Value 变体训练 · mix25、v8.6 · Value 变体训练 · mix25、v8.6 · Value 变体训练 · mix75。",
       "tone": "blue",
       "live": true
     },
@@ -2084,7 +2288,7 @@
       },
       {
         "k": "v8.5 自动探测范围",
-        "v": "training/v85 / training/v85/logs / training/v85/exit/collect-v85-exit-200k.json / training/v85/reports / training/v85/eval / scripts/v85* / docs/v85* / 相关 HsSim / node / python 进程；已检测到文件：training/v85/logs/gate-v85-value-clean-score-276.log、training/v85/eval/gate-v85-value-clean-score-276.json、training/v85/logs/train-value-v85-clean.log、training/v85/reports/train-value-v85-clean.json、training/v85/weights/weights-value-v85-clean.pt、training/v85/exit/shard-v85-exit-200k.json、training/v85/exit/shard-v85-exit-200k.npz、training/v85/exit/collect-v85-exit-200k.json"
+        "v": "training/v85 / training/v85/logs / training/v85/exit/collect-v85-exit-200k.json / training/v85/reports / training/v85/eval / scripts/v85* / docs/v85* / 相关 HsSim / node / python 进程；已检测到文件：training/v85/reports/adapt-ledger-v85.jsonl、training/v85/logs/gate-v85-value-clean-score-276.log、training/v85/eval/gate-v85-value-clean-score-276.json、training/v85/logs/train-value-v85-clean.log、training/v85/reports/train-value-v85-clean.json、training/v85/weights/weights-value-v85-clean.pt、training/v85/exit/shard-v85-exit-200k.json、training/v85/exit/shard-v85-exit-200k.npz"
       },
       {
         "k": "v8.5 C# 200k ExIt 数据采集（opt5 干净重跑） [done]",
@@ -2130,15 +2334,15 @@
     "v86Rows": [
       {
         "k": "v8.6 状态",
-        "v": "v8.6 新一轮实验中：JS 引擎对齐 1M 决策 ExIt 采集运行中（运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary） · JS 采集进程 PID 26856，started 2026-12-23T07:18:46.763Z；配置 214 套训练牌组 × 64 seeds = 13696 局、目标 1,000,000 决策、sims=12 / 4 workers；traj 110.71 MB / 41,727 行；finalizer 后台守候中。同时运行：v8.6 · 搜索配置扫描。"
+        "v": "v8.6 新一轮实验中：JS 引擎对齐 1M 决策 ExIt 采集运行中（运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary） · JS 采集进程 PID 26856，started 2026-12-23T07:18:46.763Z；配置 214 套训练牌组 × 64 seeds = 13696 局、目标 1,000,000 决策、sims=12 / 4 workers；traj 153.47 MB / 57,851 行；finalizer 后台守候中。同时运行：v8.6 · 搜索配置扫描、v8.6 · Value 变体训练 · mix75、v8.6 · Value 变体训练 · mix25、v8.6 · Value 变体训练 · mix25、v8.6 · Value 变体训练 · mix75。"
       },
       {
         "k": "v8.6 自动探测范围",
-        "v": "training/v86 / training/v86/logs / training/v86/exit/collector.pid / training/v86/logs/collect-js-1m.log / training/v86/exit/traj-v86-js-1m.jsonl / training/v86/exit/collect-v86-js-1m.json / training/v86/exit/shard-v86-js-1m.json / scripts/v86* / 相关 node / python / pwsh 进程；已检测到文件：training/v86/exit/traj-v86-js-1m.jsonl、training/v86/logs/collect-js-1m.log、training/v86/logs/search-sweep-276.log、training/v86/logs/train-value-v86-mix25.log、training/v86/reports/train-value-v86-mix25.json、training/v86/weights/weights-value-v86-mix25.pt、training/v86/logs/train-value-v86-mix75.log、training/v86/reports/train-value-v86-mix75.json、training/v86/weights/weights-value-v86-mix75.pt、training/v86/logs/train-value-v86-vsearch.log"
+        "v": "training/v86 / training/v86/logs / training/v86/exit/collector.pid / training/v86/logs/collect-js-1m.log / training/v86/exit/traj-v86-js-1m.jsonl / training/v86/exit/collect-v86-js-1m.json / training/v86/exit/shard-v86-js-1m.json / scripts/v86* / 相关 node / python / pwsh 进程；已检测到文件：training/v86/logs/search-sweep-276.log、training/v86/exit/traj-v86-js-1m.jsonl、training/v86/logs/collect-js-1m.log、training/v86/logs/gate-v86-mix75-score-276.log、training/v86/logs/gate-v86-mix25-score-276.log、training/v86/tools/append_v85_clean_ledger.py、training/v86/logs/train-value-v86-mix25.log、training/v86/reports/train-value-v86-mix25.json、training/v86/weights/weights-value-v86-mix25.pt、training/v86/logs/train-value-v86-mix75.log"
       },
       {
         "k": "v8.6 队列 · v8.6 · JS 引擎对齐 1M 决策 ExIt 采集 [running]",
-        "v": "运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary ｜ 进度：40,474 / 1,000,000（4.0%） ｜ 来源：process:26856 + training/v86/logs/collect-js-1m.log"
+        "v": "运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary ｜ 进度：56,130 / 1,000,000（5.6%） ｜ 来源：process:26856 + training/v86/logs/collect-js-1m.log"
       },
       {
         "k": "v8.6 队列 · v8.6 · 采集后自动分片 + 引擎交接文档 [waiting]",
@@ -2146,15 +2350,23 @@
       },
       {
         "k": "v8.6 队列 · v8.6 · 搜索配置扫描 [running]",
-        "v": "运行中 PID 25100 · 日志 training/v86/logs/search-sweep-276.log · 最新：c005/score 144/276 W99D0L45 fails=0 bridgeErr=0 leak=0 0.68g/s el=213s ｜ 进度：144 / 276 ｜ 来源：training/v86/logs/search-sweep-276.log"
+        "v": "运行中 PID 25100 · 日志 training/v86/logs/search-sweep-276.log · 最新：c02/score 240/276 W145D0L95 fails=0 bridgeErr=0 leak=0 0.99g/s el=243s ｜ 进度：240 / 276 ｜ 来源：training/v86/logs/search-sweep-276.log"
       },
       {
-        "k": "v8.6 队列 · v8.6 · Value 变体训练 · mix25 [done]",
-        "v": "Value 变体 mix25 完成：val vBCE 0.6652 → 0.5504，Brier 0.1590→0.1353；策略头未改=是；仍以 276 局门禁为准 · 日志：training/v86/logs/train-value-v86-mix25.log ｜ 进度：已产出 ｜ 来源：training/v86/logs/train-value-v86-mix25.log"
+        "k": "v8.6 队列 · v8.6 · Value 变体训练 · mix75 [running]",
+        "v": "运行中 PID 5280 · 日志 training/v86/logs/gate-v86-mix75-score-276.log · 最新：v78/score 276/276 W166D0L110 fails=0 bridgeErr=0 leak=0 0.99g/s el=279s ｜ 进度：276 / 276 ｜ 来源：training/v86/logs/gate-v86-mix75-score-276.log"
       },
       {
-        "k": "v8.6 队列 · v8.6 · Value 变体训练 · mix75 [done]",
-        "v": "Value 变体 mix75 完成：val vBCE 0.6652 → 0.5504，Brier 0.1590→0.1353；策略头未改=是；仍以 276 局门禁为准 · 日志：training/v86/logs/train-value-v86-mix75.log ｜ 进度：已产出 ｜ 来源：training/v86/logs/train-value-v86-mix75.log"
+        "k": "v8.6 队列 · v8.6 · Value 变体训练 · mix25 [running]",
+        "v": "运行中 PID 26072 · 日志 training/v86/logs/gate-v86-mix25-score-276.log · 最新：v78/score 276/276 W167D0L109 fails=0 bridgeErr=0 leak=0 1.00g/s el=275s ｜ 进度：276 / 276 ｜ 来源：training/v86/logs/gate-v86-mix25-score-276.log"
+      },
+      {
+        "k": "v8.6 队列 · v8.6 · Value 变体训练 · mix25 [running]",
+        "v": "运行中 PID 26072 · 日志 training/v86/logs/train-value-v86-mix25.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix25.pt formula=mix25 bestEpoch=4 vBCE 0.6652 -> 0.5504 delta=-0.1148 el=397.5s ｜ 进度：运行中 ｜ 来源：training/v86/logs/train-value-v86-mix25.log"
+      },
+      {
+        "k": "v8.6 队列 · v8.6 · Value 变体训练 · mix75 [running]",
+        "v": "运行中 PID 5280 · 日志 training/v86/logs/train-value-v86-mix75.log · 最新：saved training\\v86\\weights\\weights-value-v86-mix75.pt formula=mix75 bestEpoch=4 vBCE 0.5812 -> 0.5089 delta=-0.0723 el=326.5s ｜ 进度：运行中 ｜ 来源：training/v86/logs/train-value-v86-mix75.log"
       },
       {
         "k": "v8.6 队列 · v8.6 · Value 变体训练 · vsearch [done]",
@@ -2170,7 +2382,7 @@
       },
       {
         "k": "v8.6 采集明细",
-        "v": "state=running；decisions=40,474/1,000,000（4.05%，真实日志）；games=588/13696；dps=26.9；eta=35670s；elapsed=1530.5s；failures=0；bridgeErrors=待结束；leaks=待结束；pid=26856；traj=116092596 B / 41727 行；运行中：真实日志已采 40,474 / 1,000,000 决策（4.0%），完成 588 / 13696 局，约 26.9 决策/s，已运行 25 分 30 秒，预计还需约 9 小时 54 分；traj 110.71 MB / 41,727 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary"
+        "v": "state=running；decisions=56,130/1,000,000（5.61%，真实日志）；games=812/13696；dps=30.6；eta=30845s；elapsed=1861.3s；failures=0；bridgeErrors=待结束；leaks=待结束；pid=26856；traj=160925239 B / 57851 行；运行中：真实日志已采 56,130 / 1,000,000 决策（5.6%），完成 812 / 13696 局，约 30.6 决策/s，已运行 31 分 1 秒，预计还需约 8 小时 34 分；traj 153.47 MB / 57,851 行（只读统计）；失败 0 局 / 桥错与泄漏待结束 summary"
       }
     ],
     "csharpRows": [
