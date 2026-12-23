@@ -148,6 +148,31 @@
   .epoch-table th{text-align:left;color:var(--dim);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);font-size:11px}
   .epoch-table td{padding:6px 8px;border-bottom:1px solid rgba(148,163,184,.08);font-family:var(--mono)}
   .epoch-table td:first-child{font-family:var(--sans);color:var(--muted)}
+  /* main pipeline stages */
+  .stages{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .stage{flex:1 1 118px;min-width:104px;padding:8px 9px;border-radius:11px;background:rgba(148,163,184,.05);border:1px solid var(--line);text-align:center}
+  .stage .stage-ic{width:20px;height:20px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font-size:11px;font-weight:900;background:rgba(148,163,184,.14);color:var(--muted)}
+  .stage .stage-lb{font-size:11.5px;font-weight:750;color:var(--muted);line-height:1.35}
+  .stage .stage-nt{font-size:10px;color:var(--dim);margin-top:2px;line-height:1.35}
+  .stage.done{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.07)}
+  .stage.done .stage-ic{background:rgba(52,211,153,.2);color:#6ee7b7}
+  .stage.done .stage-lb{color:#a7f3d0}
+  .stage.active{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.1);box-shadow:0 0 0 1px rgba(34,211,238,.15) inset}
+  .stage.active .stage-ic{background:rgba(34,211,238,.25);color:#67e8f9;animation:pulse 1.6s infinite}
+  .stage.active .stage-lb{color:#e0f2fe}
+  .stage.failed{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.1)}
+  .stage.failed .stage-ic{background:rgba(251,113,133,.25);color:#fda4af}
+  .stage.failed .stage-lb{color:#fecdd3}
+  .stage.skipped{opacity:.5}
+  .stage-arrow{display:flex;align-items:center;color:var(--dim);font-size:12px;font-weight:800}
+  .retired-note{padding:10px 12px;border-radius:12px;background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.3);font-size:12px;color:#fecdd3;line-height:1.6}
+  .retired-note b{color:#fff}
+  .gate-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:10px}
+  .gate-table th{text-align:left;color:var(--dim);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);font-size:11px}
+  .gate-table td{padding:6px 8px;border-bottom:1px solid rgba(148,163,184,.08);vertical-align:top;line-height:1.5}
+  .gate-table td:first-child{color:var(--muted);font-weight:700;white-space:nowrap}
+  .gate-table .pass{color:#6ee7b7;font-weight:800}
+  .gate-table .fail{color:#fda4af;font-weight:800}
   /* strength */
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;flex-wrap:wrap}
@@ -345,8 +370,8 @@
 </div>
 
 <script>
-const EMBEDDED_DATA = {"schema":"kamidai-dashboard-v80/2","generatedAt":"2026-12-23T00:41:42.228Z","serverNowMs":1797986502228,"phase":"v7.9-dev · 搜索增强 × 通用卡牌评估","headline":"v82 联合训练：已完成","version":"7.8.0","release":{"version":"7.8.0","tag":"v7.8.0-build.33","url":"https://github.com/Lucy2025-creator/kamidai/releases/tag/v7.8.0-build.33","repo":"https://github.com/Lucy2025-creator/kamidai"},"live":{"tasks":[{"id":"jointV82","kind":"joint","running":false,"completed":true,"pids":[],"title":"v82 联合训练 · 让模型学会“这一手好不好”","subtitle":"在 v78 基础上，混入 HearthPilot 教师示范数据 + 复盘数据微调，目标是更快适应新卡组","startedAt":"2026-12-22T23:20:12.265Z","updatedAt":"2026-12-22T23:20:13.265Z","phase":"done","phaseText":"已完成","progress":{"epochsDone":2,"epochsTarget":2,"pct":1},"lastStep":4026,"lastElapsedSec":549.4,"trainLoss":1.919,"metrics":[{"key":"top1","label":"首选一致率（和教师示范的第一手相同）","init":0.6147,"now":0.6725,"better":"up","hint":"起点 v78 在 HP 数据 47.9% / 复盘数据 75.1%；越高说明越像教师示范"},{"key":"vBCE","label":"胜率预测误差（越低越准）","init":0.5495,"now":0.4364,"better":"down","hint":"模型给自己估胜率，与真实结果对比的误差"},{"key":"softCE","label":"模仿误差（综合分，越低越好）","init":26.88,"now":1.37,"better":"down","hint":"学习教师每一步出牌概率分布的交叉熵"},{"key":"belief","label":"猜对手职业命中率","init":0.4748,"now":0.9997,"better":"up","hint":"只看公开出牌猜对手职业；原始值从 47.5% 跳到 99.9% 异常偏高，建议训练侧核查是否标签泄漏"}],"curve":[{"epoch":0,"step":0,"hpTop1":0.4787,"exitTop1":0.7506,"hpSoftCE":39.073,"exitSoftCE":14.691,"vBCE":0.5495,"elapsedSec":0},{"epoch":1,"step":2013,"trainLoss":2.187,"hpTop1":0.6044,"exitTop1":0.7146,"hpSoftCE":1.79,"exitSoftCE":0.985,"vBCE":0.4407,"elapsedSec":293.3},{"epoch":2,"step":4026,"trainLoss":1.919,"hpTop1":0.6287,"exitTop1":0.7164,"hpSoftCE":1.746,"exitSoftCE":0.987,"vBCE":0.4364,"elapsedSec":549.4}]}]},"milestone":{"total":100000000,"target":100000000,"done":true,"completedAt":"2026-12-21T08:04:04.221Z","decisions":3990947695,"positions":1178394273,"gps":608.3,"note":"AI 自己跟自己下棋攒下的对局数，用来喂模型学习；1 亿局为阶段目标。"},"ladderUpgrade":[{"key":"pure","step":1,"title":"只凭直觉出牌","desc":"模型直接选“最像标准答案”的一手，不再推演","winrate":0.3786,"n":1104,"wins":418,"ci":[0.3505,0.4076],"vs":"上一代 AI（v6.5）","tone":"rose"},{"key":"1ply","step":2,"title":"出牌前先算 1 步","desc":"把这一手打完后的盘面交给“胜率评估器”打一次分","winrate":0.506,"n":2484,"wins":1257,"ci":[0.4864,0.5257],"vs":"上一代 AI（v6.5）","tone":"amber"},{"key":"2ply","step":3,"title":"出牌前先算 2 步","desc":"我出这一手 → 对手最可能怎么回 → 再评估盘面胜率","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"vs":"上一代 AI（v6.5）","tone":"green"}],"strengthGroups":[{"key":"js","tone":"cyan","title":"当前主力：会算 2 步的 AI","note":"在自研 JS 引擎里，对每个对手的胜率（每 100 局赢几局）","rows":[{"id":"v65-anchor","name":"上一代 AI（v6.5）","desc":"自家上一代模型，最直接的进步尺子","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"pass":true},{"id":"score","name":"盘面评分型 AI","desc":"按场面打分选牌，不考虑后续","winrate":0.4783,"n":276,"wins":132,"ci":[0.42,0.5371],"pass":false},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前评分最高的一手","winrate":0.6449,"n":276,"wins":178,"ci":[0.5868,0.699],"pass":true},{"id":"uct-strong","name":"强搜索 AI（uct-strong）","desc":"会往后推演多种可能，是开源对手里最强的一档","winrate":0.4275,"n":276,"wins":118,"ci":[0.3706,0.4865],"pass":false}]},{"key":"open","tone":"violet","title":"和成熟开源 AI 打（14M 基线模型）","note":"每个对手 1024 局，双向换边，隐藏信息","rows":[{"id":"random","name":"随机乱打","desc":"完全随机出牌的新手","winrate":0.8413,"n":1024,"ci":[0.8176,0.8624]},{"id":"mcts","name":"蒙特卡洛搜索","desc":"随机模拟很多局再决定","winrate":0.6035,"n":1024,"ci":[0.5732,0.633]},{"id":"lookahead","name":"多看一步","desc":"会算对手一手回应","winrate":0.4961,"n":1024,"ci":[0.4655,0.5267]},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前最优","winrate":0.4551,"n":1024,"ci":[0.4248,0.4857]},{"id":"score","name":"盘面评分型","desc":"按场面打分选牌","winrate":0.4297,"n":1024,"ci":[0.3997,0.4602]},{"id":"uct-strong","name":"强搜索（uct-strong）","desc":"会往后推演的最强开源对手","winrate":0.3301,"n":1024,"ci":[0.302,0.3595]}]}],"strengthCards":{"searchDiff":{"vs":"上一代 AI（v6.5）","withoutSearch":{"winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362]},"withSearch":{"winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897]}},"hpBest":{"id":"iter4","winrate":0.175,"wins":42,"games":240,"ci":[0.1322,0.2281]},"hpIters":[{"id":"iter1","winrate":0.1417,"games":120,"wins":17,"ci":[0.0904,0.2152]},{"id":"iter2","winrate":0.1333,"games":120,"wins":16,"ci":[0.0838,0.2056]},{"id":"iter3","winrate":0.1396,"games":240,"wins":33,"ci":[0.0996,0.1868]},{"id":"iter4","winrate":0.175,"games":240,"wins":42,"ci":[0.1322,0.2281]},{"id":"iter5","winrate":0.125,"games":240,"wins":30,"ci":[0.089,0.1728]},{"id":"iter6","winrate":0.1458,"games":240,"wins":35,"ci":[0.1068,0.1961]},{"id":"iter7","winrate":0.1375,"games":240,"wins":33,"ci":[0.0996,0.1868]},{"id":"iter8","winrate":0.1375,"games":240,"wins":33,"ci":[0.0996,0.1868]}],"hpTarget":0.3},"goals":[{"id":"100m","title":"攒够 1 亿局自我对弈数据","desc":"让 AI 自己跟自己下满 1 亿局（0 泄漏协议）","ok":true,"value":"100,000,000 / 100,000,000 局","tone":"green"},{"id":"bench","title":"2 步推演稳定打败上一代 AI","desc":"对 v6.5 锚点胜率 > 50%，且 95% 可信区间下限也在 50% 以上","ok":true,"value":"62.86%（1104 局，区间 60.0–65.7%）","tone":"green"},{"id":"uct","title":"对强搜索 AI（uct-strong）胜率过半","desc":"这是开源对手里最强的，当前还没过 50% 线","ok":false,"value":"42.75%（区间 37.1–48.6%）","tone":"amber"},{"id":"hp","title":"对 HearthPilot 胜率达到 30%","desc":"HearthPilot 是开源强 AI；当前最高一轮是 iter4 的 17.5%","ok":false,"value":"最好 17.5%（42/240 局，iter4）","tone":"amber"},{"id":"hp-live","title":"56 副主流牌组全量实战摸底","desc":"看模型在全部最新环境牌组上的真实水平（不挑弱项）","ok":false,"value":"未开始","tone":"blue"},{"id":"v82","title":"v82 通用卡牌评估训练","desc":"混入教师示范 + 复盘数据微调，让模型快速适应新卡组","ok":false,"value":"已完成 2/2 轮（等对抗评测/晋级）","tone":"green"},{"id":"prod","title":"接入正式版 Web / APK","desc":"把新模型接进网页版和安卓版（需要端侧推理）","ok":false,"value":"未接线","tone":"rose"},{"id":"release","title":"发布 v7.9","desc":"等上面的关键目标过线再打包发布","ok":false,"value":"暂缓","tone":"ghost"}],"dictionary":[{"term":"胜率","plain":"每 100 局赢多少局。平局按半局算，50% 就是五五开。","tag":"最常用"},{"term":"局数（样本量）","plain":"一共打了多少局。局数越少，数字越容易忽上忽下；上百局才比较可信，上千局更稳。","tag":"看数字先看它"},{"term":"95% 可信区间","plain":"真实实力有 95% 的可能落在这个范围里。整段都在 50% 以上，才算“确实更强”；跨过 50% 说明还说不准。","tag":"防运气"},{"term":"过门禁（显著）","plain":"可信区间的下限也高于 50%，不是碰运气赢的。","tag":"判定"},{"term":"推演（1 步 / 2 步）","plain":"出牌前先在脑子里往下想几步再决定。“算 2 步”= 我出这手 → 猜对手怎么回 → 再打分。","tag":"变强原因"},{"term":"PUCT 搜索","plain":"更聪明的推演方式：算得多的地方多花时间，算得少的地方少花时间。","tag":"算法"},{"term":"隐藏信息","plain":"对战时 AI 只能看公开场面和自己的手牌，不偷看对手手牌，和真人打牌规则一样。","tag":"公平性"},{"term":"离线指标（首选一致率 / 交叉熵 / 胜率误差）","plain":"让 AI 做“模拟题”的分数：能不能猜中教师的出牌、能不能估准胜率。只是体检，不代表实战一定赢。","tag":"别只看它"},{"term":"HearthPilot","plain":"开源的炉石 AI 强敌，用来检验我们到底有多强。","tag":"对手"},{"term":"SoloStone","plain":"我们自己的炉石规则模拟器，用来高速跑自我对弈和评测。","tag":"基础设施"},{"term":"自对弈（100M）","plain":"AI 自己跟自己下棋攒下的对局数，用来喂模型学习。1 亿局是阶段目标。","tag":"里程碑"},{"term":"v82 联合训练","plain":"同时用“教师怎么出牌”和“整局复盘结果”一起微调模型，让它学会判断一手牌好不好，并更快适应新卡组。","tag":"进行中"}],"timeline":[{"when":"12-23","title":"v82 联合训练跑完 2 轮","desc":"训练综合分 2.187；首选一致率 HP 47.9%→62.9%、复盘 75.1%→71.6%；胜率误差 0.5495→0.4364","tone":"green"},{"when":"12-23","title":"启动 v82 联合训练 + 56 副牌组实战摸底","desc":"一边用教师/复盘数据微调模型，一边用 v78 全量模型打 HearthPilot 全部最新环境牌组","tone":"ghost","live":false},{"when":"12-22","title":"让 AI 学会估准自己的胜率","desc":"胜率预测误差 Brier 0.1744 → 0.1528，过度自信（ECE）0.0697 → 0.0124","tone":"cyan"},{"when":"12-22","title":"确认：加推演后才强","desc":"同一个模型在 SoloStone 里：只凭直觉 11.5% → 加搜索包装 56.0%（对上一代 AI）","tone":"violet"},{"when":"12-22","title":"2 步推演通过基准门槛","desc":"对上一代 AI 62.86%（1104 局，可信区间 59.97–65.66%）","tone":"green"},{"when":"12-21","title":"1 亿局自我对弈达成","desc":"100,000,000 局 · 0 泄漏协议 · 约 608 局/秒","tone":"green"},{"when":"12-21","title":"v7.8.0 发布（build.33）","desc":"100M 里程碑 + V77 真 RL 两轮 + HP 迭代 + 开源 AI 规则校准","tone":"blue"}],"advanced":{"offline":{"title":"v78 离线体检（模拟题，不作晋级依据）","rows":[{"k":"与标准答案第一手一致率","v":"99.16%"},{"k":"模仿误差（交叉熵 CE）","v":"0.328"},{"k":"胜率预测误差（value logloss）","v":"0.4181"},{"k":"训练数据","v":"10,227,843 条 / 175,500 局"}]},"fidelity":{"title":"HearthPilot 桥接保真（协议对齐程度）","rows":[{"k":"全通道重放一致率","v":"85.01%"},{"k":"隐藏信息协议下可达上限","v":"73.33%"},{"k":"结论","v":"B 级；A/S 级在隐藏信息协议下不可达，已冻结并双口径存档"},{"k":"覆盖","v":"14036 步 / 116212 动作"}]},"hpIters":[{"id":"iter1","winrate":0.1417,"wins":17,"games":120,"ci":[0.0904,0.2152]},{"id":"iter2","winrate":0.1333,"wins":16,"games":120,"ci":[0.0838,0.2056]},{"id":"iter3","winrate":0.1396,"wins":33,"games":240,"ci":[0.0996,0.1868]},{"id":"iter4","winrate":0.175,"wins":42,"games":240,"ci":[0.1322,0.2281]},{"id":"iter5","winrate":0.125,"wins":30,"games":240,"ci":[0.089,0.1728]},{"id":"iter6","winrate":0.1458,"wins":35,"games":240,"ci":[0.1068,0.1961]},{"id":"iter7","winrate":0.1375,"wins":33,"games":240,"ci":[0.0996,0.1868]},{"id":"iter8","winrate":0.1375,"wins":33,"games":240,"ci":[0.0996,0.1868]}],"hpBest":{"id":"iter4","winrate":0.175,"wins":42,"games":240},"hpTarget":0.3,"jsBoard":[{"id":"v65-anchor","name":"上一代 AI（v6.5）","desc":"自家上一代模型，最直接的进步尺子","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"pass":true},{"id":"score","name":"盘面评分型 AI","desc":"按场面打分选牌，不考虑后续","winrate":0.4783,"n":276,"wins":132,"ci":[0.42,0.5371],"pass":false},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前评分最高的一手","winrate":0.6449,"n":276,"wins":178,"ci":[0.5868,0.699],"pass":true},{"id":"uct-strong","name":"强搜索 AI（uct-strong）","desc":"会往后推演多种可能，是开源对手里最强的一档","winrate":0.4275,"n":276,"wins":118,"ci":[0.3706,0.4865],"pass":false}],"soloDiff":{"vs":"上一代 AI（v6.5）","withoutSearch":{"winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362]},"withSearch":{"winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897]}},"wrapped":[{"opponent":"v65anchor","winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897],"pass":true},{"opponent":"greedy","winrate":0.9102,"n":256,"wins":233,"ci":[0.8688,0.9394],"pass":true},{"opponent":"lookahead","winrate":0.6133,"n":256,"wins":157,"ci":[0.5524,0.6708],"pass":true},{"opponent":"score","winrate":0.6016,"n":256,"wins":154,"ci":[0.5405,0.6596],"pass":true},{"opponent":"uct-strong","winrate":0.7891,"n":256,"wins":202,"ci":[0.735,0.8346],"pass":true}],"pure":[{"opponent":"v65anchor","winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362],"pass":false},{"opponent":"greedy","winrate":0.5,"n":256,"wins":128,"ci":[0.4392,0.5608],"pass":false},{"opponent":"lookahead","winrate":0.1719,"n":256,"wins":44,"ci":[0.1306,0.2229],"pass":false},{"opponent":"score","winrate":0.1484,"n":256,"wins":38,"ci":[0.1101,0.1972],"pass":false},{"opponent":"uct-strong","winrate":0.1328,"n":256,"wins":34,"ci":[0.0966,0.1799],"pass":false}],"openBoard":[{"id":"random","name":"随机乱打","desc":"完全随机出牌的新手","winrate":0.8413,"n":1024,"ci":[0.8176,0.8624]},{"id":"mcts","name":"蒙特卡洛搜索","desc":"随机模拟很多局再决定","winrate":0.6035,"n":1024,"ci":[0.5732,0.633]},{"id":"lookahead","name":"多看一步","desc":"会算对手一手回应","winrate":0.4961,"n":1024,"ci":[0.4655,0.5267]},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前最优","winrate":0.4551,"n":1024,"ci":[0.4248,0.4857]},{"id":"score","name":"盘面评分型","desc":"按场面打分选牌","winrate":0.4297,"n":1024,"ci":[0.3997,0.4602]},{"id":"uct-strong","name":"强搜索（uct-strong）","desc":"会往后推演的最强开源对手","winrate":0.3301,"n":1024,"ci":[0.302,0.3595]}],"hpFidelityGrade":"B"}};
-const SCHEMA_OK = 'kamidai-dashboard-v80/2';
+const EMBEDDED_DATA = {"schema":"kamidai-dashboard-v81/3","generatedAt":"2026-12-23T00:43:42.978Z","serverNowMs":1797986622978,"phase":"v7.9-dev · 通用卡牌评估（M1 策略迭代采集）","headline":"正在采集 v82 M1 训练棋谱：决策 15.3 万/20.0 万（76%）、已打 2272/3424 局，约 45.5 条/秒，预计还需约 18 分钟；结束后自动 训练 → 验证 → 276 局门禁。","version":"7.8.0","release":{"version":"7.8.0","tag":"v7.8.0-build.33","url":"https://github.com/Lucy2025-creator/kamidai/releases/tag/v7.8.0-build.33","repo":"https://github.com/Lucy2025-creator/kamidai"},"live":{"tasks":[{"id":"exitCollect:v82:m1","kind":"exitCollect","tag":"m1","running":true,"collectorAlive":true,"pid":25524,"pipelinePid":23028,"pipelineAlive":true,"title":"当前主线 · v82 M1 策略迭代采集","subtitle":"214 套最新环境训练牌组（eval67 已隔离）× 每套 16 局 = 3424 局 · 4 个并行进程 · 每步推演 12 次 · 用当前默认 V78 权重","startedAt":"2026-12-22T23:47:22.205Z","updatedAt":"2026-12-23T00:43:42.574Z","phase":"collect","phaseText":"正在采集（第 2272/3424 局 · 决策 152903/200000）","stageLabel":"采集棋谱","stageTail":null,"gateLive":null,"progress":{"decisions":152903,"decisionsTarget":200000,"decisionsPct":0.7645,"games":2272,"gamesTarget":3424,"gamesPct":0.6636,"pct":0.7645,"decksTotal":214,"seeds":16,"workers":4,"sims":12,"evalPool":67,"poolTotal":281},"speed":45.5,"etaMin":18,"etaBasis":"按决策目标先到","elapsedSec":3381,"failures":0,"bridgeErrors":null,"failuresKnown":false,"bridgeKnown":false,"errors":[],"errLogBytes":0,"weights":"training/v77/weights-v78-full-best.pt","reachedTarget":false,"summary":null,"stages":[{"key":"collect","label":"采集棋谱","state":"active","note":"第 2272/3424 局 · 决策 152903/200000"},{"key":"build","label":"整理数据","state":"pending","note":""},{"key":"train","label":"训练 2 轮","state":"pending","note":""},{"key":"verify-pre","label":"训练后自检","state":"pending","note":""},{"key":"gate-score","label":"276 局 score 门禁","state":"pending","note":""},{"key":"gate-uct","label":"276 局 uct 门禁","state":"pending","note":""},{"key":"verify-post","label":"门禁后复检","state":"pending","note":""}],"gate":{"scorePass":null,"uctPass":null,"score":null,"uct":null},"runner":null},{"id":"jointV82","kind":"joint","running":false,"completed":true,"retired":true,"retiredText":"未过门禁、已停用，V78 仍为默认","pids":[],"title":"v82 联合训练（多目标离线微调）· 已停用","subtitle":"2 轮训练已完成，但 276 局 score 门禁未过；权重已停用，V78 仍为默认。下面仅留存离线体检数据，不能当作晋级依据","startedAt":"2026-12-22T23:20:12.265Z","updatedAt":"2026-12-22T23:20:13.265Z","phase":"done","phaseText":"已完成","progress":{"epochsDone":2,"epochsTarget":2,"pct":1},"lastStep":4026,"lastElapsedSec":549.4,"trainLoss":1.919,"metrics":[{"key":"top1","label":"首选一致率（和教师示范的第一手相同）","init":0.6147,"now":0.6725,"better":"up","hint":"起点 v78 在 HP 数据 47.9% / 复盘数据 75.1%；越高说明越像教师示范"},{"key":"vBCE","label":"胜率预测误差（越低越准）","init":0.5495,"now":0.4364,"better":"down","hint":"模型给自己估胜率，与真实结果对比的误差"},{"key":"softCE","label":"模仿误差（综合分，越低越好）","init":26.88,"now":1.37,"better":"down","hint":"学习教师每一步出牌概率分布的交叉熵"},{"key":"belief","label":"猜对手职业命中率（公开信息）","init":0.4748,"now":0.9997,"better":"up","hint":"对手职业（双方英雄）在对局中是公开输入，模型直接读公开特征；99.9% 不代表看了隐藏手牌，隐藏信息审计 0 违规"}],"curve":[{"epoch":0,"step":0,"hpTop1":0.4787,"exitTop1":0.7506,"hpSoftCE":39.073,"exitSoftCE":14.691,"vBCE":0.5495,"elapsedSec":0},{"epoch":1,"step":2013,"trainLoss":2.187,"hpTop1":0.6044,"exitTop1":0.7146,"hpSoftCE":1.79,"exitSoftCE":0.985,"vBCE":0.4407,"elapsedSec":293.3},{"epoch":2,"step":4026,"trainLoss":1.919,"hpTop1":0.6287,"exitTop1":0.7164,"hpSoftCE":1.746,"exitSoftCE":0.987,"vBCE":0.4364,"elapsedSec":549.4}]}],"mainTaskKind":"exitCollect","mainTaskId":"exitCollect:v82:m1"},"v82Status":{"verdict":"未过门禁、已停用，V78 仍为默认","defaultModel":{"id":"V78","weights":"training/v77/weights-v78-full-best.pt","text":"V78 仍为默认"},"gateRule":"276 局同种子换边配对 vs V78；对 score 的净胜差 95% 可信区间下限 > 0，且失败/桥错/泄漏均为 0 才算过门禁","joint":{"file":"training/v82/eval/gate-v82-joint-vs-v78.json","tag":"gate-joint","minGames":276,"scorePass":false,"promotionCandidate":false,"score":{"A":{"wins":166,"n":276,"winRate":0.6014,"failures":0,"bridgeErrors":0,"leakErrors":0},"B":{"wins":165,"n":276,"winRate":0.5978,"failures":0,"bridgeErrors":0,"leakErrors":0},"paired":{"nPairs":276,"meanDiff":-0.0036,"ci95":[-0.0543,0.0471],"wins":25,"losses":26,"ties":225},"gatePass":false},"uctStrong":{"A":{"wins":166,"n":276,"winRate":0.6014,"failures":0,"bridgeErrors":0,"leakErrors":0},"B":{"wins":154,"n":276,"winRate":0.558,"failures":0,"bridgeErrors":0,"leakErrors":0},"paired":{"nPairs":276,"meanDiff":-0.0435,"ci95":[-0.0978,0.0109],"wins":22,"losses":34,"ties":220},"gatePass":false},"createdAt":"2026-12-22T23:43:20.351Z"},"mini":{"file":"training/v82/eval/gate-v82-mini-vs-v78.json","tag":"gate-mini","minGames":276,"scorePass":false,"promotionCandidate":false,"score":{"A":{"wins":167,"n":276,"winRate":0.6051,"failures":0,"bridgeErrors":0,"leakErrors":0},"B":{"wins":153,"n":276,"winRate":0.5543,"failures":0,"bridgeErrors":0,"leakErrors":0},"paired":{"nPairs":276,"meanDiff":-0.0507,"ci95":[-0.1014,0],"wins":19,"losses":33,"ties":224},"gatePass":false},"uctStrong":{"A":{"wins":165,"n":276,"winRate":0.5978,"failures":0,"bridgeErrors":0,"leakErrors":0},"B":{"wins":151,"n":276,"winRate":0.5471,"failures":0,"bridgeErrors":0,"leakErrors":0},"paired":{"nPairs":276,"meanDiff":-0.0507,"ci95":[-0.0978,-0.0036],"wins":15,"losses":29,"ties":232},"gatePass":false},"createdAt":"2026-12-22T23:43:50.259Z"},"ablation":{"groups":4,"gatePass":false,"text":"4 组消融（joint / split × α0.5 / 1.0）权重已产出，但 276 局 score 门禁均未过，全部停用"},"miniNote":"v82-mini 早期 24 局只是工程闭环（promotion:false）；正式 276 局 score 门禁同样未过，不构成晋级。","beliefNote":"“猜对手职业 99.9%”不是隐藏信息泄漏：对手职业（双方英雄）在对局中是公开输入，模型直接读取公开特征；真正隐藏信息（对手手牌/牌库）审计 0 违规。"},"milestone":{"total":100000000,"target":100000000,"done":true,"completedAt":"2026-12-21T08:04:04.221Z","decisions":3990947695,"positions":1178394273,"gps":608.3,"note":"AI 自己跟自己下棋攒下的对局数，用来喂模型学习；1 亿局为阶段目标。"},"ladderUpgrade":[{"key":"pure","step":1,"title":"只凭直觉出牌","desc":"模型直接选“最像标准答案”的一手，不再推演","winrate":0.3786,"n":1104,"wins":418,"ci":[0.3505,0.4076],"vs":"上一代 AI（v6.5）","tone":"rose"},{"key":"1ply","step":2,"title":"出牌前先算 1 步","desc":"把这一手打完后的盘面交给“胜率评估器”打一次分","winrate":0.506,"n":2484,"wins":1257,"ci":[0.4864,0.5257],"vs":"上一代 AI（v6.5）","tone":"amber"},{"key":"2ply","step":3,"title":"出牌前先算 2 步","desc":"我出这一手 → 对手最可能怎么回 → 再评估盘面胜率","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"vs":"上一代 AI（v6.5）","tone":"green"}],"strengthGroups":[{"key":"js","tone":"cyan","title":"当前主力：会算 2 步的 AI","note":"在自研 JS 引擎里，对每个对手的胜率（每 100 局赢几局）","rows":[{"id":"v65-anchor","name":"上一代 AI（v6.5）","desc":"自家上一代模型，最直接的进步尺子","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"pass":true},{"id":"score","name":"盘面评分型 AI","desc":"按场面打分选牌，不考虑后续","winrate":0.4783,"n":276,"wins":132,"ci":[0.42,0.5371],"pass":false},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前评分最高的一手","winrate":0.6449,"n":276,"wins":178,"ci":[0.5868,0.699],"pass":true},{"id":"uct-strong","name":"强搜索 AI（uct-strong）","desc":"会往后推演多种可能，是开源对手里最强的一档","winrate":0.4275,"n":276,"wins":118,"ci":[0.3706,0.4865],"pass":false}]},{"key":"open","tone":"violet","title":"和成熟开源 AI 打（14M 基线模型）","note":"每个对手 1024 局，双向换边，隐藏信息","rows":[{"id":"random","name":"随机乱打","desc":"完全随机出牌的新手","winrate":0.8413,"n":1024,"ci":[0.8176,0.8624]},{"id":"mcts","name":"蒙特卡洛搜索","desc":"随机模拟很多局再决定","winrate":0.6035,"n":1024,"ci":[0.5732,0.633]},{"id":"lookahead","name":"多看一步","desc":"会算对手一手回应","winrate":0.4961,"n":1024,"ci":[0.4655,0.5267]},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前最优","winrate":0.4551,"n":1024,"ci":[0.4248,0.4857]},{"id":"score","name":"盘面评分型","desc":"按场面打分选牌","winrate":0.4297,"n":1024,"ci":[0.3997,0.4602]},{"id":"uct-strong","name":"强搜索（uct-strong）","desc":"会往后推演的最强开源对手","winrate":0.3301,"n":1024,"ci":[0.302,0.3595]}]}],"strengthCards":{"searchDiff":{"vs":"上一代 AI（v6.5）","withoutSearch":{"winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362]},"withSearch":{"winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897]}},"hpBest":{"id":"iter4","winrate":0.175,"wins":42,"games":240,"ci":[0.1322,0.2281]},"hpIters":[{"id":"iter1","winrate":0.1417,"games":120,"wins":17,"ci":[0.0904,0.2152]},{"id":"iter2","winrate":0.1333,"games":120,"wins":16,"ci":[0.0838,0.2056]},{"id":"iter3","winrate":0.1396,"games":240,"wins":33,"ci":[0.0996,0.1868]},{"id":"iter4","winrate":0.175,"games":240,"wins":42,"ci":[0.1322,0.2281]},{"id":"iter5","winrate":0.125,"games":240,"wins":30,"ci":[0.089,0.1728]},{"id":"iter6","winrate":0.1458,"games":240,"wins":35,"ci":[0.1068,0.1961]},{"id":"iter7","winrate":0.1375,"games":240,"wins":33,"ci":[0.0996,0.1868]},{"id":"iter8","winrate":0.1375,"games":240,"wins":33,"ci":[0.0996,0.1868]}],"hpTarget":0.3},"goals":[{"id":"100m","title":"攒够 1 亿局自我对弈数据","desc":"让 AI 自己跟自己下满 1 亿局（0 泄漏协议）","ok":true,"value":"100,000,000 / 100,000,000 局","tone":"green"},{"id":"bench","title":"2 步推演稳定打败上一代 AI","desc":"对 v6.5 锚点胜率 > 50%，且 95% 可信区间下限也在 50% 以上","ok":true,"value":"62.86%（1104 局，区间 60.0–65.7%）","tone":"green"},{"id":"uct","title":"对强搜索 AI（uct-strong）胜率过半","desc":"这是开源对手里最强的，当前还没过 50% 线","ok":false,"value":"42.75%（区间 37.1–48.6%）","tone":"amber"},{"id":"hp","title":"对 HearthPilot 胜率达到 30%","desc":"HearthPilot 是开源强 AI；当前最高一轮是 iter4 的 17.5%","ok":false,"value":"最好 17.5%（42/240 局，iter4）","tone":"amber"},{"id":"m1","title":"v82 M1 策略迭代采集 → 训练 → 276 局门禁","desc":"让 V78 自己打 3424 局攒 20 万条决策，再训练 2 轮、验证、过门禁；不过门禁不替换默认","ok":false,"value":"进行中 15.3 万/20.0 万 决策 · 2272/3424 局","tone":"blue"},{"id":"hp-live","title":"56 副主流牌组全量实战摸底","desc":"看模型在全部最新环境牌组上的真实水平（不挑弱项）","ok":false,"value":"上一轮已结束（当前未在跑）","tone":"ghost"},{"id":"v82","title":"v82 联合训练 / 4 组消融 / v82-mini（已停用）","desc":"尝试多目标微调让模型更快适应新卡组；但 276 局 score 门禁均未过","ok":false,"value":"未过门禁、已停用，V78 仍为默认","tone":"rose"},{"id":"prod","title":"接入正式版 Web / APK","desc":"把新模型接进网页版和安卓版（需要端侧推理）","ok":false,"value":"未接线","tone":"rose"},{"id":"release","title":"发布 v7.9","desc":"等上面的关键目标过线再打包发布","ok":false,"value":"暂缓","tone":"ghost"}],"dictionary":[{"term":"胜率","plain":"每 100 局赢多少局。平局按半局算，50% 就是五五开。","tag":"最常用"},{"term":"局数（样本量）","plain":"一共打了多少局。局数越少，数字越容易忽上忽下；上百局才比较可信，上千局更稳。","tag":"看数字先看它"},{"term":"决策（decision）","plain":"模型在一个局面里做的一次选择（出哪张牌、打谁）。本次 M1 采集的目标是攒够 20 万条决策。","tag":"当前主线"},{"term":"策略迭代（ExIt）采集","plain":"让当前默认模型（V78）自己打一批对局，把每一步“当时怎么选、最后赢没赢”记下来，再用这些真实对局训练下一版；相当于“打比赛 → 复盘 → 再训练”。","tag":"当前主线"},{"term":"训练池 214 套 / eval67","plain":"最新标准环境共 281 套牌组：留出 67 套只当考卷（eval），不进入训练；另外 214 套才用于采集和训练，避免“背答案”。","tag":"防作弊"},{"term":"95% 可信区间","plain":"真实实力有 95% 的可能落在这个范围里。整段都在 50% 以上，才算“确实更强”；跨过 50% 说明还说不准。","tag":"防运气"},{"term":"过门禁（显著）","plain":"先定好硬标准，过了才允许替换默认模型。本轮门禁 = 276 局同种子换边配对，对 score 的净胜差 95% 可信区间下限 > 0，且失败 / 桥错 / 泄漏都必须为 0。","tag":"判定"},{"term":"失败 / 桥错","plain":"“失败”= 这一局程序没打完；“桥错”= 模型进程和模拟器之间通信出错。正常应为 0，门禁要求必须为 0。","tag":"健康度"},{"term":"推演（1 步 / 2 步）","plain":"出牌前先在脑子里往下想几步再决定。“算 2 步”= 我出这手 → 猜对手怎么回 → 再打分。","tag":"变强原因"},{"term":"PUCT 搜索","plain":"更聪明的推演方式：算得多的地方多花时间，算得少的地方少花时间。","tag":"算法"},{"term":"隐藏信息","plain":"对战时 AI 只能看公开场面和自己的手牌，不偷看对手手牌，和真人打牌规则一样。","tag":"公平性"},{"term":"对手职业是公开输入","plain":"对局开始时双方英雄 / 职业就是公开可见的，模型看到它就像人看到对面是法师还是战士，不是偷看隐藏信息；真正不能看的是对手手牌和牌库。","tag":"别误会"},{"term":"离线指标（首选一致率 / 交叉熵 / 胜率误差）","plain":"让 AI 做“模拟题”的分数：能不能猜中教师的出牌、能不能估准胜率。只是体检，不代表实战一定赢，也不能代替 276 局门禁。","tag":"别只看它"},{"term":"HearthPilot","plain":"开源的炉石 AI 强敌，用来检验我们到底有多强。","tag":"对手"},{"term":"SoloStone","plain":"我们自己的炉石规则模拟器，用来高速跑自我对弈和评测。","tag":"基础设施"},{"term":"自对弈（100M）","plain":"AI 自己跟自己下棋攒下的对局数，用来喂模型学习。1 亿局是阶段目标。","tag":"里程碑"},{"term":"v82 联合训练 / 消融 / mini（已停用）","plain":"尝试用“策略 + 价值 + 对手职业预测”多目标一起微调，也做了 4 组消融和小样本 mini；但 276 局 score 门禁都没有通过，所以全部停用，当前默认仍是 V78。","tag":"已停用"}],"timeline":[{"when":"12-23","title":"当前主线：v82 M1 策略迭代采集","desc":"用默认 V78 在 214 套训练牌组（eval67 隔离）上自打 3424 局、攒 20.0 万 条决策；跑完后自动整理数据 → 训练 2 轮 → 验证 → 276 局 score 门禁。当前：正在采集（第 2272/3424 局 · 决策 152903/200000）","tone":"blue","live":true},{"when":"12-23","title":"v82 联合训练跑完 2 轮，但 276 局 score 门禁未过 → 已停用","desc":"门禁：对 score 165/276（59.8%） vs V78 166/276（60.1%），净胜差 -0.4 个百分点，95% CI [-5.4%, 4.7%] → 未过。消融 4 组与 v82-mini 同样未过；V78 仍为默认。离线体检：首选一致率 HP 47.9%→62.9%、复盘 75.1%→71.6%","tone":"amber"},{"when":"12-23","title":"启动 v82 联合训练 + 56 副牌组实战摸底","desc":"当时一边用教师/复盘数据微调模型，一边用 v78 全量模型打 HearthPilot 全部最新环境牌组；两轮后联合训练门禁未过已停用","tone":"ghost","live":false},{"when":"12-22","title":"让 AI 学会估准自己的胜率","desc":"胜率预测误差 Brier 0.1744 → 0.1528，过度自信（ECE）0.0697 → 0.0124","tone":"cyan"},{"when":"12-22","title":"确认：加推演后才强","desc":"同一个模型在 SoloStone 里：只凭直觉 11.5% → 加搜索包装 56.0%（对上一代 AI）","tone":"violet"},{"when":"12-22","title":"2 步推演通过基准门槛","desc":"对上一代 AI 62.86%（1104 局，可信区间 59.97–65.66%）","tone":"green"},{"when":"12-21","title":"1 亿局自我对弈达成","desc":"100,000,000 局 · 0 泄漏协议 · 约 608 局/秒","tone":"green"},{"when":"12-21","title":"v7.8.0 发布（build.33）","desc":"100M 里程碑 + V77 真 RL 两轮 + HP 迭代 + 开源 AI 规则校准","tone":"blue"}],"advanced":{"offline":{"title":"v78 离线体检（模拟题，不作晋级依据）","rows":[{"k":"与标准答案第一手一致率","v":"99.16%"},{"k":"模仿误差（交叉熵 CE）","v":"0.328"},{"k":"胜率预测误差（value logloss）","v":"0.4181"},{"k":"训练数据","v":"10,227,843 条 / 175,500 局"}]},"fidelity":{"title":"HearthPilot 桥接保真（协议对齐程度）","rows":[{"k":"全通道重放一致率","v":"85.01%"},{"k":"隐藏信息协议下可达上限","v":"73.33%"},{"k":"结论","v":"B 级；A/S 级在隐藏信息协议下不可达，已冻结并双口径存档"},{"k":"覆盖","v":"14036 步 / 116212 动作"}]},"hpIters":[{"id":"iter1","winrate":0.1417,"wins":17,"games":120,"ci":[0.0904,0.2152]},{"id":"iter2","winrate":0.1333,"wins":16,"games":120,"ci":[0.0838,0.2056]},{"id":"iter3","winrate":0.1396,"wins":33,"games":240,"ci":[0.0996,0.1868]},{"id":"iter4","winrate":0.175,"wins":42,"games":240,"ci":[0.1322,0.2281]},{"id":"iter5","winrate":0.125,"wins":30,"games":240,"ci":[0.089,0.1728]},{"id":"iter6","winrate":0.1458,"wins":35,"games":240,"ci":[0.1068,0.1961]},{"id":"iter7","winrate":0.1375,"wins":33,"games":240,"ci":[0.0996,0.1868]},{"id":"iter8","winrate":0.1375,"wins":33,"games":240,"ci":[0.0996,0.1868]}],"hpBest":{"id":"iter4","winrate":0.175,"wins":42,"games":240},"hpTarget":0.3,"jsBoard":[{"id":"v65-anchor","name":"上一代 AI（v6.5）","desc":"自家上一代模型，最直接的进步尺子","winrate":0.6286,"n":1104,"wins":694,"ci":[0.5997,0.6566],"pass":true},{"id":"score","name":"盘面评分型 AI","desc":"按场面打分选牌，不考虑后续","winrate":0.4783,"n":276,"wins":132,"ci":[0.42,0.5371],"pass":false},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前评分最高的一手","winrate":0.6449,"n":276,"wins":178,"ci":[0.5868,0.699],"pass":true},{"id":"uct-strong","name":"强搜索 AI（uct-strong）","desc":"会往后推演多种可能，是开源对手里最强的一档","winrate":0.4275,"n":276,"wins":118,"ci":[0.3706,0.4865],"pass":false}],"soloDiff":{"vs":"上一代 AI（v6.5）","withoutSearch":{"winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362]},"withSearch":{"winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897]}},"wrapped":[{"opponent":"v65anchor","winrate":0.5596,"n":1024,"wins":573,"ci":[0.529,0.5897],"pass":true},{"opponent":"greedy","winrate":0.9102,"n":256,"wins":233,"ci":[0.8688,0.9394],"pass":true},{"opponent":"lookahead","winrate":0.6133,"n":256,"wins":157,"ci":[0.5524,0.6708],"pass":true},{"opponent":"score","winrate":0.6016,"n":256,"wins":154,"ci":[0.5405,0.6596],"pass":true},{"opponent":"uct-strong","winrate":0.7891,"n":256,"wins":202,"ci":[0.735,0.8346],"pass":true}],"pure":[{"opponent":"v65anchor","winrate":0.1152,"n":1024,"wins":118,"ci":[0.0971,0.1362],"pass":false},{"opponent":"greedy","winrate":0.5,"n":256,"wins":128,"ci":[0.4392,0.5608],"pass":false},{"opponent":"lookahead","winrate":0.1719,"n":256,"wins":44,"ci":[0.1306,0.2229],"pass":false},{"opponent":"score","winrate":0.1484,"n":256,"wins":38,"ci":[0.1101,0.1972],"pass":false},{"opponent":"uct-strong","winrate":0.1328,"n":256,"wins":34,"ci":[0.0966,0.1799],"pass":false}],"openBoard":[{"id":"random","name":"随机乱打","desc":"完全随机出牌的新手","winrate":0.8413,"n":1024,"ci":[0.8176,0.8624]},{"id":"mcts","name":"蒙特卡洛搜索","desc":"随机模拟很多局再决定","winrate":0.6035,"n":1024,"ci":[0.5732,0.633]},{"id":"lookahead","name":"多看一步","desc":"会算对手一手回应","winrate":0.4961,"n":1024,"ci":[0.4655,0.5267]},{"id":"greedy","name":"贪心出牌","desc":"每一步只挑眼前最优","winrate":0.4551,"n":1024,"ci":[0.4248,0.4857]},{"id":"score","name":"盘面评分型","desc":"按场面打分选牌","winrate":0.4297,"n":1024,"ci":[0.3997,0.4602]},{"id":"uct-strong","name":"强搜索（uct-strong）","desc":"会往后推演的最强开源对手","winrate":0.3301,"n":1024,"ci":[0.302,0.3595]}],"hpFidelityGrade":"B","v82GateRows":[{"k":"默认模型","v":"V78 · training/v77/weights-v78-full-best.pt（未切换）"},{"k":"v82 联合训练","v":"score 门禁 未过（候选 165/276 vs V78 166/276，Δ -0.36pp，CI [-5.43, 4.71]pp）；uct 未过"},{"k":"v82 消融 4 组","v":"4 组均已产出权重；276 局 score 门禁均未过 → 已停用"},{"k":"v82-mini","v":"score 门禁 未过（候选 153/276 vs V78 167/276，Δ -5.07pp，CI [-10.14, 0.00]pp）；uct 未过"}]}};
+const SCHEMA_OK = 'kamidai-dashboard-v81/3';
 // GitHub raw 的 Fastly 缓存忽略 query 且 max-age=300；随机对 owner/repo/branch 里字母做百分号编码，
 // 源站会解码到同一文件，但 CDN 视为新路径 → 直接拿到最新快照。
 const RAW_HOST = 'https://raw.githubusercontent.com';
@@ -378,12 +403,13 @@ if (!Number.isFinite(refreshMs) || refreshMs < 0) refreshMs = 5000;
 if (refreshMs !== 0 && ![2000, 5000, 10000, 30000, 60000].includes(refreshMs)) refreshMs = 5000;
 let nextAt = Date.now() + (refreshMs || 0);
 let fetching = false, queuedRefresh = false, lastFetchErr = '';
-let tickDelta = null; // {games: +n, at: Date.now()}
+let tickDelta = null; // {delta: +n, unit: '条决策'|'局', at: Date.now()}
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pct = (v, d = 1) => (typeof v === 'number' && Number.isFinite(v)) ? (v * 100).toFixed(d) + '%' : '—';
 const fmtInt = (v) => (typeof v === 'number' && Number.isFinite(v)) ? Math.round(v).toLocaleString('en-US') : '—';
+const fmtWan = (v) => (typeof v === 'number' && Number.isFinite(v)) ? (v >= 10000 ? (v / 10000).toFixed(1) + ' 万' : fmtInt(v)) : '—';
 const fmtTime = (iso) => {
   if (!iso) return '--';
   const d = new Date(iso);
@@ -409,41 +435,41 @@ const numFmt = (v, d = 3) => (typeof v === 'number' && Number.isFinite(v)) ? v.t
 
 /* ---------- hero ---------- */
 function renderHero(d) {
-  const hp = d.live?.tasks?.find((t) => t.kind === 'hpEval');
+  const mainExit = d.live?.tasks?.find((t) => t.kind === 'exitCollect');
   const js2 = (d.strengthGroups || []).find((g) => g.key === 'js')?.rows?.find((r) => r.id === 'v65-anchor');
   const uct = (d.strengthGroups || []).find((g) => g.key === 'js')?.rows?.find((r) => r.id === 'uct-strong');
   const hpBest = d.strengthCards?.hpBest;
   const liveCount = (d.live?.tasks || []).filter((t) => t.running).length;
-  const deltaChip = tickDelta && tickDelta.games > 0
-    ? `<span class="chip green">刚刚 +${tickDelta.games} 局</span>`
-    : (hp ? `<span class="chip">已打 <b>${fmtInt(hp.progress.games)}</b> 局</span>` : '');
+  const deltaChip = tickDelta && tickDelta.delta > 0
+    ? `<span class="chip green">刚刚 +${fmtInt(tickDelta.delta)} ${esc(tickDelta.unit)}</span>`
+    : (mainExit ? `<span class="chip">已抓 <b>${fmtWan(mainExit.progress.decisions)}</b> 决策</span>` : '');
   $('#heroCard').innerHTML = `
     <div>
       <div class="hero-kicker">一句话看懂</div>
       <div class="hero-title">${esc(d.headline || '看板已连接')}</div>
       <div class="hero-chips">
         <span class="chip green">1 亿局自对弈 <b>✅ 已完成</b></span>
-        <span class="chip blue">阶段 <b>${esc(d.phase || '')}</b></span>
+        <span class="chip blue">默认模型 <b>V78</b>（v82 旧方案已停用）</span>
         <span class="chip">正在运行 <b>${liveCount}</b> 个任务</span>
         ${deltaChip}
       </div>
       <div class="explain" style="margin-top:12px">
-        <b>怎么读这页：</b>①「正在跑什么」看实时进度 → ②「现在有多强」看每 100 局赢几局（先看局数再看百分比）→ ③ 不懂的词看页面底部「指标小抄」。所有数字来自真实对局文件，不做估算填充。
+        <b>怎么读这页：</b>①「正在跑什么」看当前 M1 采集/训练/门禁实时进度 → ② 右边三个数字是<b>当前默认模型 V78</b> 的真实胜率（每 100 局赢几局，先看局数再看百分比）→ ③ 不懂的词看页面底部「指标小抄」。所有数字来自真实对局文件，不做估算填充。
       </div>
     </div>
     <div class="hero-stats">
-      <a class="hstat green" href="#strengthSection" title="2 步推演 对 上一代 AI">
-        <div class="hl">对上一代自己<br>（算 2 步）</div>
+      <a class="hstat green" href="#strengthSection" title="默认模型 V78 · 2 步推演 对 上一代 AI">
+        <div class="hl">默认 V78 · 对上一代自己<br>（算 2 步）</div>
         <div class="hv">${js2 ? pct(js2.winrate) : '—'}</div>
         <div class="hs">${js2 ? `${fmtInt(js2.n)} 局 · ${win100(js2.winrate)}` : '加载中'}</div>
       </a>
-      <a class="hstat amber" href="#strengthSection" title="对强搜索 AI">
-        <div class="hl">对最强开源对手<br>（强搜索 uct-strong）</div>
+      <a class="hstat amber" href="#strengthSection" title="默认模型 V78 · 对强搜索 AI">
+        <div class="hl">默认 V78 · 对最强开源对手<br>（强搜索 uct-strong）</div>
         <div class="hv">${uct ? pct(uct.winrate) : '—'}</div>
         <div class="hs">${uct ? `${fmtInt(uct.n)} 局 · ${verdictOf(uct).txt}` : '加载中'}</div>
       </a>
-      <a class="hstat rose" href="#hpCard" title="对 HearthPilot">
-        <div class="hl">对 HearthPilot<br>（开源强 AI）</div>
+      <a class="hstat rose" href="#hpCard" title="默认模型 V78 · 对 HearthPilot">
+        <div class="hl">默认 V78 · 对 HearthPilot<br>（开源强 AI）</div>
         <div class="hv">${hpBest ? pct(hpBest.winrate) : '—'}</div>
         <div class="hs">${hpBest ? `最好一轮 ${hpBest.wins}/${hpBest.games} 局 · 目标 30%` : '加载中'}</div>
       </a>
@@ -533,8 +559,95 @@ function renderHpTask(t) {
   </div>`;
 }
 
-/* ---------- live: v82 joint ---------- */
-function renderJointTask(t) {
+/* ---------- live: v82 M1 ExIt 采集 + 后续管线 ---------- */
+function stageHtml(s) {
+  const icons = { done: '✓', active: '●', failed: '✕', skipped: '–', pending: '○' };
+  return `<div class="stage ${esc(s.state)}" title="${esc(s.note || '')}">
+    <div class="stage-ic">${icons[s.state] || '○'}</div>
+    <div class="stage-lb">${esc(s.label)}</div>
+    ${s.note ? `<div class="stage-nt">${esc(s.note)}</div>` : ''}
+  </div>`;
+}
+
+function renderExitTask(t) {
+  const p = t.progress || {};
+  const collecting = t.phase === 'collect';
+  const stages = t.stages || [];
+  const doneStages = stages.filter((s) => s.state === 'done').length;
+  const hasActive = stages.some((s) => s.state === 'active');
+  const mainPct = collecting ? (p.decisionsPct || 0) * 100
+    : (t.phase === 'done' ? 100 : Math.min(100, ((doneStages + (hasActive ? 0.35 : 0)) / Math.max(1, stages.length)) * 100));
+  const badge = collecting ? '<span class="badge live"><i></i>采集进行中</span>'
+    : t.running ? '<span class="badge live"><i></i>后续阶段进行中</span>'
+    : t.phase === 'done' ? (t.gate?.scorePass === true ? '<span class="badge pass">已完成 · score 门禁通过</span>' : '<span class="badge fail">已完成 · 门禁未过</span>')
+    : t.phase === 'failed' ? '<span class="badge fail">流程中断</span>'
+    : '<span class="badge done">已结束</span>';
+  const failTxt = t.failuresKnown ? `${fmtInt(t.failures)} 局` : `${fmtInt(t.failures)} 局（日志未报错）`;
+  const bridgeTxt = t.bridgeKnown ? `${fmtInt(t.bridgeErrors)} 次` : '暂未报告（结束汇总给出）';
+  const stageLine = collecting
+    ? `<div class="prog-label"><span>决策进度（目标 ${fmtWan(p.decisionsTarget)} 条）</span><span><b>${fmtInt(p.decisions)}</b> / ${fmtInt(p.decisionsTarget)}</span></div>
+       <div class="prog-track"><div class="prog-fill" style="width:${mainPct.toFixed(1)}%"></div></div>
+       <div class="prog-foot">
+         <span class="chip">已打 <b>${fmtInt(p.games)}</b> / ${fmtInt(p.gamesTarget)} 局</span>
+         <span class="chip blue">速度 <b>${t.speed ?? '—'}</b> 条决策/秒</span>
+         ${t.etaMin != null ? `<span class="chip">预计还需约 <b>${t.etaMin}</b> 分钟 <small style="color:var(--dim)">（${esc(t.etaBasis || '')}）</small></span>` : ''}
+         <span class="chip">失败 <b>${failTxt}</b></span>
+         <span class="chip">桥错 <b>${esc(bridgeTxt)}</b></span>
+         <span class="chip">PID <b>${t.pid ?? '—'}</b> ${t.collectorAlive ? '存活 ✓' : '已退出'}</span>
+       </div>`
+    : `<div class="prog-label"><span>当前阶段 · ${esc(t.stageLabel)}</span><span><b>${doneStages}</b> / ${stages.length} 步完成</span></div>
+       <div class="prog-track"><div class="prog-fill ${t.phase === 'failed' ? 'violet' : ''}" style="width:${mainPct.toFixed(1)}%"></div></div>
+       <div class="prog-foot">
+         <span class="chip">${esc(t.phaseText)}</span>
+         ${t.stageTail ? `<span class="chip">日志：<b>${esc(String(t.stageTail).slice(0, 120))}</b></span>` : ''}
+         ${t.gateLive ? `<span class="chip">门禁进度 <b>${t.gateLive.done}</b> / ${t.gateLive.total} 局</span>` : ''}
+         <span class="chip">采集已打 <b>${fmtInt(p.games)}</b> 局 / <b>${fmtInt(p.decisions)}</b> 决策</span>
+         <span class="chip">失败 <b>${failTxt}</b></span>
+         <span class="chip">桥错 <b>${esc(bridgeTxt)}</b></span>
+       </div>`;
+  const bigLabel = collecting ? '决策完成度' : '当前阶段';
+  const bigVal = collecting ? `${(p.decisionsPct * 100).toFixed(0)}%` : esc(t.stageLabel);
+  const bigSub = collecting
+    ? `${fmtInt(p.decisions)} / ${fmtInt(p.decisionsTarget)} 条决策<br>已打 ${fmtInt(p.games)} / ${fmtInt(p.gamesTarget)} 局`
+    : `${esc(t.phaseText)}`;
+  const goodBig = t.phase !== 'failed' && !(t.phase === 'done' && t.gate?.scorePass === false);
+  const gs = t.gate?.score ? t.gate.score.score : null;
+  const gateNote = gs ? (() => {
+    const b = gs.B, a = gs.A, pass = gs.gatePass === true;
+    return `<div class="retired-note" style="background:${pass ? 'rgba(52,211,153,.08)' : 'rgba(251,191,36,.08)'};border-color:${pass ? 'rgba(52,211,153,.32)' : 'rgba(251,191,36,.32)'};color:${pass ? '#a7f3d0' : '#fde68a'}">
+      <b>M1 score 门禁结果：</b>候选 ${b ? `${b.wins}/${b.n}（${pct(b.winRate, 2)}）` : '—'} vs V78 ${a ? `${a.wins}/${a.n}（${pct(a.winRate, 2)}）` : '—'}${gs.paired ? ` · 净胜差 ${(gs.paired.meanDiff * 100).toFixed(2)} 个百分点，95% CI [${(gs.paired.ci95 || []).map((x) => (x * 100).toFixed(2) + 'pp').join(', ')}]` : ''} → <b>${pass ? '通过' : '未过门禁'}</b>${pass ? '' : '（不替换默认，V78 仍为默认）'}
+    </div>`;
+  })() : '';
+  const errBox = (t.errors && t.errors.length) || t.errLogBytes > 0
+    ? `<div class="retired-note" style="margin-top:10px">⚠ 检测到异常/错误日志：${esc((t.errors && t.errors.slice(0, 2).join(' | ')) || ('stderr 有 ' + t.errLogBytes + ' 字节输出'))}</div>` : '';
+  return `<div class="card acc-cyan" id="exitCard">
+    <div class="task-head">
+      <div>
+        <div class="task-title">🧪 ${esc(t.title)} ${badge}</div>
+        <div class="task-sub">${esc(t.subtitle)} · 开始于 ${fmtDateTime(t.startedAt)} · 数据更新于 ${fmtTime(t.updatedAt)}</div>
+      </div>
+      <div class="badge ${collecting ? 'live' : (t.phase === 'done' ? (t.gate?.scorePass ? 'pass' : 'fail') : (t.phase === 'failed' ? 'fail' : 'violet'))}">${esc(t.stageLabel)}${t.pid && collecting ? ` · PID ${t.pid}` : ''}</div>
+    </div>
+    <div class="live-top">
+      <div>${stageLine}${errBox}</div>
+      <div class="big-wr ${goodBig ? 'good' : ''}">
+        <div class="bl">${bigLabel}</div>
+        <div class="bv"${collecting ? '' : ' style="font-size:25px"'}>${bigVal}</div>
+        <div class="bn">${bigSub}</div>
+        <div class="bs">${collecting ? `并行 ${p.workers ?? 4} 个进程 · 每步推演 ${p.sims ?? 12} 次 · 训练池 ${p.decksTotal ?? 214} 套（eval${p.evalPool ?? 67} 已隔离）` : (t.phase === 'done' && t.runner?.fullyQualified ? '全部门禁通过（runner 不自动切默认）' : '门禁不过就不会替换默认 V78')}</div>
+      </div>
+    </div>
+    <div class="stages">${stages.map(stageHtml).join('<div class="stage-arrow">→</div>')}</div>
+    ${gateNote ? `<div style="margin-top:10px">${gateNote}</div>` : ''}
+    <div class="explain">
+      <b>在做什么：</b>让当前默认模型 <b>V78</b> 在 ${p.decksTotal ?? 214} 套最新环境训练牌组上自己打 ${fmtInt(p.gamesTarget)} 局，攒够 <b>${fmtWan(p.decisionsTarget)}条决策</b>（每一步怎么选、最后赢没赢）；跑完后自动 <b>整理数据 → 训练 2 轮 → 训练后自检 → 276 局 score 门禁</b>。只有过门禁且人工确认才会替换默认，否则 V78 继续当默认。
+      <b>怎么看：</b>决策到 100% 或先打满局数就结束采集；预计剩余时间按最近速度估算，会随速度浮动；失败 / 桥错正常应为 0。
+    </div>
+  </div>`;
+}
+
+/* ---------- live: v82 旧方案（已停用） ---------- */
+function renderJointTask(t, v82) {
   const m = t.metrics || [];
   const metricHtml = m.map((x) => {
     let tone = '';
@@ -559,29 +672,45 @@ function renderJointTask(t) {
       <td>${numFmt((c.hpSoftCE ?? 0), 2)} / ${numFmt((c.exitSoftCE ?? 0), 2)}</td>
       <td>${c.elapsedSec != null ? Math.round(c.elapsedSec) + 's' : '—'}</td>
     </tr>`).join('') : '<tr><td colspan="6" style="color:var(--dim);font-family:var(--sans)">起点评估中…</td></tr>';
-  return `<div class="card acc-violet" id="jointCard">
+  const jg = v82?.joint?.score || null;
+  const mg = v82?.mini?.score || null;
+  const gateRow = (label, g, extra) => {
+    if (!g) return `<tr><td>${esc(label)}</td><td colspan="4" style="color:var(--dim)">暂无门禁文件</td></tr>`;
+    const a = g.A, b = g.B, p = g.paired;
+    const ciTxt = p?.ci95 ? p.ci95.map((x) => (x * 100).toFixed(1) + 'pp').join(', ') : '—';
+    return `<tr>
+      <td>${esc(label)}</td>
+      <td>${b ? `${b.wins}/${b.n}（${pct(b.winRate, 1)}）` : '—'} vs V78 ${a ? `${a.wins}/${a.n}（${pct(a.winRate, 1)}）` : '—'}</td>
+      <td>${p ? `${(p.meanDiff * 100).toFixed(2)} 个百分点 · 95% CI [${ciTxt}]` : '—'}</td>
+      <td class="${g.gatePass ? 'pass' : 'fail'}">${g.gatePass ? '通过' : '未过'}</td>
+      <td>${esc(extra || '已停用')}</td>
+    </tr>`;
+  };
+  return `<div class="card acc-amber" id="jointCard">
     <div class="task-head">
       <div>
-        <div class="task-title">🧠 ${esc(t.title)} <span class="badge ${t.running ? 'live' : 'done'}">${t.running ? '<i></i>进行中' : (t.completed ? '已完成' : '未运行')}</span></div>
-        <div class="task-sub">${esc(t.subtitle)} · 开始于 ${fmtDateTime(t.startedAt)}</div>
+        <div class="task-title">🛑 ${esc(t.title)} <span class="badge fail">未过门禁 · 已停用</span></div>
+        <div class="task-sub">${esc(t.subtitle)}</div>
       </div>
-      <div class="badge violet">当前阶段：${esc(t.phaseText)}</div>
+      <div class="badge fail">V78 仍为默认</div>
     </div>
-    <div class="prog-label"><span>训练轮次（每轮约十几到几十分钟，轮末才输出一次数字）</span><span><b>${t.progress.epochsDone}</b> / ${t.progress.epochsTarget} 轮</span></div>
-    <div class="prog-track"><div class="prog-fill violet" style="width:${Math.min(100, t.progress.pct * 100).toFixed(1)}%"></div></div>
-    <div class="prog-foot">
-      <span class="chip">已跑 <b>${t.lastElapsedSec != null ? Math.round(t.lastElapsedSec / 60) + ' 分钟' : '—'}</b></span>
-      <span class="chip">已训练步数 <b>${fmtInt(t.lastStep)}</b></span>
-      ${t.trainLoss != null ? `<span class="chip">训练综合分 <b>${t.trainLoss}</b></span>` : ''}
-      <span class="chip">每轮结束才更新 · 不是卡住</span>
+    <div class="retired-note">
+      <b>结论：</b>v82 联合训练、4 组消融、v82-mini 的 <b>276 局 score 门禁均未过</b>，相关权重全部停用；当前唯一默认模型仍是 <b>V78</b>（<code>training/v77/weights-v78-full-best.pt</code>）。离线指标再好看也不能当晋级依据。
     </div>
-    <div class="metric-grid">${metricHtml}</div>
+    <table class="gate-table">
+      <thead><tr><th>方案</th><th>276 局对 score（候选 vs V78）</th><th>配对净胜差 / 95% 可信区间</th><th>门禁</th><th>状态</th></tr></thead>
+      <tbody>
+        ${gateRow('v82 联合训练', jg)}
+        ${gateRow('v82-mini', mg, '已停用（早期 24 局仅工程闭环，非晋级）')}
+        <tr><td>4 组消融</td><td colspan="2">${esc(v82?.ablation?.text || '4 组消融 276 局 score 门禁均未过，全部停用')}</td><td class="fail">未过</td><td>已停用</td></tr>
+      </tbody>
+    </table>
     <div class="explain">
-      <b>在做什么：</b>在 v78 基础上，用 HearthPilot 教师的出牌示范 + 整局复盘数据一起微调 2 轮，让模型学会判断“这一手好不好”，以后遇到新卡组能更快上手。
-      <b>怎么看：</b>首选一致率和猜职业命中率越高越好，两类误差越低越好；<b>这些是离线体检分，最终还要看上面的实战胜率。</b>
+      <b>“猜对手职业 99.9%”怎么读：</b>${esc(v82?.beliefNote || '对手职业（双方英雄）在对局中是公开输入，模型直接读公开特征，不构成隐藏信息泄漏；真正隐藏信息（对手手牌/牌库）审计 0 违规。')}
     </div>
-    <details class="more" open>
-      <summary>每轮训练成绩（首列“起点”是还没训练时的 v78）</summary>
+    <details class="more">
+      <summary>v82 联合训练离线体检明细（已停用，仅存档；点击展开）</summary>
+      <div class="metric-grid">${metricHtml}</div>
       <table class="epoch-table">
         <thead><tr><th>阶段</th><th>步数</th><th>首选一致率 HP / 复盘</th><th>胜率预测误差</th><th>模仿误差 HP / 复盘</th><th>累计用时</th></tr></thead>
         <tbody>${rows}</tbody>
@@ -596,7 +725,11 @@ function renderLive(d) {
     $('#liveGrid').innerHTML = `<div class="card acc-amber"><div class="task-title">当前没有检测到正在运行的评测或训练任务</div><div class="task-sub">下面仍然展示最近一次真实结果；新任务启动后这里会自动出现实时进度。</div></div>`;
     return;
   }
-  $('#liveGrid').innerHTML = tasks.map((t) => t.kind === 'hpEval' ? renderHpTask(t) : renderJointTask(t)).join('');
+  $('#liveGrid').innerHTML = tasks.map((t) => {
+    if (t.kind === 'exitCollect') return renderExitTask(t);
+    if (t.kind === 'hpEval') return renderHpTask(t);
+    return renderJointTask(t, d.v82Status);
+  }).join('');
 }
 
 /* ---------- strength ---------- */
@@ -705,6 +838,7 @@ function renderAdvanced(d) {
   const a = d.advanced || {};
   const block = (title, rows) => `<div><div class="panel-title"><h3>${esc(title)}</h3></div>${(rows || []).map((r) => `<div class="kv"><span>${esc(r.k)}</span><b>${esc(r.v)}</b></div>`).join('')}</div>`;
   const blocks = [];
+  if (a.v82GateRows?.length) blocks.push(block('v82 门禁原始核对（276 局同种子换边）', a.v82GateRows));
   if (a.offline) blocks.push(block(a.offline.title, a.offline.rows));
   if (a.fidelity) blocks.push(block(a.fidelity.title, a.fidelity.rows));
   if (a.hpIters?.length) blocks.push(block('HearthPilot 每轮最佳（原始）', a.hpIters.map((x) => ({ k: x.id, v: `${pct(x.winrate, 2)} · ${x.wins}/${x.games} 局 · CI ${pct(x.ci?.[0])}–${pct(x.ci?.[1])}` }))));
@@ -794,16 +928,19 @@ async function fetchLatest() {
   }
   throw lastErr || new Error('no data source');
 }
-function hpGamesOf(d) {
-  return d?.live?.tasks?.find((t) => t.kind === 'hpEval')?.progress?.games ?? null;
+function liveProgressOf(d) {
+  const ex = d?.live?.tasks?.find((t) => t.kind === 'exitCollect');
+  if (ex && typeof ex.progress?.decisions === 'number') return { kind: 'decisions', v: ex.progress.decisions, unit: '条决策' };
+  const hp = d?.live?.tasks?.find((t) => t.kind === 'hpEval');
+  return hp && typeof hp.progress?.games === 'number' ? { kind: 'games', v: hp.progress.games, unit: '局' } : null;
 }
 async function refresh(manual = false) {
   if (fetching) { if (manual) queuedRefresh = true; return; }
   fetching = true;
   try {
     const j = await fetchLatest();
-    const prevG = hpGamesOf(state), newG = hpGamesOf(j);
-    if (typeof prevG === 'number' && typeof newG === 'number' && newG > prevG) tickDelta = { games: newG - prevG, at: Date.now() };
+    const prevP = liveProgressOf(state), newP = liveProgressOf(j);
+    if (prevP && newP && prevP.kind === newP.kind && newP.v > prevP.v) tickDelta = { delta: newP.v - prevP.v, unit: newP.unit, at: Date.now() };
     else if (tickDelta && Date.now() - tickDelta.at > 60000) tickDelta = null;
     state = j;
     lastFetchErr = '';

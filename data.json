@@ -1,9 +1,9 @@
 {
-  "schema": "kamidai-dashboard-v80/2",
-  "generatedAt": "2026-12-23T00:41:42.228Z",
-  "serverNowMs": 1797986502228,
-  "phase": "v7.9-dev · 搜索增强 × 通用卡牌评估",
-  "headline": "v82 联合训练：已完成",
+  "schema": "kamidai-dashboard-v81/3",
+  "generatedAt": "2026-12-23T00:43:42.978Z",
+  "serverNowMs": 1797986622978,
+  "phase": "v7.9-dev · 通用卡牌评估（M1 策略迭代采集）",
+  "headline": "正在采集 v82 M1 训练棋谱：决策 15.3 万/20.0 万（76%）、已打 2272/3424 局，约 45.5 条/秒，预计还需约 18 分钟；结束后自动 训练 → 验证 → 276 局门禁。",
   "version": "7.8.0",
   "release": {
     "version": "7.8.0",
@@ -14,13 +14,113 @@
   "live": {
     "tasks": [
       {
+        "id": "exitCollect:v82:m1",
+        "kind": "exitCollect",
+        "tag": "m1",
+        "running": true,
+        "collectorAlive": true,
+        "pid": 25524,
+        "pipelinePid": 23028,
+        "pipelineAlive": true,
+        "title": "当前主线 · v82 M1 策略迭代采集",
+        "subtitle": "214 套最新环境训练牌组（eval67 已隔离）× 每套 16 局 = 3424 局 · 4 个并行进程 · 每步推演 12 次 · 用当前默认 V78 权重",
+        "startedAt": "2026-12-22T23:47:22.205Z",
+        "updatedAt": "2026-12-23T00:43:42.574Z",
+        "phase": "collect",
+        "phaseText": "正在采集（第 2272/3424 局 · 决策 152903/200000）",
+        "stageLabel": "采集棋谱",
+        "stageTail": null,
+        "gateLive": null,
+        "progress": {
+          "decisions": 152903,
+          "decisionsTarget": 200000,
+          "decisionsPct": 0.7645,
+          "games": 2272,
+          "gamesTarget": 3424,
+          "gamesPct": 0.6636,
+          "pct": 0.7645,
+          "decksTotal": 214,
+          "seeds": 16,
+          "workers": 4,
+          "sims": 12,
+          "evalPool": 67,
+          "poolTotal": 281
+        },
+        "speed": 45.5,
+        "etaMin": 18,
+        "etaBasis": "按决策目标先到",
+        "elapsedSec": 3381,
+        "failures": 0,
+        "bridgeErrors": null,
+        "failuresKnown": false,
+        "bridgeKnown": false,
+        "errors": [],
+        "errLogBytes": 0,
+        "weights": "training/v77/weights-v78-full-best.pt",
+        "reachedTarget": false,
+        "summary": null,
+        "stages": [
+          {
+            "key": "collect",
+            "label": "采集棋谱",
+            "state": "active",
+            "note": "第 2272/3424 局 · 决策 152903/200000"
+          },
+          {
+            "key": "build",
+            "label": "整理数据",
+            "state": "pending",
+            "note": ""
+          },
+          {
+            "key": "train",
+            "label": "训练 2 轮",
+            "state": "pending",
+            "note": ""
+          },
+          {
+            "key": "verify-pre",
+            "label": "训练后自检",
+            "state": "pending",
+            "note": ""
+          },
+          {
+            "key": "gate-score",
+            "label": "276 局 score 门禁",
+            "state": "pending",
+            "note": ""
+          },
+          {
+            "key": "gate-uct",
+            "label": "276 局 uct 门禁",
+            "state": "pending",
+            "note": ""
+          },
+          {
+            "key": "verify-post",
+            "label": "门禁后复检",
+            "state": "pending",
+            "note": ""
+          }
+        ],
+        "gate": {
+          "scorePass": null,
+          "uctPass": null,
+          "score": null,
+          "uct": null
+        },
+        "runner": null
+      },
+      {
         "id": "jointV82",
         "kind": "joint",
         "running": false,
         "completed": true,
+        "retired": true,
+        "retiredText": "未过门禁、已停用，V78 仍为默认",
         "pids": [],
-        "title": "v82 联合训练 · 让模型学会“这一手好不好”",
-        "subtitle": "在 v78 基础上，混入 HearthPilot 教师示范数据 + 复盘数据微调，目标是更快适应新卡组",
+        "title": "v82 联合训练（多目标离线微调）· 已停用",
+        "subtitle": "2 轮训练已完成，但 276 局 score 门禁未过；权重已停用，V78 仍为默认。下面仅留存离线体检数据，不能当作晋级依据",
         "startedAt": "2026-12-22T23:20:12.265Z",
         "updatedAt": "2026-12-22T23:20:13.265Z",
         "phase": "done",
@@ -60,11 +160,11 @@
           },
           {
             "key": "belief",
-            "label": "猜对手职业命中率",
+            "label": "猜对手职业命中率（公开信息）",
             "init": 0.4748,
             "now": 0.9997,
             "better": "up",
-            "hint": "只看公开出牌猜对手职业；原始值从 47.5% 跳到 99.9% 异常偏高，建议训练侧核查是否标签泄漏"
+            "hint": "对手职业（双方英雄）在对局中是公开输入，模型直接读公开特征；99.9% 不代表看了隐藏手牌，隐藏信息审计 0 违规"
           }
         ],
         "curve": [
@@ -102,7 +202,161 @@
           }
         ]
       }
-    ]
+    ],
+    "mainTaskKind": "exitCollect",
+    "mainTaskId": "exitCollect:v82:m1"
+  },
+  "v82Status": {
+    "verdict": "未过门禁、已停用，V78 仍为默认",
+    "defaultModel": {
+      "id": "V78",
+      "weights": "training/v77/weights-v78-full-best.pt",
+      "text": "V78 仍为默认"
+    },
+    "gateRule": "276 局同种子换边配对 vs V78；对 score 的净胜差 95% 可信区间下限 > 0，且失败/桥错/泄漏均为 0 才算过门禁",
+    "joint": {
+      "file": "training/v82/eval/gate-v82-joint-vs-v78.json",
+      "tag": "gate-joint",
+      "minGames": 276,
+      "scorePass": false,
+      "promotionCandidate": false,
+      "score": {
+        "A": {
+          "wins": 166,
+          "n": 276,
+          "winRate": 0.6014,
+          "failures": 0,
+          "bridgeErrors": 0,
+          "leakErrors": 0
+        },
+        "B": {
+          "wins": 165,
+          "n": 276,
+          "winRate": 0.5978,
+          "failures": 0,
+          "bridgeErrors": 0,
+          "leakErrors": 0
+        },
+        "paired": {
+          "nPairs": 276,
+          "meanDiff": -0.0036,
+          "ci95": [
+            -0.0543,
+            0.0471
+          ],
+          "wins": 25,
+          "losses": 26,
+          "ties": 225
+        },
+        "gatePass": false
+      },
+      "uctStrong": {
+        "A": {
+          "wins": 166,
+          "n": 276,
+          "winRate": 0.6014,
+          "failures": 0,
+          "bridgeErrors": 0,
+          "leakErrors": 0
+        },
+        "B": {
+          "wins": 154,
+          "n": 276,
+          "winRate": 0.558,
+          "failures": 0,
+          "bridgeErrors": 0,
+          "leakErrors": 0
+        },
+        "paired": {
+          "nPairs": 276,
+          "meanDiff": -0.0435,
+          "ci95": [
+            -0.0978,
+            0.0109
+          ],
+          "wins": 22,
+          "losses": 34,
+          "ties": 220
+        },
+        "gatePass": false
+      },
+      "createdAt": "2026-12-22T23:43:20.351Z"
+    },
+    "mini": {
+      "file": "training/v82/eval/gate-v82-mini-vs-v78.json",
+      "tag": "gate-mini",
+      "minGames": 276,
+      "scorePass": false,
+      "promotionCandidate": false,
+      "score": {
+        "A": {
+          "wins": 167,
+          "n": 276,
+          "winRate": 0.6051,
+          "failures": 0,
+          "bridgeErrors": 0,
+          "leakErrors": 0
+        },
+        "B": {
+          "wins": 153,
+          "n": 276,
+          "winRate": 0.5543,
+          "failures": 0,
+          "bridgeErrors": 0,
+          "leakErrors": 0
+        },
+        "paired": {
+          "nPairs": 276,
+          "meanDiff": -0.0507,
+          "ci95": [
+            -0.1014,
+            0
+          ],
+          "wins": 19,
+          "losses": 33,
+          "ties": 224
+        },
+        "gatePass": false
+      },
+      "uctStrong": {
+        "A": {
+          "wins": 165,
+          "n": 276,
+          "winRate": 0.5978,
+          "failures": 0,
+          "bridgeErrors": 0,
+          "leakErrors": 0
+        },
+        "B": {
+          "wins": 151,
+          "n": 276,
+          "winRate": 0.5471,
+          "failures": 0,
+          "bridgeErrors": 0,
+          "leakErrors": 0
+        },
+        "paired": {
+          "nPairs": 276,
+          "meanDiff": -0.0507,
+          "ci95": [
+            -0.0978,
+            -0.0036
+          ],
+          "wins": 15,
+          "losses": 29,
+          "ties": 232
+        },
+        "gatePass": false
+      },
+      "createdAt": "2026-12-22T23:43:50.259Z"
+    },
+    "ablation": {
+      "groups": 4,
+      "gatePass": false,
+      "text": "4 组消融（joint / split × α0.5 / 1.0）权重已产出，但 276 局 score 门禁均未过，全部停用"
+    },
+    "miniNote": "v82-mini 早期 24 局只是工程闭环（promotion:false）；正式 276 局 score 门禁同样未过，不构成晋级。",
+    "beliefNote": "“猜对手职业 99.9%”不是隐藏信息泄漏：对手职业（双方英雄）在对局中是公开输入，模型直接读取公开特征；真正隐藏信息（对手手牌/牌库）审计 0 违规。"
   },
   "milestone": {
     "total": 100000000,
@@ -447,20 +701,28 @@
       "tone": "amber"
     },
     {
+      "id": "m1",
+      "title": "v82 M1 策略迭代采集 → 训练 → 276 局门禁",
+      "desc": "让 V78 自己打 3424 局攒 20 万条决策，再训练 2 轮、验证、过门禁；不过门禁不替换默认",
+      "ok": false,
+      "value": "进行中 15.3 万/20.0 万 决策 · 2272/3424 局",
+      "tone": "blue"
+    },
+    {
       "id": "hp-live",
       "title": "56 副主流牌组全量实战摸底",
       "desc": "看模型在全部最新环境牌组上的真实水平（不挑弱项）",
       "ok": false,
-      "value": "未开始",
-      "tone": "blue"
+      "value": "上一轮已结束（当前未在跑）",
+      "tone": "ghost"
     },
     {
       "id": "v82",
-      "title": "v82 通用卡牌评估训练",
-      "desc": "混入教师示范 + 复盘数据微调，让模型快速适应新卡组",
+      "title": "v82 联合训练 / 4 组消融 / v82-mini（已停用）",
+      "desc": "尝试多目标微调让模型更快适应新卡组；但 276 局 score 门禁均未过",
       "ok": false,
-      "value": "已完成 2/2 轮（等对抗评测/晋级）",
-      "tone": "green"
+      "value": "未过门禁、已停用，V78 仍为默认",
+      "tone": "rose"
     },
     {
       "id": "prod",
@@ -491,14 +753,34 @@
       "tag": "看数字先看它"
     },
     {
+      "term": "决策（decision）",
+      "plain": "模型在一个局面里做的一次选择（出哪张牌、打谁）。本次 M1 采集的目标是攒够 20 万条决策。",
+      "tag": "当前主线"
+    },
+    {
+      "term": "策略迭代（ExIt）采集",
+      "plain": "让当前默认模型（V78）自己打一批对局，把每一步“当时怎么选、最后赢没赢”记下来，再用这些真实对局训练下一版；相当于“打比赛 → 复盘 → 再训练”。",
+      "tag": "当前主线"
+    },
+    {
+      "term": "训练池 214 套 / eval67",
+      "plain": "最新标准环境共 281 套牌组：留出 67 套只当考卷（eval），不进入训练；另外 214 套才用于采集和训练，避免“背答案”。",
+      "tag": "防作弊"
+    },
+    {
       "term": "95% 可信区间",
       "plain": "真实实力有 95% 的可能落在这个范围里。整段都在 50% 以上，才算“确实更强”；跨过 50% 说明还说不准。",
       "tag": "防运气"
     },
     {
       "term": "过门禁（显著）",
-      "plain": "可信区间的下限也高于 50%，不是碰运气赢的。",
+      "plain": "先定好硬标准，过了才允许替换默认模型。本轮门禁 = 276 局同种子换边配对，对 score 的净胜差 95% 可信区间下限 > 0，且失败 / 桥错 / 泄漏都必须为 0。",
       "tag": "判定"
+    },
+    {
+      "term": "失败 / 桥错",
+      "plain": "“失败”= 这一局程序没打完；“桥错”= 模型进程和模拟器之间通信出错。正常应为 0，门禁要求必须为 0。",
+      "tag": "健康度"
     },
     {
       "term": "推演（1 步 / 2 步）",
@@ -516,8 +798,13 @@
       "tag": "公平性"
     },
     {
+      "term": "对手职业是公开输入",
+      "plain": "对局开始时双方英雄 / 职业就是公开可见的，模型看到它就像人看到对面是法师还是战士，不是偷看隐藏信息；真正不能看的是对手手牌和牌库。",
+      "tag": "别误会"
+    },
+    {
       "term": "离线指标（首选一致率 / 交叉熵 / 胜率误差）",
-      "plain": "让 AI 做“模拟题”的分数：能不能猜中教师的出牌、能不能估准胜率。只是体检，不代表实战一定赢。",
+      "plain": "让 AI 做“模拟题”的分数：能不能猜中教师的出牌、能不能估准胜率。只是体检，不代表实战一定赢，也不能代替 276 局门禁。",
       "tag": "别只看它"
     },
     {
@@ -536,22 +823,29 @@
       "tag": "里程碑"
     },
     {
-      "term": "v82 联合训练",
-      "plain": "同时用“教师怎么出牌”和“整局复盘结果”一起微调模型，让它学会判断一手牌好不好，并更快适应新卡组。",
-      "tag": "进行中"
+      "term": "v82 联合训练 / 消融 / mini（已停用）",
+      "plain": "尝试用“策略 + 价值 + 对手职业预测”多目标一起微调，也做了 4 组消融和小样本 mini；但 276 局 score 门禁都没有通过，所以全部停用，当前默认仍是 V78。",
+      "tag": "已停用"
     }
   ],
   "timeline": [
     {
       "when": "12-23",
-      "title": "v82 联合训练跑完 2 轮",
-      "desc": "训练综合分 2.187；首选一致率 HP 47.9%→62.9%、复盘 75.1%→71.6%；胜率误差 0.5495→0.4364",
-      "tone": "green"
+      "title": "当前主线：v82 M1 策略迭代采集",
+      "desc": "用默认 V78 在 214 套训练牌组（eval67 隔离）上自打 3424 局、攒 20.0 万 条决策；跑完后自动整理数据 → 训练 2 轮 → 验证 → 276 局 score 门禁。当前：正在采集（第 2272/3424 局 · 决策 152903/200000）",
+      "tone": "blue",
+      "live": true
+    },
+    {
+      "when": "12-23",
+      "title": "v82 联合训练跑完 2 轮，但 276 局 score 门禁未过 → 已停用",
+      "desc": "门禁：对 score 165/276（59.8%） vs V78 166/276（60.1%），净胜差 -0.4 个百分点，95% CI [-5.4%, 4.7%] → 未过。消融 4 组与 v82-mini 同样未过；V78 仍为默认。离线体检：首选一致率 HP 47.9%→62.9%、复盘 75.1%→71.6%",
+      "tone": "amber"
     },
     {
       "when": "12-23",
       "title": "启动 v82 联合训练 + 56 副牌组实战摸底",
-      "desc": "一边用教师/复盘数据微调模型，一边用 v78 全量模型打 HearthPilot 全部最新环境牌组",
+      "desc": "当时一边用教师/复盘数据微调模型，一边用 v78 全量模型打 HearthPilot 全部最新环境牌组；两轮后联合训练门禁未过已停用",
       "tone": "ghost",
       "live": false
     },
@@ -975,6 +1269,24 @@
         ]
       }
     ],
-    "hpFidelityGrade": "B"
+    "hpFidelityGrade": "B",
+    "v82GateRows": [
+      {
+        "k": "默认模型",
+        "v": "V78 · training/v77/weights-v78-full-best.pt（未切换）"
+      },
+      {
+        "k": "v82 联合训练",
+        "v": "score 门禁 未过（候选 165/276 vs V78 166/276，Δ -0.36pp，CI [-5.43, 4.71]pp）；uct 未过"
+      },
+      {
+        "k": "v82 消融 4 组",
+        "v": "4 组均已产出权重；276 局 score 门禁均未过 → 已停用"
+      },
+      {
+        "k": "v82-mini",
+        "v": "score 门禁 未过（候选 153/276 vs V78 167/276，Δ -5.07pp，CI [-10.14, 0.00]pp）；uct 未过"
+      }
+    ]
   }
 }
