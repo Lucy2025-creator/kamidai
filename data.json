@@ -1,7 +1,7 @@
 {
   "schema": "kamidai-dashboard-v89/1",
-  "generatedAt": "2026-12-23T23:19:12.994Z",
-  "serverNowMs": 1798067952994,
+  "generatedAt": "2026-12-23T23:24:22.197Z",
+  "serverNowMs": 1798068262197,
   "phase": "v8.8 已收尾（两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并出 276 局门禁均未过；第二批 214 唯一牌组 920,294 决策完成）→ v8.9 进行中：value 融合/集成 + 1.92M 数据 value 训练 + 第三批 214×96 长采集 v89-js-96s（目标 1,400,000 决策）",
   "headline": "v8.9 当前批次已收尾：v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策）、v8.9 · mega vsearch · 276 局 uct-strong复核、v8.9 · mega vsearch · 276 局 score复核、v8.9 · 1.92M 数据 value 训练、v8.9 · train-value-v89-mega-vsearch、v8.9 · train-value-v89-mega-vsearch、v8.9 · mega mix75 · 1104 局 uct-strong复核、v8.9 · mega mix75 · 1104 局 score复核、v8.9 · mega mix75 · 276 局 uct-strong复核、v8.9 · mega mix75 · 276 局 score复核、v8.9 · train-value-v89-mega-mix75、v8.9 · train-value-v89-mega-mix75、v8.9 · value 融合 / 集成（评估与训练）、v8.9 · joint214 vsearch · 276 局 uct-strong复核、v8.9 · joint214 vsearch · 276 局 score复核；v8.8 已收尾：200k mix75 score1104 -0.18pp 未过 / uct1104 +4.17pp 过；joint214 mix75 score1104 +2.26pp 过 / uct1104 +1.45pp 未过 → 两候选均未双过，V78 仍默认；joint214-vsearch 已训练完并完成 276 局门禁（score -1.45pp / uct-strong +2.17pp 均未过）；第二批 214 唯一牌组 920,294 决策 / 13,696 局 / 0 失败 0 泄漏 / 3h44m 已完成；V78 仍是默认。",
   "version": "7.8.0",
@@ -696,7 +696,7 @@
           "scripts/v89*",
           "相关 node / python 进程"
         ],
-        "updatedAt": "2026-12-23T23:19:12.994Z",
+        "updatedAt": "2026-12-23T23:24:22.197Z",
         "v89Status": {
           "version": "v8.9",
           "state": "done",
@@ -1407,9 +1407,9 @@
             "summaryDone": true
           },
           "signals": [
-            "training/v89/logs/build-v89-js-96s.log",
             "training/v89/logs/finalizer.stdout.log",
             "training/v89/logs/finalize-v89-js-96s.log",
+            "training/v89/logs/build-v89-js-96s.log",
             "training/v89/logs/collect-js-96s.log",
             "training/v89/exit/collect-v89-js-96s.json",
             "training/v89/exit/traj-v89-js-96s.jsonl",
@@ -1428,26 +1428,8 @@
             "training/v89/logs/train-value-v89-mega-vsearch.log",
             "training/v89/reports/train-value-v89-mega-vsearch.json"
           ],
-          "alivePidFiles": [
-            {
-              "pid": 21752,
-              "file": "training/v89/exit/finalizer.pid"
-            }
-          ],
-          "procs": [
-            {
-              "pid": 21752,
-              "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v89-finalize-js-96s.ps1"
-            },
-            {
-              "pid": 26140,
-              "cmd": "\"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v82\\build_exit_v82.py --traj training\\v89\\exit\\traj-v89-js-96s.jsonl --out training\\v89\\exit\\shard-v89-js-96s.npz --meta training\\v89\\exit\\shard-v89-js-96s.json --max-n 1500000 --min-a"
-            },
-            {
-              "pid": 13808,
-              "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v82\\build_exit_v82.py --traj training\\v89\\exit\\traj-v89-js-96s.jsonl --out training\\v89\\exit\\shard-v89-js-96s.npz --meta training\\v89\\exit\\shard-v89-js-96s.json --max-n 1500000 --m"
-            }
-          ],
+          "alivePidFiles": [],
+          "procs": [],
           "checked": [
             "training/v89/logs",
             "training/v89/reports",
@@ -1458,7 +1440,7 @@
             "scripts/v89*",
             "相关 node / python 进程"
           ],
-          "updatedAt": "2026-12-23T23:19:12.994Z"
+          "updatedAt": "2026-12-23T23:24:22.197Z"
         }
       }
     ],
@@ -2907,9 +2889,9 @@
         "summaryDone": true
       },
       "signals": [
-        "training/v89/logs/build-v89-js-96s.log",
         "training/v89/logs/finalizer.stdout.log",
         "training/v89/logs/finalize-v89-js-96s.log",
+        "training/v89/logs/build-v89-js-96s.log",
         "training/v89/logs/collect-js-96s.log",
         "training/v89/exit/collect-v89-js-96s.json",
         "training/v89/exit/traj-v89-js-96s.jsonl",
@@ -2928,26 +2910,8 @@
         "training/v89/logs/train-value-v89-mega-vsearch.log",
         "training/v89/reports/train-value-v89-mega-vsearch.json"
       ],
-      "alivePidFiles": [
-        {
-          "pid": 21752,
-          "file": "training/v89/exit/finalizer.pid"
-        }
-      ],
-      "procs": [
-        {
-          "pid": 21752,
-          "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v89-finalize-js-96s.ps1"
-        },
-        {
-          "pid": 26140,
-          "cmd": "\"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v82\\build_exit_v82.py --traj training\\v89\\exit\\traj-v89-js-96s.jsonl --out training\\v89\\exit\\shard-v89-js-96s.npz --meta training\\v89\\exit\\shard-v89-js-96s.json --max-n 1500000 --min-a"
-        },
-        {
-          "pid": 13808,
-          "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v82\\build_exit_v82.py --traj training\\v89\\exit\\traj-v89-js-96s.jsonl --out training\\v89\\exit\\shard-v89-js-96s.npz --meta training\\v89\\exit\\shard-v89-js-96s.json --max-n 1500000 --m"
-        }
-      ],
+      "alivePidFiles": [],
+      "procs": [],
       "checked": [
         "training/v89/logs",
         "training/v89/reports",
@@ -2958,7 +2922,7 @@
         "scripts/v89*",
         "相关 node / python 进程"
       ],
-      "updatedAt": "2026-12-23T23:19:12.994Z"
+      "updatedAt": "2026-12-23T23:24:22.197Z"
     },
     "v84": [
       {
@@ -3075,7 +3039,7 @@
     "v84ReportAt": "2026-12-23T02:40:55.828Z",
     "v83ReportAt": "2026-12-23T01:58:24.542Z",
     "fasterstoneAt": "2026-12-23T11:20:00.269Z",
-    "updatedAt": "2026-12-23T23:19:13.090Z"
+    "updatedAt": "2026-12-23T23:24:22.232Z"
   },
   "v84Status": {
     "version": "v8.4",
@@ -3142,7 +3106,7 @@
         "note": "C# 高速采集 opt3 已部署（77.6 决策/s，0 失败），当前未在跑，等待 v8.4 接入"
       }
     ],
-    "updatedAt": "2026-12-23T23:19:13.022Z"
+    "updatedAt": "2026-12-23T23:24:22.202Z"
   },
   "v85Status": {
     "version": "v8.5",
@@ -3285,7 +3249,7 @@
       "docs/v85*",
       "相关 HsSim / node / python 进程"
     ],
-    "updatedAt": "2026-12-23T23:19:13.030Z"
+    "updatedAt": "2026-12-23T23:24:22.203Z"
   },
   "v86Status": {
     "version": "v8.6",
@@ -3348,7 +3312,7 @@
       "summaryRel": "training/v86/exit/collect-v86-js-1m.json",
       "shardRel": "training/v86/exit/shard-v86-js-1m.json",
       "source": "training/v86/exit/collect-v86-js-1m.json",
-      "updatedAt": "2026-12-23T23:19:12.994Z",
+      "updatedAt": "2026-12-23T23:24:22.197Z",
       "logTail": [
         "sidecar ready: D:\\DSH\\Future\\kamidai\\training\\v77\\weights-v78-full-best.pt (cuda, nDecks=13, batch=true, bf16=1)",
         "完成 4/214 局（新决策 194，累计 999809/1000000）55.6 决策/s",
@@ -3399,8 +3363,8 @@
           "label": "1,000,303 / 1,000,000（100.0%）"
         },
         "source": "training/v86/exit/collect-v86-js-1m.json",
-        "updatedAt": "2026-12-23T23:19:12.994Z",
-        "mtimeMs": 1798067952994
+        "updatedAt": "2026-12-23T23:24:22.197Z",
+        "mtimeMs": 1798068262197
       },
       {
         "key": "finalize",
@@ -3414,8 +3378,8 @@
           "label": "已产出"
         },
         "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-        "updatedAt": "2026-12-23T23:19:12.994Z",
-        "mtimeMs": 1798067952994
+        "updatedAt": "2026-12-23T23:24:22.197Z",
+        "mtimeMs": 1798068262197
       },
       {
         "key": "gate",
@@ -3576,8 +3540,8 @@
         "label": "已产出"
       },
       "source": "training/v86/logs/finalize-v86-js-1m.log / training/v86/logs/build-v86-js-1m.log",
-      "updatedAt": "2026-12-23T23:19:12.994Z",
-      "mtimeMs": 1798067952994
+      "updatedAt": "2026-12-23T23:24:22.197Z",
+      "mtimeMs": 1798068262197
     },
     "checked": [
       "training/v86",
@@ -3590,7 +3554,7 @@
       "scripts/v86*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T23:19:12.994Z"
+    "updatedAt": "2026-12-23T23:24:22.197Z"
   },
   "v87Status": {
     "version": "v8.7",
@@ -3759,7 +3723,7 @@
       "scripts/v87*",
       "相关 python / node 进程"
     ],
-    "updatedAt": "2026-12-23T23:19:12.994Z"
+    "updatedAt": "2026-12-23T23:24:22.197Z"
   },
   "v88Status": {
     "version": "v8.8",
@@ -4512,7 +4476,7 @@
       "scripts/v88*",
       "相关 node / python / pwsh 进程"
     ],
-    "updatedAt": "2026-12-23T23:19:12.994Z"
+    "updatedAt": "2026-12-23T23:24:22.197Z"
   },
   "v89Status": {
     "version": "v8.9",
@@ -5224,9 +5188,9 @@
       "summaryDone": true
     },
     "signals": [
-      "training/v89/logs/build-v89-js-96s.log",
       "training/v89/logs/finalizer.stdout.log",
       "training/v89/logs/finalize-v89-js-96s.log",
+      "training/v89/logs/build-v89-js-96s.log",
       "training/v89/logs/collect-js-96s.log",
       "training/v89/exit/collect-v89-js-96s.json",
       "training/v89/exit/traj-v89-js-96s.jsonl",
@@ -5245,26 +5209,8 @@
       "training/v89/logs/train-value-v89-mega-vsearch.log",
       "training/v89/reports/train-value-v89-mega-vsearch.json"
     ],
-    "alivePidFiles": [
-      {
-        "pid": 21752,
-        "file": "training/v89/exit/finalizer.pid"
-      }
-    ],
-    "procs": [
-      {
-        "pid": 21752,
-        "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v89-finalize-js-96s.ps1"
-      },
-      {
-        "pid": 26140,
-        "cmd": "\"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v82\\build_exit_v82.py --traj training\\v89\\exit\\traj-v89-js-96s.jsonl --out training\\v89\\exit\\shard-v89-js-96s.npz --meta training\\v89\\exit\\shard-v89-js-96s.json --max-n 1500000 --min-a"
-      },
-      {
-        "pid": 13808,
-        "cmd": "\"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v82\\build_exit_v82.py --traj training\\v89\\exit\\traj-v89-js-96s.jsonl --out training\\v89\\exit\\shard-v89-js-96s.npz --meta training\\v89\\exit\\shard-v89-js-96s.json --max-n 1500000 --m"
-      }
-    ],
+    "alivePidFiles": [],
+    "procs": [],
     "checked": [
       "training/v89/logs",
       "training/v89/reports",
@@ -5275,7 +5221,7 @@
       "scripts/v89*",
       "相关 node / python 进程"
     ],
-    "updatedAt": "2026-12-23T23:19:12.994Z"
+    "updatedAt": "2026-12-23T23:24:22.197Z"
   },
   "v82Status": {
     "verdict": "未过门禁、已停用，V78 仍为默认",
@@ -6836,11 +6782,11 @@
       },
       {
         "k": "v8.9 自动探测范围",
-        "v": "training/v89/logs / training/v89/reports / training/v89/eval / training/v89/exit/collector.pid / training/v89/logs/collect-js-96s.log / training/v89/exit/traj-v89-js-96s.jsonl / scripts/v89* / 相关 node / python 进程；已检测到文件：training/v89/logs/build-v89-js-96s.log、training/v89/logs/finalizer.stdout.log、training/v89/logs/finalize-v89-js-96s.log、training/v89/logs/collect-js-96s.log、training/v89/exit/collect-v89-js-96s.json、training/v89/exit/traj-v89-js-96s.jsonl、training/v89/reports/verify-v89.json、training/v89/reports/adapt-ledger-v89.jsonl、training/v89/logs/gate-v89-mega-vsearch-uct-strong-276-s1370501.log、training/v89/eval/gate-v89-mega-vsearch-uct-strong-276-s1370501.json、training/v89/logs/gate-v89-mega-vsearch-score-276-s1360501.log、training/v89/eval/gate-v89-mega-vsearch-score-276-s1360501.json、training/v89/append_ledger_v89.py、training/v89/logs/gate-v89-mega-vsearch-uct-strong-276-s1370501.log.err、training/v89/logs/gate-v89-mega-vsearch-score-276-s1360501.log.err、training/v89/logs/eval-mega-vsearch-val-v89.log、training/v89/reports/mega-vsearch-val-compare-v89.json、training/v89/eval_mega_vsearch_val_v89.py"
+        "v": "training/v89/logs / training/v89/reports / training/v89/eval / training/v89/exit/collector.pid / training/v89/logs/collect-js-96s.log / training/v89/exit/traj-v89-js-96s.jsonl / scripts/v89* / 相关 node / python 进程；已检测到文件：training/v89/logs/finalizer.stdout.log、training/v89/logs/finalize-v89-js-96s.log、training/v89/logs/build-v89-js-96s.log、training/v89/logs/collect-js-96s.log、training/v89/exit/collect-v89-js-96s.json、training/v89/exit/traj-v89-js-96s.jsonl、training/v89/reports/verify-v89.json、training/v89/reports/adapt-ledger-v89.jsonl、training/v89/logs/gate-v89-mega-vsearch-uct-strong-276-s1370501.log、training/v89/eval/gate-v89-mega-vsearch-uct-strong-276-s1370501.json、training/v89/logs/gate-v89-mega-vsearch-score-276-s1360501.log、training/v89/eval/gate-v89-mega-vsearch-score-276-s1360501.json、training/v89/append_ledger_v89.py、training/v89/logs/gate-v89-mega-vsearch-uct-strong-276-s1370501.log.err、training/v89/logs/gate-v89-mega-vsearch-score-276-s1360501.log.err、training/v89/logs/eval-mega-vsearch-val-v89.log、training/v89/reports/mega-vsearch-val-compare-v89.json、training/v89/eval_mega_vsearch_val_v89.py"
       },
       {
         "k": "v8.9 进程 / PID",
-        "v": "匹配进程 3 个：21752 \"C:\\Users\\Admir\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe\" -NoProfile -File scripts\\v89-finalize-js-96s.ps1 ｜ 26140 \"D:\\DSH\\Future\\kamidai\\.tmp\\torch-cuda-venv\\Scripts\\python.exe\" -B training\\v82\\build_exit_v82.py --traj training\\v89\\exit\\traj-v89-js-96s.jsonl --out training\\v89\\exit\\shard-v89-js-96s.npz --meta training\\v89\\exit\\shard-v89-js-96s.json --max-n 1500000 --min-a ｜ 13808 \"C:\\Users\\Admir\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -B training\\v82\\build_exit_v82.py --traj training\\v89\\exit\\traj-v89-js-96s.jsonl --out training\\v89\\exit\\shard-v89-js-96s.npz --meta training\\v89\\exit\\shard-v89-js-96s.json --max-n 1500000 --m；pid 文件存活 1 个：training/v89/exit/finalizer.pid=21752"
+        "v": "匹配进程 0 个；pid 文件存活 0 个"
       },
       {
         "k": "v8.9 队列 · v8.9 · 第三批 214 套 × 96 seeds 长采集 · v89-js-96s（目标 1,400,000 决策） [done]",
